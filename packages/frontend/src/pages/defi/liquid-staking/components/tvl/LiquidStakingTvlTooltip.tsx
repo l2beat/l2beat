@@ -39,6 +39,10 @@ export function LiquidStakingTvlTooltip({
     .sort((a, b) => b.value - a.value)
   const shown = protocols.slice(0, MAX_PROTOCOL_ROWS)
   const hidden = protocols.slice(MAX_PROTOCOL_ROWS)
+  // PREVIEW ONLY: the companies, when the chart draws them.
+  const companies = drawn
+    .filter(({ role }) => role === 'company')
+    .sort((a, b) => b.value - a.value)
   const others = drawn.find(({ role }) => role === 'others')
   const notStaked = drawn.find(({ role }) => role === 'notStaked')
 
@@ -87,6 +91,25 @@ export function LiquidStakingTvlTooltip({
                 unit={unit}
               />
             </TooltipRow>
+          )}
+          {companies.length > 0 && (
+            <div
+              className={
+                shown.length > 0
+                  ? 'flex flex-col gap-2 border-divider border-t pt-2'
+                  : 'flex flex-col gap-2'
+              }
+            >
+              {companies.map(({ key, value }) => (
+                <Row
+                  key={key}
+                  name={key}
+                  value={value}
+                  total={row.staked}
+                  unit={unit}
+                />
+              ))}
+            </div>
           )}
           {others && (
             <div className="border-divider border-t pt-2">

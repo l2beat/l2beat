@@ -14,10 +14,7 @@ import type {
   StakingCompanies,
   StakingCompanyShare,
 } from '~/server/features/defi/liquid-staking/getStakingCompanies'
-import type {
-  CompleteTvlBreakdown,
-  TvlBreakdown,
-} from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
 import {
@@ -26,10 +23,7 @@ import {
   StakingCompaniesCredit,
   StakingCompanyDetails,
 } from '../StakingCompanies'
-import {
-  CompaniesVariantSwitcher,
-  useCompaniesVariant,
-} from './companiesVariant'
+import { CompaniesVariantSwitcher } from './companiesVariant'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -47,6 +41,8 @@ export function LiquidStakingTvlRail({
   layers,
   latest,
   stakingCompanies,
+  companyColors,
+  onlyOthers = false,
   unit,
   visibleKeys,
   showAllSelected,
@@ -59,6 +55,10 @@ export function LiquidStakingTvlRail({
   latest: CompleteTvlBreakdown | undefined
   /** The largest stakers outside the protocols, part of Other stakers. */
   stakingCompanies: StakingCompanies | undefined
+  /** PREVIEW ONLY: each company's layer colour, when the chart draws them. */
+  companyColors?: Record<string, string>
+  /** PREVIEW ONLY: in the Other stakers view, the list leaves out the protocols. */
+  onlyOthers?: boolean
   unit: ChartUnit
   visibleKeys: string[]
   showAllSelected: boolean
@@ -80,13 +80,18 @@ export function LiquidStakingTvlRail({
           shareOf(latest.others, latest.staked) ?? 0,
         )
       : []
-  // PREVIEW ONLY: which way the companies are shown, chosen on the page.
-  const variant = useCompaniesVariant()
-  const ranked = variant === 'ranked' || variant === 'ranked-bars'
+  // PREVIEW ONLY: with the companies drawn, one list, Other stakers ticking
+  // the companies and the rest together.
   const othersLayer = layers.find((layer) => layer.role === 'others')
-  // Unticking Other stakers takes the companies out with it.
   const othersOn =
     !isToggleable || !othersLayer || visibleKeys.includes(othersLayer.key)
+  const colorOf = (company: StakingCompanyShare) =>
+    companyColors?.[company.id] ?? COMPANY_COLOR
+  const restShare = Math.max(
+    (latest ? (shareOf(latest.others, latest.staked) ?? 0) : 0) -
+      companies.reduce((sum, company) => sum + company.share, 0),
+    0,
+  )
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
@@ -172,6 +177,7 @@ export function LiquidStakingTvlRail({
           <Heading className="mb-0">Staked ETH share</Heading>
           <button
             type="button"
+            hidden={onlyOthers}
             onClick={onToggleAll}
             className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary max-lg:hidden"
           >
@@ -179,96 +185,116 @@ export function LiquidStakingTvlRail({
           </button>
         </div>
 
-        {ranked && latest ? (
-          <RankedBreakdown
-            latest={latest}
-            inChosenUnit={inChosenUnit}
-            unit={unit}
-            protocolLayers={protocolLayers}
-            othersRow={othersLayer && renderRow(othersLayer)}
+        {latest && (
+          <ShareBar
+            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companies.length > 0 ? `, of which ${companies.map((company) => `${company.name} ${formatPercent(company.share)}`).join(', ')}` : ''}`}
+            layers={protocolLayers}
             companies={companies}
-            othersOn={othersOn}
-            isToggleable={isToggleable}
-            renderRow={renderRow}
-            withMeters={variant === 'ranked-bars'}
+            colorOf={colorOf}
+            latest={latest}
+            total={latest.staked}
           />
-        ) : (
-          <>
-            {latest && (
-              <ShareBar
-                label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companies.length > 0 ? `, of which ${companies.map((company) => `${company.name} ${formatPercent(company.share)}`).join(', ')}` : ''}`}
-                layers={protocolLayers}
-                companies={companies}
-                latest={latest}
-                total={latest.staked}
-              />
-            )}
-            <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
-              {/* Beside the chart, the protocols fill the height the chart sets
+        )}
+        <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
+          {/* Beside the chart, the protocols fill the height the chart sets
               and scroll in it, so adding one doesn't stretch the card. With
               no height of their own (basis 0), they never set it. */}
+          <div
+            ref={trackScrollFades}
+            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
+          >
+            {!onlyOthers && protocolLayers.map(renderRow)}
+            {companyColors && (
               <div
-                ref={trackScrollFades}
-                className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
-              >
-                {protocolLayers.map(renderRow)}
-                {variant === 'grouped' && (
-                  <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
-                    {othersLayer && renderRow(othersLayer)}
-                    {companies.length > 0 && (
-                      <CompanyRows
-                        companies={companies}
-                        inChosenUnit={inChosenUnit}
-                        unit={unit}
-                        dimmed={!othersOn}
-                      />
-                    )}
-                  </div>
-                )}
-              </div>
-              {variant !== 'grouped' && (
-                <div
-                  className={cn(
-                    ROW_GROUP,
+                className={cn(
+                  !onlyOthers &&
                     'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
-                    // In the two-column grid the companies stay under their row.
-                    companies.length > 0 &&
-                      'md:max-lg:col-start-1 md:max-lg:flex',
-                  )}
+                )}
+              >
+                {othersLayer && renderRow(othersLayer)}
+                <div
+                  className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
+                  aria-label="Other stakers"
                 >
-                  {layers
-                    .filter((layer) => layer.role !== 'protocol')
-                    .map(renderRow)}
-                  {companies.length > 0 && (
-                    <div
-                      className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
-                      aria-label="Largest companies among other stakers"
-                    >
-                      {companies.map((company) => (
-                        <ShareRow
-                          key={company.id}
-                          swatch={
-                            <Swatch
-                              style={{ backgroundColor: COMPANY_COLOR }}
-                            />
-                          }
-                          label={<CompanyLabel company={company} />}
-                          value={
-                            inChosenUnit?.staked != null
-                              ? company.share * inChosenUnit.staked
-                              : null
-                          }
-                          unit={unit}
-                          share={formatPercent(company.share)}
-                        />
-                      ))}
-                    </div>
-                  )}
+                  {companies.map((company) => (
+                    <ShareRow
+                      key={company.id}
+                      active={othersOn}
+                      swatch={
+                        <Swatch style={{ backgroundColor: colorOf(company) }} />
+                      }
+                      label={<CompanyLabel company={company} />}
+                      value={
+                        inChosenUnit?.staked != null
+                          ? company.share * inChosenUnit.staked
+                          : null
+                      }
+                      unit={unit}
+                      share={formatPercent(company.share)}
+                    />
+                  ))}
+                  <ShareRow
+                    active={othersOn}
+                    swatch={
+                      <Swatch
+                        className="border border-dashed"
+                        style={{
+                          backgroundColor: OTHER_STAKED_COLOR,
+                          borderColor: 'var(--secondary)',
+                        }}
+                      />
+                    }
+                    label="Rest"
+                    value={
+                      inChosenUnit?.staked != null
+                        ? restShare * inChosenUnit.staked
+                        : null
+                    }
+                    unit={unit}
+                    share={formatPercent(restShare)}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+          {!companyColors && (
+            <div
+              className={cn(
+                ROW_GROUP,
+                'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+                // In the two-column grid the companies stay under their row.
+                companies.length > 0 && 'md:max-lg:col-start-1 md:max-lg:flex',
+              )}
+            >
+              {layers
+                .filter((layer) => layer.role !== 'protocol')
+                .map(renderRow)}
+              {companies.length > 0 && (
+                <div
+                  className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
+                  aria-label="Largest companies among other stakers"
+                >
+                  {companies.map((company) => (
+                    <ShareRow
+                      key={company.id}
+                      swatch={
+                        <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                      }
+                      label={<CompanyLabel company={company} />}
+                      value={
+                        inChosenUnit?.staked != null
+                          ? company.share * inChosenUnit.staked
+                          : null
+                      }
+                      unit={unit}
+                      share={formatPercent(company.share)}
+                    />
+                  ))}
                 </div>
               )}
             </div>
-          </>
-        )}
+          )}
+        </div>
         {stakingCompanies && companies.length > 0 && (
           <StakingCompaniesCredit
             stakingCompanies={stakingCompanies}
@@ -308,6 +334,7 @@ function ShareBar({
   label,
   layers,
   companies = [],
+  colorOf = () => COMPANY_COLOR,
   latest,
   total,
 }: {
@@ -315,6 +342,7 @@ function ShareBar({
   layers: TvlLayer[]
   /** As shares of `total`. */
   companies?: CompanyShare[]
+  colorOf?: (company: CompanyShare) => string
   latest: CompleteTvlBreakdown
   total: number
 }) {
@@ -343,7 +371,7 @@ function ShareBar({
               className="h-full"
               style={{
                 width: `${company.share * 100}%`,
-                backgroundColor: COMPANY_COLOR,
+                backgroundColor: colorOf(company),
               }}
             />
           </TooltipTrigger>
@@ -540,258 +568,4 @@ function ShareRow({
       {content}
     </button>
   )
-}
-
-// PREVIEW ONLY from here: the variants' own parts.
-
-/** The companies indented under Other stakers, as in the PR. */
-function CompanyRows({
-  companies,
-  inChosenUnit,
-  unit,
-  dimmed,
-}: {
-  companies: CompanyShare[]
-  inChosenUnit: TvlBreakdown | undefined
-  unit: ChartUnit
-  dimmed: boolean
-}) {
-  return (
-    <div
-      className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
-      aria-label="Largest companies among other stakers"
-    >
-      {companies.map((company) => (
-        <CompanyRow
-          key={company.id}
-          company={company}
-          inChosenUnit={inChosenUnit}
-          unit={unit}
-          active={!dimmed}
-        />
-      ))}
-    </div>
-  )
-}
-
-function CompanyRow({
-  company,
-  inChosenUnit,
-  unit,
-  active = true,
-  boxed = false,
-}: {
-  company: CompanyShare
-  inChosenUnit: TvlBreakdown | undefined
-  unit: ChartUnit
-  active?: boolean
-  /** In the checkbox column of the protocols. */
-  boxed?: boolean
-}) {
-  const swatch = <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
-  return (
-    <ShareRow
-      active={active}
-      swatch={
-        boxed ? (
-          <span className="flex size-3.5 shrink-0 items-center justify-center">
-            {swatch}
-          </span>
-        ) : (
-          swatch
-        )
-      }
-      label={<CompanyLabel company={company} />}
-      value={
-        inChosenUnit?.staked != null
-          ? company.share * inChosenUnit.staked
-          : null
-      }
-      unit={unit}
-      share={formatPercent(company.share)}
-    />
-  )
-}
-
-type RankedItem =
-  | { kind: 'protocol'; key: string; share: number; layer: TvlLayer }
-  | { kind: 'company'; key: string; share: number; company: CompanyShare }
-
-/**
- * The protocols and the companies in one ranking, in the bar and the list,
- * with the rest of the other stakers last and Other stakers as the checkbox
- * that takes them all out.
- */
-function RankedBreakdown({
-  latest,
-  inChosenUnit,
-  unit,
-  protocolLayers,
-  othersRow,
-  companies,
-  othersOn,
-  isToggleable,
-  renderRow,
-  withMeters,
-}: {
-  latest: CompleteTvlBreakdown
-  inChosenUnit: TvlBreakdown | undefined
-  unit: ChartUnit
-  protocolLayers: TvlLayer[]
-  othersRow: ReactNode
-  companies: CompanyShare[]
-  othersOn: boolean
-  isToggleable: boolean
-  renderRow: (layer: TvlLayer) => ReactNode
-  withMeters: boolean
-}) {
-  const total = latest.staked
-  const items: RankedItem[] = [
-    ...protocolLayers.map(
-      (layer): RankedItem => ({
-        kind: 'protocol',
-        key: layer.key,
-        share: shareOf(layer.value(latest), total) ?? 0,
-        layer,
-      }),
-    ),
-    ...(othersOn
-      ? companies.map(
-          (company): RankedItem => ({
-            kind: 'company',
-            key: company.id,
-            share: company.share,
-            company,
-          }),
-        )
-      : []),
-  ].sort((a, b) => b.share - a.share)
-  const companiesShare = companies.reduce((sum, c) => sum + c.share, 0)
-  const restShare = othersOn
-    ? Math.max((shareOf(latest.others, total) ?? 0) - companiesShare, 0)
-    : 0
-  const maxShare = Math.max(...items.map((item) => item.share), restShare)
-  // Faint bars behind the rows, the largest at full width, so the stakes
-  // compare at a glance.
-  const meter = (key: string, share: number, color: string, row: ReactNode) => (
-    <div key={key} className="relative">
-      {withMeters && maxShare > 0 && (
-        <div
-          className="-inset-x-1.5 pointer-events-none absolute inset-y-px rounded-md"
-          style={{
-            width: `calc(${(share / maxShare) * 100}% + 12px)`,
-            backgroundColor: `color-mix(in oklab, ${color} 16%, transparent)`,
-          }}
-        />
-      )}
-      <div className="relative">{row}</div>
-    </div>
-  )
-
-  return (
-    <>
-      <div
-        className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-surface-secondary"
-        role="img"
-        aria-label={`Staked ETH breakdown: ${items
-          .map(
-            (item) =>
-              `${item.kind === 'company' ? item.company.name : protocolName(item.layer)} ${formatPercent(item.share)}`,
-          )
-          .join(
-            ', ',
-          )}${restShare > 0 ? `, rest of other stakers ${formatPercent(restShare)}` : ''}`}
-      >
-        {items.map((item) =>
-          item.kind === 'protocol' ? (
-            <Segment
-              key={item.key}
-              share={item.share}
-              color={item.layer.fill}
-            />
-          ) : (
-            <Tooltip key={item.key}>
-              <TooltipTrigger asChild>
-                <div
-                  className="h-full"
-                  style={{
-                    width: `${item.share * 100}%`,
-                    backgroundColor: COMPANY_COLOR,
-                  }}
-                />
-              </TooltipTrigger>
-              <TooltipContent className="max-w-72">
-                <StakingCompanyDetails
-                  company={item.company}
-                  share={item.share}
-                />
-              </TooltipContent>
-            </Tooltip>
-          ),
-        )}
-        <Segment share={restShare} color={OTHER_STAKED_COLOR} />
-      </div>
-      <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
-        <div
-          ref={trackScrollFades}
-          className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
-        >
-          {items.map((item) =>
-            meter(
-              item.key,
-              item.share,
-              item.kind === 'protocol' ? item.layer.fill : COMPANY_COLOR,
-              item.kind === 'protocol' ? (
-                renderRow(item.layer)
-              ) : (
-                <CompanyRow
-                  company={item.company}
-                  inChosenUnit={inChosenUnit}
-                  unit={unit}
-                  boxed={isToggleable}
-                />
-              ),
-            ),
-          )}
-          {restShare > 0 &&
-            meter(
-              'rest',
-              restShare,
-              OTHER_STAKED_COLOR,
-              <ShareRow
-                swatch={
-                  isToggleable ? (
-                    <span className="flex size-3.5 shrink-0 items-center justify-center">
-                      <Swatch style={{ backgroundColor: OTHER_STAKED_COLOR }} />
-                    </span>
-                  ) : (
-                    <Swatch style={{ backgroundColor: OTHER_STAKED_COLOR }} />
-                  )
-                }
-                label="Rest of other stakers"
-                value={
-                  inChosenUnit?.staked != null
-                    ? restShare * inChosenUnit.staked
-                    : null
-                }
-                unit={unit}
-                share={formatPercent(restShare)}
-              />,
-            )}
-        </div>
-        <div
-          className={cn(
-            ROW_GROUP,
-            'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
-          )}
-        >
-          {othersRow}
-        </div>
-      </div>
-    </>
-  )
-}
-
-function protocolName(layer: TvlLayer) {
-  return typeof layer.label === 'string' ? layer.label : layer.key
 }

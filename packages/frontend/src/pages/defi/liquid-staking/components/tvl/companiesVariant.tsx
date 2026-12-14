@@ -1,5 +1,5 @@
-// PREVIEW ONLY, not to be merged: ways to show the staking companies in the
-// staked breakdown, switched on the page so researchers can compare them.
+// PREVIEW ONLY, not to be merged: ways to show the staking companies,
+// switched on the page so researchers can compare them.
 import { useSyncExternalStore } from 'react'
 import { cn } from '~/utils/cn'
 
@@ -7,32 +7,26 @@ export const COMPANIES_VARIANTS = [
   {
     id: 'now',
     label: 'Now',
-    description:
-      'As in the PR: the protocols, then Other stakers with the companies under it',
+    description: 'As in the PR: Other stakers is one layer of the chart',
   },
   {
-    id: 'grouped',
-    label: 'A. One list',
+    id: 'tab',
+    label: 'A. Other stakers tab',
     description:
-      'One scrolling list: the protocols, then Other stakers as a checkbox with the companies under it',
+      'A fourth view of the chart: only the other stakers, split into the companies and the rest',
   },
   {
-    id: 'ranked',
-    label: 'B. Ranked',
+    id: 'layers',
+    label: 'B. Companies in Staked',
     description:
-      'Protocols and companies ranked together in the bar and the list, with a checkbox for all other stakers',
-  },
-  {
-    id: 'ranked-bars',
-    label: 'C. Ranked + bars',
-    description: 'B, with a bar on every row to compare the stakes',
+      'The Staked and vs. Supply views split Other stakers into the companies and the rest',
   },
 ] as const
 
 export type CompaniesVariant = (typeof COMPANIES_VARIANTS)[number]['id']
 
 const PARAM = 'companies'
-const DEFAULT: CompaniesVariant = 'now'
+const DEFAULT: CompaniesVariant = 'tab'
 const listeners = new Set<() => void>()
 
 function read(): CompaniesVariant {
