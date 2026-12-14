@@ -26,8 +26,10 @@ describeDatabase(EthereumStakingCompaniesDailyRepository.name, (db) => {
           id: 'okx',
           name: 'OKX',
           kind: 'exchange',
-          eth: 800_000,
-          validators: 9,
+          eth: 0,
+          validators: 0,
+          inferredEth: 800_000,
+          inferredValidators: 9,
         },
       ],
     }
@@ -60,6 +62,8 @@ function record(day: number): EthereumStakingCompaniesDailyRecord {
         kind: 'treasury_company',
         eth: 5_385_709,
         validators: 2_895,
+        inferredEth: 0,
+        inferredValidators: 0,
       },
       {
         id: 'coinbase',
@@ -67,6 +71,8 @@ function record(day: number): EthereumStakingCompaniesDailyRecord {
         kind: 'exchange',
         eth: 3_893_424.25,
         validators: 115_455,
+        inferredEth: 860_000.5,
+        inferredValidators: 26_875,
       },
     ],
   }

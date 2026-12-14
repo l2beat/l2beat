@@ -53,6 +53,8 @@ describe(StakingCompaniesIndexer.name, () => {
           kind: 'treasury_company',
           eth: 400,
           validators: 2,
+          inferredEth: 0,
+          inferredValidators: 0,
         },
         {
           id: 'coinbase',
@@ -60,6 +62,8 @@ describe(StakingCompaniesIndexer.name, () => {
           kind: 'exchange',
           eth: 200,
           validators: 1,
+          inferredEth: 200,
+          inferredValidators: 1,
         },
       ],
     })

@@ -20,10 +20,14 @@ export interface EthereumStakingCompaniesDailyRecord {
   /**
    * Of it, in ETH, what is attributed from contracts or recorded evidence to
    * an organisation other than the protocols we read ourselves, including
-   * the organisations too small to be listed.
+   * the organisations too small to be listed. Stake attributed by a heuristic
+   * is left out.
    */
   attributedEth: number
-  /** Each with at least 0.1% of `totalEth`, the largest first. */
+  /**
+   * Each with at least 0.1% of `totalEth` in `eth` and `inferredEth` together,
+   * the largest first.
+   */
   companies: StakingCompanyRecord[]
 }
 
@@ -35,11 +39,16 @@ export interface StakingCompanyRecord {
   kind: string
   /**
    * Effective balance of its validators attributed from contracts or
-   * recorded evidence, in ETH. Stake attributed by a heuristic is left out,
-   * so this is a floor.
+   * recorded evidence, in ETH.
    */
   eth: number
   validators: number
+  /**
+   * Effective balance of its validators attributed by a heuristic, such as
+   * graffiti, relay registrations or exchange withdrawal addresses, in ETH.
+   */
+  inferredEth: number
+  inferredValidators: number
 }
 
 function toRecord(
