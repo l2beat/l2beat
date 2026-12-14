@@ -82,10 +82,10 @@ function renderCompanies(
 ): string {
   if (!stakingCompanies) return ''
   return [
-    `Largest companies that stake, outside the protocols below, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}. Only stake tied to them by contracts or recorded evidence counts, so each is a floor:`,
+    `Largest companies that stake, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}. Only stake tied to them by contracts or recorded evidence counts, so each is a floor:`,
     ...stakingCompanies.companies.map(
       (company) =>
-        `- ${company.name} (${company.kind}): ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.withoutToken ? `, without the ETH behind ${company.withoutToken}` : ''}`,
+        `- ${company.name} (${company.kind}): ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.token ? `, ${withRegularSpaces(formatEthStaked(company.token.eth))} of it behind ${company.token.name}` : ''}`,
     ),
   ].join('\n')
 }

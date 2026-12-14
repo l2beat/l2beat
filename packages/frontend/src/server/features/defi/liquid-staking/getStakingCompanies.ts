@@ -17,12 +17,25 @@ export interface StakingCompanyShare {
   name: string
   /** What it is, such as "exchange" or "treasury company". */
   kind: string
+  /** In ETH, at the dataset's own total, its token's ETH included. */
+  eth: number
+  /** Of all ETH staked on Ethereum, its token's ETH included. */
+  stakedEthShare: number
+  /**
+   * Of all ETH staked, the part outside its token: what it holds of the
+   * other stakers.
+   */
+  outsideTokenShare: number
+  /** Its token the page lists on its own, part of `eth`. */
+  token?: StakingCompanyToken
+}
+
+export interface StakingCompanyToken {
+  name: string
   /** In ETH, at the dataset's own total. */
   eth: number
   /** Of all ETH staked on Ethereum. */
   stakedEthShare: number
-  /** Its token the page lists on its own, left out of this share. */
-  withoutToken?: string
 }
 
 /** Below this part of all staked ETH, a company stays with the other stakers. */
@@ -62,8 +75,8 @@ export async function getStakingCompanies(
 }
 
 /**
- * The companies large enough to show, without the ETH behind a token of
- * theirs that the page already lists, so no stake is counted twice.
+ * The companies large enough to show, each with the ETH behind a token of
+ * theirs that the page already lists, kept apart so it is not counted twice.
  */
 export function toStakingCompanies(
   snapshot: EthereumStakingCompaniesDailyRecord | undefined,
@@ -84,9 +97,11 @@ export function toStakingCompanies(
       const tokenId = TOKENS_BY_ISSUER[company.id]
       const token = entries.find((entry) => entry.id === tokenId)
       const tokenShare = token ? token.stakedEthShare?.value : 0
-      // Without the token's share the company would count its ETH twice.
+      // Without the token's share, the part outside it is unknown.
       if (tokenShare === undefined) return []
-      const eth = company.eth - tokenShare * snapshot.totalEth
+      const tokenEth = tokenShare * snapshot.totalEth
+      // The token's ETH and the traced stake are both the company's: floors.
+      const eth = Math.max(company.eth, tokenEth)
       const share = eth / snapshot.totalEth
       if (share < MIN_SHARE) return []
       return [
@@ -96,8 +111,15 @@ export function toStakingCompanies(
           kind: company.kind.replaceAll('_', ' '),
           eth,
           stakedEthShare: share,
+          outsideTokenShare: (eth - tokenEth) / snapshot.totalEth,
           ...(token &&
-            tokenShare > 0 && { withoutToken: token.shortName ?? token.name }),
+            tokenShare > 0 && {
+              token: {
+                name: token.shortName ?? token.name,
+                eth: tokenEth,
+                stakedEthShare: tokenShare,
+              },
+            }),
         },
       ]
     })
@@ -126,7 +148,8 @@ function getMockSnapshot(): EthereumStakingCompaniesDailyRecord {
     companies: [
       company('bitmine', 'BitMine', 'treasury_company', 4_120_000),
       company('coinbase', 'Coinbase', 'exchange', 2_980_000),
-      company('binance', 'Binance', 'exchange', 2_520_000),
+      // Below its mock wBETH (1M ETH), as with the real data.
+      company('binance', 'Binance', 'exchange', 760_000),
       company('okx', 'OKX', 'exchange', 627_000),
       company('everstake', 'Everstake', 'staking_provider', 417_000),
       company(

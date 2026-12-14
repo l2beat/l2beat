@@ -21,9 +21,9 @@ import {
 /** One neutral colour for every company: the protocols keep the colours. */
 export const COMPANY_COLOR = 'var(--secondary)'
 
-/** "excl. cbETH" when the company's own token is listed on its own. */
+/** "incl. cbETH" when the company's own token is listed on its own. */
 export function getCompanyNote(company: StakingCompanyShare) {
-  return company.withoutToken ? `excl. ${company.withoutToken}` : undefined
+  return company.token ? `incl. ${company.token.name}` : undefined
 }
 
 /**
@@ -40,7 +40,7 @@ export function StakingCompaniesSummary({
   return (
     <div className={className}>
       <p className="font-medium text-label-value-13 text-primary">
-        Largest companies that stake, outside the protocols below
+        Largest companies that stake
       </p>
       <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-label-value-13">
         {stakingCompanies.companies.map((company) => (
@@ -55,7 +55,7 @@ export function StakingCompaniesSummary({
                   <span className="font-medium text-primary">
                     {company.name}
                   </span>{' '}
-                  {company.withoutToken && (
+                  {company.token && (
                     <span className="text-primary">
                       {getCompanyNote(company)}{' '}
                     </span>
@@ -70,11 +70,7 @@ export function StakingCompaniesSummary({
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-72">
-                <StakingCompanyDetails
-                  company={company}
-                  share={company.stakedEthShare}
-                  showEth
-                />
+                <StakingCompanyDetails company={company} />
               </TooltipContent>
             </Tooltip>
           </li>
@@ -91,25 +87,28 @@ export function StakingCompaniesSummary({
 /** A company's tooltip: what it is, its stake and how it is counted. */
 export function StakingCompanyDetails({
   company,
-  share,
-  showEth = false,
+  barShare,
 }: {
   company: StakingCompanyShare
-  /** Of the ETH staked, as shown beside it. */
-  share: number
-  /** Off where the row beside it already gives its ETH. */
-  showEth?: boolean
+  /** Of the ETH staked, its segment among the other stakers in a bar. */
+  barShare?: number
 }) {
+  const bar = barShare !== undefined ? formatPercent(barShare) : undefined
   return (
     <>
       <p className="font-medium">{company.name}</p>
       <p className="text-primary first-letter:uppercase">{company.kind}</p>
       <p className="mt-1">
-        {showEth && `${formatEthStaked(company.eth)}: `}
-        {formatPercent(share)} of staked ETH
+        {formatEthStaked(company.eth)}: {formatPercent(company.stakedEthShare)}{' '}
+        of staked ETH
       </p>
-      {company.withoutToken && (
-        <p>Without the ETH behind {company.withoutToken}, listed on its own.</p>
+      {company.token && (
+        <p>
+          {formatEthStaked(company.token.eth)} of it behind {company.token.name}
+        </p>
+      )}
+      {bar !== undefined && bar !== formatPercent(company.stakedEthShare) && (
+        <p>Among other stakers: {bar} of staked ETH</p>
       )}
       <p className="mt-1 text-secondary">
         Only stake tied to it by contracts or recorded evidence counts, so this
