@@ -3,6 +3,7 @@
 import type { StakingCompanyShare } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { generateAccessibleColors } from '~/utils/generateColors'
+import { formatCompanyName } from '../../liquidStakingMetrics'
 import type { TvlLayer } from './liquidStakingTvlLayers'
 import { PREVIEW_STAKING_COMPANIES_HISTORY as HISTORY } from './previewStakingCompaniesHistory'
 
@@ -79,8 +80,8 @@ export function getCompanyLayers(
       role: 'company',
       // The chart stacks only its part outside the token, drawn on its own.
       label: company.token
-        ? `${company.name} excl. ${company.token.name}`
-        : company.name,
+        ? `${formatCompanyName(company)} excl. ${company.token.name}`
+        : formatCompanyName(company),
       fill: colors[company.id] ?? 'var(--secondary)',
       // A hairline between the greys, so neighbours stay apart.
       stroke: 'var(--surface-primary)',
