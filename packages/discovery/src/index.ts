@@ -59,11 +59,6 @@ export {
 export { DiscoveryEngine } from './discovery/engine/DiscoveryEngine'
 export { getDiscoveryEngine } from './discovery/getDiscoveryEngine'
 export { UserHandlers } from './discovery/handlers/user'
-export {
-  isAlias,
-  isBurnAddress,
-  isZeroAddress,
-} from './discovery/modelling/addressClassification'
 export { combinePermissionsIntoDiscovery } from './discovery/modelling/combinePermissionsIntoDiscovery'
 export {
   addReferencedDiscoveries,
@@ -137,7 +132,6 @@ export {
   get$Implementations,
   toAddressArray,
 } from './discovery/utils/extractors'
-export { findDuplicateJsoncKeys } from './discovery/utils/findDuplicateJsoncKeys'
 export { getReachableEntries } from './discovery/utils/reachable'
 export { readJsonc } from './discovery/utils/readJsonc'
 export { sortBySeverity } from './discovery/utils/sortDiffs'

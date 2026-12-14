@@ -20,23 +20,12 @@ const ALIAS_OFFSETS: Record<string, bigint> = {
 
 const MOD = 2n ** 160n
 
-const KNOWN_BURN_HEX = new Set([
-  '0000000000000000000000000000000000000000',
-  '000000000000000000000000000000000000dead',
-  '0000000000000000000000000000000000000001',
-])
-
 // Renounced admin slots point at the zero address, which the modelling
 // still reports as an EOA with upgrade permissions even though nobody
 // controls it.
 export function isZeroAddress(address: ChainSpecificAddress): boolean {
   const hexAddr = address.split(':0x')[1]
   return hexAddr !== undefined && BigInt('0x' + hexAddr) === 0n
-}
-
-export function isBurnAddress(address: ChainSpecificAddress): boolean {
-  const hexAddr = address.split(':0x')[1]?.toLowerCase()
-  return hexAddr !== undefined && KNOWN_BURN_HEX.has(hexAddr)
 }
 
 export function isAlias(

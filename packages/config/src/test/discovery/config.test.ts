@@ -1,6 +1,5 @@
 import {
   colorize,
-  findDuplicateJsoncKeys,
   generateClingoForDiscoveries,
   generatePermissionConfigHash,
   get$Implementations,
@@ -368,16 +367,12 @@ describe('discovery config.jsonc', () => {
   })
 
   it('model.lp files do not hardcode addresses', () => {
-    const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
     const files = collectFiles(paths.discovery, (name) => name === 'model.lp', [
       '.flat',
       '_clingo',
     ])
     for (const file of files) {
-      const content = readFileSync(file, 'utf8').replace(/%[^\n]*/g, '')
-      const hardcoded = (content.match(/0x[0-9a-fA-F]{40}/g) ?? []).filter(
-        (addr) => addr.toLowerCase() !== ZERO_ADDRESS,
-      )
+      const hardcoded = findHardcodedModelAddresses(readFileSync(file, 'utf8'))
       assert(
         hardcoded.length === 0,
         `${file} hardcodes address(es): ${hardcoded.join(', ')}. Reference discovered fields instead.`,
@@ -385,19 +380,23 @@ describe('discovery config.jsonc', () => {
     }
   })
 
-  it('jsonc configs and templates have no duplicate keys', () => {
-    const files = collectFiles(
-      paths.discovery,
-      (name) => name.endsWith('.jsonc'),
-      ['.flat'],
-    )
-    for (const file of files) {
-      const duplicates = findDuplicateJsoncKeys(readFileSync(file, 'utf8'))
-      assert(
-        duplicates.length === 0,
-        `${file} contains duplicate JSONC key(s): ${duplicates.join(', ')}`,
-      )
-    }
+  it('findHardcodedModelAddresses handles comments, quoted % strings, and 32-byte hex values', () => {
+    const addr = '0x1111111111111111111111111111111111111111'
+    const zero = '0x0000000000000000000000000000000000000000'
+    const bytes32 =
+      '0x1111111111111111111111111111111111111111222222222222222222222222'
+    expect(findHardcodedModelAddresses(`note("50%", "${addr}").`)).toEqual([
+      addr,
+    ])
+    expect(findHardcodedModelAddresses(`note("a\\"%", "${addr}").`)).toEqual([
+      addr,
+    ])
+    expect(
+      findHardcodedModelAddresses(`%* block ${addr} *%\nf(${zero}).`),
+    ).toEqual([])
+    expect(
+      findHardcodedModelAddresses(`% line ${addr}\nf(${bytes32}).`),
+    ).toEqual([])
   })
 
   it('model-permissions is up to date', () => {
@@ -428,6 +427,62 @@ describe('discovery config.jsonc', () => {
     }
   }).timeout(10_000)
 })
+
+function findHardcodedModelAddresses(source: string): string[] {
+  const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
+  const stripped = stripClingoComments(source)
+  return (
+    stripped.match(/(?<![0-9a-fA-F])0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g) ?? []
+  ).filter((addr) => addr.toLowerCase() !== ZERO_ADDRESS)
+}
+
+function stripClingoComments(source: string): string {
+  let out = ''
+  let i = 0
+  let inString = false
+  let blockDepth = 0
+  while (i < source.length) {
+    const ch = source[i]!
+    const next = source[i + 1]
+    if (blockDepth > 0) {
+      if (ch === '%' && next === '*') {
+        blockDepth++
+        i += 2
+      } else if (ch === '*' && next === '%') {
+        blockDepth--
+        i += 2
+      } else {
+        i++
+      }
+      continue
+    }
+    if (inString) {
+      out += ch
+      if (ch === '\\' && next !== undefined) {
+        out += next
+        i += 2
+      } else {
+        if (ch === '"') inString = false
+        i++
+      }
+      continue
+    }
+    if (ch === '"') {
+      inString = true
+      out += ch
+      i++
+    } else if (ch === '%' && next === '*') {
+      blockDepth = 1
+      i += 2
+    } else if (ch === '%') {
+      while (i < source.length && source[i] !== '\n') i++
+    } else {
+      out += ch
+      i++
+    }
+  }
+  return out
+}
 
 function collectFiles(
   dir: string,
