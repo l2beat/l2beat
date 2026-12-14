@@ -70,6 +70,7 @@ export const DOCUMENT_PAGES_WITH_MARKDOWN = [
   '/pqai',
   '/pqai/frame-transactions',
   '/pqai/leansphincs',
+  '/pqai/peerdas',
   '/privacy/bn254-flows',
 ] as const
 

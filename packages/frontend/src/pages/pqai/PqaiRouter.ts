@@ -18,6 +18,8 @@ import {
   LEANSPHINCS_PATH,
 } from './leansphincs/getLeanSphincsData'
 import { getLeanSphincsMarkdown } from './leansphincs/getLeanSphincsMarkdown'
+import { getPeerDasData, PEERDAS_PATH } from './peerdas/getPeerDasData'
+import { getPeerDasMarkdown } from './peerdas/getPeerDasMarkdown'
 
 export function createPqaiRouter(
   manifest: Manifest,
@@ -58,6 +60,18 @@ export function createPqaiRouter(
     serveMarkdownIfPreferred(getSphincsMarkdown),
     async (req, res) => {
       const data = await getLeanSphincsData(manifest, req.originalUrl)
+      const html = await render(data, req.originalUrl)
+      res.status(200).send(html)
+    },
+  )
+
+  const getPeerDasMd = async () => getPeerDasMarkdown()
+  router.get(`${PEERDAS_PATH}.md`, serveMarkdown(getPeerDasMd))
+  router.get(
+    PEERDAS_PATH,
+    serveMarkdownIfPreferred(getPeerDasMd),
+    async (req, res) => {
+      const data = await getPeerDasData(manifest, req.originalUrl)
       const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     },

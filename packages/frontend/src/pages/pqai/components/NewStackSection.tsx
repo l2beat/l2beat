@@ -68,7 +68,7 @@ export function NewStackSection() {
           {NEW_STACK_CARDS.map((card) => (
             <div
               key={card.href}
-              className="flex flex-col justify-between gap-4 rounded-lg bg-surface-secondary p-4"
+              className="flex flex-col justify-between gap-4 rounded-lg bg-surface-secondary p-4 sm:last:odd:col-span-2"
             >
               <div>
                 <span className="block font-semibold text-(--accent) text-label-value-12 uppercase">

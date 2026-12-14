@@ -171,6 +171,15 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
     href: '/pqai/leansphincs',
     cta: 'Explore leanSPHINCS level by level',
   },
+  {
+    eyebrow: ['EIP-8479 draft', '6 levels'],
+    title: 'Post-Quantum PeerDAS',
+    role: 'Replaces KZG blob commitments with Merkle trees and LeanDA STARKs',
+    summary:
+      'Keeps PeerDAS’s 128-column sampling geometry while swapping pairing-based KZG proofs for Keccak-256 Merkle paths, dual-code STARK membership checks, and eth/76 Sparse Blobpool path omission.',
+    href: '/pqai/peerdas',
+    cta: 'Explore Post-Quantum PeerDAS level by level',
+  },
 ]
 
 export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`

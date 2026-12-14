@@ -276,6 +276,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       discordThread('pq-cl', BLOB_THREAD, '2026-11-30'),
       eip(7976),
     ],
+    explainer: {
+      label: 'Explore Post-Quantum PeerDAS level by level',
+      href: '/pqai/peerdas',
+    },
   },
 ]
 

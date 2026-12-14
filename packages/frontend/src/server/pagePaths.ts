@@ -55,6 +55,7 @@ export const STATIC_PAGE_PATHS = [
   '/pqai',
   '/pqai/frame-transactions',
   '/pqai/leansphincs',
+  '/pqai/peerdas',
   '/faq',
   '/about-us',
   RENAME_ANNOUNCEMENT_PATH,
