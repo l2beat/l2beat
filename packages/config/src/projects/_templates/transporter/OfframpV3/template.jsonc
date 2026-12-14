@@ -1,6 +1,7 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "OffRamp used to receive messages on its local chain from other chains. It stores the list and threshold of OCR signers that authorize crosschain message commitments and the transmitters that can relay those reports. Currently {{ocrCommitN}} signers are configured with F={{ocrCommitF}}, so {{ocrCommitF}}+1 signatures are required on every commit report. Committed messages are usually executed by permissioned execution transmitters. After {{permissionLessExecutionThresholdFmt}}, anyone can execute them.",
+  "retirement": { "kind": "protocol" },
   "ignoreMethods": ["getAllSourceChainConfigs", "getLatestPriceSequenceNumber"],
   "ignoreRelatives": ["ocrExecution"],
   "fields": {

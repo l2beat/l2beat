@@ -76,6 +76,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["rollupTypes", "rollupsDataV2"],
           "description": "manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager."
         }
       ]

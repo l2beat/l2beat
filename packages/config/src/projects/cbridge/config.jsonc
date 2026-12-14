@@ -20,6 +20,10 @@
       "ignoreMethods": ["countVotes", "nextProposalId", "proposals", "voters"]
     },
     "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820": {
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable liquidity pool holding user funds directly."
+      },
       "fields": {
         "pausers": {
           "handler": {

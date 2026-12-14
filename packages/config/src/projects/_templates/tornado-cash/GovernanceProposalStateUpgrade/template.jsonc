@@ -3,6 +3,7 @@
   "displayName": "GovernanceProposalStateUpgrade",
   "description": "Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.",
   "category": "gov",
+  "canActIndependently": true,
   "ignoreMethods": ["checkIfQuorumReached", "proposalCodehashes", "proposals"],
   "ignoreInWatchMode": ["TORNTreasury"],
   "fields": {

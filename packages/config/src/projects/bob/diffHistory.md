@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x1b2c79d283db91836390c2429f9d84c2e5a0684f
+Generated with discovered.json: 0x1fec814990a54bad89357908920bd5eebfdf3a37
 
-# Diff at Mon, 14 Dec 2026 17:52:44 GMT:
+# Diff at Mon, 14 Dec 2026 18:04:29 GMT:
 
 - id: b2d00c76
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,7 +9,7 @@ Generated with discovered.json: 0x1b2c79d283db91836390c2429f9d84c2e5a0684f
 
 ## Description
 
-Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+Annotate RiscZeroVerifierRouter manual verifier fields in bob/config.jsonc.
 
 ## Config/verification related changes
 
