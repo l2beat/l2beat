@@ -1,3 +1,56 @@
+Generated with discovered.json: 0x13458e38ec752840c987f60f24e64b9983f1645e
+
+# Diff at Mon, 14 Dec 2026 17:52:52 GMT:
+
+- id: 0498726c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1769601454
+- current timestamp: 1769601454
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1769601454 (main branch discovery), not current.
+
+```diff
+    contract SP1Verifier (eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v5.0.0).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SP1VerifierGateway (eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1) [succinct/SP1VerifierGateway] {
+    +++ description: This contract is the router for zk proof verification. It stores the mapping between identifiers and the address of onchain verifier contracts, routing each identifier to the corresponding verifier contract.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Rollup (eth:0xA9Bbcad27E1571AAFAD89F953c81c8A1440A0b8b) [facet/Rollup] {
+    +++ description: Core rollup contract that manages the state of the rollup and its ZK fault proof system.
+      values.$bytecodeAddresses:
++        ["eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1"]
+    }
+```
+
+```diff
+    contract Facet Multisig (eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x3240102c12469192e715ac5c07fa541b3793a835
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

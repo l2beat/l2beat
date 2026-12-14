@@ -1,3 +1,126 @@
+Generated with discovered.json: 0xc965d914fefa2592df761d3cf6ce632f365ba7fc
+
+# Diff at Mon, 14 Dec 2026 17:52:58 GMT:
+
+- id: 344ace66
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1768984413
+- current timestamp: 1768984413
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768984413 (main branch discovery), not current.
+
+```diff
+    contract L1StandardBridge (eth:0x1bBde518ad01BaABFE30020407A7630FB17B545d) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000010","eth:0x9f6F58F07863D72C47D001066C65528C27D3AE19"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x20D697b63d7747cF78C94ad9ee75C1436781E27E) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract HyprMultisig (eth:0x28fB4D0e436874F4107948E358df3C242De06788) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x2e5687010b5f62Ad0ef84370325bC91DED2724fe) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000014","eth:0x9f6F58F07863D72C47D001066C65528C27D3AE19"]
+    }
+```
+
+```diff
+    contract L2OutputOracle (eth:0x3E4F4Eb77a9c1f88c0e1F5aDCc9d3521Ce157FdD) [opstack/L2OutputOracle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. Currently only the PROPOSER address can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x28fB4D0e436874F4107948E358df3C242De06788","eth:0xeF2169180a2eda91B695eA5e5C4f4547C013840c"]
+    }
+```
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x5F67587FB3f1736a5a91C10E3EeB7cA92117177B) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1bBde518ad01BaABFE30020407A7630FB17B545d"]
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x9f6F58F07863D72C47D001066C65528C27D3AE19) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000007","eth:0xba1ac896F3b7cB273daE94bF9A6291A432e826c7"]
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xba1ac896F3b7cB273daE94bF9A6291A432e826c7) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x28fB4D0e436874F4107948E358df3C242De06788","eth:0x3E4F4Eb77a9c1f88c0e1F5aDCc9d3521Ce157FdD","eth:0xBB08cf90DEb93492b463f1Ee5DA9453e51643586"]
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0xBB08cf90DEb93492b463f1Ee5DA9453e51643586) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AddressManager (eth:0xeA078231B0ED94F816E57960423af6d028529b09) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xfa92f82907560be48af499ddda3dadabb0fb0f7f
 
 # Diff at Fri, 16 Oct 2026 09:37:47 GMT:

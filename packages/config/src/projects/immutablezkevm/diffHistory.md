@@ -1,3 +1,76 @@
+Generated with discovered.json: 0x427e7da706a8acd67634073de38cb84a75fc8422
+
+# Diff at Mon, 14 Dec 2026 17:52:59 GMT:
+
+- id: 4fba27ce
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1772614819
+- current timestamp: 1772614819
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1772614819 (main branch discovery), not current.
+
+```diff
+    contract AxelarGatewayProxyMultisig (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RootAxelarBridgeAdaptor (eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract ChildERC20 (eth:0x8804A8aA1F18f23aE8A456dD73806FdA3219FaD1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x616374696F6e2875696e74323536206e6F6e6365"]
+    }
+```
+
+```diff
+    contract Bridge (eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract OwnerMultisig (eth:0xD2C37fC6fD89563187f3679304975655e448D192) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xdb214503fccd4cd4e4778360fedf424aa102db37
 
 # Diff at Mon, 07 Dec 2026 10:10:58 GMT:

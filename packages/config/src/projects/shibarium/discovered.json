@@ -1,7 +1,7 @@
 {
   "name": "shibarium",
   "timestamp": 1782392290,
-  "configHash": "0x09fde1bf36f952e1f141a2e11ab00b23123ef3104dffe6d1de04f33f316d6e36",
+  "configHash": "0x52eafc58b8097e0917e01e2affe95e86b373ec85e36e7292517ce20b889196be",
   "entries": [
     {
       "name": "ERC1155Predicate",
@@ -19,6 +19,9 @@
       "sinceBlock": 17868398,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [
+          "eth:0x7420626520616E2061646D696e20746F20726576"
+        ],
         "$implementation": "eth:0xCbb0D2eCBEDBF2D0F0D5616dFE25bC286D8F8610",
         "$pastUpgrades": [
           [
@@ -77,6 +80,9 @@
       "sinceBlock": 17868392,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [
+          "eth:0x7420626520616E2061646D696e20746F20726576"
+        ],
         "$implementation": "eth:0x37A9b4e7c327c449858dba9F5e39CE6771cBc31b",
         "$pastUpgrades": [
           [
@@ -137,6 +143,15 @@
       "sinceBlock": 17868330,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [
+          "eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d",
+          "eth:0x20766572696679696e67436f6E74726163742C62",
+          "eth:0x616374696F6e2875696e74323536206e6F6e6365",
+          "eth:0x616374696f6E3A20494E56414C49445F5349474E",
+          "eth:0x7420626520616E2061646D696e20746F20726576",
+          "eth:0x7472696e672076657273696f6e2c616464726573",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0x1b50d902F01ad1e6358FD6116BC115E0a43Fe925",
         "$pastUpgrades": [
           [
@@ -190,6 +205,7 @@
       "sinceBlock": 17849224,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x01E988D4b8E86496a45C842E60155a9472541266",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -218,6 +234,9 @@
       "sinceTimestamp": 1691243879,
       "sinceBlock": 17849213,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x416C726561647920757365642061646472657373"
+        ],
         "$immutable": true,
         "accountStateRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "auctionPeriod": 0,
@@ -278,6 +297,7 @@
       "sinceTimestamp": 1691243927,
       "sinceBlock": 17849217,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "counter": 41916,
         "isOwner": false,
@@ -307,6 +327,7 @@
       "sinceTimestamp": 1691243843,
       "sinceBlock": 17849210,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "getApproved": [
@@ -348,6 +369,9 @@
       "sinceTimestamp": 1691243831,
       "sinceBlock": 17849209,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0C2E4Cee640d8cADcceE8d040DAD2E6dac2E8c6d"
+        ],
         "$immutable": true,
         "getAccountStateRoot": "0x76afb575e9c27e66d74045cd8a4c879dc244fb7b9657783249f62e57da12042d",
         "getStakerDetails": [
@@ -388,6 +412,7 @@
       "sinceTimestamp": 1691243915,
       "sinceBlock": 17849216,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "isOwner": false,
         "owner": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
@@ -413,6 +438,10 @@
       "sinceTimestamp": 1691243987,
       "sinceBlock": 17849222,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d",
+          "eth:0x494E56414C49445f524F4f545F544f5f4348494C"
+        ],
         "$immutable": false,
         "$implementation": "eth:0xD12B1d5f28736cE0Bfd9330F5595d3fFE6e01A97",
         "exitNft": "eth:0x7ad7f98f229c5C1EA5161bEd952c3007DBE1F307",
@@ -458,6 +487,10 @@
       "sinceBlock": 17849212,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [
+          "eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d",
+          "eth:0x1d1c985b9CD9995C88199c9bdb4819985a5b1959"
+        ],
         "$implementation": "eth:0x269C0ebb7a39995dB531Ccd61D015e431530b87A",
         "$pastUpgrades": [
           [
@@ -574,6 +607,10 @@
       "sinceBlock": 17868368,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [
+          "eth:0x7420626520616E2061646D696e20746F20726576",
+          "eth:0x756363656564416363657373436F6e74726F6c3A"
+        ],
         "$implementation": "eth:0xfffC2D781999F09A8b127f8Ef419a3EeD2EDa1dd",
         "$pastUpgrades": [
           [
@@ -622,7 +659,12 @@
       "deployerAddress": "eth:0x80Cc222EA02F4334F67e9E55E7412fed62599004",
       "sinceTimestamp": 1691243975,
       "sinceBlock": 17849221,
-      "values": { "$immutable": true, "getApproved": [], "ownerOf": [] },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "getApproved": [],
+        "ownerOf": []
+      },
       "implementationNames": {
         "eth:0x7ad7f98f229c5C1EA5161bEd952c3007DBE1F307": "ExitNFT"
       },
@@ -648,6 +690,9 @@
       "sinceTimestamp": 1691243951,
       "sinceBlock": 17849219,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x732073686f756c64206368616e67654f6e6C7920"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x79a674D373551e6CfD22b2ed65cc1Ac09250F430",
         "childChain": "eth:0x32262DDD01fFF9bb367586317A5e40Dbe2bCcbe2",
@@ -683,6 +728,9 @@
       "sinceTimestamp": 1691243891,
       "sinceBlock": 17849214,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0c8bccCAcc48141bDdd95c881C995C5d5a5c9959"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "heimdallId": "0x2d1b61c7cbff527a84da0d1da4e5ba94d46c39894530664ecfb67e21036736f1",
@@ -716,6 +764,7 @@
       "sinceBlock": 17868382,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xe0f4555Fcffb181B1D7566d89200105226F29580",
         "$pastUpgrades": [
           [
@@ -773,7 +822,12 @@
       "deployerAddress": "eth:0x80Cc222EA02F4334F67e9E55E7412fed62599004",
       "sinceTimestamp": 1732926851,
       "sinceBlock": 21296948,
-      "values": { "$immutable": true, "CHAINID": 109, "networkId": "0x6d" },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "CHAINID": 109,
+        "networkId": "0x6d"
+      },
       "implementationNames": {
         "eth:0x9df56e63CD340F0f3D811dd2aAAEEa42ec27D5a3": "ERC721PredicateBurnOnly"
       }
@@ -804,6 +858,7 @@
       "sinceBlock": 17868403,
       "values": {
         "$admin": "eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x3f3bF9Ce73CE5a152561f4BF0306de3E3526f8FA",
         "$pastUpgrades": [
           [
@@ -860,6 +915,7 @@
       "sinceTimestamp": 1691242715,
       "sinceBlock": 17849117,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x3ca9770a30c61e6cF0a4bDD66A26Cee61AE51e65",
         "implementation": "eth:0x3ca9770a30c61e6cF0a4bDD66A26Cee61AE51e65",
@@ -895,6 +951,9 @@
       "sinceBlock": 17849204,
       "values": {
         "_nextHeaderBlock": 348710000,
+        "$bytecodeAddresses": [
+          "eth:0x125B9D985B1a5908189BDc8818DA185A5B881A59"
+        ],
         "$immutable": false,
         "$implementation": "eth:0xb3bfb2aE369a0e9D9735ac679e4A14eD81E837fA",
         "CHAINID": 109,
@@ -936,7 +995,12 @@
       "deployerAddress": "eth:0x80Cc222EA02F4334F67e9E55E7412fed62599004",
       "sinceTimestamp": 1732926839,
       "sinceBlock": 21296947,
-      "values": { "$immutable": true, "CHAINID": 109, "networkId": "0x6d" },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "CHAINID": 109,
+        "networkId": "0x6d"
+      },
       "implementationNames": {
         "eth:0xdaF14950155DF895E9D0fd2521D05477d26F462c": "ERC20PredicateBurnOnly"
       }
@@ -971,6 +1035,7 @@
       "sinceTimestamp": 1691243735,
       "sinceBlock": 17849201,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "erc20Predicate": "eth:0xdaF14950155DF895E9D0fd2521D05477d26F462c",
         "erc721Predicate": "eth:0x9df56e63CD340F0f3D811dd2aAAEEa42ec27D5a3",
@@ -1840,7 +1905,7 @@
     "polygonposbridge/ExitNFT": "0x60ea045776cab9e4486806a9ce5a117ed68399ec7dc959eadd4b46a91b5531a1",
     "polygonposbridge/Governance": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "polygonposbridge/predicate": "0x15319e6e8947d37c32a6ecf4e3356cfe7300b2e28d7a48036dabb989f6d98ca7",
-    "polygonposbridge/Registry": "0x153babaec9d06d0263f00b77d5d0270b5b20922d4895e1889e72f6100fea5a28",
+    "polygonposbridge/Registry": "0xb5df785fdc1fc0c3162ea5a9b033f438641bce0565e55d3e95b6cb94b408a3c0",
     "polygonposbridge/RootChain": "0xab76db8d5d7d0f47b2c3e57017bf4ec89eed1681bbe979c63bee501fc0b3f246",
     "polygonposbridge/RootChainManager": "0x7ebdb8fa9e21e27fba1fd4947b8902dc7d0f764f88295212ce03bb974e41e9ad",
     "polygonposbridge/SlashingManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
@@ -1853,7 +1918,7 @@
     "shibarium/WithdrawManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25394788 },
-  "permissionsConfigHash": "0x3bcf9eec96f9e06453d64ef7a8566dae2e133b4ae38cc69dc4b1ae2f47e158ca",
+  "permissionsConfigHash": "0xedbef922e320b7e8fa6e8994a0891169385a51e1db9384fb3f854e37a7f5c262",
   "permissions": {
     "eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82": {
       "receivedPermissions": [
@@ -2001,6 +2066,15 @@
           "role": ".owner"
         },
         {
+          "permission": "interact",
+          "from": "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).",
+          "role": ".governance",
+          "via": [
+            { "address": "eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06" }
+          ]
+        },
+        {
           "permission": "upgrade",
           "from": "eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8",
           "role": "admin"
@@ -2071,6 +2145,12 @@
           "permission": "interact",
           "from": "eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064",
           "description": "can manage the validator blacklist and change other critical settings related to staking.",
+          "role": ".governance"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).",
           "role": ".governance"
         }
       ]

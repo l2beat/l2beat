@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xd41afe40693d861e7144106acd80ce852f22edd2
+
+# Diff at Mon, 14 Dec 2026 17:52:54 GMT:
+
+- id: 586386ad
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1736518679
+- current timestamp: 1736518679
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1736518679 (main branch discovery), not current.
+
+```diff
+    contract Fuel (eth:0x6880f6Fd960D1581C2730a451A22EED1081cfD72) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x19cacd7c1c92e1822ad20612b0e3971f78c8c051
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

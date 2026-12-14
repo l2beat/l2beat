@@ -1,3 +1,346 @@
+Generated with discovered.json: 0xa3d7aa2fb4cbb6f13e0a2284adffd51ec3775901
+
+# Diff at Mon, 14 Dec 2026 17:52:50 GMT:
+
+- id: 2b45cc35
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1733483111
+- current timestamp: 1733483111
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1733483111 (main branch discovery), not current.
+
+```diff
+    contract MerkleDistributor (eth:0x01d3348601968aB85b4bb028979006eac235a588) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","eth:0x756363656564416363657373436F6e74726F6c3A","eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x04D4E67F8B6c67D63219Cd088bC45E8e89fE6D73) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2063757272656e746c7920737570706f72746564","eth:0x667920736563757269747920726571756972656d","eth:0x6974696F6E20646f6573206e6f74206d61746368","eth:0x74206265206174206D6F73742031364F7574206F","eth:0x74206265206174206d6f73742031302E4d656D6F","eth:0x746F705f7074722E636c61696d6564436f6d706f"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x0c6dEc0B366b1bb4C14597cf1Da8b4af2E7799b5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract MerkleStatementContract (eth:0x0d62bac5c346c78DC1b27107CAbC5F4DE057a830) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ClaimsProxy (eth:0x0fd829C3365A225FB9226e75c97c3A114bD3199e) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x01d3348601968aB85b4bb028979006eac235a588","eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941","eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC","eth:0xb9431E19B29B952d9358025f680077C3Fd37292f"]
+    }
+```
+
+```diff
+    contract PedersenHashPointsYColumn (eth:0x0fED12bD8B1B11c629001c436b90bcd99F4Fec92) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract CairoBootloaderProgram (eth:0x1dd8945200f5a09D6Fe0ed68494c2ac41cd02E2D) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x1F5459AA7857291112A8172ae1328248948d9d13) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TreasuryProxyAdmin (eth:0x40D6992cbd03E0DC1c2DE9606D29Cb245E737a5d) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract WrappedEthereumDydxToken (eth:0x46b2DeAe6eFf3011008EA27EA36b7c27255ddFA9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x20616C6c6f77616E636545524332303a20747261","eth:0x24a72b20a624a22FA12627A1a5AFa72aa6A122A9","eth:0x75636365656445524332303a2064656372656173","eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x4922f8750DFd040954b44F23980160342e308863) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2063757272656e746c7920737570706f72746564","eth:0x667920736563757269747920726571756972656d","eth:0x6974696F6E20646f6573206e6f74206d61746368","eth:0x74206265206174206D6F73742031364F7574206F","eth:0x74206265206174206d6f73742031302E4d656D6F","eth:0x746F705f7074722E636c61696d6564436f6d706f"]
+    }
+```
+
+```diff
+    contract EcdsaPointsXColumn (eth:0x52c4bb16FbA75f6EBD672568267BC334255Fb3c5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract LiquidityStaking (eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x20616c7265616479206265656e20696E69746961","eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","eth:0x65706f6368206163746976652062616c616E6365","eth:0x756363656564416363657373436F6e74726F6c3A","eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]
+    }
+```
+
+```diff
+    contract PerpetualEscapeVerifier (eth:0x626211C1e9BC633f4D342Af99f4E8bc93f11F3DD) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x3737b232a4b23C103737BA1034B7103a3932b297"]
+    }
+```
+
+```diff
+    contract TreasuryBridge (eth:0x639192D54431F8c816368D3FB4107Bc168d0E871) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x46b2DeAe6eFf3011008EA27EA36b7c27255ddFA9","eth:0x7563636565645361666545524332303A20617070","eth:0xb9431E19B29B952d9358025f680077C3Fd37292f"]
+    }
+```
+
+```diff
+    contract ShortTimelockExecutor (eth:0x64c7d40c07EFAbec2AafdC243bF59eaF2195c6dc) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4e4f545f454E4F5547485F4d53475f56414c5545"]
+    }
+```
+
+```diff
+    contract SafetyModule (eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x20616C6c6f77616E6365536166654D6174683a20","eth:0x20616c7265616479206265656e20696E69746961","eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","eth:0x65706f6368206163746976652062616c616E6365","eth:0x756363656564416363657373436F6e74726F6c3A","eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5"]
+    }
+```
+
+```diff
+    contract SafetyModuleProxyAdmin (eth:0x6aaD0BCfbD91963Cf2c8FB042091fd411FB05b3C) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MerkleDistributorProxyAdmin (eth:0x6C5cd3aD7A16Ae207D221908E6b997d9B0DcD7b0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DydxGovernor (eth:0x7E9B1672616FF6D6629Ef2879419aaE79A9018D2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x13d3931657d0915193d49157d1561150d5551151"]
+    }
+```
+
+```diff
+    contract GpsStatementVerifier (eth:0x894c4a12548FB18EaA48cF34f9Cd874Fc08b7FC3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x28627974657333322C627974657333325B5d2949","eth:0x7365642E496e76616c69642076616C7565206F66","eth:0x746f7020706F696e7465722073686f756C642062","eth:0x74727563747572652E5468652073756d206F6620","eth:0x74727563747572652e52616E67652D636865636B"]
+    }
+```
+
+```diff
+    contract Committee (eth:0x8A8E80e0762243f0df39f2847808B7F6D62e2bb1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DydxToken (eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x24a72b20a624a22FA12627A1a5AFa72aa6A122A9","eth:0x45524332303a207472616E7366657220616d6F75","eth:0x656420616C6C6F77616E63652062656c6F77207A"]
+    }
+```
+
+```diff
+    contract ChainlinkAdapter (eth:0x99B0599952a4FD2d1A1561Fa4C010827EaD30354) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x01d3348601968aB85b4bb028979006eac235a588","eth:0x240BaE5A27233Fd3aC5440B5a598467725F7D1cd","eth:0x514910771AF9Ca656af840dff83E8264EcF986CA","eth:0xD26d233b5e444117d93CdbC676357b9C7Ff55906"]
+    }
+```
+
+```diff
+    contract PedersenHashPointsXColumn (eth:0x9Bcf13C6b68450B427bfa86698D61901A8a3456D) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PriorityExecutor (eth:0xa306989BA6BcacdECCf3C0614FfF2B8C668e3CaE) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4e4f545f454E4F5547485F4d53475f56414c5545"]
+    }
+```
+
+```diff
+    contract LiquidityStakingProxyAdmin (eth:0xAc5D8bCD13da463bea96c75f9085c4e40037F790) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TreasuryVester (eth:0xb9431E19B29B952d9358025f680077C3Fd37292f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GovernanceStrategyV2 (eth:0xc2f5F3505910Da80F0592a3Cc023881C50b16505) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x46b2DeAe6eFf3011008EA27EA36b7c27255ddFA9","eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC","eth:0x92D6C1e31e14520e676a687F0a93788B716BEff5"]
+    }
+```
+
+```diff
+    contract EcdsaPointsYColumn (eth:0xD14fd39630Ec941C3bA6C791E3af9E0027013A15) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x149154555154D517D512535157d1561412549151","eth:0x14D654D5115357d054d4d15517d393d517D4d155","eth:0x14D654D5115357d512535157d3D5551110551151","eth:0x206E6F7420636f6e7461696E20616c6c20726571","eth:0x24b63632B3B0b6102130B630b731b2902234b333","eth:0x2970726f6772616D4F757470757420696E76616C","eth:0x2aA729AAA82827A92a22a22fa32AA721aa24A7a7","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x697A6520286d6F64732F666F726365642F636f6E","eth:0x736574436f6e6669672945787069726174696F6e"]
+    }
+```
+
+```diff
+    contract MerklePauserExecutor (eth:0xd98e7A71BacB6F11438A8271dDB2EFd7f9361F52) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4e4f545f454E4F5547485F4d53475f56414c5545"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0xeCa5Da0287D407a23f7c0a13a9AAD87c7fBC10A3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2063757272656e746c7920737570706f72746564","eth:0x667920736563757269747920726571756972656d","eth:0x6974696F6E20646f6573206e6f74206d61746368","eth:0x74206265206174206D6F73742031364F7574206F","eth:0x74206265206174206d6f73742031302E4d656D6F","eth:0x746F705f7074722E636c61696d6564436f6d706f"]
+    }
+```
+
+```diff
+    contract LongTimelockExecutor (eth:0xEcaE9BF44A21d00E2350a42127A377Bf5856d84B) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4e4f545f454E4F5547485F4d53475f56414c5545"]
+    }
+```
+
+```diff
+    contract MemoryPageFactRegistry (eth:0xEfbCcE4659db72eC6897F46783303708cf9ACef8) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapter (eth:0xF23754231BC4cE8C8E92C3bADfB37d922d46053C) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x894c4a12548FB18EaA48cF34f9Cd874Fc08b7FC3. Stores the Cairo programHash (`3022993219738828102988654230098311570191704199468817569337520096526584973032`), which can be changed until the adapter is finalized.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FriStatementContract (eth:0xf6b83CcaDeee478FC372AF6ca7069b14FBc5E1B1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkExRemoverGovernorV2 (eth:0xFCAac0F14deA11eDe11Afcb875f29130e1ad5ec0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8"]
+    }
+```
+
 Generated with discovered.json: 0x990568fa4bfd5c7fdef707f9588025d866294e36
 
 # Diff at Fri, 12 Jun 2026 12:07:46 GMT:

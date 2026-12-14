@@ -17,6 +17,7 @@
       "sinceTimestamp": 1770652451,
       "sinceBlock": 24420233,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "gateways": [

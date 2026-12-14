@@ -23,6 +23,14 @@
       "sinceTimestamp": 1619631231,
       "sinceBlock": 12330310,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "eth:0x64732d6D6174682d6164642d6F766572666c6f77",
+          "eth:0x64732d6D6174682d6d756C2d6f766572666c6f77",
+          "eth:0x737901bea3eeb88459df9ef1BE8fF3Ae1B42A2ba",
+          "eth:0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "convertConstant": 3155360,
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
@@ -56,7 +64,12 @@
       "deployerAddress": "eth:0x36bB84D28Bb2d9772158cc9A09feaa5472Ebfd32",
       "sinceTimestamp": 1707995675,
       "sinceBlock": 19232962,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xF3761B450571a49Fa8e2aF6e37e1Eb3516209d56"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x48Cb7BA00D087541dC8E2B3738f80fDd1FEe8Ce8": "TurboVerifier"
       }
@@ -90,6 +103,7 @@
       "sinceTimestamp": 1614799636,
       "sinceBlock": 11967192,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "dataRoot": "0x147e58409694d7d1dfcc8b727753e682bbb6aabdb7f3f22ae464d5de1bd34405",
         "dataSize": 938028,
@@ -189,12 +203,14 @@
       "sinceTimestamp": 1610552620,
       "sinceBlock": 11647532,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
           "eth:0x1D93fE338A035f297819EA867275661a4f5B4fdD",
           "eth:0x7fb9f93Cc6614dDd76c893EC8b5310674aC3Fc5f"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xf37d5181cb1c7c67c7e79d1dd66f78e41f525d498f652270e8f68c486406872b",
         "getChainId": 1,

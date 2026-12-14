@@ -1,3 +1,258 @@
+Generated with discovered.json: 0xc46a1844726544c357899bf8a2aa0da3766a8074
+
+# Diff at Mon, 14 Dec 2026 17:52:51 GMT:
+
+- id: 4e723a1a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1744201739
+- current timestamp: 1744201739
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1744201739 (main branch discovery), not current.
+
+```diff
+    contract StakingManager (eth:0x1e6d08769be5Dc83d38C64C5776305Ad6F01c227) [N/A] {
+    +++ description: Manages strategies to be used with funds forwarded from the EdgelessDeposit contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x121892C0620E349723dfd3E1535cD668CD414dfD","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract OneStepProofEntry (eth:0x1F58949AB4C6A65C4055f45fdF9297C5F216CD95) [orbitstack/OneStepProofEntry] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0x251E34E4644D06b319AD39c602b857E47cCa13C3) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        ["eth:0x096B48EBeA0a49e9E8Cbeaea49E9c8ebe9082a69","eth:0x4241445f534551494e424F585f4d455353414745","eth:0x57524F4e475f434f5448524541445f454D505459"]
+    }
+```
+
+```diff
+    contract ValidatorUtils (eth:0x2b0E04Dc90e3fA58165CB41E2834B44A56E766aF) [orbitstack/ValidatorUtils] {
+    +++ description: This contract implements view only utilities for validators.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OrbitProxyAdmin (eth:0x48E84C45fE99859B1D72FA56Ce5D3c76FF2F7006) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EdgelessMultisig (eth:0x4dE424B0BDe70504Ad7b3c644EaAd052F4D993b4) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Outbox (eth:0x5e8749760c5051fF80b73319cCf4d05ef9959563) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x19431dc37098877486532250FB3158140717C00C"]
+    }
+```
+
+```diff
+    contract OneStepProverMemory (eth:0x6119D59799E83329847de25Dc787A0D9ab4c0323) [orbitstack/OneStepProverMemory] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ERC20Gateway (eth:0x6a1B2ea25c3099CAFcbd4E60a3Ae251E52B69e78) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Bridge (eth:0x6B595398152999bBc759D5D8ed8169793F915488) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x75Ef99D9D2c166579fEB09c9015CC99e0Ca44a10"]
+    }
+```
+
+```diff
+    contract EdgelessDeposit (eth:0x7E0bc314535f430122caFEF18eAbd508d62934bf) [N/A] {
+    +++ description: Receives deposits and issues ewETH tokens. Funds are forwarded to the StakingManger contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xE4E2BBaCAb9bE9258D7cf3eF9D993cfA81a55356"]
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x890025891508a463A636f81D2f532a97210240de) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.$bytecodeAddresses:
++        ["eth:0x0Aa9c8aB0A08a86A88A88be9c9E888ABe9082A69","eth:0x10D210525397D25117D393d517d0d2105391D151","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x24A72B20a624A22Fa2A9A1A927abAFa7ABA722A9","eth:0x24A72b20A624A22fa2A9a1A927ABAFa0a226A4A7","eth:0x4944f77757AE7050A7EF843FacA82FC449aB5901","eth:0xA798E033b1B3976d77a4A6aeDC496873a7264156"]
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0x893057442A952E3254CA53d007AD6BBB502f557e) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x92726c81BbECbC9b871304B290b412EC78cF842b"]
+    }
+```
+
+```diff
+    contract CustomGateway (eth:0x99790790B030CF116efed1c7577e2262072EfCc9) [orbitstack/CustomGateway] {
+    +++ description: Escrows deposited assets for the canonical bridge that are externally governed or need custom token contracts with e.g. minting rights or upgradeability.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StrategiesProxyAdmin (eth:0xa5f13fbc57f14Bf322C900Cae0F67b4819364281) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OneStepProver0 (eth:0xaac292Cb9a205A140003775529181787fdbc4DC6) [orbitstack/OneStepProver0] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract GatewayRouter (eth:0xb47D14b4282DF795E036e9Ea43E54C31FCB0eCAC) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x27A7262caFa7AAAA2127aaa7222fA927aaAa22a9"]
+    }
+```
+
+```diff
+    contract RenzoStrategy (eth:0xBCc1Ceb75De4BBb75918627E7CB301DF9Ccc8aF9) [N/A] {
+    +++ description: Deposits funds into the Renzo protocol.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x74a09653A083691711cF8215a6ab074BB4e99ef5","eth:0xbf5495Efe5DB9ce00f80364C8B423567e58d2110","eth:0xfF03657dCe3c3EAE996Bf82fD41572D47D049747"]
+    }
+```
+
+```diff
+    contract EthStrategy (eth:0xbD95aa0f68B95e6C01d02F1a36D8fde29C6C8e7b) [N/A] {
+    +++ description: Deposits funds into the Lido protocol.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1","eth:0xaD69577988FD1fF2F265C0B46E45fbC722F4Cf4c","eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"]
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0xc213d433802ea473e23623476b26FB12e9B4eFe6) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract WrappedToken (eth:0xcD0aa40948c662dEDd9F157085fd6369A255F2f7) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x7E0bc314535f430122caFEF18eAbd508d62934bf"]
+    }
+```
+
+```diff
+    contract OneStepProverMath (eth:0xE6068c35d4FB1899b9419cE3e7B66D318C652847) [orbitstack/OneStepProverMath] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Inbox (eth:0xf51551afD112a50Fc5EDa0454111078fE6E6096E) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0xd29ED48868E393248645680ee4432999812eb30e"]
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0xFa213CdA43f879FfaF17170B6E3b3AbE9900cAB1) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x302275067251F5FcdB9359Bda735fD8f7A4A54c0"]
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xFfbf2b49524e09B1F1fBcA707B830e79c68c2086) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x115615149057D1d054D7D393d517D55253950D8d","eth:0x6607189DAA612804Bf9C992e19fba5D7E0740cED","eth:0x87Ca4B22A63c546eB998c26Ebec0aFE2821FC03C","eth:0x94F4a19a13C7B92b5bB71033245305946eF78452"]
+    }
+```
+
 Generated with discovered.json: 0x95c8ff532805727ae4961cb29720d2108b478946
 
 # Diff at Fri, 16 Oct 2026 09:37:46 GMT:

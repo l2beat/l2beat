@@ -1,3 +1,258 @@
+Generated with discovered.json: 0x8c31b62fb663a4c5ea7452d5b9b29f78373db17c
+
+# Diff at Mon, 14 Dec 2026 17:53:20 GMT:
+
+- id: d66ca355
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1792144225
+- current timestamp: 1792144225
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1792144225 (main branch discovery), not current.
+
+```diff
+    contract Starkware Multisig 2 (eth:0x015277f49d5dD035A5F3Ce34aD5eBfDBaCA0C6Ec) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LORDSBridge (eth:0x023A2aAc5d0fa69E3243994672822BA43E34E5C9) [starknet/LordsL1Bridge] {
+    +++ description: Custom (and immutable) entry point contract and escrow for users depositing LORDS to via StarkGate to the L2.
+      values.$bytecodeAddresses:
++        ["eth:0x125b9d985b1A5908130C881c9958Da5C1A595B9d","eth:0x686f2404e77Ab0d9070a46cdfb0B7feCDD2318b0","eth:0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4"]
+    }
+```
+
+```diff
+    contract DAIBridge (eth:0x0437465dfb5B79726e35F08559B0cBea55bb585C) [maker/L1Escrow] {
+    +++ description: Simple escrow that accepts tokens and allows to configure permissioned addresses that can access the tokens.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkgateManager (eth:0x0c5aE94f8939182F2D06097025324D1E537d5B60) [starknet/StarkgateManager] {
+    +++ description: Acts as a central contract to manage StarkGate bridge escrows (add new ones, deactivate existing, change configs) when given the Manager role from the respective escrows.
+      values.$bytecodeAddresses:
++        ["eth:0x18E9dBD860CdaeDEb6B300D2eaD78C620E94B02D","eth:0x43414E4e4F545f4445504c4f595f425249444745","eth:0x554E45585045435445445F494E49545F44415441","eth:0x64608BDF1867110f622391196989bF4cE37BBb33"]
+    }
+```
+
+```diff
+    contract StarkgateRegistry (eth:0x1268cc171c54F2000402DfF20E93E60DF4c96812) [starknet/StarkgateRegistry] {
+    +++ description: A simple registry that maps tokens to their StarkGate escrows. It also keeps a list of tokens that are blocked from being added to StarkGate.
+      values.$bytecodeAddresses:
++        ["eth:0x18e9DBD860cdAEDEB6B3535441524B474154455f","eth:0x39C3b4e670ACa8BC668e5A79680973e57a4C8CEC","eth:0x554E45585045435445445F494E49545F44415441"]
+    }
+```
+
+```diff
+    contract Starkware Security Council (eth:0x15e8c684FD095d4796A0c0CF678554F4c1C7C361) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract WBTCBridge (eth:0x283751A21eafBFcD52297820D27C1f1963D9b5b4) [starknet/StarknetMultiBridge_haltable] {
+    +++ description: Haltable version of the Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually. Deposits for a particular token can be halted by app governor, halt must be finalized in the second transaction that also sweeps all funds into a clrearing address. There is no logic to resume bridging after the halt.
+      values.$bytecodeAddresses:
++        ["eth:0x0555E30da8f98308EdB960aa94C0Db47230d2B9c","eth:0x13505617d09053105390d157D15610d151511151","eth:0x1513d2D15397D210531517d0D3D3541311551151","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0xE0D1fab527A85D955d4c05323250367E61bA3f18"]
+    }
+```
+
+```diff
+    contract FXSBridge (eth:0x66ba83ba3D3AD296424a2258145d9910E9E40B7C) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract Starkware Multisig 4 (eth:0x77Dd0cf03e1cCbDC750c9E5FDc34b8A3671f88c5) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Starkware Multisig 1 (eth:0x83C0A700114101D1283D1405E2c8f21D3F03e988) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LBTCBridge (eth:0x96C8AE2AC9A5cd5fC354e375dB4d0ca75fc0685e) [starknet/StarknetMultiBridge] {
+    +++ description: Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0xf39d314C5aD7DC88958116dfA7d5ac095d563Aff"]
+    }
+```
+
+```diff
+    contract L1DaiGateway (eth:0x9F96fE0633eE838D0298E8b8980E6716bE81388d) [starknet/L1EscrowDAI] {
+    +++ description: Gateway contract that is the user entrypoint to deposit DAI to a custom escrow to bridge via StarkGate.
+      values.$bytecodeAddresses:
++        ["eth:0x0437465dfb5B79726e35F08559B0cBea55bb585C","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4"]
+    }
+```
+
+```diff
+    contract SolvBTCBridge (eth:0xA86b9b9c58d4f786F8ea89356c9c9Dde9432Ab10) [starknet/StarknetMultiBridge_haltable] {
+    +++ description: Haltable version of the Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually. Deposits for a particular token can be halted by app governor, halt must be finalized in the second transaction that also sweeps all funds into a clrearing address. There is no logic to resume bridging after the halt.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x1513d2D15397D210531517d0D3D3541311551151","eth:0x205Fef0daB48D83CbA6888C5F050FeE36C4762B7","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0xd6FD2d2B18207a3b1A3d45C1ccA8c5624Ca82041"]
+    }
+```
+
+```diff
+    contract ETHBridge (eth:0xae0Ee0A63A2cE6BaeEFFE56e7714FB4EFE48D419) [starknet/StarknetEthBridge] {
+    +++ description: Standard Starkware canonical bridge escrow for ETH. Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x95ff25A59Dc9c5A41cF0709dc916041E5dC7fd95"]
+    }
+```
+
+```diff
+    contract USDTBridge (eth:0xbb3400F107804DFB482565FF1Ec8D8aE66747605) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract wstETHBridge (eth:0xBf67F59D2988A46FBFF7ed79A621778a3Cd3985B) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract Starknet (eth:0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      values.$bytecodeAddresses:
++        ["eth:0x1393D7D35154d4d051d157D513d7D0D05390D153","eth:0x13D55517D3D197d093d5539117d410565313D051","eth:0x2618AFA6a9A3AFA322a2AFA122a627AbAfA6A4a7","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x554E45585045435445445F494E49545F44415441","eth:0x73352C6228Ec1DCf737973Db9822bB8e8a465c99"]
+    }
+```
+
+```diff
+    contract DelayedExecutor (eth:0xCA112018fEB729458b628AadC8f996f9deCbCa0c) [starknet/DelayedExecutor] {
+    +++ description: A simple Timelock contract with an immutable delay of 8d. The owner (eth:0x83C0A700114101D1283D1405E2c8f21D3F03e988) can queue transactions.
+      values.$bytecodeAddresses:
++        ["eth:0x2727aA2fA222a9A4A3a720aa22A22fa7aBa722a9"]
+    }
+```
+
+```diff
+    contract STRKBridge (eth:0xcE5485Cfb26914C5dcE00B9BAF0580364daFC7a4) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract rETHBridge (eth:0xcf58536D6Fab5E59B654228a5a4ed89b13A876C2) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xd6FD2d2B18207a3b1A3d45C1ccA8c5624Ca82041) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract sfrxETHBridge (eth:0xd8E8531fdD446DF5298819d3Bc9189a5D8948Ee8) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract FRAXBridge (eth:0xDc687e1E0B85CB589b2da3C47c933De9Db3d1ebb) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract LUSDBridge (eth:0xF3F62F23dF9C1D2C7C63D9ea6B90E8d24c7E3DF5) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract MultiBridge (eth:0xF5b6Ee2CAEb6769659f6C091D209DfdCaF3F69Eb) [starknet/StarknetMultiBridge] {
+    +++ description: Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0xf39d314C5aD7DC88958116dfA7d5ac095d563Aff"]
+    }
+```
+
+```diff
+    contract USDCBridge (eth:0xF6080D9fbEEbcd44D89aFfBFd42F098cbFf92816) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
+```diff
+    contract Starkware SCMinority Multisig (eth:0xF6b0B3e8f57396CecFD788D60499DB49Ee6AbC6B) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract UNIBridge (eth:0xf76e6bF9e2df09D0f854F045A3B724074dA1236B) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
+    }
+```
+
 Generated with discovered.json: 0x5b5477b71e951dc57329c422299fb1e53cb79a85
 
 # Diff at Mon, 07 Dec 2026 10:12:06 GMT:

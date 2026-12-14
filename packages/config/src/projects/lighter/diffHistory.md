@@ -1,3 +1,112 @@
+Generated with discovered.json: 0x4004c09ad006249135df2b42c061942f5822e9a6
+
+# Diff at Mon, 14 Dec 2026 17:53:03 GMT:
+
+- id: d568aa1f
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796982478
+- current timestamp: 1796982478
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796982478 (main branch discovery), not current.
+
+```diff
+    contract L1CoreMessaging (eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) [lighter/L1CoreMessaging] {
+    +++ description: Entry point for all non-deposit L1 priority requests: users force withdrawals, orders, order cancellations, pool share burns and API key changes through it, and the network governor registers and updates assets, markets and the system config. Requests are validated here and appended to the priority queue of eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7, which accepts them only from this contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x15c3FEA3F0A18BfC308F5c9cE7996E44062aD1Bb"]
+    }
+```
+
+```diff
+    contract Lighter (eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7) [lighter/ZkLighterWithCoreMessaging] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, keeps the priority queue (deposits are submitted here, all other L1 requests only through eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) and controls desert mode (escape hatch). Logic is split between two contracts because of code-size limits, many operations are delegated to AdditionalZKLighter.
+      values.$bytecodeAddresses:
++        ["eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A","eth:0xb3fffca23d4444eE73349825ACD84f7b5020e387"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x3dD7c834EAa70c98e1C224808a3c62163b344daE) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract DesertVerifier (eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C) [N/A] {
+    +++ description: Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).
+      values.$bytecodeAddresses:
++        ["eth:0xeDa753299d7d483339D80809a1d80553BDa402ff"]
+    }
+```
+
+```diff
+    contract Lighter Multisig (eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.$bytecodeAddresses:
++        ["eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7","eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045"]
+    }
+```
+
+```diff
+    contract Lighter Multisig 2 (eth:0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Safe (eth:0x9ccE444F8c60BD570986cd7D0ED7aEc29f127310) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Governance (eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1) [lighter/GovernancePausable] {
+    +++ description: Manages the list of validators, the network governor and the emergency pause guardians.
+      values.$bytecodeAddresses:
++        ["eth:0x357353649F8782549d0FD6474DF101bC5A5eDB80"]
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      values.$bytecodeAddresses:
++        ["eth:0xeDa753299d7d483339D80809a1d80553BDa402ff"]
+    }
+```
+
 Generated with discovered.json: 0x8af57a2d8f464bd0d1b217aced7cbaedcc720827
 
 # Diff at Fri, 11 Dec 2026 11:32:49 GMT:

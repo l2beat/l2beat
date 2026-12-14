@@ -3,6 +3,15 @@
   "displayName": "CRISPProgram",
   "category": "core",
   "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "In-flight CRISP voting rounds complete before new rounds use a replacement registered E3 program."
+  },
+  "dependencies": {
+    "ballotVerifier": "fixed",
+    "onchainBallotVerifier": "fixed",
+    "constructorArgs": false
+  },
   "ignoreMethods": [
     "ballotDigest",
     "censusModeOf",
@@ -25,6 +34,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["openVmVerifier"],
           "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
         }
       ]

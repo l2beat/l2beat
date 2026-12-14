@@ -1,3 +1,90 @@
+Generated with discovered.json: 0x52c3a511bf378d48c36f9af0af324f942b5274dd
+
+# Diff at Mon, 14 Dec 2026 17:52:51 GMT:
+
+- id: d03df2fe
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1786964851
+- current timestamp: 1786964851
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786964851 (main branch discovery), not current.
+
+```diff
+    contract AggregationRouterV5 (eth:0x1111111254EEB25477B68fb85Ed929f73A960582) [edgex/1InchAggregationRouterV5] {
+    +++ description: 1inch DEX aggregator supporting RFQ fills, limit-order fills and direct DEX swaps.
+      values.$bytecodeAddresses:
++        ["eth:0x1111111254EEB25477B68fb85Ed929f73A960582","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"]
+    }
+```
+
+```diff
+    contract FinalizableCommittee (eth:0x23bf3dcc14680162b7f5355aAbb56D31823c946e) [edgex/FinalizableDACommittee] {
+    +++ description: DAC with admin funtions to manage members. Admins are not discoverable and thus not shown here.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapter (eth:0x4abBc1826389aC0FEaA49E70c30a041b665e8562) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`2530337539466159944237001094809327283009177793361359619481044346150483328860`), which can be changed until the adapter is finalized.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Safe (eth:0x57814cC6e075f517781cB7c3B42897B3Bb2C54d8) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Safe (eth:0x5E89f8d81C74E311458277EA1Be3d3247c7cd7D1) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PerpetualEscapeVerifier (eth:0xaadFdB9CAc145c65f2284fBe24600d07fb37F7BD) [edgex/PerpetualEscapeVerifier] {
+    +++ description: Special verifier for the escape() function.
+      values.$bytecodeAddresses:
++        ["eth:0x3737b232a4b23C103737BA1034B7103a3932b297"]
+    }
+```
+
+```diff
+    contract EdgeXDepositor (eth:0xC0a1a1e4AF873E9A37a0caC37F3aB81152432Cc5) [edgex/MultiSigPoolV5] {
+    +++ description: A deposit wrapper that allows users to deposit arbitrary tokens to EdgeX. Tokens are swapped to USDT via 1inch and deposited to edgeX. This deposit wrapper also has fast withdrawal support using liquidity providers, but it seems deprecated in practice. Standard direct deposits and withdrawals of USDT at the StarkPerpetual contract are fully supported.
+      values.$bytecodeAddresses:
++        ["eth:0x1111111254EEB25477B68fb85Ed929f73A960582","eth:0x199858Dd08185B1C9958591E481A5CD5985b1A59","eth:0xBE9a129909EbCb954bC065536D2bfAfBd170d27A","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7","eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD"]
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD) [N/A] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d113d154d39517D1561254D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x149154555154D517D512535157d1561412549151","eth:0x14D654D5115357d054d4d15517d393d517D4d155","eth:0x14D654D5115357d512535157d3D5551110551151","eth:0x206E6F7420636f6e7461696E20616c6c20726571","eth:0x24b63632B3B0b6102130B630b731b2902234b333","eth:0x2970726f6772616D4F757470757420696E76616C","eth:0x2aA729AAA82827A92a22a22fa32AA721aa24A7a7","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x697A6520286d6F64732F666F726365642F636f6E","eth:0x6d736748617368206f7574206F662072616E6765","eth:0x736574436f6e66696729554E535550504f525445","eth:0x8C43C9bec15d82D153C52518030e0a9590ABD35d","eth:0xDc03DEd392112b3e38Bac2e05d72564dCd8B8fA1","eth:0xa5163FF20B67D39E25C520135B0d3Aa8a23989eC"]
+    }
+```
+
 Generated with discovered.json: 0xae8c8528e07376728de67fd3c361425648d5ac60
 
 # Diff at Mon, 07 Sep 2026 08:37:45 GMT:

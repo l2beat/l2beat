@@ -3,6 +3,11 @@
   "critical": true,
   "description": "A custom contract allowing a 2/2 of {{SECURITY_COUNCIL}} and {{ZK_FOUNDATION_SAFE}} to `executeEmergencyUpgrade()` via the {{PROTOCOL_UPGRADE_HANDLER}}.",
   "category": "gov",
+  "canActIndependently": true,
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "SECURITY_COUNCIL": "fixed"
+  },
   "fields": {
     "SECURITY_COUNCIL": {
       "permissions": [

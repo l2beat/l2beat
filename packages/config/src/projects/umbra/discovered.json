@@ -24,6 +24,7 @@
       "sinceTimestamp": 1629943007,
       "sinceBlock": 13098125,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "DOMAIN_SEPARATOR": "0xbffc56f4d2a2d2f02a0a5fd845c389cb145f77af539d336fc9ec350637642194",
@@ -93,6 +94,10 @@
       "sinceTimestamp": 1684272635,
       "sinceBlock": 17274931,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xFb2dc580Eed955B528407b4d36FfaFe3da685401"
+        ],
         "$immutable": true,
         "owner": "eth:0xB7EE870E2c49B2DEEe70003519cF056247Aac3D4",
         "UMBRA": "eth:0xFb2dc580Eed955B528407b4d36FfaFe3da685401"
@@ -125,6 +130,9 @@
       "sinceTimestamp": 1619813937,
       "sinceBlock": 12343914,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "owner": "eth:0x5777Aa6F437399Af6cef2Fce0BE8D4B4eD7C7232",

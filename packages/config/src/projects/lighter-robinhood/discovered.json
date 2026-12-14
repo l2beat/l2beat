@@ -123,6 +123,7 @@
           "robinhood:0xd6b80C7CF142c63929D48CE83Aa4037b756eB0F8",
           "robinhood:0x05B7190B170A78ea9b7E9c445798Ca6A1F55C039"
         ],
+        "$safeGuard": "robinhood:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0xd1cbc6fa6c2a74ad496b65e5f67245a7423a05a683cf0de3b5e0734c8a50152a",
         "GnosisSafe_modules": [],
@@ -168,6 +169,7 @@
           "robinhood:0x736114493C9967781222c8c51f831276042Ef61B",
           "robinhood:0x71D54bB709aEf3692aeceb5486f363b4E5b5dcFc"
         ],
+        "$safeGuard": "robinhood:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0xe7015e6a29800d6328bc7123553b55cbb40d60c7848253400a2d3c20d99db44b",
         "GnosisSafe_modules": [],
@@ -209,6 +211,7 @@
           "robinhood:0x9517f746f489a04679c0aff07c73bb50A6543377",
           "robinhood:0x42cDb51c23D03c69c05Fa691c3B5517Ace876213"
         ],
+        "$safeGuard": "robinhood:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0xda28b13beabe13ff80eb75eca6be46a2c6f9683ee25a65ab4945112481db9068",
         "getChainId": 4663,
