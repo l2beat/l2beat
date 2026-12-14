@@ -15,7 +15,7 @@ const EIP_8479_DISCUSSION = {
 export const LEVELS: Level[] = [
   {
     id: 'level-1',
-    title: 'What polynomials have to do with blobs and why KZG does two jobs',
+    title: 'Polynomials, erasure coding, and KZG',
     summary:
       'How Reed–Solomon erasure coding turns blobs into polynomials, the two jobs KZG does at once, and why plain Merkle trees leave an attack open.',
     blocks: [
@@ -162,7 +162,7 @@ export const LEVELS: Level[] = [
   },
   {
     id: 'level-2',
-    title: 'The 128-cell Merkle tree & the half-tree shortcut',
+    title: 'The 128-cell Merkle tree',
     summary:
       'Blob-local depth-7 Merkle paths, why leaf and node hashes use domain prefixes, and how systematic cells cut ZK rollup hashing in half.',
     blocks: [
@@ -248,7 +248,7 @@ export const LEVELS: Level[] = [
   },
   {
     id: 'level-3',
-    title: 'How two random checks catch every invalid codeword',
+    title: 'Two random codeword checks',
     summary:
       'From 4 points on a straight line to folding 8,192 parity equations into one weighted sum over a binary field, and why two checks stop quantum grinding.',
     blocks: [
@@ -391,7 +391,7 @@ export const LEVELS: Level[] = [
   },
   {
     id: 'level-4',
-    title: 'LeanDA guest, Frame Transactions & EIP-8288 batching',
+    title: 'LeanDA and block-level batching',
     summary:
       'How blob-carrying EIP-8141 frame transactions declare LEANDA_SCHEME dependencies that fold into one block-level EIP-8288 recursive STARK.',
     blocks: [
@@ -451,7 +451,7 @@ export const LEVELS: Level[] = [
   },
   {
     id: 'level-5',
-    title: 'Sparse Blobpool (eth/76) & Consensus Layer sidecars',
+    title: 'Sparse Blobpool and CL sidecars',
     summary:
       'How blobs move through the mempool without flooding nodes, why 224 B Merkle paths drop to 0 B at 64+ cells, and what changes on the Consensus Layer.',
     blocks: [
@@ -520,7 +520,7 @@ export const LEVELS: Level[] = [
   },
   {
     id: 'level-6',
-    title: 'How Ethereum L2s use DA today and open spec gaps',
+    title: 'Rollup impact and open questions',
     summary:
       'How rollups bind L1 blobs to L2 state today, ETHBEAT’s census of 46 projects calling the 0x0a KZG precompile on immutable contracts, and open issues in PR #12604.',
     blocks: [
