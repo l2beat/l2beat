@@ -61,7 +61,7 @@ function blockMarkdown(block: Block): string {
       return heading(3, block.text)
     case 'stats':
       return bulletList(
-        block.items.map((s) => `**${s.label}:** ${s.value} — ${s.note}.`),
+        block.items.map((s) => `**${s.label}:** ${s.value}, ${s.note}.`),
       )
     case 'table':
       return table(block.headers, block.rows)
@@ -94,7 +94,7 @@ function widgetMarkdown(id: WidgetId): string {
   switch (id) {
     case 'fakeBlobAttack':
       return onPage(
-        'an interactive 16-group PeerDAS column strip comparing an honest Reed–Solomon codeword with a malicious 128-cell garbage blob. Sampling columns passes Merkle verification for both; enabling the LeanDA STARK rejects the garbage blob before block inclusion.',
+        'an interactive 16-group PeerDAS column strip comparing an honest Reed–Solomon codeword with a malicious 128-cell garbage blob. Sampling columns passes Merkle verification for both, while enabling the LeanDA STARK rejects the garbage blob before block inclusion.',
       )
     case 'merklePath': {
       const steps = computePathSteps(42)

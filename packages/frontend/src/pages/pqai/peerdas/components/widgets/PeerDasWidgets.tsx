@@ -105,7 +105,7 @@ export function FakeBlobAttackWidget() {
                 Every sampled 2 KiB cell hashes cleanly up to the 32 B Merkle
                 root
                 {mode === 'fake'
-                  ? ' — even though the cells are unrecoverable garbage.'
+                  ? ', even though the cells are unrecoverable garbage.'
                   : '.'}
               </p>
             </>
@@ -133,14 +133,14 @@ export function FakeBlobAttackWidget() {
                 Attack blocked before inclusion
               </p>
               <p className="mt-0.5 text-paragraph-13 text-secondary">
-                LeanDA STARK fails the Reed–Solomon checks — block rejected even
-                though every Merkle path was valid.
+                LeanDA STARK fails the Reed–Solomon checks, so the block is
+                rejected even though every Merkle path was valid.
               </p>
             </>
           ) : (
             <>
               <p className="mt-1 font-semibold text-label-value-13 text-negative">
-                Attack succeeds — blob unrecoverable
+                Attack succeeds: blob unrecoverable
               </p>
               <p className="mt-0.5 text-paragraph-13 text-secondary">
                 PeerDAS sampling passed, yet 64 cells cannot reconstruct the
@@ -221,8 +221,8 @@ export function MerklePathWidget() {
           {isSystematic ? 'Systematic half (0–63)' : 'Parity half (64–127)'}
         </span>
         {isSystematic
-          ? `Cell ${column} sits in the raw 128 KiB blob (left_root); its level-6 sibling is right_root (the entire parity half).`
-          : `Cell ${column} sits in the Reed–Solomon extension (right_root); its level-6 sibling is left_root (the raw 128 KiB blob).`}
+          ? `Cell ${column} sits in the raw 128 KiB blob (left_root). Its level-6 sibling is right_root (the entire parity half).`
+          : `Cell ${column} sits in the Reed–Solomon extension (right_root). Its level-6 sibling is left_root (the raw 128 KiB blob).`}
       </p>
 
       <div className="flex flex-col gap-1.5">
@@ -445,7 +445,7 @@ export function RsPlaygroundWidget() {
               <span className="font-normal text-secondary">
                 {a1 !== 0
                   ? `Only 1 lucky root exists (z = ${(-a0 / a1).toFixed(2)}) out of 2^128.`
-                  : 'Zero lucky roots exist — caught for every z.'}
+                  : 'Zero lucky roots exist, so it is caught for every z.'}
               </span>
             </span>
           )}
@@ -490,11 +490,11 @@ export function RsPlaygroundWidget() {
 const BATCH_SCENARIOS = {
   single: {
     label: 'Single 2-blob rollup tx',
-    txs: ['Tx A (Base batcher): [root_1, root_2] — pays 262,144 blob gas'],
+    txs: ['Tx A (Base batcher): [root_1, root_2], pays 262,144 blob gas'],
     deps: ['(0x12, root_1, vk)', '(0x12, root_2, vk)'],
     batch:
       '1 LeanDA STARK over [root_1, root_2] with challenges (z0, z1) derived from the batch hash.',
-    cl: 'bid.blob_commitments = [root_1, root_2] (2 unique roots); header.blob_gas_used = 262,144.',
+    cl: 'bid.blob_commitments = [root_1, root_2] (2 unique roots), header.blob_gas_used = 262,144.',
   },
   multi: {
     label: '3 rollups in 1 LeanDA batch',
@@ -506,16 +506,16 @@ const BATCH_SCENARIOS = {
     deps: ['7 per-blob LEANDA_SCHEME triples across 3 transactions'],
     batch:
       '1 LeanDA STARK covers all 7 blobs (> MAX_BLOBS_PER_TX = 6), folded into 1 EIP-8288 block aggregate STARK.',
-    cl: 'bid.blob_commitments = 7 unique roots (any order); header.blob_gas_used = 917,504.',
+    cl: 'bid.blob_commitments = 7 unique roots (any order), header.blob_gas_used = 917,504.',
   },
   dedup: {
     label: '2 txs sharing 1 blob root',
     txs: [
-      'Tx A: [root_1, root_2] — pays 262,144 blob gas',
-      'Tx B: [root_1] (reuses root_1) — pays 131,072 blob gas',
+      'Tx A: [root_1, root_2], pays 262,144 blob gas',
+      'Tx B: [root_1] (reuses root_1), pays 131,072 blob gas',
     ],
     deps: [
-      'Deduplicated claim set: {(0x12, root_1, vk), (0x12, root_2, vk)} — one claim satisfies both txs',
+      'Deduplicated claim set: {(0x12, root_1, vk), (0x12, root_2, vk)}, one claim satisfies both txs',
     ],
     batch:
       '1 LeanDA STARK over [root_1, root_2] (only 2 extended blobs proved).',
