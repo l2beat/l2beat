@@ -47,8 +47,12 @@ export function deriveContractAuthority(
     byLower.set(lower, entry)
   }
 
-  // Inverted index of published final permissions (`receivedPermissions`) by `from`.
+  // Inverted indexes of published final permissions (`receivedPermissions`)
+  // and direct permissions (`directlyReceivedPermissions`, needed when a
+  // `mutates` field is declared on an `act` permission, which Clingo never
+  // emits into `receivedPermissions`).
   const receivedByFrom = new Map<string, IndexedReceivedPermission[]>()
+  const directByFrom = new Map<string, IndexedReceivedPermission[]>()
   for (const entry of byLower.values()) {
     for (const perm of entry.receivedPermissions ?? []) {
       const fromKey = perm.from.toLowerCase()
@@ -56,6 +60,15 @@ export function deriveContractAuthority(
       if (!list) {
         list = []
         receivedByFrom.set(fromKey, list)
+      }
+      list.push({ receiver: entry.address, perm })
+    }
+    for (const perm of entry.directlyReceivedPermissions ?? []) {
+      const fromKey = perm.from.toLowerCase()
+      let list = directByFrom.get(fromKey)
+      if (!list) {
+        list = []
+        directByFrom.set(fromKey, list)
       }
       list.push({ receiver: entry.address, perm })
     }
@@ -79,8 +92,24 @@ export function deriveContractAuthority(
     )
   }
 
-  // Least fixpoint 1: proven-live actors.
+  // Least fixpoint 1: proven-live actors and the final live origins that can
+  // reach each contract via unconditional `act` chains.
   const live = new Set<string>()
+  const liveOrigins = new Map<string, Set<ChainSpecificAddress>>()
+  const addOrigin = (
+    targetKey: string,
+    origin: ChainSpecificAddress,
+  ): boolean => {
+    let set = liveOrigins.get(targetKey)
+    if (!set) {
+      set = new Set()
+      liveOrigins.set(targetKey, set)
+    }
+    if (set.has(origin)) return false
+    set.add(origin)
+    return true
+  }
+
   for (const [key, entry] of byLower) {
     if (
       entry.type === 'EOA' &&
@@ -88,9 +117,11 @@ export function deriveContractAuthority(
       !isAlias(entry.address, allAddresses)
     ) {
       live.add(key)
+      addOrigin(key, entry.address)
     }
     if (permissionsByAddress.get(key)?.canActIndependently === true) {
       live.add(key)
+      addOrigin(key, entry.address)
     }
   }
 
@@ -98,21 +129,39 @@ export function deriveContractAuthority(
   while (changed) {
     changed = false
     for (const [key, entry] of byLower) {
-      if (live.has(key) || entry.type !== 'Contract') continue
-      const msig = readMultisig(entry)
-      if (!msig) continue
+      if (entry.type !== 'Contract') continue
       if (
         entry.proxyType === SAFE_PROXY_TYPE &&
         !isSafeGuardNonBlocking(entry)
       ) {
         continue
       }
-      const liveMembers = msig.members.filter((m) =>
-        live.has(m.toLowerCase()),
-      ).length
-      if (liveMembers >= msig.threshold) {
-        live.add(key)
-        changed = true
+
+      if (!live.has(key)) {
+        const msig = readMultisig(entry)
+        if (msig) {
+          const liveMembers = msig.members.filter(
+            (m) => (liveOrigins.get(m.toLowerCase())?.size ?? 0) > 0,
+          ).length
+          if (liveMembers >= msig.threshold) {
+            live.add(key)
+            addOrigin(key, entry.address)
+            changed = true
+          }
+        }
+      }
+
+      for (const { receiver, perm } of directByFrom.get(key) ?? []) {
+        if (perm.permission !== 'act') continue
+        if (perm.condition !== undefined) continue
+        if (perm.role === 'member') continue
+        const origins = liveOrigins.get(receiver.toLowerCase())
+        if (!origins) continue
+        for (const origin of origins) {
+          if (addOrigin(key, origin)) {
+            changed = true
+          }
+        }
       }
     }
   }
@@ -357,14 +406,30 @@ export function deriveContractAuthority(
             ? interpolateString(perm.condition, entry)
             : undefined
 
-        for (const item of fromPerms) {
+        const candidates =
+          perm.type === 'act' ? (directByFrom.get(key) ?? []) : fromPerms
+        for (const item of candidates) {
           if (item.perm.permission !== perm.type) continue
           if (item.perm.role !== expectedRole) continue
           if (siblings.length > 1) {
             if (item.perm.description !== expectedDesc) continue
             if (item.perm.condition !== expectedCond) continue
           }
-          matched.push(item)
+          if (perm.type === 'act') {
+            const origins =
+              item.perm.condition === undefined
+                ? liveOrigins.get(item.receiver.toLowerCase())
+                : undefined
+            if (origins && origins.size > 0) {
+              for (const origin of origins) {
+                matched.push({ receiver: origin, perm: item.perm })
+              }
+            } else {
+              matched.push(item)
+            }
+          } else {
+            matched.push(item)
+          }
         }
       }
 

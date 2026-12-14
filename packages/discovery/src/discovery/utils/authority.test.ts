@@ -300,4 +300,94 @@ describe(deriveContractAuthority.name, () => {
     const auth = deriveContractAuthority(entries, new Map())
     expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
   })
+
+  it('resolves field mutation authority declared on an act permission via directlyReceivedPermissions', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: SAFE.toString() },
+      },
+      {
+        ...safe(SAFE, [EOA1, EOA2], 1, ZERO),
+        directlyReceivedPermissions: [
+          { permission: 'act', from: TARGET, role: '.owner' },
+        ],
+      },
+      eoa(EOA1),
+      eoa(EOA2),
+    ]
+    const cfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'act', mutates: ['aggregator'] }],
+            },
+          },
+        },
+      ],
+    ])
+    const auth = deriveContractAuthority(entries, cfg)
+    expect(auth[TARGET]?.fields?.aggregator).toEqual({
+      status: 'active',
+      actors: [SAFE],
+    })
+  })
+
+  it('propagates act mutators through multi-hop unconditional act chains and blocks on guarded Safes', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: PROXY_ADMIN.toString() },
+      },
+      {
+        type: 'Contract',
+        address: PROXY_ADMIN,
+        proxyType: 'immutable',
+        directlyReceivedPermissions: [
+          { permission: 'act', from: TARGET, role: '.owner' },
+        ],
+      },
+      {
+        ...safe(SAFE, [EOA1], 1, ZERO),
+        directlyReceivedPermissions: [
+          { permission: 'act', from: PROXY_ADMIN, role: '.owner' },
+        ],
+      },
+      eoa(EOA1),
+    ]
+    const cfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'act', mutates: ['aggregator'] }],
+            },
+          },
+        },
+      ],
+    ])
+    const auth = deriveContractAuthority(entries, cfg)
+    expect(auth[TARGET]?.fields?.aggregator).toEqual({
+      status: 'active',
+      actors: [SAFE],
+    })
+
+    // Adding an unverified guard to the Safe stops the act chain from becoming active.
+    const guardedEntries: EntryParameters[] = entries.map((e) =>
+      e.address === SAFE
+        ? { ...e, values: { ...e.values, $safeGuard: GUARD.toString() } }
+        : e,
+    )
+    const guardedAuth = deriveContractAuthority(guardedEntries, cfg)
+    expect(guardedAuth[TARGET]?.fields?.aggregator).toEqual({
+      status: 'unverified',
+    })
+  })
 })
