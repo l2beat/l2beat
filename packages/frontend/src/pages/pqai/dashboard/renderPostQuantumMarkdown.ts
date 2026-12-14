@@ -178,34 +178,39 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
     if (contract.actorType === 'eoa') return 'Direct permissioned EOA'
     return 'Permissioned Gnosis Safe'
   }
+  const offEthNote = contract.address.startsWith('eth:')
+    ? ''
+    : ' (off-Ethereum, no bytecode-literal scan)'
   if (contract.kind === 'userMigration') {
     const roots = contract.blockedBy ?? []
-    return roots.length > 0
-      ? `Pinned by ${roots.slice(0, 3).join(', ')}${roots.length > 3 ? ` +${roots.length - 3} more` : ''}`
-      : 'Immutable'
+    const base =
+      roots.length > 0
+        ? `Pinned by ${roots.slice(0, 3).join(', ')}${roots.length > 3 ? ` +${roots.length - 3} more` : ''}`
+        : 'Immutable'
+    return `${base}${offEthNote}`
   }
   if (contract.kind === 'protocolUpgrade') {
     const vias = contract.replacedVia ?? []
-    return vias.length > 0
-      ? vias
-          .slice(0, 3)
-          .map((via) => {
-            const step = via.field
-              ? `Replaced via ${via.parentName}.${via.field}`
-              : `Upgraded via ${via.parentName}`
-            const actors =
-              via.actors.length > 0
-                ? ` (${via.actors.slice(0, 2).join(', ')})`
-                : ''
-            return `${step}${actors}`
-          })
-          .join(', ') + (vias.length > 3 ? ` +${vias.length - 3} more` : '')
-      : contract.mutability === 'replaceable'
-        ? 'Protocol cutover'
+    const base =
+      vias.length > 0
+        ? vias
+            .slice(0, 3)
+            .map((via) => {
+              const step = via.field
+                ? `Replaced via ${via.parentName}.${via.field}`
+                : `Upgraded via ${via.parentName}`
+              const actors =
+                via.actors.length > 0
+                  ? ` (${via.actors.slice(0, 2).join(', ')})`
+                  : ''
+              return `${step}${actors}`
+            })
+            .join(', ') + (vias.length > 3 ? ` +${vias.length - 3} more` : '')
         : 'Upgradeable'
+    return `${base}${offEthNote}`
   }
   const reasons = contract.unknownReasons ?? []
-  return reasons.length > 0 ? reasons.slice(0, 2).join(', ') : 'Unreviewed'
+  return reasons.length > 0 ? reasons.slice(0, 2).join(', ') : 'Undetermined'
 }
 
 function formatAggregateTvsLine(

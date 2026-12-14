@@ -38,7 +38,6 @@ export const FilterableValueId = v.enum([
   'contentCategory',
   'ProofSystem',
   'cryptography',
-  'migrationPath',
 ])
 
 export const filterIdToLabel: Record<FilterableValueId, string> = {
@@ -71,7 +70,6 @@ export const filterIdToLabel: Record<FilterableValueId, string> = {
   contentCategory: 'Content Category',
   ProofSystem: 'Proof System',
   cryptography: 'Cryptography',
-  migrationPath: 'Migration path',
 }
 
 export const filterIdToValues: Record<FilterableValueId, string> = {
@@ -104,7 +102,6 @@ export const filterIdToValues: Record<FilterableValueId, string> = {
   contentCategory: 'content categories',
   ProofSystem: 'proof systems',
   cryptography: 'primitives',
-  migrationPath: 'migration paths',
 }
 
 export const emptyStateLabel = (filterId: FilterableValueId | undefined) => {

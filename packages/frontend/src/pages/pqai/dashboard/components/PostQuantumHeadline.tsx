@@ -142,7 +142,7 @@ export function PostQuantumHeadline({
               )
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-label-value-13">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
             {KINDS.map((kind) => {
               const projectsCount = summary.projectsByTier[kind.key]
               const tierTvs = summary.tvsByTier[kind.key]

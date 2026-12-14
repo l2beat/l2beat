@@ -86,7 +86,7 @@ export interface PostQuantumSummary {
    *  project counts under each one it uses, so these add up to more than
    *  `affectedProjects`. */
   projectsByPrimitive: Partial<Record<PostQuantumPrimitive, number>>
-  /** Affected projects proven to require user migration / redeployment. */
+  /** Affected projects classified as requiring user migration / redeployment. */
   projectsNeedingRedeploy: number
 }
 
@@ -232,7 +232,10 @@ function toUserMigrationGroup(
       roots.length > 0
         ? ` (pinned by ${roots.join(', ')}${(c.blockedBy?.length ?? 0) > 2 ? ` +${(c.blockedBy?.length ?? 0) - 2}` : ''})`
         : ''
-    return `${c.name}${suffix}`
+    const offEth = c.address.startsWith('eth:')
+      ? ''
+      : ' [off-Ethereum, no bytecode scan]'
+    return `${c.name}${suffix}${offEth}`
   })
   return {
     count: ofKind.length,
@@ -257,9 +260,11 @@ function toProtocolUpgradeGroup(
       label: string
       contractsByAddress: Map<string, string>
       actors: Set<string>
+      hasOffEth: boolean
     }
   >()
   for (const c of ofKind) {
+    const isOffEth = !c.address.startsWith('eth:')
     const vias =
       c.replacedVia && c.replacedVia.length > 0 ? c.replacedVia : [undefined]
     for (const via of vias) {
@@ -277,9 +282,11 @@ function toProtocolUpgradeGroup(
           label,
           contractsByAddress: new Map(),
           actors: new Set(),
+          hasOffEth: false,
         }
         groups.set(key, entry)
       }
+      if (isOffEth) entry.hasOffEth = true
       const addrKey = c.address.toLowerCase()
       if (!entry.contractsByAddress.has(addrKey)) {
         entry.contractsByAddress.set(addrKey, c.name)
@@ -300,7 +307,8 @@ function toProtocolUpgradeGroup(
     const actorList = [...g.actors].slice(0, 2)
     const actorPart = actorList.length > 0 ? ` via ${actorList.join(', ')}` : ''
     const targetPart = g.label === targetSummary ? '' : ` (${targetSummary})`
-    return `${g.label}${targetPart}${actorPart}`
+    const offEthPart = g.hasOffEth ? ' [off-Ethereum, no bytecode scan]' : ''
+    return `${g.label}${targetPart}${actorPart}${offEthPart}`
   })
 
   return {

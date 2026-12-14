@@ -53,7 +53,7 @@ export const POST_QUANTUM_ACTION_ORDER: readonly PostQuantumActionKind[] = [
 /** Action-oriented buckets derived from discovery mutability. */
 export const POST_QUANTUM_KIND_LABELS: Record<PostQuantumActionKind, string> = {
   userMigration: 'User migration',
-  unknown: 'Unreviewed',
+  unknown: 'Undetermined',
   protocolUpgrade: 'Protocol upgrade',
   signerMigration: 'Signers',
 }
@@ -61,7 +61,7 @@ export const POST_QUANTUM_KIND_LABELS: Record<PostQuantumActionKind, string> = {
 /** Project-level highest-friction remaining migration path labels. */
 export const POST_QUANTUM_TIER_LABELS: Record<PostQuantumActionKind, string> = {
   userMigration: 'User migration',
-  unknown: 'Unreviewed',
+  unknown: 'Undetermined',
   protocolUpgrade: 'Protocol upgrade',
   signerMigration: 'Signers only',
 }
@@ -78,25 +78,25 @@ export const POST_QUANTUM_KIND_COLORS: Record<PostQuantumActionKind, string> = {
 export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
   {
     userMigration:
-      'Proven immutable against a contract holding user funds or state. Moving off this cryptography requires deploying new contracts and users migrating.',
+      'Classified as immutable behind a contract holding user funds or state. Moving off this cryptography requires deploying new contracts and users migrating.',
     unknown:
-      'Insufficient dependency or authority coverage in discovery to prove whether replacement needs user migration or only a protocol upgrade.',
+      'Insufficient dependency or authority coverage in discovery to determine whether replacement needs user migration or only a protocol upgrade.',
     protocolUpgrade:
-      'Proven upgradeable in place or replaceable through an upstream contract swap by an active authority, without requiring users to move funds.',
+      'Discovery shows this contract can be upgraded in place or replaced through an upstream contract swap by an active authority, without requiring users to move funds.',
     signerMigration:
-      'Permissioned Gnosis Safes, custom multisigs, and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
+      'Permissioned Gnosis Safes and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
   }
 
 export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
   {
     userMigration:
-      'At least one affected contract is proven immutable behind user funds or state, so users must migrate to a new deployment.',
+      'At least one affected contract is classified as immutable behind user funds or state, so users must migrate to a new deployment.',
     unknown:
-      'At least one affected contract lacks complete dependency or authority proof in discovery, so its migration path is not yet settled.',
+      'At least one affected contract lacks complete dependency or authority coverage in discovery, so its migration path is not yet settled.',
     protocolUpgrade:
-      'Every affected non-signer contract is proven upgradeable in place or replaceable through an upstream contract swap, with no user fund migration required.',
+      'Discovery shows every affected non-signer contract can be upgraded in place or replaced through an upstream contract swap by an active authority, with no user fund migration required.',
     signerMigration:
-      'No affected core contracts remain. Only permissioned Safes, custom multisigs, or direct EOA signers need post-quantum signer migration.',
+      'No affected contracts found other than signers. Only permissioned Gnosis Safes or direct EOA signers need post-quantum signer migration.',
   }
 
 export const POST_QUANTUM_TVS_DISCLAIMER =

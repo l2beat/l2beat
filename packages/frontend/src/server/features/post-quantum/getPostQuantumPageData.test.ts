@@ -2,7 +2,10 @@ import type { ProjectPostQuantumContract } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { toPageData } from './getPostQuantumPageData'
-import type { PostQuantumProject } from './getPostQuantumProjects'
+import {
+  isMigratedPostQuantumProject,
+  type PostQuantumProject,
+} from './getPostQuantumProjects'
 
 describe(toPageData.name, () => {
   it('uses fail-closed tie-breaking when two projects share a contract', () => {
@@ -214,6 +217,85 @@ describe(toPageData.name, () => {
     expect(data.entries[0]?.protocolUpgrade.details).toEqual([
       'SP1Gateway.routes (3 contracts) via Multisig',
     ])
+  })
+
+  it('ranks unknown above protocolUpgrade above signerMigration on entry tier, summary, and shared contracts', () => {
+    const data = toPageData({
+      affected: [
+        {
+          ...project('mixed-unknown', [
+            contract(1, 'Router', 'protocolUpgrade'),
+            contract(2, 'OpaqueBridge', 'unknown'),
+            contract(3, 'Safe', 'signerMigration'),
+          ]),
+          tvsUsd: 100,
+        },
+        {
+          ...project('upgrade-only', [
+            contract(1, 'Router', 'unknown'),
+            contract(4, 'Proxy', 'protocolUpgrade'),
+            contract(5, 'Admin', 'signerMigration'),
+          ]),
+          tvsUsd: 200,
+        },
+        {
+          ...project('signers-only', [contract(6, 'EOA', 'signerMigration')]),
+          tvsUsd: 50,
+        },
+        {
+          ...project('protocol-only', [
+            contract(7, 'UpProxy', 'protocolUpgrade'),
+            contract(8, 'Safe2', 'signerMigration'),
+          ]),
+          tvsUsd: 75,
+        },
+      ],
+      migrated: [],
+      trackedProjects: 4,
+    })
+
+    expect(data.entries.map((e) => [e.slug, e.tier])).toEqual([
+      ['mixed-unknown', 'unknown'],
+      ['upgrade-only', 'unknown'],
+      ['signers-only', 'signerMigration'],
+      ['protocol-only', 'protocolUpgrade'],
+    ])
+    expect(data.summary.projectsByTier).toEqual({
+      userMigration: 0,
+      unknown: 2,
+      protocolUpgrade: 1,
+      signerMigration: 1,
+    })
+    expect(data.summary.tvsByTier).toEqual({
+      userMigration: 0,
+      unknown: 300,
+      protocolUpgrade: 75,
+      signerMigration: 50,
+    })
+    // Contract 1 appears as protocolUpgrade in project 1 and unknown in project 2 -> counted once as unknown.
+    expect(data.summary.contracts).toEqual({
+      userMigration: 0,
+      unknown: 2,
+      protocolUpgrade: 2,
+      signerMigration: 4,
+    })
+  })
+
+  it('does not treat a project with an incomplete precompile scan as migrated', () => {
+    expect(
+      isMigratedPostQuantumProject({
+        contracts: [],
+        migratedAt: 123,
+        hasIncompletePrecompileScan: true,
+      }),
+    ).toEqual(false)
+    expect(
+      isMigratedPostQuantumProject({
+        contracts: [],
+        migratedAt: 123,
+        hasIncompletePrecompileScan: false,
+      }),
+    ).toEqual(true)
   })
 
   it('lists migrated projects apart from affected entries', () => {

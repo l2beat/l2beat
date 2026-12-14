@@ -82,9 +82,6 @@ export class ProjectDiscovery {
   private readonly reachableAddresses: Set<ChainSpecificAddress>
   private eoaIDMap: Record<string, string> = {}
   private permissionRegistry: PermissionRegistry
-  private mutabilityCache:
-    | Map<ChainSpecificAddress, ContractMutabilityOutput>
-    | undefined
 
   constructor(
     public readonly projectName: string,
@@ -747,19 +744,15 @@ export class ProjectDiscovery {
   /**
    * Computes 3-valued mutability verdicts on demand from the cluster's
    * committed `discovered.json` snapshots and template/config annotations.
-   * Result is cached per `ProjectDiscovery` instance.
    */
   getContractMutability(
     templateService = getSharedTemplateService(),
   ): Map<ChainSpecificAddress, ContractMutabilityOutput> {
-    if (this.mutabilityCache === undefined) {
-      this.mutabilityCache = computeProjectMutability(
-        this.projectName,
-        this.configReader,
-        templateService,
-      )
-    }
-    return this.mutabilityCache
+    return computeProjectMutability(
+      this.projectName,
+      this.configReader,
+      templateService,
+    )
   }
 
   getPrefixedContracts(): {

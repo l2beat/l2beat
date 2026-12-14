@@ -23,7 +23,7 @@ function formatInlineLabel(kind: NonSignerKind, displayCount: number): string {
     return `${displayCount} ${displayCount === 1 ? 'user migration' : 'user migrations'}`
   }
   if (kind === 'unknown') {
-    return `${displayCount} unreviewed`
+    return `${displayCount} undetermined`
   }
   return `${displayCount} ${displayCount === 1 ? 'protocol upgrade' : 'protocol upgrades'}`
 }
@@ -65,7 +65,12 @@ function ContractBucketTrigger({
             ? formatInlineLabel(kind, group.count)
             : group.count}
         </span>
-        {!inline && <span className="sr-only"> {label}</span>}
+        {!inline && (
+          <span className="sr-only">
+            {' '}
+            {kind === 'signerMigration' && group.count === 1 ? 'Signer' : label}
+          </span>
+        )}
       </TooltipTrigger>
       <TooltipContent className="max-w-[340px]">
         <div className="font-bold">
@@ -106,7 +111,7 @@ export function PostQuantumContractsBreakdownCell({
   if (buckets.length === 0) {
     return (
       <Tooltip>
-        <TooltipTrigger className="text-label-value-13 text-secondary underline decoration-divider decoration-dotted underline-offset-4">
+        <TooltipTrigger className="text-label-value-13 text-primary underline decoration-divider decoration-dotted underline-offset-4">
           None
         </TooltipTrigger>
         <TooltipContent className="max-w-[280px]">
@@ -136,7 +141,7 @@ export function PostQuantumContractsBreakdownCell({
   )
 }
 
-/** Count of permissioned signers (Safes, custom multisigs, direct EOAs)
+/** Count of permissioned signers (Gnosis Safes and direct EOAs)
  *  holding project permissions, with a hover list. */
 export function PostQuantumSignersCell({
   group,
@@ -144,7 +149,7 @@ export function PostQuantumSignersCell({
   group: PostQuantumContractGroup
 }) {
   if (group.count === 0) {
-    return <span className="text-label-value-13 text-secondary">None</span>
+    return <span className="text-label-value-13 text-primary">None</span>
   }
 
   return (

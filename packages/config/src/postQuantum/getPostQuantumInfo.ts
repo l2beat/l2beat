@@ -208,6 +208,17 @@ function classifyNonActorContract(
   }
 
   if (mutability.verdict === 'upgradeable') {
+    const actors = dedupeStrings((mutability.actors ?? []).map(resolveName))
+    if (actors.length === 0) {
+      return {
+        address: entry.address,
+        name,
+        primitives,
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no active onchain upgrade path'],
+      }
+    }
     return {
       address: entry.address,
       name,
@@ -218,21 +229,60 @@ function classifyNonActorContract(
         {
           parentAddress: entry.address,
           parentName: name,
-          actors: (mutability.actors ?? []).map(resolveName),
+          actors,
         },
       ],
     }
   }
 
   if (mutability.verdict === 'replaceable') {
-    const replacedVia: PostQuantumMechanismRef[] = (
-      mutability.replacedVia ?? []
-    ).map((step) => ({
-      parentAddress: step.via,
-      parentName: resolveName(step.via),
-      ...(step.operation !== 'upgrade' ? { field: step.field } : {}),
-      actors: (step.actors ?? []).map(resolveName),
-    }))
+    const byKey = new Map<
+      string,
+      {
+        parentAddress: ChainSpecificAddress
+        parentName: string
+        field?: string
+        actors: Set<string>
+      }
+    >()
+    for (const step of mutability.replacedVia ?? []) {
+      const field = step.operation !== 'upgrade' ? step.field : undefined
+      const key = `${step.via.toLowerCase()}::${field ?? 'upgrade'}`
+      let group = byKey.get(key)
+      if (!group) {
+        group = {
+          parentAddress: step.via,
+          parentName: resolveName(step.via),
+          ...(field !== undefined ? { field } : {}),
+          actors: new Set(),
+        }
+        byKey.set(key, group)
+      }
+      for (const actor of step.actors ?? []) {
+        group.actors.add(resolveName(actor))
+      }
+    }
+    const replacedVia: PostQuantumMechanismRef[] = [...byKey.values()].map(
+      (g) => ({
+        parentAddress: g.parentAddress,
+        parentName: g.parentName,
+        ...(g.field !== undefined ? { field: g.field } : {}),
+        actors: [...g.actors],
+      }),
+    )
+    if (
+      replacedVia.length === 0 ||
+      !replacedVia.every((step) => step.actors.length > 0)
+    ) {
+      return {
+        address: entry.address,
+        name,
+        primitives,
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no active onchain upgrade path'],
+      }
+    }
     return {
       address: entry.address,
       name,
@@ -296,6 +346,10 @@ function hasDirectNonMemberPermission(entry: EntryParameters): boolean {
   return direct.some((p) => p.role !== 'member')
 }
 
+function dedupeStrings(values: string[]): string[] {
+  return [...new Set(values)]
+}
+
 function shortAddress(address: ChainSpecificAddress): string {
   const raw = ChainSpecificAddress.address(address)
   return `${raw.slice(0, 6)}...${raw.slice(-4)}`
@@ -310,7 +364,7 @@ function assertKnown(
   const key = address.toLowerCase()
   if (!contracts.has(key) && !eoas.has(key)) {
     throw new Error(
-      `pq.json: ${list} names ${address}, which is not a contract in discovery`,
+      `pq.json: ${list} names ${address}, which is not a contract or EOA in discovery`,
     )
   }
 }

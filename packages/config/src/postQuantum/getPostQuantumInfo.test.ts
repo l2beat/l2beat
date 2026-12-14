@@ -273,9 +273,81 @@ describe(getPostQuantumInfo.name, () => {
     ])
   })
 
+  it('classifies replaceable contracts with empty paths or missing actors as unknown and deduplicates repeated steps', () => {
+    const emptyPath = address(10)
+    const missingActor = address(11)
+    const dupSteps = address(12)
+    const parent = address(13)
+    const actor = address(14)
+
+    const entries: EntryParameters[] = [
+      contract(emptyPath, 'StandaloneBridge', ['ecrecover']),
+      contract(missingActor, 'ActorlessTarget', ['bn254Pairing']),
+      contract(dupSteps, 'SecurityCouncil', ['ecrecover']),
+      { type: 'Contract', address: parent, name: 'UpgradeHandler' },
+      { type: 'Contract', address: actor, name: 'Board' },
+    ]
+    const mutability = new Map<ChainSpecificAddress, ContractMutabilityOutput>([
+      [emptyPath, { verdict: 'replaceable', replacedVia: [] }],
+      [
+        missingActor,
+        {
+          verdict: 'replaceable',
+          replacedVia: [
+            {
+              via: parent,
+              field: 'verifier',
+              operation: 'upgrade',
+              actors: [],
+            },
+          ],
+        },
+      ],
+      [
+        dupSteps,
+        {
+          verdict: 'replaceable',
+          replacedVia: [
+            {
+              via: parent,
+              field: 'securityCouncil',
+              operation: 'upgrade',
+              actors: [actor],
+            },
+            {
+              via: parent,
+              field: 'guardian',
+              operation: 'upgrade',
+              actors: [actor],
+            },
+          ],
+        },
+      ],
+    ])
+
+    const result = getPostQuantumInfo(entries, patch({}), mutability)
+    const byAddr = new Map(result.contracts.map((c) => [c.address, c]))
+    expect(byAddr.get(emptyPath)?.kind).toEqual('unknown')
+    expect(byAddr.get(emptyPath)?.unknownReasons).toEqual([
+      'no active onchain upgrade path',
+    ])
+    expect(byAddr.get(missingActor)?.kind).toEqual('unknown')
+    expect(byAddr.get(missingActor)?.unknownReasons).toEqual([
+      'no active onchain upgrade path',
+    ])
+    expect(byAddr.get(dupSteps)?.kind).toEqual('protocolUpgrade')
+    expect(byAddr.get(dupSteps)?.replacedVia).toEqual([
+      {
+        parentAddress: parent,
+        parentName: 'UpgradeHandler',
+        actors: ['Board'],
+      },
+    ])
+  })
+
   it('rejects a correction for a contract discovery does not have', () => {
     expect(() => getPostQuantumInfo([], patch({ exclude: [TOKEN] }))).toThrow(
-      'not a contract in discovery',
+      'not a contract or EOA in discovery',
     )
   })
 
