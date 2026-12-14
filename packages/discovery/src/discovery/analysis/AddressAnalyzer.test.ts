@@ -185,6 +185,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
@@ -304,6 +305,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
@@ -418,6 +420,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
