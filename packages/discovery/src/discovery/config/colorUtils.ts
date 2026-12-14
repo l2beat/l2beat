@@ -9,6 +9,7 @@ import {
   mergeRecordByName,
   mergeRecordShallow,
   mergeWithPolicy,
+  overrideDefined,
   overrideScalar,
   replaceArray,
 } from './mergeUtils'
@@ -51,6 +52,7 @@ const colorContractPolicy: MergePolicy<ColorContract> = {
   category: overrideScalar,
   description: overrideScalar,
   critical: (base, override) => override ?? base,
+  retirement: overrideDefined,
   references: replaceArray,
   categories: mergeRecordShallow,
   manualSourcePaths: mergeRecordShallow,

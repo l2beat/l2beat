@@ -1,0 +1,770 @@
+import type { ChainSpecificAddress } from '@l2beat/shared-pure'
+import type { TemplateService } from '../analysis/TemplateService'
+import { ColorContract, type RetirementScope } from '../config/ColorConfig'
+import type { ConfigReader } from '../config/ConfigReader'
+import { mergeColorContract } from '../config/colorUtils'
+import {
+  ContractPermission,
+  type FieldDependency,
+} from '../config/PermissionConfig'
+import { mergePermissionContract } from '../config/permissionUtils'
+import { attachPermissions } from '../output/attachPermissions'
+import type {
+  AuthorityStatus,
+  AuthoritySummary,
+  ContractAuthority,
+  ContractMutabilityOutput,
+  ContractValue,
+  DiscoveryOutput,
+  EntryParameters,
+  ReplacementStep,
+} from '../output/types'
+import { isDetectedProxyType } from '../proxies/proxyUpgradeAuthority'
+import { deriveContractAuthority } from './authority'
+import { toAddressArray } from './extractors'
+
+export type {
+  ContractMutabilityOutput as ContractMutability,
+  MutabilityVerdict,
+  ReplacementStep,
+} from '../output/types'
+
+export interface MutabilityOptions {
+  authority?: Record<ChainSpecificAddress, ContractAuthority>
+  authorityFresh?: boolean
+  permissionsByAddress: Map<string, ContractPermission>
+  colorByAddress: Map<string, ColorContract>
+}
+
+interface ClassifiedEdge {
+  from: string
+  to: string
+  field: string
+  kind: 'proven_fixed' | 'proven_cut' | 'uncertain_edge'
+  isFieldCut?: boolean
+  authority?: AuthoritySummary
+  reason?: string
+}
+
+interface GraphContext {
+  contracts: Map<string, EntryParameters>
+  generalUpgradeStatus: Map<string, AuthorityStatus>
+  generalUpgradeSummary: Map<string, AuthoritySummary>
+  retirementByKey: Map<string, RetirementScope | undefined>
+  authorityByLower: Map<string, ContractAuthority>
+  authorityFresh: boolean
+  coverageReasonsByChain: Map<string, string[]>
+}
+
+const ETH_ADDR_RE = /^[a-z0-9-]+:0x[0-9a-fA-F]{40}$/
+
+function chainOf(addrKey: string): string {
+  const colon = addrKey.indexOf(':')
+  return colon >= 0 ? addrKey.slice(0, colon) : ''
+}
+
+function labelOf(
+  contracts: Map<string, EntryParameters>,
+  addrKey: string,
+): string {
+  return contracts.get(addrKey)?.name ?? addrKey
+}
+
+function extractAddressesDeep(value: ContractValue | undefined): string[] {
+  const result: string[] = []
+  const seen = new Set<string>()
+  const walk = (v: unknown) => {
+    if (typeof v === 'string') {
+      if (ETH_ADDR_RE.test(v)) {
+        const lower = v.toLowerCase()
+        if (!seen.has(lower)) {
+          seen.add(lower)
+          result.push(lower)
+        }
+      }
+      return
+    }
+    if (Array.isArray(v)) {
+      for (const item of v) walk(item)
+      return
+    }
+    if (v !== null && typeof v === 'object') {
+      for (const item of Object.values(v)) walk(item)
+    }
+  }
+  walk(value)
+  return result
+}
+
+function getFieldDep(
+  perm: ContractPermission | undefined,
+  field: string,
+): FieldDependency | undefined {
+  if (perm?.dependencies && field in perm.dependencies) {
+    return perm.dependencies[field]
+  }
+  return undefined
+}
+
+function getMutatedFields(perm: ContractPermission | undefined): Set<string> {
+  const result = new Set<string>()
+  if (!perm) return result
+  for (const fieldConfig of Object.values(perm.fields ?? {})) {
+    for (const p of fieldConfig?.permissions ?? []) {
+      for (const target of p.mutates ?? []) {
+        result.add(target)
+      }
+    }
+  }
+  for (const [field, dep] of Object.entries(perm.dependencies ?? {})) {
+    if (dep === '$self') {
+      result.add(field)
+    }
+  }
+  return result
+}
+
+function hasFieldPermissions(
+  perm: ContractPermission | undefined,
+  field: string,
+): boolean {
+  const fieldPerms = perm?.fields?.[field]?.permissions
+  return fieldPerms !== undefined && fieldPerms.length > 0
+}
+
+function buildContext(
+  entries: EntryParameters[],
+  options: MutabilityOptions,
+): GraphContext {
+  const contracts = new Map<string, EntryParameters>()
+  const coverageReasonsByChain = new Map<string, string[]>()
+  const addCoverageReason = (chain: string, reason: string) => {
+    let list = coverageReasonsByChain.get(chain)
+    if (!list) {
+      list = []
+      coverageReasonsByChain.set(chain, list)
+    }
+    list.push(reason)
+  }
+
+  for (const entry of entries) {
+    if (entry.type === 'Reference') {
+      addCoverageReason(
+        chainOf(entry.address.toLowerCase()),
+        `unmodeled reference ${entry.name ?? entry.address}`,
+      )
+      continue
+    }
+    if (entry.type !== 'Contract') continue
+    contracts.set(entry.address.toLowerCase(), entry)
+  }
+
+  const authorityFresh =
+    options.authorityFresh ?? options.authority !== undefined
+  const authorityByLower = new Map<string, ContractAuthority>()
+  if (options.authority) {
+    for (const [addr, auth] of Object.entries(options.authority)) {
+      authorityByLower.set(addr.toLowerCase(), auth)
+    }
+  }
+
+  const generalUpgradeStatus = new Map<string, AuthorityStatus>()
+  const generalUpgradeSummary = new Map<string, AuthoritySummary>()
+  const retirementByKey = new Map<string, RetirementScope | undefined>()
+
+  for (const [key, entry] of contracts) {
+    const summary = authorityByLower.get(key)?.generalUpgrade
+    if (!authorityFresh || summary === undefined) {
+      generalUpgradeStatus.set(key, 'unverified')
+    } else {
+      generalUpgradeStatus.set(key, summary.status)
+      generalUpgradeSummary.set(key, summary)
+    }
+
+    const explicitRetirement = options.colorByAddress.get(key)?.retirement
+    if (explicitRetirement !== undefined) {
+      retirementByKey.set(key, explicitRetirement)
+    } else if (
+      entry.values?.['$stateless'] === true &&
+      !isDetectedProxyType(entry.proxyType)
+    ) {
+      // Cryptographically verified pure/view bytecode with no state-mutating opcodes
+      retirementByKey.set(key, { kind: 'protocol' })
+    } else {
+      retirementByKey.set(key, undefined)
+    }
+  }
+
+  return {
+    contracts,
+    generalUpgradeStatus,
+    generalUpgradeSummary,
+    retirementByKey,
+    authorityByLower,
+    authorityFresh,
+    coverageReasonsByChain,
+  }
+}
+
+function classifyEdges(
+  ctx: GraphContext,
+  options: MutabilityOptions,
+): ClassifiedEdge[] {
+  const { contracts, generalUpgradeStatus, authorityByLower, authorityFresh } =
+    ctx
+
+  const edges: ClassifiedEdge[] = []
+  const addCoverageReason = (chain: string, reason: string) => {
+    let list = ctx.coverageReasonsByChain.get(chain)
+    if (!list) {
+      list = []
+      ctx.coverageReasonsByChain.set(chain, list)
+    }
+    list.push(reason)
+  }
+
+  for (const [key, entry] of contracts) {
+    const perm = options.permissionsByAddress.get(key)
+    const mutatedFields = getMutatedFields(perm)
+    const callerStatus = generalUpgradeStatus.get(key) ?? 'unverified'
+    const callerAuth = authorityByLower.get(key)
+    const callerLabel = labelOf(contracts, key)
+    const callerChain = chainOf(key)
+
+    // Errored fields fail closed for the chain unless explicitly excluded as non-dependencies
+    for (const erroredField of Object.keys(entry.errors ?? {})) {
+      if (getFieldDep(perm, erroredField) === false) continue
+      addCoverageReason(
+        callerChain,
+        `errored discovery field ${callerLabel}.${erroredField}`,
+      )
+    }
+
+    const bytecodeAddrSet = new Set(
+      toAddressArray(entry.values?.['$bytecodeAddresses']).map((a) =>
+        a.toLowerCase(),
+      ),
+    )
+    const shellBytecodeAddrSet = new Set(
+      toAddressArray(entry.values?.['$proxyShellBytecodeAddresses']).map((a) =>
+        a.toLowerCase(),
+      ),
+    )
+
+    const explainedTargets = new Set<string>()
+    const pushEdge = (edge: ClassifiedEdge) => {
+      edges.push(edge)
+    }
+
+    for (const [field, value] of Object.entries(entry.values ?? {})) {
+      if (field.startsWith('$') && field !== '$libraries') continue
+
+      const dep = getFieldDep(perm, field)
+      const isMutable = mutatedFields.has(field)
+      const targets = extractAddressesDeep(value).filter(
+        (t) => t !== key && contracts.has(t),
+      )
+
+      if (dep === false) {
+        for (const t of targets) explainedTargets.add(t)
+        continue
+      }
+
+      // Permission-bearing fields (e.g. owner, guardian, admin) are authority pointers,
+      // not runtime code dependencies, unless explicitly typed in `dependencies` or mutated.
+      if (dep === undefined && !isMutable && hasFieldPermissions(perm, field)) {
+        for (const t of targets) explainedTargets.add(t)
+        continue
+      }
+
+      if (targets.length === 0) continue
+      for (const t of targets) explainedTargets.add(t)
+
+      // `$libraries` are hardcoded into deployed bytecode -> cut only if caller itself upgrades
+      // (and the library is not hardcoded inside the immutable proxy shell).
+      if (field === '$libraries') {
+        for (const t of targets) {
+          if (callerStatus === 'active' && shellBytecodeAddrSet.has(t)) {
+            pushEdge({
+              from: key,
+              to: t,
+              field,
+              kind: 'uncertain_edge',
+              reason: `hardcoded bytecode reference in ${callerLabel}`,
+            })
+          } else {
+            pushEdge({
+              from: key,
+              to: t,
+              field,
+              kind: callerStatus === 'active' ? 'proven_cut' : 'proven_fixed',
+            })
+          }
+        }
+        continue
+      }
+
+      // Active-upgradeable callers can replace any implementation-level dependency via upgrade.
+      // Targets embedded directly in the immutable proxy shell cannot be removed by an
+      // implementation upgrade, so they remain uncertain.
+      if (callerStatus === 'active') {
+        for (const t of targets) {
+          if (shellBytecodeAddrSet.has(t)) {
+            pushEdge({
+              from: key,
+              to: t,
+              field,
+              kind: 'uncertain_edge',
+              reason: `hardcoded bytecode reference in ${callerLabel}`,
+            })
+          } else {
+            pushEdge({ from: key, to: t, field, kind: 'proven_cut' })
+          }
+        }
+        continue
+      }
+
+      if (dep === 'fixed') {
+        for (const t of targets) {
+          pushEdge({ from: key, to: t, field, kind: 'proven_fixed' })
+        }
+        continue
+      }
+
+      if (!isMutable) {
+        for (const t of targets) {
+          pushEdge({
+            from: key,
+            to: t,
+            field,
+            kind: 'uncertain_edge',
+            reason: `untyped field ${callerLabel}.${field}`,
+          })
+        }
+        continue
+      }
+
+      // Mutable field dependency
+      const fieldAuth = authorityFresh ? callerAuth?.fields?.[field] : undefined
+      const status = fieldAuth?.status ?? 'unverified'
+      const edgeKind =
+        status === 'active'
+          ? 'proven_cut'
+          : status === 'none'
+            ? 'proven_fixed'
+            : 'uncertain_edge'
+      const reason =
+        edgeKind === 'uncertain_edge'
+          ? `unverified controller on ${callerLabel}.${field}`
+          : undefined
+      for (const t of targets) {
+        pushEdge({
+          from: key,
+          to: t,
+          field,
+          kind: edgeKind,
+          isFieldCut: edgeKind === 'proven_cut',
+          authority: edgeKind === 'proven_cut' ? fieldAuth : undefined,
+          reason,
+        })
+      }
+    }
+
+    // Conservative bytecode literal check: any in-graph contract address embedded
+    // in bytecode (or proxy shell bytecode) that no declared field explained becomes
+    // an uncertain inbound edge so Pass 2 cannot emit a false green.
+    // Non-active proxies must check BOTH implementation and shell bytecode literals.
+    const literalSources: [Set<string>, string][] =
+      callerStatus === 'active'
+        ? [[shellBytecodeAddrSet, '$proxyShellBytecodeAddresses']]
+        : [
+            [bytecodeAddrSet, '$bytecodeAddresses'],
+            [shellBytecodeAddrSet, '$proxyShellBytecodeAddresses'],
+          ]
+    for (const [literalSet, fieldName] of literalSources) {
+      for (const literal of literalSet) {
+        if (literal === key || !contracts.has(literal)) continue
+        if (explainedTargets.has(literal)) continue
+        pushEdge({
+          from: key,
+          to: literal,
+          field: fieldName,
+          kind: 'uncertain_edge',
+          reason: `hardcoded bytecode reference in ${callerLabel}`,
+        })
+      }
+    }
+  }
+
+  return edges
+}
+
+function solvePass1MustBlock(
+  ctx: GraphContext,
+  edges: ClassifiedEdge[],
+): Map<string, Set<ChainSpecificAddress>> {
+  const { contracts, generalUpgradeStatus, retirementByKey } = ctx
+  const outFixed = new Map<string, ClassifiedEdge[]>()
+  for (const edge of edges) {
+    if (edge.kind !== 'proven_fixed') continue
+    let list = outFixed.get(edge.from)
+    if (!list) {
+      list = []
+      outFixed.set(edge.from, list)
+    }
+    list.push(edge)
+  }
+
+  const blockedBy = new Map<string, Set<ChainSpecificAddress>>()
+  const queue: string[] = []
+
+  for (const [key, entry] of contracts) {
+    if (
+      retirementByKey.get(key)?.kind === 'user' &&
+      generalUpgradeStatus.get(key) === 'none'
+    ) {
+      blockedBy.set(key, new Set([entry.address]))
+      queue.push(key)
+    }
+  }
+
+  for (const current of queue) {
+    const currentBlockers = blockedBy.get(current)
+    if (!currentBlockers) continue
+    for (const edge of outFixed.get(current) ?? []) {
+      // Only traverse through vertices whose general upgrade is proven none (no false reds)
+      if (generalUpgradeStatus.get(edge.to) !== 'none') continue
+      let targetBlockers = blockedBy.get(edge.to)
+      const before = targetBlockers?.size ?? 0
+      if (!targetBlockers) {
+        targetBlockers = new Set()
+        blockedBy.set(edge.to, targetBlockers)
+      }
+      for (const b of currentBlockers) targetBlockers.add(b)
+      if (targetBlockers.size > before) {
+        queue.push(edge.to)
+      }
+    }
+  }
+
+  return blockedBy
+}
+
+interface ReplaceableState {
+  replaceable: Set<string>
+  replacedViaByKey: Map<string, ReplacementStep[]>
+}
+
+function solvePass2Replaceable(
+  ctx: GraphContext,
+  edges: ClassifiedEdge[],
+  blockedBy: Map<string, Set<ChainSpecificAddress>>,
+): ReplaceableState {
+  const {
+    contracts,
+    generalUpgradeStatus,
+    generalUpgradeSummary,
+    retirementByKey,
+    coverageReasonsByChain,
+  } = ctx
+
+  const inEdges = new Map<string, ClassifiedEdge[]>()
+  const outEdges = new Map<string, ClassifiedEdge[]>()
+  for (const edge of edges) {
+    let incoming = inEdges.get(edge.to)
+    if (!incoming) {
+      incoming = []
+      inEdges.set(edge.to, incoming)
+    }
+    incoming.push(edge)
+
+    let outgoing = outEdges.get(edge.from)
+    if (!outgoing) {
+      outgoing = []
+      outEdges.set(edge.from, outgoing)
+    }
+    outgoing.push(edge)
+  }
+
+  const replaceable = new Set<string>()
+  const replacedViaByKey = new Map<string, ReplacementStep[]>()
+  const worklist: string[] = []
+
+  // Base case: active-upgradeable contracts seed R
+  for (const [key] of contracts) {
+    if (generalUpgradeStatus.get(key) === 'active') {
+      replaceable.add(key)
+      worklist.push(key)
+    }
+  }
+
+  const tryAdmit = (key: string): boolean => {
+    if (replaceable.has(key) || blockedBy.has(key)) return false
+    const chainReasons = coverageReasonsByChain.get(chainOf(key)) ?? []
+    if (chainReasons.length > 0) return false
+    const ret = retirementByKey.get(key)
+    if (ret?.kind !== 'protocol') {
+      return false
+    }
+    const incoming = inEdges.get(key) ?? []
+    const allowStandalone = ret.standalone === true
+    if (incoming.length === 0 && !allowStandalone) return false
+
+    const steps: ReplacementStep[] = []
+
+    for (const edge of incoming) {
+      if (edge.kind === 'uncertain_edge') return false
+      const fromEntry = contracts.get(edge.from)
+      if (!fromEntry) return false
+
+      if (edge.kind === 'proven_cut') {
+        if (edge.isFieldCut) {
+          steps.push({
+            via: fromEntry.address,
+            field: edge.field,
+            operation: 'overwrite',
+            actors: edge.authority?.actors,
+          })
+        } else {
+          steps.push({
+            via: fromEntry.address,
+            field: edge.field,
+            operation: 'upgrade',
+            actors: generalUpgradeSummary.get(edge.from)?.actors,
+          })
+        }
+      } else if (edge.kind === 'proven_fixed') {
+        if (!replaceable.has(edge.from)) return false
+        const parentSteps = replacedViaByKey.get(edge.from)
+        if (parentSteps && parentSteps.length > 0) {
+          steps.push(...parentSteps)
+        } else if (generalUpgradeStatus.get(edge.from) === 'active') {
+          steps.push({
+            via: fromEntry.address,
+            field: edge.field,
+            operation: 'upgrade',
+            actors: generalUpgradeSummary.get(edge.from)?.actors,
+          })
+        }
+      }
+    }
+
+    replaceable.add(key)
+    replacedViaByKey.set(key, dedupeSteps(steps))
+    return true
+  }
+
+  // Initial pass over all candidates
+  for (const [key] of contracts) {
+    if (tryAdmit(key)) {
+      worklist.push(key)
+    }
+  }
+
+  // Least-fixpoint propagation
+  for (const current of worklist) {
+    for (const edge of outEdges.get(current) ?? []) {
+      if (tryAdmit(edge.to)) {
+        worklist.push(edge.to)
+      }
+    }
+  }
+
+  return { replaceable, replacedViaByKey }
+}
+
+function dedupeSteps(steps: ReplacementStep[]): ReplacementStep[] {
+  const seen = new Set<string>()
+  const result: ReplacementStep[] = []
+  for (const step of steps) {
+    const id = `${step.via}|${step.field}|${step.operation}`
+    if (seen.has(id)) continue
+    seen.add(id)
+    result.push(step)
+  }
+  return result
+}
+
+function dedupeReasons(reasons: string[]): string[] {
+  return [...new Set(reasons)]
+}
+
+export function getContractMutability(
+  entries: EntryParameters[],
+  options: MutabilityOptions,
+): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+  const ctx = buildContext(entries, options)
+  const edges = classifyEdges(ctx, options)
+  const blockedBy = solvePass1MustBlock(ctx, edges)
+  const { replaceable, replacedViaByKey } = solvePass2Replaceable(
+    ctx,
+    edges,
+    blockedBy,
+  )
+
+  const inEdges = new Map<string, ClassifiedEdge[]>()
+  for (const edge of edges) {
+    let list = inEdges.get(edge.to)
+    if (!list) {
+      list = []
+      inEdges.set(edge.to, list)
+    }
+    list.push(edge)
+  }
+
+  const results = new Map<ChainSpecificAddress, ContractMutabilityOutput>()
+  for (const [key, entry] of ctx.contracts) {
+    const upgStatus = ctx.generalUpgradeStatus.get(key) ?? 'unverified'
+    if (upgStatus === 'active') {
+      const actors = ctx.generalUpgradeSummary.get(key)?.actors
+      results.set(entry.address, {
+        verdict: 'upgradeable',
+        ...(actors && actors.length > 0 ? { actors } : {}),
+      })
+      continue
+    }
+
+    const blockers = blockedBy.get(key)
+    if (blockers && blockers.size > 0) {
+      results.set(entry.address, {
+        verdict: 'immutable',
+        blockedBy: [...blockers].sort(),
+      })
+      continue
+    }
+
+    if (replaceable.has(key)) {
+      const steps = replacedViaByKey.get(key)
+      results.set(entry.address, {
+        verdict: 'replaceable',
+        ...(steps && steps.length > 0 ? { replacedVia: steps } : {}),
+      })
+      continue
+    }
+
+    // Collect concise reasons for `unknown`
+    const reasons: string[] = []
+    if (!ctx.authorityFresh) {
+      reasons.push('authority needs remodel')
+    }
+    for (const cr of ctx.coverageReasonsByChain.get(chainOf(key)) ?? []) {
+      reasons.push(cr)
+    }
+    if (upgStatus === 'unverified') {
+      reasons.push('unverified upgrade authority')
+    }
+    if (ctx.retirementByKey.get(key) === undefined) {
+      reasons.push('missing retirement scope')
+    }
+
+    const incoming = inEdges.get(key) ?? []
+    if (incoming.length === 0) {
+      reasons.push('no modeled caller path')
+    } else {
+      for (const edge of incoming) {
+        if (edge.kind === 'uncertain_edge' && edge.reason) {
+          reasons.push(edge.reason)
+        } else if (
+          edge.kind === 'proven_fixed' &&
+          !replaceable.has(edge.from)
+        ) {
+          reasons.push(
+            `unproven caller ${labelOf(ctx.contracts, edge.from)}.${edge.field}`,
+          )
+        }
+      }
+    }
+
+    results.set(entry.address, {
+      verdict: 'unknown',
+      reasons: dedupeReasons(reasons),
+    })
+  }
+
+  return results
+}
+
+/**
+ * Computes contract mutability verdicts for a discovery cluster (`[own, ...refs]`)
+ * directly from published `discovered.json` permissions and on-disk template/project
+ * configs.
+ *
+ * Freshness is checked against `own.modelledAgainst` using each referenced module's
+ * `permissionsConfigHash` (the base-branch Clingo hash), so non-address onchain
+ * value changes in shared modules never invalidate consumer verdicts.
+ */
+export function computeClusterMutability(
+  discoveries: DiscoveryOutput[],
+  configReader: ConfigReader,
+  templateService: TemplateService,
+): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+  const own = discoveries[0]
+  if (!own) return new Map()
+
+  // Clone entries before attaching permissions so callers' DiscoveryOutputs are never mutated.
+  const cloned = discoveries.map((d) => ({
+    ...d,
+    entries: d.entries.map((e) => ({ ...e })),
+  }))
+  attachPermissions(cloned)
+
+  const refsFresh = discoveries
+    .slice(1)
+    .every(
+      (ref) =>
+        ref.permissionsConfigHash !== undefined &&
+        own.modelledAgainst?.[ref.name] === ref.permissionsConfigHash,
+    )
+  const authorityFresh = own.permissionsConfigHash !== undefined && refsFresh
+
+  const permissionsByAddress = new Map<string, ContractPermission>()
+  const colorByAddress = new Map<string, ColorContract>()
+  const allEntries: EntryParameters[] = []
+
+  for (const discovery of cloned) {
+    const config = configReader.readConfig(discovery.name)
+    for (const entry of discovery.entries) {
+      allEntries.push(entry)
+      if (entry.type === 'Reference') continue
+      const key = entry.address.toLowerCase()
+      if (permissionsByAddress.has(key)) continue
+
+      const permTemplate =
+        entry.template !== undefined
+          ? templateService.loadContractPermissionTemplate(entry.template)
+          : ContractPermission.parse({})
+      const permOverride =
+        config.permission.overrides?.[entry.address.toString()] ??
+        ContractPermission.parse({})
+      permissionsByAddress.set(
+        key,
+        mergePermissionContract(permTemplate, permOverride),
+      )
+
+      const colorTemplate = templateService.loadContractTemplateColor(
+        entry.template,
+      )
+      const colorOverride =
+        config.color.overrides?.[entry.address.toString()] ??
+        ColorContract.parse({})
+      colorByAddress.set(key, mergeColorContract(colorTemplate, colorOverride))
+    }
+  }
+
+  const authority = deriveContractAuthority(allEntries, permissionsByAddress)
+  return getContractMutability(allEntries, {
+    authority,
+    authorityFresh,
+    permissionsByAddress,
+    colorByAddress,
+  })
+}
+
+export function computeProjectMutability(
+  project: string,
+  configReader: ConfigReader,
+  templateService: TemplateService,
+): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+  const discoveries = configReader.readDiscoveryWithReferences(project)
+  return computeClusterMutability(discoveries, configReader, templateService)
+}

@@ -1,0 +1,99 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
+import { expect } from 'earl'
+import type { StructureEntry } from '../output/types'
+import {
+  getProxyAdminUpgradeAuthority,
+  isDetectedProxyType,
+} from './proxyUpgradeAuthority'
+
+const ADDR = ChainSpecificAddress(
+  'eth:0x1111111111111111111111111111111111111111',
+)
+const ADMIN = ChainSpecificAddress(
+  'eth:0x2222222222222222222222222222222222222222',
+)
+
+function entry(
+  proxyType: string | undefined,
+  values?: StructureEntry['values'],
+): StructureEntry {
+  return { type: 'Contract', address: ADDR, proxyType, values }
+}
+
+describe(getProxyAdminUpgradeAuthority.name, () => {
+  it('treats immutable, EIP1167, and gnosis safe as non-proxies', () => {
+    expect(isDetectedProxyType('immutable')).toEqual(false)
+    expect(isDetectedProxyType('EIP1167 proxy')).toEqual(false)
+    expect(isDetectedProxyType('gnosis safe')).toEqual(false)
+    expect(getProxyAdminUpgradeAuthority(entry('immutable'))).toEqual({
+      kind: 'none',
+    })
+    expect(getProxyAdminUpgradeAuthority(entry('EIP1167 proxy'))).toEqual({
+      kind: 'none',
+    })
+  })
+
+  it('requires $adminProvenance = "slot" for EIP1967 proxies', () => {
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('EIP1967 proxy', {
+          $admin: ADMIN.toString(),
+          $adminProvenance: 'slot',
+        }),
+      ),
+    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('EIP1967 proxy', {
+          $admin: ADMIN.toString(),
+          $adminProvenance: 'ownerFallback',
+        }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('EIP1967 proxy', {
+          $admin: ADMIN.toString(),
+          $adminProvenance: 'zero',
+        }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('EIP1967 proxy', { $admin: ADMIN.toString() }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+  })
+
+  it('returns none when $immutable is true', () => {
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('StarkWare proxy', {
+          $admin: ADMIN.toString(),
+          $immutable: true,
+        }),
+      ),
+    ).toEqual({ kind: 'none' })
+  })
+
+  it('returns verified for verified admin-slot proxy types and unverified for Beacon/Diamond', () => {
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('Arbitrum proxy', { $admin: ADMIN.toString() }),
+      ),
+    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('Beacon proxy', { $admin: ADMIN.toString() }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+
+    expect(getProxyAdminUpgradeAuthority(entry('EIP2535 diamond', {}))).toEqual(
+      { kind: 'unverified' },
+    )
+  })
+})

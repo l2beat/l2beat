@@ -1072,3 +1072,25 @@ Example configuration:
   }
 }
 ```
+
+## Contract mutability
+
+Discovery can classify whether each contract in a project cluster is `upgradeable`, `replaceable`, `immutable`, or `unknown` via `computeProjectMutability` and `getContractMutability`. Verdicts are computed on disk from published `discovered.json` permissions (`receivedPermissions`) and template/project configs, leaving `permissionsConfigHash` and published `permissions` untouched.
+
+### Config keys
+
+- **`fields.<actor>.permissions[].mutates`** (`string[]`): Lists the dependency field names on this contract that the permission can overwrite (e.g., `"mutates": ["verifier"]`). Authority is derived directly from the published `receivedPermissions` for that permission.
+- **`fields.<actor>.permissions[].scope`** (`"scoped"`): Marks an `"upgrade"` permission as limited (for example, changing only a specific parameter rather than general contract bytecode) so it does not prove general upgradeability.
+- **`dependencies`** (`Record<string, "fixed" | "$self" | false>`): Classifies address-bearing fields on a contract:
+  - `"fixed"`: Hardcoded or immutable dependency that cannot be swapped without upgrading or replacing the caller.
+  - `"$self"`: Field that only the contract itself can mutate (for example via an `onlySelf` governance hook).
+  - `false`: Address field that is not a runtime code dependency (excluded from reachability and errored-field coverage checks).
+- **`retirement`** (`{ kind: "protocol" | "user", standalone?: boolean, reason?: string }`): States whether retiring the contract without upgrading its code is a protocol-only operation (`"protocol"`) or requires users to move funds/state (`"user"`, requiring a `reason`). Set `"standalone": true` with `"kind": "protocol"` when a contract has no upstream callers to replace it but can still retire its vulnerable primitive in place or sweep funds without user migration. Contracts whose `$stateless` bytecode scan passes default to `"protocol"`.
+- **`nonBlockingSafeGuardFor`** (`string`): Placed on a Gnosis Safe guard template to name the field storing the Safe address it is bound to (for example `"safe"` on `LivenessGuard`) when the guard only logs and cannot block transactions for that Safe.
+
+### Verdict rules
+
+1. **Authority derivation (`deriveContractAuthority`):** Reuses published `receivedPermissions` (`ultimatePermission`) paired with a small liveness fixpoint (non-burn, non-alias EOAs, explicit `canActIndependently: true`, and multisigs meeting threshold with non-blocking `$safeGuard`). A permission is `active` if at least one final receiver is live with no conditional hop or unverified Safe guard on its `via` path, `none` if no non-burn or unresolved holder can execute, and `unverified` otherwise (including any undiscovered holder).
+2. **Pass 1 (`immutable`):** Walks `fixed` edges from proven `user`-retirement roots with `generalUpgrade = none` through `generalUpgrade = none` contracts.
+3. **Pass 2 (`upgradeable` / `replaceable`):** Least fixpoint seeded by `generalUpgrade = active` and `standalone: true` protocol contracts. A contract enters `replaceable` if it is not blocked by Pass 1, has `retirement.kind = "protocol"`, has complete bytecode/field coverage, has at least one cut or replaceable caller edge, and every incoming edge is either cut or from a replaceable contract. Proxy shells are tracked separately via `$proxyShellBytecodeAddresses` so implementation upgrades never clear shell-bound dependencies.
+4. **Anything unproven resolves to `unknown`** with human-readable reasons.

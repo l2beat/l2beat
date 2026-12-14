@@ -1,0 +1,416 @@
+import { ChainSpecificAddress, unique } from '@l2beat/shared-pure'
+import type {
+  ContractPermission,
+  RawPermissionConfiguration,
+} from '../config/PermissionConfig'
+import {
+  isAlias,
+  isBurnAddress,
+  isZeroAddress,
+} from '../modelling/addressClassification'
+import type {
+  AuthoritySummary,
+  ContractAuthority,
+  EntryParameters,
+  ReceivedPermission,
+} from '../output/types'
+import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
+import { toAddressArray } from './extractors'
+import { interpolateString } from './interpolateString'
+
+interface IndexedReceivedPermission {
+  receiver: ChainSpecificAddress
+  perm: ReceivedPermission
+}
+
+const SAFE_PROXY_TYPE = 'gnosis safe'
+
+/**
+ * Derives 3-valued executable authority (`active` | `none` | `unverified`)
+ * directly from the published `receivedPermissions` (`ultimatePermission`)
+ * already stored in `discovered.json`, paired with a small liveness fixpoint.
+ *
+ * This avoids maintaining a second reachability model alongside Clingo's
+ * published permissions model.
+ */
+export function deriveContractAuthority(
+  entries: EntryParameters[],
+  permissionsByAddress: Map<string, ContractPermission>,
+): Record<ChainSpecificAddress, ContractAuthority> {
+  const byLower = new Map<string, EntryParameters>()
+  const allAddresses = new Set<string>()
+
+  for (const entry of entries) {
+    const lower = entry.address.toLowerCase()
+    allAddresses.add(lower)
+    if (entry.type === 'Reference') continue
+    byLower.set(lower, entry)
+  }
+
+  // Inverted index of published final permissions (`receivedPermissions`) by `from`.
+  const receivedByFrom = new Map<string, IndexedReceivedPermission[]>()
+  for (const entry of byLower.values()) {
+    for (const perm of entry.receivedPermissions ?? []) {
+      const fromKey = perm.from.toLowerCase()
+      let list = receivedByFrom.get(fromKey)
+      if (!list) {
+        list = []
+        receivedByFrom.set(fromKey, list)
+      }
+      list.push({ receiver: entry.address, perm })
+    }
+  }
+
+  const isSafeGuardNonBlocking = (entry: EntryParameters): boolean => {
+    if (entry.proxyType !== SAFE_PROXY_TYPE) return true
+    const rawGuard = entry.values?.['$safeGuard']
+    if (typeof rawGuard !== 'string') return false
+    const guardAddr = ChainSpecificAddress(rawGuard)
+    if (isZeroAddress(guardAddr)) return true
+
+    const guardKey = guardAddr.toLowerCase()
+    const guardEntry = byLower.get(guardKey)
+    const guardPerm = permissionsByAddress.get(guardKey)
+    const safeField = guardPerm?.nonBlockingSafeGuardFor
+    if (!guardEntry || !safeField) return false
+
+    return toAddressArray(guardEntry.values?.[safeField]).some(
+      (a) => a.toLowerCase() === entry.address.toLowerCase(),
+    )
+  }
+
+  // Least fixpoint 1: proven-live actors.
+  const live = new Set<string>()
+  for (const [key, entry] of byLower) {
+    if (
+      entry.type === 'EOA' &&
+      !isBurnAddress(entry.address) &&
+      !isAlias(entry.address, allAddresses)
+    ) {
+      live.add(key)
+    }
+    if (permissionsByAddress.get(key)?.canActIndependently === true) {
+      live.add(key)
+    }
+  }
+
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const [key, entry] of byLower) {
+      if (live.has(key) || entry.type !== 'Contract') continue
+      const msig = readMultisig(entry)
+      if (!msig) continue
+      if (
+        entry.proxyType === SAFE_PROXY_TYPE &&
+        !isSafeGuardNonBlocking(entry)
+      ) {
+        continue
+      }
+      const liveMembers = msig.members.filter((m) =>
+        live.has(m.toLowerCase()),
+      ).length
+      if (liveMembers >= msig.threshold) {
+        live.add(key)
+        changed = true
+      }
+    }
+  }
+
+  // Least fixpoint 2: actors that could potentially execute (used to distinguish
+  // `none` from `unverified`, failing safe to `unverified` on anything unproven).
+  const potential = new Set<string>(live)
+  for (const [key, entry] of byLower) {
+    if (isBurnAddress(entry.address)) continue
+    if (entry.type === 'EOA') {
+      // Non-burn EOAs including L1->L2 aliases can potentially act.
+      potential.add(key)
+      continue
+    }
+    if (entry.type !== 'Contract') continue
+    const msig = readMultisig(entry)
+    if (!msig) {
+      // Any non-burn, non-multisig contract might have an execution path.
+      potential.add(key)
+      continue
+    }
+    if (entry.proxyType === SAFE_PROXY_TYPE) {
+      if (!isSafeGuardNonBlocking(entry)) {
+        potential.add(key)
+        continue
+      }
+      const modules = toAddressArray(entry.values?.['GnosisSafe_modules'])
+      if (modules.some((m) => !isBurnAddress(m))) {
+        potential.add(key)
+        continue
+      }
+    }
+  }
+
+  let potChanged = true
+  while (potChanged) {
+    potChanged = false
+    for (const [key, entry] of byLower) {
+      if (potential.has(key) || entry.type !== 'Contract') continue
+      if (isBurnAddress(entry.address)) continue
+      const msig = readMultisig(entry)
+      if (!msig) continue
+      const potMembers = msig.members.filter((m) => {
+        if (isBurnAddress(m)) return false
+        const mKey = m.toLowerCase()
+        // Undiscovered non-burn member could be live.
+        return !byLower.has(mKey) || potential.has(mKey)
+      }).length
+      if (potMembers >= msig.threshold) {
+        potential.add(key)
+        potChanged = true
+      }
+    }
+  }
+
+  const canBeLive = (addr: ChainSpecificAddress): boolean => {
+    if (isBurnAddress(addr)) return false
+    const key = addr.toLowerCase()
+    // Undiscovered non-burn holder must resolve to unverified, never none.
+    if (!byLower.has(key)) return true
+    return potential.has(key)
+  }
+
+  const isPermissionUnconditionallyActive = (
+    item: IndexedReceivedPermission,
+  ): boolean => {
+    if (!live.has(item.receiver.toLowerCase())) return false
+    if (item.perm.condition !== undefined) return false
+    for (const hop of item.perm.via ?? []) {
+      if (hop.condition !== undefined) return false
+      const hopEntry = byLower.get(hop.address.toLowerCase())
+      if (
+        hopEntry?.proxyType === SAFE_PROXY_TYPE &&
+        !isSafeGuardNonBlocking(hopEntry)
+      ) {
+        return false
+      }
+    }
+    return true
+  }
+
+  const summarizeAuthority = (
+    matching: IndexedReceivedPermission[],
+    rawHolders: ChainSpecificAddress[],
+    hasUnresolved: boolean,
+  ): AuthoritySummary => {
+    const activeActors = unique(
+      matching.filter(isPermissionUnconditionallyActive).map((m) => m.receiver),
+    ).sort()
+    if (activeActors.length > 0) {
+      return { status: 'active', actors: activeActors }
+    }
+
+    if (hasUnresolved) {
+      return { status: 'unverified' }
+    }
+
+    if (matching.some((m) => canBeLive(m.receiver))) {
+      return { status: 'unverified' }
+    }
+
+    // Any non-burn raw holder that did not resolve into `matching` (either
+    // undiscovered, or a non-independent contract with no final receiver)
+    // must keep authority `unverified`, never `none`.
+    const accountedHolders = new Set<string>()
+    for (const m of matching) {
+      accountedHolders.add(m.receiver.toLowerCase())
+      for (const hop of m.perm.via ?? []) {
+        accountedHolders.add(hop.address.toLowerCase())
+      }
+    }
+    for (const holder of rawHolders) {
+      if (isBurnAddress(holder)) continue
+      const hKey = holder.toLowerCase()
+      if (!byLower.has(hKey)) {
+        return { status: 'unverified' }
+      }
+      if (!accountedHolders.has(hKey) && canBeLive(holder)) {
+        return { status: 'unverified' }
+      }
+    }
+
+    return { status: 'none' }
+  }
+
+  const result: Record<ChainSpecificAddress, ContractAuthority> = {}
+
+  for (const [key, entry] of byLower) {
+    if (entry.type !== 'Contract') continue
+    const permConfig = permissionsByAddress.get(key)
+    const fromPerms = receivedByFrom.get(key) ?? []
+
+    // 1. General upgrade authority
+    const scopedUpgradeRoles = new Set<string>()
+    const explicitGeneralUpgradeFields: {
+      field: string
+      perm: RawPermissionConfiguration
+    }[] = []
+    for (const [field, fieldCfg] of Object.entries(permConfig?.fields ?? {})) {
+      for (const p of fieldCfg?.permissions ?? []) {
+        if (p.type !== 'upgrade') continue
+        if (p.scope === 'scoped') {
+          scopedUpgradeRoles.add(p.role ?? '.' + field)
+        } else {
+          explicitGeneralUpgradeFields.push({ field, perm: p })
+        }
+      }
+    }
+
+    const proxyAuth = getProxyAdminUpgradeAuthority(entry)
+    let upgradeUnresolved = false
+    const rawUpgradeHolders: ChainSpecificAddress[] = []
+
+    for (const { field } of explicitGeneralUpgradeFields) {
+      if (entry.errors?.[field] !== undefined) {
+        upgradeUnresolved = true
+      }
+      rawUpgradeHolders.push(...toAddressArray(entry.values?.[field]))
+    }
+
+    if (proxyAuth.kind === 'verified') {
+      rawUpgradeHolders.push(...proxyAuth.admins)
+    } else if (proxyAuth.kind === 'unverified') {
+      // Unverified proxy admin (e.g. EIP-1967 ownerFallback / zero, Beacon, Diamond)
+      // cannot prove `none` unless overridden by a verified non-$admin upgrade declaration.
+      if (
+        explicitGeneralUpgradeFields.length === 0 ||
+        explicitGeneralUpgradeFields.some((f) => f.field === '$admin')
+      ) {
+        upgradeUnresolved = true
+      }
+    }
+
+    const matchingUpgradePerms = fromPerms.filter(({ perm }) => {
+      if (perm.permission !== 'upgrade') return false
+      if (perm.role !== undefined && scopedUpgradeRoles.has(perm.role)) {
+        return false
+      }
+      // Do not trust `$admin`-backed upgrade permissions when proxy admin
+      // provenance is unverified (e.g. `ownerFallback`, `zero`, `Beacon proxy`).
+      if (
+        proxyAuth.kind !== 'verified' &&
+        (perm.role === 'admin' || perm.role === '.$admin')
+      ) {
+        return false
+      }
+      return true
+    })
+
+    const generalUpgrade = summarizeAuthority(
+      matchingUpgradePerms,
+      rawUpgradeHolders,
+      upgradeUnresolved,
+    )
+
+    // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
+    const mutatorsByField = new Map<
+      string,
+      { actorField: string; perm: RawPermissionConfiguration }[]
+    >()
+    for (const [actorField, fieldCfg] of Object.entries(
+      permConfig?.fields ?? {},
+    )) {
+      for (const p of fieldCfg?.permissions ?? []) {
+        for (const targetField of p.mutates ?? []) {
+          let list = mutatorsByField.get(targetField)
+          if (!list) {
+            list = []
+            mutatorsByField.set(targetField, list)
+          }
+          list.push({ actorField, perm: p })
+        }
+      }
+    }
+
+    const fieldAuthorities: Record<string, AuthoritySummary> = {}
+    for (const [targetField, mutators] of mutatorsByField) {
+      let fieldUnresolved = false
+      const rawFieldHolders: ChainSpecificAddress[] = []
+      const matched: IndexedReceivedPermission[] = []
+
+      for (const { actorField, perm } of mutators) {
+        if (entry.errors?.[actorField] !== undefined) {
+          fieldUnresolved = true
+        }
+        rawFieldHolders.push(...toAddressArray(entry.values?.[actorField]))
+
+        const expectedRole = perm.role ?? '.' + actorField
+        const siblings = (
+          permConfig?.fields?.[actorField]?.permissions ?? []
+        ).filter(
+          (p) =>
+            p.type === perm.type &&
+            (p.role ?? '.' + actorField) === expectedRole,
+        )
+        const expectedDesc =
+          siblings.length > 1
+            ? interpolateString(perm.description, entry)
+            : undefined
+        const expectedCond =
+          siblings.length > 1
+            ? interpolateString(perm.condition, entry)
+            : undefined
+
+        for (const item of fromPerms) {
+          if (item.perm.permission !== perm.type) continue
+          if (item.perm.role !== expectedRole) continue
+          if (siblings.length > 1) {
+            if (item.perm.description !== expectedDesc) continue
+            if (item.perm.condition !== expectedCond) continue
+          }
+          matched.push(item)
+        }
+      }
+
+      fieldAuthorities[targetField] = summarizeAuthority(
+        matched,
+        rawFieldHolders,
+        fieldUnresolved,
+      )
+    }
+
+    for (const [targetField, dep] of Object.entries(
+      permConfig?.dependencies ?? {},
+    )) {
+      if (dep !== '$self') continue
+      if (fieldAuthorities[targetField]?.status === 'active') continue
+      if (live.has(key)) {
+        fieldAuthorities[targetField] = {
+          status: 'active',
+          actors: [entry.address],
+        }
+      } else if (generalUpgrade.status === 'active') {
+        fieldAuthorities[targetField] = generalUpgrade
+      } else if (canBeLive(entry.address)) {
+        fieldAuthorities[targetField] = { status: 'unverified' }
+      } else if (!fieldAuthorities[targetField]) {
+        fieldAuthorities[targetField] = { status: 'none' }
+      }
+    }
+
+    result[entry.address] = {
+      generalUpgrade,
+      ...(Object.keys(fieldAuthorities).length > 0
+        ? { fields: fieldAuthorities }
+        : {}),
+    }
+  }
+
+  return result
+}
+
+function readMultisig(
+  entry: EntryParameters,
+): { members: ChainSpecificAddress[]; threshold: number } | undefined {
+  const rawThreshold = entry.values?.['$threshold']
+  if (typeof rawThreshold !== 'number' || rawThreshold <= 0) return undefined
+  const members = toAddressArray(entry.values?.['$members'])
+  if (members.length === 0) return undefined
+  return { members, threshold: rawThreshold }
+}

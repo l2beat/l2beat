@@ -100,6 +100,7 @@ export {
   toRawDiscoveryOutput,
 } from './discovery/output/toDiscoveryOutput'
 export type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -132,6 +133,7 @@ export {
   get$Implementations,
   toAddressArray,
 } from './discovery/utils/extractors'
+export { computeProjectMutability } from './discovery/utils/mutability'
 export { getReachableEntries } from './discovery/utils/reachable'
 export { readJsonc } from './discovery/utils/readJsonc'
 export { sortBySeverity } from './discovery/utils/sortDiffs'
