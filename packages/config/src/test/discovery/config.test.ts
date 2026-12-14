@@ -1,5 +1,6 @@
 import {
   colorize,
+  findDuplicateJsoncKeys,
   generateClingoForDiscoveries,
   generatePermissionConfigHash,
   get$Implementations,
@@ -10,6 +11,8 @@ import {
 } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { readdirSync, readFileSync } from 'fs'
+import { join } from 'path'
 import { isDeepStrictEqual } from 'util'
 import { layer2s } from '../../processing/layer2s'
 import { layer3s } from '../../processing/layer3s'
@@ -364,6 +367,39 @@ describe('discovery config.jsonc', () => {
     }
   })
 
+  it('model.lp files do not hardcode addresses', () => {
+    const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
+    const files = collectFiles(paths.discovery, (name) => name === 'model.lp', [
+      '.flat',
+      '_clingo',
+    ])
+    for (const file of files) {
+      const content = readFileSync(file, 'utf8').replace(/%[^\n]*/g, '')
+      const hardcoded = (content.match(/0x[0-9a-fA-F]{40}/g) ?? []).filter(
+        (addr) => addr.toLowerCase() !== ZERO_ADDRESS,
+      )
+      assert(
+        hardcoded.length === 0,
+        `${file} hardcodes address(es): ${hardcoded.join(', ')}. Reference discovered fields instead.`,
+      )
+    }
+  })
+
+  it('jsonc configs and templates have no duplicate keys', () => {
+    const files = collectFiles(
+      paths.discovery,
+      (name) => name.endsWith('.jsonc'),
+      ['.flat'],
+    )
+    for (const file of files) {
+      const duplicates = findDuplicateJsoncKeys(readFileSync(file, 'utf8'))
+      assert(
+        duplicates.length === 0,
+        `${file} contains duplicate JSONC key(s): ${duplicates.join(', ')}`,
+      )
+    }
+  })
+
   it('model-permissions is up to date', () => {
     for (const c of configs) {
       const discoveries = loadDiscoveriesForModelling(c.name, configReader)
@@ -392,6 +428,23 @@ describe('discovery config.jsonc', () => {
     }
   }).timeout(10_000)
 })
+
+function collectFiles(
+  dir: string,
+  match: (name: string) => boolean,
+  skipDirs: string[],
+  out: string[] = [],
+): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (skipDirs.includes(entry.name)) continue
+      collectFiles(join(dir, entry.name), match, skipDirs, out)
+    } else if (match(entry.name)) {
+      out.push(join(dir, entry.name))
+    }
+  }
+  return out
+}
 
 function compareLeftKeysInRight(
   left: Record<string, any>,
