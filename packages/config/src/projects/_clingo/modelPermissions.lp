@@ -78,7 +78,6 @@ eoaWithUpgradePermissions(Eoa) :-
 #defined eoaProvenLive/1.
 #defined l2Alias/1.
 #defined canOriginate/1.
-#defined cannotOriginate/1.
 #defined safeGuard/2.
 #defined safeGuardNonBlocking/2.
 #defined safeGuardUnverified/1.
@@ -88,9 +87,9 @@ eoaWithUpgradePermissions(Eoa) :-
 #defined proxyGeneralUpgrade/3.
 #defined proxyGeneralUpgradePair/3.
 #defined unverifiedGeneralUpgrade/1.
-#defined fieldControl/5.
-#defined declaredFieldControl/3.
-#defined fieldControlUnresolved/3.
+#defined fieldControl/4.
+#defined declaredFieldControl/2.
+#defined fieldControlUnresolved/2.
 
 safeGuardUnverified(S) :- safeGuard(S, G), not safeGuardNonBlocking(S, G).
 
@@ -144,7 +143,6 @@ canActPotentially(X) :- safeHasUnmodeledModule(X).
 canActPotentially(X) :-
   addressType(X, contract),
   not msig(X, _),
-  not cannotOriginate(X),
   not burnAddress(X).
 
 canActPotentially(S) :-
@@ -196,28 +194,28 @@ generalUpgradeActor(Target, Actor) :-
   genUpgradeLive(Target, R),
   liveReaches(Actor, R).
 
-% Final 3-valued field replacement authority per (Target, Field, Operation)
-fieldAuthLive(Target, Field, Op, R) :-
-  fieldControl(R, Target, Field, Op, nil),
+% Final 3-valued field replacement authority per (Target, Field)
+fieldAuthLive(Target, Field, R) :-
+  fieldControl(R, Target, Field, nil),
   canActLive(R).
 
-fieldAuthPotential(Target, Field, Op) :-
-  fieldControl(R, Target, Field, Op, _),
+fieldAuthPotential(Target, Field) :-
+  fieldControl(R, Target, Field, _),
   canActPotentially(R).
-fieldAuthPotential(Target, Field, Op) :-
-  fieldControlUnresolved(Target, Field, Op).
+fieldAuthPotential(Target, Field) :-
+  fieldControlUnresolved(Target, Field).
 
-fieldAuthorityStatus(Target, Field, Op, live) :-
-  fieldAuthLive(Target, Field, Op, _).
-fieldAuthorityStatus(Target, Field, Op, unverified) :-
-  fieldAuthPotential(Target, Field, Op),
-  not fieldAuthLive(Target, Field, Op, _).
-fieldAuthorityStatus(Target, Field, Op, dead) :-
-  declaredFieldControl(Target, Field, Op),
-  not fieldAuthPotential(Target, Field, Op).
+fieldAuthorityStatus(Target, Field, live) :-
+  fieldAuthLive(Target, Field, _).
+fieldAuthorityStatus(Target, Field, unverified) :-
+  fieldAuthPotential(Target, Field),
+  not fieldAuthLive(Target, Field, _).
+fieldAuthorityStatus(Target, Field, dead) :-
+  declaredFieldControl(Target, Field),
+  not fieldAuthPotential(Target, Field).
 
-fieldAuthorityActor(Target, Field, Op, Actor) :-
-  fieldAuthLive(Target, Field, Op, R),
+fieldAuthorityActor(Target, Field, Actor) :-
+  fieldAuthLive(Target, Field, R),
   liveReaches(Actor, R).
 
 % END: Internal authority layer
@@ -233,5 +231,5 @@ fieldAuthorityActor(Target, Field, Op, Actor) :-
 #show eoaWithUpgradePermissions/1.
 #show generalUpgradeStatus/2.
 #show generalUpgradeActor/2.
-#show fieldAuthorityStatus/4.
-#show fieldAuthorityActor/4.
+#show fieldAuthorityStatus/3.
+#show fieldAuthorityActor/3.

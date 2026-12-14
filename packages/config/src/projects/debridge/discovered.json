@@ -3011,7 +3011,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26348055 },
-  "permissionsConfigHash": "0x67ab81634eac8ce7009bbbfb0e8084949550e6a5354d61f502e08f4d95e54471",
+  "permissionsConfigHash": "0xd7d8cbab6cd0e35065fa0cfcbcae46c8a9bf36e1511283cbe560465ce5c5a0e8",
   "permissions": {
     "eth:0x0746e7e4d15F30885616B4ac3D274393354E80c0": {
       "receivedPermissions": [
@@ -3539,17 +3539,6 @@
     }
   },
   "mutability": {
-    "eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "FeeTreasury" }
-      ]
-    },
-    "eth:0x4247c6f71407359E4C8D29787E98D752F264CD4b": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA": {
       "verdict": "upgradeable",
       "actors": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
@@ -3573,12 +3562,8 @@
     "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "IntentManagerValidator",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field IntentManagerValidator.accessControl"
       ]
     },
     "eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464": {
@@ -3593,78 +3578,25 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
     },
-    "eth:0xA7b88A746FA457578D5abd6234471f07D895F46b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xA813476c73514012F5825Cbd408d05A19742714e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "bytecodeLiteral",
-          "caller": "DeBridgeAllowanceHolder_v0_1_4"
-        }
-      ]
-    },
-    "eth:0xAE0361b1C3454b297129e01046057F1D294c7974": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xC2bAC0DB5B18B0c3225581Ba14BD0B448c623636": {
       "verdict": "upgradeable",
       "actors": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
     },
-    "eth:0xC86ab72dc6da7eF91a96650f3BC23125cD997130": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xCAceBE8c354b70Fa6E3107f3F6F699e4Fbb3A98B": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708": {
       "verdict": "upgradeable",
       "actors": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"]
     },
-    "eth:0xE4427af3555CD9303D728C491364FAdFDD7494Fe": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f": {
       "verdict": "upgradeable",
       "actors": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
     },
-    "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "DeBridgeIntentManager" }
-      ]
-    },
-    "eth:0xb54CD1e74f232C6de444464C81f81D13E6978816": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "DeBridgeIntentManager_v0_8_0" }
-      ]
-    },
     "eth:0xd2a4cA9DA7B84c16B888df340d96a5a92aA44F07": {
       "verdict": "upgradeable",
       "actors": ["eth:0xd6dF82F60a2FE1e61aEc29679bc4954F33D8C1EC"]
-    },
-    "eth:0xddddddddd4B6472c5002F95610b194D1161223d0": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66": {
       "verdict": "upgradeable",

@@ -228,7 +228,6 @@ describe('discovery mutability helpers', () => {
     expect(normalizeFieldDependency('fixed')).toEqual({ kind: 'fixed' })
     expect(normalizeFieldDependency('owner')).toEqual({
       kind: 'mutable',
-      operation: 'overwrite',
       controlledBy: ['owner'],
     })
     expect(normalizeFieldDependency(false)).toEqual(false)
@@ -274,23 +273,14 @@ describe(getContractMutability.name, () => {
           [B]: {
             generalUpgrade: { status: 'dead' },
             fields: {
-              activeVerifiers: { status: 'dead', operation: 'removeOrFreeze' },
+              activeVerifiers: { status: 'dead' },
             },
           },
           [C]: { generalUpgrade: { status: 'dead' } },
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
-          [
-            B.toLowerCase(),
-            makePerm({
-              activeVerifiers: {
-                kind: 'mutable',
-                operation: 'removeOrFreeze',
-                controlledBy: ['owner'],
-              },
-            }),
-          ],
+          [B.toLowerCase(), makePerm({ activeVerifiers: 'owner' })],
         ]),
         colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: C,
@@ -315,7 +305,6 @@ describe(getContractMutability.name, () => {
             fields: {
               activeVerifiers: {
                 status: 'live',
-                operation: 'removeOrFreeze',
                 actors: [D],
               },
             },
@@ -324,17 +313,7 @@ describe(getContractMutability.name, () => {
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
-          [
-            B.toLowerCase(),
-            makePerm({
-              activeVerifiers: {
-                kind: 'mutable',
-                operation: 'removeOrFreeze',
-                controlledBy: ['owner'],
-                selectorPinned: false,
-              },
-            }),
-          ],
+          [B.toLowerCase(), makePerm({ activeVerifiers: 'owner' })],
         ]),
         target: C,
         expectedVerdict: 'replaceable',
@@ -370,7 +349,7 @@ describe(getContractMutability.name, () => {
           [A]: {
             generalUpgrade: { status: 'dead' },
             fields: {
-              verifier: { status: 'live', operation: 'overwrite', actors: [D] },
+              verifier: { status: 'live', actors: [D] },
             },
           },
           [B]: { generalUpgrade: { status: 'dead' } },
@@ -380,11 +359,9 @@ describe(getContractMutability.name, () => {
         target: C,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(C)?.reasons ?? []).toInclude({
-            kind: 'untypedReference',
-            caller: 'OtherCaller',
-            field: 'mysteryRef',
-          })
+          expect(res.get(C)?.reasons ?? []).toInclude(
+            'untyped field OtherCaller.mysteryRef',
+          )
         },
       },
       {
@@ -427,11 +404,9 @@ describe(getContractMutability.name, () => {
         target: B,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(B)?.reasons ?? []).toInclude({
-            kind: 'untypedReference',
-            caller: 'ImmutablePool',
-            field: 'verifier',
-          })
+          expect(res.get(B)?.reasons ?? []).toInclude(
+            'untyped field ImmutablePool.verifier',
+          )
         },
       },
       {
@@ -475,10 +450,9 @@ describe(getContractMutability.name, () => {
         target: B,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(B)?.reasons ?? []).toInclude({
-            kind: 'bytecodeLiteral',
-            caller: 'LiveProxy',
-          })
+          expect(res.get(B)?.reasons ?? []).toInclude(
+            'hardcoded bytecode reference in LiveProxy',
+          )
         },
       },
       {
@@ -501,10 +475,9 @@ describe(getContractMutability.name, () => {
         target: C,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(C)?.reasons ?? []).toInclude({
-            kind: 'bytecodeLiteral',
-            caller: 'UnverifiedBeaconProxy',
-          })
+          expect(res.get(C)?.reasons ?? []).toInclude(
+            'hardcoded bytecode reference in UnverifiedBeaconProxy',
+          )
         },
       },
       {
@@ -517,9 +490,7 @@ describe(getContractMutability.name, () => {
         target: A,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(A)?.reasons ?? []).toInclude({
-            kind: 'staleAuthority',
-          })
+          expect(res.get(A)?.reasons ?? []).toInclude('authority needs remodel')
         },
       },
       {
@@ -542,11 +513,9 @@ describe(getContractMutability.name, () => {
         target: B,
         expectedVerdict: 'unknown',
         check: (res) => {
-          expect(res.get(B)?.reasons ?? []).toInclude({
-            kind: 'erroredField',
-            caller: 'BrokenContract',
-            field: 'hiddenRef',
-          })
+          expect(res.get(B)?.reasons ?? []).toInclude(
+            'errored discovery field BrokenContract.hiddenRef',
+          )
         },
       },
     ]
@@ -805,10 +774,10 @@ describe('Clingo authority & mutability integration', () => {
       )
       expect(fpAfter).not.toEqual(fpBefore)
 
-      // Persisting mutability via combinePermissionsIntoDiscovery does not affect diffContracts
+      // Persisting mutability via combinePermissionsIntoDiscovery omits non-precompile unknown entries and does not affect diffContracts
       const before = structuredClone(disc)
       combinePermissionsIntoDiscovery(disc, out, clusterEntries(registry))
-      expect(disc.mutability?.[verifier]?.verdict).toEqual('unknown')
+      expect(disc.mutability?.[verifier]).toEqual(undefined)
       const beforeEntry = before.entries[0]
       const afterEntry = disc.entries[0]
       if (beforeEntry && afterEntry) {

@@ -597,7 +597,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x061bbe9b9615dfd68486ea5902369674534c75b4e0579809e983ec32123c531e",
+  "permissionsConfigHash": "0x0560733c6c665bf41f31873bd1f553c7eb51cfb4c9bb60f4ff1848eecee9a9c1",
   "permissions": {
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
@@ -619,14 +619,6 @@
     }
   },
   "mutability": {
-    "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -641,32 +633,6 @@
     "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": {
       "verdict": "upgradeable",
       "actors": ["eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525"]
-    },
-    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AxelarGasService",
-          "field": "gasCollector"
-        }
-      ]
-    },
-    "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

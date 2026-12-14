@@ -972,9 +972,9 @@
     "starkex/StarkExchangeOld": "0x1349c13ead4263acc9bf71f1282c62684eebc9e54c3c2e0c9e4ce04e120b146e"
   },
   "usedBlockNumbers": { "ethereum": 21981331 },
-  "permissionsConfigHash": "0xcab4869638bce68f4357d703706a537ecf8968932a3ca1a9d2174c09be25a3ce",
+  "permissionsConfigHash": "0xc50231ccf152d86552ac78eff9d4c3eb64e72c1952ad322be69bf1a2f9c02236",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x4ae5b9cbd5a18d0d5403d0de2da9c2e2cd87e9cd71daf4cbe603a6809c15c364"
+    "shared-sharp-verifier": "0xcefadcc75ba3cad2710c8b188dcb87dd090c205c29ea5963120001ca5dc07b09"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {
@@ -1059,687 +1059,180 @@
     }
   },
   "mutability": {
-    "eth:0x01228f83C6664A14fC3Bb4EA28B7d1a2FC283bF1": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
     "eth:0x015381651F240Ed6C44122dCba6Cf807c9442CD6": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x032e5cDb729Ce94638ACA9e82A22688109B43046": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x03Fa911dfCa026D9C8Edb508851b390accF912e8": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x047Dd4275bbDc1eE6b8bf026239E203c617E86D1": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0x04bE0E2D5EcCC744BE21BFb28d91d4a3CBefA8EB": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x05C98569CA566a2035b87dE7d1b623C950798035": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x094bD609998F0D4504145adAaaC3C3B3406e0Ae3": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x0aCC3292202b05175F86C7Bf4bd6011eB79eC5cb": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x0cD0cDf0132c566db61B691BCEEBA2c4D8cA5CdC": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x13e120F6c8E747983F7aaF0f7731796bfcb0D934": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "referenceFactRegistry"
-        }
-      ]
-    },
-    "eth:0x14106Aa9431ED9b3006D742AEBf9f9930d7CE0C2": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x18d3f47Ff00272Db6db5D4548B5d7b6a0765138E": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x192292817680196A0215a50B07d1C5E7Ab8A8636": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
-    },
-    "eth:0x1A6F3bD4E4b80F85A0b1974b73D981F3295899ed": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x1BdE14B50e7dAeD71eE14F7e8defaa3d8A7D4420": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x1Db84E79E8daEC762d6aDaa5bf358A4Ba001E975": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x1E8E41141347E01f33d84718b7f4cEFB433D5a94": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierRecursive_2026_13.constructorArgs"]
     },
     "eth:0x1F038cdFeEE2Afa44a4213b12A6F0a5A7E6DE676": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x20F10963eBCA608f8B24a5AEE275861B20ec868E": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x21578B24F86AdF6f59C406f641F693745C31Ea8F": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x217750c27bE9147f9e358D9FF26a8224F8aCC214": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x24105e6697AdD9B4B1BDE04079a91BDFCCa24A47": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "bootloaderProgramContractAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "bootloaderProgramContractAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "bootloaderProgramContractAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x243682b9A01455ac671c97D8dE686EBd4EE25791": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x2867A4509B0969531641A42a3D4A9B0A07109B6B": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x28780349A33eEE56bb92241bAAB8095449e24306": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StarkExchange",
-          "field": "getRegisteredAvailabilityVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x28E3aD4201ba416B23d9950503dB28a9232BE32a": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x2b159027d7F0E23D5C15b0517e33DdA838C46045": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0x2c9726B081305F314A74D570F0FED8dd9fab01A1": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierStarknet_2026_13.constructorArgs"]
     },
     "eth:0x307982EB84858A04d32b5e0b72D152be5A3eEcEA": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x30EfaAA99f8eFe310D9FdC83072e2a04c093d400": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field CpuVerifierAllSolidity_2026_13.constructorArgs",
+        "untyped field CpuFrilessVerifier.constructorArgs",
+        "untyped field CpuVerifierDex_2026_13.constructorArgs",
+        "untyped field CpuVerifierRecursive_2026_13.constructorArgs",
+        "untyped field CpuVerifierSmall_2026_13.constructorArgs",
+        "untyped field CpuVerifierDexWithBitwise_2026_13.constructorArgs",
+        "untyped field CpuVerifierStarknet_2026_13.constructorArgs",
+        "untyped field CpuVerifierRecursiveLargeOutput_2026_13.constructorArgs",
+        "untyped field CpuVerifierPerpetual_2026_13.constructorArgs"
       ]
     },
     "eth:0x30F3AB988Cb00fe3Fb5ab891F50c13684770419b": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x32a91Ff604AB2aDCd832e91D68b2f3f25358FdAd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x351666E9EeA6E012f08695ccd1923f37519563f1": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x35e9F63Efc97E008f3f9097eA3293b540483e7Cb": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierRecursive_2026_13.constructorArgs"]
     },
     "eth:0x367B337Aa4A056CB78Fd74F94E283A73B27DfBB6": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x3E727f44Fd2c92bd960AAb86DaAcD1A831B16eba": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x3b1298395290Bb7924F0Fcc176DECF3B4879FE73": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StarkExchange",
-          "field": "getRegisteredVerifiers"
-        }
-      ]
-    },
-    "eth:0x3d571a45D2B14FF423D2DC4A0e7a46e07D9682bB": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierPerpetual_2026_13.constructorArgs"]
     },
     "eth:0x3d57526c1C8D63fa2A8704487Df65e9000166c8E": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x40864568f679c10aC9e72211500096a5130770fA": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "memoryPageFactRegistry"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x42AF9498647Be47A256C9cc8278eE94473Cb7771": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x450909cC615036Ca4772dDDd8a69988B031811c9": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x4576bA889ddCb27738c4D3b8dF2FF2616650BA0b": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60": {
       "verdict": "upgradeable",
@@ -1747,1414 +1240,329 @@
     },
     "eth:0x473E7B002f9A3109fd0FcdA4597935E4E610f367": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x4742f8723CAE9C17Cb1D54708898904fB43621c9": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x487175b93FDbac971ceB3a88b9843F46f1d5d2C8": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x4956bda1d23F75B988644329c5B06BD1494a72b6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "referenceFactRegistry"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x4A3635EEd2C38cB0Eac2D52ddE9CFaB49Be48C17": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x4D654CEd9cE0781986A4612C76e3e18D6D3B2fFB": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x4feFa770f154624067cF9d8Ff4B925a21E33Abe5": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x518c4A79a1102eEDc987005CA8cE6B87Ca14dDf8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StarkExchange",
-          "field": "orderRegistryAddress"
-        }
-      ]
-    },
-    "eth:0x5318edCfEcAF84EB5A3A4D364C2dCFF06083953E": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x53daC4aB94955f35657463252a7b25F343A14451": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x547eeCf2aeE8f3859732BCFFC70dE24C75CE0717": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x58600A1Dc51dcF7D4F541a8f1F5C6c6AA86cc515": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
-    },
-    "eth:0x5C1Ce45534A9c5f7F3E6683Cd79a8ad57EE3a9fe": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "referenceFactRegistry"
-        }
-      ]
-    },
-    "eth:0x5d07afFAfc8721Ef3dEe4D11A2D1484CBf6A9dDf": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x5d22045DAcEAB03B158031eCB7D9d06Fad24609b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x5f1AbAA5d375Edb7bEd213855D44268B844CD65d": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0x6097FC32a720D0DE369A67FecdBC91fE3C6Cc460": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0x61BF6C2C60E3416B13C3c8d0591AEDd4D9d398D1": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x62960C874379653D7BBe3644Ac653736Da2eda12": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0x630A97901Ac29590DF83f4A64B8D490D54caf239": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x634DCf4f1421Fc4D95A968A559a450ad0245804c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0x6454b594e2C968ab4BdA63139B0df83A4EfD4A6e": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x66F2345D003511a1A60D87E3984Bb8d12C21A970": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0x697Ce81ea1732c74850Eef111EbC47c0FBd14a0a": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x69833933e59269aB062eAfDe074C059ce5DC7755": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x6a67796ee97700B5B5f5aFBCFFDCbc5F80803F11": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x6cB3EE90C50a38A0e4662bB7e7E6e40B91361BF6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "referenceFactRegistry"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x704DFf65eD9b3d121d469b7A790A9927C853607F": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x71574057D12541ccDa98643aC56441838353A26D": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0x75D887d2437eF87EA17B93143716BECD7BBbCa0a": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0x78Af2BFB12Db15d35f7dE8DD77f29C299C78c590": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x7Da1225C752ab37E610a242D9D8a0548262E3fF7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "referenceFactRegistry"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0x7ca0201319f98b5494d90d0f8dA9427C64AF135e": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x8004e851fa3F3C66A3c80e4F7E96559f4C3E16a6": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierRecursiveLargeOutput_2026_13.constructorArgs"
       ]
     },
     "eth:0x8055948c530dbBc19cc350d53473EEe3a1e3d22B": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0x8488e8f4e26eBa40faE229AB653d98E341cbE57B": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0x86ABf7A15Ea9Ff955C0E6e168DA4cd009a8CdA46": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x88bA01753F2e96C3a00c6aaf76EaEB36Ccf715C1": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x8ad2429Dbd77ECe844ED28222b26798A9449C2F3": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0x8f3af16cF4eB89f256cDebeaDd46e1b982dC4775": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x91C57B64738b80f4494d83b485AD3f9C0f95E2A3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["untyped field CpuVerifierPerpetual_2026_13.constructorArgs"]
     },
     "eth:0x99480b7c32C4F8965fF1929a368Dd586C6DC3595": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierAllSolidity_2026_13.constructorArgs"
       ]
     },
     "eth:0x9A62fa46D88697bBbEFAf5F9Ef1234E6502d31a9": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierSmall_2026_13.constructorArgs"]
     },
     "eth:0x9Ddb8A6E3B23B33CE685e6d9f89f0ca25510AE6F": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierRecursiveLargeOutput_2026_13.constructorArgs"
       ]
     },
     "eth:0x9E614a417f8309575fC11b175A51599661f2Bd21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x9d820BA19fBAbE91F01413a7a7Ae554925CF95Fc": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x9e4FdD8ff1b11e8f788Af77caA4b0037c137EcC1": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x9fb7F48dCB26b7bFA4e580b2dEFf637B13751942": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "referenceFactRegistry"
-        }
-      ]
-    },
-    "eth:0xA55C0F91945958C40f7fa41EB650340245F4B6c2": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0xA9baC69dbcC703096Ee4db8B6Fdb8480a4DC2DAE": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xA9db7bDfbc3664C8954f490e4d94B8607a080f23": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xAC6250BCc9C806FDFFAd774276c7584CDCFE3ac0": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xAaAe0edF6536de72E7163D293518c40011179f8a": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0xB5A5759Dd063899F213eB9699906B445f855660D": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0xB62Dc40175812208f509B69506315A48C92fb15A": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xB640935b164024EF1BC0b9e176432c440a5cd4dc": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xBaeC49f8Ac145D6b7CE7c7B8FF86b3a158D717EF": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xC2969a099F22430e20bcE237F469ac6F3101Ac5f": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xC3938063598A23B9f3c71cA8AFa3A22fdB287f7B": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xC716C4E3f68ad6785524f65Df129fC090339dBD8": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierDexWithBitwise_2026_13.constructorArgs"
       ]
     },
     "eth:0xC879aF7D5eD80e4676C203FD300E640C297F31e3": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     },
     "eth:0xCC80e9E852cAE30E2d30d98ab2868648E84BF2A4": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xCCa5De1e10c05c50C51ac551D9182cd31aca1889": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xCaea5002758D5B977680Fe65164B7fE6a062C771": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xD0fC19710c389ef4a7244656cB08db08eA9D88b4": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0xD5700c7d3948BE2361177CaE9Ce0bB4A2c8d2A40": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xDEf8A3b280A54eE7Ed4f72E1c7d6098ad8df44fb": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xDc596B881bD9e33d3A56AE86031417645d1d9E70": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level2CpuFrilessVerifier.constructorArgs"
       ]
     },
     "eth:0xDd4cBe8CC7f420A9576F93E1D1CcC501495B5253": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xE3929Ea107238Ce59d64A3cE497f12b57846B716": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xE4937AC1Da4211c6E48cf41A7B298b74edA9B103": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierAllSolidity_2026_13.constructorArgs"
       ]
     },
     "eth:0xE5313feE344376D22A42C9F0919e7F0d43920CAc": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xE5AC9312f30623EB20D435533A4205790aF68Fd0": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xE67515a751291445B85b2F176c1eCdf08e86b406": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "referenceFactRegistry"
-        }
-      ]
-    },
-    "eth:0xECc282Dc2571E43696d3259490faFa3b98790e20": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xF0B58EFdA0721c768149e85C1DDF2D02fc9e05Fc": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xFD12A123ecf4326E70A4D8b2bC260ec730BBE7Fd": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xFD14567eaf9ba941cB8c8a94eEC14831ca7fD1b4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xFE5e5b24FfE981C9faA0d4F36Ce346c3B22B0066": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "referenceFactRegistry"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xFFC7974cd74b95f631f454cd787AAc28F0476b44": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0xa3da166aef05dBa08d67EA5b442dD9574274b9Ce": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0xa40115c39Dc257E5aAE39e2F311AF6a0247bb766": {
       "verdict": "unknown",
       "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        }
+        "untyped field CpuVerifierDexWithBitwise_2026_13.constructorArgs"
       ]
     },
     "eth:0xa4D0Bb20c708262155378C9D14A5A6A863E15Dd4": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierSmall_2026_13.constructorArgs"]
     },
     "eth:0xaA2c9CDD4ceAebe9A35873B77F57FB47c3Ef11b9": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0xaE325CE505AA13EDC30d48187B05c24A3BaC2707": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierDex_2026_13.constructorArgs"]
     },
     "eth:0xb195C66bf046cb4A4D7FcCD7a24Fb5a2b9D36b67": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xb45b87Ba49C64F79df0EF81043a57999af5Ea7A0": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xb4c61d092eCf1b69F1965F9D8DE639148ea26a40": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xbF8D127efc09ed49C65f00355A0C5a5FF57D26cc": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level2SHARPVerifier_2023_9",
-          "field": "cpuFrilessVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field Level2SHARPVerifier_2023_9.cpuFrilessVerifiers"
       ]
     },
     "eth:0xbe0F8F150Fd10798524B4de80eD75751658CAEF3": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "cpuFrilessVerifiers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0xc1Cd710bB0d8A07A46Cc884a552091d1ED433Ccc": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xc9A02D0d8A88e71Cc92417b6011029cF8A44a540": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xcB799CbBd4f5F0a3b6bbd9b55F59E8b301A0286B": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2025_11.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_4.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_1.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_2.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2026_13_3.cpuFrilessVerifiers",
+        "untyped field SHARPVerifier_2025_12.cpuFrilessVerifiers"
       ]
     },
     "eth:0xcd96f43343Aa06d6ED0D412969c6D462fd17cF02": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xd51A3D50d4D2f99a345a66971E650EEA064DD8dF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "referenceFactRegistry"
-        }
-      ]
+      "reasons": ["untyped field Level2CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xd67C6798df68b98f1ef10BEeF0f35De788014fAA": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierStarknet_2026_13.constructorArgs"]
     },
     "eth:0xd8e47340bdC4fB06D37056b1725c653836Cc81E5": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuVerifierDex_2026_13.constructorArgs"]
     },
     "eth:0xdc2c543f4eE2711C34fe7F892D4F9177BfaeAE84": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xde8d55104aBdf18ad2642F45D5bd51eb4f6D41fD": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xdf0B63653E86995556079cbc09594BCD88D1D917": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "bootloaderProgramContractAddress"
-        }
-      ]
-    },
-    "eth:0xdf10757de64811df030cf88bB700B8CC63bAB090": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["untyped field CpuFrilessVerifier.constructorArgs"]
     },
     "eth:0xe155154845950573EC5F518fC0D4950AB71303ff": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "cpuFrilessVerifiers"
-        }
-      ]
-    },
-    "eth:0xe58327a05F21ab12AB33A4408003A87e571f810D": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xe583BcDE0160b637330b27a3ea1F3c02ba2eC460": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierAllSolidity_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDex_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_11",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursive_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierSmall_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_4",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_1",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierDexWithBitwise_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierStarknet_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_2",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2024_10",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierRecursiveLargeOutput_2026_13",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2026_13_3",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SHARPVerifier_2025_12",
-          "field": "memoryPageFactRegistry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CpuVerifierPerpetual_2026_13",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xe7B835eA7e348B25aF2480272C4cA28429573293": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Level2CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field SHARPVerifier_2024_10.cpuFrilessVerifiers"
       ]
     },
     "eth:0xe9664D230490d5A515ef7Ef30033d8075a8D0E24": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Level3SHARPVerifier_2022_7",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xedFfEA8296945aA91FC035Aefc8c33D737dBc573": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CpuFrilessVerifier",
-          "field": "constructorArgs"
-        }
+        "missing retirement scope",
+        "untyped field Level3SHARPVerifier_2022_7.constructorArgs"
       ]
     }
   }

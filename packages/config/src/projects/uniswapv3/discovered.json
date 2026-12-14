@@ -1085,7 +1085,7 @@
     "uniswapv3/V3OpenFeeAdapter": "0xfacd2e561908ae18410c983606de37bd3a1f12dd9b911f25debdeedb42b3ad6b"
   },
   "usedBlockNumbers": { "ethereum": 25770096 },
-  "permissionsConfigHash": "0xdb54fa3fda3fec0397b4a347c9e181270759d95c16d0922085e0aa0209f737de",
+  "permissionsConfigHash": "0x139ff76657f9f47ce12991bff19fc0dc0e2bd12085aa597beaf867502f78ae6e",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [
@@ -1285,165 +1285,30 @@
   "mutability": {
     "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenJar",
-          "field": "releaser"
-        }
-      ]
-    },
-    "eth:0x1F98431c8aD98523631AE4a59f267346ea31F984": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapRouter02",
-          "field": "factory"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "UniswapV3Pool_USDC_WETH_005",
-          "field": "factory"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "NonfungiblePositionManager",
-          "field": "factory"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "UniswapV3Pool_WBTC_WETH_03",
-          "field": "factory"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapRouter",
-          "field": "factory"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "V3OpenFeeAdapter",
-          "field": "FACTORY"
-        }
-      ]
-    },
-    "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernorBravo",
-          "field": "timelock"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Firepit",
-          "field": "RESOURCE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernorBravo",
-          "field": "uni"
-        }
+        "missing retirement scope",
+        "untyped field Firepit.RESOURCE",
+        "untyped field GovernorBravo.uni"
       ]
     },
     "eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     },
     "eth:0xC36442b4a4522E871399CD717aBDD847Ab11FE88": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "UniversalRouter",
-          "field": "V3_POSITION_MANAGER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapRouter02",
-          "field": "positionManager"
-        }
-      ]
-    },
-    "eth:0xCBCdF9626bC03E24f779434178A73a0B4bad62eD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xE592427A0AEce92De3Edee1F18E0157C05861564": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xf2371551Fe3937Db7c750f4DfABe5c2fFFdcBf5A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xf38521f130fcCF29dB1961597bc5d2B60F995f85": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Firepit",
-          "field": "TOKEN_JAR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "V3OpenFeeAdapter",
-          "field": "TOKEN_JAR"
-        }
+        "missing retirement scope",
+        "untyped field UniversalRouter.V3_POSITION_MANAGER",
+        "untyped field SwapRouter02.positionManager"
       ]
     }
   }

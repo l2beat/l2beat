@@ -1943,7 +1943,7 @@
     "tokens/circle/USDC": "0xc2ce8a8cab32d9d960c30279a87e8c3ed9354274306b76a5d27063e74b928ec6"
   },
   "usedBlockNumbers": { "ethereum": 26405652 },
-  "permissionsConfigHash": "0x8dfc67af4860cfd720922ba810f4bfe9a2f11fa53204f35abdf33e99ccd44607",
+  "permissionsConfigHash": "0x34df7fa4f907f86d26b92fa185289aa507e11e897d0890ace157b5bb98ccf0eb",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -3723,24 +3723,13 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x3c54FFa14d01EF3A555106007A4fED6E8964aAB6"]
     },
-    "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE": {
       "verdict": "upgradeable",
       "actors": ["eth:0x2A6A86466F181721ec8ff946967b56f1AA4758c5"]
     },
     "eth:0x81D40F21F12A8F0E3252Bccb954D722d4c464B64": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["unverified upgrade authority", "no modeled caller path"]
     },
     "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": {
       "verdict": "upgradeable",
@@ -3749,42 +3738,6 @@
     "eth:0xA669f564133A1612dbd6f5E579863aA0a34448Bd": {
       "verdict": "upgradeable",
       "actors": ["eth:0x162aB6063C172013F03F55D10e8531F3436E31B5"]
-    },
-    "eth:0xBd3fa81B58Ba92a82136038B25aDec7066af3155": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xc4922d64a24675E16e1586e3e3Aa56C06fABe907": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenMessenger",
-          "field": "localMinter"
-        }
-      ]
-    },
-    "eth:0xfd78EE919681417d192449715b2594ab58f5D002": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenMessengerV2",
-          "field": "localMinter"
-        }
-      ]
     }
   }
 }

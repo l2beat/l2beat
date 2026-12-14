@@ -117,22 +117,11 @@
     "eas/SchemaRegistry": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26427762 },
-  "permissionsConfigHash": "0x3cd5207b6c12ec99561b56ae44de1995c10765ebcd90d4245319cbe89cc4be35",
+  "permissionsConfigHash": "0x013c8b6df1e523d8197be9023148f9f6f0757d1da5cdcacbcef4c5d5fa12a77a",
   "mutability": {
     "eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587"]
-    },
-    "eth:0xA7b39296258348C78294F95B872b282326A97BDF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EAS",
-          "field": "getSchemaRegistry"
-        }
-      ]
     }
   }
 }

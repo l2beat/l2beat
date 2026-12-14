@@ -5733,7 +5733,7 @@
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
   "usedBlockNumbers": { "ethereum": 26549874 },
-  "permissionsConfigHash": "0xf2953bb1e433fcc30c3fd5299979ab78f322a7e93873268c648601587bf6df6f",
+  "permissionsConfigHash": "0xdda429e8cd91cc5f63c06fffb70f5e064028ffb734c1345957f6b619d3380edb",
   "permissions": {
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [
@@ -6207,25 +6207,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
     },
-    "eth:0x10ebE6EC94922F1c213E4C363C3BB66D4A9E9d35": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x21ada4D8A799c4b0ADF100eB597a6f1321bCD3E4": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x28e4F3a7f651294B9564800b2D01f35189A5bFbE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getChildChainAndStateSender"
-        }
-      ]
-    },
     "eth:0x2A88696e0fFA76bAA1338F2C74497cC013495922": {
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
@@ -6233,33 +6214,6 @@
     "eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7": {
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
-    },
-    "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ValidatorPass",
-          "field": "registry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakingInfo",
-          "field": "registry"
-        }
-      ]
-    },
-    "eth:0x36C2503d53C6948331144b85D1e74a3B96731d1b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "erc721Predicate"
-        }
-      ]
     },
     "eth:0x401F6c983eA34274ec46f84D70b31C151321188b": {
       "verdict": "upgradeable",
@@ -6271,33 +6225,11 @@
     },
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x436f5Ba0DCf22f991475fC7A6DE75DAAE2f40cB5": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x47Cbe25BbDB40a774cC37E1dA92d10C2C7Ec897F": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x4EeA1780c06709D7FA0BCaA6D0f1aB29673586c0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "erc20Predicate"
-        }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908": {
       "verdict": "upgradeable",
@@ -6323,36 +6255,21 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
     },
-    "eth:0x938529C189525e9a03c66C417D337BE9B5762bA4": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x9923263fA127b3d1484cFD649df8f1831c2A74e4": {
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
     },
     "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77": {
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
     },
-    "eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xDB2382413bCb9c2F1B6b62B52238558266361D68": {
       "verdict": "upgradeable",
       "actors": ["eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c"]
-    },
-    "eth:0xDF74156420Bd57ab387B195ed81EcA36F9fABAca": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD": {
       "verdict": "upgradeable",
@@ -6361,47 +6278,12 @@
     "eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CustomPredicate",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StateSender",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakingInfo",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field CustomPredicate.accessControl",
+        "untyped field StateSender.owner",
+        "untyped field StakingInfo.owner",
+        "untyped field Timelock.accessControl"
       ]
-    },
-    "eth:0xa45b966996374E9e65ab991C6FE4Bfce3a56DDe8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getWethTokenAddress"
-        }
-      ]
-    },
-    "eth:0xa59C847Bd5aC0172Ff4FE912C5d29E5A71A7512B": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xc4FA447A0e77Eff9717b09C057B40570813bb642": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

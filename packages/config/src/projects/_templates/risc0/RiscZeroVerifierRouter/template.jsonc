@@ -2,14 +2,14 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner ({{owner}}).",
   "dependencies": {
-    "verifier_310fe598": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_9f39696c": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_f536085a": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_bb001d44": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_73c457ba": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_242f9d5b": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_8b38038c": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] },
-    "verifier_e71e6620": { "kind": "mutable", "operation": "removeOrFreeze", "controlledBy": ["owner"] }
+    "verifier_310fe598": "owner",
+    "verifier_9f39696c": "owner",
+    "verifier_f536085a": "owner",
+    "verifier_bb001d44": "owner",
+    "verifier_73c457ba": "owner",
+    "verifier_242f9d5b": "owner",
+    "verifier_8b38038c": "owner",
+    "verifier_e71e6620": "owner"
   },
   "fields": {
     "owner": {

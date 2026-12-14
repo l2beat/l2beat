@@ -222,7 +222,7 @@
     "zkapi/ZkApiVault": "0x4ab3118d4ca7d02cf2582aa2e1615065159a6d2ac8823750cd1531a45348fcf8"
   },
   "usedBlockNumbers": { "ethereum": 26598205 },
-  "permissionsConfigHash": "0x993288a2d9a1b7a5eaf82a8287f0e5482e59cc6792126008caaf10c8e822c2a9",
+  "permissionsConfigHash": "0x49a43af40abc8b59506bc6e8343d87889c02129c7d2c2992fccb10a5fc8adf02",
   "permissions": {
     "eth:0x83f7eA47811A288f2052Bc31aaAE0803c761D156": {
       "receivedPermissions": [
@@ -243,10 +243,6 @@
     "eth:0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x4386FDbdA35D995beB3BF8625118Ec5982ec81fe"]
-    },
-    "eth:0xc6B55e86668d8c446B3D81273AAb9CBb20F28c7f": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "bytecodeLiteral", "caller": "ZkApiVault" }]
     }
   }
 }

@@ -2889,7 +2889,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26538050, "robinhood": 127663676 },
-  "permissionsConfigHash": "0x0015802979431e28ffa6de876202d511fa687e91d1cef5fadfb92b853558ba92",
+  "permissionsConfigHash": "0xbaf754b8f66e10984ff4ed3b3fdf81e46a087fc07c4e56ca884d5fea3c106268",
   "permissions": {
     "eth:0x1232813BDd40aa9d53066A880dE78a4Be70B90FD": {
       "directlyReceivedPermissions": [
@@ -3854,14 +3854,7 @@
   "mutability": {
     "eth:0x0fc5c64074641e677Fb86bCE80303a2eE64344Ac": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x1232813BDd40aa9d53066A880dE78a4Be70B90FD": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D": {
       "verdict": "upgradeable",
@@ -3872,7 +3865,7 @@
     },
     "eth:0x1F3Bdec08A161Ca9e5480feF33A3B2278c2931C5": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x23A19d23e89166adedbDcB432518AB01e4272D94": {
       "verdict": "upgradeable",
@@ -3893,13 +3886,6 @@
             "eth:0xbFc2b53552513174A0B006D4799B39871fe0CA1d"
           ]
         }
-      ]
-    },
-    "eth:0x4e393071053C5d95771b1B716857d65cdf5B1839": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "TimelockController" }
       ]
     },
     "eth:0x5087a6fD526eFD5c6770d94D0c325de0e2A2c44D": {
@@ -3967,7 +3953,7 @@
     },
     "eth:0x7Ae50886c7EA0394613aa7Dcc287a5c9650784b6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x85001CC4867C5e1C22dA4B79BB8852B9e2a06da0": {
       "verdict": "upgradeable",
@@ -3982,10 +3968,6 @@
         "eth:0x7Ae50886c7EA0394613aa7Dcc287a5c9650784b6",
         "eth:0xbFc2b53552513174A0B006D4799B39871fe0CA1d"
       ]
-    },
-    "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3": {
       "verdict": "upgradeable",
@@ -4010,7 +3992,7 @@
     },
     "eth:0xbFc2b53552513174A0B006D4799B39871fe0CA1d": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xc34f4907822d1cDC6aE3038Be22e6f12DEa35bd4": {
       "verdict": "upgradeable",
@@ -4038,103 +4020,6 @@
       "actors": [
         "eth:0x7Ae50886c7EA0394613aa7Dcc287a5c9650784b6",
         "eth:0xbFc2b53552513174A0B006D4799B39871fe0CA1d"
-      ]
-    },
-    "robinhood:0x0000000000000000000000000000000000000074": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TimelockController",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ResourceConstraintManager",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "robinhood:0x3A0C507Cc7F8785C877359ad49d0476966d17a1C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "robinhood:0x4C0360aFedD31e53718e4343F95E40b692402462": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TimelockController",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2UpgradeExecutor",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "robinhood:0x59f83b75bD225b9c9981B04982639625c88dFb1E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ResourceConstraintManager",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "robinhood:0x5Eb36FD3A11f3A123c046E3BF84195BB4f5A2690": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "robinhood:0x672Da8B43058D1bC78956d71d9A208E168E2a3EF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "robinhood:0x6b9F63817F1442e40Bb9c3C2207758934C323FdC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2UpgradeExecutor",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "robinhood:0xa3Acd31AFb851B4eB9DAD00F5204c01D924267dF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     }
   }

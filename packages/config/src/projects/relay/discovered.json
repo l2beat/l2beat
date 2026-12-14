@@ -242,7 +242,7 @@
     "relay/RelayRouterV3": "0x049fbaf102429afdd380204496e7d58fc9629baef7742f72b31a8d94b111a21c"
   },
   "usedBlockNumbers": { "base": 49962920 },
-  "permissionsConfigHash": "0xe6142e7a30619552846b0b5fd9276618292fcd0178354cd60de36e3b387aed39",
+  "permissionsConfigHash": "0xaf031f60f98227652c5a2091e18aeb7a8a944f7936834caa0a9e5f081813afc9",
   "permissions": {
     "base:0x463cB782c8dd0a1887b77336DfF74D60F006F56E": {
       "receivedPermissions": [
@@ -289,27 +289,6 @@
     "base:0x4cD00E387622C35bDDB9b4c962C136462338BC31": {
       "verdict": "immutable",
       "blockedBy": ["base:0x4cD00E387622C35bDDB9b4c962C136462338BC31"]
-    },
-    "base:0xCcC88a9d1B4ED6b0EABA998850414b24f1c315bE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xa5F565650890fBA1824Ee0F21EbBbF660a179934": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

@@ -874,7 +874,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26096908 },
-  "permissionsConfigHash": "0xc3f17b3ef3cb59772dc0a06638b255c558e175d829987391fc2c688c0b0312c0",
+  "permissionsConfigHash": "0xcaa93626d32a735882d6f59cfe15e9ee9fd9b253b808892e5a1d269cf358d327",
   "permissions": {
     "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": {
       "receivedPermissions": [
@@ -888,167 +888,9 @@
     }
   },
   "mutability": {
-    "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MiddleTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Portal",
-          "field": "getInputBox"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DaveConsensus",
-          "field": "getInputBox"
-        }
-      ]
-    },
-    "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "MultiLevelTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "TopTournament_example" },
-        {
-          "kind": "untypedReference",
-          "caller": "TopTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MultiLevelTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
     "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MultiLevelTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xA2835312696Afa86c969e40831857dbB1412627f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xACA6586A0Cf05bD831f2501E7B4aea550dA6562D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xF0D8374F8446E87e013Ec1435C7245E05f439259": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TopTournament_example",
-          "field": "tournamentArguments"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Application",
-          "field": "getOutputsMerkleRootValidator"
-        }
-      ]
-    },
-    "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DaveConsensus",
-          "field": "getTournamentFactory"
-        }
-      ]
-    },
-    "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "MultiLevelTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BottomTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
-    },
-    "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DaveConsensus",
-          "field": "getApplicationContract"
-        }
-      ]
-    },
-    "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MultiLevelTournamentFactory",
-          "field": "constructorArgs"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     }
   }
 }

@@ -2276,7 +2276,7 @@
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
   "usedBlockNumbers": { "ethereum": 26598575 },
-  "permissionsConfigHash": "0x416da7c66e8e48dc3f2b9b5958dd5d2a2fd79b6218a0bf0e8b580bfaf0b25a35",
+  "permissionsConfigHash": "0xcb3d6db1ada7b0278893523c8ba98dedc7c2b02477f310eddf5e51288bd64020",
   "permissions": {
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
       "receivedPermissions": [
@@ -2365,452 +2365,124 @@
     "eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "TEE_NITRO_VALIDATOR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "TEE_NITRO_VALIDATOR"
-        }
-      ]
-    },
-    "eth:0x02353dB283087CD51b13eE088A615Dad03949070": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "ResolverVerifier",
-          "field": "$libraries"
-        }
-      ]
-    },
-    "eth:0x03b21BBa8e75A1BD0354c5ECbEC078cF59C85343": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrow",
-          "field": "FACTORY"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal_sUSDS.TEE_NITRO_VALIDATOR",
+        "untyped field ZkMoneyPortal.TEE_NITRO_VALIDATOR"
       ]
     },
     "eth:0x0694fF404DDA586C73EfCe21f34fe084541BB877": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "FROZEN_NOTES_REFUND_VERIFIER"
-        }
-      ]
-    },
-    "eth:0x0934F010d59b552949DBe44AcBE5AFf0e32C8C34": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SIPAFactory",
-          "field": "blessedImplementations"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal.FROZEN_NOTES_REFUND_VERIFIER"
       ]
     },
     "eth:0x10EB6fecD2DCE6DA55d25C355374c970D5D11E23": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationController",
-          "field": "ACCOUNT_FACTORY"
-        }
-      ]
-    },
-    "eth:0x1ab8c7439B47B474d72963076aB1C8C944750241": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "FrozenNotesRefundVerifier_sUSDS",
-          "field": "$libraries"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x2E0C30821b9fcCf1CDB47F4e3a3A993593344522": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "FROZEN_DEPOSIT_REFUND_VERIFIER"
-        }
-      ]
-    },
-    "eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationController",
-          "field": "beneficiaries"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "FPC_FUNDER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "FPC_FUNDER"
-        }
-      ]
-    },
-    "eth:0x3B5D8c731364902eAFa46Be327AFB044C10c5952": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrowV2",
-          "field": "FACTORY"
-        }
-      ]
-    },
-    "eth:0x3e9BcF7cCA4b94885aBEB9Bbf0005aA99DC6307F": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "noModeledCallerPath" }]
-    },
-    "eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "FrozenNotesRefundVerifier",
-          "field": "$libraries"
-        }
-      ]
-    },
-    "eth:0x567771A39903323B81E18b388372897FdAd6338C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "UnprocessedDepositRefundVerifier_sUSDS",
-          "field": "$libraries"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal_sUSDS.FROZEN_DEPOSIT_REFUND_VERIFIER"
       ]
     },
     "eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "IMPLEMENTATION"
-        }
+        "missing retirement scope",
+        "untyped field SkyEscrowFactory.IMPLEMENTATION"
       ]
     },
     "eth:0x5C487AEb500BD0fE65fe52Be7e55a150c3220FA5": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "UNPROCESSED_DEPOSIT_REFUND_VERIFIER"
-        }
-      ]
-    },
-    "eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "SKY_EXECUTOR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "SKY_EXECUTOR"
-        }
-      ]
-    },
-    "eth:0x871Af018DeD698d9753766D41Dbc80B777944263": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "FrozenDepositRefundVerifier_sUSDS",
-          "field": "$libraries"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal.UNPROCESSED_DEPOSIT_REFUND_VERIFIER"
       ]
     },
     "eth:0x8ACcBa3958cEF8E30b255c70A4C16CD2D14fb787": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "UNPROCESSED_DEPOSIT_REFUND_VERIFIER"
-        }
-      ]
-    },
-    "eth:0x9c4A7d65AFDC2b4eF1164264D9585ED64c869054": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "FACTORY"
-        }
-      ]
-    },
-    "eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "UnprocessedDepositRefundVerifier",
-          "field": "$libraries"
-        }
-      ]
-    },
-    "eth:0xC2363b7155EE8391C5395B72C46a6d22BF49151c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal_sUSDS.UNPROCESSED_DEPOSIT_REFUND_VERIFIER"
       ]
     },
     "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "SUSDS_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyWithdrawalExecutor",
-          "field": "PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "SUSDS_PORTAL"
-        }
-      ]
-    },
-    "eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xF714D8Cf287F4A410b018514074A9371BC45461b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SIPAFactory",
-          "field": "blessedImplementations"
-        }
+        "missing retirement scope",
+        "untyped field SkyEscrow.SUSDS_PORTAL",
+        "untyped field SkyWithdrawalExecutor.PORTAL",
+        "untyped field SkyEscrowFactory.SUSDS_PORTAL"
       ]
     },
     "eth:0xa2fd594dCA2d598aF231d615E5D34903154C3cCe": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "FROZEN_DEPOSIT_REFUND_VERIFIER"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal.FROZEN_DEPOSIT_REFUND_VERIFIER"
       ]
     },
     "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
     },
-    "eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "FrozenDepositRefundVerifier",
-          "field": "$libraries"
-        }
-      ]
-    },
     "eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "unprovenCaller", "caller": "Resolver", "field": "VERIFIER" }
-      ]
-    },
-    "eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationController",
-          "field": "SIPA_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Resolver",
-          "field": "SIPA_FACTORY"
-        }
+        "missing retirement scope",
+        "unproven caller Resolver.VERIFIER"
       ]
     },
     "eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrowFactoryV2",
-          "field": "IMPLEMENTATION"
-        }
+        "missing retirement scope",
+        "untyped field SwapEscrowFactoryV2.IMPLEMENTATION"
       ]
     },
     "eth:0xd24a49321878AB82E46992ab853A11903882abf2": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "FROZEN_NOTES_REFUND_VERIFIER"
-        }
+        "missing retirement scope",
+        "untyped field ZkMoneyPortal_sUSDS.FROZEN_NOTES_REFUND_VERIFIER"
       ]
     },
     "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OxideAccountFactory",
-          "field": "implementation"
-        }
+        "missing retirement scope",
+        "untyped field OxideAccountFactory.implementation"
       ]
     },
     "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPA",
-          "field": "PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "DAI_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "DAI_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PlainWithdrawalExecutor",
-          "field": "PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSIPA",
-          "field": "PORTAL"
-        }
+        "missing retirement scope",
+        "untyped field RegistrationSIPA.PORTAL",
+        "untyped field SkyEscrow.DAI_PORTAL",
+        "untyped field SkyEscrowFactory.DAI_PORTAL",
+        "untyped field PlainWithdrawalExecutor.PORTAL",
+        "untyped field SIPAFactory.blessedImplementations",
+        "untyped field DepositSIPA.PORTAL"
       ]
     },
     "eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "NitroValidator",
-          "field": "certManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal_sUSDS",
-          "field": "TEE_CERT_MANAGER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ZkMoneyPortal",
-          "field": "TEE_CERT_MANAGER"
-        }
-      ]
-    },
-    "eth:0xe883686d9EC4E0430f2233A6BF12B2D226a39e19": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "unproven caller NitroValidator.certManager",
+        "untyped field ZkMoneyPortal_sUSDS.TEE_CERT_MANAGER",
+        "untyped field ZkMoneyPortal.TEE_CERT_MANAGER"
       ]
     },
     "eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrowFactory",
-          "field": "IMPLEMENTATION"
-        }
-      ]
-    },
-    "eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "ResolverVerifier",
-          "field": "$libraries"
-        }
+        "missing retirement scope",
+        "untyped field SwapEscrowFactory.IMPLEMENTATION"
       ]
     }
   }

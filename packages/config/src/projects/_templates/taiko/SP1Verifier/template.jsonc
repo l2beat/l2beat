@@ -6,7 +6,7 @@
   "category": "core",
   "retirement": { "kind": "protocol" },
   "dependencies": {
-    "sp1RemoteVerifier": { "kind": "fixed", "selectorPinned": false }
+    "sp1RemoteVerifier": "fixed"
   },
   "fields": {
     "owner": {

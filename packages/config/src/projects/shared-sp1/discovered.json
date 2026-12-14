@@ -895,7 +895,7 @@
     "base": 52500115,
     "ethereum": 26174851
   },
-  "permissionsConfigHash": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84",
+  "permissionsConfigHash": "0xd28789457eff96f05b98b56d01860270751218beeefce7bb1587093c3a33fad0",
   "permissions": {
     "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [
@@ -935,98 +935,29 @@
     }
   },
   "mutability": {
-    "arb1:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "arb1:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unverifiedRemoveOrFreeze",
-          "caller": "SP1VerifierGatewayArb",
-          "field": "activeVerifiers",
-          "status": "live"
-        }
-      ]
-    },
-    "base:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unverifiedRemoveOrFreeze",
-          "caller": "SP1VerifierGatewayBase",
-          "field": "activeVerifiers",
-          "status": "live"
-        }
-      ]
-    },
-    "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2": {
-      "verdict": "unknown",
-      "reasons": [
+      "verdict": "replaceable",
+      "replacedVia": [
         {
-          "kind": "unverifiedRemoveOrFreeze",
-          "caller": "SP1VerifierGatewayOlder",
+          "via": "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B",
           "field": "activeVerifiers",
-          "status": "live"
+          "operation": "overwrite",
+          "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
         }
       ]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
-      "verdict": "unknown",
-      "reasons": [
+      "verdict": "replaceable",
+      "replacedVia": [
         {
-          "kind": "unverifiedRemoveOrFreeze",
-          "caller": "SP1VerifierGateway",
+          "via": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
           "field": "activeVerifiers",
-          "status": "live"
+          "operation": "overwrite",
+          "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
         }
       ]
     }

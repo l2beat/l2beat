@@ -2388,7 +2388,7 @@
     "hinkal/VerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170"
   },
   "usedBlockNumbers": { "ethereum": 26598198 },
-  "permissionsConfigHash": "0x821365fab82e0d2f467fcea478c13680e570890372bb3ec2de64c66fbafef969",
+  "permissionsConfigHash": "0xf313bd2a5c4cd335d8412312ad3e1574173ffa5a484ac227fc905da2b2f22d11",
   "permissions": {
     "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {
       "receivedPermissions": [
@@ -2694,12 +2694,6 @@
         }
       ]
     },
-    "eth:0x07BecBAE072343c08F1cbf0F3Ab682E5873a1026": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "untypedReference", "caller": "Hinkal", "field": "poseidon4" }
-      ]
-    },
     "eth:0x0B9efB1e28a570fb930432d542f4Ee5332dc7b11": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2708,17 +2702,6 @@
           "field": "verifiers",
           "operation": "overwrite",
           "actors": ["eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB"]
-        }
-      ]
-    },
-    "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Hinkal",
-          "field": "accessControl"
         }
       ]
     },
@@ -2813,12 +2796,8 @@
     "eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TimelockController",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field TimelockController.accessControl"
       ]
     },
     "eth:0x54828b631Df9F0D804b1A316d8cEBcF1773b4484": {
@@ -2865,28 +2844,6 @@
         }
       ]
     },
-    "eth:0x65BA6e273f2f829B6eD14E064D97811580E2b607": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ReceiveVaultFactory",
-          "field": "hinkalHelper"
-        }
-      ]
-    },
-    "eth:0x6998fE93f3a3AbDb31df1922EB91BC282F42aa1d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x6D9e70F10b93a0E81ae643d0365B517D921ed60d": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x6Fc16639da7bd937E283eE8d460D4DbB57fBAB79": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2896,13 +2853,6 @@
           "operation": "overwrite",
           "actors": ["eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB"]
         }
-      ]
-    },
-    "eth:0x729A813606F1f85849768A8d26E02707aAA26EA5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     },
     "eth:0x795884e56c58D4fF1B26Eb1494F39FcfB38917a1": {
@@ -2972,32 +2922,6 @@
           "field": "verifiers",
           "operation": "overwrite",
           "actors": ["eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB"]
-        }
-      ]
-    },
-    "eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HinkalFactory",
-          "field": "hinkal"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "HinkalHelper",
-          "field": "hinkalAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "HinkalWrapper",
-          "field": "hinkal"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ReceiveVaultFactory",
-          "field": "hinkal"
         }
       ]
     },
@@ -3078,25 +3002,16 @@
         }
       ]
     },
-    "eth:0xAEfBA46bbfE44943a36AE42F15EBc8D22Af4C1c9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "untypedReference", "caller": "Hinkal", "field": "poseidon2" }
-      ]
-    },
     "eth:0xB24043ebDC72ddC1923ec749cFBDFbEfF3FC82f6": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     },
     "eth:0xC3681c62468784b49BbdACe3bF5E50ED1b0163b0": {
@@ -3151,17 +3066,6 @@
           "field": "verifiers",
           "operation": "overwrite",
           "actors": ["eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB"]
-        }
-      ]
-    },
-    "eth:0xF04310839973454155d9886a4023451F8D3Db7D0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Hinkal",
-          "field": "accessControl"
         }
       ]
     },
@@ -3252,10 +3156,6 @@
           "actors": ["eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB"]
         }
       ]
-    },
-    "eth:0xfF0b792E9833B8aFb8BDE1f6695717e1A87968A3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

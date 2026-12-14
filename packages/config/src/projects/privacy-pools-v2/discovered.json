@@ -2793,7 +2793,7 @@
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26598200 },
-  "permissionsConfigHash": "0xb82436fea90e6cdc6967a1572395f7691fa13632807d015038d1c3c1c4343baa",
+  "permissionsConfigHash": "0x7a20e8bf58b27350843fc42797aab9e9dfe9565719c96f5f17d7fb50f2f4d439",
   "permissions": {
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {
       "receivedPermissions": [
@@ -2881,13 +2881,6 @@
     }
   },
   "mutability": {
-    "eth:0x01a8Fa4dbb60187aD8d3c3d08E7Fb8C14198A461": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x01b4954E3b3C1F68785f60D7465c38C31266bfab": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2914,13 +2907,6 @@
         }
       ]
     },
-    "eth:0x13a0b86bac3e0C29bd64fED7BCD2EE84f371f41C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x20D4B794A2A1ae7A34AF184172dd931d3ff2Fa32": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2943,13 +2929,6 @@
         }
       ]
     },
-    "eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
     "eth:0x338625F2199675D2aC4Fbf7A89567864ac990710": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2961,18 +2940,6 @@
         }
       ]
     },
-    "eth:0x33c1eEf370bBb447414156CFc4fDABD434776EAf": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "PPRouterETH", "field": "ZAP" },
-        {
-          "kind": "untypedReference",
-          "caller": "RelaySwaps",
-          "field": "approvedZapList"
-        }
-      ]
-    },
     "eth:0x3ee4A00e0ba1AC0Ef8aD3e4b541CA42FBB4592c3": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -2981,27 +2948,6 @@
           "field": "transactVerifier1x4",
           "operation": "upgrade",
           "actors": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
-        }
-      ]
-    },
-    "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ASPRegistry",
-          "field": "ACCESS_ROUTER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Keystore",
-          "field": "ACCESS_ROUTER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Entrypoint",
-          "field": "ACCESS_ROUTER"
         }
       ]
     },
@@ -3071,28 +3017,9 @@
         }
       ]
     },
-    "eth:0x66051920D25af4E3596A8a46309F4D045F9D83B7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PPYieldTokenZapETH",
-          "field": "VAULT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterETH",
-          "field": "VAULT"
-        }
-      ]
-    },
     "eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
+      "reasons": ["unverified upgrade authority", "missing retirement scope"]
     },
     "eth:0x766c2F31483935CD55355fcE00fc5eDB82A15acC": {
       "verdict": "replaceable",
@@ -3114,13 +3041,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
         }
-      ]
-    },
-    "eth:0x77613D670BB9fD48A9898D0eac8ebf21B566F960": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     },
     "eth:0x7BeE2554970A749D7671424DFa3fAbE15d7e4BD8": {
@@ -3167,34 +3087,6 @@
         }
       ]
     },
-    "eth:0x9Ea986BcDF6784D85B518b15bEEE1E65b585817B": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RelaySwaps",
-          "field": "approvedZapList"
-        },
-        { "kind": "untypedReference", "caller": "PPRouterUSDC", "field": "ZAP" }
-      ]
-    },
-    "eth:0xA4cF419558Ef36CC6FfB666195684dC963910426": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterUSDT",
-          "field": "VAULT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPYieldTokenZapUSDT",
-          "field": "VAULT"
-        }
-      ]
-    },
     "eth:0xAc716f21626994c4264eA457Fe208071050611B5": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -3228,22 +3120,6 @@
         }
       ]
     },
-    "eth:0xC246aFb23482fF9596E9cee5f1f678eFe0EB1ad6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PPYieldTokenZapUSDC",
-          "field": "VAULT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterUSDC",
-          "field": "VAULT"
-        }
-      ]
-    },
     "eth:0xC5E1D9D9CF12E796Ec8E072646c6BF29A1e55382": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -3252,22 +3128,6 @@
           "field": "transactVerifier1x3",
           "operation": "upgrade",
           "actors": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
-        }
-      ]
-    },
-    "eth:0xDC3D922df81FC7B7f58229431ED91acB0482f3A5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterUSDT",
-          "field": "ZAP"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RelaySwaps",
-          "field": "approvedZapList"
         }
       ]
     },
@@ -3304,62 +3164,14 @@
         }
       ]
     },
-    "eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolRelay",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterUSDT",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AccessRouter",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterETH",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RelaySwaps",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PPRouterUSDC",
-          "field": "ENTRYPOINT"
-        }
-      ]
-    },
-    "eth:0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AccessRouter",
-          "field": "accessControl"
-        },
-        { "kind": "untypedReference", "caller": "ppETH", "field": "admin" },
-        { "kind": "untypedReference", "caller": "ppUSDT", "field": "admin" },
-        { "kind": "untypedReference", "caller": "ppUSDC", "field": "admin" }
+        "missing retirement scope",
+        "untyped field AccessRouter.accessControl",
+        "untyped field ppETH.admin",
+        "untyped field ppUSDT.admin",
+        "untyped field ppUSDC.admin"
       ]
     },
     "eth:0xe0aec1eE10eBfCDcB09b6e5a7ea6Ae34D066219d": {
@@ -3371,13 +3183,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
         }
-      ]
-    },
-    "eth:0xe76E793d776c1e207aD7a7fa7C57d27420d85110": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     },
     "eth:0xfa0138C5dE45E520AbA349BE38a827DAb470f70A": {

@@ -848,7 +848,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 24281997 },
-  "permissionsConfigHash": "0x65a78b78d88991b33496a94de997a779730da731bcfb356433fa3dad2711b0f5",
+  "permissionsConfigHash": "0x9a3938485e47c88ba2bfbeab90d5924030ab3b9af7d3b2a58bc9662b89f2f499",
   "permissions": {
     "eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21": {
       "receivedPermissions": [
@@ -1016,123 +1016,6 @@
           "description": "upgrading the bridge implementation can give access to all funds escrowed therein.",
           "role": ".$admin"
         }
-      ]
-    }
-  },
-  "mutability": {
-    "eth:0x09d5DbA52F0ee2C4A5E94FD5C802bD74Ca9cAD3e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1CrossDomainMessenger",
-          "field": "ResolvedDelegateProxy_addressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
-    "eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x39E13D1AB040F6EA58CE19998edCe01B3C365f84": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x7Df716EAD1d83a2BF35B416B7BC84bd0700357C9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismPortal",
-          "field": "SYSTEM_CONFIG"
-        }
-      ]
-    },
-    "eth:0x97BAf688E5d0465E149d1d5B497Ca99392a6760e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1StandardBridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1StandardBridge",
-          "field": "MESSENGER"
-        }
-      ]
-    },
-    "eth:0xA38d0c4E6319F9045F20318BA5f04CDe94208608": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismPortal",
-          "field": "L2_ORACLE"
-        }
-      ]
-    },
-    "eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BalanceClaimer",
-          "field": "ERC20_BALANCE_WITHDRAWER"
-        }
-      ]
-    },
-    "eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BalanceClaimer",
-          "field": "ETH_BALANCE_WITHDRAWER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1CrossDomainMessenger",
-          "field": "PORTAL"
-        }
-      ]
-    },
-    "eth:0xc6A8d2c5d0F068BE745f6A770378F01ca1714cc4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     }
   }

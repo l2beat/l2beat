@@ -693,7 +693,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "base": 38469667 },
-  "permissionsConfigHash": "0x4234d6ac1b658adf7706cc01a16081b36f3f8da48bfaf5b1038cfb77722478eb",
+  "permissionsConfigHash": "0xd28192dbb9bf5f82936f9578ab0e53ac9aea532ff515bb9f5df0026ada3515cb",
   "permissions": {
     "base:0x63d02F40A14c54283D5Dc3451d3Ed4DC134833e5": {
       "receivedPermissions": [
@@ -829,99 +829,6 @@
           "from": "base:0xc2dA6Afd69F0ce69313F01c73f77E6471f06b4E4",
           "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
           "role": ".owner"
-        }
-      ]
-    }
-  },
-  "mutability": {
-    "base:0x0ED44be59Ea62a9960CB97f8aC54088304D05791": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1StandardBridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1StandardBridge",
-          "field": "MESSENGER"
-        }
-      ]
-    },
-    "base:0x520D972B4A7C1CE4d5e01bCd4349a93a8AeaEAC5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismPortal",
-          "field": "L2_ORACLE"
-        }
-      ]
-    },
-    "base:0x52fA397D799f1CE416a2089B964Aa293c347994F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1CrossDomainMessenger",
-          "field": "PORTAL"
-        }
-      ]
-    },
-    "base:0x87Ef0aB1189F76eBCaEe736A5EB8F639a8cF156d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0x9Bf9cd5aD745076b5bFb7Cc2d3b871532973C2c0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1CrossDomainMessenger",
-          "field": "ResolvedDelegateProxy_addressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
-    "base:0xF5BD775557F3b8817C34Fc784971A0AF1a36DD8E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xF7Cb313CB6D146dAbB8c5E31798BDCeFc67B831b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0xc2dA6Afd69F0ce69313F01c73f77E6471f06b4E4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismPortal",
-          "field": "SYSTEM_CONFIG"
         }
       ]
     }

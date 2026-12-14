@@ -28,14 +28,5 @@
   "abis": {},
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 21594621 },
-  "permissionsConfigHash": "0x88d42a3d0afda5af9b2eb9a0ad1a7b2fe5f1008c41fcc6e5bd5cac9482be6435",
-  "mutability": {
-    "eth:0x6880f6Fd960D1581C2730a451A22EED1081cfD72": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    }
-  }
+  "permissionsConfigHash": "0xeea70678c1c0cd0b6def94d8a805775fd62af074be53cbc13966cdad0d60a9f2"
 }

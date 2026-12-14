@@ -7,8 +7,8 @@
     "reason": "In-flight dispute games run against their deployment-time verifier until resolved."
   },
   "dependencies": {
-    "SP1_VERIFIER": { "kind": "fixed", "selectorPinned": false },
-    "sp1Verifier": { "kind": "fixed", "selectorPinned": false }
+    "SP1_VERIFIER": "fixed",
+    "sp1Verifier": "fixed"
   },
   "ignoreMethods": [
     "getNumToResolve",

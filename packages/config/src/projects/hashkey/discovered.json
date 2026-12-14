@@ -2010,7 +2010,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26189479 },
-  "permissionsConfigHash": "0xa4f37208fa919a0844548df5826e534c0116497287dd5e5d028ebe763b734133",
+  "permissionsConfigHash": "0x72cdebc8f2225e1819aa5f83d73fb316a8da757be75d4c0e1f9a29e53323f759",
   "permissions": {
     "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f": {
       "receivedPermissions": [
@@ -2254,17 +2254,17 @@
     "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     },
     "eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     },
     "eth:0x43F8DeFe3E9286D152E91BB16a248808E7247198": {
@@ -2273,10 +2273,7 @@
     },
     "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x4deC2aA521108d78d983c0c12656c6CF8631F2ED": {
       "verdict": "upgradeable",
@@ -2293,23 +2290,9 @@
         }
       ]
     },
-    "eth:0x679A65aD62972Ea3561F40A12e93CcA6f79F35E6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
     "eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
+      "reasons": ["unverified upgrade authority", "missing retirement scope"]
     },
     "eth:0x7447b25b91336127042CC6899B2C15668a1Ab8BA": {
       "verdict": "replaceable",
@@ -2320,13 +2303,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f"]
         }
-      ]
-    },
-    "eth:0x7986eD289935A0F47FC434C00cDE309fE2c51f1C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     },
     "eth:0x899F07862D3A03F70E07b7f01183934b485d2e97": {

@@ -1203,7 +1203,7 @@
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
   "usedBlockNumbers": { "ethereum": 26600985, "facet": 5256285 },
-  "permissionsConfigHash": "0x2541de7df7a7c017317d2d953b0993d55116d82ac802e22edecdaffdc9593ac6",
+  "permissionsConfigHash": "0x25584d2432d4976ff06a3123b6fbe71f037c059e29cffa825c9771c81888a32c",
   "permissions": {
     "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {
       "directlyReceivedPermissions": [
@@ -1239,9 +1239,9 @@
     "eth:0x0000000000000b07ED001607f5263D85bf28Ce4C": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     },
     "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE": {
@@ -1253,26 +1253,6 @@
       "blockedBy": [
         "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE",
         "eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"
-      ]
-    },
-    "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x4E2eBa30a786c0643699b92234d74a71e958C08E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2Bridge",
-          "field": "aliasedL1Bridge"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2Bridge",
-          "field": "l1Bridge"
-        }
       ]
     },
     "eth:0x50ACFBEdecf4cbe350E1a86fC6f03a821772f1e5": {
@@ -1287,89 +1267,13 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"]
     },
-    "eth:0x8F75466D69a52EF53C7363F38834bEfC027A2909": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "FacetSafeModule",
-          "field": "facetProxyAddress"
-        }
-      ]
-    },
     "eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE"]
     },
-    "eth:0xaE00fb77048Af97E40b01aA812c6B4827cca1E71": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2NoAdminEtherBridge",
-          "field": "aliasedL1Bridge"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2NoAdminEtherBridge",
-          "field": "l1Bridge"
-        }
-      ]
-    },
     "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "facet:0x016bE6d77b783aBdDccaF3fea49ffa9c1CA660D4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1Bridge",
-          "field": "l2Bridge"
-        }
-      ]
-    },
-    "facet:0x4200000000000000000000000000000000000016": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2Bridge",
-          "field": "MESSAGE_PASSER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2NoAdminEtherBridge",
-          "field": "MESSAGE_PASSER"
-        }
-      ]
-    },
-    "facet:0x4859513aC3026eA49a86e5D1c73194FC69206013": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L1NoAdminEtherBridge",
-          "field": "l2Bridge"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     }
   }
 }

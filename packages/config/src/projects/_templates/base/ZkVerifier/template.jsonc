@@ -5,7 +5,7 @@
   "description": "Thin router that forwards SP1 ZK proof verification to the {{SP1_VERIFIER}}. Can be permanently nullified.",
   "retirement": { "kind": "protocol" },
   "dependencies": {
-    "SP1_VERIFIER": { "kind": "fixed", "selectorPinned": false }
+    "SP1_VERIFIER": "fixed"
   },
   "fields": {
     // MEDIUM: a one-way kill switch, the other proof type then resolves alone.

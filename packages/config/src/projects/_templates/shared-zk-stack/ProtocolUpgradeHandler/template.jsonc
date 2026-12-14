@@ -6,11 +6,7 @@
   "ignoreRelatives": ["ZKSYNC_ERA"],
   "canActIndependently": false,
   "dependencies": {
-    "emergencyUpgradeBoard": {
-      "kind": "mutable",
-      "operation": "overwrite",
-      "controlledBy": ["$self"]
-    }
+    "emergencyUpgradeBoard": "$self"
   },
   "fields": {
     "emergencyUpgradeBoard": {

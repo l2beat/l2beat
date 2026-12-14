@@ -588,7 +588,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26385012 },
-  "permissionsConfigHash": "0xcde2df4ef509aecaf5fe9d99f3962beaa4b374d649882946609629000bed8faa",
+  "permissionsConfigHash": "0xacdd50831df9e76147cc081ee0985b2782333c01fa82a17bd7130c2149ffea5e",
   "permissions": {
     "eth:0x89C8eeC57bD474816d407fe38354B8410B567Da3": {
       "receivedPermissions": [
@@ -612,71 +612,13 @@
     }
   },
   "mutability": {
-    "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowFactory",
-          "field": "FEE_BANK"
-        }
-      ]
-    },
     "eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9c3e06659f1c34F930cE97fCbce6e04ae88e535B": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowFactory",
-          "field": "ESCROW_DST_IMPLEMENTATION"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xACCe550000159e70908C0499a1119D04e7039C28": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xACCe550000159e70908C0499a1119D04e7039C28"]
-    },
-    "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "FeeBank", "field": "charger" },
-        {
-          "kind": "untypedReference",
-          "caller": "FeeBank",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowDst",
-          "field": "FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowSrc",
-          "field": "FACTORY"
-        }
-      ]
-    },
-    "eth:0xcD70bf33cFE59759851dB21c83ea47b6B83beF6A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowFactory",
-          "field": "ESCROW_SRC_IMPLEMENTATION"
-        }
-      ]
     }
   }
 }

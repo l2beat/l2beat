@@ -21,7 +21,6 @@ import {
 import { getFreshnessNote } from '~/pages/privacy/bn254-flows/bn254FlowsCopy'
 import { formatNetFlowMarkdown } from '~/pages/privacy/bn254-flows/renderBn254FlowsMarkdown'
 import {
-  formatUnknownReason,
   getPostQuantumSummary,
   getProjectTier,
 } from '~/server/features/post-quantum/getPostQuantumPageData'
@@ -207,9 +206,7 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
         : 'Upgradeable'
   }
   const reasons = contract.unknownReasons ?? []
-  return reasons.length > 0
-    ? reasons.slice(0, 2).map(formatUnknownReason).join(', ')
-    : 'Unreviewed'
+  return reasons.length > 0 ? reasons.slice(0, 2).join(', ') : 'Unreviewed'
 }
 
 function formatAggregateTvsLine(

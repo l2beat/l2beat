@@ -1011,7 +1011,7 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25142734 },
-  "permissionsConfigHash": "0xc3afe28da096a7008ec5febc424c5f48c11a7438e2b46c99b5806d210cd3b1c8",
+  "permissionsConfigHash": "0xfa6dc2fe133d9a41dcba4573f55ddb614b9ff3b8c944e51487903d78eba1653e",
   "permissions": {
     "eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f": {
       "receivedPermissions": [
@@ -1052,152 +1052,9 @@
     }
   },
   "mutability": {
-    "eth:0x16365b45EB269B5B5dACB34B4a15399Ec79b95eB": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MessageBus",
-          "field": "pegBridge"
-        }
-      ]
-    },
-    "eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "MessageBus" }
-      ]
-    },
-    "eth:0x52E4f244f380f8fA51816c8a10A63105dd4De084": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MessageBus",
-          "field": "pegBridgeV2"
-        }
-      ]
-    },
     "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
-    },
-    "eth:0x606d8cFd3f4Ed07314F5A1F1802dd4663308b175": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "MessageBus", "field": "owner" }
-      ]
-    },
-    "eth:0x7510792A3B1969F9307F3845CE88e39578f2bAE1": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MessageBus",
-          "field": "pegVaultV2"
-        }
-      ]
-    },
-    "eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "Sentinel" }
-      ]
-    },
-    "eth:0x9b274BC73940d92d0Af292Bde759cbFCCE661a0b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xB37D31b2A74029B5951a2778F959282E2D518595": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MessageBus",
-          "field": "pegVault"
-        }
-      ]
-    },
-    "eth:0xF140024969F6c76494a78518D9a99c8776B55f70": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Liquidity Network",
-          "field": "governors"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Liquidity Network",
-          "field": "pausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OriginalTokenVault",
-          "field": "governors"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OriginalTokenVault",
-          "field": "pausers"
-        }
-      ]
-    },
-    "eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PeggedTokenBridge",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PeggedTokenBridgeV2",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Liquidity Network",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OriginalTokenVaultV2",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "TransferAgent",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OriginalTokenVault",
-          "field": "owner"
-        }
-      ]
     }
   }
 }

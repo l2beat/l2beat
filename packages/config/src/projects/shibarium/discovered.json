@@ -1881,7 +1881,7 @@
     "shibarium/WithdrawManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25394788 },
-  "permissionsConfigHash": "0xa018075429a3b1061f8cecd51ed5a37302de0fa8519f5e166e54ebc966287f18",
+  "permissionsConfigHash": "0x4dbe1578876df138523a05402d28e83489beae9e2585312246b64cb63594b043",
   "permissions": {
     "eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82": {
       "receivedPermissions": [
@@ -2121,59 +2121,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
     },
-    "eth:0x17174796E0eF24330aed565c87Ba5e85431DE19e": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x3a122785bC4d951D132B2CAD31FC187D6DC7A21C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getChildChainAndStateSender"
-        }
-      ]
-    },
-    "eth:0x495eea66B0f8b636D441dC6a98d8F5C3D455C4c0": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x539964b3d225194717fb896D26c8b3E635b8A1aE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SlashingManager",
-          "field": "logger"
-        }
-      ]
-    },
-    "eth:0x53D63B9523Ab13399e2071BB4056bbc7Bf98e6A6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeManagerExtension",
-          "field": "validatorRegistry"
-        }
-      ]
-    },
-    "eth:0x5F683665ca87dbC3D1358913da80e3C71c328Fb0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getWithdrawManagerAddress"
-        }
-      ]
-    },
     "eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064": {
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
@@ -2181,17 +2128,6 @@
     "eth:0x6Aca26bFCE7675FF71C734BF26C8c0aC4039A4Fa": {
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
-    },
-    "eth:0x7ad7f98f229c5C1EA5161bEd952c3007DBE1F307": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "WithdrawalManager",
-          "field": "exitNft"
-        }
-      ]
     },
     "eth:0x885fcE983b6a01633f764325B8c3c5D31032C995": {
       "verdict": "upgradeable",
@@ -2212,36 +2148,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
     },
-    "eth:0x9df56e63CD340F0f3D811dd2aAAEEa42ec27D5a3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "erc721Predicate"
-        }
-      ]
-    },
     "eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06": {
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
-    },
-    "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StakingInfo",
-          "field": "registry"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SlashingManager",
-          "field": "registry"
-        }
-      ]
     },
     "eth:0xc3897302aB4B42931cB4857050Fa60f53B775870": {
       "verdict": "upgradeable",
@@ -2250,17 +2159,6 @@
     "eth:0xd46042f503B8Ec0A166af8C0BFbB0a3C562353F9": {
       "verdict": "upgradeable",
       "actors": ["eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96"]
-    },
-    "eth:0xdaF14950155DF895E9D0fd2521D05477d26F462c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "erc20Predicate"
-        }
-      ]
     }
   }
 }

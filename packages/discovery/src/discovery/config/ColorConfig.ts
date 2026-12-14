@@ -60,10 +60,6 @@ export const RetirementScope = v.union([
     kind: v.literal('user'),
     reason: v.string(),
   }),
-  v.strictObject({
-    kind: v.literal('unknown'),
-    reason: v.string(),
-  }),
 ])
 
 export const _ColorContract = {

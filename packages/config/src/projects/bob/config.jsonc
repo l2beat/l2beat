@@ -133,21 +133,9 @@
       // routes added after the Kailua path retired, not part of BOB's system
       "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"],
       "dependencies": {
-        "verifier5Manual": {
-          "kind": "mutable",
-          "operation": "removeOrFreeze",
-          "controlledBy": ["owner"]
-        },
-        "verifier6Manual": {
-          "kind": "mutable",
-          "operation": "removeOrFreeze",
-          "controlledBy": ["owner"]
-        },
-        "verifier7Manual": {
-          "kind": "mutable",
-          "operation": "removeOrFreeze",
-          "controlledBy": ["owner"]
-        }
+        "verifier5Manual": "owner",
+        "verifier6Manual": "owner",
+        "verifier7Manual": "owner"
       },
       "fields": {
         // "verifier0Manual": {

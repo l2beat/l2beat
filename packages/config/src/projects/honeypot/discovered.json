@@ -173,55 +173,5 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 20641250 },
-  "permissionsConfigHash": "0x1ff6c372e25843322606c3b92881cc261180eb8218f3b11e31e4f858a183be62",
-  "mutability": {
-    "eth:0x0974CC873dF893B302f6be7ecf4F9D4b1A15C366": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x385485FcaCD8AdB70C8A5a6B07155C907e78FAd9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Authority",
-          "field": "getHistory"
-        }
-      ]
-    },
-    "eth:0x59b22D57D4f067708AB0c00552767405926dc768": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Portal",
-          "field": "getInputBox"
-        }
-      ]
-    },
-    "eth:0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9DB17B9426E6d3d517a969994E7ADDadbCa9C45f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Honeypot",
-          "field": "getConsensus"
-        },
-        { "kind": "untypedReference", "caller": "History", "field": "owner" }
-      ]
-    }
-  }
+  "permissionsConfigHash": "0xef45e8ec7ea734e239ce9a34fd721380e76e5dd3cfb91be59f1144fb94cfa192"
 }

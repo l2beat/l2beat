@@ -6511,9 +6511,9 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
-  "permissionsConfigHash": "0x92a9d2b5c1b9ec754bb18a405ed6b39cf64574604dcf7495adc96dd517dfebc6",
+  "permissionsConfigHash": "0x39946de1902e86977e3eda70392eefc71ddad4f8524f63514b31d6f7c2c69e24",
   "modelledAgainst": {
-    "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
+    "shared-sp1": "0xd28789457eff96f05b98b56d01860270751218beeefce7bb1587093c3a33fad0"
   },
   "permissions": {
     "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
@@ -7801,104 +7801,14 @@
     }
   },
   "mutability": {
-    "eth:0x02772b7B3a5Bea0141C993Dbb8D0733C19F46169": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "AutomataDcapV3Attestation",
-          "field": "pemCertLib"
-        }
-      ]
-    },
-    "eth:0x059dAF31F571da48Ab4e74Ae12F64f907681Cd8b": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "unprovenCaller",
-          "caller": "ZkRequiredVerifier",
-          "field": "risc0RethVerifier"
-        }
-      ]
-    },
-    "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EmergencyMultisig",
-          "field": "multisigSettings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DAO",
-          "field": "permsGranted"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DAO",
-          "field": "permsRevoked"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Multisig",
-          "field": "multisigSettings"
-        }
-      ]
-    },
-    "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x0b470dd3A0e1C41228856Fb319649E7c08f419Aa": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        }
-      ]
-    },
-    "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SecureSgxVerifier",
-          "field": "automataDcapAttestation"
-        }
-      ]
-    },
     "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MainnetInbox",
-          "field": "getConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimisticTokenVotingPlugin",
-          "field": "votingToken"
-        }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "untyped field MainnetInbox.getConfig",
+        "untyped field DefaultResolver.namedAddresses",
+        "untyped field OptimisticTokenVotingPlugin.votingToken"
       ]
     },
     "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698": {
@@ -7907,7 +7817,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_bb001d44",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -7918,17 +7828,9 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_9f39696c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
-      ]
-    },
-    "eth:0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
       ]
     },
     "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D": {
@@ -7937,13 +7839,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_73c457ba",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -7951,39 +7853,14 @@
     "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "getNonVotingAccounts"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "TAIKO_FOUNDATION_TREASURY"
-        }
-      ]
-    },
-    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "TaikoSP1Verifier",
-          "field": "sp1RemoteVerifier"
-        }
+        "missing retirement scope",
+        "untyped field Taiko Token.getNonVotingAccounts",
+        "untyped field Taiko Token.TAIKO_FOUNDATION_TREASURY"
       ]
     },
     "eth:0x41e79EB4F03aBB5DF8716B759528dc5d8f6a84Ee": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "unprovenCaller",
-          "caller": "ZkRequiredVerifier",
-          "field": "sgxGethVerifier"
-        }
-      ]
+      "reasons": ["unproven caller ZkRequiredVerifier.sgxGethVerifier"]
     },
     "eth:0x44c220f0598345195cE99AD6A57aDfFcb9Ea33e7": {
       "verdict": "replaceable",
@@ -7991,18 +7868,8 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_310fe598",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "unverifiedFieldAuthority",
-          "caller": "AutomataDcapV3Attestation",
-          "field": "sigVerifyLib"
         }
       ]
     },
@@ -8012,7 +7879,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_242f9d5b",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -8023,7 +7890,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_e71e6620",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -8034,7 +7901,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_f536085a",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -8045,48 +7912,8 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_9f39696c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "SignalService" }
-      ]
-    },
-    "eth:0x7284aaC05555Ae6559bdAd8B4221eC9584254Eec": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "MainnetInbox",
-          "field": "getConfig"
-        }
-      ]
-    },
-    "eth:0x73A0Db393ef87ce781ac7957bE10D6628432100F": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "unprovenCaller",
-          "caller": "ZkRequiredVerifier",
-          "field": "sp1RethVerifier"
-        }
-      ]
-    },
-    "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "owner"
         }
       ]
     },
@@ -8096,43 +7923,9 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_242f9d5b",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
-      ]
-    },
-    "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unprovenCaller",
-          "caller": "TaikoRisc0Verifier",
-          "field": "riscoGroth16Verifier"
-        }
-      ]
-    },
-    "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC721Vault",
-          "field": "resolver"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Vault",
-          "field": "resolver"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC1155Vault",
-          "field": "resolver"
-        },
-        { "kind": "untypedReference", "caller": "Bridge", "field": "resolver" }
       ]
     },
     "eth:0x8c915b5071206C6E328BC18529586c513408aB3b": {
@@ -8141,20 +7934,8 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_e71e6620",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SecureSgxVerifier",
-          "field": "automataDcapAttestation"
         }
       ]
     },
@@ -8164,7 +7945,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_8b38038c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -8175,65 +7956,18 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_8b38038c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0x989E348275b659d36f8751ea1c10D146211650BE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
-      ]
-    },
-    "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "getNonVotingAccounts"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "TAIKO_ERC20_VAULT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
         }
       ]
     },
     "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x9D3C595BFf6Ff7D2b2CbdEcF94aD917eB2fCFFd8": {
       "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "unprovenCaller",
-          "caller": "ZkRequiredVerifier",
-          "field": "sgxRethVerifier"
-        }
-      ]
+      "reasons": ["unproven caller ZkRequiredVerifier.sgxRethVerifier"]
     },
     "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696": {
       "verdict": "replaceable",
@@ -8241,69 +7975,20 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_73c457ba",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MainnetInbox",
-          "field": "getConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Bridge",
-          "field": "signalService"
-        }
-      ]
-    },
-    "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Vault",
-          "field": "quotaManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Bridge",
-          "field": "quotaManager"
         }
       ]
     },
     "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xD7dA1C25E915438720692bC55eb3a7170cA90321": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xDa8f3de6fBBdb261Ac771B813a578A7aBdA6B2b1": {
       "verdict": "replaceable",
@@ -8311,53 +7996,14 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_f536085a",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
-        }
-      ]
-    },
-    "eth:0xEa798547d97e345395dA071a0D7ED8144CD612Ae": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MainnetInbox",
-          "field": "getConfig"
         }
       ]
     },
     "eth:0xF28C8D6b44361255FA7C116d09ccD5F914398C10": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xFD019460881e6EeC632258222393d5821029b2ac": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MainnetInbox",
-          "field": "getConfig"
-        }
-      ]
-    },
-    "eth:0xaf145913EA4a56BE22E120ED9C24589659881702": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9": {
       "verdict": "replaceable",
@@ -8365,24 +8011,18 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_bb001d44",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
     },
     "eth:0xb284810536C0dAB6A8e48153B58588A9B9e0F701": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xb47fE76aC588101BFBdA9E68F66433bA51E8029a": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",
@@ -8390,34 +8030,14 @@
         {
           "via": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
           "field": "activeVerifiers",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
-        }
-      ]
-    },
-    "eth:0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimisticTokenVotingPlugin",
-          "field": "taikoBridge"
         }
       ]
     },
     "eth:0xf1cF63589A1e012F9124182c9eAa36B5333e5f06": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C": {
       "verdict": "replaceable",
@@ -8425,140 +8045,9 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_310fe598",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
-      ]
-    },
-    "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "getNonVotingAccounts"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Taiko Token",
-          "field": "TAIKO_DAO_CONTROLLER"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000000001": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DelegateController",
-          "field": "l2Bridge"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000000002": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000000003": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000000004": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000000005": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultResolver",
-          "field": "namedAddresses"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Bridge",
-          "field": "signalService"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Anchor",
-          "field": "checkpointStore"
-        }
-      ]
-    },
-    "taiko:0x1670000000000000000000000000000000010001": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Bridge", "field": "resolver" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Vault",
-          "field": "resolver"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC721Vault",
-          "field": "resolver"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC1155Vault",
-          "field": "resolver"
-        }
-      ]
-    },
-    "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Anchor", "field": "owner" }
       ]
     }
   }

@@ -813,9 +813,9 @@
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
   "usedBlockNumbers": { "ethereum": 26549862 },
-  "permissionsConfigHash": "0x6f562c1c0d853d80b4bbf657f330b6631b44980b5b20595e7f0406d578417577",
+  "permissionsConfigHash": "0x16a24fdb4d4724ac91f9513dee78680da5fe708d28af82d6db64a150e32ce349",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
+    "shared-polygon-cdk": "0x55aab1d2b50325386a1133eb8d958d2af656171df8aa3e4f651fb94445b54f34"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -1150,74 +1150,32 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Timelock.accessControl"
       ]
     },
     "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x4A27aC91c5cD3768F140ECabDe3FC2B2d92eDb98": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
     "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x70E70e58ed7B1Cec0D8ef7464072ED8A52d755eB": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",
@@ -1230,39 +1188,15 @@
         }
       ]
     },
-    "eth:0xf0CDE1E7F0FAD79771cd526b1Eb0A12F69582C01": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xf694C9e3a34f5Fa48b6f3a0Ff186C1c6c4FcE904": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "daiBridge",
-          "field": "defaultAdmin"
-        },
-        { "kind": "untypedReference", "caller": "daiBridge", "field": "owner" },
-        {
-          "kind": "untypedReference",
-          "caller": "usdcBridge",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "wstETHBridge",
-          "field": "defaultAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "wstETHBridge",
-          "field": "owner"
-        }
+        "missing retirement scope",
+        "untyped field daiBridge.defaultAdmin",
+        "untyped field daiBridge.owner",
+        "untyped field usdcBridge.owner",
+        "untyped field wstETHBridge.defaultAdmin",
+        "untyped field wstETHBridge.owner"
       ]
     }
   }

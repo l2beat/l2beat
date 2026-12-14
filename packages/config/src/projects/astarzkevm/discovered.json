@@ -581,9 +581,9 @@
     "polygon-cdk/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23726378 },
-  "permissionsConfigHash": "0xb5b5deb53813f32dbfbba1ccfeac45dc7e5ce17812b4d0a9a19dd1526a3a9c8c",
+  "permissionsConfigHash": "0xc95cda316ba95dfd285f9f927ca8d362819f84d7ddee094ab8d4b99ee9d78c48",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
+    "shared-polygon-cdk": "0x55aab1d2b50325386a1133eb8d958d2af656171df8aa3e4f651fb94445b54f34"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -927,53 +927,20 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x0775e11309d75aA6b0967917fB0213C5673eDf81": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x1963D7b78e75A5eDfF9e5376E7A07A935Fb3d50d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x1E163594e13030244DCAf4cDfC2cd0ba3206DA80": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
     "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Timelock.accessControl"
       ]
     },
     "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
       "verdict": "upgradeable",
@@ -983,32 +950,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x6c4876Ecb5de33f76700f44d547C593065806dAC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9CCD205052c732Ac1Df2cf7bf8aACC0E371eE0B0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Validium",
-          "field": "dataAvailabilityProtocol"
-        }
-      ]
-    },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",
@@ -1019,13 +963,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
         }
-      ]
-    },
-    "eth:0xf98ee8c46baEa2B11e4f0450AD9D01861265F76E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     }
   }

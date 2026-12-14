@@ -1,5 +1,4 @@
 import type {
-  MutabilityReason,
   PostQuantumActionKind,
   PostQuantumPrimitive,
   ProjectPostQuantumContract,
@@ -336,44 +335,11 @@ function toUnknownGroup(
   const ofKind = contracts.filter((c) => c.kind === 'unknown')
   const details = ofKind.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => {
     const reason = c.unknownReasons?.[0]
-    return reason ? `${c.name} (${formatUnknownReason(reason)})` : c.name
+    return reason ? `${c.name} (${reason})` : c.name
   })
   return {
     count: ofKind.length,
     names: ofKind.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => c.name),
     details,
-  }
-}
-
-export function formatUnknownReason(reason: MutabilityReason): string {
-  switch (reason.kind) {
-    case 'staleAuthority':
-      return 'authority needs remodel'
-    case 'missingRetirementScope':
-      return 'missing retirement scope'
-    case 'explicitUnknownRetirement':
-      return reason.reason ?? 'retirement scope unknown'
-    case 'unverifiedGeneralUpgrade':
-      return 'unverified upgrade authority'
-    case 'untypedReference':
-      return `untyped field ${reason.caller}.${reason.field}`
-    case 'unverifiedFieldAuthority':
-      return `unverified controller on ${reason.caller}.${reason.field}`
-    case 'unverifiedRemoveOrFreeze':
-      return `unverified route removal on ${reason.caller}.${reason.field}`
-    case 'unprovenCaller':
-      return `unproven caller ${reason.caller}.${reason.field}`
-    case 'noModeledCallerPath':
-      return 'no modeled caller path'
-    case 'bytecodeLiteral':
-      return `hardcoded bytecode reference in ${reason.caller}`
-    case 'erroredField':
-      return `errored discovery field ${reason.caller}.${reason.field}`
-    case 'unseenReferenceStub':
-      return `unmodeled reference ${reason.contract}`
-    case 'proxyShellPrecompile':
-      return 'vulnerable precompile in immutable proxy shell'
-    case 'missingMutabilityAnalysis':
-      return 'mutability not loaded'
   }
 }

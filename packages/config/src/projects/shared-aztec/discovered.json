@@ -1026,7 +1026,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26405657 },
-  "permissionsConfigHash": "0x0e420c3b8e39f6d1a37ced45cb92778a184848cb55388ee548037e5d6bc6bae0",
+  "permissionsConfigHash": "0x0c07026361783ecba845b35e5d186cf5f23e96d7bc96bd5448fe665f25231a0b",
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
       "directlyReceivedPermissions": [
@@ -1120,138 +1120,23 @@
     }
   },
   "mutability": {
-    "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"]
     },
-    "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "getGovernance"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getGovernance"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolTreasury",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "GSE",
-          "field": "getGovernance"
-        }
-      ]
-    },
-    "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "REGISTRY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RewardDistributor",
-          "field": "REGISTRY"
-        }
-      ]
-    },
-    "eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getRewardDistributor"
-        }
-      ]
-    },
-    "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AztecTokenPositionRegistry_ProtocolTreasury",
-          "field": "getStakerImplementation"
-        }
-      ]
-    },
     "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CoinIssuer",
-          "field": "ASSET"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Governance",
-          "field": "ASSET"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RewardDistributor",
-          "field": "ASSET"
-        },
-        { "kind": "untypedReference", "caller": "GSE", "field": "ASSET" }
+        "missing retirement scope",
+        "untyped field CoinIssuer.ASSET",
+        "untyped field Governance.ASSET",
+        "untyped field RewardDistributor.ASSET",
+        "untyped field GSE.ASSET"
       ]
     },
     "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolTreasury",
-          "field": "ATP_REGISTRY"
-        }
-      ]
-    },
-    "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "GSE"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     }
   }
 }

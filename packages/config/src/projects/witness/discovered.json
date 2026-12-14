@@ -390,9 +390,9 @@
     "polygon-cdk/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23726377 },
-  "permissionsConfigHash": "0x2dae73bb27cd1b93fa927112572e8fc2b5b3ed669b6f3ac83b29b12c28eb2dd1",
+  "permissionsConfigHash": "0x98c2216cb654c3c08eceff1af4fea303817eac47ce03f855e04b064593e5aa21",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
+    "shared-polygon-cdk": "0x55aab1d2b50325386a1133eb8d958d2af656171df8aa3e4f651fb94445b54f34"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -741,46 +741,20 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x0775e11309d75aA6b0967917fB0213C5673eDf81": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Timelock.accessControl"
       ]
     },
     "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x42Ac57F24EC4C3AAC843f6DBAcd9282DAaeE9238": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
       "verdict": "upgradeable",
@@ -790,32 +764,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x8cC10554B5C7D322E6a7F33CBb584c7C5fdBA039": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xB0FD8Ba20B1C178b14Dd2a02f4e72c03fdA626f8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Validium",
-          "field": "dataAvailabilityProtocol"
-        }
-      ]
-    },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",

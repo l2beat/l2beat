@@ -619,7 +619,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25501608 },
-  "permissionsConfigHash": "0x41a110e61a151ebf32068534d9949a480f8048af31d18b22f7d91a2623644c58",
+  "permissionsConfigHash": "0xfec98e55ea5ca700ea29dfee772f54991d23034342a55b5c03dc88adf124c460",
   "permissions": {
     "eth:0xDd2A08a1c1A28c1A571E098914cA10F2877D9c97": {
       "receivedPermissions": [
@@ -628,128 +628,6 @@
           "from": "eth:0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4",
           "role": "admin"
         }
-      ]
-    }
-  },
-  "mutability": {
-    "eth:0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DefaultDepositContract",
-          "field": "exchange"
-        }
-      ]
-    },
-    "eth:0x4b89f8996892d137c3dE1312d1dD4E4F4fFcA171": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LoopringV3",
-          "field": "protocolFeeVault"
-        }
-      ]
-    },
-    "eth:0x52ea1971C05B0169c02a0bBeC05Fe8b5E3A24470": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x6150343E0F43A17519c0327c41eDd9eBE88D01ef": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LoopringV3",
-          "field": "blockVerifierAddress"
-        }
-      ]
-    },
-    "eth:0x674bdf20A0F284D710BC40872100128e2d66Bd3f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xBBbbCA6A901c926F240b89EacB641d8Aec7AEafD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolFeeVault",
-          "field": "lrcAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LoopringV3",
-          "field": "lrcAddress"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "UserStakingPool",
-          "field": "lrcAddress"
-        }
-      ]
-    },
-    "eth:0xDd2A08a1c1A28c1A571E098914cA10F2877D9c97": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ExchangeV3",
-          "field": "proxyOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ForcedWithdrawalAgent",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "BlockVerifier",
-          "field": "owner"
-        },
-        { "kind": "untypedReference", "caller": "LoopringV3", "field": "owner" }
-      ]
-    },
-    "eth:0xF4662bB1C4831fD411a95b8050B3A5998d8A4A5b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolFeeVault",
-          "field": "userStakingPoolAddress"
-        }
-      ]
-    },
-    "eth:0xe56D6ccab6551932C0356E4e8d5dAF0630920C71": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ExchangeV3",
-          "field": "loopringV3"
-        }
-      ]
-    },
-    "eth:0xec3Cc6Cf0252565b56FC7AC396017Df5b9B78a31": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
       ]
     }
   }

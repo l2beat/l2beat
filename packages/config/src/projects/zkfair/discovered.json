@@ -1200,7 +1200,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0x33ea4dd67a3738f88af212a772e293f7a97a09342976530eb66708e7c7b652db",
+  "permissionsConfigHash": "0x53e1a0f786f22deaa133855e627f52d3c7a57fdc108ed715928d5bd843069ea1",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [
@@ -1372,18 +1372,11 @@
   "mutability": {
     "eth:0x0110B1B231aA3b96a94c900eb3056297526AB725": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5": {
       "verdict": "upgradeable",
       "actors": ["eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527"]
-    },
-    "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b": {
       "verdict": "upgradeable",
@@ -1402,29 +1395,7 @@
     },
     "eth:0x8933Fa0A97f39cd38f56b1887d5cc56cF04F3A88": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x899b97352c91cC21384944350Ba8bf00fCAbCd53": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "_feeHandler"
-        }
-      ]
-    },
-    "eth:0x8E1b1B3Be901eF8efACe4767097a75976Ce7d512": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "_accessControl"
-        }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x997CfB0838544f68E59f877EDc905001456F125b": {
       "verdict": "upgradeable",
@@ -1438,32 +1409,9 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
     },
-    "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "ethHandler"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "usdcHandler"
-        }
-      ]
-    },
-    "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     }
   }
 }

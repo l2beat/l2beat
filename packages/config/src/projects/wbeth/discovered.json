@@ -541,7 +541,7 @@
     "wbeth/WrapTokenV3ETH": "0x49732aee04baa0e994a33265af990039b9b2e38aeff872b635d167a9a49c1b68"
   },
   "usedBlockNumbers": { "ethereum": 26140932 },
-  "permissionsConfigHash": "0xa149335fa6fbd4cc1afdbe8b45edd363b004577d70bd453ccf5d285c0824481a",
+  "permissionsConfigHash": "0xe259f67c24ba6ac3c64d0d98cc9826af1595c013081cc622976f4e7d6a532000",
   "permissions": {
     "eth:0x099d699C07Bbc8eE6eB5703746063E04B2aA62A7": {
       "receivedPermissions": [
@@ -688,24 +688,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853"]
     },
-    "eth:0x81720695e43A39C52557Ce6386feB3FAAC215f06": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xa2E3356610840701BDf5611a53974510Ae27E2e1": {
       "verdict": "upgradeable",
       "actors": ["eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853"]
-    },
-    "eth:0xb05a6449f383a1A43A172970858B97394FEcDAD6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

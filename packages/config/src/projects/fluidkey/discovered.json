@@ -1686,7 +1686,7 @@
     "optimism": 160643833,
     "polygonpos": 98787291
   },
-  "permissionsConfigHash": "0xb1a0f9ec8bb5e8998b21a1e6526ad439b4811d9fb1704651dfc092eaa18b53a7",
+  "permissionsConfigHash": "0xdbc4a899aaa0f1115596c9c177e95c8da5416680c3d2995508c3813d17532a7d",
   "permissions": {
     "arb1:0x53d92eCe145696ff27A7d1F8746632C3deBB151D": {
       "receivedPermissions": [
@@ -1909,13 +1909,6 @@
       "verdict": "immutable",
       "blockedBy": ["arb1:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
     },
-    "arb1:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "base:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
       "verdict": "immutable",
       "blockedBy": ["base:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
@@ -1923,21 +1916,6 @@
     "base:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
       "verdict": "immutable",
       "blockedBy": ["base:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
-    },
-    "base:0x894c663757f6953544548EFA1aebc0846AC08bEa": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "base:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
       "verdict": "immutable",
@@ -1953,17 +1931,11 @@
     },
     "eth:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xdcC34c0da55cEF7AeD38Bb749AD97DAC12A9936C": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "gno:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
       "verdict": "immutable",
@@ -1973,13 +1945,6 @@
       "verdict": "immutable",
       "blockedBy": ["gno:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
     },
-    "gno:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "matic:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
       "verdict": "immutable",
       "blockedBy": ["matic:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
@@ -1988,13 +1953,6 @@
       "verdict": "immutable",
       "blockedBy": ["matic:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
     },
-    "matic:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "oeth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
       "verdict": "immutable",
       "blockedBy": ["oeth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
@@ -2002,13 +1960,6 @@
     "oeth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
       "verdict": "immutable",
       "blockedBy": ["oeth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
-    },
-    "oeth:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

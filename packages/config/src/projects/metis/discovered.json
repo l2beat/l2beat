@@ -2583,7 +2583,7 @@
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
   "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x5379dbda74597f847d7b5bd2c455d28d6e301d75254d18642f75232a31b4ce41",
+  "permissionsConfigHash": "0xf2ae6e8cb1e57bd9ee7acc56c67f78ac2f87e3e69466bffacf05d886176caabe",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [
@@ -2751,10 +2751,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
     },
-    "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3": {
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
@@ -2762,21 +2758,6 @@
     "eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb": {
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
-    },
-    "eth:0x2aA4E192994757c5fAB87Ba13812B89564EA57Ff": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x38473Feb3A6366757A249dB2cA4fBB2C663416B7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CanonicalTransactionChain",
-          "field": "batches"
-        }
-      ]
     },
     "eth:0x388DEfE576077257074F77c727aA5F2e3B815E21": {
       "verdict": "replaceable",
@@ -2796,50 +2777,13 @@
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "METIS_MANAGER"
-        }
-      ]
-    },
-    "eth:0x5669d0C8C28B7E2c3d10eD246bEb042bDdd12E18": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "MVM_ProposerRegistry"
-        }
-      ]
-    },
-    "eth:0x56a76bcC92361f6DF8D75476feD8843EdC70e1C9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "CanonicalTransactionChain"
-        }
-      ]
-    },
-    "eth:0x595801b85628ec6979C420988b8843A40F850528": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "BondManager"
-        }
+        "missing retirement scope",
+        "untyped field Lib_AddressManager.METIS_MANAGER"
       ]
     },
     "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x789a64284e29d2225430606D3D89a9336870BBbC": {
       "verdict": "replaceable",
@@ -2852,88 +2796,13 @@
         }
       ]
     },
-    "eth:0x7f6B0b7589febc40419a8646EFf9801b87397063": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "MVM_DiscountOracle"
-        }
-      ]
-    },
-    "eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0": {
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
     },
-    "eth:0x918778e825747a892b17C66fe7D24C618262867d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ChainStorageContainer-SCC-batches",
-          "field": "libAddressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ChainStorageContainer-CTC-batches",
-          "field": "libAddressManager"
-        },
-        { "kind": "bytecodeLiteral", "caller": "FaultDisputeGame" },
-        {
-          "kind": "untypedReference",
-          "caller": "CanonicalTransactionChain",
-          "field": "libAddressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "BondManager",
-          "field": "libAddressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "MVM_DiscountOracle",
-          "field": "libAddressManager"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ChainStorageContainer-CTC-queue",
-          "field": "libAddressManager"
-        }
-      ]
-    },
-    "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6": {
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
-    },
-    "eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CanonicalTransactionChain",
-          "field": "queue"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "ChainStorageContainer_CTC_queue"
-        }
-      ]
     },
     "eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057": {
       "verdict": "replaceable",
@@ -2949,17 +2818,9 @@
     "eth:0xAd07701EE9348d2B9e7De061883C10574c543279": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "MVM_ProposerRegistry",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "_1088_MVM_FraudVerifier"
-        }
+        "missing retirement scope",
+        "untyped field MVM_ProposerRegistry.owner",
+        "untyped field Lib_AddressManager._1088_MVM_FraudVerifier"
       ]
     },
     "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": {
@@ -2969,105 +2830,13 @@
     "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Lib_AddressManager",
-          "field": "owner"
-        }
+        "missing retirement scope",
+        "untyped field Lib_AddressManager.owner"
       ]
     },
     "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738": {
       "verdict": "upgradeable",
       "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000000": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000002": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000005": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000007": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OVM_SequencerFeeVault",
-          "field": "messenger"
-        }
-      ]
-    },
-    "metis-andromeda:0x420000000000000000000000000000000000000A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x420000000000000000000000000000000000000F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000010": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Ether Token",
-          "field": "l2Bridge"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "MVM_Coinbase",
-          "field": "l2Bridge"
-        }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000011": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0x4200000000000000000000000000000000000012": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "metis-andromeda:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

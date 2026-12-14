@@ -9261,7 +9261,7 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26598616 },
-  "permissionsConfigHash": "0xc2e85a473ca82653948fa92f48d7da23dbc34e261d8d0818512d87db4c1cd257",
+  "permissionsConfigHash": "0x4b70e72f2acd48ec110123d81e2f00698a8d93291946bc1a4d5aba15b5818cb9",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [
@@ -12998,28 +12998,6 @@
     }
   },
   "mutability": {
-    "eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "PublicTokenVoting",
-          "field": "getVotingToken"
-        }
-      ]
-    },
-    "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "voter"
-        }
-      ]
-    },
     "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13069,18 +13047,6 @@
         }
       ]
     },
-    "eth:0x16bcC751c778B81902bD9B071135696F951D186a": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolProposalProcessor",
-          "field": "currentStages"
-        }
-      ]
-    },
     "eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e": {
       "verdict": "upgradeable",
       "actors": [
@@ -13123,13 +13089,6 @@
         }
       ]
     },
-    "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "CiphernodeRegistry" }
-      ]
-    },
     "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13156,13 +13115,6 @@
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
         }
-      ]
-    },
-    "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
       ]
     },
     "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E": {
@@ -13238,44 +13190,10 @@
     "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BondedVotes",
-          "field": "excludedAccounts"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "FOLD",
-          "field": "accessControl"
-        },
-        { "kind": "untypedReference", "caller": "FOLD", "field": "owner" }
-      ]
-    },
-    "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CrispTokenVoting",
-          "field": "getCurrentTargetConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CrispTokenVoting",
-          "field": "getTargetConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PublicTokenVoting",
-          "field": "getCurrentTargetConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PublicTokenVoting",
-          "field": "getTargetConfig"
-        }
+        "missing retirement scope",
+        "untyped field BondedVotes.excludedAccounts",
+        "untyped field FOLD.accessControl",
+        "untyped field FOLD.owner"
       ]
     },
     "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd": {
@@ -13313,17 +13231,6 @@
         "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
       ]
     },
-    "eth:0x6Cd2976AD3d908E503c6D93A5E010392E25DcFB6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CrispTokenVoting",
-          "field": "getVotingToken"
-        }
-      ]
-    },
     "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13349,43 +13256,6 @@
             "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
-        }
-      ]
-    },
-    "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BondedVotes",
-          "field": "escrow"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowGaugeVoter",
-          "field": "escrow"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowExitQueue",
-          "field": "escrow"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowVotesAdapter",
-          "field": "escrow"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingPowerCurve",
-          "field": "escrow"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowLockNFT",
-          "field": "escrow"
         }
       ]
     },
@@ -13444,13 +13314,6 @@
         }
       ]
     },
-    "eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13462,18 +13325,6 @@
             "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
-        }
-      ]
-    },
-    "eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "queue"
         }
       ]
     },
@@ -13494,67 +13345,9 @@
     "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolProposalProcessor",
-          "field": "currentStages"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PublicStagedProposalProcessor",
-          "field": "currentStages"
-        }
-      ]
-    },
-    "eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BondedVotes",
-          "field": "votesSource"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowGaugeVoter",
-          "field": "ivotesAdapter"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "ivotesAdapter"
-        }
-      ]
-    },
-    "eth:0x9393573a9EF85c9A37d91E32702a340084A48b6E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "E3RefundManager" }
-      ]
-    },
-    "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CRISPProgram",
-          "field": "dataAvailabilityVerifier"
-        }
-      ]
-    },
-    "eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
+        "missing retirement scope",
+        "untyped field ProtocolProposalProcessor.currentStages",
+        "untyped field PublicStagedProposalProcessor.currentStages"
       ]
     },
     "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B": {
@@ -13578,27 +13371,6 @@
         }
       ]
     },
-    "eth:0xB3985D7fF844FA0F5E0aaC5feb5DD8BE15e88580": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "Interfold" }
-      ]
-    },
-    "eth:0xC038C7ba5717bDa886115e5d954085bce069069E": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CRISPProgramV2",
-          "field": "dataAvailabilityVerifier"
-        }
-      ]
-    },
-    "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13613,13 +13385,6 @@
         }
       ]
     },
-    "eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7": {
       "verdict": "upgradeable",
       "actors": [
@@ -13627,46 +13392,12 @@
         "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
       ]
     },
-    "eth:0xD0C2A1f94f7c584f0BF5588a519E82AD71dC1EC2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "VotingEscrowMemberCondition" }
-      ]
-    },
-    "eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BondedVotes",
-          "field": "checkpoints"
-        }
-      ]
-    },
     "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "BondedVotes",
-          "field": "token"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "token"
-        }
+        "missing retirement scope",
+        "untyped field BondedVotes.token",
+        "untyped field VotingEscrow.token"
       ]
     },
     "eth:0xE5657c0756B772B600D6c73eDbF046f32129c770": {
@@ -13697,25 +13428,6 @@
         }
       ]
     },
-    "eth:0xF21e25455988887EE797050080141eba67B33920": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xF3eeE0f5E721b8c0073C8d85bf26A3d6EC293A0E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "lockNFT"
-        }
-      ]
-    },
     "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13727,16 +13439,6 @@
             "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
-        }
-      ]
-    },
-    "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "CRISPProgramV4",
-          "field": "dataAvailabilityVerifier"
         }
       ]
     },
@@ -13763,38 +13465,6 @@
         }
       ]
     },
-    "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowGaugeVoter",
-          "field": "clock"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "clock"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrowExitQueue",
-          "field": "clock"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EscrowVotesAdapter",
-          "field": "escrowClock"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingPowerCurve",
-          "field": "clock"
-        }
-      ]
-    },
     "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -13807,29 +13477,6 @@
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
         }
-      ]
-    },
-    "eth:0xde423A95f7955CcA8848e0eDCA773F6A2FBA2d76": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "noModeledCallerPath" }]
-    },
-    "eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VotingEscrow",
-          "field": "curve"
-        }
-      ]
-    },
-    "eth:0xf1511Fc32abf7Bd3a3213ddCF08C07259b53972b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "BondingRegistry" }
       ]
     },
     "eth:0xfA711e5fc9de0088491c5021821116a0999da286": {
@@ -13857,18 +13504,6 @@
             "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
             "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593"
           ]
-        }
-      ]
-    },
-    "eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PublicStagedProposalProcessor",
-          "field": "currentStages"
         }
       ]
     }

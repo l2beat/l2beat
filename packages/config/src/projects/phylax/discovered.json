@@ -2236,7 +2236,7 @@
     "phylax/StateOracle_singleDAVerifier": "0xc2880dacf692aac8cb84761ab851f88c15ae036fb9d4b0c79af0a93d3f42d969"
   },
   "usedBlockNumbers": { "ethereum": 26537960 },
-  "permissionsConfigHash": "0x21119b26aa23a6dbc1f59a50e698987227cfd0b288ab44a6eabf8b6067bfcbbb",
+  "permissionsConfigHash": "0x20824690fadaa9714c56e20e65ed1c0bba48b7febb9e4aa6cc9dc218887b5dcd",
   "permissions": {
     "eth:0x003C71246D92fae09ae3F3CAeFF234c8B8242F2E": {
       "directlyReceivedPermissions": [
@@ -2715,206 +2715,26 @@
     }
   },
   "mutability": {
-    "eth:0x003C71246D92fae09ae3F3CAeFF234c8B8242F2E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x12b2E5606688b0B111D7eb961b24A5BC032B4C0f": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "DA_VERIFIER"
-        }
-      ]
-    },
-    "eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0x25642997751A2F1bbA234a3B1c2100bD0aB9a73E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0x3107dbCe36e98FE30539DE78bd0899bDCd9Ca291": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field StateOracle.DA_VERIFIER"
       ]
     },
     "eth:0x3A24d388d214514800eDCD34571516848e088285": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x5d8070789035f77624153CbF7d4cdCecfd520c5A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "daVerifiers"
-        }
-      ]
-    },
-    "eth:0x69Fb398BdF54C8313C4C0fd6087128d6E8527bbA": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x6d67e393eFc3E48e522Fa5829438fe799C5DB7be": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0x6e6EE23D01E5B1dA7054923286681AA432EB7892": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0x90792771aeA614983f1AD851De764276D0D9D279": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CredibleRegistry",
-          "field": "timelock"
-        }
-      ]
-    },
-    "eth:0xB5E1b58638E05a69c853dEf16837D651B7EEeAA2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xCb2e47Abe9b093462aa0e7FA3221fc3Fc90C4dFb": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
-    },
-    "eth:0xD808cF91d30A99DCB8f6D8c3563475628863bdEE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xbFBc833F12E973bd4A2cc46AAE959aD1B9531262": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TimelockController",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "eth:0xd9eaa6063cE1D8b6A20648dF961cA89D5F19c517": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "adminVerifiers"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xeedd9c29D597B378108483Bd46eaDC65044713f1": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StateOracle",
-          "field": "DA_VERIFIER"
-        }
+        "missing retirement scope",
+        "untyped field StateOracle.DA_VERIFIER"
       ]
     }
   }

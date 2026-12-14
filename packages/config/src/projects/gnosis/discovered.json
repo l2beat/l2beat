@@ -2601,7 +2601,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25982580, "gnosis": 48262424 },
-  "permissionsConfigHash": "0x033cb22cff8788eabfeac2e42daefc4293e24faf1c207c60dcf371aa779cf488",
+  "permissionsConfigHash": "0x5535d4ae0b3e2c47067e3f84bbb4bc2a46784bc1a316dbf3c89fc6850a232852",
   "permissions": {
     "eth:0x1312E98995bbCc30fc63Db3cef807e20CDd33dca": {
       "receivedPermissions": [
@@ -3061,7 +3061,7 @@
   "mutability": {
     "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e": {
       "verdict": "upgradeable",
@@ -3073,14 +3073,7 @@
     },
     "eth:0x4b5F5231e2F08Ad49d79Ce5672A8339a63Cfbd43": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x71d5ba4e37de72415F685490B684538Aae8f0424": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x88ad09518695c6c3712AC10a214bE5109a655671": {
       "verdict": "upgradeable",
@@ -3090,17 +3083,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
     },
-    "eth:0xD7e65A32bEd4ce8cc57Ec188F2bBb8016dc4b1cd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "BridgeRouter" }
-      ]
-    },
-    "eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E": {
       "verdict": "upgradeable",
       "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
@@ -3108,141 +3090,6 @@
     "eth:0xed84a648b3c51432ad0fD1C2cD2C45677E9d4064": {
       "verdict": "upgradeable",
       "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
-    },
-    "gno:0x0B98057eA310F4d31F2a452B414647007d1645d9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "gno:0x5dbC897aEf6B18394D845A922BF107FA98E3AC55": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge",
-          "field": "feeManager"
-        }
-      ]
-    },
-    "gno:0x68A3674028a785A8BCE19bA81B9ab7c9942BA3ED": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge",
-          "field": "gasLimitManager"
-        }
-      ]
-    },
-    "gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge Gas Limit Manager",
-          "field": "bridge"
-        }
-      ]
-    },
-    "gno:0x77bcb57ba7037e39063f1567ce734452bbD7a5F0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge Fee Manager",
-          "field": "rewardAddressList"
-        }
-      ]
-    },
-    "gno:0x7a48Dac683DA91e4faa5aB13D91AB5fd170875bd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SBCDepositContract",
-          "field": "admin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeAMB Validators",
-          "field": "upgradeabilityOwner"
-        }
-      ]
-    },
-    "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SBCDepositContract",
-          "field": "stake_token"
-        }
-      ]
-    },
-    "gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "gno:0xEAAE83ac10f975a6456f4C4E48c45Ea2d8e1b5d2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge",
-          "field": "tokenFactory"
-        }
-      ]
-    },
-    "gno:0xEF138856d0581641A57245Ee5CFfc9ceaA059623": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "gno:0xd4D8c07097F9b87EcC4C1a838C4b71DBebcd2286": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge",
-          "field": "forwardingRulesManager"
-        }
-      ]
-    },
-    "gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "HomeOmnibridge Fee Manager",
-          "field": "mediator"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "GNO token",
-          "field": "bridgeContract"
-        }
-      ]
     }
   }
 }

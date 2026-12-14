@@ -73,6 +73,19 @@ export function combinePermissionsIntoDiscovery(
   discovery.permissions = Object.keys(sorted).length === 0 ? undefined : sorted
 
   if (permissionsOutput.mutability !== undefined) {
+    const precompileAddresses = new Set<string>()
+    for (const entry of clusterEntries) {
+      if (entry.type !== 'Contract') continue
+      const pre = entry.values?.['$precompiles']
+      const shellPre = entry.values?.['$proxyShellPrecompiles']
+      if (
+        (Array.isArray(pre) && pre.length > 0) ||
+        (Array.isArray(shellPre) && shellPre.length > 0)
+      ) {
+        precompileAddresses.add(entry.address.toString())
+      }
+    }
+
     const sortedMutability: Record<
       ChainSpecificAddress,
       ContractMutabilityOutput
@@ -81,9 +94,13 @@ export function combinePermissionsIntoDiscovery(
       if (!reachable.has(address)) continue
       const addr = ChainSpecificAddress(address)
       const entry = permissionsOutput.mutability[addr]
-      if (entry !== undefined) {
-        sortedMutability[addr] = entry
+      if (entry === undefined) continue
+      // Omit `unknown` entries for contracts without precompiles so discovered.json stays lean.
+      // Missing entries default to `unknown` on read.
+      if (entry.verdict === 'unknown' && !precompileAddresses.has(address)) {
+        continue
       }
+      sortedMutability[addr] = entry
     }
     discovery.mutability =
       Object.keys(sortedMutability).length === 0 ? undefined : sortedMutability

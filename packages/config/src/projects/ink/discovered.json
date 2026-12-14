@@ -4526,7 +4526,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26441088, "ink": 61496214 },
-  "permissionsConfigHash": "0x09ee808fad3b68f8e350bfc88ffad97b88847fe48803d7c81d35c81c2ff54830",
+  "permissionsConfigHash": "0xd8d572a1d567988bb4dcd9501624c60ca6ffbb6887a81a658b65ac1c4e0bd850",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -5128,19 +5128,11 @@
     }
   },
   "mutability": {
-    "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DeputyPauseModule",
-          "field": "guardianSafe"
-        }
+        "missing retirement scope",
+        "untyped field DeputyPauseModule.guardianSafe"
       ]
     },
     "eth:0x10d7B35078d3baabB96Dd45a9143B94be65b12CD": {
@@ -5171,14 +5163,7 @@
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x57b4C29DAee99a28E6E86778b499361294c134eA": {
       "verdict": "upgradeable",
@@ -5198,37 +5183,13 @@
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2CrossDomainMessenger",
-          "field": "proxyAdminOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "proxyAdminOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC20Factory",
-          "field": "proxyAdminOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2ERC721Bridge",
-          "field": "proxyAdminOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1Block",
-          "field": "proxyAdminOwner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC721Factory",
-          "field": "proxyAdminOwner"
-        }
+        "missing retirement scope",
+        "untyped field L2CrossDomainMessenger.proxyAdminOwner",
+        "untyped field L2StandardBridge.proxyAdminOwner",
+        "untyped field OptimismMintableERC20Factory.proxyAdminOwner",
+        "untyped field L2ERC721Bridge.proxyAdminOwner",
+        "untyped field L1Block.proxyAdminOwner",
+        "untyped field OptimismMintableERC721Factory.proxyAdminOwner"
       ]
     },
     "eth:0x5d66C1782664115999C47c9fA5cd031f495D3e4F": {
@@ -5261,12 +5222,8 @@
     "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DeputyPauseModule",
-          "field": "foundationSafe"
-        }
+        "missing retirement scope",
+        "untyped field DeputyPauseModule.foundationSafe"
       ]
     },
     "eth:0x88FF1e5b602916615391F55854588EFcBB7663f0": {
@@ -5276,21 +5233,6 @@
     "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C": {
       "verdict": "upgradeable",
       "actors": ["eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"]
-    },
-    "eth:0x9b7C9BbD6d540A8A4dEDd935819fC4408Ba71153": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
-    "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xA8B389A82e088b164cD03230e900980CcED34d29": {
       "verdict": "upgradeable",
@@ -5318,255 +5260,10 @@
     "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LivenessModule",
-          "field": "safe"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LivenessGuard",
-          "field": "safe"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SaferSafes",
-          "field": "upgradeSafeFallbackOwner"
-        }
-      ]
-    },
-    "eth:0xd56045E68956FCe2576E680c95a4750cf8241f79": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xdE1FCfB0851916CA5101820A69b13a4E276bd81F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SuperchainProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000007": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "MESSENGER"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2ERC721Bridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2ERC721Bridge",
-          "field": "MESSENGER"
-        }
-      ]
-    },
-    "ink:0x420000000000000000000000000000000000000F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000010": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC20Factory",
-          "field": "bridge"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC20Factory",
-          "field": "BRIDGE"
-        }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000011": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000012": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000013": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000014": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC721Factory",
-          "field": "bridge"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC721Factory",
-          "field": "BRIDGE"
-        }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000015": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000016": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000017": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000018": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2CrossDomainMessenger",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SequencerFeeVault",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC20Factory",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2ERC721Bridge",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1Block",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OptimismMintableERC721Factory",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "BaseFeeVault",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1FeeVault",
-          "field": "proxyAdmin"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OperatorFeeVault",
-          "field": "proxyAdmin"
-        }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000019": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x420000000000000000000000000000000000001A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x420000000000000000000000000000000000001b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000020": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EAS",
-          "field": "getSchemaRegistry"
-        }
-      ]
-    },
-    "ink:0x4200000000000000000000000000000000000021": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "untyped field LivenessModule.safe",
+        "untyped field LivenessGuard.safe",
+        "untyped field SaferSafes.upgradeSafeFallbackOwner"
       ]
     }
   }

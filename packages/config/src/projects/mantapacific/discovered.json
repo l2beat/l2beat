@@ -811,7 +811,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26193332 },
-  "permissionsConfigHash": "0x06d9a1543795c2e4a6cd9b6051a8b245fbe90f539a7a31e4443a9df1d8a0f872",
+  "permissionsConfigHash": "0xf9d2cf5c1ceb69506dd9e7204d2a0ade5254aa58d45227f52bd9d134ece6433b",
   "permissions": {
     "eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E": {
       "receivedPermissions": [
@@ -956,27 +956,13 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E"]
     },
-    "eth:0x3Ad319BB4872F8cB75a26Ac30CC4bD2d56b67b05": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
     "eth:0x3B95bC951EE0f553ba487327278cAc44f29715E5": {
       "verdict": "upgradeable",
       "actors": ["eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E"]
     },
     "eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x635ba609680c55C3bDd0B3627b4c5dB21b13c310": {
       "verdict": "upgradeable",
@@ -989,13 +975,6 @@
     "eth:0x9168765EE952de7C6f8fC6FaD5Ec209B960b7622": {
       "verdict": "upgradeable",
       "actors": ["eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E"]
-    },
-    "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

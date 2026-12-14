@@ -2254,7 +2254,7 @@
     "privacy-pools/WithdrawalVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26598200 },
-  "permissionsConfigHash": "0xa8b901768e78805f93cba39a17e275f6cef8fd6b55b72468853716f8032bdc88",
+  "permissionsConfigHash": "0xfbecbe0f75382043dc71d8f9a95adf645683fae53675bfe3e5c4c0aceb5c4e36",
   "permissions": {
     "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187": {
       "receivedPermissions": [
@@ -2333,83 +2333,6 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0x1c31C03B8CB2EE674D0F11De77135536db828257"]
     },
-    "eth:0x6818809EefCe719E480a7526D76bD3e561526b46": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolUSDS",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolWstETH",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolDAI",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolWOETH",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolUSDC",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolBOLD",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolSUSDS",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolUSD1",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolFrxUSD",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolFxUSD",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolUSDe",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolUSDT",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolETH",
-          "field": "ENTRYPOINT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolWBTC",
-          "field": "ENTRYPOINT"
-        }
-      ]
-    },
     "eth:0x7d2959bCFb936a84531518e8391DdBa844e03ebE": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x7d2959bCFb936a84531518e8391DdBa844e03ebE"]
@@ -2417,12 +2340,8 @@
     "eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PrivacyPoolsEntrypoint",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field PrivacyPoolsEntrypoint.accessControl"
       ]
     },
     "eth:0xBBdA2173CDFEA1c3bD7F2908798F1265301d750c": {

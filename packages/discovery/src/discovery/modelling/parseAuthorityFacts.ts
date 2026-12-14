@@ -1,5 +1,4 @@
 import type { ChainSpecificAddress } from '@l2beat/shared-pure'
-import type { DependencyOperation } from '../config/PermissionConfig'
 import type {
   AuthorityStatus,
   AuthoritySummary,
@@ -50,9 +49,9 @@ export function parseAuthorityFacts(
 
   const fieldActors = new Map<string, Set<ChainSpecificAddress>>()
   for (const fact of kb.getFacts('fieldAuthorityActor')) {
-    const key = `${String(fact.params[0])}|${String(fact.params[1])}|${String(fact.params[2])}`
+    const key = `${String(fact.params[0])}|${String(fact.params[1])}`
     const actor = modelIdRegistry.idToChainSpecificAddress(
-      String(fact.params[3]),
+      String(fact.params[2]),
     )
     let set = fieldActors.get(key)
     if (!set) {
@@ -65,15 +64,14 @@ export function parseAuthorityFacts(
   for (const fact of kb.getFacts('fieldAuthorityStatus')) {
     const targetId = String(fact.params[0])
     const field = String(fact.params[1])
-    const operation = String(fact.params[2]) as DependencyOperation
-    const status = String(fact.params[3]) as AuthorityStatus
+    const status = String(fact.params[2]) as AuthorityStatus
     const target = modelIdRegistry.idToChainSpecificAddress(targetId)
-    const key = `${targetId}|${field}|${operation}`
+    const key = `${targetId}|${field}`
     const actors = fieldActors.get(key)
 
     const contractAuth = ensure(target)
     contractAuth.fields ??= {}
-    const summary: AuthoritySummary = { status, operation }
+    const summary: AuthoritySummary = { status }
     if (actors && actors.size > 0) {
       summary.actors = [...actors].sort()
     }

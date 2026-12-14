@@ -1094,7 +1094,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26357022 },
-  "permissionsConfigHash": "0x3fba4e0d0d1486e0c0d1975ecab171b2ed329a3ded8cf5a2c9c0778f3fbf8009",
+  "permissionsConfigHash": "0x16a3954ea64d2623a5354a36c2ed7b3b6d518cab20dc0f9ed02a9149c099b640",
   "permissions": {
     "eth:0x267576444F8504B23B98F2b3C0e31bB32eB6Eb7a": {
       "receivedPermissions": [
@@ -1371,34 +1371,13 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xD686D498a67Bb96FAa4afA3b2b1Cf182f5c3A701"]
     },
-    "eth:0x90b2Da5f99C0ca658067D621E3694C2Ec49C233d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xA131FB9Ac1D86651Cf863baaE9190A787Aef56dd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
     "eth:0xD02631b334FfDCD5674217e57fe524c44B341DD4": {
       "verdict": "upgradeable",
       "actors": ["eth:0xD686D498a67Bb96FAa4afA3b2b1Cf182f5c3A701"]
     },
     "eth:0xD686D498a67Bb96FAa4afA3b2b1Cf182f5c3A701": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xbB138cE37870443d5b2B02a36619D3478738E0f6": {
       "verdict": "upgradeable",
@@ -1406,10 +1385,7 @@
     },
     "eth:0xc5B6f119823BA48C1366235cFc941aC0E2a6B306": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xe822c3d76ac133f7d9f12c39c1BF28a797624AA9": {
       "verdict": "upgradeable",

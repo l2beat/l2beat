@@ -779,7 +779,7 @@
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0xde854612a7643020faa4e618ce8f531269f3d2c83864f7732c79e1aca79d9531",
+  "permissionsConfigHash": "0x9cf843bcb36083ba58fe2fd233f365174d48f1e0020954598b3efa74c57c5b87",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
       "receivedPermissions": [
@@ -811,39 +811,6 @@
     }
   },
   "mutability": {
-    "eth:0x0000000d42137547140b0812E1178F025e08bc49": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x00000051F365d898132f4ebF345Cd3968e02F288": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TacitPay8244",
-          "field": "ROUTER"
-        },
-        { "kind": "bytecodeLiteral", "caller": "TacitBox" }
-      ]
-    },
-    "eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "TacitPay8244", "field": "ZAP" }
-      ]
-    },
     "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
@@ -851,48 +818,6 @@
     "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
-    },
-    "eth:0x00a6bA94BBb5474725515De88fE04F854f2dCb12": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Moloch", "field": "shares" }
-      ]
-    },
-    "eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TacitEvmPoolRouter",
-          "field": "boxImpl"
-        }
-      ]
-    },
-    "eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "TacitEvmPoolRouter",
-          "field": "POSEIDON4"
-        }
-      ]
-    },
-    "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Shares", "field": "DAO" }
-      ]
-    },
-    "eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

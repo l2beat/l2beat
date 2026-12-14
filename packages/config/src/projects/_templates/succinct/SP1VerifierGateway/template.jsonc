@@ -2,11 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "This contract is the router for zk proof verification. It stores the mapping between identifiers and the address of onchain verifier contracts, routing each identifier to the corresponding verifier contract.",
   "dependencies": {
-    "activeVerifiers": {
-      "kind": "mutable",
-      "operation": "removeOrFreeze",
-      "controlledBy": ["owner"]
-    },
+    "activeVerifiers": "owner",
     "allVerifiers": false
   },
   "fields": {

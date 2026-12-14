@@ -4881,7 +4881,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26348814 },
-  "permissionsConfigHash": "0xcc11bf6f82cad4c08ae444a74a93ae53f496fb339b711948ad3a9dd4977fa49f",
+  "permissionsConfigHash": "0xad8296b41a69f97a479e9a2fea3688e84bf71f6421ccafc3b65342c8b92955d1",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -5415,13 +5415,6 @@
     }
   },
   "mutability": {
-    "eth:0x09e84205DF7c68907e619D07aFD90143c5763605": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7": {
       "verdict": "upgradeable",
       "actors": [
@@ -5432,32 +5425,12 @@
     "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OsTokenVaultController",
-          "field": "treasury"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "avatar"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "target"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "ZodiacModule_avatar"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "ZodiacModule_target"
-        }
+        "missing retirement scope",
+        "untyped field OsTokenVaultController.treasury",
+        "untyped field StakeWise DAO RealityModule.avatar",
+        "untyped field StakeWise DAO RealityModule.target",
+        "untyped field StakeWise DAO RealityModule.ZodiacModule_avatar",
+        "untyped field StakeWise DAO RealityModule.ZodiacModule_target"
       ]
     },
     "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3": {
@@ -5467,48 +5440,15 @@
         "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
       ]
     },
-    "eth:0x1831834dC4Bf88B9d9183015e1285B105Ec2FdC9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
-    "eth:0x1d80A09B60f4A65dfb8Dd3035b1812DCa95FFfe4": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x2577609ab927EF4a2Cee449e36cFe156c5aA43B8": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RetiredOsTokenRedeemer",
-          "field": "owner"
-        }
-      ]
-    },
-    "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultEscrow" }
+        "missing retirement scope",
+        "untyped field RetiredOsTokenRedeemer.owner"
       ]
     },
     "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4": {
@@ -5518,79 +5458,11 @@
         "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
       ]
     },
-    "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultEscrow" },
-        {
-          "kind": "untypedReference",
-          "caller": "Keeper",
-          "field": "constructorArgs"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PriceFeed",
-          "field": "osTokenVaultController"
-        },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "osETH" }
-      ]
-    },
     "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039": {
       "verdict": "upgradeable",
       "actors": [
         "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
-      ]
-    },
-    "eth:0x39c6eef5f955bcC280966504bc5c82F2394Fa368": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
-    "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "PrivErc20VaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultController" },
-        { "kind": "bytecodeLiteral", "caller": "BlocklistErc20VaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "PrivMetaVaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "SharedMevEscrow" },
-        { "kind": "bytecodeLiteral", "caller": "PrivVaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "BlocklistVaultFactory" },
-        {
-          "kind": "untypedReference",
-          "caller": "Keeper",
-          "field": "constructorArgs"
-        },
-        { "kind": "bytecodeLiteral", "caller": "DepositDataRegistry" },
-        { "kind": "bytecodeLiteral", "caller": "VaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "PrivErc20MetaVaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "Erc20VaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "Erc20MetaVaultFactory" },
-        { "kind": "bytecodeLiteral", "caller": "MetaVaultFactory" }
-      ]
-    },
-    "eth:0x42427acFf6DdC93f73Fcb53d1a03AA26A292bA1A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
       ]
     },
     "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034": {
@@ -5600,17 +5472,6 @@
         "eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2"
       ]
     },
-    "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Keeper",
-          "field": "constructorArgs"
-        }
-      ]
-    },
     "eth:0x4AafdB911085dd7703e57951279744DD713f744d": {
       "verdict": "upgradeable",
       "actors": [
@@ -5618,44 +5479,11 @@
         "eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89"
       ]
     },
-    "eth:0x4C958642F1CD735F13aed02A4FB015153edDf8Fd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
     "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df": {
       "verdict": "upgradeable",
       "actors": [
         "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788"
-      ]
-    },
-    "eth:0x5b7dD1E86623548AF054A4985F7fc8Ccbb554E2c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "questionArbitrator"
-        }
-      ]
-    },
-    "eth:0x608d8Ca6916b96edf63Dd429e62Fe1366ae6f3B5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
       ]
     },
     "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6": {
@@ -5676,98 +5504,21 @@
         }
       ]
     },
-    "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x7A8cbBf690084E43De778173cfAcf7313c9122DD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
-    "eth:0x8023518b2192FB5384DAdc596765B3dD1cdFe471": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x867092A32bC16816F12Fb326EfF7A2865E1ec138": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "StakeWise DAO RealityModule",
-          "field": "oracle"
-        }
-      ]
-    },
-    "eth:0x8f347eb308707DC1FA1acCF3ea889CF554b6B8A5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x97795DA27138BD8d79204D37F3A2e80fA4d30488": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9Fc8C7F3C1ff6d0DF39EcB5870884d59777Ea2Bb": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x9e83c6Bf5540f4296D8532e79636993e9eAeD338": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97": {
       "verdict": "upgradeable",
@@ -5783,10 +5534,6 @@
         "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802"
       ]
     },
-    "eth:0xB013b4F660108E16514245543f52eA6398202507": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8": {
       "verdict": "upgradeable",
       "actors": [
@@ -5801,52 +5548,9 @@
         "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"
       ]
     },
-    "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xCd191DfDF52ae7aa2B1AD7B4a6A9D4d4FFB837B5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
-    "eth:0xE51eE4200510498d5964627B25FE7D4685CB858c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "VaultsRegistry",
-          "field": "factories"
-        }
-      ]
-    },
     "eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xc43A7b16A7a167c0318390Cba16787C11e9e1FD0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08": {
       "verdict": "upgradeable",
@@ -5855,26 +5559,19 @@
         "eth:0xA54fBd150518B6131E15B1514466d89d08bdd54c"
       ]
     },
-    "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultController" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
-        { "kind": "bytecodeLiteral", "caller": "OsTokenFlashLoans" }
+        "missing retirement scope",
+        "hardcoded bytecode reference in OsTokenVaultController",
+        "hardcoded bytecode reference in OsTokenRedeemer",
+        "hardcoded bytecode reference in RetiredOsTokenRedeemer",
+        "hardcoded bytecode reference in OsTokenFlashLoans"
       ]
     },
     "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     }
   }
 }

@@ -1688,9 +1688,9 @@
     "aztecnetwork/ValidatorOperationsExtLib": "0x85a15d05fdc1ce926a97e31cd9f09ae813b449a9982a9e5a8d7bf37cc56a95f5"
   },
   "usedBlockNumbers": { "ethereum": 26478004 },
-  "permissionsConfigHash": "0xf824748cc8de93dd4b2fe54ee5ab05c286d2a3bc864ecaad1031ca8a1400a6ba",
+  "permissionsConfigHash": "0x88490f03680c4c6412fb6ee207d191751897ce9cbc87dd3df434d34d54bf384a",
   "modelledAgainst": {
-    "shared-aztec": "0x0e420c3b8e39f6d1a37ced45cb92778a184848cb55388ee548037e5d6bc6bae0"
+    "shared-aztec": "0x0c07026361783ecba845b35e5d186cf5f23e96d7bc96bd5448fe665f25231a0b"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
@@ -1924,73 +1924,13 @@
     }
   },
   "mutability": {
-    "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"]
     },
-    "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SlashingProposer",
-          "field": "SLASHER"
-        }
-      ]
-    },
     "eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
-    },
-    "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "getGovernance"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getGovernance"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolTreasury",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "GSE",
-          "field": "getGovernance"
-        }
-      ]
-    },
-    "eth:0x1b0bDD2Da1bD5Ea8541631A3F8647d8C178e4BCe": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getRewardBooster"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getRewardConfig"
-        }
-      ]
     },
     "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E": {
       "verdict": "immutable",
@@ -2000,108 +1940,9 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
     },
-    "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "REGISTRY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RewardDistributor",
-          "field": "REGISTRY"
-        }
-      ]
-    },
-    "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Inbox",
-          "field": "FEE_ASSET_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Inbox",
-          "field": "getFeeAssetPortal"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getFeeAssetPortal"
-        }
-      ]
-    },
-    "eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getRewardConfig"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getRewardDistributor"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Registry",
-          "field": "getRewardDistributor"
-        }
-      ]
-    },
-    "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "FeeJuicePortal",
-          "field": "INBOX"
-        },
-        { "kind": "untypedReference", "caller": "Rollup", "field": "getInbox" }
-      ]
-    },
-    "eth:0x613fF7D166C834816384FeaeA2B48568363A4D57": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getEscapeHatch"
-        }
-      ]
-    },
-    "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
-    },
-    "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AztecTokenPositionRegistry_ProtocolTreasury",
-          "field": "getStakerImplementation"
-        }
-      ]
     },
     "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69": {
       "verdict": "immutable",
@@ -2110,124 +1951,32 @@
     "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "FeeJuicePortal",
-          "field": "UNDERLYING"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EscapeHatch",
-          "field": "getBondToken"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getFeeAsset"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getStakingAsset"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "CoinIssuer",
-          "field": "ASSET"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Governance",
-          "field": "ASSET"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RewardDistributor",
-          "field": "ASSET"
-        },
-        { "kind": "untypedReference", "caller": "GSE", "field": "ASSET" }
+        "missing retirement scope",
+        "untyped field FeeJuicePortal.UNDERLYING",
+        "untyped field EscapeHatch.getBondToken",
+        "untyped field Rollup.getFeeAsset",
+        "untyped field Rollup.getStakingAsset",
+        "untyped field CoinIssuer.ASSET",
+        "untyped field Governance.ASSET",
+        "untyped field RewardDistributor.ASSET",
+        "untyped field GSE.ASSET"
       ]
     },
     "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistryReductionCalculator",
-          "field": "registryRewards"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ProtocolTreasury",
-          "field": "ATP_REGISTRY"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
     },
-    "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Rollup", "field": "getOutbox" }
-      ]
-    },
     "eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295"]
     },
-    "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistryReductionCalculator",
-          "field": "GSE"
-        },
-        { "kind": "untypedReference", "caller": "Rollup", "field": "getGSE" },
-        {
-          "kind": "untypedReference",
-          "caller": "GovernanceProposer",
-          "field": "GSE"
-        }
-      ]
-    },
-    "eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Rollup",
-          "field": "getSequencerRewardCalculator"
-        }
-      ]
-    },
     "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
-    },
-    "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "SlashingProposer",
-          "field": "SLASH_PAYLOAD_IMPLEMENTATION"
-        }
-      ]
     }
   }
 }

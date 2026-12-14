@@ -3,11 +3,7 @@
   "ignoreInWatchMode": ["nonce"],
   "ignoreMethods": ["getThreshold", "getOwners"],
   "dependencies": {
-    "GnosisSafe_modules": {
-      "kind": "mutable",
-      "operation": "overwrite",
-      "controlledBy": ["$self"]
-    }
+    "GnosisSafe_modules": "$self"
   },
   "fields": {
     "GnosisSafe_modules": {

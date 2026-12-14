@@ -32,7 +32,7 @@ describe(getPostQuantumInfo.name, () => {
         primitives: ['BN254'],
         kind: 'unknown',
         mutability: 'unknown',
-        unknownReasons: [{ kind: 'missingMutabilityAnalysis' }],
+        unknownReasons: ['mutability not loaded'],
       },
     ])
   })
@@ -184,7 +184,7 @@ describe(getPostQuantumInfo.name, () => {
       primitives: ['ECDSA'],
       kind: 'unknown',
       mutability: 'unknown',
-      unknownReasons: [{ kind: 'proxyShellPrecompile' }],
+      unknownReasons: ['vulnerable precompile in immutable proxy shell'],
     })
   })
 

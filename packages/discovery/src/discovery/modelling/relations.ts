@@ -189,8 +189,6 @@ function appendInternalAuthorityFacts(
 
   if (contractPermission.canOriginate === true) {
     pushUnique(`canOriginate(${selfId}).`)
-  } else if (contractPermission.canOriginate === false) {
-    pushUnique(`cannotOriginate(${selfId}).`)
   }
 
   if (entry.proxyType === 'gnosis safe') {
@@ -276,9 +274,6 @@ function appendInternalAuthorityFacts(
   )
   const adminScopeIsScoped =
     adminManualPermissions.length > 0 && nonScopedAdminPerms.length === 0
-  const adminScopeIsGeneral = nonScopedAdminPerms.some(
-    (p) => p.scope === 'general',
-  )
   const adminUnconditional = nonScopedAdminPerms.some(
     (p) => p.condition === undefined,
   )
@@ -305,12 +300,6 @@ function appendInternalAuthorityFacts(
       pushUnique(`unverifiedGeneralUpgrade(${selfId}).`)
     } else if (proxyAuth.kind === 'verified') {
       emitAdminGeneral(proxyAuth.admins)
-    } else if (adminScopeIsGeneral) {
-      if (admins.length > 0) {
-        emitAdminGeneral(admins)
-      } else {
-        pushUnique(`unverifiedGeneralUpgrade(${selfId}).`)
-      }
     } else if (
       proxyAuth.kind === 'unverified' &&
       (!hasExplicitUpgrade || nonScopedAdminPerms.length > 0)
@@ -326,15 +315,12 @@ function appendInternalAuthorityFacts(
     const dep = normalizeFieldDependency(rawDep)
     if (!dep || dep.kind !== 'mutable') continue
 
-    const op = dep.operation
-    pushUnique(
-      `declaredFieldControl(${selfId},${JSON.stringify(field)},${JSON.stringify(op)}).`,
-    )
+    pushUnique(`declaredFieldControl(${selfId},${JSON.stringify(field)}).`)
     let anyResolvedOrBurn = false
     for (const ctrlField of dep.controlledBy) {
       if (ctrlField === '$self') {
         pushUnique(
-          `fieldControl(${selfId},${selfId},${JSON.stringify(field)},${JSON.stringify(op)},nil).`,
+          `fieldControl(${selfId},${selfId},${JSON.stringify(field)},nil).`,
         )
         anyResolvedOrBurn = true
         continue
@@ -348,7 +334,7 @@ function appendInternalAuthorityFacts(
       const rawVal = entry.values?.[ctrlField]
       if (rawVal === undefined) {
         pushUnique(
-          `fieldControlUnresolved(${selfId},${JSON.stringify(field)},${JSON.stringify(op)}).`,
+          `fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`,
         )
         continue
       }
@@ -357,22 +343,20 @@ function appendInternalAuthorityFacts(
         const holderId = resolveId(holder)
         if (holderId !== undefined) {
           pushUnique(
-            `fieldControl(${holderId},${selfId},${JSON.stringify(field)},${JSON.stringify(op)},${cond}).`,
+            `fieldControl(${holderId},${selfId},${JSON.stringify(field)},${cond}).`,
           )
           anyResolvedOrBurn = true
         } else if (isBurnAddress(holder)) {
           anyResolvedOrBurn = true
         } else {
           pushUnique(
-            `fieldControlUnresolved(${selfId},${JSON.stringify(field)},${JSON.stringify(op)}).`,
+            `fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`,
           )
         }
       }
     }
     if (!anyResolvedOrBurn && dep.controlledBy.length > 0) {
-      pushUnique(
-        `fieldControlUnresolved(${selfId},${JSON.stringify(field)},${JSON.stringify(op)}).`,
-      )
+      pushUnique(`fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`)
     }
   }
 }

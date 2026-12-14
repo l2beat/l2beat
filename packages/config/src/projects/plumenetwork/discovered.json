@@ -1815,7 +1815,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26538050 },
-  "permissionsConfigHash": "0x12342c3cf5662eca1c07289c7968c516cb99f247968e0ecee0d7222dc42eb7ef",
+  "permissionsConfigHash": "0x2f716812e6ef23f875271ac480349fd9bf2448edc0bf6eb7bb878f00afbba131",
   "permissions": {
     "eth:0x11f563dDbF266484Dd910A401A7e44299d80b1d5": {
       "receivedPermissions": [
@@ -2122,7 +2122,7 @@
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x4eD3F488a5a4417839BbC39712EB76D8Aaee6eE8": {
       "verdict": "upgradeable",
@@ -2187,10 +2187,6 @@
     "eth:0xE2C902BC61296531e556962ffC81A082b82f5F28": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
-    },
-    "eth:0xb90fe445014e74eA5aA7681291212bfEa37031CC": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xd688dabDBb14D673898689135a23a174560c8C04": {
       "verdict": "upgradeable",

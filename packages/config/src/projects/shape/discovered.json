@@ -2804,7 +2804,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26441088 },
-  "permissionsConfigHash": "0x5461d70546b1c63682f3c5bc6d2b1a3e7d29e3baac8619db5e18f4fcb4638620",
+  "permissionsConfigHash": "0x51041606f6f05ed97b8d29fb6f91eee727a2f885b482b4c23f3102e4327332fb",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -3169,24 +3169,12 @@
     }
   },
   "mutability": {
-    "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DeputyPauseModule",
-          "field": "guardianSafe"
-        }
+        "missing retirement scope",
+        "untyped field DeputyPauseModule.guardianSafe"
       ]
-    },
-    "eth:0x11B190Ae661c6d6884dFEE48E215691E0DdB842e": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0": {
       "verdict": "replaceable",
@@ -3201,10 +3189,7 @@
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x2b18602877181C3cB72C687E2A771E123A3788E3": {
       "verdict": "upgradeable",
@@ -3218,13 +3203,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d"]
     },
-    "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x62Edd5f4930Ea92dCa3fB81689bDD9b9d076b57B": {
       "verdict": "upgradeable",
@@ -3244,12 +3225,8 @@
     "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DeputyPauseModule",
-          "field": "foundationSafe"
-        }
+        "missing retirement scope",
+        "untyped field DeputyPauseModule.foundationSafe"
       ]
     },
     "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C": {
@@ -3258,11 +3235,7 @@
     },
     "eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xEB06fFa16011B5628BaB98E29776361c83741dd3": {
       "verdict": "upgradeable",
@@ -3286,44 +3259,14 @@
     "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LivenessModule",
-          "field": "safe"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LivenessGuard",
-          "field": "safe"
-        }
+        "missing retirement scope",
+        "untyped field LivenessModule.safe",
+        "untyped field LivenessGuard.safe"
       ]
     },
     "eth:0xc55f722cF6e14907B844a8B8D3CFd0C04Cf3Ed9B": {
       "verdict": "upgradeable",
       "actors": ["eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d"]
-    },
-    "eth:0xcee78437aE9e15cee9c78E63757E0153c0FD7479": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
-    "eth:0xdE1FCfB0851916CA5101820A69b13a4E276bd81F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SuperchainProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
     },
     "eth:0xe1dFFCBE4e22B813F26d2106D943C102e7cAb87e": {
       "verdict": "replaceable",

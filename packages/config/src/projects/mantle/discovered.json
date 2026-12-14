@@ -1900,9 +1900,9 @@
     "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
   "usedBlockNumbers": { "ethereum": 26427361, "mantle": 103349512 },
-  "permissionsConfigHash": "0x4575dc6ca44ade7cb512dee2a8df27392b521cdf04ea1f9b2b693a477c64745a",
+  "permissionsConfigHash": "0xd1f75373a1edd97b649d8131fcfed59dd2512ef414c5dbb1d99f2b15f262a292",
   "modelledAgainst": {
-    "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
+    "shared-sp1": "0xd28789457eff96f05b98b56d01860270751218beeefce7bb1587093c3a33fad0"
   },
   "permissions": {
     "eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd": {
@@ -2269,46 +2269,19 @@
     }
   },
   "mutability": {
-    "eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SequencerFeeVault",
-          "field": "RECIPIENT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "BaseFeeVault",
-          "field": "RECIPIENT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L1FeeVault",
-          "field": "RECIPIENT"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "OperatorFeeVault",
-          "field": "RECIPIENT"
-        }
+        "missing retirement scope",
+        "untyped field SequencerFeeVault.RECIPIENT",
+        "untyped field BaseFeeVault.RECIPIENT",
+        "untyped field L1FeeVault.RECIPIENT",
+        "untyped field OperatorFeeVault.RECIPIENT"
       ]
     },
     "eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f"]
-    },
-    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354": {
       "verdict": "upgradeable",
@@ -2321,35 +2294,13 @@
     "eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TimelockController",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "untyped field TimelockController.accessControl"
       ]
     },
     "eth:0x676A795fe6E43C17c668de16730c3F690FEB7120": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f"]
-    },
-    "eth:0x6968f3F16C3e64003F02E121cf0D5CCBf5625a42": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
     },
     "eth:0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012": {
       "verdict": "upgradeable",
@@ -2357,10 +2308,7 @@
     },
     "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",
@@ -2368,7 +2316,7 @@
         {
           "via": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
           "field": "activeVerifiers",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
         }
       ]
@@ -2376,92 +2324,6 @@
     "eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f"]
-    },
-    "eth:0xca35F8338054739D138884685e08b39EE2217794": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x09734bB3980906Bb217305EA6Bd34256feEAB105": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000007": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "messenger"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2StandardBridge",
-          "field": "MESSENGER"
-        }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000010": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000011": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000016": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000018": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x4200000000000000000000000000000000000019": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x420000000000000000000000000000000000001A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "mantle:0x420000000000000000000000000000000000001b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

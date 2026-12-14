@@ -330,9 +330,9 @@
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
   "usedBlockNumbers": { "ethereum": 23783849 },
-  "permissionsConfigHash": "0x5726d4f47289cb39795de6cb95d36a57eaa3aa7bfedb30a668646e9fd39d2bb3",
+  "permissionsConfigHash": "0xb7f0b1270ee00f3bb7b416ecd368b98d38c8750e893d181d6a058f76a95027c6",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
+    "shared-polygon-cdk": "0x55aab1d2b50325386a1133eb8d958d2af656171df8aa3e4f651fb94445b54f34"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -646,35 +646,20 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Timelock.accessControl"
       ]
     },
     "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
       "verdict": "upgradeable",
       "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
     },
-    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
       "verdict": "upgradeable",
@@ -686,18 +671,7 @@
     },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xaD83Cd3e5A725546daDC5A25088c5c098d320Ca8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
       "verdict": "replaceable",

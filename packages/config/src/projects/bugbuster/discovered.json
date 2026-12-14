@@ -178,55 +178,5 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "optimism": 125928338 },
-  "permissionsConfigHash": "0x0aade8ba65406d89a34bf464bb29c3884378dbbe83057182a12585df5291a857",
-  "mutability": {
-    "oeth:0x04395d494624D2B6e30C0dfDB74498a2839f805d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Authority",
-          "field": "getHistory"
-        }
-      ]
-    },
-    "oeth:0x3FF5C7383F614256053c3F6B86A47bA974937299": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "oeth:0x4246F5b1E52Fef1C52c96a9b1B679AE818d4fb35": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "History", "field": "owner" },
-        {
-          "kind": "untypedReference",
-          "caller": "BugBuster",
-          "field": "getConsensus"
-        }
-      ]
-    },
-    "oeth:0x59b22D57D4f067708AB0c00552767405926dc768": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ERC20Portal",
-          "field": "getInputBox"
-        }
-      ]
-    },
-    "oeth:0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    }
-  }
+  "permissionsConfigHash": "0x51d9f3bd38d495e3dd0087c4e8dadc8f6dd21393866134ccae2873e68795a0b0"
 }

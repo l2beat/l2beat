@@ -4551,7 +4551,7 @@
     "tornado-cash/WithdrawVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x4c23bf752cf4fbd407cc8ab5fcf3076d81da1a0395fe453b0fc767fc1dcfb29b",
+  "permissionsConfigHash": "0xb30ee7599f5f2a0d394c59e87284f2e7fb6421db79724732a92092fe451e1ec1",
   "permissions": {
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {
       "receivedPermissions": [
@@ -4808,39 +4808,9 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0x2717c5e28cf931547B621a5dddb772Ab6A35B701"]
     },
-    "eth:0x2F50508a8a3D323B91336FA3eA6ae50E55f32185": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4"]
-    },
-    "eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Proposal",
-          "field": "tornadoTreesV1"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositTree",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "TornadoProxyV1",
-          "field": "tornadoTrees"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "WithdrawalTree",
-          "field": "owner"
-        }
-      ]
     },
     "eth:0x4736dCf1b7A3d580672CcE6E7c65cd5cc9cFBa9D": {
       "verdict": "immutable",
@@ -4849,13 +4819,6 @@
     "eth:0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936"]
-    },
-    "eth:0x4B6C07B8940a7602fE4332AFa915b366e56eAce5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0x527653eA119F3E6a1F5BD18fbF4714081D7B31ce": {
       "verdict": "upgradeable",
@@ -4869,13 +4832,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"]
     },
-    "eth:0x5cab7692D4E94096462119ab7bF57319726Eed2A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Miner", "field": "rewardSwap" }
-      ]
-    },
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {
       "verdict": "upgradeable",
       "actors": ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"]
@@ -4888,17 +4844,6 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0x610B717796ad172B316836AC95a2ffad065CeaB4"]
     },
-    "eth:0x6234c4C2734D2B246AE074492F402D8f58ff3226": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TornadoTreesV1",
-          "field": "depositTree"
-        }
-      ]
-    },
     "eth:0x653477c392c16b0765603074f157314Cc4f40c32": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -4910,89 +4855,16 @@
         }
       ]
     },
-    "eth:0x722122dF12D4e14e13Ac3b6895a86e84145b6967": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f"]
     },
-    "eth:0x746Aebc06D2aE31B71ac51429A19D54E797878E9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Proposal", "field": "miner" },
-        { "kind": "untypedReference", "caller": "RewardSwap", "field": "miner" }
-      ]
-    },
     "eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "bytecodeLiteral", "caller": "TornadoVault" },
-        { "kind": "untypedReference", "caller": "RewardSwap", "field": "torn" }
-      ]
-    },
-    "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_50K_cDAI",
-          "field": "hasher"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_10K_DAI",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_1000_USDT" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_0.1_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_100_USDT" },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_0.1_WBTC",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_0.01_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_5K_cDAI" },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_100K_DAI",
-          "field": "hasher"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_500K_cDAI",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_0.03_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_1000_USDC" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_1_ETH" },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_1_WBTC",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_3_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_10_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_100_ETH" },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_10_WBTC",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_30_ETH" },
-        {
-          "kind": "untypedReference",
-          "caller": "Pool_5M_cDAI",
-          "field": "hasher"
-        },
-        { "kind": "bytecodeLiteral", "caller": "Pool_100_DAI" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_100_USDC" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_0.3_ETH" },
-        { "kind": "bytecodeLiteral", "caller": "Pool_1000_DAI" }
+        "missing retirement scope",
+        "hardcoded bytecode reference in TornadoVault",
+        "untyped field RewardSwap.torn"
       ]
     },
     "eth:0x88fd245fEdeC4A936e700f9173454D1931B4C307": {
@@ -5006,40 +4878,9 @@
         }
       ]
     },
-    "eth:0x905b63Fff465B9fFBF41DeA908CEb12478ec7601": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TornadoTreesV1",
-          "field": "tornadoProxy"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Proposal",
-          "field": "tornadoProxyV1"
-        }
-      ]
-    },
     "eth:0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF"]
-    },
-    "eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "DepositTree",
-          "field": "hasher"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "WithdrawalTree",
-          "field": "hasher"
-        }
-      ]
     },
     "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291": {
       "verdict": "immutable",
@@ -5061,16 +4902,6 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0xD4B88Df4D29F5CedD6857912842cff3b20C8Cfa3"]
     },
-    "eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2": {
-      "verdict": "unknown",
-      "reasons": [
-        {
-          "kind": "untypedReference",
-          "caller": "TornadoTreesV1",
-          "field": "hasher"
-        }
-      ]
-    },
     "eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6": {
       "verdict": "replaceable",
       "replacedVia": [
@@ -5082,32 +4913,17 @@
         }
       ]
     },
-    "eth:0xFA4C1f3f7D5dd7c12a9Adb82Cd7dDA542E3d59ef": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144"]
     },
     "eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498"]
-    },
-    "eth:0xbFA347D89Ac54F7C2De2433458cb98A85fc03CEd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TornadoTreesV1",
-          "field": "withdrawalTree"
-        }
-      ]
     },
     "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A": {
       "verdict": "immutable",
@@ -5137,10 +4953,6 @@
         "eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307",
         "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774"
       ]
-    },
-    "eth:0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307": {
       "verdict": "immutable",

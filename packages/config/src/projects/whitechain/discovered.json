@@ -1769,7 +1769,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26291399 },
-  "permissionsConfigHash": "0xc4fc6bc4e117b2578c3d7cf912cf4ffd6d8320510ea43655907bac9bf0523848",
+  "permissionsConfigHash": "0x90f3c975efa00ee39f5885c101b466081276580fac71df7bffa49aa9f2ff96a6",
   "permissions": {
     "eth:0x0390F00fD57E771Afa19630B4ad8CE68ddA73506": {
       "directlyReceivedPermissions": [
@@ -1988,10 +1988,6 @@
     }
   },
   "mutability": {
-    "eth:0x0390F00fD57E771Afa19630B4ad8CE68ddA73506": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x0665f74e013b7FCcfDa6dAF8951bAf3C982a3864": {
       "verdict": "upgradeable",
       "actors": ["eth:0x568440132075d4E1c3E42111EF561636f4956eAd"]
@@ -2014,7 +2010,7 @@
     },
     "eth:0x568440132075d4E1c3E42111EF561636f4956eAd": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x589cD6dEd71Cf4867351E86507A1Ce81Bde0Bc9C": {
       "verdict": "upgradeable",
@@ -2022,7 +2018,7 @@
     },
     "eth:0x5918870d5391e0610d7624837cABEd9d4AbEeeE0": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691": {
       "verdict": "replaceable",
@@ -2032,17 +2028,6 @@
           "field": "game5",
           "operation": "upgrade",
           "actors": ["eth:0x568440132075d4E1c3E42111EF561636f4956eAd"]
-        }
-      ]
-    },
-    "eth:0x7b806b8A81Ba1D4d2Df62180147e40F32f1eeb49": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
         }
       ]
     },
@@ -2060,14 +2045,7 @@
     },
     "eth:0x8da4Ce0f49E472fb6F892c779b3E63C7a55B23aF": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9419a57179dEF1FBdb8e7859756e85ad0ae396c7": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x99BbebAea69666405A8e19dF5d185fecC6BF46Fe": {
       "verdict": "upgradeable",

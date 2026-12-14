@@ -1858,7 +1858,7 @@
     "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x3d98c77d8cb208902cf478099b68d452078a350653f65de60ab1612639b80cc0",
+  "permissionsConfigHash": "0x17fdd93d6eb425a78ac576025a9bc7eabd23733052969aeec3d2086711391abf",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [
@@ -2343,119 +2343,19 @@
   "mutability": {
     "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "criticalDelegatedPermissions"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "delegatedCallers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "delegatedPermissions"
-        }
-      ]
-    },
-    "eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x859E0C1790b8a721F4943742603cDB685A73BA5D": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "criticalDelegatedPermissions"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "delegatedCallers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Delegator",
-          "field": "delegatedPermissions"
-        }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f": {
       "verdict": "upgradeable",
       "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
     },
-    "eth:0xAc9f360Ae85469B27aEDdEaFC579Ef2d052aD405": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Voting",
-          "field": "DELEGATOR_CONTRACT"
-        }
-      ]
-    },
-    "eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40": {
       "verdict": "upgradeable",
       "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
-    },
-    "eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Voting",
-          "field": "STAKING_CONTRACT"
-        }
-      ]
     },
     "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9": {
       "verdict": "upgradeable",
@@ -2464,32 +2364,6 @@
     "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686": {
       "verdict": "upgradeable",
       "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
-    },
-    "eth:0xa863262Bf5E97e8CFeC47a71402aC360C0983060": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Staking",
-          "field": "stakingToken"
-        }
-      ]
-    },
-    "eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

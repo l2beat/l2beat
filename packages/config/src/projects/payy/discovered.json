@@ -419,7 +419,7 @@
     "payy/Rollup": "0xf7a0ec4aeecff88c7330666e8c5ed2d09340c14447c657796b7f2c1dd95b1743"
   },
   "usedBlockNumbers": { "ethereum": 26598199 },
-  "permissionsConfigHash": "0x704c57c102c0654fd227bff4ee06984e200f0fedc6cf8226d0ba53dda36e204e",
+  "permissionsConfigHash": "0x1493ffec61644ef5dc855382b0cf44448dc8c8170dad7bf25f36b5c9ba674f27",
   "permissions": {
     "eth:0x230Dfb03F078B0d5E705F4624fCC915f3126B40f": {
       "receivedPermissions": [
@@ -480,34 +480,20 @@
     "eth:0x14DACD534ddc676601B27f41Eb541a7951524a2F": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RollupV1",
-          "field": "zkVerifiers"
-        }
+        "missing retirement scope",
+        "untyped field RollupV1.zkVerifiers"
       ]
     },
     "eth:0x230Dfb03F078B0d5E705F4624fCC915f3126B40f": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x367C1eAF14AA06b78ce76bd0243297de79d85270": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xfE455baCAF1968F1Ae6a322b8Ffbe56840e2f590": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "unverified upgrade authority",
+        "missing retirement scope",
+        "no modeled caller path"
       ]
     }
   }

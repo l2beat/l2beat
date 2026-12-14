@@ -1872,7 +1872,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 23431685 },
-  "permissionsConfigHash": "0x267f717edb7fc4c1ccfd2600ae8cf6da0ed565f5b105eb4da2cb1b29462ab4ab",
+  "permissionsConfigHash": "0x7f8cf855fc90d251ee50b09079d3dcb52afe1126aa20e654b2336f92443fd0d7",
   "permissions": {
     "eth:0x13Fe62cB24aEa5afd179F20D362c056c3881ABcA": {
       "directlyReceivedPermissions": [
@@ -2180,17 +2180,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xe0d7755252873c4eF5788f7f45764E0e17610508"]
     },
-    "eth:0x13Fe62cB24aEa5afd179F20D362c056c3881ABcA": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x3432B6A60D23Ca0dFCa7761B7ab56459D9C964D0": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x34C0bD5877A5Ee7099D0f5688D65F4bB9158BDE2": {
       "verdict": "upgradeable",
       "actors": ["eth:0xe0d7755252873c4eF5788f7f45764E0e17610508"]
@@ -2206,38 +2195,11 @@
     "eth:0x5E8422345238F34275888049021821E8E08CAa1f": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "EtherRouter",
-          "field": "frxETH"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "frxEthToken"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Staked Frax Ether Token",
-          "field": "asset"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "frxETHToken"
-        }
-      ]
-    },
-    "eth:0x5acAf61d339dd123e60ba450Ea38fbC49445007C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "etherRouter"
-        }
+        "missing retirement scope",
+        "untyped field EtherRouter.frxETH",
+        "untyped field frxETH Minter.frxEthToken",
+        "untyped field Staked Frax Ether Token.asset",
+        "untyped field frxETH Minter.frxETHToken"
       ]
     },
     "eth:0x61ca43CB037aC9181d8Fa5CD0073dC314065Ccc4": {
@@ -2248,60 +2210,18 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xe0d7755252873c4eF5788f7f45764E0e17610508"]
     },
-    "eth:0x7Bc6bad540453360F744666D625fec0ee1320cA3": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x8306300ffd616049FD7e4b0354a64Da835c1A81C": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "owner"
-        }
-      ]
-    },
-    "eth:0x8412ebf45bAC1B340BbE8F318b928C466c4E39CA": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Frax (prev. FXS) Token",
-          "field": "timelock_address"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Frax Ether Token",
-          "field": "owner"
-        }
-      ]
-    },
-    "eth:0x8c5D64d10394cFa070066e70Ec19E67398b4dABE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
+        "missing retirement scope",
+        "untyped field frxETH Minter.owner"
       ]
     },
     "eth:0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Frax (prev. FXS) Token",
-          "field": "owner_address"
-        }
+        "missing retirement scope",
+        "untyped field Frax (prev. FXS) Token.owner_address"
       ]
     },
     "eth:0xa9B5Fb84B7aeAF0D51C95DB04a76B1D4738D0eC5": {
@@ -2311,32 +2231,14 @@
     "eth:0xac3E018457B222d93114458476f3E3416Abbe38F": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "sfrxEthToken"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "frxETH Minter",
-          "field": "sfrxETHToken"
-        }
-      ]
-    },
-    "eth:0xbAFA44EFE7901E04E39Dad13167D089C559c1138": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "untyped field frxETH Minter.sfrxEthToken",
+        "untyped field frxETH Minter.sfrxETHToken"
       ]
     },
     "eth:0xe0d7755252873c4eF5788f7f45764E0e17610508": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     }
   }
 }

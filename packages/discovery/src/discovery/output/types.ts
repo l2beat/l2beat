@@ -1,10 +1,7 @@
 import type { ChainSpecificAddress, Hash256 } from '@l2beat/shared-pure'
 import type { Analysis } from '../analysis/AddressAnalyzer'
 import type { ContractValueType, CriticalFlag } from '../config/ColorConfig'
-import type {
-  DependencyOperation,
-  Permission,
-} from '../config/PermissionConfig'
+import type { Permission } from '../config/PermissionConfig'
 import type { ContractFieldSeverity } from '../config/StructureConfig'
 
 export type ContractValue =
@@ -29,7 +26,6 @@ export type AuthorityStatus = 'live' | 'dead' | 'unverified'
 
 export interface AuthoritySummary {
   status: AuthorityStatus
-  operation?: DependencyOperation
   actors?: ChainSpecificAddress[]
 }
 
@@ -47,38 +43,16 @@ export type MutabilityVerdict =
 export interface ReplacementStep {
   via: ChainSpecificAddress
   field: string
-  operation: 'upgrade' | DependencyOperation
+  operation: 'upgrade' | 'overwrite'
   actors?: ChainSpecificAddress[]
 }
-
-export type MutabilityReason =
-  | { kind: 'staleAuthority' }
-  | { kind: 'missingRetirementScope' }
-  | { kind: 'explicitUnknownRetirement'; reason?: string }
-  | { kind: 'unverifiedGeneralUpgrade' }
-  | { kind: 'untypedReference'; caller: string; field: string }
-  | { kind: 'unverifiedFieldAuthority'; caller: string; field: string }
-  | {
-      kind: 'unverifiedRemoveOrFreeze'
-      caller: string
-      field: string
-      status: AuthorityStatus
-      selectorPinned?: boolean
-    }
-  | { kind: 'unprovenCaller'; caller: string; field: string }
-  | { kind: 'noModeledCallerPath' }
-  | { kind: 'bytecodeLiteral'; caller: string }
-  | { kind: 'erroredField'; caller: string; field: string }
-  | { kind: 'unseenReferenceStub'; contract: string }
-  | { kind: 'proxyShellPrecompile' }
-  | { kind: 'missingMutabilityAnalysis' }
 
 export interface ContractMutabilityOutput {
   verdict: MutabilityVerdict
   actors?: ChainSpecificAddress[]
   replacedVia?: ReplacementStep[]
   blockedBy?: ChainSpecificAddress[]
-  reasons?: MutabilityReason[]
+  reasons?: string[]
 }
 
 export interface DiscoveryOutput {

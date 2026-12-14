@@ -3921,7 +3921,7 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26478280 },
-  "permissionsConfigHash": "0xf2389de102386c3435c7779c2a20958822f654d6626bbf41fd3a6202ad9ef806",
+  "permissionsConfigHash": "0xd469d7fb0160264f5abe03881fe072d193eec71369d787bb80b73d1e72c7fa60",
   "permissions": {
     "eth:0x08F9F14fF43E112B18c96f0986F28Cb1878f1D11": {
       "receivedPermissions": [
@@ -4259,38 +4259,19 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E"]
     },
-    "eth:0x091dF5E1284E49fA682407096aD34cfD42B95B72": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698": {
       "verdict": "replaceable",
       "replacedVia": [
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_bb001d44",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier5Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4301,7 +4282,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_9f39696c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4312,13 +4293,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_73c457ba",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier6Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4333,7 +4314,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_310fe598",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4344,13 +4325,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_242f9d5b",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier7Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4361,7 +4342,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_f536085a",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4391,7 +4372,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_9f39696c",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4413,13 +4394,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_242f9d5b",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier7Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4428,24 +4409,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E"]
     },
-    "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079": {
       "verdict": "upgradeable",
       "actors": ["eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E"]
-    },
-    "eth:0x9937033Cc967eED9d753e31c77D2F146d002ae53": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "KailuaGame",
-          "field": "KAILUA_TREASURY"
-        }
-      ]
     },
     "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696": {
       "verdict": "replaceable",
@@ -4453,13 +4419,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_73c457ba",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier6Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4470,7 +4436,7 @@
     },
     "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xC9AC21AcD8696B64270716528bF83630Ea7a293c": {
       "verdict": "upgradeable",
@@ -4493,7 +4459,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_f536085a",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4506,24 +4472,9 @@
       "verdict": "upgradeable",
       "actors": ["eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E"]
     },
-    "eth:0xF2dc77c697e892542cC53336178a78Bb313DFDC7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
     "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d": {
       "verdict": "upgradeable",
       "actors": ["eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E"]
-    },
-    "eth:0xa70ddfb3e00fCFD083E64B200FE867104f703E1c": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9": {
       "verdict": "replaceable",
@@ -4531,13 +4482,13 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_bb001d44",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         },
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier5Manual",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]
@@ -4559,7 +4510,7 @@
         {
           "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
           "field": "verifier_310fe598",
-          "operation": "removeOrFreeze",
+          "operation": "overwrite",
           "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
         }
       ]

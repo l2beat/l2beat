@@ -852,7 +852,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26440401 },
-  "permissionsConfigHash": "0x463d276a2b456e3f6ef2549c21ddbbfa57d1c289f17b4e182ddc230c3bc2a138",
+  "permissionsConfigHash": "0xdea07ea4a2fb4995abed936cb60f018ce5bbf2a42088649d7e4733c1e8d0d1f7",
   "permissions": {
     "eth:0x1a84163249B2909f746C725F23D5ae2a66D7C4fE": {
       "receivedPermissions": [
@@ -954,72 +954,25 @@
   "mutability": {
     "eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0x4720342419C1D316B948690d12C86D5b485C64E0": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CanonicalBridgeV3",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "EtherBridge",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Mailbox",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Upgrader0to1",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field CanonicalBridgeV3.accessControl",
+        "untyped field EtherBridge.accessControl",
+        "untyped field Mailbox.accessControl",
+        "untyped field Upgrader0to1.accessControl"
       ]
-    },
-    "eth:0x504392F02ee64D6B51aD3bCf7999E69EBe28b30a": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x83cB71D80078bf670b3EfeC6AD9E5E6407cD0fd1": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Mailbox",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "eth:0xD02f545d57536BC1E8F12D867731F006AacE71E3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644": {
       "verdict": "upgradeable",
       "actors": ["eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC"]
-    },
-    "eth:0xb23B2492f7A9631104A5877F7FFA00633660968d": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

@@ -2220,7 +2220,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26501028 },
-  "permissionsConfigHash": "0x1d1920b7d0cc60f0e8f36555b44e5ec667f0ae5a9cba1f50531f278a83bb348e",
+  "permissionsConfigHash": "0xf386797ec800c1c86097621cf54030984af9b273fe640de4b240069f0ca10a82",
   "permissions": {
     "eth:0x39655086EE0576E918228525EF1473BD28A74Ead": {
       "directlyReceivedPermissions": [
@@ -2440,10 +2440,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
     },
-    "eth:0x39655086EE0576E918228525EF1473BD28A74Ead": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x49FeCE81C4cd766e171cCB06E8c8a210495Dda11": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
@@ -2454,7 +2450,7 @@
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x52759C07A759c81BAab28AE1BE5A19e6450959bD": {
       "verdict": "upgradeable",
@@ -2476,17 +2472,6 @@
       "verdict": "upgradeable",
       "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
     },
-    "eth:0xBc2270903C82F80D028B08E49cd1923797DC7283": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ProxyAdmin",
-          "field": "addressManager"
-        }
-      ]
-    },
     "eth:0xa6b1A05a592719B0C8a70c69eac114C48410aDE4": {
       "verdict": "upgradeable",
       "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
@@ -2501,10 +2486,6 @@
           "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
         }
       ]
-    },
-    "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xe1dFFCBE4e22B813F26d2106D943C102e7cAb87e": {
       "verdict": "replaceable",

@@ -1027,138 +1027,19 @@
     "safe/SimulateTxAccessor": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26283152 },
-  "permissionsConfigHash": "0x2b28d8747ca08918819cc19c2defa724ae06c227a26cd28faaa82ad194bb8ed8",
+  "permissionsConfigHash": "0x7d802fa03848be3d9ea885e27f11a32b15650de9085d7c9b1f09e57ecbddf974",
   "mutability": {
-    "eth:0x07EfA797c55B5DdE3698d876b277aBb6B893654C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x218543288004CD07832472D464648173c77D7eB7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762"]
-    },
-    "eth:0x2Ef5ECfbea521449E4De05EDB1ce63B75eDA90B4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x3E5c63644E683549055b9Be8653de26E0B4CD36E"]
     },
-    "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x3d4BA2E0884aa488718476ca2FB8Efc291A46199": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x40A2aCCbd92BCA938b02010E17A5b8929b49130D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x41675C099F32341bf84BFc5382aF534df5C7461a"]
-    },
-    "eth:0x4FfeF8222648872B3dE295Ba1e49110E61f5b5aa": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x59AD6735bCd8152B84860Cb256dD9e96b85F69Da": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x7cbB62EaA69F79e6873cD1ecB2392971036cFAa4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9641d764fc13c8B624c04430C7356C1C7C8102e2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x9b35Af71d77eaf8d7e40252370304687390A1A52": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xA238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xA65387F16B013cf2Af4605Ad8aA5ec25a2cbA3a2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xA83c336B20401Af773B6219BA5027174338D1836": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e": {
       "verdict": "immutable",
@@ -1168,37 +1049,9 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b"]
     },
-    "eth:0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xd53cd0aB83D845Ac265BE939c57F53AD838012c9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552"]
-    },
-    "eth:0xf48f2B2d2a534e402487b3ee7C18c33Aec0Fe5e4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }

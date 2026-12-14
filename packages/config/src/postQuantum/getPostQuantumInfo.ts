@@ -227,7 +227,7 @@ function classifyNonActorContract(
       primitives,
       kind: 'unknown',
       mutability: 'unknown',
-      unknownReasons: [{ kind: 'missingMutabilityAnalysis' }],
+      unknownReasons: ['mutability not loaded'],
     }
   }
 
@@ -241,7 +241,7 @@ function classifyNonActorContract(
         primitives,
         kind: 'unknown',
         mutability: 'unknown',
-        unknownReasons: [{ kind: 'proxyShellPrecompile' }],
+        unknownReasons: ['vulnerable precompile in immutable proxy shell'],
       }
     }
 

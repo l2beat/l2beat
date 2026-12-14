@@ -2,7 +2,6 @@ import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { ColorContract, RetirementScope } from '../config/ColorConfig'
 import {
   type ContractPermission,
-  type DependencyOperation,
   type NormalizedFieldDependency,
   normalizeFieldDependency,
 } from '../config/PermissionConfig'
@@ -13,7 +12,6 @@ import type {
   ContractMutabilityOutput,
   ContractValue,
   EntryParameters,
-  MutabilityReason,
   ReplacementStep,
 } from '../output/types'
 import { isDetectedProxyType } from '../proxies/proxyUpgradeAuthority'
@@ -21,7 +19,6 @@ import { toAddressArray } from './extractors'
 
 export type {
   ContractMutabilityOutput as ContractMutability,
-  MutabilityReason,
   MutabilityVerdict,
   ReplacementStep,
 } from '../output/types'
@@ -38,9 +35,9 @@ interface ClassifiedEdge {
   to: string
   field: string
   kind: 'proven_fixed' | 'proven_cut' | 'uncertain_edge'
-  operation?: DependencyOperation
+  isFieldCut?: boolean
   authority?: AuthoritySummary
-  reason?: MutabilityReason
+  reason?: string
 }
 
 interface GraphContext {
@@ -50,7 +47,7 @@ interface GraphContext {
   retirementByKey: Map<string, RetirementScope | undefined>
   authorityByLower: Map<string, ContractAuthority>
   authorityFresh: boolean
-  coverageReasonsByChain: Map<string, MutabilityReason[]>
+  coverageReasonsByChain: Map<string, string[]>
 }
 
 const ETH_ADDR_RE = /^[a-z0-9-]+:0x[0-9a-fA-F]{40}$/
@@ -116,8 +113,8 @@ function buildContext(
   options: MutabilityOptions,
 ): GraphContext {
   const contracts = new Map<string, EntryParameters>()
-  const coverageReasonsByChain = new Map<string, MutabilityReason[]>()
-  const addCoverageReason = (chain: string, reason: MutabilityReason) => {
+  const coverageReasonsByChain = new Map<string, string[]>()
+  const addCoverageReason = (chain: string, reason: string) => {
     let list = coverageReasonsByChain.get(chain)
     if (!list) {
       list = []
@@ -128,10 +125,10 @@ function buildContext(
 
   for (const entry of entries) {
     if (entry.type === 'Reference') {
-      addCoverageReason(chainOf(entry.address.toLowerCase()), {
-        kind: 'unseenReferenceStub',
-        contract: entry.name ?? entry.address,
-      })
+      addCoverageReason(
+        chainOf(entry.address.toLowerCase()),
+        `unmodeled reference ${entry.name ?? entry.address}`,
+      )
       continue
     }
     if (entry.type !== 'Contract') continue
@@ -192,65 +189,8 @@ function classifyEdges(
   const { contracts, generalUpgradeStatus, authorityByLower, authorityFresh } =
     ctx
 
-  // Pre-scan caller selectorPinned declarations for removeOrFreeze routers
-  const callerPinInfo = new Map<
-    string,
-    { count: number; anyTrue: boolean; allFalse: boolean }
-  >()
-  const recordCallerPin = (target: string, pin: boolean | undefined) => {
-    let info = callerPinInfo.get(target)
-    if (!info) {
-      info = { count: 0, anyTrue: false, allFalse: true }
-      callerPinInfo.set(target, info)
-    }
-    info.count++
-    if (pin === true) {
-      info.anyTrue = true
-      info.allFalse = false
-    } else if (pin !== false) {
-      info.allFalse = false
-    }
-  }
-
-  for (const [key, entry] of contracts) {
-    const isLiveCaller = generalUpgradeStatus.get(key) === 'live'
-    const perm = options.permissionsByAddress.get(key)
-    const explainedByField = new Set<string>()
-    for (const [field, value] of Object.entries(entry.values ?? {})) {
-      if (field.startsWith('$') && field !== '$libraries') continue
-      const dep = getNormalizedDep(perm, field)
-      const targets = extractAddressesDeep(value)
-      if (dep === false) {
-        for (const target of targets) explainedByField.add(target)
-        continue
-      }
-      if (dep === undefined && hasFieldPermissions(perm, field)) {
-        for (const target of targets) explainedByField.add(target)
-        continue
-      }
-      for (const target of targets) {
-        if (target === key || !contracts.has(target)) continue
-        explainedByField.add(target)
-        recordCallerPin(target, isLiveCaller ? false : dep?.selectorPinned)
-      }
-    }
-    const literals = isLiveCaller
-      ? toAddressArray(entry.values?.['$proxyShellBytecodeAddresses']).map(
-          (a) => a.toLowerCase(),
-        )
-      : [
-          ...toAddressArray(entry.values?.['$bytecodeAddresses']),
-          ...toAddressArray(entry.values?.['$proxyShellBytecodeAddresses']),
-        ].map((a) => a.toLowerCase())
-    for (const literal of literals) {
-      if (literal === key || !contracts.has(literal)) continue
-      if (explainedByField.has(literal)) continue
-      recordCallerPin(literal, undefined)
-    }
-  }
-
   const edges: ClassifiedEdge[] = []
-  const addCoverageReason = (chain: string, reason: MutabilityReason) => {
+  const addCoverageReason = (chain: string, reason: string) => {
     let list = ctx.coverageReasonsByChain.get(chain)
     if (!list) {
       list = []
@@ -269,11 +209,10 @@ function classifyEdges(
     // Errored fields fail closed for the chain unless explicitly excluded as non-dependencies
     for (const erroredField of Object.keys(entry.errors ?? {})) {
       if (getNormalizedDep(perm, erroredField) === false) continue
-      addCoverageReason(callerChain, {
-        kind: 'erroredField',
-        caller: callerLabel,
-        field: erroredField,
-      })
+      addCoverageReason(
+        callerChain,
+        `errored discovery field ${callerLabel}.${erroredField}`,
+      )
     }
 
     const bytecodeAddrSet = new Set(
@@ -325,7 +264,7 @@ function classifyEdges(
               to: t,
               field,
               kind: 'uncertain_edge',
-              reason: { kind: 'bytecodeLiteral', caller: callerLabel },
+              reason: `hardcoded bytecode reference in ${callerLabel}`,
             })
           } else {
             pushEdge({
@@ -350,7 +289,7 @@ function classifyEdges(
               to: t,
               field,
               kind: 'uncertain_edge',
-              reason: { kind: 'bytecodeLiteral', caller: callerLabel },
+              reason: `hardcoded bytecode reference in ${callerLabel}`,
             })
           } else {
             pushEdge({ from: key, to: t, field, kind: 'proven_cut' })
@@ -366,7 +305,7 @@ function classifyEdges(
             to: t,
             field,
             kind: 'uncertain_edge',
-            reason: { kind: 'untypedReference', caller: callerLabel, field },
+            reason: `untyped field ${callerLabel}.${field}`,
           })
         }
         continue
@@ -381,22 +320,26 @@ function classifyEdges(
 
       // Mutable field dependency
       const fieldAuth = authorityFresh ? callerAuth?.fields?.[field] : undefined
-      const classified = classifyMutableFieldEdge(
-        dep,
-        fieldAuth,
-        callerLabel,
-        field,
-        callerPinInfo.get(key),
-      )
+      const status = fieldAuth?.status ?? 'unverified'
+      const edgeKind =
+        status === 'live'
+          ? 'proven_cut'
+          : status === 'dead'
+            ? 'proven_fixed'
+            : 'uncertain_edge'
+      const reason =
+        edgeKind === 'uncertain_edge'
+          ? `unverified controller on ${callerLabel}.${field}`
+          : undefined
       for (const t of targets) {
         pushEdge({
           from: key,
           to: t,
           field,
-          kind: classified.kind,
-          operation: dep.operation,
-          authority: classified.authority,
-          reason: classified.reason,
+          kind: edgeKind,
+          isFieldCut: edgeKind === 'proven_cut',
+          authority: edgeKind === 'proven_cut' ? fieldAuth : undefined,
+          reason,
         })
       }
     }
@@ -421,65 +364,13 @@ function classifyEdges(
           to: literal,
           field: fieldName,
           kind: 'uncertain_edge',
-          reason: { kind: 'bytecodeLiteral', caller: callerLabel },
+          reason: `hardcoded bytecode reference in ${callerLabel}`,
         })
       }
     }
   }
 
   return edges
-}
-
-function classifyMutableFieldEdge(
-  dep: Extract<NormalizedFieldDependency, { kind: 'mutable' }>,
-  fieldAuth: AuthoritySummary | undefined,
-  callerLabel: string,
-  field: string,
-  callerPin: { count: number; anyTrue: boolean; allFalse: boolean } | undefined,
-): {
-  kind: 'proven_fixed' | 'proven_cut' | 'uncertain_edge'
-  authority?: AuthoritySummary
-  reason?: MutabilityReason
-} {
-  const status = fieldAuth?.status ?? 'unverified'
-  if (dep.operation === 'overwrite') {
-    if (status === 'live') {
-      return { kind: 'proven_cut', authority: fieldAuth }
-    }
-    if (status === 'dead') {
-      return { kind: 'proven_fixed' }
-    }
-    return {
-      kind: 'uncertain_edge',
-      reason: { kind: 'unverifiedFieldAuthority', caller: callerLabel, field },
-    }
-  }
-
-  // removeOrFreeze (e.g. SP1VerifierGateway)
-  let pin: boolean | undefined
-  if (callerPin !== undefined && callerPin.count > 0) {
-    if (callerPin.anyTrue) pin = true
-    else if (callerPin.allFalse) pin = false
-  } else {
-    pin = dep.selectorPinned
-  }
-
-  if (pin === false && status === 'live') {
-    return { kind: 'proven_cut', authority: fieldAuth }
-  }
-  if (status === 'dead') {
-    return { kind: 'proven_fixed' }
-  }
-  return {
-    kind: 'uncertain_edge',
-    reason: {
-      kind: 'unverifiedRemoveOrFreeze',
-      caller: callerLabel,
-      field,
-      status,
-      selectorPinned: pin,
-    },
-  }
 }
 
 function solvePass1MustBlock(
@@ -601,11 +492,11 @@ function solvePass2Replaceable(
       if (!fromEntry) return false
 
       if (edge.kind === 'proven_cut') {
-        if (edge.operation !== undefined) {
+        if (edge.isFieldCut) {
           steps.push({
             via: fromEntry.address,
             field: edge.field,
-            operation: edge.operation,
+            operation: 'overwrite',
             actors: edge.authority?.actors,
           })
         } else {
@@ -668,16 +559,8 @@ function dedupeSteps(steps: ReplacementStep[]): ReplacementStep[] {
   return result
 }
 
-function dedupeReasons(reasons: MutabilityReason[]): MutabilityReason[] {
-  const seen = new Set<string>()
-  const result: MutabilityReason[] = []
-  for (const r of reasons) {
-    const id = JSON.stringify(r)
-    if (seen.has(id)) continue
-    seen.add(id)
-    result.push(r)
-  }
-  return result
+function dedupeReasons(reasons: string[]): string[] {
+  return [...new Set(reasons)]
 }
 
 export function getContractMutability(
@@ -733,27 +616,24 @@ export function getContractMutability(
       continue
     }
 
-    // Collect concise typed reasons for `unknown`
-    const reasons: MutabilityReason[] = []
+    // Collect concise reasons for `unknown`
+    const reasons: string[] = []
     if (!ctx.authorityFresh) {
-      reasons.push({ kind: 'staleAuthority' })
+      reasons.push('authority needs remodel')
     }
     for (const cr of ctx.coverageReasonsByChain.get(chainOf(key)) ?? []) {
       reasons.push(cr)
     }
     if (upgStatus === 'unverified') {
-      reasons.push({ kind: 'unverifiedGeneralUpgrade' })
+      reasons.push('unverified upgrade authority')
     }
-    const ret = ctx.retirementByKey.get(key)
-    if (ret === undefined) {
-      reasons.push({ kind: 'missingRetirementScope' })
-    } else if (ret.kind === 'unknown') {
-      reasons.push({ kind: 'explicitUnknownRetirement', reason: ret.reason })
+    if (ctx.retirementByKey.get(key) === undefined) {
+      reasons.push('missing retirement scope')
     }
 
     const incoming = inEdges.get(key) ?? []
     if (incoming.length === 0) {
-      reasons.push({ kind: 'noModeledCallerPath' })
+      reasons.push('no modeled caller path')
     } else {
       for (const edge of incoming) {
         if (edge.kind === 'uncertain_edge' && edge.reason) {
@@ -762,11 +642,9 @@ export function getContractMutability(
           edge.kind === 'proven_fixed' &&
           !replaceable.has(edge.from)
         ) {
-          reasons.push({
-            kind: 'unprovenCaller',
-            caller: labelOf(ctx.contracts, edge.from),
-            field: edge.field,
-          })
+          reasons.push(
+            `unproven caller ${labelOf(ctx.contracts, edge.from)}.${edge.field}`,
+          )
         }
       }
     }

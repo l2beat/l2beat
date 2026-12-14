@@ -669,7 +669,7 @@
                 "description": { "type": "string" },
                 "condition": { "type": "string" },
                 "role": { "type": "string" },
-                "scope": { "enum": ["general", "scoped"] }
+                "scope": { "const": "scoped" }
               },
               "required": ["type"]
             }
@@ -767,15 +767,6 @@
           },
           "additionalProperties": false,
           "required": ["kind", "reason"]
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": { "const": "unknown" },
-            "reason": { "type": "string" }
-          },
-          "additionalProperties": false,
-          "required": ["kind", "reason"]
         }
       ]
     },
@@ -791,7 +782,7 @@
         "required": ["text", "href"]
       }
     },
-    "canOriginate": { "type": "boolean" },
+    "canOriginate": { "const": true },
     "dependencies": {
       "type": "object",
       "propertyNames": { "type": "string" },
@@ -801,10 +792,7 @@
           { "type": "string" },
           {
             "type": "object",
-            "properties": {
-              "kind": { "const": "fixed" },
-              "selectorPinned": { "type": "boolean" }
-            },
+            "properties": { "kind": { "const": "fixed" } },
             "additionalProperties": false,
             "required": ["kind"]
           },
@@ -812,12 +800,7 @@
             "type": "object",
             "properties": {
               "kind": { "const": "mutable" },
-              "operation": { "enum": ["overwrite", "removeOrFreeze"] },
-              "controlledBy": {
-                "type": "array",
-                "items": { "type": "string" }
-              },
-              "selectorPinned": { "type": "boolean" }
+              "controlledBy": { "type": "array", "items": { "type": "string" } }
             },
             "additionalProperties": false,
             "required": ["kind", "controlledBy"]

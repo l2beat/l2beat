@@ -57,7 +57,6 @@ export {
 export { hashJsonStable } from './discovery/config/hashJsonStable'
 export type {
   ContractPermission,
-  DependencyOperation,
   FieldDependency,
   PermissionsConfig,
   UpgradeScope,
@@ -125,7 +124,6 @@ export type {
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
-  MutabilityReason,
   MutabilityVerdict,
   ReceivedPermission,
   ReplacementStep,

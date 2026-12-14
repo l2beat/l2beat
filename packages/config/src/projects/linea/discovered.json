@@ -3735,7 +3735,7 @@
     "linea/YieldManager": "0x81618822c5f6142492897bb40b0042b6b278e7a79970835861b25e4ff087d3c0"
   },
   "usedBlockNumbers": { "ethereum": 26427278, "linea": 32622775 },
-  "permissionsConfigHash": "0xc9507ca8c40adfd4555247a9c80a451e913c8091cfd4392bdcb95bdcd37850ca",
+  "permissionsConfigHash": "0x68f67df3e7097122f62724eb0bafd3abbe4975c0363fc675e7a8b35ae8814753",
   "permissions": {
     "eth:0x2532bfdc9Ba58B13358A9C5C05136d6938Bc42d0": {
       "receivedPermissions": [
@@ -4413,256 +4413,43 @@
         }
       ]
     },
-    "eth:0x3697bD0bC6C050135b8321F989a5316eACbF367D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x36f274C1C197F277EA3C57859729398FCc8a3763": {
       "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x41fAD3Df1B07B647D120D055259E474fE8046eb5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x486D8cADc10489B30b64c890aEc747F1220eEEC3": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
+      "reasons": ["missing retirement scope"]
     },
     "eth:0x504A330327A089d8364C4ab3811Ee26976d388ce": {
       "verdict": "upgradeable",
       "actors": ["eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3"]
     },
-    "eth:0x526AE78F0103Ae73F05449ae30eb626C1003784E": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Timelock.accessControl"
       ]
-    },
-    "eth:0x971f46a2852d11D59dbF0909e837cfd06f357DeB": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
     },
     "eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "untypedReference", "caller": "Delay", "field": "avatar" },
-        { "kind": "untypedReference", "caller": "Delay", "field": "target" },
-        {
-          "kind": "untypedReference",
-          "caller": "Delay",
-          "field": "ZodiacModule_avatar"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Delay",
-          "field": "ZodiacModule_target"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Timelock",
-          "field": "accessControl"
-        }
+        "missing retirement scope",
+        "untyped field Delay.avatar",
+        "untyped field Delay.target",
+        "untyped field Delay.ZodiacModule_avatar",
+        "untyped field Delay.ZodiacModule_target",
+        "untyped field Timelock.accessControl"
       ]
     },
     "eth:0xD6481cC92eD746EbC679788654723Ce49D45EbeA": {
       "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xF5058616517C068C7b8c7EbC69FF636Ade9066d6": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
+      "reasons": ["missing retirement scope", "no modeled caller path"]
     },
     "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F": {
       "verdict": "upgradeable",
       "actors": ["eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3"]
     },
-    "eth:0xd6B95c960779c72B8C6752119849318E5d550574": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
     "eth:0xeb63cABDd78537b9b72A2AFB573F7caa91bd8D94": {
       "verdict": "upgradeable",
       "actors": ["eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3"]
-    },
-    "linea:0x1E1f6F22f97b4a7522D8B62e983953639239774E": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "linea:0x353012dc4a9A6cF55c941bADC267f82004A8ceB9": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
-    "linea:0x508Ca82Df566dCD1B0DE8296e70a96332cD644ec": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "messageService"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2USDCBridge",
-          "field": "messageService"
-        }
-      ]
-    },
-    "linea:0xA2Ee6Fce4ACB62D95448729cDb781e3BEb62504A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" }
-      ]
-    },
-    "linea:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2Timelock",
-          "field": "accessControl"
-        }
-      ]
-    },
-    "linea:0xE798695d2e78f7caeb5BbF3385433959324c02c0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "tokenBeacon"
-        }
-      ]
-    },
-    "linea:0xc808BfCBeD34D90fa9579CAa664e67B9A03C56ca": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "linea:0xcB04d0AD0D3ceA5aEc1B480957Ddb20CA47EA30c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "linea:0xd83af4fbD77f3AB65C3B1Dc4B38D7e67AEcf599A": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "linea:0xda8AEFCf0F9B0b81915a2C124f913e58212D49dF": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "unverifiedFieldAuthority",
-          "caller": "UpgradeableBeacon",
-          "field": "implementation"
-        }
-      ]
-    },
-    "linea:0xf5cc7604a5ef3565b4D2050D65729A06B68AA0bD": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenBridge",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "accessControl"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "allPausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "allUnpausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "l1l2Pausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "l1l2Unpausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "l2l1Pausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2MessageService",
-          "field": "l2l1Unpausers"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2USDCBridge",
-          "field": "owner"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "L2Timelock",
-          "field": "accessControl"
-        }
-      ]
     }
   }
 }

@@ -1,6 +1,3 @@
-import type { MutabilityReason } from '@l2beat/discovery'
-export type { MutabilityReason }
-
 import type {
   OssificationHistory,
   RetryHandlerVariant,
@@ -3005,8 +3002,8 @@ export interface ProjectPostQuantumContract {
   replacedVia?: PostQuantumMechanismRef[]
   /** Proven immutable roots blocking replacement for `userMigration`. */
   blockedBy?: string[]
-  /** Structured reasons when `kind === 'unknown'`. */
-  unknownReasons?: MutabilityReason[]
+  /** Human-readable reasons when `kind === 'unknown'`. */
+  unknownReasons?: string[]
 }
 
 // #endregion

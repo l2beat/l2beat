@@ -4630,7 +4630,7 @@
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
   "usedBlockNumbers": { "ethereum": 26599238 },
-  "permissionsConfigHash": "0xa1a52790b715995cc4fc8b9362e0021b35c84cf395b5bcd0afb590834f2cb771",
+  "permissionsConfigHash": "0x86277e7036509da254afd9fe4e61070accad46fd5cee177ed557992c07bc2f9c",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [
@@ -4760,63 +4760,6 @@
     }
   },
   "mutability": {
-    "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPA",
-          "field": "FORWARDING_TABLE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPAFactory",
-          "field": "FORWARDING_TABLE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPAFactory",
-          "field": "FORWARDING_TABLE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSIPAFactory",
-          "field": "FORWARDING_TABLE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPA",
-          "field": "FORWARDING_TABLE"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AccountMetadataRegistry",
-          "field": "resolverOperators"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSIPA",
-          "field": "FORWARDING_TABLE"
-        }
-      ]
-    },
-    "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "implementations"
-        }
-      ]
-    },
     "eth:0x13010e90e7F565f3b8244dc7D742D36215F75937": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x13010e90e7F565f3b8244dc7D742D36215F75937"]
@@ -4829,87 +4772,6 @@
         "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
       ]
     },
-    "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousAddPasskeySIPA",
-          "field": "NAME_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPA",
-          "field": "NAME_PORTAL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPA",
-          "field": "NAME_PORTAL"
-        }
-      ]
-    },
-    "eth:0x186C20F0F294378E1DecA7419c667e44c73E992C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "NamePortal",
-          "field": "ACCOUNT_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousAddPasskeySIPA",
-          "field": "ACCOUNT_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPA",
-          "field": "ACCOUNT_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPA",
-          "field": "ACCOUNT_FACTORY"
-        }
-      ]
-    },
-    "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "implementations"
-        }
-      ]
-    },
-    "eth:0x1cd084Cf20F87693FdC3f662544148d751487377": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPAFactory",
-          "field": "IMPLEMENTATION"
-        }
-      ]
-    },
     "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8"]
@@ -4918,131 +4780,16 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3"]
     },
-    "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ForwardingTable",
-          "field": "rows"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_sUSDS",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPA",
-          "field": "SIPA_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_steakUSDC",
-          "field": "sweepGasCeilings"
-        }
-      ]
-    },
-    "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AcrossBridgeEscrow",
-          "field": "FACTORY"
-        }
-      ]
-    },
     "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AcrossBridgeEscrowFactory",
-          "field": "IMPLEMENTATION"
-        }
+        "missing retirement scope",
+        "untyped field AcrossBridgeEscrowFactory.IMPLEMENTATION"
       ]
     },
     "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf"]
-    },
-    "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "approvedTables"
-        }
-      ]
-    },
-    "eth:0x5180f0659D021368CDF5c4499967B9A329C775A0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "implementations"
-        }
-      ]
-    },
-    "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ExchangeReleaser",
-          "field": "resourceRecipient"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "FPCFunderFeePool",
-          "field": "FEE_POOL"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenJarThresholdSetter",
-          "field": "RECIPIENT"
-        }
-      ]
-    },
-    "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82": {
       "verdict": "replaceable",
@@ -5055,144 +4802,9 @@
         }
       ]
     },
-    "eth:0x5773073834628C430276Da525aDf48D9CF657689": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy",
-          "field": "EXECUTOR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_sUSDS",
-          "field": "EXECUTOR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_steakUSDC",
-          "field": "EXECUTOR"
-        }
-      ]
-    },
-    "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ForwardingTable",
-          "field": "_$beneficiary"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StablecoinWithdrawalExecutor",
-          "field": "BENEFICIARY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StablecoinWithdrawalExecutor_steakUSDC",
-          "field": "BENEFICIARY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PlainWithdrawalExecutor_steakUSDC",
-          "field": "BENEFICIARY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PlainWithdrawalExecutor",
-          "field": "BENEFICIARY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "ExchangeReleaser",
-          "field": "TOKEN_JAR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "StablecoinWithdrawalExecutor_sUSDS",
-          "field": "BENEFICIARY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PlainWithdrawalExecutor_sUSDS",
-          "field": "BENEFICIARY"
-        }
-      ]
-    },
-    "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ForwardingTable",
-          "field": "rows"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationSIPA",
-          "field": "SIPA_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_sUSDS",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_steakUSDC",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "RegistrationController",
-          "field": "registrationFactories"
-        }
-      ]
-    },
-    "eth:0x70E9c762B02Ec645DF4BC2456271805cba80126c": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
     "eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff": {
       "verdict": "immutable",
       "blockedBy": ["eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff"]
-    },
-    "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x7F890e5DF3B4165D1cE4E9A42e97C44f1d7dCc09": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "FACTORY"
-        }
-      ]
     },
     "eth:0x880F3C8356A930522896A7c539157D4c87F95377": {
       "verdict": "immutable",
@@ -5202,53 +4814,12 @@
         "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
       ]
     },
-    "eth:0x8F4105a55C457D796Adab90d5D9E649861E81625": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrow",
-          "field": "FACTORY"
-        }
-      ]
-    },
     "eth:0x8b705C3519169F29850D156574ec377B686bd9CD": {
       "verdict": "immutable",
       "blockedBy": [
         "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
         "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
         "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
-      ]
-    },
-    "eth:0x91446a27F07441677503CcE9e09FD052Eb404241": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x92270578f3A311B3ced0019a4E15701e7405b4AE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0x96A52ed47Af73423D4b8a920913e5c1ceFdC1319": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "implementations"
-        }
       ]
     },
     "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2": {
@@ -5262,54 +4833,11 @@
         }
       ]
     },
-    "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "TokenJar",
-          "field": "releaser"
-        }
-      ]
-    },
     "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "IMPLEMENTATION"
-        }
-      ]
-    },
-    "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "implementations"
-        }
-      ]
-    },
-    "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "FeePool",
-          "field": "spenderConfigs"
-        },
-        { "kind": "untypedReference", "caller": "FeePool", "field": "spenders" }
+        "missing retirement scope",
+        "untyped field SkyEscrowFactory.IMPLEMENTATION"
       ]
     },
     "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe": {
@@ -5327,79 +4855,9 @@
       "verdict": "immutable",
       "blockedBy": ["eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"]
     },
-    "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "ForwardingTable",
-          "field": "rows"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_sUSDS",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "Resolver",
-          "field": "DEPOSIT_SIPA_FACTORY"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSubsidy_steakUSDC",
-          "field": "sweepGasCeilings"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSIPA",
-          "field": "SIPA_FACTORY"
-        }
-      ]
-    },
-    "eth:0xCeae64c7211a2208afFc4F396ADD1D46996Cd2A2": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "blessedImplementations"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "PreviousSIPAFactory",
-          "field": "implementations"
-        }
-      ]
-    },
     "eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5": {
       "verdict": "immutable",
       "blockedBy": ["eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5"]
-    },
-    "eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9": {
-      "verdict": "unknown",
-      "reasons": [{ "kind": "missingRetirementScope" }]
-    },
-    "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     },
     "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE": {
       "verdict": "replaceable",
@@ -5420,40 +4878,6 @@
         "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
       ]
     },
-    "eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
-    },
-    "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrowFactory",
-          "field": "SKY_EXECUTOR"
-        },
-        {
-          "kind": "untypedReference",
-          "caller": "SkyEscrow",
-          "field": "SKY_EXECUTOR"
-        }
-      ]
-    },
-    "eth:0xFf839a8Be7c90c804F42563f352324cEBcDfe41C": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "LegacySIPAFactory",
-          "field": "approvedTables"
-        }
-      ]
-    },
     "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3": {
       "verdict": "immutable",
       "blockedBy": [
@@ -5469,41 +4893,15 @@
     "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "SwapEscrowFactory",
-          "field": "IMPLEMENTATION"
-        }
-      ]
-    },
-    "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "AddPasskeySIPAFactory",
-          "field": "IMPLEMENTATION"
-        }
-      ]
-    },
-    "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
+        "missing retirement scope",
+        "untyped field SwapEscrowFactory.IMPLEMENTATION"
       ]
     },
     "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844": {
       "verdict": "unknown",
       "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "OxideAccountFactory",
-          "field": "implementation"
-        }
+        "missing retirement scope",
+        "untyped field OxideAccountFactory.implementation"
       ]
     },
     "eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86": {
@@ -5522,17 +4920,6 @@
           "field": "registrationController",
           "operation": "overwrite",
           "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
-        }
-      ]
-    },
-    "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "DepositSIPAFactory",
-          "field": "IMPLEMENTATION"
         }
       ]
     }

@@ -2,9 +2,9 @@
 scrollUpdateVerifierTarget(@self, &verifierUpdateTargets).
 scrollUpgradeTarget(@self, &upgradeTargets).
 
-fieldControl(&scNoDelay, Target, "latestVerifier", "overwrite", nil) :-
+fieldControl(&scNoDelay, Target, "latestVerifier", nil) :-
   scrollUpdateVerifierTarget(@self, Target),
-  fieldControl(@self, Target, "latestVerifier", "overwrite", nil).
+  fieldControl(@self, Target, "latestVerifier", nil).
 
 proxyGeneralUpgrade(&scNoDelay, Proxy, nil) :-
   scrollUpgradeTarget(@self, PA),

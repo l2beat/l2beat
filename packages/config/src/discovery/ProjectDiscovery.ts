@@ -739,7 +739,7 @@ export class ProjectDiscovery {
     }
 
     const modelledAgainst = baseDiscovery.modelledAgainst ?? {}
-    let fresh = baseDiscovery.mutability !== undefined
+    let fresh = baseDiscovery.permissionsConfigHash !== undefined
     if (fresh) {
       for (const refDiscovery of this.discoveries.slice(1)) {
         const expected = modelledAgainst[refDiscovery.name]
@@ -765,18 +765,12 @@ export class ProjectDiscovery {
       if (!fresh) {
         result.set(entry.address, {
           verdict: 'unknown',
-          reasons: [{ kind: 'staleAuthority' }],
+          reasons: ['authority needs remodel'],
         })
         continue
       }
       const persisted = persistedByLower.get(entry.address.toLowerCase())
-      result.set(
-        entry.address,
-        persisted ?? {
-          verdict: 'unknown',
-          reasons: [{ kind: 'missingMutabilityAnalysis' }],
-        },
-      )
+      result.set(entry.address, persisted ?? { verdict: 'unknown' })
     }
 
     return result

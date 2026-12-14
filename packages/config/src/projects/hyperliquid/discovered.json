@@ -410,7 +410,7 @@
     "hyperliquid/HyperliquidBridge": "0x6349c4d94e64347ff4aa348ac6cfad812936cdf0f3ba72b0e7f12d0caf1574c3"
   },
   "usedBlockNumbers": { "arbitrum": 492017408, "hyperevm": 42539214 },
-  "permissionsConfigHash": "0xda729e9d4f93c82a7468d53258978b44d498ca61cf95e6c7e15da02f9f570cd7",
+  "permissionsConfigHash": "0x676ad88c14b554b680c39d79d61e7f323dcb47db39464a21959cd7e533f25ac1",
   "permissions": {
     "arb1:0x263294039413B96D25E4173a5F7599F8b3801504": {
       "receivedPermissions": [
@@ -570,25 +570,6 @@
   "mutability": {
     "arb1:0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7": {
       "verdict": "replaceable"
-    },
-    "hyperevm:0x3333333333333333333333333333333333333333": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "missingRetirementScope" },
-        {
-          "kind": "untypedReference",
-          "caller": "CoreDepositWallet",
-          "field": "getCoreProtocolConstants"
-        }
-      ]
-    },
-    "hyperevm:0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24": {
-      "verdict": "unknown",
-      "reasons": [
-        { "kind": "unverifiedGeneralUpgrade" },
-        { "kind": "missingRetirementScope" },
-        { "kind": "noModeledCallerPath" }
-      ]
     }
   }
 }
