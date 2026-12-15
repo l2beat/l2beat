@@ -46,8 +46,9 @@ export const MAX_NODE_BLOCKS = 100
  * The day's transactions, and those with at least one call from inside the
  * EVM, that did not itself fail, to a precompile verifying elliptic-curve or
  * RSA cryptography: the rules of research's census (pq-census scan.ts and
- * aggregate.ts). A call that failed is `error is not null`; `success` is also
- * false for a call that worked inside a parent that reverted.
+ * aggregate.ts), but for a self-destruct that names a precompile as its
+ * beneficiary, which calls nothing. A call that failed is `error is not null`;
+ * `success` is also false for a call that worked inside a parent that reverted.
  *
  * They sum only the blocks Dune has whole: its header, all its transactions
  * (their gas adds up to the block's, as Dune has lost a block's transactions
@@ -106,6 +107,7 @@ calls as (
   from ethereum.traces
   where block_date = ${date} and block_number ${blocks}
     and cardinality(trace_address) > 0
+    and type = 'call'
     and error is null
     and "to" in (
       ${precompiles}

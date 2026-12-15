@@ -33,6 +33,12 @@ describe(countCurveVerifyingBlock.name, () => {
     ).toEqual(true)
   })
 
+  it('does not count a self-destruct that names a precompile as beneficiary', () => {
+    expect(
+      verifies(call(USER, [{ ...call(ECRECOVER), type: 'SELFDESTRUCT' }])),
+    ).toEqual(false)
+  })
+
   it('counts modexp on a curve modulus or an RSA-size one only', () => {
     const bn254 =
       '30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47'
