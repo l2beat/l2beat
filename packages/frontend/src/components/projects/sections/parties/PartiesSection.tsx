@@ -2,8 +2,9 @@ import type { PartySentiment, ProjectParties } from '@l2beat/config'
 import {
   getPartyBlockId,
   getPartyRosetteValues,
-  PARTIES,
-} from '~/components/parties/partiesUi'
+  PARTY_INTRO,
+  PARTY_VERBS,
+} from '~/components/parties/partyDetails'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import { PrivacySentimentDot } from '~/pages/privacy/PrivacySentimentDot'
 import { cn } from '~/utils/cn'
@@ -33,9 +34,7 @@ export function PartiesSection({
           className="size-16 shrink-0 md:size-20"
           background={false}
         />
-        <p className="text-paragraph-15 md:text-paragraph-16">
-          {PARTIES.intro}
-        </p>
+        <p className="text-paragraph-15 md:text-paragraph-16">{PARTY_INTRO}</p>
       </div>
       <ul className="mt-6 flex flex-col divide-y divide-divider">
         {parties.slices.map((slice) => (
@@ -64,7 +63,7 @@ export function PartiesSection({
                 >
                   <span className="flex w-16 shrink-0 items-center gap-1.5 font-medium text-paragraph-12 uppercase tracking-wide">
                     <PartyDot sentiment={cell.sentiment} />
-                    {PARTIES.verbs[cell.verb]}
+                    {PARTY_VERBS[cell.verb]}
                   </span>
                   <span>{cell.text}</span>
                 </li>

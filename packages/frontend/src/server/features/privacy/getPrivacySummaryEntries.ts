@@ -2,11 +2,12 @@ import type {
   PrivacyCategory,
   PrivacyExitWindow,
   PrivacySummaryValue,
-  ProjectParties,
   ProjectRedWarning,
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
+import { getPartyRosetteValues } from '~/components/parties/partyDetails'
+import type { RosetteValue } from '~/components/rosette/types'
 import { sortTableValues } from '~/components/table/sorting/sortTableValues'
 import {
   getRowBackgroundColor,
@@ -53,7 +54,7 @@ export interface PrivacySummaryEntry {
   reproducibility: PrivacySummaryValue
   adversaries: PrivacyAdversariesSummary
   /** Prototype of the rosette proposal, absent until a project has its cells. */
-  parties?: ProjectParties
+  parties?: RosetteValue[]
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
   verifiedBuild: boolean
@@ -185,7 +186,9 @@ function getPrivacySummaryBaseEntry(
     exitWindow: project.privacyInfo.exitWindow,
     reproducibility: project.privacyInfo.reproducibility,
     adversaries: toPrivacyAdversariesSummary(project.privacyInfo.adversaries),
-    parties: project.parties,
+    parties: project.parties
+      ? getPartyRosetteValues(project.parties)
+      : undefined,
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
       !!project.privacyInfo.referenceApp &&

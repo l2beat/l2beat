@@ -1,4 +1,3 @@
-import type { ProjectParties } from '@l2beat/config'
 import {
   Tooltip,
   TooltipContent,
@@ -6,24 +5,24 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import { PizzaRosetteTooltip } from '~/components/rosette/pizza/PizzaRosetteTooltip'
+import type { RosetteValue } from '~/components/rosette/types'
 import { TableLink } from '~/components/table/TableLink'
-import { getPartyRosetteValues, PARTIES } from './partiesUi'
+import { PARTIES } from './partiesUi'
 
 interface Props {
-  parties: ProjectParties
+  values: RosetteValue[]
   /** The project page. */
   href: string
 }
 
 /** The five-party rosette of a summary row, linking to its section on the project page. */
-export function PartiesCell({ parties, href }: Props) {
-  const values = getPartyRosetteValues(parties)
+export function PartiesCell({ values, href }: Props) {
   return (
     <Tooltip>
       <TooltipTrigger asChild disabledOnTouch>
         <TableLink
           href={`${href}#${PARTIES.sectionId}`}
-          aria-label={PARTIES.rosetteTitle}
+          aria-label={PARTIES.title}
         >
           <PizzaRosetteIcon
             values={values}
@@ -34,7 +33,7 @@ export function PartiesCell({ parties, href }: Props) {
         </TableLink>
       </TooltipTrigger>
       <TooltipContent fitContent collisionPadding={16}>
-        <PizzaRosetteTooltip title={PARTIES.rosetteTitle} values={values} />
+        <PizzaRosetteTooltip title={PARTIES.title} values={values} />
       </TooltipContent>
     </Tooltip>
   )

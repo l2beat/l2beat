@@ -8,7 +8,7 @@ import type {
 } from '@l2beat/config'
 import compact from 'lodash/compact'
 import isEqual from 'lodash/isEqual'
-import { PARTIES } from '~/components/parties/partiesUi'
+import { PARTY_INTRO, PARTY_VERBS } from '~/components/parties/partyDetails'
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdversariesSectionProps } from '~/components/projects/sections/privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
@@ -217,14 +217,14 @@ export function renderParties({
   parties,
 }: Pick<PartiesSectionProps, 'parties'>) {
   return joinBlocks([
-    PARTIES.intro,
+    PARTY_INTRO,
     bulletList(
       parties.slices.map((slice) =>
         [
           `**${slice.label}:** ${withSentiment(slice.value, slice.sentiment)}.`,
           ...slice.cells.map(
             (cell) =>
-              `${PARTIES.verbs[cell.verb]}: ${withSentiment(cell.text, cell.sentiment)}`,
+              `${PARTY_VERBS[cell.verb]}: ${withSentiment(cell.text, cell.sentiment)}`,
           ),
         ].join(' '),
       ),

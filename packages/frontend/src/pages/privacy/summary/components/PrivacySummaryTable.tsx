@@ -144,11 +144,11 @@ function getColumns(anonymitySetTooltip: string | undefined) {
     // Prototype of the rosette proposal, beside today's rosette for comparison.
     columnHelper.display({
       id: 'parties',
-      header: PARTIES.rosetteTitle,
+      header: PARTIES.title,
       cell: (ctx) =>
         ctx.row.original.parties ? (
           <PartiesCell
-            parties={ctx.row.original.parties}
+            values={ctx.row.original.parties}
             href={ctx.row.original.href}
           />
         ) : (
@@ -156,7 +156,8 @@ function getColumns(anonymitySetTooltip: string | undefined) {
         ),
       meta: {
         align: 'center',
-        tooltip: PARTIES.tooltip,
+        tooltip:
+          'Each slice shows one party’s strongest power. It can expose private information, prevent ordinary use or put funds at risk.',
       },
     }),
     ...withChangeSort(
