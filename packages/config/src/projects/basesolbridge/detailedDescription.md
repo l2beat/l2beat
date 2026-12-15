@@ -8,7 +8,7 @@ Outgoing messages escrow or burn the asset and are appended to an onchain merkle
 
 # Crosschain validation
 
-There are no fraud proofs, validity proofs or light clients: message validity rests entirely on two signature quorums that must both be met — {{baseQuorum}} "Base validators" and {{partnerQuorum}} partner signers listed in the `SignerRegistry`. If these two groups collude, they can mint unbacked tokens, drain the escrow, and act through any user's `Twin` account. The Base validator set and both thresholds are fixed (no setter functions, no proxy admin), while the partner signer set is managed by the same `RBACTimelock` (minimum delay {{timelockDelay}}) that administers Chainlink's CCIP contracts on Base (tracked in our CCIP review).
+There are no fraud proofs, validity proofs or light clients: message validity rests entirely on two signature quorums that must both be met — {{baseQuorum}} "Base validators" and {{partnerQuorum}} partner signers listed in the `SignerRegistry`. If these two groups collude, they can mint unbacked tokens, drain the escrow, and act through any user's `Twin` account. The current `BridgeValidator` implementation exposes no setter functions for the Base validator set or thresholds, but the contract sits behind a Solady `ERC1967Factory` proxy that a single EOA can upgrade without delay. The partner signer set is managed by the same `RBACTimelock` (minimum delay {{timelockDelay}}) that administers Chainlink's CCIP contracts on Base (tracked in our CCIP review).
 
 # Wrapped tokens and Twin accounts
 
@@ -20,4 +20,4 @@ There are no fraud proofs, validity proofs or light clients: message validity re
 
 # Upgradeability and governance
 
-A single EOA is the admin of the `Bridge` proxy, the owner of the `Bridge` (managing guardians), and the owner of both beacons — it can upgrade the escrow and replace the code of every wrapped token and every `Twin` account without delay. The `BridgeValidator` and `CrossChainERC20Factory` proxies have no admin and cannot be upgraded.
+A single EOA is the `ERC1967Factory` proxy admin of `Bridge`, `BridgeValidator`, and `CrossChainERC20Factory`, the owner of `Bridge` (managing guardians), and the owner of both beacons. It can upgrade the escrow, the attestation validator, the token factory, every wrapped token, and every `Twin` account without delay.

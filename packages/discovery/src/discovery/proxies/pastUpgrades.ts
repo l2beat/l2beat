@@ -15,10 +15,11 @@ export async function getPastUpgradesSingleEvent(
   address: ChainSpecificAddress,
   eventABI: string,
   eventFiltering?: (log: LogDescription) => boolean,
+  additionalTopics: (string | string[] | null)[] = [],
 ): Promise<DateAddresses[]> {
   const abi = new utils.Interface([eventABI])
   const topics = Object.values(abi.events).map((e) => abi.getEventTopic(e.name))
-  let logs = await provider.getLogs(address, [topics])
+  let logs = await provider.getLogs(address, [topics, ...additionalTopics])
   if (eventFiltering !== undefined) {
     logs = logs.filter((l) => eventFiltering(abi.parseLog(l)))
   }

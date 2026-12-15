@@ -21,6 +21,7 @@ import type {
 } from '../source/SourceCodeService'
 import {
   get$Beacons,
+  get$Factories,
   get$Implementations,
   get$PastUpgrades,
 } from '../utils/extractors'
@@ -132,6 +133,7 @@ export class AddressAnalyzer {
     )
     const implementations = get$Implementations(proxy.values)
     const beacons = get$Beacons(proxy.values)
+    const factories = get$Factories(proxy.values)
     const pastUpgrades = get$PastUpgrades(proxy.values)
 
     const sources = await this.sourceCodeService.getSources(
@@ -184,6 +186,7 @@ export class AddressAnalyzer {
     const ignoredAddresses = [
       ...implementations,
       ...beacons,
+      ...factories,
       ...pastUpgrades.flatMap((e) => e[2]),
     ]
     const parameters = handlerResults
