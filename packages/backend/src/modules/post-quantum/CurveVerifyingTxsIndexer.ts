@@ -11,7 +11,7 @@ import type { CurveVerifyingDayQueryInput } from './getCurveVerifyingDayQuery'
 import type { CurveVerifyingDay } from './readCurveVerifyingDay'
 
 /** Bump it when a fix changes what past days store: every day is read again from Dune */
-const STORED_DATA_VERSION = '1'
+const STORED_DATA_VERSION = '2'
 
 /** Finds the last Ethereum block at or before a time, and reads a block's own time */
 export interface DayBlockFinder {

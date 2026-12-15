@@ -5,32 +5,14 @@ import {
   RSA_MIN_MODULUS_BYTES,
 } from './getCurveVerifyingDayQuery'
 
-export interface BlockFigures {
-  transactions: number
-  curveVerifyingTransactions: number
-}
-
 const TRACKED = new Set(PRECOMPILES)
 const MODULI = new Set(CURVE_MODULI)
 const MODEXP = 5
 const PRECOMPILE_PREFIX = '0x'.padEnd(38, '0')
 
-/**
- * A block's transactions, one root frame each, and those that verified
- * elliptic-curve or RSA cryptography, by the rules of the Dune query, which
- * are research's (pq-census scan.ts and aggregate.ts) but for self-destructs:
- * a frame below the root that called a tracked precompile and has no error of
- * its own.
- */
-export function countCurveVerifyingBlock(
-  transactions: RpcCallFrame[],
-): BlockFigures {
-  return {
-    transactions: transactions.length,
-    curveVerifyingTransactions: transactions.filter(
-      (root) => root.calls?.some(verifies) ?? false,
-    ).length,
-  }
+/** Only internal calls count, even when the transaction itself reverted. */
+export function isCurveVerifyingTransaction(root: RpcCallFrame): boolean {
+  return root.calls?.some(verifies) ?? false
 }
 
 function verifies(frame: RpcCallFrame): boolean {
@@ -46,12 +28,22 @@ function verifiesItself(frame: RpcCallFrame): boolean {
   return precompile !== MODEXP || modexpVerifies(frame.input)
 }
 
-/** Lengths are the low 4 bytes of each 32-byte word, and a short input is not zero-padded: as research's scan.ts */
 function modexpVerifies(input: string): boolean {
+  // A truncated header leaves no significant modulus bytes. Successful calls
+  // have at most 1024 bytes per operand since Fusaka (EIP-7823).
+  if (input.length < 194) return false
   const length = (at: number) => Number.parseInt(input.slice(at, at + 8), 16)
   const modulusLength = length(186)
-  if (!(modulusLength <= 64)) return modulusLength >= RSA_MIN_MODULUS_BYTES
+  if (modulusLength === 0 || modulusLength > 1024) return false
   const start = 194 + 2 * (length(58) + length(122))
-  const modulus = input.slice(start, start + 2 * modulusLength)
-  return MODULI.has(modulus.toLowerCase().replace(/^0+/, ''))
+  // EIP-198 right-pads missing input. Strip leading zeros only afterwards.
+  const modulus = input
+    .slice(start, start + 2 * modulusLength)
+    .padEnd(2 * modulusLength, '0')
+    .toLowerCase()
+    .replace(/^0+/, '')
+  return (
+    Math.ceil(modulus.length / 2) >= RSA_MIN_MODULUS_BYTES ||
+    MODULI.has(modulus)
+  )
 }

@@ -36,7 +36,12 @@ describe(getCurveVerifyingDayQuery.name, () => {
     expect(sql).toInclude(
       'array_agg(number order by number) filter (where not complete), 1, 101)',
     )
-    expect(sql).toInclude('filter (where complete and number = 26406429)')
+    expect(sql).toInclude(
+      'case when number >= 26406429 then number else number + 7183 end',
+    )
+    expect(sql).toInclude(
+      'min_by(hashes, sample_order) filter (where complete)',
+    )
   })
 
   it('takes a failed call by its own error: success is false inside a reverted parent', () => {

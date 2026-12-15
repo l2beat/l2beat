@@ -84,7 +84,7 @@ describe(readCurveVerifyingDay.name, () => {
 
   it('fails when the check block differs on the node', async () => {
     const error = await readCurveVerifyingDay(
-      mockDune({ check_block_curve_verifying_transactions: 0 }),
+      mockDune({ check_block_hashes: [] }),
       mockNode(),
       Logger.SILENT,
       INPUT,
@@ -99,25 +99,69 @@ describe(readCurveVerifyingDay.name, () => {
       block: CHECK_BLOCK,
       dune: { transactions: 2, curveVerifyingTransactions: 0 },
       node: { transactions: 2, curveVerifyingTransactions: 1 },
+      onlyOnDune: undefined,
+      onlyOnNode: '0xaa00',
     })
   })
 
-  it('reads a check block Dune lacks from the node only once, with nothing to compare', async () => {
-    const node = mockNode()
+  it('rejects equal counts when different transactions qualify', async () => {
+    await expect(
+      readCurveVerifyingDay(
+        mockDune({ check_block_hashes: ['0xaa01'] }),
+        mockNode(),
+        Logger.SILENT,
+        INPUT,
+      ),
+    ).toBeRejectedWith('Curve verifying block differs on the node')
+  })
 
+  it('compares a replacement sample before repairing the preferred block', async () => {
+    const node = mockNode()
+    const day = await readCurveVerifyingDay(
+      mockDune({ missing_blocks: [CHECK_BLOCK], check_block: OTHER_BLOCK }),
+      node,
+      Logger.SILENT,
+      INPUT,
+    )
+    expect(day.whole).toEqual(true)
+    expect(node.getBlockCallFrames).toHaveBeenCalledTimes(2)
+    expect(node.getBlockCallFrames).toHaveBeenCalledWith(OTHER_BLOCK)
+    expect(node.getBlockCallFrames).toHaveBeenCalledWith(CHECK_BLOCK)
+  })
+
+  it('requires a valid sample whenever Dune has a complete block', async () => {
+    for (const sample of [null, CHECK_BLOCK, INPUT.lastBlock + 1]) {
+      await expect(
+        readCurveVerifyingDay(
+          mockDune({ missing_blocks: [CHECK_BLOCK], check_block: sample }),
+          mockNode(),
+          Logger.SILENT,
+          INPUT,
+        ),
+      ).toBeRejectedWith('Invalid Dune sample block')
+    }
+  })
+
+  it('repairs without a sample when every block is missing', async () => {
+    const node = mockNode()
     const day = await readCurveVerifyingDay(
       mockDune({
-        missing_blocks: [CHECK_BLOCK],
+        missing_blocks: [100, 101, 102],
+        check_block: null,
         check_block_transactions: null,
-        check_block_curve_verifying_transactions: null,
+        check_block_hashes: null,
+        transactions: 0,
+        curve_verifying_transactions: 0,
       }),
       node,
       Logger.SILENT,
       INPUT,
     )
-
-    expect(day.whole).toEqual(true)
-    expect(node.getBlockCallFrames).toHaveBeenOnlyCalledWith(CHECK_BLOCK)
+    expect(day.figures).toEqual({
+      transactions: 6,
+      curveVerifyingTransactions: 3,
+    })
+    expect(node.getBlockCallFrames).toHaveBeenCalledTimes(3)
   })
 
   for (const [purpose, row] of [
@@ -125,9 +169,10 @@ describe(readCurveVerifyingDay.name, () => {
     [
       'missing block repair',
       {
-        missing_blocks: [CHECK_BLOCK],
+        missing_blocks: [100, 101, 102],
+        check_block: null,
         check_block_transactions: null,
-        check_block_curve_verifying_transactions: null,
+        check_block_hashes: null,
       },
     ],
   ] satisfies [string, Partial<CurveVerifyingRow>][]) {
@@ -203,7 +248,8 @@ const ROW: CurveVerifyingRow = {
   transactions: DUNE_FIGURES.transactions,
   curve_verifying_transactions: DUNE_FIGURES.curveVerifyingTransactions,
   check_block_transactions: 2,
-  check_block_curve_verifying_transactions: 1,
+  check_block: CHECK_BLOCK,
+  check_block_hashes: ['0xAA00'],
   tx_types: ['Legacy', 'AccessList', 'DynamicFee', '3', 'EIP-7702'],
 }
 
@@ -233,7 +279,10 @@ function mockNode(
   const traceHashes = answer.traceHashes ?? hashes
   return mockObject<CurveVerifyingNode>({
     getBlockCallFrames: mockFn(async () => [
-      { txHash: traceHashes[0], result: frame(USER, [frame(ECRECOVER)]) },
+      {
+        txHash: traceHashes[0],
+        result: frame(USER, [frame(ECRECOVER), frame(ECRECOVER)]),
+      },
       { txHash: traceHashes[1], result: frame(USER) },
     ]),
     getBlockWithTransactions: mockFn(

@@ -32,7 +32,7 @@ export const CURVE_MODULI = [
   '73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001',
 ]
 
-/** RSA keys of 1024 bits and more; smaller moduli are other arithmetic */
+/** A size heuristic, measured in significant bytes. It cannot prove RSA use. */
 export const RSA_MIN_MODULUS_BYTES = 128
 
 /**
@@ -43,28 +43,20 @@ export const RSA_MIN_MODULUS_BYTES = 128
 export const MAX_NODE_BLOCKS = 100
 
 /**
- * The day's transactions, and those with at least one call from inside the
- * EVM, that did not itself fail, to a precompile verifying elliptic-curve or
- * RSA cryptography: the rules of research's census (pq-census scan.ts and
- * aggregate.ts), but for a self-destruct that names a precompile as its
- * beneficiary, which calls nothing. A call that failed is `error is not null`;
- * `success` is also false for a call that worked inside a parent that reverted.
+ * Count a transaction once for any qualifying internal call without its own
+ * error. A later revert can make success false even when the call worked.
+ * Keep the trace integrity scan separate so only candidate calls read input.
  *
- * They sum only the blocks Dune has whole: its header, once, all its transactions
- * (their gas adds up to the block's, as Dune has lost a block's transactions
- * and kept its header and traces, block 26406452), a root trace per
- * transaction, and every trace those roots say they have. The others are
- * listed, `MAX_NODE_BLOCKS + 1` at most, to be read elsewhere.
- *
- * With them, the same two figures for `checkBlock` alone, null when Dune
- * hasn't got it whole.
- *
- * The curve calls and the check are separate scans of the traces, so `input`
- * is read only for the precompile calls.
+ * The header gas check catches lost transactions (e.g. block 26406452).
+ * Revisit it before Glamsterdam, when receipt and header gas can diverge.
+ * Each child contributes its transaction index once, as does its parent
+ * for each reported child. Comparing these sums catches a missing child
+ * offset by a duplicate in another transaction without grouping all paths.
+ * Same-transaction replacements and cancelling errors can still pass.
  */
 export function getCurveVerifyingDayQuery(
   input: CurveVerifyingDayQueryInput,
-  checkBlock: number,
+  checkBlock?: number,
 ): string {
   // Dates are partitions, so they keep the scan to the day; blocks decide.
   const date = `date '${UnixTime.toYYYYMMDD(input.day)}'`
@@ -73,10 +65,18 @@ export function getCurveVerifyingDayQuery(
     (n) => `0x${n.toString(16).padStart(40, '0')}`,
   ).join(',\n      ')
   const moduli = CURVE_MODULI.map((m) => `'${m}'`).join(',\n      ')
-  // Lengths are the low 4 bytes of each 32-byte word, and a short input is not
-  // zero-padded: kept identical to research's scan.ts
+  // MODEXP right-pads missing bytes (EIP-198). After trimming zero nibbles,
+  // round up to whole bytes for the RSA size heuristic.
+  // Successful MODEXP calls after Fusaka have lengths <= 1024 (EIP-7823).
+  // A truncated header leaves no significant modulus bytes.
   const length = (offset: number) =>
-    `case when n = 5 and bytearray_length(input) >= 96 then bytearray_to_bigint(bytearray_substring(input, ${offset}, 4)) end`
+    `case when n = 5 and bytearray_length(input) >= 96 then cast(bytearray_to_bigint(bytearray_substring(input, ${offset}, 4)) as integer) end`
+  // Search forward from the preferred sample, wrapping at midnight. The
+  // ordering is unique, so all three min_by calls select the same block.
+  const sample =
+    checkBlock === undefined
+      ? 'null'
+      : `case when number >= ${checkBlock} then number else number + ${input.lastBlock - input.firstBlock + 1} end`
   return `
 with day_blocks as (
   select number from unnest(sequence(${input.firstBlock}, ${input.lastBlock})) as s(number)
@@ -94,9 +94,13 @@ t as (
   group by 1
 ),
 tr as (
-  select block_number, count(*) as trace_rows,
+  select block_number,
     count_if(cardinality(trace_address) = 0) as roots,
-    sum(sub_traces) as children
+    sum(if(cardinality(trace_address) = 0, tx_index, 0)) as root_indices,
+    count(*) = count(tx_index) and count(*) = count(sub_traces)
+      and count(*) = count(trace_address)
+      and count_if(cardinality(trace_address) > 0) = sum(sub_traces)
+      and sum(if(cardinality(trace_address) > 0, tx_index, 0)) = sum(tx_index * sub_traces) as children_ok
   from ethereum.traces
   where block_date = ${date} and block_number ${blocks}
   group by 1
@@ -121,17 +125,25 @@ lengths as (
     ${length(93)} as mod_len
   from calls
 ),
-curve_calls as (
-  select block_number, tx_hash
+moduli as (
+  select block_number, tx_hash, n,
+    case when mod_len > 0 then lower(ltrim(rpad(
+      to_hex(bytearray_substring(input, 97 + base_len + exp_len, mod_len)),
+      2 * mod_len, '0'
+    ), '0')) end as modulus
   from lengths
-  where n <> 5
-    or mod_len >= ${RSA_MIN_MODULUS_BYTES}
-    or (mod_len between 1 and 64 and lower(ltrim(to_hex(bytearray_substring(input, cast(97 + base_len + exp_len as integer), cast(mod_len as integer))), '0')) in (
+),
+curve_calls as (
+  select distinct block_number, tx_hash
+  from moduli
+  where n <> 5 or (length(modulus) + 1) / 2 >= ${RSA_MIN_MODULUS_BYTES}
+    or modulus in (
       ${moduli}
-    ))
+    )
 ),
 cv as (
-  select block_number, count(distinct tx_hash) as curve_txs
+  select block_number, count(*) as curve_txs, count(tx_hash) = count(*) as hashes_ok,
+    ${checkBlock === undefined ? 'cast(null as array(varbinary))' : 'array_agg(tx_hash)'} as hashes
   from curve_calls
   group by 1
 ),
@@ -140,9 +152,12 @@ per_block as (
     coalesce(b.headers, 0) = 1 as header,
     coalesce(t.txs, 0) as txs,
     coalesce(cv.curve_txs, 0) as curve_txs,
+    coalesce(cv.hashes, array[]) as hashes,
     coalesce(t.gas, 0) = b.gas_used as gas_ok,
-    coalesce(tr.roots, 0) = coalesce(t.txs, 0) as roots_ok,
-    coalesce(tr.trace_rows, 0) = coalesce(tr.roots, 0) + coalesce(tr.children, 0) as children_ok
+    -- The root indices run from 0 to txs - 1.
+    coalesce(tr.roots, 0) = coalesce(t.txs, 0)
+      and coalesce(tr.root_indices, 0) = coalesce(t.txs * (t.txs - 1) / 2, 0) as roots_ok,
+    coalesce(tr.children_ok, true) and coalesce(cv.hashes_ok, true) as children_ok
   from day_blocks d
   left join b on b.number = d.number
   left join t on t.block_number = d.number
@@ -150,7 +165,8 @@ per_block as (
   left join cv on cv.block_number = d.number
 ),
 checked as (
-  select *, coalesce(header and gas_ok and roots_ok and children_ok, false) as complete
+  select *, coalesce(header and gas_ok and roots_ok and children_ok, false) as complete,
+    ${sample} as sample_order
   from per_block
 )
 select
@@ -161,8 +177,9 @@ select
   slice(array_agg(number order by number) filter (where not complete), 1, ${MAX_NODE_BLOCKS + 1}) as missing_blocks,
   cast(coalesce(sum(txs) filter (where complete), 0) as integer) as transactions,
   cast(coalesce(sum(curve_txs) filter (where complete), 0) as integer) as curve_verifying_transactions,
-  cast(max(txs) filter (where complete and number = ${checkBlock}) as integer) as check_block_transactions,
-  cast(max(curve_txs) filter (where complete and number = ${checkBlock}) as integer) as check_block_curve_verifying_transactions,
+  min_by(number, sample_order) filter (where complete) as check_block,
+  min_by(txs, sample_order) filter (where complete) as check_block_transactions,
+  transform(min_by(hashes, sample_order) filter (where complete), h -> concat('0x', lower(to_hex(h)))) as check_block_hashes,
   (
     select array_agg(distinct type)
     from ethereum.transactions
