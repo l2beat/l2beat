@@ -85,12 +85,8 @@ export function CropPlant({
   sentiment: CropSentiment
   delay: number
   width?: number
-  /**
-   * Off where the plant stands on scenery rather than in a table cell.
-   * `plain` where it stands in drawn ground: a mound whatever the rating,
-   * since the outline and dashed soils mark the rating only in a cell.
-   */
-  soil?: boolean | 'plain'
+  /** Off where the plant stands on scenery rather than in a table cell. */
+  soil?: boolean
   motion?: PlantMotion
   /** Leans the plant and shifts its sway by a fixed amount for this key. Off where the plant is a key to others. */
   jitterKey?: string
@@ -113,7 +109,7 @@ export function CropPlant({
         className="block overflow-visible"
         aria-hidden
       >
-        {soil && <Soil status={soil === 'plain' ? 'reviewed' : status} />}
+        {soil && <Soil status={status} />}
         <g transform={`rotate(${jitter.lean} 17 34)`}>
           <Plant delay={delay} motion={motion} jitter={jitter} />
         </g>
@@ -123,7 +119,7 @@ export function CropPlant({
 }
 
 /** Overshoots about 10% before settling. */
-export const EASE_OUT_BACK = 'cubic-bezier(.34,1.56,.64,1)'
+const EASE_OUT_BACK = 'cubic-bezier(.34,1.56,.64,1)'
 
 /** The stem grows, the leaves unfold, the bloom pops, then the plant idles. */
 function timings(delay: number, motion: PlantMotion, jitter: Jitter) {

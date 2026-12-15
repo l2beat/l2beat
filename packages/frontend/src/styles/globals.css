@@ -1148,7 +1148,7 @@ html:active-view-transition-type(pin) {
   }
 }
 
-/* Referenced from inline styles in CropPlant, CropsBed and the page backdrops.
+/* Referenced from inline styles in CropPlant and the page backdrops.
    The entrances end at rest and fill backwards, never both: a held end
    transform keeps Chrome's layer at the raster scale it caught mid-grow, so
    the art stays blurry. */
@@ -1175,25 +1175,11 @@ html:active-view-transition-type(pin) {
   }
 }
 
-/* Bloom and pop are one segment each: the overshoot comes from the caller's
+/* The bloom uses one segment: the overshoot comes from the caller's
    back-easing, because stacking an overshoot keyframe on top of one hitches. */
 @keyframes garden-bloom {
   from {
     transform: scale(0.4);
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes garden-pop {
-  from {
-    transform: scale(0.6);
     opacity: 0;
   }
   40% {
@@ -1583,11 +1569,6 @@ html:active-view-transition-type(pin) {
     }
   }
   @keyframes garden-bloom {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes garden-pop {
     from {
       opacity: 0;
     }

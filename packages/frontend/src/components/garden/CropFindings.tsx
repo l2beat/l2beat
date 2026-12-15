@@ -57,8 +57,8 @@ function CropSection({
     return null
   }
   return (
-    <>
-      <p className="mt-3 font-medium text-[12px] text-primary">{title}</p>
+    <div>
+      <p className="font-semibold text-paragraph-14 text-primary">{title}</p>
       <ul className="mt-1 flex flex-col gap-1">
         {license && (
           <CropBullet>
@@ -69,7 +69,7 @@ function CropSection({
           <CropBullet key={item}>{item}</CropBullet>
         ))}
       </ul>
-    </>
+    </div>
   )
 }
 
