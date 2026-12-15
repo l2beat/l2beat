@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xc4ef417639140ad5dbc19ab7517c224ba02db2a6
+
+# Diff at Mon, 14 Dec 2026 17:53:02 GMT:
+
+- id: 36a8cb8f
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1761551414
+- current timestamp: 1761551414
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1761551414 (main branch discovery), not current.
+
+```diff
+    contract OrderRegistry (eth:0x518c4A79a1102eEDc987005CA8cE6B87Ca14dDf8) [starkex/OrderRegistry] {
+    +++ description: Helper contract for registering limit orders from L1.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StrategyCompound (eth:0x5b000954F70B0410685193B0afd3074B744B5C97) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xc00e94Cb662C3520282E6f5717214004A7f26888"]
+    }
+```
+
+```diff
+    contract GpsFactRegistryAdapter (eth:0x6e3AbCE72A3CD5edc05E59283c733Fd4bF8B3baE) [starkex/GpsFactRegistryAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`3485280386001712778192330279103973322645241679001461923469191557000342180556`).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkExchange (eth:0x82123571C8a5e0910280C066bc634c4945FFcbC8) [starkex/StarkExchange] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x1253959053125117d3919517d054d4D15517d251","eth:0x13D491115497d493D3d517D25390d3D4949150d5","eth:0x159055531517d493D3D517d25390d3d4949150d5","eth:0x24b7383abA1037bABa1037B3103137BAB7323997","eth:0x2e436F6E646974696f6E20666F72207468652063","eth:0x2e7075626C6963496E70757420646F6573206e6F","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x494e53554646494349454E545f42414C414e4345","eth:0x616374696f6E2062617463682E496e76616c6964","eth:0x696F6E2E556E737570706F72746564206D6f6469","eth:0x6d736748617368206f7574206F662072616E6765"]
+    }
+```
+
+```diff
+    contract Compound Token (eth:0xc00e94Cb662C3520282E6f5717214004A7f26888) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Broker (eth:0xe7c753895d492f8D4B06a2A1B16c1aEF2A7d16E5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Committee (eth:0xF000A3B10e1920aDC6e7D829828e3357Fc5128A9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x4e91241bbf2c82ef3c3547d28417ce8abe4c941d
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

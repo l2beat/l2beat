@@ -187,7 +187,6 @@ export async function makeConfig(
       flags.isEnabled('privacy') &&
       (await getPrivacyConfig(ps, env, flags, chains)),
     backoffice: getBackofficeConfig(env, flags, isLocal),
-    newClientsEnabled: env.boolean('NEW_CLIENTS_ENABLED', false),
     rpcStepDownOnThrottle: getRpcStepDownOnThrottle(env),
     // Must be last
     flags: flags.getResolved(),

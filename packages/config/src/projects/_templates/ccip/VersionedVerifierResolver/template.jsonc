@@ -6,6 +6,10 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": [
+            "getAllInboundImplementations",
+            "getAllOutboundImplementations"
+          ],
           "description": "add, replace, or remove inbound verifier implementations for version tags and outbound verifier implementations for destination chains."
         },
         {

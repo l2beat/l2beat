@@ -1,3 +1,110 @@
+Generated with discovered.json: 0x02f846f3db96269f6d911479c562d92b8c15d8f0
+
+# Diff at Mon, 14 Dec 2026 17:53:25 GMT:
+
+- id: 05a4bad4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1768984927
+- current timestamp: 1768984927
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768984927 (main branch discovery), not current.
+
+```diff
+    contract ChallengeManager (arb1:0x0E40E41E6095A4f0607144a52d31C2F11a3FF1a1) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Inbox (arb1:0x4FeBaEF286Ca477402dafCEeB17C64de481aFB42) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract BlobstreamMultisig (arb1:0x738a9b55304f9fcF776B3BA285e50c0f9eF77997) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Conduit Multisig 2 (arb1:0x79C2abE3eBA9dc119318FdAaA48118e1CDB53F56) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SequencerInbox (arb1:0x8AeDdE55Cb361e73a0B0c0cF2A5bB35E97a20456) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract WinrFastconfirmerMultisig (arb1:0x8E4d378F7FB7CA940d88682B6f057b81D0495Cf4) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ArbitrumBlobstream (arb1:0xA83ca7775Bc2889825BcDeDfFa5b758cf69e8794) [succinct/SP1Blobstream] {
+    +++ description: The Blobstream DA bridge. This contract is used to bridge data commitments between Celestia and the destination chain. It specifies relayers that commit block ranges, but due to the lack of emitted events, there may be more relayers than are presented here.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract Outbox (arb1:0xBA99217992620b76aae0D574c70bD313B30D3D1d) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract UpgradeExecutor (arb1:0xc5d17f6e0025a23c0AAFf7832Cc531B3034602DA) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract RollupEventInbox (arb1:0xe966442c0E8F28C48eF4F02BfF7a29876Dcd30CC) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Bridge (arb1:0xF3f01622Ac969156760c32190995F9dC5b3eb7FA) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0x32da127500d3aad0cb62d90a35edd2bf10bc3adb
 
 # Diff at Fri, 16 Oct 2026 09:37:51 GMT:

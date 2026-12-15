@@ -334,4 +334,21 @@ export const TRUSTED_SETUPS = {
       'Circuit-specific trusted setup for the 15 Groth16 Hinkal circuits over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Each proving key holds a single phase 2 contribution, made without a public ceremony, so whoever made it could forge proofs.',
     longDescription: readMarkdown('common/trustedSetups/Hinkal.md'),
   },
+  LighterFilecoinKZG: {
+    id: 'LighterFilecoinKZG',
+    name: 'Lighter KZG setup over BLS12-381',
+    risk: 'red',
+    participantCount: 20,
+    phases: {
+      phase1: {
+        count: 20,
+        unit: 'participants',
+        description:
+          "19 participants of Filecoin's phase 1 powers of tau, followed by one contribution by Lighter.",
+      },
+    },
+    shortDescription:
+      "Universal KZG setup for Lighter's Plonk wrapper over BLS12-381. It extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter in December 2026, without a public call to participate. The setup is secure if at least one of these 20 participants discarded their secret.",
+    longDescription: readMarkdown('common/trustedSetups/LighterFilecoinKZG.md'),
+  },
 } as const satisfies Record<string, TrustedSetup>

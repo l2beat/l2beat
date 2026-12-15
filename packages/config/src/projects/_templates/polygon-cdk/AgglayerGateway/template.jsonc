@@ -5,6 +5,9 @@
   // routes pessimistic-proof verification and holds the verifier keys (routes,
   // default aggchain vkeys) that define valid state transitions for aggchains.
   "critical": true,
+  "dependencies": {
+    "allRoutes": false
+  },
   "fields": {
     "getAggchainMultisigHash": {
       "severity": "MEDIUM"
@@ -61,6 +64,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["routes"],
           "description": "freeze routes from proof selector to verifier / pessimisticVkey for pessimistic proofs."
         }
       ]

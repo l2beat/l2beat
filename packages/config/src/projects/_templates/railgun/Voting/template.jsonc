@@ -4,6 +4,7 @@
   "critical": true,
   "description": "Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.",
   "category": "gov",
+  "canActIndependently": true,
   "ignoreMethods": ["getActions", "proposals", "proposalsLength"],
   "fields": {
     "proposalCount": {

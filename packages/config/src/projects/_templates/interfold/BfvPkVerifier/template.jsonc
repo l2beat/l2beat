@@ -3,6 +3,10 @@
   "displayName": "BfvPkVerifier",
   "category": "core",
   "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "circuitVerifier": "fixed"
+  },
   "fields": {
     "circuitVerifier": {
       "description": "Generated onchain verifier for the BFV distributed-key-generation proof.",

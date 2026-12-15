@@ -1,3 +1,70 @@
+Generated with discovered.json: 0xe88cf1f5e9f111d51df1d1961df9c399eca42925
+
+# Diff at Mon, 14 Dec 2026 17:52:48 GMT:
+
+- id: 15719c59
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1699774871
+- current timestamp: 1699774871
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1699774871 (main branch discovery), not current.
+
+```diff
+    contract LoopringIOExchangeOwner (eth:0x2CFd271e9b4d0344Fd2Aa0cb1ffd4f6b85c0B215) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x9C8f884B15a1fcd5B4bcEb8647DC2D15165906c7"]
+    }
+```
+
+```diff
+    contract LoopringV3 (eth:0x5F412bf72ceE6ceB3e9f8b0F966429b59255a9B7) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x53C8395465A84955c95159814461466053DedEDE"]
+    }
+```
+
+```diff
+    contract BlockVerifier (eth:0x707B12e8921b442D4015eb03c86E66F3b8042Dd2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FeeVault (eth:0x7B0d44D5b2eF3A8B168FAfdcc321FAb0D9d5d08C) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ExchangeV3 (eth:0x9C8f884B15a1fcd5B4bcEb8647DC2D15165906c7) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x00e6E9b711E53149D49D43d0EC16Bf18a1EDC569","eth:0x1fCA54B4Bd42Db7afd1b23Bc8A823Afc11701533","eth:0x5e7858588C52E42c08a933d5C85A8e9c9A040B9e","eth:0x8c43b69036C1B21378DfC5660d6B8785B2bfF58A","eth:0xf614aeCEf0209Fb1A2751c6A5cddE4BD7853F396"]
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0xF13e21653AEB763595D5E4baA1dC115689Da49b9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x16d6bb695ca17ae6cc56a96a0c778a45de474586
 
 # Diff at Wed, 05 Nov 2025 12:46:36 GMT:

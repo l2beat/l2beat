@@ -3,6 +3,13 @@
   "displayName": "PermissionedDisputeGame",
   "critical": true,
   "description": "Same as FaultDisputeGame, but only two permissioned addresses are designated as proposer and challenger.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "In-flight dispute game clones resolve on their own once new games use the replacement implementation."
+  },
+  "dependencies": {
+    "vm": "fixed"
+  },
   "ignoreMethods": [
     "getNumToResolve",
     "resolutionCheckpoints",

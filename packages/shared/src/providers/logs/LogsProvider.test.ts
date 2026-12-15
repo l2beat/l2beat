@@ -1,12 +1,12 @@
 import type { Log } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type { RpcClient } from '../../clients'
+import type { IRpcClient } from '../../clients2'
 import { LogsProvider } from './LogsProvider'
 
 describe(LogsProvider.name, () => {
   describe(LogsProvider.prototype.getLogs.name, () => {
     it('returns log', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getLogs: async () => [log(1)],
       })
       const provider = new LogsProvider('chain', [rpc])
@@ -18,13 +18,13 @@ describe(LogsProvider.name, () => {
     })
 
     it('calls other client when there are errors', async () => {
-      const rpc_one = mockObject<RpcClient>({
+      const rpc_one = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),
       })
-      const rpc_two = mockObject<RpcClient>({
+      const rpc_two = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),
       })
-      const rpc_three = mockObject<RpcClient>({
+      const rpc_three = mockObject<IRpcClient>({
         getLogs: async () => [log(1)],
       })
 
@@ -55,13 +55,13 @@ describe(LogsProvider.name, () => {
     })
 
     it('throws when ran out of fallbacks', async () => {
-      const rpc_one = mockObject<RpcClient>({
+      const rpc_one = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),
       })
-      const rpc_two = mockObject<RpcClient>({
+      const rpc_two = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),
       })
-      const rpc_three = mockObject<RpcClient>({
+      const rpc_three = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error('ERROR')),
       })
 

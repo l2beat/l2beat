@@ -1072,3 +1072,31 @@ Example configuration:
   }
 }
 ```
+
+## Contract mutability
+
+Discovery can classify whether each contract in a project cluster is `upgradeable`, `replaceable`, `immutable`, or `unknown` via `computeProjectMutability`. Verdicts are computed on disk from published `discovered.json` permissions (`receivedPermissions` and `directlyReceivedPermissions`) and template/project configs, leaving `permissionsConfigHash` and published `permissions` untouched.
+
+### Discovery scan values
+
+- **`$bytecodeAddresses`** (Ethereum only): lower-bound list of embedded 20-byte addresses extracted from `PUSH20` and non-zero-top-4-byte `PUSH32` immediates (so addresses with 4+ leading zero bytes are not guaranteed to appear). Always emitted (including `[]`) on scanned Ethereum contracts so an absent key on Ethereum fails closed as unscanned bytecode. Excluded from `reachable.ts` so it never alters public project pages.
+- **`$stateless`** (Ethereum non-proxy contracts only): `true` when bytecode has `RETURN`, no storage/external-code/call/create/selfdestruct opcodes, and every `STATICCALL` statically targets an Ethereum precompile (`0x01..0x11`, `0x100`).
+- **`$adminProvenance`** (EIP-1967 proxies): records the detector's own result (`"slot"`, `"ownerFallback"`, or `"zero"`), independent of any template override of `$admin`.
+- **`$safeGuard`** (Gnosis Safes): address stored in the Safe guard slot (`keccak256("guard_manager.guard.address")`).
+
+### Config keys
+
+- **`fields.<actor>.permissions[].mutates`** (`string[]`): Lists the dependency field names on this contract that the permission can overwrite (e.g., `"mutates": ["verifier"]`). Edges always mean **this contract calls or depends on the target address**. Fields that list allowed callers (checked only against `msg.sender`) point the opposite direction and must NOT use `mutates` (mark them `false` in `dependencies` instead).
+- **`dependencies`** (`Record<string, "fixed" | "$self" | false>`): Classifies address-bearing fields on a contract:
+  - `"fixed"`: Hardcoded or immutable dependency that cannot be swapped without upgrading or replacing the caller.
+  - `"$self"`: Field that only the contract itself can mutate (for example via an `onlySelf` governance hook).
+  - `false`: Address field that is not a runtime code dependency (excluded from mutability edges and errored-field coverage checks).
+- **`retirement`** (`{ kind: "user", reason: string } | { kind: "protocol", standalone?: boolean, reason?: string }`): States whether retiring the contract without upgrading its code is a protocol-only operation (`"protocol"`) or requires users to move funds/state (`"user"`, requiring a `reason`). Set `"standalone": true` with `"kind": "protocol"` when a contract has no upstream callers to replace it but can still retire its vulnerable primitive in place or sweep funds without user migration. Verified non-proxy contracts with `$stateless: true` default to `"protocol"`.
+- **`nonBlockingSafeGuardFor`** (`string`): Placed on a Gnosis Safe guard template to name the field storing the Safe address it is bound to (for example `"safe"` on `LivenessGuard`) when the guard only logs and cannot block transactions for that Safe.
+
+### Verdict rules
+
+1. **Authority derivation (`deriveContractAuthority`):** Reuses published `receivedPermissions` (`ultimatePermission`) and `directlyReceivedPermissions` (for `act`-typed `mutates`) paired with a liveness fixpoint (non-burn, non-alias EOAs, explicit `canActIndependently: true`, and multisigs meeting threshold with non-blocking `$safeGuard`). A permission is `active` if at least one final receiver is live with no conditional hop or unverified Safe guard on its `via` path, `none` when the contract has verified source and no non-burn or unresolved holder can execute (including verified non-proxy contracts with zero upgrade holders), and `unverified` otherwise (including any unverified contract, unverified proxy admin provenance, colliding role declaration, or undiscovered holder).
+2. **Pass 1 (`immutable`):** Walks `fixed` edges from verified `user`-retirement roots with `generalUpgrade = none` through `generalUpgrade = none` contracts.
+3. **Pass 2 (`upgradeable` / `replaceable`):** Least fixpoint seeded by `generalUpgrade = active` contracts. A verified contract enters `replaceable` if it is not blocked by Pass 1, has `retirement.kind = "protocol"`, has complete field and Ethereum bytecode-scan coverage, has at least one cut or replaceable caller edge (or `standalone: true` with fresh authority), and every incoming edge is either cut or from a replaceable contract.
+4. **Anything unproven resolves to `unknown`** with human-readable reasons.

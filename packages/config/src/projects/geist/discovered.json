@@ -55,6 +55,7 @@
         "$immutable": false,
         "$implementation": "base:0xfb1bffC9d739B8D520DaF37dF666da4C687191EA",
         "$members": ["base:0x97B942C591C484bBdDBb1cd04560924cf8a8fe3f"],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xd0eb18824ecef73bac44989c9936e9bfbed0697c1dcf162b6e06ad7fd44b9103",
         "getChainId": 8453,
@@ -85,6 +86,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xE1BdE28796da69719cDe9dd89EC6CCe1fB05f30E",
         "$pastUpgrades": [
           [
@@ -142,6 +144,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x64900a111471E095C4487FD302fb5932A2A162e5",
         "$pastUpgrades": [
           [
@@ -404,6 +407,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x5d73CB45EaBADAfa509df41723b40fb4840462c2",
         "$pastUpgrades": [
           [
@@ -462,6 +466,7 @@
           "base:0xd1447Dd15D9e24ddFF99f0fE3C88Bf64d23D1670",
           "base:0xeD9919D57162D518014C391a687AA8fb9DB55654"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 5,
         "domainSeparator": "0xfe2b5ffd0f201b89aa6e13b5aa1f580f9bb3ce92c06840de986217abbe3cdd9d",
         "getChainId": 8453,
@@ -492,6 +497,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x295c6E92500904910F915bFb2c19d2B632619a3D",
         "$pastUpgrades": [
           [
@@ -561,6 +567,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x88093da077351485f7C456F30549A0136C985bbF",
         "$pastUpgrades": [
           [
@@ -624,6 +631,7 @@
       "sinceBlock": 21464498,
       "values": {
         "$admin": "base:0xaDD83738fd8a1cdCccab49e761F36ED1C93805FD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x56C2e7691441fDcDfA15BcCfe5a1Aec9d031e656",
         "$pastUpgrades": [
           [

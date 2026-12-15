@@ -1,21 +1,104 @@
-import type {
-  EthereumStakingDailyRecord,
-  LiquidStakingSnapshotRecord,
-} from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
-import { median } from '~/utils/math'
-import type {
-  LiquidStakingCostOfExitPoint,
-  LiquidStakingYieldPoint,
-} from './getLiquidStakingCharts'
-import {
-  isComplete,
-  type TvlBreakdown,
-  toBreakdown,
-} from './liquidStakingTvlBreakdown'
+import { UnixTime } from '../types/UnixTime.js'
+import { median } from './median.js'
+
+/**
+ * The liquid staking charts, computed from what the indexers store. It lives
+ * here so the website and the public API show the same values.
+ */
+
+/** A liquid staking indexer snapshot, as the database stores it. */
+export interface LiquidStakingSnapshotLike {
+  projectId: string
+  timestamp: UnixTime
+  /** ETH per token, with 18 decimals. */
+  exchangeRate: bigint
+  lastRequestId: number | null
+  lastFinalizedRequestId: number | null
+  retiredLastRequestId: number | null
+  retiredLastFinalizedRequestId: number | null
+  instantExitEth: bigint | null
+  instantExitFeeBps: number | null
+  lockTime: number | null
+  marketExitEth: bigint | null
+  marketExitValueEth: bigint | null
+}
+
+/** A day of the whole network's stake, as the database stores it, in wei. */
+export interface EthereumStakingDayLike {
+  timestamp: UnixTime
+  totalBalance: bigint
+  activeBalance: bigint
+  pendingDeposits: bigint | null
+  withdrawals: bigint
+  deposits: bigint
+  builderPayments: bigint
+  priorityFees: bigint
+  directTransfers: bigint
+}
+
+export interface LiquidStakingChartPoint {
+  timestamp: number
+  /** By project id, null on days without data. */
+  projects: Record<string, number | null>
+}
+
+export interface LiquidStakingCostOfExitPoint extends LiquidStakingChartPoint {
+  /** Projects whose value counts requests still queued, at an estimated wait. */
+  estimated: string[]
+}
+
+export interface LiquidStakingYieldPoint extends LiquidStakingChartPoint {
+  /** Annualised return of all Ethereum validators, before protocol fees. */
+  network: number | null
+  /** ETH staked network-wide. */
+  ethStaked: number | null
+  /** The same, at that day's ETH price. */
+  ethStakedUsd: number | null
+}
 
 /** Yields and the network line are measured over this many days. */
-export const YIELD_WINDOW_DAYS = 30
+const LIQUID_STAKING_YIELD_WINDOW_DAYS = 30
+
+/**
+ * The exit the cost is measured for. A protocol's instant exit counts only
+ * when it can pay this out, and the market quotes sell 1 token.
+ */
+const LIQUID_STAKING_REFERENCE_EXIT_ETH = 1
+/** Requests still queued are estimated at the finalization pace of this many days. */
+const PACE_WINDOW_DAYS = 7
+
+/**
+ * The indexers start at 2024-01-01, so this is the first day with a full
+ * window behind it.
+ */
+export const LIQUID_STAKING_FIRST_DAY = UnixTime(
+  UnixTime.fromDate(new Date('2024-01-01T00:00:00Z')) +
+    LIQUID_STAKING_YIELD_WINDOW_DAYS * UnixTime.DAY,
+)
+
+/**
+ * A chart's days for a range, its last one, and how far back the first
+ * day's values look: a yield window. A yield is as of a midnight, so the day
+ * that has started has one; a cost of exit or a stake needs the day to end.
+ */
+export function getLiquidStakingChartDays(
+  range: [number | null, number],
+  lastDay: 'started' | 'ended',
+): { days: UnixTime[]; from: UnixTime; to: UnixTime; lookback: UnixTime } {
+  const to = getLastChartDay(range[1], lastDay)
+  const from = UnixTime(
+    Math.max(range[0] ?? LIQUID_STAKING_FIRST_DAY, LIQUID_STAKING_FIRST_DAY),
+  )
+  const lookback = UnixTime(
+    from - LIQUID_STAKING_YIELD_WINDOW_DAYS * UnixTime.DAY,
+  )
+  const days: UnixTime[] = []
+  for (let day = UnixTime.toEndOf(from, 'day'); day <= to; ) {
+    days.push(day)
+    day = UnixTime(day + UnixTime.DAY)
+  }
+  return { days, from, to, lookback }
+}
 
 /**
  * The last day a chart shows, for a range that ends at `end`. A yield is as
@@ -30,52 +113,71 @@ export function getLastChartDay(
   const started = UnixTime.toStartOf(UnixTime(end), 'day')
   return lastDay === 'started' ? started : UnixTime(started - UnixTime.DAY)
 }
+
+/** A chart's days, and the window its inputs are read in. */
+export interface LiquidStakingChartReads {
+  days: UnixTime[]
+  /** The first day. */
+  from: UnixTime
+  /** The last day. */
+  to: UnixTime
+  readFrom: UnixTime
+  readTo: UnixTime
+}
+
 /**
- * The exit the cost is measured for. A protocol's instant exit counts only
- * when it can pay this out, and the market quotes sell 1 token.
+ * The yield chart for a range: the snapshots that start a day and the
+ * network's stake, from a yield window before the first day to the last.
  */
-export const REFERENCE_EXIT_ETH = 1
-/** Requests still queued are estimated at the finalization pace of this many days. */
-const PACE_WINDOW_DAYS = 7
+export function getLiquidStakingYieldChartReads(
+  range: [number | null, number],
+): LiquidStakingChartReads {
+  const { days, from, to, lookback } = getLiquidStakingChartDays(
+    range,
+    'started',
+  )
+  return { days, from, to, readFrom: lookback, readTo: to }
+}
 
-export interface YieldChartInputs {
+/**
+ * The cost of exit chart for a range: every snapshot from a yield window
+ * before the first day up to now, so requests made by the chart's end find
+ * when they were finalized, even when that came after the end, and the
+ * estimate for requests still queued starts from the latest counters.
+ */
+export function getLiquidStakingCostOfExitChartReads(
+  range: [number | null, number],
+  now: number = UnixTime.now(),
+): LiquidStakingChartReads {
+  const { days, from, to, lookback } = getLiquidStakingChartDays(range, 'ended')
+  return { days, from, to, readFrom: lookback, readTo: UnixTime(now) }
+}
+
+export interface LiquidStakingYieldChartInputs {
   /** The chart's days, oldest first. */
   days: UnixTime[]
   projectIds: string[]
-  /** The snapshots that start a day, from YIELD_WINDOW_DAYS before the first. */
-  snapshots: LiquidStakingSnapshotRecord[]
-  /** Daily, oldest first, from YIELD_WINDOW_DAYS before the first day. */
-  network: EthereumStakingDailyRecord[]
+  /** The snapshots that start a day, in getLiquidStakingYieldChartReads's window. */
+  snapshots: LiquidStakingSnapshotLike[]
+  /** Daily, oldest first, in the same window. */
+  network: EthereumStakingDayLike[]
   /** USD per ETH, by timestamp. */
   ethPrices: Map<number, number>
 }
 
-export interface TvlChartInputs {
-  /** The chart's days, oldest first. */
-  days: UnixTime[]
-  /** By project id, its TVL in ETH on each day. */
-  tvlByProject: Map<string, (number | null)[]>
-  /** Daily, oldest first. */
-  network: EthereumStakingDailyRecord[]
-  /** ETH's supply, by day. */
-  ethSupplies: Map<number, number>
-  /** USD per ETH, by timestamp. */
-  ethPrices: Map<number, number>
-}
-
-export interface CostOfExitChartInputs {
+export interface LiquidStakingCostOfExitChartInputs {
   /** The chart's days, oldest first. */
   days: UnixTime[]
   projectIds: string[]
-  /** Hourly, oldest first, from YIELD_WINDOW_DAYS before the first day to now. */
-  snapshots: LiquidStakingSnapshotRecord[]
+  /** Hourly, oldest first, in getLiquidStakingCostOfExitChartReads's window. */
+  snapshots: LiquidStakingSnapshotLike[]
 }
 
 const DAY = UnixTime.DAY
-const YEAR_OVER_WINDOW = 365 / YIELD_WINDOW_DAYS
+const YEAR_OVER_WINDOW = 365 / LIQUID_STAKING_YIELD_WINDOW_DAYS
 
-export function computeYieldChart(
-  inputs: YieldChartInputs,
+export function computeLiquidStakingYieldChart(
+  inputs: LiquidStakingYieldChartInputs,
 ): LiquidStakingYieldPoint[] {
   const rates = new Map(
     inputs.projectIds.map((id) => [
@@ -106,34 +208,8 @@ export function computeYieldChart(
   })
 }
 
-export function computeTvlChart(inputs: TvlChartInputs): TvlBreakdown[] {
-  const network = new NetworkSeries(inputs.network)
-  return inputs.days.map((day, i) =>
-    toBreakdown({
-      timestamp: day,
-      projects: Object.fromEntries(
-        [...inputs.tvlByProject].map(([id, tvl]) => [id, tvl[i] ?? null]),
-      ),
-      staked: network.ethStakedAt(day),
-      supply: inputs.ethSupplies.get(day) ?? null,
-      ethPrice: inputs.ethPrices.get(day) ?? null,
-    }),
-  )
-}
-
-/**
- * Drops leading days until the first complete one, so MAX never leads with
- * days missing Others (ether.fi's TVS starts on 2024-02-07, at its first
- * CoinGecko price). Keeps all days when none is complete, so the protocols
- * that have data still show.
- */
-export function trimLeadingIncomplete(days: TvlBreakdown[]): TvlBreakdown[] {
-  const firstComplete = days.findIndex(isComplete)
-  return firstComplete > 0 ? days.slice(firstComplete) : days
-}
-
-export function computeCostOfExitChart(
-  inputs: CostOfExitChartInputs,
+export function computeLiquidStakingCostOfExitChart(
+  inputs: LiquidStakingCostOfExitChartInputs,
 ): LiquidStakingCostOfExitPoint[] {
   const byProject = new Map(
     inputs.projectIds.map((id) => [
@@ -160,7 +236,7 @@ export function computeCostOfExitChart(
 class ExchangeRates {
   private readonly byTimestamp: Map<number, bigint>
 
-  constructor(snapshots: LiquidStakingSnapshotRecord[]) {
+  constructor(snapshots: LiquidStakingSnapshotLike[]) {
     this.byTimestamp = new Map(
       snapshots.map((s) => [s.timestamp, s.exchangeRate]),
     )
@@ -169,7 +245,7 @@ class ExchangeRates {
   /** Annualised change of the exchange rate over the window, not compounded. */
   yieldAt(day: number): number | null {
     const now = this.at(day)
-    const before = this.at(day - YIELD_WINDOW_DAYS * DAY)
+    const before = this.at(day - LIQUID_STAKING_YIELD_WINDOW_DAYS * DAY)
     if (now === undefined || before === undefined) return null
     return (now / before - 1) * YEAR_OVER_WINDOW
   }
@@ -178,7 +254,7 @@ class ExchangeRates {
   at(timestamp: number): number | undefined {
     const rate = this.byTimestamp.get(timestamp)
     // A zero rate is a bad read, and would divide the yield by zero.
-    return rate !== undefined && rate > 0n ? toEth(rate) : undefined
+    return rate !== undefined && rate > 0n ? weiToEth(rate) : undefined
   }
 }
 
@@ -202,14 +278,14 @@ interface QueueDay {
 class ExitCostSeries {
   private readonly rates: ExchangeRates
   /** Day start → that day's hourly snapshots. */
-  private readonly hoursByDay: Map<number, LiquidStakingSnapshotRecord[]>
+  private readonly hoursByDay: Map<number, LiquidStakingSnapshotLike[]>
   /** Per queue: request day → the request-weighted wait of its requests. */
   private readonly queueWaits: Map<number, QueueDay>[]
   private readonly locks: LockSchedule
   /** The last snapshot's time. */
   private readonly now: number
 
-  constructor(snapshots: LiquidStakingSnapshotRecord[]) {
+  constructor(snapshots: LiquidStakingSnapshotLike[]) {
     this.rates = new ExchangeRates(snapshots)
     this.hoursByDay = new Map()
     for (const snapshot of snapshots) {
@@ -221,9 +297,9 @@ class ExitCostSeries {
     this.locks = new LockSchedule(snapshots)
     this.now = snapshots.at(-1)?.timestamp ?? 0
     this.queueWaits = [
-      getQueueWaits(snapshots),
+      getLiquidStakingQueueWaits(snapshots),
       // A queue the protocol replaced pays its requests apart from the new one's.
-      getQueueWaits(
+      getLiquidStakingQueueWaits(
         snapshots.map((s) => ({
           timestamp: s.timestamp,
           lastRequestId: s.retiredLastRequestId,
@@ -249,7 +325,7 @@ class ExitCostSeries {
       : best
   }
 
-  /** A queued exit earns nothing while it waits, so it costs the wait. */
+  /** The model counts a queued exit's wait as days of staking yield forgone. */
   private queueAt(day: number): QueueDay {
     const queues = this.queueWaits
       .map((queue) => queue.get(day))
@@ -284,7 +360,8 @@ class ExitCostSeries {
    */
   private instantAt(day: number, annualYield: number | null): ExitCost | null {
     return this.routeAt(day, annualYield, (s) =>
-      s.instantExitEth !== null && toEth(s.instantExitEth) >= REFERENCE_EXIT_ETH
+      s.instantExitEth !== null &&
+      weiToEth(s.instantExitEth) >= LIQUID_STAKING_REFERENCE_EXIT_ETH
         ? (s.instantExitFeeBps ?? 0) / 10_000
         : null,
     )
@@ -295,7 +372,7 @@ class ExitCostSeries {
     return this.routeAt(day, annualYield, (s) =>
       // A sale that paid nothing wasn't filled.
       s.marketExitEth && s.marketExitValueEth
-        ? 1 - toEth(s.marketExitEth) / toEth(s.marketExitValueEth)
+        ? 1 - weiToEth(s.marketExitEth) / weiToEth(s.marketExitValueEth)
         : null,
     )
   }
@@ -307,7 +384,7 @@ class ExitCostSeries {
   private routeAt(
     day: number,
     annualYield: number | null,
-    hourCost: (snapshot: LiquidStakingSnapshotRecord) => number | null,
+    hourCost: (snapshot: LiquidStakingSnapshotLike) => number | null,
   ): ExitCost | null {
     const hours = this.hoursByDay.get(day) ?? []
     const costs = hours.map(hourCost).filter((cost) => cost !== null)
@@ -329,7 +406,7 @@ class LockSchedule {
   private readonly locks: { timestamp: number; lockTime: number }[]
 
   constructor(
-    snapshots: Pick<LiquidStakingSnapshotRecord, 'timestamp' | 'lockTime'>[],
+    snapshots: Pick<LiquidStakingSnapshotLike, 'timestamp' | 'lockTime'>[],
   ) {
     this.locks = snapshots.flatMap((s) =>
       s.lockTime === null
@@ -402,9 +479,9 @@ interface QueueWait {
  * grow, so one pass finds every completed portion's wait. Requests still
  * queued at the last snapshot get an estimated wait.
  */
-export function getQueueWaits(
+export function getLiquidStakingQueueWaits(
   snapshots: Pick<
-    LiquidStakingSnapshotRecord,
+    LiquidStakingSnapshotLike,
     'timestamp' | 'lastRequestId' | 'lastFinalizedRequestId'
   >[],
 ): QueueWait[] {
@@ -455,7 +532,7 @@ export function getQueueWaits(
  */
 function estimateQueuedWaits(
   snapshots: Pick<
-    LiquidStakingSnapshotRecord,
+    LiquidStakingSnapshotLike,
     'timestamp' | 'lastFinalizedRequestId'
   >[],
   queued: { timestamp: number; from: number; to: number }[],
@@ -548,15 +625,15 @@ function averageWaitByDay(
 }
 
 class NetworkSeries {
-  private readonly byTimestamp: Map<number, EthereumStakingDailyRecord>
+  private readonly byTimestamp: Map<number, EthereumStakingDayLike>
 
-  constructor(days: EthereumStakingDailyRecord[]) {
+  constructor(days: EthereumStakingDayLike[]) {
     this.byTimestamp = new Map(days.map((d) => [d.timestamp, d]))
   }
 
   ethStakedAt(day: number): number | null {
     const record = this.byTimestamp.get(day)
-    return record ? toEth(record.activeBalance) : null
+    return record ? weiToEth(record.activeBalance) : null
   }
 
   /**
@@ -566,14 +643,16 @@ class NetworkSeries {
   yieldAt(day: number): number | null {
     let rewards = 0
     let stake = 0
-    for (let i = YIELD_WINDOW_DAYS; i > 0; i--) {
+    for (let i = LIQUID_STAKING_YIELD_WINDOW_DAYS; i > 0; i--) {
       const reward = this.rewardsOn(day - i * DAY)
       const record = this.byTimestamp.get(day - i * DAY)
       if (reward === undefined || record === undefined) return null
       rewards += reward
-      stake += toEth(record.activeBalance)
+      stake += weiToEth(record.activeBalance)
     }
-    return (rewards / (stake / YIELD_WINDOW_DAYS)) * YEAR_OVER_WINDOW
+    return (
+      (rewards / (stake / LIQUID_STAKING_YIELD_WINDOW_DAYS)) * YEAR_OVER_WINDOW
+    )
   }
 
   /**
@@ -586,17 +665,17 @@ class NetworkSeries {
     if (!start || !end) return undefined
     // A credited deposit sits in a balance or, from Electra, the pending
     // queue, so counting both keeps it out of the rewards.
-    const held = (r: EthereumStakingDailyRecord) =>
+    const held = (r: EthereumStakingDayLike) =>
       r.totalBalance + (r.pendingDeposits ?? 0n)
     const consensus =
       held(end) - held(start) + start.withdrawals - start.deposits
     const execution =
       start.builderPayments + start.priorityFees + start.directTransfers
-    return toEth(consensus + execution)
+    return weiToEth(consensus + execution)
   }
 }
 
 /** Wei, or an 18-decimal rate, as a number of ETH. */
-export function toEth(value: bigint): number {
+export function weiToEth(value: bigint): number {
   return Number(value / 10n ** 9n) / 1e9
 }

@@ -3,6 +3,9 @@
   "displayName": "FeeQuoter",
   "description": "Fee oracle and price registry for CCIP. Holds the per-destination-chain fee config (size and gas limits, gas overheads, flat per-byte gas rate, flat network fee, LINK fee multiplier percent, chain-family selector), the per-(destChain, token) flat transfer fee overrides, and the USD price tables for tokens and destination gas pushed by authorized callers through updatePrices(). Prices are not staleness-checked: quoting only requires that a price was set at least once. Exposes both the CCIP 2.0 quoting interface (quoteGasForExec, getTokenTransferFee, resolveLegacyArgs) and the legacy 1.6 one (getValidatedFee, processMessageArgs), so both ramp generations can use it.",
   "category": "core",
+  "dependencies": {
+    "getAllAuthorizedCallers": false
+  },
   "ignoreRelatives": ["owner", "getFeeTokens"],
   "ignoreMethods": ["getAllDestChainConfigs", "getAllTokenTransferFeeConfigs"],
   "types": {
