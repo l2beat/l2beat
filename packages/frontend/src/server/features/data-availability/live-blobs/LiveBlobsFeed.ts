@@ -4,11 +4,11 @@ import type {
   LivePostedRecord,
   LiveSlotRange,
 } from '@l2beat/database'
+import { runInBackground } from '@l2beat/database'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb, getLiveBlobsDb } from '~/server/database'
 import { getLogger } from '~/server/utils/logger'
-import { runInBackground } from '~/server/utils/requestContext'
 import {
   buildLiveBlobs,
   buildPastBlobs,

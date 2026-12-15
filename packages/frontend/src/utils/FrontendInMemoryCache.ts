@@ -1,7 +1,7 @@
+import { runInBackground } from '@l2beat/database'
 import { InMemoryCache } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getLogger } from '~/server/utils/logger'
-import { runInBackground } from '~/server/utils/requestContext'
 
 export function isFrontendCacheEnabled(): boolean {
   return (
