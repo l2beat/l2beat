@@ -38,4 +38,8 @@ describe(getCurveVerifyingDayQuery.name, () => {
     expect(sql).toInclude('and error is null')
     expect(sql).not.toInclude('success')
   })
+
+  it('counts calls only: a self-destruct names its beneficiary without calling it', () => {
+    expect(sql).toInclude("and type = 'call'")
+  })
 })

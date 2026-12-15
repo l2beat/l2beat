@@ -18,8 +18,9 @@ const PRECOMPILE_PREFIX = '0x'.padEnd(38, '0')
 /**
  * A block's transactions, one root frame each, and those that verified
  * elliptic-curve or RSA cryptography, by the rules of the Dune query, which
- * are research's (pq-census scan.ts and aggregate.ts): a frame below the root
- * that called a tracked precompile and has no error of its own.
+ * are research's (pq-census scan.ts and aggregate.ts) but for self-destructs:
+ * a frame below the root that called a tracked precompile and has no error of
+ * its own.
  */
 export function countCurveVerifyingBlock(
   transactions: RpcCallFrame[],
@@ -37,6 +38,8 @@ function verifies(frame: RpcCallFrame): boolean {
 }
 
 function verifiesItself(frame: RpcCallFrame): boolean {
+  // A SELFDESTRUCT frame names its beneficiary in `to` without calling it
+  if (frame.type === 'SELFDESTRUCT') return false
   if (frame.error || !frame.to?.startsWith(PRECOMPILE_PREFIX)) return false
   const precompile = Number.parseInt(frame.to.slice(38), 16)
   if (!TRACKED.has(precompile)) return false
