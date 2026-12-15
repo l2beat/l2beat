@@ -1,6 +1,7 @@
 import { hashJson } from '@l2beat/shared'
 import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
-import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
+import { toActivityBlock } from '../../providers/ActivityBlockProviders'
+import { withCoreFeatureRpcMetricsContext } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { BlockActivityIndexer } from './indexers/BlockActivityIndexer'
@@ -10,10 +11,9 @@ import { DayTargetIndexer } from './indexers/DayTargetIndexer'
 import { HourActivityIndexer } from './indexers/HourActivityIndexer'
 import { HourTargetIndexer } from './indexers/HourTargetIndexer'
 import { SlotTargetIndexer } from './indexers/SlotTargetIndexer'
-import type { ActivityIndexer } from './indexers/types'
-import { HeadFollower } from './live/HeadFollower'
+import type { ActivityBlockSource, ActivityIndexer } from './indexers/types'
+import { LiveActivity } from './live/LiveActivity'
 import { LiveActivityCleaner } from './live/LiveActivityCleaner'
-import { RpcBlockFetcher } from './live/RpcBlockFetcher'
 import { StoredBlockSource } from './live/StoredBlockSource'
 import { BlockTxsCountService } from './services/txs/BlockTxsCountService'
 import { DayTxsCountService } from './services/txs/DayTxsCountService'
@@ -37,7 +37,7 @@ export function initActivityModule({
   const indexerService = new IndexerService(database)
 
   const indexers: ActivityIndexer[] = []
-  const headFollowers: HeadFollower[] = []
+  const liveReaders: LiveActivity[] = []
 
   for (const project of config.activity.projects) {
     const onTick = async (target: UnixTime, blockTarget?: number) => {
@@ -72,31 +72,41 @@ export function initActivityModule({
               (client) => client.chain === project.chainName,
             )
           : undefined
-        const fetcher =
-          rpc &&
-          new RpcBlockFetcher(
-            rpc,
-            providers.uops.getUopsAnalyzer(project.chainName),
-            blockSource,
+        let hourlySource: ActivityBlockSource = blockSource
+        if (rpc) {
+          const uopsAnalyzer = providers.uops.getUopsAnalyzer(project.chainName)
+          const reader = new LiveActivity(
+            providers.chainHeads.get(rpc),
+            {
+              projectId: project.id,
+              batchSize: project.activityConfig.batchSize ?? 100,
+              configHash: hashJson(project.activityConfig.adjustCount ?? null),
+              counter: blockSource,
+              uopsAnalyzer,
+              db: database,
+            },
+            logger,
           )
-        const headFollower =
-          fetcher &&
-          instrumentCoreFeatureRpcMetricsRun(
-            new HeadFollower(
-              {
-                projectId: project.id,
-                batchSize: project.activityConfig.batchSize ?? 100,
-                configHash: hashJson(
-                  project.activityConfig.adjustCount ?? null,
+          liveReaders.push(reader)
+          hourlySource = new StoredBlockSource(
+            {
+              projectId: project.id,
+              db: database,
+              fallback: blockSource,
+              recount: (number) =>
+                withCoreFeatureRpcMetricsContext(
+                  'activity.live',
+                  { chain: rpc.chain, mode: 'verify' },
+                  async () => {
+                    const block = await rpc.getBlockWithTransactions(number)
+                    const counted = toActivityBlock(block, uopsAnalyzer)
+                    return { ...blockSource.adjust(counted), hash: block.hash }
+                  },
                 ),
-                fetcher,
-                db: database,
-              },
-              logger,
-            ),
-            'activity.live',
-            { chain: project.chainName, mode: 'head' },
+            },
+            logger,
           )
+        }
 
         const activityIndexer = new BlockActivityIndexer(
           {
@@ -104,17 +114,7 @@ export function initActivityModule({
             batchSize: project.activityConfig.batchSize ?? 100,
             minHeight: project.activityConfig.startBlock ?? 1,
             parents: [blockTargetIndexer],
-            blockSource: fetcher
-              ? new StoredBlockSource(
-                  {
-                    projectId: project.id,
-                    db: database,
-                    fallback: blockSource,
-                    hashes: fetcher,
-                  },
-                  logger,
-                )
-              : blockSource,
+            blockSource: hourlySource,
             indexerService,
             db: database,
           },
@@ -122,7 +122,6 @@ export function initActivityModule({
         )
 
         indexers.push(blockTargetIndexer, activityIndexer)
-        if (headFollower) headFollowers.push(headFollower)
         break
       }
 
@@ -224,16 +223,14 @@ export function initActivityModule({
 
   return {
     start: async () => {
-      await Promise.all(headFollowers.map((follower) => follower.initialize()))
+      await Promise.all(liveReaders.map((reader) => reader.prepare()))
+      await Promise.all(liveReaders.map((reader) => reader.start()))
       await Promise.all(
         indexers.map(async (indexer) => {
           await indexer.start()
         }),
       )
       cleaner.start()
-      for (const follower of headFollowers) {
-        follower.start()
-      }
     },
   }
 }

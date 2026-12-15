@@ -1,0 +1,274 @@
+import { randomUUID } from 'node:crypto'
+import type { Logger } from '@l2beat/backend-tools'
+import type { Database, LiveChainHeadRecord } from '@l2beat/database'
+import type { IRpcClient } from '@l2beat/shared'
+import { assert, type UnixTime } from '@l2beat/shared-pure'
+import { withCoreFeatureRpcMetricsContext } from '../../tools/coreFeatureRpcMetrics'
+import { RootIndexer } from '../../tools/uif/indexers/RootIndexer'
+import { Retries } from '../../tools/uif/Retries'
+import { ChainHead, type Header } from './ChainHead'
+
+export interface LiveBuffer {
+  retainedFrom(): UnixTime
+  checkpoint(): Promise<Header | undefined>
+  // Only a contiguous block store can help locate the fork point.
+  stored?(number: number): Promise<Header | undefined>
+  // Runs inside the short branch switch transaction. No RPC here.
+  rewind(height: number): Promise<void>
+}
+
+export function liveRetry() {
+  return Retries.exponentialBackOff({
+    initialTimeoutMs: 2000,
+    maxTimeoutMs: 60_000,
+    maxAttempts: Number.POSITIVE_INFINITY,
+  })
+}
+
+export class ChainTargetIndexer extends RootIndexer {
+  private readonly buffers: LiveBuffer[] = []
+  private head?: ChainHead
+  private idle = 0
+  private readonly recent = new Map<number, string>()
+
+  constructor(
+    readonly rpc: IRpcClient,
+    private readonly db: Database,
+    logger: Logger,
+  ) {
+    super(logger.tag({ chain: rpc.chain }), { tickRetryStrategy: liveRetry() })
+  }
+
+  register(buffer: LiveBuffer) {
+    this.buffers.push(buffer)
+  }
+
+  override initialize() {
+    // Bootstrap in a retriable tick. An unavailable RPC must not block startup.
+    this.requestTick()
+    return Promise.resolve(undefined)
+  }
+
+  async tick() {
+    const height = await withCoreFeatureRpcMetricsContext(
+      'chainHead',
+      { chain: this.rpc.chain, mode: 'head' },
+      () => this.poll(),
+    )
+    // Report the ancestor first, then recheck the new branch immediately.
+    const delay =
+      height < (this.head?.tip.number ?? 0)
+        ? 0
+        : 10_000 * Math.max(1, this.idle)
+    setTimeout(() => this.requestTick(), delay).unref()
+    return height
+  }
+
+  current(): ChainHead {
+    assert(this.head, 'Chain head unavailable')
+    return this.head
+  }
+
+  /** Serialize publication with branch switches, including across deployments.
+   * Advancing the same branch leaves an in-flight batch valid. */
+  async commit<T>(head: ChainHead, write: () => Promise<T>): Promise<T> {
+    return await this.db.transaction(async () => {
+      const current = await this.db.liveChainHead.find(this.rpc.chain, true)
+      assert(current?.revision === head.revision, 'Chain revision changed')
+      return await write()
+    })
+  }
+
+  async poll(): Promise<number> {
+    const { rpc, db } = this
+    const chain = rpc.chain
+    const previous = await db.liveChainHead.find(chain)
+    // The proxy can serve 'latest' before its log index covers that block.
+    const number = await rpc.getLatestBlockNumber()
+    const tip = await rpc.getBlock(number, false)
+    assert(tip.number === number, 'Invalid block number in response')
+    // If every reader would start fresh, fence old writes instead of
+    // proving a path back through an arbitrarily long outage.
+    const expired =
+      previous &&
+      previous.number < number &&
+      this.buffers.every((buffer) => previous.timestamp < buffer.retainedFrom())
+    const root = expired ? undefined : previous
+    const observed = new ChainHead(tip, rpc, root?.revision ?? randomUUID())
+
+    const anchors = await this.getAnchors(root)
+    const retained = (block: Header, buffers: LiveBuffer[]) =>
+      buffers.some((buffer) => block.timestamp >= buffer.retainedFrom())
+    const oldest = Math.min(
+      number,
+      ...anchors.map(({ anchor, buffers }) =>
+        retained(anchor, buffers) ? anchor.number : number,
+      ),
+    )
+    // A peer may have advanced the stored root beyond our last observation.
+    // Prove the link to the local tip before checking any stalled readers.
+    if (this.head) await observed.inheritAncestry(this.head, oldest)
+    const verified = new Map<LiveBuffer, number>()
+    const forks = new Set<Header>()
+    let behind = false
+    // getAnchors puts the persisted root first. Once it proves RPC lag,
+    // independent readers only need verification if they can still resume.
+    let needEvidence = root && root.number > number
+    for (const { anchor, buffers } of anchors) {
+      // An unrelated reader cannot establish which branch the root is on.
+      if (root && anchor !== root && needEvidence && !forks.has(root)) break
+      let compare = anchor
+      if (anchor.number > number) {
+        const at = await this.stored(buffers, number, 'evidence')
+        // With only log consumers there may be no contiguous block store.
+        // A shorter branch still has to contradict an observed hash.
+        const known =
+          at?.hash ??
+          (anchor.number === number + 1
+            ? anchor.parentHash
+            : this.recent.get(anchor.number) === anchor.hash
+              ? this.recent.get(number)
+              : undefined)
+        if (!known || known === tip.hash) {
+          // A lagging node for one project can still prove a different
+          // project's checkpoint is on an abandoned branch.
+          if (known === tip.hash) {
+            if (anchor === root) needEvidence = false
+            for (const buffer of buffers) {
+              if (tip.timestamp >= buffer.retainedFrom())
+                verified.set(buffer, number)
+            }
+          }
+          behind = true
+          continue
+        }
+        if (!at) {
+          forks.add(anchor)
+          continue
+        }
+        compare = at
+      }
+      if (
+        !needEvidence &&
+        anchor !== root &&
+        compare.number < number &&
+        !retained(compare, buffers)
+      )
+        continue
+      if (await observed.contains(compare)) {
+        for (const buffer of buffers) {
+          if (compare.timestamp >= buffer.retainedFrom())
+            verified.set(buffer, compare.number)
+        }
+        continue
+      }
+      const fork = await observed.findFork(compare, (n) =>
+        this.stored(buffers, n, 'retain'),
+      )
+      assert(fork, 'Inconsistent fork observation')
+      forks.add(anchor)
+      for (const buffer of buffers)
+        verified.set(buffer, fork.ancestor?.number ?? 0)
+    }
+
+    const forked = forks.size > 0
+    if (behind && !forked) {
+      assert(this.head, 'RPC behind stored checkpoint')
+      return this.head.tip.number
+    }
+
+    const switched = this.head && previous?.revision !== this.head.revision
+    if (forked) {
+      assert(
+        (await observed.hashAt(number)) === tip.hash,
+        'Unstable chain head',
+      )
+    }
+    // A lagging RPC can expose a re-enabled reader on another branch.
+    // Fence its writes without moving the root or trimming healthy readers.
+    const readerOnly = root && forked && !forks.has(root)
+    const accepted = readerOnly && root.number > number ? root : tip
+    const rewind = readerOnly
+      ? anchors
+          .filter(({ anchor }) => forks.has(anchor))
+          .flatMap(({ buffers }) => buffers)
+      : this.buffers
+    const revision = forked ? randomUUID() : observed.revision
+    if (previous?.hash !== tip.hash || forked) {
+      const record: LiveChainHeadRecord = {
+        chain,
+        revision,
+        number: accepted.number,
+        hash: accepted.hash,
+        parentHash: accepted.parentHash,
+        timestamp: accepted.timestamp,
+      }
+      await db.transaction(async () => {
+        const locked = await db.liveChainHead.find(chain, true)
+        assert(
+          locked?.revision === previous?.revision &&
+            locked?.hash === previous?.hash,
+          'Concurrent chain head change',
+        )
+        if (previous) await db.liveChainHead.update(record)
+        else await db.liveChainHead.insert(record)
+        if (forked) {
+          // A fork can replace the root while all readers are still on
+          // valid, different heights. Trim each to its own verified prefix.
+          for (const buffer of rewind)
+            await buffer.rewind(verified.get(buffer) ?? 0)
+        }
+      })
+    }
+    this.idle =
+      this.head?.tip.hash === tip.hash ? Math.min(this.idle + 1, 6) : 0
+    if (switched || forked || expired) this.recent.clear()
+    this.recent.set(accepted.number - 1, accepted.parentHash)
+    this.recent.set(accepted.number, accepted.hash)
+    for (const height of this.recent.keys()) {
+      if (height < accepted.number - 64) this.recent.delete(height)
+    }
+    this.head = forked ? new ChainHead(accepted, rpc, revision) : observed
+    // A different writer repaired the buffers while this process was asleep.
+    // Reset local scheduling only. The next update resumes from durable rows.
+    if (switched) return 0
+    if (!forked) return number
+    return Math.min(number, ...rewind.map((b) => verified.get(b) ?? 0))
+  }
+
+  /** The persisted head and sparse readers can share a contiguous history
+   * only with a reader that committed the same block. A re-enabled project
+   * may have followed a different branch while it was last running. */
+  private async getAnchors(previous: Header | undefined) {
+    const anchors = new Map<string, { anchor: Header; buffers: LiveBuffer[] }>()
+    if (previous) anchors.set(previous.hash, { anchor: previous, buffers: [] })
+    const checkpoints = await Promise.all(
+      this.buffers.map(async (buffer) => ({
+        buffer,
+        anchor: await buffer.checkpoint(),
+      })),
+    )
+    for (const { buffer, anchor } of checkpoints) {
+      if (!anchor) continue
+      const group = anchors.get(anchor.hash) ?? { anchor, buffers: [] }
+      group.buffers.push(buffer)
+      anchors.set(anchor.hash, group)
+    }
+    return [...anchors.values()]
+  }
+
+  private async stored(
+    buffers: LiveBuffer[],
+    number: number,
+    use: 'evidence' | 'retain',
+  ) {
+    for (const buffer of buffers) {
+      const block = await buffer.stored?.(number)
+      if (
+        block &&
+        (use === 'evidence' || block.timestamp >= buffer.retainedFrom())
+      )
+        return block
+    }
+  }
+}

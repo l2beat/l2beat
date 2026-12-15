@@ -1,4 +1,5 @@
 import type { Logger } from '@l2beat/backend-tools'
+import type { Database } from '@l2beat/database'
 import {
   BalanceProvider,
   BlockProvider,
@@ -18,6 +19,7 @@ import {
 } from '@l2beat/shared'
 import { assert } from '@l2beat/shared-pure'
 import type { Config } from '../config'
+import { ChainHeads } from '../modules/chain-head/ChainHeads'
 import { BlobPriceProvider } from '../modules/tracked-txs/modules/l2-costs/BlobPriceProvider'
 import { ActivityBlockProviders } from './ActivityBlockProviders'
 import { AztecBlockProviders } from './AztecBlockProviders'
@@ -29,6 +31,7 @@ import { SvmBlockProviders } from './SvmBlockProviders'
 import { UopsAnalyzers } from './UopsAnalyzers'
 
 export class Providers {
+  readonly chainHeads: ChainHeads
   block: BlockProviders
   activityBlock: ActivityBlockProviders
   logs: LogsProviders
@@ -56,8 +59,10 @@ export class Providers {
   constructor(
     readonly config: Config,
     readonly logger: Logger,
+    db: Database,
   ) {
     this.clients = initClients(config, logger)
+    this.chainHeads = new ChainHeads(db, logger)
     const ethereumRpcClient = this.clients.rpcClients.find(
       (c) => c.chain === 'ethereum',
     )
