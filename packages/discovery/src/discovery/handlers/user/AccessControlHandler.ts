@@ -89,12 +89,9 @@ export class AccessControlHandler implements Handler {
         typeof resolved === 'string',
         `Expected address reference to resolve to string, got ${typeof resolved}`,
       )
-      targetAddress = ChainSpecificAddress.check(resolved)
-        ? ChainSpecificAddress(resolved)
-        : ChainSpecificAddress.from(
-            ChainSpecificAddress.chain(address),
-            resolved,
-          )
+      targetAddress =
+        ChainSpecificAddress.tryParse(resolved) ??
+        ChainSpecificAddress.from(ChainSpecificAddress.chain(address), resolved)
       assert(
         ChainSpecificAddress.chain(targetAddress) ===
           ChainSpecificAddress.chain(address),

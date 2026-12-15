@@ -407,6 +407,15 @@ describe(AccessControlHandler.name, () => {
       value: [ChainSpecificAddress.fromLong('ethereum', upgrader).toString()],
       ignoreRelative: undefined,
     })
+
+    // Also accepts lowercase chain-prefixed target addresses
+    const lowercaseValue = await handler.execute(provider, contractAddress, {
+      ACCESS_ROUTER: {
+        field: 'ACCESS_ROUTER',
+        value: routerAddress.toString().toLowerCase(),
+      },
+    })
+    expect(lowercaseValue).toEqual(value)
   })
 
   it('rejects missing, malformed, and cross-chain target addresses', async () => {
