@@ -29,8 +29,12 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { formatTimestamp } from '~/utils/dates'
-import { optionToDays } from '~/utils/range/range'
 import { formatPercent, formatShare } from './formatShare'
+import {
+  getPostQuantumTvsStats,
+  type PostQuantumTvsStats,
+} from './getPostQuantumTvsStats'
+import { listSome } from './listSome'
 import {
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_ACTIVITY_NOTE,
@@ -40,6 +44,7 @@ import {
   POST_QUANTUM_CHART_RANGE,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_INCOMPLETE_SCAN_NOTE,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
@@ -98,20 +103,11 @@ function renderTotals(
   const totalTierTvs = sumOf(POST_QUANTUM_ACTION_ORDER, summary.tvsByTier)
   const everAffected = summary.affectedProjects + summary.migratedProjects
 
-  const synced = tvsChart.chart.flatMap(([timestamp, values]) =>
-    values ? [{ timestamp, values }] : [],
-  )
-  const oldest = synced.at(0)
-  const newest = synced.at(-1)
+  const newest = getPostQuantumTvsStats(tvsChart.chart)
   const tvsLines = newest
     ? [
         formatAggregateTvsLine(
-          sumValues(newest.values),
-          oldest && {
-            usd: sumValues(oldest.values),
-            timestamp: oldest.timestamp,
-          },
-          newest.timestamp,
+          newest,
           summary.affectedProjectsWithTvs,
           summary.affectedProjects,
         ),
@@ -154,34 +150,23 @@ function renderTotals(
 }
 
 function formatAggregateTvsLine(
-  latestUsd: number,
-  oldest: { usd: number; timestamp: number } | undefined,
-  syncedUntil: number,
+  { usd, timestamp, change }: PostQuantumTvsStats,
   coveredProjects: number,
   affectedProjects: number,
 ): string {
-  const change =
-    oldest !== undefined && oldest.usd > 0
-      ? `, ${formatSignedPercent(latestUsd / oldest.usd - 1)} ${formatChangePeriod(oldest.timestamp, syncedUntil)}`
-      : ''
+  let changeText = ''
+  if (change) {
+    const period =
+      change.rangeLabel === POST_QUANTUM_CHART_RANGE
+        ? `/ ${change.rangeLabel}`
+        : `since ${formatTimestamp(change.since)}`
+    changeText = `, ${formatSignedPercent(change.ratio)} ${period}`
+  }
   const scope =
     coveredProjects < affectedProjects
       ? `${coveredProjects} of ${affectedProjects} affected projects with tracked TVS`
       : 'affected projects'
-  return `- Value secured (${scope}): ${formatUsd(latestUsd)} (L2/L3 canonical overlap counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
-}
-
-/**
- * What a change between the chart's first and last point is over: the chart's
- * range when the chart reaches back that far, else the day it starts. A chart
- * with less history must not read as a change over the whole range.
- */
-export function formatChangePeriod(oldest: number, newest: number): string {
-  // The last point can trail the range's end by a sync delay
-  const rangeDays = optionToDays(POST_QUANTUM_CHART_RANGE) - 2
-  return newest - oldest >= rangeDays * UnixTime.DAY
-    ? `/ ${POST_QUANTUM_CHART_RANGE}`
-    : `since ${formatTimestamp(oldest)}`
+  return `- Value secured (${scope}): ${formatUsd(usd)} (L2/L3 canonical overlap counted once${changeText}, synced ${formatTimestamp(timestamp, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
 }
 
 function renderCryptography(projects: PostQuantumProjects) {
@@ -275,7 +260,7 @@ function renderAffected({ affected }: PostQuantumProjects) {
       joinBlocks([
         heading(3, projectLink(project)),
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
-        `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? ' (note: at least one contract hit dynamic jump tables during precompile scanning, so more curve calls may exist)' : ''}`,
+        `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? ` (${POST_QUANTUM_INCOMPLETE_SCAN_NOTE})` : ''}`,
         `TVS: ${formatProjectTvs(project.tvs)}`,
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         table(
@@ -336,21 +321,11 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
   }
 }
 
-/** The first `max` items, and how many more there are. */
-function listSome(items: string[], max: number) {
-  const more = items.length > max ? ` +${items.length - max} more` : ''
-  return `${items.slice(0, max).join(', ')}${more}`
-}
-
 function sumOf<K extends string>(
   keys: readonly K[],
   values: Record<K, number>,
 ) {
   return keys.reduce((sum, key) => sum + values[key], 0)
-}
-
-function sumValues(values: Record<string, number>): number {
-  return Object.values(values).reduce((a, b) => a + b, 0)
 }
 
 function formatSignedPercent(ratio: number): string {

@@ -4,6 +4,7 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
+import { listSome } from '~/pages/pqai/dashboard/listSome'
 import {
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_CATEGORY_LABELS,
@@ -309,8 +310,8 @@ function toProtocolUpgradeGroup(
         g.contracts.size > 2 || names.length < g.contracts.size
           ? `${g.contracts.size} contracts`
           : names.join(', ')
-      const actors = [...g.actors].slice(0, 2)
-      const actorPart = actors.length > 0 ? ` via ${actors.join(', ')}` : ''
+      const actorPart =
+        g.actors.size > 0 ? ` via ${listSome([...g.actors], 2)}` : ''
       const targetPart = g.label === targets ? '' : ` (${targets})`
       return `${g.label}${targetPart}${actorPart}`
     }),

@@ -69,7 +69,7 @@ export const POST_QUANTUM_TIER_LABELS: Record<PostQuantumActionKind, string> = {
   userMigration: 'User migration',
   unknown: 'Unreviewed',
   protocolUpgrade: 'Protocol upgrade',
-  signerMigration: 'Signers only',
+  signerMigration: 'Only signers identified',
 }
 
 /** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
@@ -90,7 +90,7 @@ export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
     protocolUpgrade:
       'Proven upgradeable in place or replaceable through an upstream contract swap by an active authority, without requiring users to move funds.',
     signerMigration:
-      'Permissioned Gnosis Safes, custom multisigs, and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
+      'Gnosis Safes with project permissions and externally owned accounts (EOAs) that hold permissions directly. Their signers need to migrate to new keys.',
   }
 
 export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
@@ -102,8 +102,11 @@ export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
     protocolUpgrade:
       'Every affected non-signer contract is proven upgradeable in place or replaceable through an upstream contract swap, with no user fund migration required.',
     signerMigration:
-      'No affected core contracts remain. Only permissioned Safes, custom multisigs, or direct EOA signers need post-quantum signer migration.',
+      'The review identified only permissioned Safes and direct EOA signers. An incomplete scan may have missed affected contracts.',
   }
+
+export const POST_QUANTUM_INCOMPLETE_SCAN_NOTE =
+  'The precompile scan was incomplete for at least one contract, so additional curve calls may exist.'
 
 export const POST_QUANTUM_TVS_DISCLAIMER =
   'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'

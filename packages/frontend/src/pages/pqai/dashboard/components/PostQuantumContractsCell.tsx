@@ -10,6 +10,7 @@ import type {
 } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
+  POST_QUANTUM_INCOMPLETE_SCAN_NOTE,
   POST_QUANTUM_KIND_COLORS,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_TIER_TOOLTIPS,
@@ -100,10 +101,12 @@ export function PostQuantumContractsBreakdownCell({
     return (
       <Tooltip>
         <TooltipTrigger className="text-label-value-13 text-primary underline decoration-divider decoration-dotted underline-offset-4">
-          None
+          {entry.hasIncompletePrecompileScan ? 'None identified' : 'None'}
         </TooltipTrigger>
         <TooltipContent className="max-w-[280px]">
-          {POST_QUANTUM_TIER_TOOLTIPS.signerMigration}
+          {entry.hasIncompletePrecompileScan
+            ? POST_QUANTUM_INCOMPLETE_SCAN_NOTE
+            : POST_QUANTUM_TIER_TOOLTIPS.signerMigration}
         </TooltipContent>
       </Tooltip>
     )
@@ -134,7 +137,7 @@ export function PostQuantumContractsBreakdownCell({
   )
 }
 
-/** Count of permissioned signers (Safes, custom multisigs, direct EOAs)
+/** Count of permissioned signers (Safes and direct EOAs)
  *  holding project permissions, with a hover list. */
 export function PostQuantumSignersCell({
   group,

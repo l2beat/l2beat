@@ -37,6 +37,7 @@ import { compareContractMigration } from '../compareContractMigration'
 import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
+  POST_QUANTUM_INCOMPLETE_SCAN_NOTE,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
@@ -116,8 +117,7 @@ const columns = [
               />
             </TooltipTrigger>
             <TooltipContent className="max-w-[280px]">
-              At least one contract in this project hit dynamic jump tables
-              during precompile scanning, so additional curve calls may exist.
+              {POST_QUANTUM_INCOMPLETE_SCAN_NOTE}
             </TooltipContent>
           </Tooltip>
         )}

@@ -4,10 +4,7 @@ import type { CurveVerifyingTxs } from '~/server/features/post-quantum/getCurveV
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
-import {
-  POST_QUANTUM_CATEGORIES,
-  POST_QUANTUM_CHART_RANGE,
-} from '../postQuantumConstants'
+import { POST_QUANTUM_CATEGORIES } from '../postQuantumConstants'
 import { hasTrackedTvs } from '../postQuantumTvs'
 import { PostQuantumActivityChart } from './PostQuantumActivityChart'
 import { PostQuantumBn254Flows } from './PostQuantumBn254Flows'
@@ -45,7 +42,6 @@ export function PostQuantumDashboard({
   const tvsChart = (
     <PostQuantumTvsChart
       range={tvsChartRange}
-      rangeLabel={POST_QUANTUM_CHART_RANGE}
       categories={tvsCategories}
       coveredProjects={data.summary.affectedProjectsWithTvs}
       affectedProjects={data.summary.affectedProjects}

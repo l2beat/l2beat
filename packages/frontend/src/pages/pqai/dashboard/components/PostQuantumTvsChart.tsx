@@ -36,6 +36,7 @@ import {
   type ChartResolution,
   rangeToResolution,
 } from '~/utils/range/range'
+import { getPostQuantumTvsStats, sumValues } from '../getPostQuantumTvsStats'
 
 const MILESTONES = [POST_QUANTUM_MILESTONE, BN254_ADVISORY_MILESTONE]
 
@@ -43,14 +44,11 @@ type Scope = 'all' | PostQuantumCategory
 
 export function PostQuantumTvsChart({
   range,
-  rangeLabel,
   categories,
   coveredProjects,
   affectedProjects,
 }: {
   range: ChartRange
-  /** Written after the change, e.g. "1y". */
-  rangeLabel: string
   /** The categories with value to show, each one a view of its projects. */
   categories: PostQuantumCategory[]
   coveredProjects: number
@@ -81,7 +79,7 @@ export function PostQuantumTvsChart({
       ),
     [data],
   )
-  const { oldest, newest } = getTotals(data)
+  const stats = getPostQuantumTvsStats(data?.chart ?? [])
   const subtitleText =
     scope === 'all' && coveredProjects < affectedProjects
       ? `${coveredProjects} of ${affectedProjects} affected projects`
@@ -140,13 +138,9 @@ export function PostQuantumTvsChart({
             </RadioGroup>
           )
         }
-        value={newest !== undefined ? formatCurrency(newest, 'usd') : undefined}
-        change={
-          newest !== undefined && oldest !== undefined && oldest > 0
-            ? newest / oldest - 1
-            : undefined
-        }
-        rangeLabel={rangeLabel}
+        value={stats && formatCurrency(stats.usd, 'usd')}
+        change={stats?.change?.ratio}
+        rangeLabel={stats?.change?.rangeLabel}
         isLoading={isLoading}
         isPlaceholderData={isPlaceholderData}
       />
@@ -200,7 +194,7 @@ function TotalChart({
     () =>
       data?.chart.map(([timestamp, values]) => ({
         timestamp,
-        value: sumValues(values),
+        value: values === null ? null : sumValues(values),
       })),
     [data],
   )
@@ -240,17 +234,4 @@ function TotalChart({
       />
     </ChartContainer>
   )
-}
-
-function sumValues(values: Record<string, number> | null | undefined) {
-  return values ? Object.values(values).reduce((a, b) => a + b, 0) : null
-}
-
-/** The summed value at the first and last synced points. */
-function getTotals(data: PostQuantumTvsChartData | undefined) {
-  const synced = data?.chart.filter((point) => point[1] !== null) ?? []
-  return {
-    oldest: sumValues(synced.at(0)?.[1]) ?? undefined,
-    newest: sumValues(synced.at(-1)?.[1]) ?? undefined,
-  }
 }

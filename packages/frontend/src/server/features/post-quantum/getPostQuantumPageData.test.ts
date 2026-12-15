@@ -151,7 +151,7 @@ describe(toPageData.name, () => {
               parentAddress: address(10),
               parentName: 'RouterA',
               field: 'verifier',
-              actors: ['AdminA'],
+              actors: ['AdminA', 'AdminB', 'AdminC', 'AdminD'],
             },
             {
               parentAddress: address(11),
@@ -167,7 +167,7 @@ describe(toPageData.name, () => {
     expect(data.entries[0]?.protocolUpgrade).toEqual({
       count: 1,
       items: [
-        'RouterA.verifier (SharedVerifier) via AdminA',
+        'RouterA.verifier (SharedVerifier) via AdminA, AdminB +2 more',
         'RouterB.verifier (SharedVerifier) via AdminB',
       ],
       itemsTotal: 2,
