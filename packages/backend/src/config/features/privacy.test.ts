@@ -74,6 +74,7 @@ describe(getPrivacyConfig.name, () => {
       privacyInfo: {
         ...project.privacyInfo,
         relayerTracking: undefined,
+        approvedList: undefined,
         tokens: project.privacyInfo.tokens.map((token) => ({
           ...token,
           buckets: [],

@@ -253,6 +253,11 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
+    approvedList: {
+      registry: ENTRYPOINT.address,
+      sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
+      extractor: 'privacyPoolsRootUpdated',
+    },
     recovery:
       'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
     software:

@@ -4,6 +4,7 @@ import {
   diffApprovedList,
   emptyApprovedListState,
   getLeanImtRoot,
+  isEmptyListRoot,
   parseApprovedListFile,
   toFieldHex,
 } from './approvedList'
@@ -167,5 +168,20 @@ describe(applyApprovedListDiff.name, () => {
       leaves: new Set(['b', 'd']),
       off: new Set(['a', 'c']),
     })
+  })
+})
+
+describe(isEmptyListRoot.name, () => {
+  it('is true for a root that was typed in, like the 1 that halted Privacy Pools v1', () => {
+    expect(isEmptyListRoot(1n)).toEqual(true)
+  })
+
+  it('is false for the root of a list, also of a single label', async () => {
+    const label =
+      0x2631d1e79d5124a82d63c8d2db93bb66667ef53092d20298ab500a161a9f7625n
+    expect(isEmptyListRoot(label)).toEqual(false)
+    expect(isEmptyListRoot((await getLeanImtRoot([1n, 2n])) as bigint)).toEqual(
+      false,
+    )
   })
 })

@@ -46,12 +46,6 @@
         "$admin": {
           "description": "Upgrade admin of the proxy, read from Solady's ERC1967Factory.",
           "severity": "HIGH",
-          "handler": {
-            "type": "call",
-            "address": "eth:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
-            "method": "function adminOf(address proxy) view returns (address)",
-            "args": ["0x0000000000000b07ED001607f5263D85bf28Ce4C"]
-          },
           "permissions": [
             {
               "type": "upgrade",
