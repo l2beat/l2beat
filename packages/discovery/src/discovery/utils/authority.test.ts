@@ -839,4 +839,103 @@ describe(deriveContractAuthority.name, () => {
         ?.generalUpgrade,
     ).toEqual({ status: 'unverified' })
   })
+
+  it('derives standalone retirement authority from retires permissions with fail-closed checks', () => {
+    const retireCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', retires: true }],
+            },
+          },
+        },
+      ],
+    ])
+
+    const activeEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.owner' }]),
+    ]
+    expect(
+      deriveContractAuthority(activeEntries, retireCfg)[TARGET]?.retirement,
+    ).toEqual({
+      status: 'active',
+      actors: [EOA1],
+    })
+
+    const burnedEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: ZERO.toString() },
+      },
+    ]
+    expect(
+      deriveContractAuthority(burnedEntries, retireCfg)[TARGET]?.retirement,
+    ).toEqual({
+      status: 'none',
+    })
+
+    const conditionalCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                {
+                  type: 'interact',
+                  retires: true,
+                  condition: 'only in emergency',
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(activeEntries, conditionalCfg)[TARGET]
+        ?.retirement,
+    ).toEqual({ status: 'unverified' })
+
+    const collidingCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                { type: 'interact', role: 'shared', retires: true },
+              ],
+            },
+            other: {
+              permissions: [{ type: 'interact', role: 'shared' }],
+            },
+          },
+        },
+      ],
+    ])
+    const collidingEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: ZERO.toString(), other: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: 'shared' }]),
+    ]
+    expect(
+      deriveContractAuthority(collidingEntries, collidingCfg)[TARGET]
+        ?.retirement,
+    ).toEqual({ status: 'unverified' })
+  })
 })

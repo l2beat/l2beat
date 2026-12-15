@@ -265,7 +265,7 @@ function getReplacementPaths(
 ): PostQuantumMechanismRef[] {
   const paths = new Map<string, PostQuantumMechanismRef>()
   for (const step of verdict.replacedVia ?? []) {
-    const field = step.operation === 'upgrade' ? undefined : step.field
+    const field = step.operation === 'overwrite' ? step.field : undefined
     const key = field === undefined ? step.via : `${step.via}.${field}`
     const path = paths.get(key) ?? {
       parentAddress: step.via,

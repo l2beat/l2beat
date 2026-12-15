@@ -3024,12 +3024,12 @@ export type ProjectPostQuantumContract = {
 )
 export type PostQuantumActionKind = ProjectPostQuantumContract['kind']
 
-/** One way to replace a contract: upgrading `parentAddress` itself, or
- *  writing a new address into its `field`. */
+/** One way to replace a contract: upgrading `parentAddress`, writing a new
+ *  address into its `field`, or retiring a standalone contract directly. */
 export interface PostQuantumMechanismRef {
   parentAddress: ChainSpecificAddress
   parentName: string
-  /** Missing when the step is an upgrade of the parent's implementation. */
+  /** Missing when the step upgrades or retires the parent directly. */
   field?: string
   /** Names of the actors who can take the step. */
   actors: string[]

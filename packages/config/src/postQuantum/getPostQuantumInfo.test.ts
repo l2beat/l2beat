@@ -390,6 +390,47 @@ describe(getPostQuantumInfo.name, () => {
     ])
   })
 
+  it('classifies a standalone retirement step with active actors as protocolUpgrade', () => {
+    const standalone = ChainSpecificAddress.random()
+    const validator = ChainSpecificAddress.random()
+    const result = getPostQuantumInfo(
+      [
+        contract(standalone, 'HyperliquidBridge', ['ecrecover']),
+        { type: 'EOA', address: validator, name: 'HotValidator' },
+      ],
+      patch({}),
+      verdicts([
+        standalone,
+        {
+          verdict: 'replaceable',
+          replacedVia: [
+            {
+              via: standalone,
+              operation: 'retire',
+              actors: [validator],
+            },
+          ],
+        },
+      ]),
+    )
+    expect(result.contracts).toEqual([
+      {
+        address: standalone,
+        name: 'HyperliquidBridge',
+        primitives: ['ECDSA'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [
+          {
+            parentAddress: standalone,
+            parentName: 'HyperliquidBridge',
+            actors: ['HotValidator'],
+          },
+        ],
+      },
+    ])
+  })
+
   it('rejects a correction for an address discovery does not have', () => {
     expect(() =>
       getPostQuantumInfo([], patch({ exclude: [TOKEN] }), verdicts()),
