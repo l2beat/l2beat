@@ -8,6 +8,7 @@ import { env } from '~/env'
 import type { PostQuantumCategory } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
 import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
+import { getTvsSyncWarning } from '~/server/features/layer2s/tvs/utils/syncStatus'
 import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
 import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
@@ -121,6 +122,8 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
           isUnderReview: !!project.statuses?.reviewStatus,
           impactfulChange: false,
         }),
+        // A value that stopped updating is shown as such, as in the scaling tables
+        syncWarning: getTvsSyncWarning(tvs.projects[project.id]?.syncState),
       }
       return {
         id: project.id,

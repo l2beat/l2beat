@@ -258,7 +258,7 @@ function renderAffected({ affected }: PostQuantumProjects) {
         heading(3, projectLink(project)),
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
         `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? ' (note: at least one contract hit dynamic jump tables during precompile scanning, so more curve calls may exist)' : ''}`,
-        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : `${formatUsd(project.tvsUsd)}${project.tvsChange7d === undefined ? '' : ` (${formatSignedPercent(project.tvsChange7d)} / 7d)`}`}`,
+        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : `${formatUsd(project.tvsUsd)}${project.tvsChange7d === undefined ? '' : ` (${formatSignedPercent(project.tvsChange7d)} / 7d)`}`}${project.statuses?.syncWarning ? ` (${project.statuses.syncWarning})` : ''}`,
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         table(
           ['Contract', 'Address', 'Cryptography', 'Action', 'Provenance'],

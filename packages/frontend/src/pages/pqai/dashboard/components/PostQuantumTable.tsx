@@ -16,7 +16,9 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import { TooltipFootnote } from '~/components/core/tooltip/TooltipParts'
 import { CustomLink } from '~/components/link/CustomLink'
+import { NoDataBanner } from '~/components/NoDataBanner'
 import { PercentageChangeTooltipContent } from '~/components/PercentChange'
+import { SyncStatusWrapper } from '~/components/SyncStatusWrapper'
 import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { ValueWithPercentageChange } from '~/components/table/cells/ValueWithPercentageChange'
@@ -89,6 +91,7 @@ const columns = [
         <TvsCell
           tvsUsd={ctx.row.original.tvsUsd}
           change={ctx.row.original.tvsChange7d}
+          syncWarning={ctx.row.original.statuses?.syncWarning}
         />
       ),
     }),
@@ -179,10 +182,13 @@ export function PostQuantumTable({
 function TvsCell({
   tvsUsd,
   change,
+  syncWarning,
 }: {
   tvsUsd: number | undefined
   /** Over the last 7 days, as a ratio. */
   change: number | undefined
+  /** Set when the value stopped updating: it is then greyed out. */
+  syncWarning: string | undefined
 }) {
   if (tvsUsd === undefined) {
     return (
@@ -199,17 +205,20 @@ function TvsCell({
   return (
     <Tooltip>
       <TooltipTrigger disabledOnTouch className="tabular-nums">
-        <ValueWithPercentageChange
-          className="font-medium md:text-label-value-15"
-          change={change}
-          changePeriod="7D"
-          containerClassName="flex-nowrap justify-end"
-          disabledOnTouch
-        >
-          {formatCurrency(tvsUsd, 'usd')}
-        </ValueWithPercentageChange>
+        <SyncStatusWrapper isSynced={!syncWarning}>
+          <ValueWithPercentageChange
+            className="font-medium md:text-label-value-15"
+            change={change}
+            changePeriod="7D"
+            containerClassName="flex-nowrap justify-end"
+            disabledOnTouch
+          >
+            {formatCurrency(tvsUsd, 'usd')}
+          </ValueWithPercentageChange>
+        </SyncStatusWrapper>
       </TooltipTrigger>
       <TooltipContent className="flex max-w-[320px] flex-col gap-2">
+        {syncWarning && <NoDataBanner content={syncWarning} />}
         <span>{POST_QUANTUM_PROJECT_TVS_DISCLAIMER}</span>
         {change !== undefined && (
           <TooltipFootnote>
