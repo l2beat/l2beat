@@ -1128,6 +1128,11 @@ export interface ProjectLiquidStaking {
    */
   risks?: ProjectLiquidStakingRisks
   /**
+   * Its line starts hidden in the liquid staking page's yield chart, as an
+   * unreviewed protocol's does. The legend shows it.
+   */
+  hiddenInCharts?: boolean
+  /**
    * The token the TVL counts, derived from `tracking` when the projects are
    * built. Not written in a project's config.
    */

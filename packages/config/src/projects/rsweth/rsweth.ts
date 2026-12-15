@@ -46,4 +46,14 @@ export const rsweth = liquidStakingListing({
       },
     ],
   },
+  milestones: [
+    {
+      title: 'Oracle key compromised, rate inflated',
+      url: 'https://x.com/swellnetworkio/status/2115793864460304610',
+      date: '2026-10-21T00:00:00Z',
+      description:
+        "A stolen oracle key raised rswETH's rate by 5%; Swell's multisig reset it on 31 October.",
+      type: 'incident',
+    },
+  ],
 })

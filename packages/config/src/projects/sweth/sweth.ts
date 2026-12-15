@@ -143,6 +143,9 @@ export const sweth: BaseProject = {
     ],
   },
   liquidStaking: {
+    // Since the oracle-key compromise, Swell's multisig reports the rate by
+    // hand every one to three weeks, so the line moves in steps.
+    hiddenInCharts: true,
     tracking: {
       contracts: {
         type: 'sweth',
@@ -202,6 +205,23 @@ export const sweth: BaseProject = {
       },
     },
   },
+  milestones: [
+    {
+      title: 'Oracle key compromised, rate inflated',
+      url: 'https://x.com/swellnetworkio/status/2115793864460304610',
+      date: '2026-10-21T00:00:00Z',
+      description:
+        "A stolen oracle key raised swETH's rate by 6%; Swell's multisig reset it on 31 October.",
+      type: 'incident',
+    },
+    {
+      title: 'Mainnet Launch',
+      url: 'https://www.swellnetwork.io/post/mainnet',
+      date: '2023-04-25T00:00:00Z',
+      description: "Swell's public beta opens swETH liquid staking on mainnet.",
+      type: 'general',
+    },
+  ],
   externalDependencies: [
     {
       type: 'not-tracked',

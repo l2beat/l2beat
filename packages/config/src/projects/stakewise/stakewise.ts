@@ -314,6 +314,16 @@ export const stakewise: BaseProject = {
       },
     },
   },
+  milestones: [
+    {
+      title: 'StakeWise V3 launch',
+      url: 'https://stakewise.medium.com/announcing-the-launch-of-stakewise-v3-55effc24dbe4',
+      date: '2023-11-28T00:00:00Z',
+      description:
+        'StakeWise V3 vaults go live on mainnet, and stakers can mint osETH.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [
     {
       type: 'not-tracked',

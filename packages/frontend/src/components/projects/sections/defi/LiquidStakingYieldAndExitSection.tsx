@@ -1,3 +1,4 @@
+import type { Milestone } from '@l2beat/config'
 import { useMemo, useState } from 'react'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartRangeControls } from '~/components/core/chart/ChartRangeControls'
@@ -21,6 +22,7 @@ export interface LiquidStakingYieldAndExitSectionProps
   project: LiquidStakingChartProject
   /** Names only the exit routes this protocol has. */
   costOfExitDescription: string
+  milestones?: Milestone[]
 }
 
 /** The project's lines of the liquid staking page's charts. */
@@ -28,6 +30,7 @@ export function LiquidStakingYieldAndExitSection({
   defaultRange,
   project,
   costOfExitDescription,
+  milestones,
   ...projectSectionProps
 }: LiquidStakingYieldAndExitSectionProps) {
   const [yieldRange, setYieldRange] = useState<ChartRange>(defaultRange)
@@ -40,6 +43,7 @@ export function LiquidStakingYieldAndExitSection({
         projectSeries={projectSeries}
         range={yieldRange}
         projectId={project.id}
+        milestones={milestones}
         frame={(frame) => (
           <ChartBlock
             {...frame}
@@ -53,6 +57,7 @@ export function LiquidStakingYieldAndExitSection({
         projectSeries={projectSeries}
         range={exitRange}
         projectId={project.id}
+        milestones={milestones}
         description={costOfExitDescription}
         frame={(frame) => (
           <ChartBlock

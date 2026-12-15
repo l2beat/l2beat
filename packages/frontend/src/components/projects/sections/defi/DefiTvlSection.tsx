@@ -1,4 +1,4 @@
-import type { WarningWithSentiment } from '@l2beat/config'
+import type { Milestone, WarningWithSentiment } from '@l2beat/config'
 import { useMemo, useState } from 'react'
 import { ChartDataSourceInfo } from '~/components/chart/ChartDataSourceInfo'
 import { TvsChartControls } from '~/components/chart/tvs/TvsChartControls'
@@ -29,6 +29,7 @@ export interface DefiTvlSectionProps extends ProjectSectionProps {
   ethStakedToggle?: boolean
   /** What the number leaves out or overcounts, shown above the chart. */
   warnings: WarningWithSentiment[]
+  milestones?: Milestone[]
 }
 
 export function DefiTvlSection({
@@ -37,6 +38,7 @@ export function DefiTvlSection({
   dataSource,
   ethStakedToggle,
   warnings,
+  milestones,
   ...projectSectionProps
 }: DefiTvlSectionProps) {
   const trpc = useTRPC()
@@ -110,6 +112,7 @@ export function DefiTvlSection({
         project={project}
         withEthStaked={shownInput.withEthStaked}
         unit={unit}
+        milestones={milestones}
       />
       {ethStakedToggle && (
         <div className="mt-2 flex justify-end">
