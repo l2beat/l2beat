@@ -15,11 +15,16 @@ import type { CurveVerifyingDay } from './readCurveVerifyingDay'
 /** Bump it when a fix changes what past days store: every day is read again from Dune */
 const STORED_DATA_VERSION = '1'
 
+/** Finds a day's blocks, and reads a block's time to check them */
+export interface DayBlockFinder extends BlockFinder {
+  getBlockHeader(number: number): Promise<{ timestamp: number }>
+}
+
 interface CurveVerifyingTxsIndexerDeps
   extends Omit<ManagedChildIndexerOptions, 'name' | 'minHeight'> {
   firstDay: UnixTime
   db: Database
-  blockFinder: BlockFinder
+  blockFinder: DayBlockFinder
   readCurveVerifyingDay: (
     input: CurveVerifyingDayQueryInput,
   ) => Promise<CurveVerifyingDay>
@@ -61,7 +66,7 @@ export class CurveVerifyingTxsIndexer extends ManagedChildIndexer {
       day,
       now,
       async (wait) => {
-        const blocks = await getDayBlocks(this.$.blockFinder, day)
+        const blocks = await getCheckedDayBlocks(this.$.blockFinder, day)
         const curve = await this.$.readCurveVerifyingDay({ day, ...blocks })
         // The page says every transaction is signed with secp256k1: a person must check a new type first
         if (curve.unknownTxTypes.length > 0) {
@@ -107,4 +112,42 @@ export class CurveVerifyingTxsIndexer extends ManagedChildIndexer {
     )
     return targetHeight
   }
+}
+
+/**
+ * The day's block range, with its two edges checked against the blocks' own
+ * times. `getDayBlocks` makes separate lookups, each bounded by the newest
+ * block the node has at that moment: one answered from an older head cuts the
+ * day short or starts it early, and every check of the day would still pass on
+ * the blocks of that range.
+ */
+async function getCheckedDayBlocks(
+  finder: DayBlockFinder,
+  day: UnixTime,
+): Promise<{ firstBlock: number; lastBlock: number }> {
+  const blocks = await getDayBlocks(finder, day)
+  const dayEnd = day + UnixTime.DAY
+  const [before, first, last, after] = await Promise.all(
+    [
+      blocks.firstBlock - 1,
+      blocks.firstBlock,
+      blocks.lastBlock,
+      blocks.lastBlock + 1,
+    ].map((number) => finder.getBlockHeader(number)),
+  )
+  if (
+    !before ||
+    !first ||
+    !last ||
+    !after ||
+    before.timestamp >= day ||
+    first.timestamp < day ||
+    last.timestamp >= dayEnd ||
+    after.timestamp < dayEnd
+  ) {
+    throw new Error('Block range is not the day', {
+      cause: { day: UnixTime.toYYYYMMDD(day), ...blocks },
+    })
+  }
+  return blocks
 }
