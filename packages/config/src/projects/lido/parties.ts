@@ -38,7 +38,7 @@ export function lidoParties(v: {
     },
     keyholders: {
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: `A ${v.pauseCommittee} committee can pause the queue for ${v.pauseDays} days. A second committee can extend the pause indefinitely.`,
       },
       take: {

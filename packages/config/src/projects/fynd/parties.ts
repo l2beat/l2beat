@@ -34,7 +34,7 @@ export function fyndParties(v: {
     },
     keyholders: {
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'Any pauser can halt swaps immediately. The router holds no balance for you between swaps.',
       },
       take: {
