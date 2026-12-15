@@ -53,6 +53,13 @@ describe('sections of a project in two site sections', function () {
     ).toInclude('Privacy can be lost if')
   })
 
+  it('keeps the approved list on the merged Privacy Pools v2 page', async () => {
+    const sections = await getSections('privacy-pools-v2')
+    const ids = sections.map((section) => section.props.id)
+    expect(ids).toInclude('privacy-approved-list', 'verifiers')
+    expectUnique(ids)
+  })
+
   it('lists the ZK Catalog sections on the page of a privacy protocol', async () => {
     const sections = await getSections('tornado-cash')
     const ids = sections.map((section) => section.props.id)
