@@ -1,7 +1,7 @@
 {
   "name": "roninnetwork",
   "timestamp": 1796906280,
-  "configHash": "0x739cdbb30eb83e1366c9c98331e1f1d7cee23aa1b3de263a621463344c8a6755",
+  "configHash": "0x624382bbe64c3cbb7af6a18b8e4611dc34f5907b20ed2af1d6fbfb9f71f73954",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -5260,7 +5260,7 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26599845 },
-  "permissionsConfigHash": "0xa04965f0d0d645425b5d26fdf4c0fbe8d8a0e3ca6b3a80ee38a8453bdc3ec1bb",
+  "permissionsConfigHash": "0x314fd2a3e7eb5cfb108b45a911ff2eb2436e582cd24cd245cbb59b858e3212e3",
   "permissions": {
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       "directlyReceivedPermissions": [

@@ -56,9 +56,10 @@
       },
       "permissions": [
         {
-          "type": "act",
-          "delay": "604800",
-          "condition": "(emergency proposals bypass the delay)"
+          // 4/5 emergency proposals via EmergencyMultisig execute immediately with 0 delay
+          // (regular 3/5 proposals go through OptimisticTokenVotingPlugin with 10d voting,
+          // 10% TAIKO veto, and 7d exit window).
+          "type": "act"
         }
       ]
     }

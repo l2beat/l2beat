@@ -3,5 +3,6 @@
   "name": "RiscZeroGroth16Verifier",
   "description": "Verifier contract for RISC Zero Groth16 proofs (version {{VERSION}}).",
   "ignoreMethods": ["proxiableUUID"],
-  "category": "core"
+  "category": "core",
+  "retirement": { "kind": "protocol" }
 }

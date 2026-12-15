@@ -7,6 +7,20 @@
   "ignoreInWatchMode": ["currentRoot"],
   "ignoreMethods": ["isKnownRoot", "previousRoots", "proxiableUUID"],
   "fields": {
+    "upgraders": {
+      "severity": "HIGH",
+      "type": "PERMISSION",
+      "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.",
+      "handler": {
+        "type": "accessControl",
+        "address": "{{ ACCESS_ROUTER }}",
+        "roleNames": {
+          "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3": "UPGRADER_ROLE"
+        },
+        "pickRoleMembers": "UPGRADER_ROLE"
+      },
+      "permissions": [{ "type": "upgrade" }]
+    },
     "keystoreRootLiveness": {
       "description": "Seconds a superseded keystore root stays valid for proofs.",
       "severity": "MEDIUM"

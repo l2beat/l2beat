@@ -234,9 +234,15 @@
           "addr": "eth:0x7BeE2554970A749D7671424DFa3fAbE15d7e4BD8",
           "selector": "0xc82febf5"
         },
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "upgraders": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
       },
       "fieldMeta": {
+        "upgraders": {
+          "severity": "HIGH",
+          "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.",
+          "type": "PERMISSION"
+        },
         "aspRegistry": {
           "severity": "HIGH",
           "description": "Registry whose latest root every transact proof must match."
@@ -526,7 +532,15 @@
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
         "latestASPRoot": "361859044876187903832758088955990108435893718629122357827681152146890219172",
         "latestIPFSCID": "0x626166796265696235676d716e78686e6e68746235736d6162786f68766569696a736b683766676c68656e6974666e71656372637178346c367a65",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "upgraders": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      },
+      "fieldMeta": {
+        "upgraders": {
+          "severity": "HIGH",
+          "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade ASPRegistry.",
+          "type": "PERMISSION"
+        }
       },
       "implementationNames": {
         "eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0": "ERC1967Proxy",
@@ -958,9 +972,15 @@
         "keystoreRootLiveness": 1200,
         "maxKeystoreTreeSize": 262144,
         "SET_AUTH_POLICY_TYPEHASH": "0xd85fd5759a3a1b27d83a1de7b4fca2d706b8791f9ca13fdd12a48f7f2877fc4b",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "upgraders": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
       },
       "fieldMeta": {
+        "upgraders": {
+          "severity": "HIGH",
+          "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.",
+          "type": "PERMISSION"
+        },
         "keystoreRootLiveness": {
           "severity": "MEDIUM",
           "description": "Seconds a superseded keystore root stays valid for proofs."
@@ -1533,9 +1553,15 @@
           ]
         },
         "poolVault": "eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "upgraders": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
       },
       "fieldMeta": {
+        "upgraders": {
+          "severity": "HIGH",
+          "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.",
+          "type": "PERMISSION"
+        },
         "poolVault": { "severity": "HIGH" },
         "assetConfigs": {
           "severity": "MEDIUM",
@@ -2814,11 +2840,11 @@
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "privacy-pools-v2/AccessRouter": "0xbbc8e616c9e254b03691ccff0c79aa7631d66a6eb6a5143b3cb8750c163d6b40",
-    "privacy-pools-v2/ASPRegistry": "0x2cd410a27781b87502e29d76c2cd6c359c2980762e59a1af146ef4e3b779ee23",
-    "privacy-pools-v2/Entrypoint": "0x2b1b18656ab882737ae02892542c034ef4c9a0232d84e90dab17a36b48697ed7",
+    "privacy-pools-v2/ASPRegistry": "0x598db808452e881976c384aed5ef2261d2079c5052ed2db215cc9f5080790cd4",
+    "privacy-pools-v2/Entrypoint": "0xf9ccbd9f217a3dc3eb902a158b1246ece5ca413ea26b64b26aa817633683ebc6",
     "privacy-pools-v2/Groth16Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "privacy-pools-v2/Keystore": "0x2273ea1154a70923fe05454aef181968f780ad809a6cf8e27f90729aa7dfc24f",
-    "privacy-pools-v2/PoolVault": "0x67cfd3ffef3e1c3c846d4b6aa9447056623e83591465a9e792ebad356ab51414",
+    "privacy-pools-v2/Keystore": "0xedf5495dc46d36e0a6b545d398d1326ac507cbce8336a97ea2ada444e6faf43e",
+    "privacy-pools-v2/PoolVault": "0x303321065347e8978ef2a618a4486f5feff28ef69af28c6b5156626fec111c27",
     "privacy-pools-v2/PPRouter": "0xecc15d7996363881067c8df1ac30232b2476c5ca1bcd9f3433705e87046fe5b6",
     "privacy-pools-v2/PPYieldToken": "0x2288bee46e2141a6f874ddff0f93c93405a5448fcee10edc4bd028938a6b28fd",
     "privacy-pools-v2/PPYieldTokenZap": "0xc99b241b2299aecb27ac8219a82de42b8d858f2bcce1bacb06ad267078501f24",
@@ -2826,7 +2852,7 @@
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26598200 },
-  "permissionsConfigHash": "0x6211c25ca859f5fa739d02cc3721d6ff4a7f50d3322212bc345f943716826822",
+  "permissionsConfigHash": "0x5745dce31b273a2f6cd9c69f715042cfd4f5726a1e481bbfff1ca0c63dde1d6f",
   "permissions": {
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {
       "receivedPermissions": [
@@ -2877,14 +2903,14 @@
         {
           "permission": "interact",
           "from": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-          "description": "unpause the PoolVault.",
-          "role": ".unpausers"
+          "description": "replace the vault's verifiers, registries and tree limits.",
+          "role": ".upgraders"
         },
         {
           "permission": "interact",
           "from": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-          "description": "upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry, and replace the vault's verifiers, registries and tree limits.",
-          "role": ".upgraders"
+          "description": "unpause the PoolVault.",
+          "role": ".unpausers"
         },
         {
           "permission": "interact",
@@ -2909,6 +2935,26 @@
           "from": "eth:0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8",
           "description": "approve the aggregator routers and yield zaps that RelaySwaps sends withdrawn funds through, and rescue any token it holds, such as bridge refunds.",
           "role": ".owner"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+          "role": ".upgraders"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
+          "role": ".upgraders"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
+          "role": ".upgraders"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+          "role": ".upgraders"
         }
       ]
     }

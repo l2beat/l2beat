@@ -1,7 +1,7 @@
 {
   "name": "interfold",
   "timestamp": 1796891485,
-  "configHash": "0x68132358e96d9dc6f1e0adc8a5abb769e1cb019e00c7eed617507c9dd169f136",
+  "configHash": "0xb8617f0b68e96e200cb0cb6daa44c9e68a9933f1527926e85df9609255278f98",
   "entries": [
     {
       "name": "BondedVotes",
@@ -2749,41 +2749,6 @@
       "address": "eth:0x6B035c1b0B099555284C8676e48e2C3CB8b3d4B0",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "OpenVmBfvCiphertextVerifier",
-      "address": "eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1",
-      "type": "Contract",
-      "template": "interfold/OpenVmBfvCiphertextVerifier",
-      "sourceHashes": [
-        "0xdccfc8304f0c6bbcff6752be32763598675d89e5b0269f503c5bc7a8f4bb0896"
-      ],
-      "proxyType": "immutable",
-      "description": "Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565439,
-      "sinceBlock": 26156226,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b"
-        ],
-        "$immutable": true,
-        "imageId": "0x126eb3ea8c2d24cbf8e89f7e41dd2f0be5050be7a28276f0bcd4cb0546acdf52",
-        "openVmVerifier": "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b"
-      },
-      "fieldMeta": {
-        "imageId": {
-          "description": "Immutable OpenVM guest image ID accepted as the encrypted-computation program. It must equal the image ID of the OpenVM receipt verifier.",
-          "type": "CODE_CHANGE"
-        },
-        "openVmVerifier": {
-          "description": "Immutable OpenVM receipt verifier used to validate computation proofs."
-        }
-      },
-      "implementationNames": {
-        "eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1": "OpenVmBfvCiphertextVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "BondedVotes",
@@ -7688,14 +7653,6 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1": [
-      "constructor(address verifier, bytes32 guestImageId)",
-      "error InvalidImageId()",
-      "error InvalidVerifier()",
-      "function imageId() view returns (bytes32)",
-      "function openVmVerifier() view returns (address)",
-      "function verify(uint256 e3Id, bytes32 encryptionSchemeId, bytes32 paramsHash, bytes32 committeePublicKey, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes encodedProof) view returns (bool)"
-    ],
     "eth:0x6Cd2976AD3d908E503c6D93A5E010392E25DcFB6": [
       "constructor(address _token, address _votesSource, address _checkpoints, address[] excludedAccounts_)",
       "error BondedDelegateFull(address delegatee)",
@@ -9280,7 +9237,7 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26598616 },
-  "permissionsConfigHash": "0x460e1cc100693965f0e48f21d64cc35c4fd7e89695f5e93f34b5c99534c46ae2",
+  "permissionsConfigHash": "0x9608c8158ff04b743d63eb503911554074c6438bddfd699c0a2f184a7027e0a9",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [

@@ -880,4 +880,71 @@ describe(getContractMutability.name, () => {
       blockedBy: [PROXY],
     })
   })
+
+  it('tracks $safeGuard as a $self-mutable edge that resolves only when the guard is verified non-blocking', () => {
+    const SAFE = ChainSpecificAddress(
+      'eth:0x3333333333333333333333333333333333333333',
+    )
+    const GUARD = ChainSpecificAddress(
+      'eth:0x4444444444444444444444444444444444444444',
+    )
+    const SIGNER = ChainSpecificAddress(
+      'eth:0x5555555555555555555555555555555555555555',
+    )
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: SAFE,
+        name: 'Safe',
+        proxyType: 'gnosis safe',
+        values: {
+          $members: [SIGNER.toString()],
+          $threshold: 1,
+          $safeGuard: GUARD.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+      {
+        type: 'Contract',
+        address: GUARD,
+        name: 'Guard',
+        proxyType: 'immutable',
+        values: {
+          $immutable: true,
+          safeAddress: SAFE.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+      { type: 'EOA', address: SIGNER },
+    ]
+    const colors = colorMap([
+      [GUARD, { retirement: { kind: 'protocol', reason: 'Safe guard' } }],
+    ])
+
+    // Without nonBlockingSafeGuardFor, the guarded Safe is not live -> fails closed.
+    const unverifiedPerms = permMap([
+      [SAFE, { dependencies: { $safeGuard: '$self' } }],
+    ])
+    const unverifiedResult = getContractMutability(entries, {
+      authority: deriveContractAuthority(entries, unverifiedPerms),
+      authorityFresh: true,
+      permissionsByAddress: unverifiedPerms,
+      colorByAddress: colors,
+    })
+    expect(unverifiedResult.get(GUARD)?.verdict).toEqual('unknown')
+
+    // With nonBlockingSafeGuardFor pointing back to the Safe, the Safe is live
+    // and can cut $safeGuard itself.
+    const verifiedPerms = permMap([
+      [SAFE, { dependencies: { $safeGuard: '$self' } }],
+      [GUARD, { nonBlockingSafeGuardFor: 'safeAddress' }],
+    ])
+    const verifiedResult = getContractMutability(entries, {
+      authority: deriveContractAuthority(entries, verifiedPerms),
+      authorityFresh: true,
+      permissionsByAddress: verifiedPerms,
+      colorByAddress: colors,
+    })
+    expect(verifiedResult.get(GUARD)?.verdict).toEqual('replaceable')
+  })
 })

@@ -55,9 +55,8 @@
     "matic:0x115F48DC2A731aA16251c6d6e1BEfC42f92Accc9": "FeeReceiverSafe",
     "matic:0xaB45c5A4B0c941a2F231C04C3f49182e1A254052": "ProxyWalletFactory",
     "matic:0xaacFeEa03eb1561C4e67d661e40682Bd20E3541b": "SafeProxyFactory",
-    // Unverified smart account holding admin on the zero-delay multi-outcome
-    // operator, the creator role on two outcome modules and operator on the
-    // auto-redeemer. Named so it is not rendered blank; see unverifiedContracts.
+    // Smart account holding admin on the zero-delay multi-outcome operator,
+    // the creator role on two outcome modules and operator on the auto-redeemer.
     "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "OperationsAccount"
   },
   // Overrides are limited to discovery-engine exceptions and boundaries around
@@ -178,6 +177,12 @@
           }
         }
       }
+    },
+    // Kernel v0.3.1 smart account; supportsModule(uint256) reverts out of bounds
+    // when auto-probed, and ERC-4337 EntryPoint is chain-level infrastructure.
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "ignoreMethods": ["supportsModule"],
+      "ignoreRelatives": ["entrypoint"]
     },
     // Chain-level native token predeploy, not part of the protocol.
     "matic:0x0000000000000000000000000000000000001010": {

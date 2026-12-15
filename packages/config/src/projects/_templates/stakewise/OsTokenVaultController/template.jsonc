@@ -10,6 +10,9 @@
     "totalShares",
     "cumulativeFeePerShare"
   ],
+  "dependencies": {
+    "keeper": false
+  },
   "fields": {
     "owner": {
       "severity": "HIGH",

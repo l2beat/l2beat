@@ -1,3 +1,28 @@
+Generated with discovered.json: 0x5c25a381ab34322c8fb8859355731a3faf043a04
+
+# Diff at Tue, 15 Dec 2026 09:22:54 GMT:
+
+- id: e2eac527
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796891485
+- current timestamp: 1796891485
+
+## Description
+
+Remove retired OpenVmBfvCiphertextVerifier (0x6cD258) from initialAddresses after Interfold switched to 0x42d101 and annotate verifier mutability.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796891485 (main branch discovery), not current.
+
+```diff
+-   Status: DELETED
+    contract OpenVmBfvCiphertextVerifier (eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1) [interfold/OpenVmBfvCiphertextVerifier]
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+```
+
 Generated with discovered.json: 0x6e5304740de4dba059aa7e7f14834e64e60c110d
 
 # Diff at Mon, 14 Dec 2026 17:52:59 GMT:

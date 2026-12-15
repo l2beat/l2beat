@@ -2,7 +2,19 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "L1ERC20Predicate",
   "description": "ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.",
-  "fields": {},
+  "fields": {
+    "multisig": {
+      "severity": "HIGH",
+      "description": "Multisig address read from L1BridgeRegistry, authorized to upgrade this predicate and recover tokens.",
+      "handler": {
+        "type": "call",
+        "method": "function getMultisig() view returns (address)",
+        "args": [],
+        "address": "{{ bridgeRegistry }}"
+      },
+      "permissions": [{ "type": "upgrade" }]
+    }
+  },
   "ignoreMethods": ["proxiableUUID"],
   "ignoreInWatchMode": []
 }

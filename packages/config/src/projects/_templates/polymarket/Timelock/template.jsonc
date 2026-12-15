@@ -20,6 +20,16 @@
       "severity": "HIGH",
       "description": "Holders of each role: 0 admin, 1 proposer, 2 executor, 3 canceller."
     },
+    "admins": {
+      "copy": "roleHolders",
+      "edit": ["get", 0],
+      "permissions": [
+        {
+          "type": "act",
+          "delay": "{{ minDelay }}"
+        }
+      ]
+    },
     "roleHolderCount": {
       "handler": {
         "type": "array",

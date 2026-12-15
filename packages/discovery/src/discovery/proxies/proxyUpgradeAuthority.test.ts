@@ -37,39 +37,41 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
     })
   })
 
-  it('requires $adminProvenance = "slot" for EIP1967 proxies', () => {
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'slot',
-        }),
-      ),
-    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+  it('requires $adminProvenance = "slot" for EIP1967 and Railgun proxies', () => {
+    for (const proxyType of ['EIP1967 proxy', 'Railgun proxy']) {
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'slot',
+          }),
+        ),
+      ).toEqual({ kind: 'verified', admins: [ADMIN] })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'ownerFallback',
-        }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'ownerFallback',
+          }),
+        ),
+      ).toEqual({ kind: 'unverified' })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'zero',
-        }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'zero',
+          }),
+        ),
+      ).toEqual({ kind: 'unverified' })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', { $admin: ADMIN.toString() }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, { $admin: ADMIN.toString() }),
+        ),
+      ).toEqual({ kind: 'unverified' })
+    }
   })
 
   it('returns none when $immutable is true', () => {
@@ -93,7 +95,6 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
     for (const unverifiedType of [
       'Beacon proxy',
       'EIP2535 diamond proxy',
-      'Railgun proxy',
       'ZkLink proxy',
       'new Arbitrum proxy',
     ]) {

@@ -1,3 +1,58 @@
+Generated with discovered.json: 0x206f1714f731235f8b324f3909f4fd71e84698c0
+
+# Diff at Tue, 15 Dec 2026 12:01:03 GMT:
+
+- id: 005df48a
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Model ScrollOwner DEFAULT_ADMIN_ROLE as an interact permission and annotate ScrollChain verifier dependency and stateless verifier retirement.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract TimelockSCSlow (eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins"}
+    }
+```
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
++++ severity: MEDIUM
+      values.defaultAdmins:
++        ["eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd"]
+      fieldMeta.defaultAdmins:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins","via":[{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
+    }
+```
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
++        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
+    }
+```
+
 Generated with discovered.json: 0x765339e3318d1454e704dbdb6d4d6913ea2aac65
 
 # Diff at Mon, 14 Dec 2026 23:36:45 GMT:

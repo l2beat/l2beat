@@ -1,3 +1,60 @@
+Generated with discovered.json: 0xfe23159dc571c15e4fcc5e6722655a3b571d3f16
+
+# Diff at Tue, 15 Dec 2026 09:57:35 GMT:
+
+- id: 5ac10278
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1794868372
+- current timestamp: 1794868372
+
+## Description
+
+Model AvsOperatorManager owner upgrade and beacon upgrade act permissions.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868372 (main branch discovery), not current.
+
+```diff
+    contract UpgradeableBeacon (eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9) [global/UpgradeableBeacon] {
+    +++ description: A beacon with an upgradeable implementation currently set as eth:0xf4718766a7fc8c81F788669B0985FAC03D064D29. Beacon proxy contracts pointing to this beacon will all use its implementation.
+      values.ownerController:
++        "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761"
+    }
+```
+
+```diff
+    contract EtherFiTimelock (eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761) [etherfi/EtherFiTimelock] {
+    +++ description: OpenZeppelin TimelockController governing contract upgrades and privileged operations. Two instances: a longer Upgrade timelock and a shorter Operating timelock.
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a","description":"upgrade the AvsOperator UpgradeableBeacon implementation via upgradeEtherFiAvsOperator.","role":".owner"}
+      directlyReceivedPermissions.3:
++        {"permission":"interact","from":"eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9","description":"upgrade the AvsOperator UpgradeableBeacon implementation via AvsOperatorManager.upgradeEtherFiAvsOperator.","role":".ownerController"}
+      directlyReceivedPermissions.2.description:
++        "upgrade the AvsOperatorManager UUPS implementation."
+      directlyReceivedPermissions.2.role:
+-        "admin"
++        ".owner"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xcdd57D11476c22d265722F68390b036f3DA48c21) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a","description":"upgrade the AvsOperator UpgradeableBeacon implementation via upgradeEtherFiAvsOperator.","role":".owner","via":[{"address":"eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761","delay":864000}]}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9","description":"upgrade the AvsOperator UpgradeableBeacon implementation via AvsOperatorManager.upgradeEtherFiAvsOperator.","role":".ownerController","via":[{"address":"eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761","delay":864000}]}
+      receivedPermissions.0.description:
++        "upgrade the AvsOperatorManager UUPS implementation."
+      receivedPermissions.0.role:
+-        "admin"
++        ".owner"
+    }
+```
+
 Generated with discovered.json: 0x91fffcf571fa4a12211b48da8d7b2c48573c1497
 
 # Diff at Mon, 14 Dec 2026 17:52:52 GMT:
