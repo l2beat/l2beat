@@ -15,6 +15,7 @@ export const INDEXER_NAMES = {
   GAS_FEES_TIPS: 'gas_fees_tip_indexer',
   GAS_FEES_MEMPOOL: 'gas_fees_mempool_indexer',
   GAS_FEES_TIP_PAYERS: 'gas_fees_tip_payers_indexer',
+  CURVE_VERIFYING_TXS: 'curve_verifying_txs_indexer',
   INTEROP_RELAY: 'relay_indexer',
   INTEROP_RECENT_PRICES: 'interop_recent_prices_indexer',
   // TVS

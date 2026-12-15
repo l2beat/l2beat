@@ -1,5 +1,5 @@
 import { EthereumAddress } from '@l2beat/shared-pure'
-import { v } from '@l2beat/validate'
+import { type Validator, v } from '@l2beat/validate'
 import { readRateLimitHeaders } from '../clients/http/rateLimitHeaders'
 import {
   BATCH_REJECTED,
@@ -248,6 +248,16 @@ export class EthRpcClient {
       encodeBlock(block),
     ])
     return BlockReceiptsResponse.parse(data)
+  }
+
+  /** One root frame per transaction, in block order (`debug_traceBlockByNumber` with the call tracer) */
+  async traceBlockByNumber(block: BlockParameter): Promise<RpcCallFrame[]> {
+    const data = await this.rawCall('debug_traceBlockByNumber', [
+      encodeBlock(block),
+      { tracer: 'callTracer' },
+    ])
+    // Validated in place, not copied: a block's trace is about 1 MB
+    return BlockTraceResponse.validate(data).map((trace) => trace.result)
   }
 
   async getLogs(filter: FilterParameter): Promise<RpcLog[]> {
@@ -722,6 +732,27 @@ const RpcReceipt = v.passthroughObject({
   root: vData().optional(),
   status: vQuantity.optional(),
 })
+
+/** A frame of the call tracer, with the fields read */
+export interface RpcCallFrame {
+  type: string
+  from: string
+  /** Absent for a contract creation that failed */
+  to?: string
+  input: string
+  /** Its own failure: a frame that succeeded inside a parent that failed has none */
+  error?: string
+  calls?: RpcCallFrame[]
+}
+const RpcCallFrame: Validator<RpcCallFrame> = v.object({
+  type: v.string(),
+  from: v.string(),
+  to: v.string().optional(),
+  input: v.string(),
+  error: v.string().optional(),
+  calls: v.lazy(() => v.array(RpcCallFrame)).optional(),
+})
+const BlockTraceResponse = v.array(v.object({ result: RpcCallFrame }))
 
 const Bytes32Response = vData(32)
 const BytesResponse = vData()

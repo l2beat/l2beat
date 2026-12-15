@@ -27,6 +27,7 @@ import {
   isLimitExceededError,
   type RpcBlock,
   type RpcBlockWithTransactions,
+  type RpcCallFrame,
   type RpcLog,
   type RpcReceipt,
   type RpcTransaction,
@@ -90,6 +91,11 @@ export interface IRpcClient extends BlockClient, LogsClient {
   getTransactionReceipts(txHashes: string[]): Promise<Receipt[]>
   /** Every receipt of a block in one call (eth_getBlockReceipts). */
   getBlockReceipts(blockNumber: number): Promise<Receipt[]>
+  /**
+   * The call tree of each transaction of a block, in block order
+   * (`debug_traceBlockByNumber` with the call tracer). The RPC must serve debug methods
+   */
+  getBlockCallFrames(blockNumber: number): Promise<RpcCallFrame[]>
   getBalance(
     holder: EthereumAddress,
     blockNumber: number | 'latest',
@@ -258,6 +264,10 @@ export class RpcClient implements IRpcClient {
       })
     }
     return receipts.map(toReceipt)
+  }
+
+  async getBlockCallFrames(blockNumber: number): Promise<RpcCallFrame[]> {
+    return await this.ethRpcClient.traceBlockByNumber(BigInt(blockNumber))
   }
 
   async getBalance(
