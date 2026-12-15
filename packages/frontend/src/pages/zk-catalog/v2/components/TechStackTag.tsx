@@ -20,11 +20,13 @@ export function TechStackTag({
   displayType?: 'name' | 'type' | 'typeAndName'
   className?: string
 }) {
+  // A button takes keyboard focus, which opens the tooltip with the warning.
+  const Tag = tag.warning && !withoutTooltip ? 'button' : 'div'
   return (
     // A warning links to its source, so the pointer must be able to reach it.
     <Tooltip disableHoverableContent={tag.warning ? false : undefined}>
       <TooltipTrigger asChild disabled={withoutTooltip}>
-        <div
+        <Tag
           className={cn(
             'select-none rounded-sm border px-1.5 py-1 font-medium text-[13px] leading-none',
             tag.warning && 'flex items-center gap-1',
@@ -42,7 +44,7 @@ export function TechStackTag({
           {displayType === 'typeAndName'
             ? `${tag.type}: ${tag.name}`
             : tag[displayType]}
-        </div>
+        </Tag>
       </TooltipTrigger>
       {/* Closer than the 4px between rows of tags, or a tag in the row above
           takes over the tooltip on the way to the link. */}
