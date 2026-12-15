@@ -10,6 +10,10 @@
     "lastProcessedDepositId"
   ],
   "fields": {
+    "owner": {
+      "severity": "HIGH",
+      "permissions": [{ "type": "upgrade" }]
+    },
     "liquidity": {
       "edit": ["format", "EthereumAddress"]
     }

@@ -1,7 +1,7 @@
 {
   "name": "zkfair",
   "timestamp": 1791789247,
-  "configHash": "0x165b2fa317c5fcb4ab36b64fac821004db46740e9185313af177d73d758fb099",
+  "configHash": "0x4fc7da106b565c04704922315aba5c9ff2ecd4f5eaa25afb1f2a5b6679ec01c2",
   "entries": [
     {
       "name": "ZKFairAdmin",
@@ -189,8 +189,13 @@
           }
         },
         "cdkValidium": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
-        "getMinDelay": 86400
+        "getMinDelay": 86400,
+        "timelockAdmins": [
+          "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527"
+        ]
       },
+      "fieldMeta": { "timelockAdmins": { "severity": "HIGH" } },
       "implementationNames": {
         "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": "CDKValidiumTimelock"
       }
@@ -1200,16 +1205,35 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0x796e683a2c302b5dfcddc3f508839560530d000ca9c23f3ccdee7dcb5b0b790c",
+  "permissionsConfigHash": "0xcf349af08f5984f2215013346ee3a45921e814628ee780a1d09e0bc1b246c1fd",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "delay": 86400,
+          "role": ".timelockAdmins"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3",
+          "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527": {
       "receivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
           "role": "admin",
           "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" }
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
+            }
           ]
         },
         {
@@ -1217,7 +1241,11 @@
           "from": "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b",
           "role": "admin",
           "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" }
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
+            }
           ]
         },
         {
@@ -1225,7 +1253,11 @@
           "from": "eth:0x997CfB0838544f68E59f877EDc905001456F125b",
           "role": "admin",
           "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" }
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
+            }
           ]
         },
         {
@@ -1233,17 +1265,23 @@
           "from": "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
           "role": "admin",
           "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" }
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
+            }
           ]
         }
       ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
-          "from": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3",
-          "role": ".owner"
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "delay": 86400,
+          "role": ".timelockAdmins"
         }
-      ]
+      ],
+      "eoaWithUpgradePermissions": true
     },
     "eth:0xFA12a0567fa25fB45405Efd3786b565941E3E84b": {
       "receivedPermissions": [

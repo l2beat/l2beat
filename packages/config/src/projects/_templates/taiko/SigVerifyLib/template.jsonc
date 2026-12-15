@@ -4,5 +4,6 @@
   "name": "SigVerifyLib",
   "description": "Library for verifying signatures.",
   "ignoreMethods": ["proxiableUUID"],
-  "category": "spam"
+  "category": "spam",
+  "retirement": { "kind": "protocol" }
 }

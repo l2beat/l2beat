@@ -96,6 +96,27 @@
       "//": "EtherFiAvsOperatorsManager: EigenLayer core is external",
       "ignoreRelatives": ["avsDirectory", "delegationManager", "avsOperators"]
     },
+    "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9": {
+      "//": "AvsOperator UpgradeableBeacon: owned by AvsOperatorManager, whose owner upgrades it via upgradeEtherFiAvsOperator",
+      "fields": {
+        "ownerController": {
+          "handler": {
+            "type": "call",
+            "address": "{{ owner }}",
+            "method": "function owner() view returns (address)",
+            "args": [],
+            "ignoreRelative": true
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "mutates": ["implementation"],
+              "description": "upgrade the AvsOperator UpgradeableBeacon implementation via AvsOperatorManager.upgradeEtherFiAvsOperator."
+            }
+          ]
+        }
+      }
+    },
     "eth:0x6Db24Ee656843E3fE03eb8762a54D86186bA6B64": {
       "//": "KINGDistributor (CumulativeMerkleDrop): the KING/LRT-squared/Liquid reward subgraph and its LayerZero OFT are separate products, out of scope for the weETH staking core",
       "ignoreRelatives": ["token", "oftAdapter", "endpoint"]

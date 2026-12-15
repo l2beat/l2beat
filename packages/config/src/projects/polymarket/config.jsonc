@@ -179,6 +179,12 @@
         }
       }
     },
+    // Kernel v0.3.1 smart account; supportsModule(uint256) reverts out of bounds
+    // when auto-probed, and ERC-4337 EntryPoint is chain-level infrastructure.
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "ignoreMethods": ["supportsModule"],
+      "ignoreRelatives": ["entrypoint"]
+    },
     // Chain-level native token predeploy, not part of the protocol.
     "matic:0x0000000000000000000000000000000000001010": {
       "ignoreDiscovery": true

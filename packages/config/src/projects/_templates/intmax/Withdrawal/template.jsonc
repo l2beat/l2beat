@@ -11,6 +11,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["withdrawalVerifier"],
           "description": "can update the verifier address and the list of tokens that can be withdrawn automatically, in contrast to those that have to be actively claimed."
         }
       ]

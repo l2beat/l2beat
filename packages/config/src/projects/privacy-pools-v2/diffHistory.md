@@ -1,3 +1,44 @@
+Generated with discovered.json: 0xa9490fc3bea74a5a0975cae8ee7829259a650e2c
+
+# Diff at Tue, 15 Dec 2026 09:23:03 GMT:
+
+- id: c79628c9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796886488
+- current timestamp: 1796886488
+
+## Description
+
+Model PoolVault UPGRADER_ROLE upgrade and verifier-replacement permissions read from AccessRouter.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886488 (main branch discovery), not current.
+
+```diff
+    contract PoolVault (eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed) [privacy-pools-v2/PoolVault] {
+    +++ description: Holds every pool asset and the state tree of note commitments and spent nullifiers.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.","type":"PERMISSION"}
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed","description":"replace the deposit, ragequit and transact verifiers on PoolVault.","role":".upgraders"}
+      receivedPermissions.11:
++        {"permission":"upgrade","from":"eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed","role":".upgraders"}
+    }
+```
+
 Generated with discovered.json: 0x16eed20267fb3fa1d360651066b8446394cc7e59
 
 # Diff at Mon, 14 Dec 2026 17:53:12 GMT:

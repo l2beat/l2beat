@@ -1,7 +1,7 @@
 {
   "name": "etherfi",
   "timestamp": 1794868372,
-  "configHash": "0x08c960d010c878609b53ecd91c3ff640e6e2bcb83b362ee02b6fae22f1f8e082",
+  "configHash": "0xe63f279ff3458cbad0d18b217e25e98d2f966b818e246d66c6ea134972bbb3c9",
   "entries": [
     {
       "name": "DepositContract",
@@ -608,7 +608,8 @@
         "$bytecodeAddresses": [],
         "$immutable": true,
         "implementation": "eth:0xf4718766a7fc8c81F788669B0985FAC03D064D29",
-        "owner": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a"
+        "owner": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a",
+        "ownerController": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761"
       },
       "fieldMeta": {
         "implementation": { "severity": "HIGH" },
@@ -5722,7 +5723,7 @@
     "eigenlayer/AVSOperator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "etherfi/AddressProvider": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "etherfi/AuctionManager": "0xe229e36317a8f060b4b7b9707ef94a533bfebb3a3b1f297a48c8cd984265dd03",
-    "etherfi/AvsOperatorManager": "0x4637722349b689a2975438a7b67565292a2d492f773f648e75f265c34620f680",
+    "etherfi/AvsOperatorManager": "0x9107ad614267884556cae7fc15d8b2d272a89c602c99809e20344651a163e7ab",
     "etherfi/Blacklister": "0x5a8e570685c41094b4b892489bb6a8f0f7509e1e71111612b374075e6bc5e562",
     "etherfi/CumulativeMerkleDrop": "0x5a8e570685c41094b4b892489bb6a8f0f7509e1e71111612b374075e6bc5e562",
     "etherfi/CumulativeMerkleRewardsDistributor": "0x5a8e570685c41094b4b892489bb6a8f0f7509e1e71111612b374075e6bc5e562",
@@ -5760,7 +5761,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26430603 },
-  "permissionsConfigHash": "0x9497a454e9f3bedc1beca407a72d3cb189378eeb3c9621b63f5a3646b61b33de",
+  "permissionsConfigHash": "0x0d27bb63869db6e43bfc1f46fda1c2ba46d546838f2ff321bd2595d5676b7ba0",
   "permissions": {
     "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a": {
       "directlyReceivedPermissions": [
@@ -5812,9 +5813,22 @@
           "role": ".owner"
         },
         {
+          "permission": "interact",
+          "from": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a",
+          "description": "upgrade the AvsOperator UpgradeableBeacon implementation via upgradeEtherFiAvsOperator.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9",
+          "description": "upgrade the AvsOperator UpgradeableBeacon implementation via AvsOperatorManager.upgradeEtherFiAvsOperator.",
+          "role": ".ownerController"
+        },
+        {
           "permission": "upgrade",
           "from": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a",
-          "role": "admin"
+          "description": "upgrade the AvsOperatorManager UUPS implementation.",
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
@@ -5863,9 +5877,34 @@
     "eth:0xcdd57D11476c22d265722F68390b036f3DA48c21": {
       "receivedPermissions": [
         {
+          "permission": "interact",
+          "from": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a",
+          "description": "upgrade the AvsOperator UpgradeableBeacon implementation via upgradeEtherFiAvsOperator.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+              "delay": 864000
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9",
+          "description": "upgrade the AvsOperator UpgradeableBeacon implementation via AvsOperatorManager.upgradeEtherFiAvsOperator.",
+          "role": ".ownerController",
+          "via": [
+            {
+              "address": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+              "delay": 864000
+            }
+          ]
+        },
+        {
           "permission": "upgrade",
           "from": "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a",
-          "role": "admin",
+          "description": "upgrade the AvsOperatorManager UUPS implementation.",
+          "role": ".owner",
           "via": [
             {
               "address": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",

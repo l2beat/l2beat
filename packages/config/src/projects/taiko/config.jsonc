@@ -58,6 +58,10 @@
       // Taiko depends on it only since the Shasta TaikoRisc0Verifier 0x059d... was deployed with it as immutable
       // riscoGroth16Verifier (tx 0xff70e373..., 2026-03-04); the Pacaya Risc0VerifierGateway called RiscZeroGroth16Verifier directly
       "critical": { "sinceTimestamp": 1772638115 },
+      "dependencies": {
+        // Duplicate of the template's verifier_73c457ba field (which models the active dependency).
+        "verifier": false
+      },
       "fields": {
         "verifier": {
           "handler": {
