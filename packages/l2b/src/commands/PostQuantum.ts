@@ -4,22 +4,27 @@ import type {
 } from '@l2beat/config'
 import {
   getPostQuantumPatchPath,
-  loadPostQuantumInfo,
+  previewPostQuantumInfo,
 } from '@l2beat/config/build/postQuantum/loadPostQuantumInfo'
 import { getDiscoveryPaths } from '@l2beat/discovery'
-import { assert } from '@l2beat/shared-pure'
-import { command, positional, string } from 'cmd-ts'
+import { boolean, command, flag, positional, string } from 'cmd-ts'
 import { existsSync, writeFileSync } from 'fs'
 import { join } from 'path'
 
 export const PostQuantum = command({
   name: 'pq',
   description:
-    'Lists the contracts of a project that rely on cryptography which is not post-quantum secure, as the post-quantum dashboard shows them. Creates an empty pq.json for the project if it has none. Rebuild packages/config first.',
+    'Lists the contracts of a project that rely on cryptography which is not post-quantum secure, as the post-quantum dashboard shows them, or would with an empty pq.json. Changes nothing unless --init is given. Rebuild packages/config first.',
   args: {
     project: positional({ type: string, displayName: 'project' }),
+    init: flag({
+      type: boolean,
+      long: 'init',
+      description:
+        'Create an empty pq.json for a project that has none. The file marks the project as reviewed and puts it on the dashboard.',
+    }),
   },
-  handler: ({ project }) => {
+  handler: ({ project, init }) => {
     const discovered = join(
       getDiscoveryPaths().discovery,
       project,
@@ -31,11 +36,17 @@ export const PostQuantum = command({
     }
     const path = getPostQuantumPatchPath(project)
     if (!existsSync(path)) {
-      writeFileSync(path, '{\n  "exclude": [],\n  "include": []\n}\n')
-      console.log(`Created ${path}\n`)
+      if (init) {
+        writeFileSync(path, '{\n  "exclude": [],\n  "include": []\n}\n')
+        console.log(`Created ${path}\n`)
+      } else {
+        // The file alone marks a project as reviewed, so looking must not create it
+        console.log(
+          `${project} has no pq.json: it is not reviewed and not on the dashboard. This is what an empty one would list. Run with --init to create it.\n`,
+        )
+      }
     }
-    const info = loadPostQuantumInfo(project)
-    assert(info !== undefined, `${path} was not read`)
+    const info = previewPostQuantumInfo(project)
 
     const byKind: Record<PostQuantumActionKind, ProjectPostQuantumContract[]> =
       {
