@@ -1,3 +1,193 @@
+Generated with discovered.json: 0x45215ca75a4158e5ae4e2b6bb8eef8515a98aa8c
+
+# Diff at Tue, 15 Dec 2026 10:16:45 GMT:
+
+- id: 92172f9b
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@adda166467f19d10fcc0b6962679b4ef6eeeeda7 block: 1796161680
+- current timestamp: 1797289455
+
+## Description
+
+SequencerInbox upgraded: batches are now signed by Espresso's Chain Adjacent Service (CAS), a separate service running in a TEE that checks each batch against the blocks finalized on Espresso. Before, the batch poster itself had to run in a TEE and sign every batch. The signature goes in front of the batch data, posted through the standard Arbitrum batch functions, which reverted before. Empty batches now need no signature. Batch poster rotated.
+
+DAC keyset changed from 5/7 to 2/3, keeping three of the previous members. Force-inclusion delay increased from 3d to 9d (`delayBlocks` 21600 -> 64800).
+
+New EspressoTEEVerifier and EspressoNitroTEEVerifier, with one registered enclave hash, the CAS image's. The EspressoNitroTEEVerifier keeps the same code. The verifier and its ProxyAdmin are owned by a 2/2 SafeL2 of Caldera Multisig 1 and the SafeL2 that owned the previous verifier, replacing the EOA that owned the previous ProxyAdmin. The NitroEnclaveVerifier is unchanged.
+
+RollupProxy `wasmModuleRoot` changed to an unpublished root. The ArbOS version is unchanged (v59).
+
+All 24 contracts are templatized.
+
+Implementation diffs:
+
+- SequencerInbox: https://disco.l2beat.com/diff/arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575/arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527
+- EspressoTEEVerifier: https://disco.l2beat.com/diff/arb1:0xDc015036Da095a8453bd6bBf06D877377c6064B7/arb1:0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD
+
+## Watched changes
+
+```diff
+    contract RollupProxy (arb1:0x374de579AE15aD59eD0519aeAf1A23F348Df259c) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
++++ description: ArbOS version derived from known wasmModuleRoots.
+      values.arbOsFromWmRoot:
+-        "0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996be3a2d2b19813e83"
++        "0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473"
++++ description: Root hash of the WASM module used for execution, like a fingerprint of the L2 logic. Can be associated with ArbOS versions.
++++ severity: HIGH
+      values.wasmModuleRoot:
+-        "0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996be3a2d2b19813e83"
++        "0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473"
+    }
+```
+
+```diff
+    EOA (arb1:0x3918b6ecc471211a942B0A904fbFb36302348f6B) {
+    +++ description: None
+      receivedPermissions.1:
+-        {"permission":"interact","from":"arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C","description":"Can submit transaction batches or commitments to the SequencerInbox contract on the host chain.","role":".batchPosters"}
+    }
+```
+
+```diff
+    contract SafeL2 (arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb","description":"add, remove or disable supported enclave hashes.","role":".owner"},{"permission":"interact","from":"arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb","description":"change the TEE verifier contract.","role":".owner"}]
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ProxyAdmin (arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870) [global/ProxyAdmin]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract EspressoTEEVerifier (arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro]
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+```
+
+```diff
+-   Status: DELETED
+    contract EspressoNitroTEEVerifier (arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices]
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+```
+
+```diff
+    contract SequencerInbox (arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C) [orbitstack/SequencerInbox_Espresso_CAS] {
+    +++ description: Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch.
+      template:
+-        "orbitstack/SequencerInbox_Espresso"
++        "orbitstack/SequencerInbox_Espresso_CAS"
+      sourceHashes.1:
+-        "0x02b5ed4b727632bc3bef07ea342e78a72508a1be7313d874dfd5ee7511a4e571"
++        "0x8ed81f5b8a4aad6e8e716e8dd885c13f5d8c82ea0bf065dbe075357d0c5c94d8"
+      description:
+-        "The Espresso TEE sequencer (registered in this contract) can submit transaction batches or commitments here."
++        "Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch."
+      values.$implementation:
+-        "arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575"
++        "arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527"
+      values.$pastUpgrades.3:
++        ["2026-12-08T23:41:48.000Z","0x38f45c9198b10ae5901cc1b92571d5fe4c1b1a997637497d22109fdb9cdc0304",["arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527"]]
+      values.$upgradeCount:
+-        3
++        4
++++ severity: LOW
+      values.batchPosters.0:
+-        "arb1:0x3918b6ecc471211a942B0A904fbFb36302348f6B"
++        "arb1:0x9FF10437A160d676ef4DdA530fE4a577E6bFA54B"
+      values.dacKeyset.requiredSignatures:
+-        5
++        2
+      values.dacKeyset.membersCount:
+-        7
++        3
+      values.dacKeyset.blsSignatures.0:
++        "YBYz7pq52RdV2sy0RXzbdAC5lxMj9jfJ5er3kIoCExnq5Y5sMcvjnSyhnbX4p+Tugg7UkX+1ZYZJmbdpynjLqmoFP2EBEFU1xS43apaOGLi3dzHefw9PqK2KTmiOL9hAlQQypV4qurFOqyZ3uT2QRADoFSHJgb91wRaqHiRfxlYa2hvUfjlkZGU7lGn9ARqI/hJsFG48feHCZVnbyu6tfR95qGnoIb7Ag0n/68vD8dhmfgdjbANHjj08+qPd4YW25AAadZDXUfESz4eMI1rfFjsz1FJspycxYS23KanYs22WMt0pp5p2EmNXP0RDtTUh4AkZOGNl3S5R9JS+FDFOdl5OrSgJEBgsUZ/gR/rzH9AGqG8phbynGBcy4DmtTfm/Lg=="
+      values.dacKeyset.blsSignatures.1:
+-        "YAdccOhhdoR5ebeCBUcvB3zjr4PdODevdDf0apPH2L8OCWg43TM0guKRXrjBmpjLuBcESfCL46t/cOIHJKIxMWAoUuN/7iCFH0OlwNocn54eBd9h8+JY3G6f3o5oCneT1BIWORoXDL2QcjT6CBPT4ozcMx+zlE6JC8HwBo2YTte6XEuZ4ohTHgvbLCVay4GxcBLvO+W67sFglvcq93gXUN2jkWQLQf0PdxCAUv9N4tAZDdj1KCkDP3Q1hzrTe7s89xHT7fH1pHeJPvqfXlO5Tx0JdG1HxfXiDTFj+/yvUQtRzPqG0N1s8INJpAmPje2UXA+OYRgbE0YHcjZPshExGyji5I2JINMXZlF5EK/fMPtnl9+l2nJbL8HcNHkKHDcFRw=="
+      values.dacKeyset.blsSignatures.2:
+-        "YAXjOqC2gc4lRXpkO/FjZc/NnLS2XqqEkuKXQQEZo0XEODZ1VMJ9SqUUFagcKcaaiAKiAzPA0MtWhAv5qAs5o84USo/1s2ul5GJGzOVgX4zF9ugLBkP6QHApvh84yW1utwIv9iFHgE6Kzy/pzjVyJ2PUPlZrdu3lK4PZtyW6YAQjoLuzzfzO1ptc/iZieCOjTQ6UCCzS6Ag8YzkkLqSYCxOSPvJKUIBUlD8LxSnaPF+5l0VSTGw2Xlpwl7ZORurfTQe6rCaqRSn6bJqY48V1jHB1R1c0z8hIvNrDrd8bJzbg3Mw0vhYNxz6o3dgyNcDmixAG4cv5kmKiWnKLFmUcgq2Ay6dflAauELpfILtgYanZtVlndgEHaOnprzrFKoS9gQ=="
+      values.dacKeyset.blsSignatures.3:
+-        "YBMdsmrIuvbmaOrRKmRJFWi/+jDtQrEVHkfPZYyhCuc+6DH75M9LZz2mOq+4E1xFOxe8vmZiqXMFi2BQ4INK/ADW6wq6z6XijEbgyP6z1gkHCBNjRC97eJqix+GVdeV+OASNy+3mRPcWFABm0IXREhcQCBU2MNeMHBBw/UdQ6JX3LUHAsMBgIHBU72yT2DljgwDLuaZJu8C/WXiQvM8kTzb/4vMiSoPuuEzyhACu2JdBuxIXZrugr1WIejjpuZN1Zg/q3XtqoyucQQDddZVHnXxtEOMwNp6X9eWjFeBWnCXsz/DDjBTL986n/Kr43o7BdRXX9JZxTqVdVBrUY9an5Acg8P71088NESuILnJ6f4EZas52K2Sb5z6zOl8ntOTiDQ=="
+      values.dacKeyset.blsSignatures.4:
+-        "YBW9i8DrZvh+IE2YBRep19lmgDUy2CdHSgpC8/22ZqoThpA9IPUN+VspgsTMb4z60xLoUcArng8j3kcVagIY5nPsB9vefk/6HSWYlOMwsirVXIYt59+w6B90uq2ca+Npog/6coVFJvdvOVXDa4A0mqwAgLI0BX4RClX/aTIT5LzxkBFUcvk0/p0iu7FGqeedywbmZjTAfA8YUOD/uoFU1bFUFJ5SYj5w5Dxv6BSFAiKdpxrEMQ2XiHFCfXSQ4WYyVgn9fpDlFDFBhyRRZTzJjoJA8B9IyeG7gF18Gz7gNIAY3Fge8EzKv7StfW3kIh1B7wXCTnXWm9fLG8a8bSYX3iDScWVOPT1xid05ISKN3OLhVZE506Lgz0z9YOp348Q8xg=="
+      values.dacKeyset.blsSignatures.6:
+-        "YBYz7pq52RdV2sy0RXzbdAC5lxMj9jfJ5er3kIoCExnq5Y5sMcvjnSyhnbX4p+Tugg7UkX+1ZYZJmbdpynjLqmoFP2EBEFU1xS43apaOGLi3dzHefw9PqK2KTmiOL9hAlQQypV4qurFOqyZ3uT2QRADoFSHJgb91wRaqHiRfxlYa2hvUfjlkZGU7lGn9ARqI/hJsFG48feHCZVnbyu6tfR95qGnoIb7Ag0n/68vD8dhmfgdjbANHjj08+qPd4YW25AAadZDXUfESz4eMI1rfFjsz1FJspycxYS23KanYs22WMt0pp5p2EmNXP0RDtTUh4AkZOGNl3S5R9JS+FDFOdl5OrSgJEBgsUZ/gR/rzH9AGqG8phbynGBcy4DmtTfm/Lg=="
+      values.espressoTEEVerifier:
+-        "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb"
++        "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475"
+      values.keySetUpdates:
+-        1
++        2
+      values.maxTimeVariation.delayBlocks:
+-        21600
++        64800
+      values.maxTimeVariation.delaySeconds:
+-        259200
++        777600
+      values.setIsBatchPosterCount:
+-        3
++        5
+      values.ESPRESSO_CERT_LEN:
++        137
+      implementationNames.arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575:
+-        "SequencerInbox"
+      implementationNames.arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527:
++        "SequencerInbox"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Caldera Multisig 1 (arb1:0x6FD149B3d41fd860B9Da1A6fE54e902eF41F68BF) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract ProxyAdmin (arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e) [global/ProxyAdmin]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract SafeL2 (arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract EspressoTEEVerifier (arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2]
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+```
+
+```diff
++   Status: CREATED
+    contract EspressoNitroTEEVerifier (arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices]
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+```
+
+## Source code changes
+
+```diff
+.../.flat/Caldera Multisig 1/GnosisSafeL2.sol      | 1108 +++
+ .../.flat/Caldera Multisig 1/GnosisSafeProxy.p.sol |   38 +
+ .../EspressoTEEVerifier.sol => /dev/null           | 7047 --------------------
+ ...0xA28B3f010ceee06874Df24054F7342C18E54C23e.sol} |    0
+ .../SafeL2.sol                                     |    0
+ .../SafeProxy.p.sol                                |    0
+ .../SafeL2.sol                                     | 1286 ++++
+ .../SafeProxy.p.sol                                |   42 +
+ .../SequencerInbox/SequencerInbox.sol              |  397 +-
+ 9 files changed, 2736 insertions(+), 7182 deletions(-)
+```
+
 Generated with discovered.json: 0x67c26ac271e474451693763c898375c4cc3167d1
 
 # Diff at Mon, 14 Dec 2026 17:52:40 GMT:

@@ -5,5 +5,14 @@
   "initialAddresses": ["arb1:0x6B71AFb4b7725227ab944c96FE018AB9dc0434b8"],
   "names": {
     "arb1:0x2B1FbeE3c7D278bFD9E179893FF304fE49FA7DDF": "ApeChainMultisig"
+  },
+  "overrides": {
+    "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475": {
+      // The EspressoTEEVerifier implementation is verified on Sourcify but not
+      // on Arbiscan, so discovery cannot fetch its source.
+      "manualSourcePaths": {
+        "arb1:0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD": "https://repo.sourcify.dev/42161/0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD"
+      }
+    }
   }
 }
