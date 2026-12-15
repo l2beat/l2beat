@@ -28,7 +28,7 @@ export function PartiesCell({
   linkClassName,
 }: Props) {
   return (
-    <Tooltip>
+    <Tooltip contentInHtml>
       <TooltipTrigger asChild disabledOnTouch>
         <TableLink
           href={`${href}#${PARTIES.sectionId}`}
@@ -46,6 +46,7 @@ export function PartiesCell({
       </TooltipTrigger>
       <TooltipContent fitContent collisionPadding={16}>
         <PizzaRosetteTooltip
+          includeDescriptionsInHtml
           isUnderReview={isUnderReview}
           title={PARTIES.title}
           values={values}
