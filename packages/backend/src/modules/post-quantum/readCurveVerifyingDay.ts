@@ -103,9 +103,7 @@ export async function readCurveVerifyingDay(
       transactions: row.check_block_transactions,
       curveVerifyingTransactions: row.check_block_curve_verifying_transactions,
     }
-    const onNode = countCurveVerifyingBlock(
-      (await node.getBlockCallFrames(checkBlock)).map((trace) => trace.result),
-    )
+    const { figures: onNode } = await readNodeBlock(node, checkBlock)
     if (
       onNode.transactions !== onDune.transactions ||
       onNode.curveVerifyingTransactions !== onDune.curveVerifyingTransactions
@@ -179,7 +177,6 @@ async function readNodeBlock(
     node.getBlockWithTransactions(blockNumber),
     node.getBlockCallFrames(blockNumber),
   ])
-  // The figures go into a day stored as complete with nothing else to check them.
   // A node can answer with another block than the one asked for, and the two
   // calls can reach nodes on different forks: as many traces as transactions
   // would still pass, so each trace must name the transaction at its place
