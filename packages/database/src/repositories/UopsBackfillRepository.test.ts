@@ -14,11 +14,10 @@ describeDatabase(UopsBackfillRepository.name, (db) => {
     projectId,
     firstDay: day,
     lastDay: day,
-    createdBy: 'operator',
+    allowDecrease: false,
     rulesHash: 'rules',
     adjustCountHash: 'adjust',
-    commitSha: null,
-    note: null,
+    commitSha: 'sha',
   }
   beforeEach(async () => {
     await jobs.insert(job)
@@ -30,30 +29,21 @@ describeDatabase(UopsBackfillRepository.name, (db) => {
     await db.indexerState.deleteAll()
   })
 
-  it('enforces a single active job and checks inclusive overlap with computed jobs', async () => {
-    expect(await jobs.findRunnable(projectId)).toEqual(
-      await jobs.getById(job.id),
+  it('reserves the project until publication and never reuses a declaration ID', async () => {
+    expect(await jobs.findActive(projectId)).toEqual(
+      await jobs.findById(job.id),
     )
-    await jobs.update(job.id, 'queued', { status: 'paused' })
     await expect(jobs.insert({ ...job, id: 'b' })).toBeRejectedWith(/unique/)
-    expect(await jobs.findRunnable(projectId)).toEqual(undefined)
-    expect(await jobs.update(job.id, 'queued', { status: 'running' })).toEqual(
+    await jobs.update(job.id, 'running', { status: 'computed' })
+    await expect(jobs.insert({ ...job, id: 'b' })).toBeRejectedWith(/unique/)
+    expect(await jobs.update(job.id, 'running', { status: 'failed' })).toEqual(
       false,
     )
-    await jobs.update(job.id, 'paused', { status: 'computed' })
-    expect(await jobs.hasConflict(projectId, day, day + UnixTime.DAY)).toEqual(
-      true,
-    )
-    expect(
-      await jobs.hasConflict(projectId, day + UnixTime.DAY, day + UnixTime.DAY),
-    ).toEqual(false)
-    await jobs.insert({
-      ...job,
-      id: 'b',
-      firstDay: day + UnixTime.DAY,
-      lastDay: day + UnixTime.DAY,
-    })
-    expect((await jobs.getAll()).length).toEqual(2)
+    await jobs.update(job.id, 'computed', { status: 'applied' })
+    expect(await jobs.findActive(projectId)).toEqual(undefined)
+    await expect(jobs.insert(job)).toBeRejectedWith(/unique/)
+    await jobs.insert({ ...job, id: 'b' })
+    expect((await jobs.findActive(projectId))?.id).toEqual('b')
   })
 
   it('persists sums and the cursor together only once, keeping the snapshot', async () => {
@@ -81,7 +71,6 @@ describeDatabase(UopsBackfillRepository.name, (db) => {
       ],
     }
     await days.insertMany([row])
-    await jobs.update(job.id, 'queued', { status: 'running' })
     const next = {
       ...row,
       nextBlock: 2,
@@ -98,7 +87,6 @@ describeDatabase(UopsBackfillRepository.name, (db) => {
       expect(await days.checkpoint(row, 1)).toEqual(false)
     })
     expect(await days.getByBackfillId(job.id)).toEqual([next])
-    expect((await days.getProgress())[0]?.nextBlock).toEqual(2)
   })
 
   it('locks a closed UTC range and updates only existing UOPS', async () => {

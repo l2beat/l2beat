@@ -1234,14 +1234,11 @@ model UopsBackfill {
   status          String
   rulesHash       String
   adjustCountHash String
-  commitSha       String?
-  note            String?
-  createdBy       String
-  appliedBy       String?
+  commitSha       String
+  allowDecrease   Boolean
   waitingReason   String?
   waitingSince    DateTime?
   createdAt       DateTime          @default(now())
-  startedAt       DateTime?
   computedAt      DateTime?
   appliedAt       DateTime?
   revertedAt      DateTime?

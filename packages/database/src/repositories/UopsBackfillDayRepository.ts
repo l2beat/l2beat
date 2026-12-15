@@ -52,13 +52,6 @@ export class UopsBackfillDayRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
-  async getProgress() {
-    return await this.db
-      .selectFrom('UopsBackfillDay')
-      .select(['backfillId', 'start', 'end', 'nextBlock', 'status'])
-      .execute()
-  }
-
   /** Caller holds the running job's lock. Never overwrite the original daily snapshot. */
   async checkpoint(row: UopsBackfillDayRecord, expectedNextBlock: number) {
     const { nextBlock, lastHash, count, uopsCount, status, note } = row

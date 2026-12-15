@@ -7,14 +7,11 @@ CREATE TABLE "UopsBackfill" (
     "status" TEXT NOT NULL,
     "rulesHash" TEXT NOT NULL,
     "adjustCountHash" TEXT NOT NULL,
-    "commitSha" TEXT,
-    "note" TEXT,
-    "createdBy" TEXT NOT NULL,
-    "appliedBy" TEXT,
+    "commitSha" TEXT NOT NULL,
+    "allowDecrease" BOOLEAN NOT NULL,
     "waitingReason" TEXT,
     "waitingSince" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "startedAt" TIMESTAMP(3),
     "computedAt" TIMESTAMP(3),
     "appliedAt" TIMESTAMP(3),
     "revertedAt" TIMESTAMP(3),
@@ -51,4 +48,4 @@ ALTER TABLE "UopsBackfillDay" ADD CONSTRAINT "UopsBackfillDay_backfillId_fkey" F
 
 CREATE UNIQUE INDEX "UopsBackfill_one_active_per_project"
     ON "UopsBackfill" ("projectId")
-    WHERE "status" IN ('queued', 'running', 'paused');
+    WHERE "status" IN ('running', 'computed');

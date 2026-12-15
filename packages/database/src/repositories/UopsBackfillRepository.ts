@@ -4,9 +4,7 @@ import { BaseRepository } from '../BaseRepository'
 import type { UopsBackfill } from '../kysely/generated/types'
 
 export type UopsBackfillStatus =
-  | 'queued'
   | 'running'
-  | 'paused'
   | 'computed'
   | 'applied'
   | 'cancelled'
@@ -30,9 +28,8 @@ type NewJob = Pick<
   | 'lastDay'
   | 'rulesHash'
   | 'adjustCountHash'
-  | 'createdBy'
+  | 'allowDecrease'
   | 'commitSha'
-  | 'note'
 >
 
 function toRecord(row: Selectable<UopsBackfill>): UopsBackfillRecord {
@@ -53,51 +50,28 @@ export class UopsBackfillRepository extends BaseRepository {
         ...job,
         firstDay: UnixTime.toDate(job.firstDay),
         lastDay: UnixTime.toDate(job.lastDay),
-        status: 'queued',
+        status: 'running',
       })
       .execute()
   }
 
-  async getAll() {
-    const rows = await this.db
-      .selectFrom('UopsBackfill')
-      .selectAll()
-      .orderBy('createdAt', 'desc')
-      .execute()
-    return rows.map(toRecord)
-  }
-
-  async findRunnable(projectId: ProjectId) {
+  async findById(id: string) {
     const row = await this.db
       .selectFrom('UopsBackfill')
       .selectAll()
-      .where('projectId', '=', projectId)
-      .where('status', 'in', ['queued', 'running'])
+      .where('id', '=', id)
       .executeTakeFirst()
     return row && toRecord(row)
   }
 
-  async hasConflict(
-    projectId: ProjectId,
-    firstDay: UnixTime,
-    lastDay: UnixTime,
-  ) {
+  async findActive(projectId: ProjectId) {
     const row = await this.db
       .selectFrom('UopsBackfill')
-      .select('id')
+      .selectAll()
       .where('projectId', '=', projectId)
-      .where((eb) =>
-        eb.or([
-          eb('status', 'in', ['queued', 'running', 'paused']),
-          eb.and([
-            eb('status', '=', 'computed'),
-            eb('lastDay', '>=', UnixTime.toDate(firstDay)),
-            eb('firstDay', '<=', UnixTime.toDate(lastDay)),
-          ]),
-        ]),
-      )
+      .where('status', 'in', ['running', 'computed'])
       .executeTakeFirst()
-    return !!row
+    return row && toRecord(row)
   }
 
   async getById(id: string, forUpdate = false) {
