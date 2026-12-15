@@ -3022,6 +3022,22 @@
       }
     },
     {
+      "name": "XssTest",
+      "address": "zksync:0x0000000000000000000000000000000000000000",
+      "type": "Contract",
+      "sourceHashes": [
+        "0x1f6b74229bb7f8b767365640096d3381a8a7c4a62667ba15534542d54f5dabbf"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "zksync:0x0000000000000000000000000000000000008007",
+      "sinceTimestamp": 1793704692,
+      "sinceBlock": 72737289,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "zksync:0x0000000000000000000000000000000000000000": "XssTest"
+      }
+    },
+    {
       "name": "ProtocolTimelockController",
       "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
       "type": "Contract",
@@ -5730,7 +5746,7 @@
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
   "usedBlockNumbers": { "ethereum": 26600915, "zksync2": 73323394 },
-  "permissionsConfigHash": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4",
+  "permissionsConfigHash": "0x9254d9944caa0e81a5f366e8ed37bee56a4345ba39937cd3e5a8c94b973feff1",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [

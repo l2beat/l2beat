@@ -1,3 +1,95 @@
+Generated with discovered.json: 0x233f5448a9c8800ed3a25cd61dfee5688c9e9de8
+
+# Diff at Tue, 15 Dec 2026 10:04:30 GMT:
+
+- id: 711ae56a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796303887
+- current timestamp: 1796303887
+
+## Description
+
+Regenerate permissions after removing the misleading emergency-bypass condition from the shared Polygon CDK Timelock delayed act permission.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796303887 (main branch discovery), not current.
+
+```diff
+    external contract PolygonAdminMultisig (eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","description":"add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.","role":".addPpRouteAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.0.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","description":"upgrade the implementation of wrapped tokens deployed by the bridge.","role":".proxiedTokensManager","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.4.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","description":"manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.","role":".defaultAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.6.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"description":"propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.","role":".timelockAdminAC","condition":"(no delay if in emergency state)","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.11.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.17:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.18:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.19:
++        {"permission":"upgrade","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"when PolygonZkEVM is in emergency state"}]}
+      receivedPermissions.20:
++        {"permission":"upgrade","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.13.via.1.delay:
+-        259200
+      receivedPermissions.13.via.1.condition:
+-        "(no delay if in emergency state)"
++        "when PolygonZkEVM is in emergency state"
+      receivedPermissions.13.from:
+-        "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.14.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.14.from:
+-        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.15.via.1.delay:
+-        259200
+      receivedPermissions.15.via.1.condition:
+-        "(no delay if in emergency state)"
++        "when PolygonZkEVM is in emergency state"
+      receivedPermissions.15.from:
+-        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
++        "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+      receivedPermissions.16.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "when PolygonZkEVM is in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        259200
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.1.condition:
+-        "(no delay if in emergency state)"
++        "when PolygonZkEVM is in emergency state"
+      directlyReceivedPermissions.1.delay:
+-        259200
+    }
+```
+
 Generated with discovered.json: 0x50a34132557c632c24b1c955577c50afdf17a230
 
 # Diff at Mon, 14 Dec 2026 17:53:10 GMT:
