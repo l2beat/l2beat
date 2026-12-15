@@ -15,7 +15,7 @@ DAC keyset changed from 5/7 to 2/3, keeping three of the previous members. Force
 
 New EspressoTEEVerifier and EspressoNitroTEEVerifier, with one registered enclave hash, the CAS image's. The EspressoNitroTEEVerifier keeps the same code. The verifier and its ProxyAdmin are owned by a 2/2 SafeL2 of Caldera Multisig 1 and the SafeL2 that owned the previous verifier, replacing the EOA that owned the previous ProxyAdmin. The NitroEnclaveVerifier is unchanged.
 
-RollupProxy `wasmModuleRoot` changed to a root not seen before. The chain stays on ArbOS 59.
+RollupProxy `wasmModuleRoot` changed to an unpublished root. The ArbOS version is unchanged (v59).
 
 All 24 contracts are templatized.
 
