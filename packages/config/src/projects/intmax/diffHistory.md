@@ -1,15 +1,15 @@
-Generated with discovered.json: 0x83c8d9ce3502cf24f0887b0f2801e87b1c2b20a3
+Generated with discovered.json: 0x4612b93217601f388889741c9f76b613414f7adc
 
-# Diff at Tue, 15 Dec 2026 09:28:29 GMT:
+# Diff at Tue, 15 Dec 2026 11:59:49 GMT:
 
 - id: 21f42317
-- author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1787230588
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1787230588
 - current timestamp: 1787230588
 
 ## Description
 
-Model Rollup owner UUPS upgrade permission and Withdrawal/Claim verifier mutation targets.
+Model Rollup, Withdrawal and Claim owner UUPS upgrade permission and Withdrawal/Claim verifier mutation targets.
 
 ## Config/verification related changes
 
@@ -29,6 +29,12 @@ discovery. Values are for block 1787230588 (main branch discovery), not current.
     contract INTMAX Multisig 2 (scr:0xA3C2a579af4cF3853172058e5c76d273DC1542DD) [GnosisSafe] {
     +++ description: None
       receivedPermissions.2.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.3.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.4.role:
 -        "admin"
 +        ".owner"
     }

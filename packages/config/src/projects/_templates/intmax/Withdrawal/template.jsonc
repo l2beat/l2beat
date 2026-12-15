@@ -9,6 +9,7 @@
     },
     "owner": {
       "permissions": [
+        { "type": "upgrade" },
         {
           "type": "interact",
           "mutates": ["withdrawalVerifier"],

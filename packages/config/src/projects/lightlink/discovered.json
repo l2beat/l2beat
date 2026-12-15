@@ -1159,7 +1159,7 @@
     "opstack/L1StandardBridge": "0xe12a1d11b528a86198802d42c94a6960c55724bcfaf859346be9755694a1c641"
   },
   "usedBlockNumbers": { "ethereum": 22208513 },
-  "permissionsConfigHash": "0x5706d30d19b1e34df12936c3820fd6e12d21ecadbc51fd5dc7370d282a44ad1b",
+  "permissionsConfigHash": "0x88d56daf3785399162225f2b02610be67cddfadd3d52ede603bd956354130e8d",
   "permissions": {
     "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8": {
       "receivedPermissions": [
@@ -1167,6 +1167,11 @@
           "permission": "interact",
           "from": "eth:0x624631881655a310adcF0d1336658Cc977609b72",
           "description": "can remove and add validators, update their voting power, and change the required threshold.",
+          "role": ".multisig"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x624631881655a310adcF0d1336658Cc977609b72",
           "role": ".multisig"
         },
         {

@@ -32,7 +32,12 @@
       "severity": "MEDIUM",
       "copy": "accessControl",
       "edit": ["get", "roles", "DEFAULT_ADMIN_ROLE", "members"],
-      "permissions": [{ "type": "act" }]
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules."
+        }
+      ]
     },
     "scNoDelay": {
       "severity": "MEDIUM",

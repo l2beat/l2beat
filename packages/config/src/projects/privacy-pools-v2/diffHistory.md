@@ -1,15 +1,15 @@
-Generated with discovered.json: 0xa9490fc3bea74a5a0975cae8ee7829259a650e2c
+Generated with discovered.json: 0xdbbfebedad7200f601f54b6524366d9f4fe8056f
 
-# Diff at Tue, 15 Dec 2026 09:23:03 GMT:
+# Diff at Tue, 15 Dec 2026 11:59:51 GMT:
 
 - id: c79628c9
-- author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796886488
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796886488
 - current timestamp: 1796886488
 
 ## Description
 
-Model PoolVault UPGRADER_ROLE upgrade and verifier-replacement permissions read from AccessRouter.
+No onchain change. PoolVault, Entrypoint, Keystore and ASPRegistry are upgradable by the UPGRADER_ROLE holder in AccessRouter.
 
 ## Config/verification related changes
 
@@ -30,12 +30,56 @@ discovery. Values are for block 1796886488 (main branch discovery), not current.
 ```
 
 ```diff
+    contract ASPRegistry (eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0) [privacy-pools-v2/ASPRegistry] {
+    +++ description: Publishes the association set provider's approved-label roots with their IPFS CIDs, and receives the data that ties each deposit to its label, encrypted to the ASP.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade ASPRegistry.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta:
++        {"upgraders":{"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade ASPRegistry.","type":"PERMISSION"}}
+    }
+```
+
+```diff
+    contract Keystore (eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71) [privacy-pools-v2/Keystore] {
+    +++ description: Account registry of Privacy Pools v2: one leaf per account with its nullifying key hash and auth policy, plus an optional X25519 viewing public key.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.","type":"PERMISSION"}
+    }
+```
+
+```diff
+    contract Entrypoint (eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3) [privacy-pools-v2/Entrypoint] {
+    +++ description: Deposit gate of Privacy Pools v2. It checks each deposit against its asset's configuration and keeps the vetting fee.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.","type":"PERMISSION"}
+    }
+```
+
+```diff
     contract SafeL2 (eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6) [GnosisSafe] {
     +++ description: None
-      receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed","description":"replace the deposit, ragequit and transact verifiers on PoolVault.","role":".upgraders"}
-      receivedPermissions.11:
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160","description":"replace the vault's verifiers, registries and tree limits.","role":".upgraders"}
+      receivedPermissions.5:
+-        {"permission":"interact","from":"eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160","description":"upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry, and replace the vault's verifiers, registries and tree limits.","role":".upgraders"}
+      receivedPermissions.10:
 +        {"permission":"upgrade","from":"eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed","role":".upgraders"}
+      receivedPermissions.11:
++        {"permission":"upgrade","from":"eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0","role":".upgraders"}
+      receivedPermissions.12:
++        {"permission":"upgrade","from":"eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71","role":".upgraders"}
+      receivedPermissions.13:
++        {"permission":"upgrade","from":"eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3","role":".upgraders"}
     }
 ```
 

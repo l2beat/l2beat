@@ -1,15 +1,15 @@
-Generated with discovered.json: 0xea33873f06cc485f8bf6a6158058973924f3ddc7
+Generated with discovered.json: 0x206f1714f731235f8b324f3909f4fd71e84698c0
 
-# Diff at Tue, 15 Dec 2026 09:23:05 GMT:
+# Diff at Tue, 15 Dec 2026 12:01:03 GMT:
 
 - id: 005df48a
-- author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796919156
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796919156
 - current timestamp: 1796919156
 
 ## Description
 
-Model ScrollOwner DEFAULT_ADMIN_ROLE act permission and annotate ScrollChain verifier dependency and stateless verifier retirement.
+Model ScrollOwner DEFAULT_ADMIN_ROLE as an interact permission and annotate ScrollChain verifier dependency and stateless verifier retirement.
 
 ## Config/verification related changes
 
@@ -20,8 +20,8 @@ discovery. Values are for block 1796919156 (main branch discovery), not current.
 ```diff
     contract TimelockSCSlow (eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd) [scroll/L1Timelock] {
     +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
-      directlyReceivedPermissions.0:
-+        {"permission":"act","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","role":".defaultAdmins"}
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins"}
     }
 ```
 
@@ -39,46 +39,8 @@ discovery. Values are for block 1796919156 (main branch discovery), not current.
 ```diff
     contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
     +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
-      receivedPermissions.10:
-+        {"permission":"interact","from":"eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","description":"set or replace the verifier of any version.","role":".owner","via":[{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.18:
-+        {"permission":"interact","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","description":"update the minimum delay message queue parameters and enforced mode parameters.","role":".owner","via":[{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.19:
-+        {"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.20:
-+        {"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.21:
-+        {"permission":"upgrade","from":"eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.22:
-+        {"permission":"upgrade","from":"eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.23:
-+        {"permission":"upgrade","from":"eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.24:
-+        {"permission":"upgrade","from":"eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.25:
-+        {"permission":"upgrade","from":"eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.26:
-+        {"permission":"upgrade","from":"eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.27:
-+        {"permission":"upgrade","from":"eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.28:
-+        {"permission":"upgrade","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.29:
-+        {"permission":"upgrade","from":"eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.30:
-+        {"permission":"upgrade","from":"eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.31:
-+        {"permission":"upgrade","from":"eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.32:
-+        {"permission":"upgrade","from":"eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.33:
-+        {"permission":"upgrade","from":"eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.34:
-+        {"permission":"upgrade","from":"eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.35:
-+        {"permission":"upgrade","from":"eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
-      receivedPermissions.36:
-+        {"permission":"upgrade","from":"eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins","via":[{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
     }
 ```
 

@@ -1205,7 +1205,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0x30758520713a879b272877d18b39ed1f097e74bc4903d275796b0d15ee921104",
+  "permissionsConfigHash": "0x0bc203018619cd4a9c637a57c6991023f52efbb7722e0bea179334346e9621b5",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [
@@ -1213,13 +1213,8 @@
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
-          "role": ".timelockAdmins"
-        },
-        {
-          "permission": "act",
-          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "role": ".timelockAdmins",
-          "condition": "when ZKFairValidium is in emergency state"
+          "condition": "(no delay if in emergency state)"
         },
         {
           "permission": "act",
@@ -1238,19 +1233,8 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "condition": "when ZKFairValidium is in emergency state"
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
-            {
-              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
             }
           ]
         },
@@ -1262,19 +1246,8 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "condition": "when ZKFairValidium is in emergency state"
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
-            {
-              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
             }
           ]
         },
@@ -1286,19 +1259,8 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "condition": "when ZKFairValidium is in emergency state"
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x997CfB0838544f68E59f877EDc905001456F125b",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
-            {
-              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
             }
           ]
         },
@@ -1310,19 +1272,8 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "condition": "when ZKFairValidium is in emergency state"
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
-            {
-              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
             }
           ]
         }
@@ -1332,13 +1283,8 @@
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
-          "role": ".timelockAdmins"
-        },
-        {
-          "permission": "act",
-          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "role": ".timelockAdmins",
-          "condition": "when ZKFairValidium is in emergency state"
+          "condition": "(no delay if in emergency state)"
         }
       ],
       "eoaWithUpgradePermissions": true
