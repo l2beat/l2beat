@@ -96,7 +96,8 @@ export function getPartyValue(
     case 'warning':
       // Yellow can mean limited reach, advance notice or a costly workaround.
       // Neither the extent of disclosure nor the amount exposed follows from it.
-      if (verb === 'stop') return 'Can stop'
+      if (verb === 'stop')
+        return sentiment === 'bad' ? 'Can stop' : 'Can disrupt'
       if (verb === 'see')
         return sentiment === 'bad' ? 'Can see' : 'Privacy at risk'
       if (id === 'codebreaker') return 'Setup risk'

@@ -127,7 +127,7 @@ export const tacitPayParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Tacit, the only relay the page uses, can refuse a spend. Self-submitting shows your public wallet.',
+      text: 'If the relay refuses a spend, the page lets you submit it yourself. The submitting wallet becomes public, so it must be unlinked.',
     },
     take: {
       sentiment: 'good',

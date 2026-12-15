@@ -94,7 +94,7 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: "Zama's screening endpoint can block an address, and the app then refuses writes. Another client skips it.",
+        text: "Zama's screening endpoint can block an address. A different client can skip screening and run its own relay.",
       },
       take: {
         sentiment: 'warning',
@@ -123,7 +123,7 @@ export function zamaCwParties(v: {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: `Each encrypted input needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors. The token owner can block users. A wrapper can also enforce the underlying token’s blacklist.`,
       },
       take: {

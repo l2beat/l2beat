@@ -70,7 +70,7 @@ export function privacyBoostParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'The hosted wallet relies on Sunnyside Labs and Alchemy even for users on Tor. It offers no custom RPC.',
       },
       take: {
@@ -91,7 +91,7 @@ export function privacyBoostParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'The enclave can refuse individual transfers. If it shuts down, deposits and private transfers stop. You can still force a public withdrawal.',
       },
       take: {

@@ -112,8 +112,20 @@ export function hinkalParties(v: { upgradeDelay: string }) {
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: 'Every released app depends on Hinkal’s relayers for withdrawals. They can refuse a spend.',
+        sentiment: 'bad',
+        text: 'Every released app needs Hinkal’s relayers. The SDK can submit directly, but a fresh sync still needs Hinkal’s snapshots.',
+        sources: [
+          {
+            title: 'Local proving loads both snapshots before syncing events',
+            url: `${SDK}data-structures/Hinkal/resetMerkleTrees.mjs#L36-L44`,
+            checked: '2026-12-15',
+          },
+          {
+            title: 'Snapshot downloads start at Hinkal’s server',
+            url: `${SDK}API/fetchCommitmentsCache.mjs#L1-L14`,
+            checked: '2026-12-15',
+          },
+        ],
       },
       take: {
         sentiment: 'warning',
@@ -134,8 +146,8 @@ export function hinkalParties(v: { upgradeDelay: string }) {
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: `The multisig can remove all relayers after ${v.upgradeDelay}. Only the SDK lets you withdraw directly from your own wallet.`,
+        sentiment: 'bad',
+        text: `The multisig can remove all relayers or install a verifier that rejects every proof after ${v.upgradeDelay}. Direct submission still needs a valid proof.`,
       },
       take: {
         sentiment: 'bad',

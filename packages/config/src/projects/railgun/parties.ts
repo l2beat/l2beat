@@ -90,7 +90,7 @@ export function railgunParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: "The holder of RailOxide's fixed PPoI list key can refuse a shield at once, which goes back to its sender.",
+        text: 'RailOxide only lets you return a rejected shield to its sender. Bypassing the PPoI list requires custom software that submits directly to the contracts.',
       },
       take: {
         sentiment: 'warning',
@@ -103,7 +103,7 @@ export function railgunParties(v: {
         text: `A vote can change what the pool requires users to reveal after ${notice}. Existing notes stay encrypted.`,
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: `RAIL voters can blocklist a token's shields ${notice} after a vote call.`,
       },
       take: v.keySetterAuthorized

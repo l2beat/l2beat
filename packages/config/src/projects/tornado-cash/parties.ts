@@ -82,7 +82,21 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       stop: {
         sentiment: 'good',
-        text: 'You can choose another relayer or run one yourself. The pools accept withdrawals from any address.',
+        text: 'You can switch relayers in settings. The app can reuse the previous choice for a minute. If all relayers disappear, you can submit from an unlinked address with gas.',
+        sources: [
+          {
+            title: 'Choosing a registered or custom relayer',
+            url: APP + 'store/relayer.js#L323-L393',
+          },
+          {
+            title: 'Relayer lookups share a one-minute cache',
+            url: APP + 'services/registry/index.js#L213-L220',
+          },
+          {
+            contract: 'Pool_1_ETH',
+            title: 'withdraw accepts proofs from any sender',
+          },
+        ],
       },
       take: {
         sentiment: 'good',

@@ -75,7 +75,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The app needs either Fast Relay or Cloaked Relay. It cannot submit a withdrawal itself.',
+        text: 'You can switch between Fast Relay and Cloaked Relay. If 0xbow stops hosting the app, you need a local build. Without either relayer, submit directly from an unlinked address with gas.',
         sources: [
           {
             title: "0xbow's v2 app lists Fast Relay as its own relayer",
@@ -100,7 +100,7 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
         sources: [
           {

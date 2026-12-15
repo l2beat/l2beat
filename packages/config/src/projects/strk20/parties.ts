@@ -73,8 +73,8 @@ export const strk20Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'You can run discovery and proving yourself. Deposits from Starknet addresses still need a prover with screening credentials.',
+      sentiment: 'bad',
+      text: 'You can run discovery and proving yourself. Deposits from Starknet addresses still require a prover with screening credentials.',
     },
     take: {
       sentiment: 'good',
@@ -93,8 +93,8 @@ export const strk20Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'The screener can refuse a deposit from a Starknet address. The same account can still receive payments and withdraw.',
+      sentiment: 'bad',
+      text: 'The screener can refuse deposits from Starknet addresses. StarkWare’s sequencer can exclude any pool transaction. Users cannot force inclusion.',
       sources: [
         {
           title: 'Deposits require a screening attestation',

@@ -93,7 +93,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Desktop stops if Predicate refuses a recipient or fails to answer. Direct submission bypasses screening.',
+      text: 'Direct submission bypasses Predicate’s screening. If Aztec Labs disappears, you also need your own nodes and a modified wallet to pay fees and load contract lists.',
     },
     take: {
       sentiment: 'warning',
@@ -113,11 +113,15 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Withdrawals and refunds need a live enclave signature. If Aztec Labs stops signing, you can run the approved image on AWS Nitro and register the enclave.',
+      text: 'You can replace a missing withdrawal or refund signer by registering the approved enclave on AWS Nitro. To bypass a censoring Aztec committee yourself, you must post a bond, win selection and prove the block.',
       sources: [
         {
           contract: 'TeeRegistry',
           title: 'One approved image for all portals',
+        },
+        {
+          title: 'Aztec’s bonded escape hatch',
+          url: 'https://github.com/l2beat/l2beat/blob/d54316f0878141b6e825e38f96129530ad65a04a/packages/config/src/projects/aztecnetwork/aztecnetwork.ts#L637-L641',
         },
       ],
     },

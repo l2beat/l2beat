@@ -27,7 +27,7 @@ The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fre
 
 ### Compliance
 
-Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI, and a transaction the user submits directly skips the check.
+Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI. RailOxide applies its list even when you submit directly. The contracts themselves do not check it.
 
 ### Fees
 
