@@ -31,6 +31,7 @@ const SERIES_NAMES = {
   acdt: 'ACDT',
   aa: 'AA breakout',
   focil: 'FOCIL breakout',
+  pqai: 'PQAI community call',
   pqcl: 'PQ consensus',
   pqel: 'PQ-EL breakout',
   pqts: 'PQ transaction signatures',
