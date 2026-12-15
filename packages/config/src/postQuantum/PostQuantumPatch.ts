@@ -1,6 +1,6 @@
 import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
-import { POST_QUANTUM_PRIMITIVES } from '../types'
+import { POST_QUANTUM_PRIMITIVES } from '../global/postQuantumPrimitives'
 
 const Address = v.string().transform(ChainSpecificAddress)
 

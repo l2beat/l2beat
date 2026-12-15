@@ -18,6 +18,7 @@ import { type Parser, v } from '@l2beat/validate'
 import type { ZkCatalogAttester } from './common/zkCatalogAttesters'
 import type { ZkCatalogTagType } from './common/zkCatalogTags'
 import type { OsiLicense, OsiLicenseId } from './crops/osiLicenses'
+import type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 // #region shared types
 export type Sentiment = 'bad' | 'warning' | 'good' | 'neutral' | 'UnderReview'
@@ -2946,19 +2947,7 @@ export const ProjectTvsConfigSchema = v.object({
 
 // #region post-quantum data
 
-/** Cryptography a contract can rely on that a quantum computer breaks, in the
- *  order a contract lists them. */
-export const POST_QUANTUM_PRIMITIVES = [
-  'BN254',
-  'BLS12-381',
-  'KZG',
-  'P-256',
-  'P-384',
-  'STARK curve',
-  'Ed25519',
-  'ECDSA',
-] as const
-export type PostQuantumPrimitive = (typeof POST_QUANTUM_PRIMITIVES)[number]
+export type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 export interface ProjectPostQuantum {
   /** Empty once the project has migrated. */

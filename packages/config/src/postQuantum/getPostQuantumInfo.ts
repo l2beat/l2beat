@@ -8,10 +8,12 @@ import {
 import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
 import {
   POST_QUANTUM_PRIMITIVES,
-  type PostQuantumMechanismRef,
   type PostQuantumPrimitive,
-  type ProjectPostQuantum,
-  type ProjectPostQuantumContract,
+} from '../global/postQuantumPrimitives'
+import type {
+  PostQuantumMechanismRef,
+  ProjectPostQuantum,
+  ProjectPostQuantumContract,
 } from '../types'
 import type { PostQuantumPatch } from './PostQuantumPatch'
 
