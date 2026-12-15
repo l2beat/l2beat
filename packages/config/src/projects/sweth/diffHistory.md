@@ -1,3 +1,72 @@
+Generated with discovered.json: 0x10fb4178abd98d07179db3ad352bd0a23280b061
+
+# Diff at Tue, 15 Dec 2026 23:35:57 GMT:
+
+- id: a3163d83
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1794917357
+- current timestamp: 1797289629
+
+## Description
+
+AccessControlManager: the Swell Multisig granted BOT to two EOAs through the Timelock. One, funded by a Swell Multisig member, has submitted swETH reports through the RepricingOracle since 2026-12-11. The other has no transactions yet.
+
+## Watched changes
+
+```diff
+    contract AccessControlManager (eth:0x625087d72c762254a72CB22cC2ECa40da6b95EAC) [sweth/AccessControlManager] {
+    +++ description: Central role and pause registry for one staking system. Its token, exit queue, deposit manager, operator registry and oracle check roles here and resolve each other's and the treasury's addresses through it. Paused now: deposits false, bot functions false, operator functions false, withdrawals false.
+      values.accessControl.BOT.members.2:
++        "eth:0x1cDbB9337141060c943c5b11f3a0232e6ffdcB75"
+      values.accessControl.BOT.members.3:
++        "eth:0xE800a4FFDA1476386AbcC9D9D65c0500E01b78ad"
++++ severity: HIGH
+      values.botAC.2:
++        "eth:0x1cDbB9337141060c943c5b11f3a0232e6ffdcB75"
++++ severity: HIGH
+      values.botAC.3:
++        "eth:0xE800a4FFDA1476386AbcC9D9D65c0500E01b78ad"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794917357 (main branch discovery), not current.
+
+```diff
+    contract Swell Multisig (eth:0x20fDF47509C5eFC0e1101e3CE443691781C17F90) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract swEXIT (eth:0x48C11b86807627AF70a34662D4865cF854251663) [sweth/ExitQueue] {
+    +++ description: Exit queue of the token. A holder burns tokens for an NFT claim that records the rate at request time (0.005 to 500 tokens per request). While its whitelist is on, only whitelisted addresses can request (whitelist enabled: false). Requests are processed in order only by the oracle during a bot report, with ETH pulled from the deposit manager. A claim pays the lower of the request-time and processing-time rate. New requests and claims revert while withdrawals are paused.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Swell Pauser Multisig (eth:0x6ad7cFCDA2CE9d9B9d310dEcB4bc16f200d3DfD7) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Swell Operations Multisig (eth:0x9522FFF064bCb2f319c330A72ee57195775168bC) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe456aa15c7a403430c61d36fb3b2b456ee95239d
 
 # Diff at Mon, 14 Dec 2026 17:53:21 GMT:
