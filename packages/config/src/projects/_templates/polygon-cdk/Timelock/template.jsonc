@@ -35,12 +35,8 @@
         },
         {
           "type": "act",
-          "delay": "{{getMinDelay}}"
-        },
-        {
-          "type": "act",
-          "delay": 0,
-          "condition": "when PolygonZkEVM is in emergency state"
+          "delay": "{{getMinDelay}}",
+          "condition": "(no delay if in emergency state)"
         }
       ]
     },

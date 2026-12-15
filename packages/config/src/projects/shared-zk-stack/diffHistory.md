@@ -9,7 +9,7 @@ Generated with discovered.json: 0x7619bf74c0c11da7c605088381e2a3ebf8aefd46
 
 ## Description
 
-Model ChainTypeManager executeUpgrade authority on Diamond (getChainTypeManager upgrade and ChainTypeManager owner act) and annotate Diamond getVerifier and RollupDAManager daPairs.
+Model ChainTypeManager executeUpgrade authority on Diamond (upgrade permission for the ChainTypeManager owner) and annotate Diamond getVerifier and RollupDAManager daPairs.
 
 ## Config/verification related changes
 
