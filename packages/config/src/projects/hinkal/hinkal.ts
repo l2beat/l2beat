@@ -5,6 +5,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
@@ -112,7 +113,7 @@ export const hinkal: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

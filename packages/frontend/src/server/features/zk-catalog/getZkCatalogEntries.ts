@@ -109,6 +109,7 @@ function getZkCatalogEntry(
     filterable: [
       ...(project.zkCatalogInfo.techStack.finalWrap ?? []),
       ...(project.zkCatalogInfo.techStack.zkVM ?? []),
+      ...(project.zkCatalogInfo.techStack.snark ?? []),
     ].map((techStack) => ({
       id: techStack.type,
       value: techStack.name,
