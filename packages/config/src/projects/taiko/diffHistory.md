@@ -9,7 +9,7 @@ Generated with discovered.json: 0x740124ee1e860533383bca5fe578cac597e650aa
 
 ## Description
 
-Model MainnetInbox and AutomataDcapV3Attestation UUPS upgrade permissions and remove misleading emergency-bypass condition from TaikoDAO delayed act permission.
+Model MainnetInbox and AutomataDcapV3Attestation UUPS upgrade permissions and remove 7d delay and emergency-bypass condition from TaikoDAO act permission.
 
 ## Config/verification related changes
 

@@ -1,7 +1,7 @@
 {
   "name": "zkfair",
   "timestamp": 1791789247,
-  "configHash": "0x4fc7da106b565c04704922315aba5c9ff2ecd4f5eaa25afb1f2a5b6679ec01c2",
+  "configHash": "0x030838cf1a3a0e5417fb1679305b196410f6e54c535eb7d92ecdf22a9793a1be",
   "entries": [
     {
       "name": "ZKFairAdmin",
@@ -193,9 +193,25 @@
         "timelockAdmins": [
           "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527"
+        ],
+        "timelockCancellers": [
+          "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527"
+        ],
+        "timelockExecutors": [
+          "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527",
+          "eth:0x9412eCbEE1e8dd25F347D6d8002f62eF540ddDAa"
+        ],
+        "timelockProposers": [
+          "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527",
+          "eth:0x9412eCbEE1e8dd25F347D6d8002f62eF540ddDAa"
         ]
       },
-      "fieldMeta": { "timelockAdmins": { "severity": "HIGH" } },
+      "fieldMeta": {
+        "timelockAdmins": { "severity": "HIGH" },
+        "timelockProposers": { "severity": "HIGH" },
+        "timelockExecutors": { "severity": "HIGH" },
+        "timelockCancellers": { "severity": "MEDIUM" }
+      },
       "implementationNames": {
         "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": "CDKValidiumTimelock"
       }
@@ -1205,7 +1221,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0x0bc203018619cd4a9c637a57c6991023f52efbb7722e0bea179334346e9621b5",
+  "permissionsConfigHash": "0x063ef4a7f9f42641072fb68204e5d16d997ca43735853d7f87388ae8bdb921e1",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [
@@ -1220,11 +1236,54 @@
           "permission": "act",
           "from": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3",
           "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins"
         }
       ]
     },
     "eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "cancel queued transactions.",
+          "role": ".timelockCancellers"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "execute transactions that are ready.",
+          "role": ".timelockExecutors"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins",
+          "via": [
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "propose transactions.",
+          "role": ".timelockProposers"
+        },
         {
           "permission": "upgrade",
           "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
@@ -1284,6 +1343,104 @@
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
           "role": ".timelockAdmins",
+          "condition": "(no delay if in emergency state)"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "delay": 86400,
+          "role": ".timelockExecutors",
+          "condition": "(no delay if in emergency state)"
+        }
+      ],
+      "eoaWithUpgradePermissions": true
+    },
+    "eth:0x9412eCbEE1e8dd25F347D6d8002f62eF540ddDAa": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "execute transactions that are ready.",
+          "role": ".timelockExecutors"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins",
+          "via": [
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "propose transactions.",
+          "role": ".timelockProposers"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x997CfB0838544f68E59f877EDc905001456F125b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400,
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "delay": 86400,
+          "role": ".timelockExecutors",
           "condition": "(no delay if in emergency state)"
         }
       ],
