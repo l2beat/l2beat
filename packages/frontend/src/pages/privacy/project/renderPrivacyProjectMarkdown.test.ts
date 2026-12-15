@@ -305,28 +305,37 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('explains the approved list and points to its data', () => {
-    const markdown = renderPrivacyProjectMarkdown({
-      ...ENTRY,
-      sections: [
-        ...SECTIONS,
-        chartSection(
-          'PrivacyApprovedListSection',
-          'privacy-approved-list',
-          'Approved list',
-        ),
-      ],
-    })
-    const section = getSection(markdown, 'Approved list')
+  for (const extractor of [
+    'privacyPoolsRootUpdated',
+    'privacyPoolsV2AspRootUpdated',
+  ] as const) {
+    it(`explains the approved list of ${extractor} and points to its data`, () => {
+      const markdown = renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        sections: [
+          ...SECTIONS,
+          chartSection(
+            'PrivacyApprovedListSection',
+            'privacy-approved-list',
+            'Approved list',
+            { extractor },
+          ),
+        ],
+      })
+      const section = getSection(markdown, 'Approved list')
+      const copy = APPROVED_LIST_COPY[extractor]
 
-    for (const paragraph of APPROVED_LIST_COPY.description) {
-      expect(section).toInclude(paragraph)
-    }
-    expect(section).toInclude(`### ${APPROVED_LIST_COPY.removalsTitle}`)
-    expect(section).toInclude(
-      'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
-    )
-  })
+      for (const paragraph of copy.description) {
+        expect(section).toInclude(paragraph)
+      }
+      expect(section).toInclude(
+        `### ${copy.removalsTitle}\n\n${copy.removalsDescription}`,
+      )
+      expect(section).toInclude(
+        'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
+      )
+    })
+  }
 
   describe('privacy section', () => {
     const privacy = () =>
