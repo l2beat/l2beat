@@ -68,6 +68,11 @@ export class RpcClient extends ClientCore implements IRpcClient {
   multicallClient?: MulticallV3Client
   private readonly batcher: RpcBatcher
 
+  getRateLimit() {
+    const { queueLength, effectiveCallsPerMinute } = this.rateLimiter
+    return { queueLength, effectiveCallsPerMinute }
+  }
+
   constructor(private readonly $: Dependencies) {
     super({ ...$, sourceName: $.chain })
     this.multicallClient = $.multicallClient

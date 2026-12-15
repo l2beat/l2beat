@@ -66,6 +66,10 @@ interface Dependencies extends Omit<ClientCoreDependencies, 'sourceName'> {
 
 export interface IRpcClient extends BlockClient, LogsClient {
   multicallClient?: MulticallV3Client
+  /** Snapshot of the limiter used by this client. An unmetered transport has no snapshot. */
+  getRateLimit():
+    | Readonly<{ queueLength: number; effectiveCallsPerMinute: number }>
+    | undefined
   getLatestBlockNumber(): Promise<number>
   getBlockWithTransactions(
     blockNumber: number | 'latest',
@@ -118,6 +122,10 @@ export class RpcClientCompat implements IRpcClient {
     readonly chain: string,
     public multicallClient?: MulticallV3Client,
   ) {}
+
+  getRateLimit() {
+    return this.ethRpcClient.getRateLimit()
+  }
 
   static create(deps: Dependencies) {
     const logger = deps.logger

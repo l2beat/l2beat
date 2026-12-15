@@ -3,6 +3,11 @@ import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import {
+  type BackfillProjects,
+  supportsBackfill,
+} from './backfill/planUopsBackfill'
+import { UopsBackfillRunner } from './backfill/UopsBackfillRunner'
 import { BlockActivityIndexer } from './indexers/BlockActivityIndexer'
 import { BlockTargetIndexer } from './indexers/BlockTargetIndexer'
 import { DayActivityIndexer } from './indexers/DayActivityIndexer'
@@ -41,6 +46,8 @@ export function initActivityModule({
   const indexerService = new IndexerService(database)
 
   const indexers: ActivityIndexer[] = []
+  const backfills: BackfillProjects = new Map()
+  const runners: UopsBackfillRunner[] = []
   const headFollowers: HeadFollower[] = []
 
   for (const project of config.activity.projects) {
@@ -75,12 +82,21 @@ export function initActivityModule({
           assessCount(project.activityConfig.adjustCount),
         )
 
-        const rpc = project.followHead
-          ? providers.clients.rpcClients.find(
-              (client) => client.chain === project.chainName,
-            )
-          : undefined
+        const rpc = providers.clients.rpcClients.find(
+          (client) => client.chain === project.chainName,
+        )
+        const adjustCountHash = hashJson(
+          project.activityConfig.adjustCount ?? null,
+        )
+        if (rpc && supportsBackfill(project, config.chainConfig)) {
+          const backfill = { id: project.id, rpc, adjustCountHash }
+          backfills.set(project.id, backfill)
+          runners.push(
+            new UopsBackfillRunner(database, backfill, blockSource, logger),
+          )
+        }
         const fetcher =
+          project.followHead &&
           rpc &&
           new RpcBlockFetcher(
             rpc,
@@ -94,9 +110,7 @@ export function initActivityModule({
               {
                 projectId: project.id,
                 batchSize: project.activityConfig.batchSize ?? 100,
-                configHash: hashJson(
-                  project.activityConfig.adjustCount ?? null,
-                ),
+                configHash: adjustCountHash,
                 fetcher,
                 db: database,
               },
@@ -254,6 +268,8 @@ export function initActivityModule({
       trpcRouter: createActivityTrpcRouter({
         projects: config.activity.projects,
         signatures: new SignatureDatabase(),
+        backfills,
+        commitSha: config.health.commitSha,
       }),
     },
     start: async () => {
@@ -263,6 +279,7 @@ export function initActivityModule({
           await indexer.start()
         }),
       )
+      for (const runner of runners) runner.start()
       cleaner.start()
       uopsCoverageWriter.start()
       uopsCoverageNotifier?.start()

@@ -1031,6 +1031,10 @@ describe(RpcClient.name, () => {
     await rpc.batchQuery('rpc_method', [['a'], ['b']])
 
     expect(rpc.rateLimiter.effectiveCallsPerMinute).toEqual(90_000)
+    expect(rpc.getRateLimit()).toEqual({
+      queueLength: 0,
+      effectiveCallsPerMinute: 90000,
+    })
   })
 
   // Why: a batch turned away for its size resolves inside the limiter like
