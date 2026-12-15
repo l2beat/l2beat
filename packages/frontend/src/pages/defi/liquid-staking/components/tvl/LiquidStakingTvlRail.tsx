@@ -17,7 +17,7 @@ import type {
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
-import { formatCompanyName } from '../../liquidStakingMetrics'
+import { formatCompanyName, formatEthStaked } from '../../liquidStakingMetrics'
 import {
   COMPANY_COLOR,
   getCompanyNote,
@@ -122,6 +122,8 @@ export function LiquidStakingTvlRail({
             layers={protocolLayers}
             latest={latest}
             total={latest.supply}
+            totalLabel="ETH supply"
+            showNotStaked
           />
           <div className="mt-2 flex flex-col gap-0.5">
             <ShareRow
@@ -170,6 +172,7 @@ export function LiquidStakingTvlRail({
             companies={companySegments}
             latest={latest}
             total={latest.staked}
+            totalLabel="staked ETH"
           />
         )}
         <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
@@ -248,7 +251,8 @@ function Heading({
 
 /**
  * The protocols, then the companies' parts outside their tokens among the
- * other stakers, then the rest of them, as shares of `total`.
+ * other stakers, then the rest of them (and, of the supply, what isn't
+ * staked), as shares of `total`. Each slice names itself in a tooltip.
  */
 function ShareBar({
   label,
@@ -256,6 +260,8 @@ function ShareBar({
   companies = [],
   latest,
   total,
+  totalLabel,
+  showNotStaked = false,
 }: {
   label: string
   layers: TvlLayer[]
@@ -263,12 +269,24 @@ function ShareBar({
   companies?: CompanySegment[]
   latest: CompleteTvlBreakdown
   total: number
+  /** What the shares are of, e.g. "staked ETH". */
+  totalLabel: string
+  showNotStaked?: boolean
 }) {
-  const othersShare = shareOf(latest.others, total)
-  const companiesShare = companies.reduce(
-    (sum, company) => sum + company.barShare,
+  const companiesEth = companies.reduce(
+    (sum, company) => sum + company.barShare * total,
     0,
   )
+  const slice = (name: ReactNode, value: number | null | undefined) =>
+    value != null && (
+      <SliceDetails
+        name={name}
+        value={value}
+        share={value / total}
+        totalLabel={totalLabel}
+      />
+    )
+  const rest = latest.others - companiesEth
   return (
     <div
       className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-surface-secondary"
@@ -280,34 +298,61 @@ function ShareBar({
           key={layer.key}
           share={shareOf(layer.value(latest), total)}
           color={layer.fill}
+          details={slice(layer.label, layer.value(latest))}
         />
       ))}
       {companies.map((company) => (
-        <Tooltip key={company.id}>
-          <TooltipTrigger asChild>
-            <div
-              className="h-full"
-              style={{
-                width: `${company.barShare * 100}%`,
-                backgroundColor: COMPANY_COLOR,
-              }}
-            />
-          </TooltipTrigger>
-          <TooltipContent className="max-w-72">
+        <Segment
+          key={company.id}
+          share={company.barShare}
+          color={COMPANY_COLOR}
+          details={
             <StakingCompanyDetails
               company={company}
               barShare={company.barShare}
             />
-          </TooltipContent>
-        </Tooltip>
+          }
+        />
       ))}
       <Segment
-        share={
-          othersShare !== undefined ? othersShare - companiesShare : undefined
-        }
+        share={shareOf(rest, total)}
         color={OTHER_STAKED_COLOR}
+        details={slice(
+          companies.length > 0 ? 'Rest of other stakers' : 'Other stakers',
+          rest,
+        )}
       />
+      {showNotStaked && (
+        <Segment
+          share={shareOf(latest.notStaked, total)}
+          color="var(--surface-secondary)"
+          details={slice('Not staked', latest.notStaked)}
+        />
+      )}
     </div>
+  )
+}
+
+/** A slice's tooltip: its name, its ETH and its share. */
+function SliceDetails({
+  name,
+  value,
+  share,
+  totalLabel,
+}: {
+  name: ReactNode
+  /** In ETH. */
+  value: number
+  share: number
+  totalLabel: string
+}) {
+  return (
+    <>
+      <div className="font-medium">{name}</div>
+      <p className="mt-1">
+        {formatEthStaked(value)}: {formatPercent(share)} of {totalLabel}
+      </p>
+    </>
   )
 }
 
@@ -359,16 +404,26 @@ function CompanyLabel({ company }: { company: StakingCompanyShare }) {
 function Segment({
   share,
   color,
+  details,
 }: {
   share: number | undefined
   color: string
+  /** Shown in a tooltip on hover or tap. */
+  details?: ReactNode
 }) {
   if (!share || share <= 0) return null
-  return (
+  const segment = (
     <div
       className="h-full"
       style={{ width: `${share * 100}%`, backgroundColor: color }}
     />
+  )
+  if (!details) return segment
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{segment}</TooltipTrigger>
+      <TooltipContent className="max-w-72">{details}</TooltipContent>
+    </Tooltip>
   )
 }
 
