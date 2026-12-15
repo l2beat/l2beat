@@ -260,7 +260,7 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
         )}
       >
         {isBn254 && (
-          <RoundedWarningIcon className="size-3 fill-current" aria-hidden />
+          <RoundedWarningIcon sentiment="bad" className="size-3" aria-hidden />
         )}
         {primitive.toUpperCase()}
       </TooltipTrigger>
