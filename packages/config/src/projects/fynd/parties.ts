@@ -1,10 +1,14 @@
-// Prototype of the rosette proposal. Rated by the draft framework for
-// swap.fynd.xyz on 2026-12-03, from its served bundle and responses, the
-// public Tycho and Fynd repos and discovery. The app's own source is closed.
+// swap.fynd.xyz, 2026-12-15, /_next/static/chunks/1halvvnmqmcc1.js.
+// execute() uses order.amount_in. With account code the direct ERC-20
+// approval confirms before the swap. Otherwise PermitSingle limits the
+// router separately from the token approval to Permit2.
 
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
-export function fyndParties(v: { executorDelay: string }) {
+export function fyndParties(v: {
+  executorDelay: string
+  executorSetter: string
+}) {
   return defineParties({
     public: {
       see: {
@@ -15,34 +19,31 @@ export function fyndParties(v: { executorDelay: string }) {
     app: {
       take: {
         sentiment: 'warning',
-        text: 'Propeller Heads serves the closed app at each visit and can change it at once. A changed page can ask your wallet to sign another permit or swap.',
+        text: 'The hosted page can request a different approval. Check the spender and cap in your wallet before signing.',
       },
     },
     servers: {
       stop: {
         sentiment: 'warning',
-        text: 'The quote server refuses listed wallets, and some tokens by region. The router itself takes calls from anyone.',
+        text: 'The quote server can refuse listed wallets or restrict tokens by region. The router itself takes calls from anyone.',
       },
       take: {
         sentiment: 'warning',
-        text: 'The quote server builds the whole swap, receiver and minimum output included. Your wallet shows only the router and raw data.',
+        text: 'Fynd supplies the spender, amount and swap transaction. Even with approvals checked independently, it can redirect the swap output.',
       },
     },
     keyholders: {
       stop: {
         sentiment: 'warning',
-        text: 'A single pauser key can pause the router at once. No funds of yours rest in it.',
+        text: 'Any pauser can halt swaps immediately. The router holds no balance for you between swaps.',
       },
       take: {
-        sentiment: 'warning',
-        text: `A multisig can add an executor after ${v.executorDelay}, which then runs with the router's allowances. That reaches a swap in flight and any allowance left with the router.`,
+        sentiment: 'bad',
+        text: `The ${v.executorSetter} multisig can activate a new executor after ${v.executorDelay}. That executor can spend router approvals left by cancelled swaps.`,
       },
     },
     codebreaker: {
-      take: {
-        sentiment: 'good',
-        text: 'No trusted setup.',
-      },
+      take: NO_TRUSTED_SETUP,
     },
   })
 }

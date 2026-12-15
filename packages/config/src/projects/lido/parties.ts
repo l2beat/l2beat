@@ -1,9 +1,9 @@
-// Prototype of the rosette proposal. Rated by the draft framework for
+// Reviewed path:
 // stake.lido.fi at ethereum-staking-widget 0.168.0 (commit 51d9629f), read in
 // source. The page is hosted and a separate wallet holds the keys. The
 // keyholder cells restate the liquid staking risks of this project.
 
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export function lidoParties(v: {
   upgradeDelay: string
@@ -23,34 +23,31 @@ export function lidoParties(v: {
     app: {
       take: {
         sentiment: 'warning',
-        text: 'Whoever serves stake.lido.fi can change the page at each visit, at once. A changed page can ask your wallet to sign another call, so read what your wallet shows.',
+        text: 'A changed staking page can request a different payment or approval. Check the contract, spender and amount in your wallet.',
       },
     },
     servers: {
       stop: {
         sentiment: 'warning',
-        text: "Lido's server screens your address before every stake, wrap, request and claim, and can refuse it. The contracts take the same calls directly.",
+        text: 'Lido can refuse your address before signing. Direct calls to the contracts bypass the check.',
       },
       take: {
         sentiment: 'good',
-        text: 'The page builds every call itself and checks its contract addresses against the onchain locator.',
+        text: 'The app builds staking and withdrawal calls locally and checks contract addresses against Lido’s onchain registry.',
       },
     },
     keyholders: {
       stop: {
         sentiment: 'warning',
-        text: `A ${v.pauseCommittee} committee can pause the withdrawal queue for ${v.pauseDays} days at once, and another can extend that. Selling stETH stays.`,
+        text: `A ${v.pauseCommittee} committee can pause the queue for ${v.pauseDays} days. A second committee can extend the pause indefinitely.`,
       },
       take: {
         sentiment: 'bad',
-        text: `Lido DAO voters can change the code after at least ${v.upgradeDelay}, and a ${v.oracleQuorum}-of-${v.oracleMembers} oracle committee writes the rate. Holders locking ${v.rageQuitPercent}% of stETH can leave before a change applies.`,
+        text: `DAO upgrades take at least ${v.upgradeDelay}. Triggering a group exit requires locking ${v.rageQuitPercent}% of stETH. Without ${v.oracleQuorum}/${v.oracleMembers} oracle votes, withdrawals cannot finish.`,
       },
     },
     codebreaker: {
-      take: {
-        sentiment: 'good',
-        text: 'No trusted setup.',
-      },
+      take: NO_TRUSTED_SETUP,
     },
   })
 }

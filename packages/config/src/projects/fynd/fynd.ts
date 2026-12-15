@@ -1,4 +1,4 @@
-import { formatSeconds, ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { assert, formatSeconds, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -7,6 +7,17 @@ import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { fyndParties } from './parties'
 
 const discovery = new ProjectDiscovery('fynd')
+
+const executorSetters = discovery.getContractValue<string[]>(
+  'TychoRouterV3',
+  'executorSetters',
+)
+assert(executorSetters.length === 1, 'Review who can add Fynd executors')
+const executorSetter = discovery.getMultisigStats(executorSetters[0])
+assert(
+  discovery.getContractValue<string[]>('TychoRouterV3', 'pausers').length > 0,
+  'Review Fynd pause power',
+)
 
 const executorDelay = formatSeconds(
   discovery.getContractValue<number>(
@@ -58,7 +69,7 @@ export const fynd: BaseProject = {
     },
     badges: [],
   },
-  parties: fyndParties({ executorDelay }),
+  parties: fyndParties({ executorDelay, executorSetter }),
   defiInfo: {
     category: 'DEX',
   },
