@@ -4,6 +4,14 @@ export {
   type KyselyLogEvent,
   type Transaction,
 } from './kysely'
+export {
+  createQueryLogger,
+  getRequestContext,
+  type RequestContext,
+  runInBackground,
+  runWithRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './queryLogging'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 

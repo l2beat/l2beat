@@ -1,18 +1,22 @@
+import { randomUUID } from 'node:crypto'
 import type { Logger } from '@l2beat/backend-tools'
+import { runWithRequestContext } from '@l2beat/database'
 import type { NextFunction, Request, Response } from 'express'
 import { getRequestHops, getRequestIp } from '../utils/getRequestIp'
 
-export function loggerMiddleware(logger: Logger) {
+export function loggerMiddleware(logger: Logger, logQueries: boolean) {
   logger = logger.for('Http')
   return (req: Request, res: Response, next: NextFunction) => {
     if (req.headers['user-agent']?.includes('Cloudflare-Healthchecks')) {
       return next()
     }
 
+    const requestId = logQueries ? randomUUID() : undefined
     const ip = getRequestIp(req)
     const hops = getRequestHops(req)
     const { queryParams, url } = getParamsWithoutApiKey(req.originalUrl)
     logger.info('Processing request', {
+      requestId,
       method: req.method,
       url,
       queryParams,
@@ -29,6 +33,7 @@ export function loggerMiddleware(logger: Logger) {
       const contentLength = res.getHeader('Content-Length')
       const { queryParams, url } = getParamsWithoutApiKey(req.originalUrl)
       logger.info('Request processed', {
+        requestId,
         method: req.method,
         url,
         queryParams,
@@ -42,6 +47,12 @@ export function loggerMiddleware(logger: Logger) {
       })
     })
 
+    if (requestId) {
+      return runWithRequestContext(
+        { userWaiting: true, requestId, requestPath: url },
+        next,
+      )
+    }
     next()
   }
 }
