@@ -40,6 +40,10 @@ export interface FilterParameter {
 export class EthRpcClient {
   private readonly batcher: RpcBatcher
 
+  getRateLimit() {
+    return this.http.getRateLimit()
+  }
+
   constructor(
     private http: Http,
     private url: string,
