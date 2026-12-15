@@ -3496,7 +3496,7 @@
     "lido/L1LidoTokensBridge": "0xfbf3e83ab86a74d691bbceaf7d057f48ce1eb84928da555a82dee64747e5facc",
     "opstack/AddressManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "opstack/AnchorStateRegistry_opcm10": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
-    "opstack/DelayedWETH_opcm10": "0xcfd84e736d9c999e7002d551eb50f16fec26fce2df8767a4507362703e96f2b7",
+    "opstack/DelayedWETH_opcm10": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
     "opstack/DeputyPauseModule": "0xe46d6b875d0718adfa6f3783ee2f33a13279377fe7a4db0cc72891b0bce55e9a",
     "opstack/DisputeGameFactory_v2": "0xaa57a6d06b584640b5e7df1b1ca0605b79f694c4380d21737d81c645b3d617d1",
     "opstack/ETHLockbox": "0xbca5a6b0a56b06aa96214339bdd4b866d129669b545b4d36c8c86bc684f2fc8b",
@@ -3510,7 +3510,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26631651 },
-  "permissionsConfigHash": "0x3ded3012ddac8456a2c28877b3f4c3a0378ccc66d2b01ad984db499ea52cdfe1",
+  "permissionsConfigHash": "0x4f52892e502a3d592d0fab307e305a4a4d57339c500148b8519aa30ff5b4bc4b",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -3593,6 +3593,12 @@
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x18fBb58C366e21F395DdEc7cBa0510a2D9116B47",
+          "description": "can pull funds from the contract in case of emergency.",
+          "role": ".proxyAdminOwner"
+        },
         {
           "permission": "interact",
           "from": "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0",

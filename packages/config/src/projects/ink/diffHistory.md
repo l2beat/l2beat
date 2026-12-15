@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xcd63abf256127b5716f6d604cd4dd981d4485b20
+Generated with discovered.json: 0x1eecea34fd501e2b8a9d3149ae3cb4d7914dbf2e
 
-# Diff at Tue, 15 Dec 2026 00:26:41 GMT:
+# Diff at Tue, 15 Dec 2026 15:52:42 GMT:
 
 - id: 3ea0fd58
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -108,6 +108,14 @@ Version changes and implementation diffs:
 +        "DelayedWETH"
       fieldMeta:
 +        {"delay":{"severity":"HIGH"}}
+    }
+```
+
+```diff
+    contract SuperchainProxyAdminOwner (eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x57b4C29DAee99a28E6E86778b499361294c134eA","description":"can pull funds from the contract in case of emergency.","role":".proxyAdminOwner"}
     }
 ```
 

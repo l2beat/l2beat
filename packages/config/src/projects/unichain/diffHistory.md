@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xa4463659dbae75de85e2a89400b1e72517ef366e
+Generated with discovered.json: 0x9bdc50496d4dde1083023927776dbd4409dc779b
 
-# Diff at Tue, 15 Dec 2026 10:13:42 GMT:
+# Diff at Tue, 15 Dec 2026 15:52:40 GMT:
 
 - id: 69a11e7d
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -164,9 +164,16 @@ Version changes and implementation diffs:
 ```diff
     contract SuperchainProxyAdminOwner (eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A) [GnosisSafe] {
     +++ description: None
-      receivedPermissions.0:
--        {"permission":"interact","from":"eth:0x2F12d621a16e2d3285929C9996f478508951dFe4","description":"set the dispute game implementation and initial bond for any game type.","role":".owner"}
-      receivedPermissions.2:
+      receivedPermissions.0.role:
+-        ".owner"
++        ".proxyAdminOwner"
+      receivedPermissions.0.description:
+-        "set the dispute game implementation and initial bond for any game type."
++        "can pull funds from the contract in case of emergency."
+      receivedPermissions.0.from:
+-        "eth:0x2F12d621a16e2d3285929C9996f478508951dFe4"
++        "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162"
+      receivedPermissions.3:
 +        {"permission":"interact","from":"eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536","description":"set the dispute game implementation and initial bond for any game type.","role":".owner"}
       receivedPermissions.7:
 -        {"permission":"upgrade","from":"eth:0x08bA0023eD60C7Bd040716dD13C45fA0062df5C5","role":"admin","via":[{"address":"eth:0x3B73Fa8d82f511A3caE17B5a26E4E1a2d5E2f2A4"}]}
@@ -184,9 +191,9 @@ Version changes and implementation diffs:
       receivedPermissions.11.from:
 -        "eth:0x74ad145aC900F1DD5551F0C9E143314DC4022FCf"
 +        "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624"
-      receivedPermissions.14:
+      receivedPermissions.15:
 +        {"permission":"upgrade","from":"eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E","role":"admin","via":[{"address":"eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04"}]}
-      receivedPermissions.17:
+      receivedPermissions.18:
 +        {"permission":"upgrade","from":"eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536","role":"admin","via":[{"address":"eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04"}]}
     }
 ```

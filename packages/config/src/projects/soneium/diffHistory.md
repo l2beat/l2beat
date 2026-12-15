@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xbc740b9e668ae9f129221aabe50c6342120b096d
+Generated with discovered.json: 0xd02eb9917c0cf56e790ba938308028dfc48ca3fd
 
-# Diff at Tue, 15 Dec 2026 00:26:40 GMT:
+# Diff at Tue, 15 Dec 2026 15:52:43 GMT:
 
 - id: 7de5e7af
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -152,6 +152,14 @@ Version changes and implementation diffs:
       values.$upgradeCount:
 -        17
 +        21
+    }
+```
+
+```diff
+    contract SuperchainProxyAdminOwner (eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x18fBb58C366e21F395DdEc7cBa0510a2D9116B47","description":"can pull funds from the contract in case of emergency.","role":".proxyAdminOwner"}
     }
 ```
 

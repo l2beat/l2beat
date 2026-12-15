@@ -4785,7 +4785,7 @@
     "gnosisSafeModules/SaferSafes": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "opstack/AddressManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "opstack/AnchorStateRegistry_opcm10": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
-    "opstack/DelayedWETH_opcm10": "0xcfd84e736d9c999e7002d551eb50f16fec26fce2df8767a4507362703e96f2b7",
+    "opstack/DelayedWETH_opcm10": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
     "opstack/DeputyPauseModule": "0xe46d6b875d0718adfa6f3783ee2f33a13279377fe7a4db0cc72891b0bce55e9a",
     "opstack/DisputeGameFactory_v2": "0xaa57a6d06b584640b5e7df1b1ca0605b79f694c4380d21737d81c645b3d617d1",
     "opstack/ETHLockbox": "0xbca5a6b0a56b06aa96214339bdd4b866d129669b545b4d36c8c86bc684f2fc8b",
@@ -4817,7 +4817,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26631651, "ink": 63790589 },
-  "permissionsConfigHash": "0xd10c2e66d486304c8e910be10fac8101d2ddfbe03be498ccd923c0abd7958d4c",
+  "permissionsConfigHash": "0x0f3580035987024757db7c4672ada4ed03984d5eacc5234626b2dcf01f1826b7",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -4895,6 +4895,12 @@
           "from": "eth:0x10d7B35078d3baabB96Dd45a9143B94be65b12CD",
           "description": "set the dispute game implementation and initial bond for any game type.",
           "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x57b4C29DAee99a28E6E86778b499361294c134eA",
+          "description": "can pull funds from the contract in case of emergency.",
+          "role": ".proxyAdminOwner"
         },
         {
           "permission": "interact",

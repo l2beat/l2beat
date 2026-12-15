@@ -5107,7 +5107,7 @@
     "maker/L1Escrow": "0x98107b0558e4626b48569fdbbad9fba978047c3875c34b905adaa25d98e63d2a",
     "opstack/AddressManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "opstack/AnchorStateRegistry_opcm10": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
-    "opstack/DelayedWETH_opcm10": "0xcfd84e736d9c999e7002d551eb50f16fec26fce2df8767a4507362703e96f2b7",
+    "opstack/DelayedWETH_opcm10": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
     "opstack/DeputyPauseModule": "0xe46d6b875d0718adfa6f3783ee2f33a13279377fe7a4db0cc72891b0bce55e9a",
     "opstack/DisputeGameFactory_v2": "0xaa57a6d06b584640b5e7df1b1ca0605b79f694c4380d21737d81c645b3d617d1",
     "opstack/ETHLockbox": "0xbca5a6b0a56b06aa96214339bdd4b866d129669b545b4d36c8c86bc684f2fc8b",
@@ -5140,7 +5140,7 @@
     "unichain/L1Splitter": "0xc171f8ca7ded1583edc3a75a29a12914a22b690399b62cb108620e69141252ff"
   },
   "usedBlockNumbers": { "ethereum": 26631651, "unichain": 66540641 },
-  "permissionsConfigHash": "0x81da20868fb2f4dca69b62c236261c9e7bd2286fbd5a731f3d149dedd3b90c11",
+  "permissionsConfigHash": "0xf023b5c07ef9043e24b5d0193cfc3713e4965435adeaaf40cc0de8292b9ac670",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -5273,6 +5273,12 @@
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+          "description": "can pull funds from the contract in case of emergency.",
+          "role": ".proxyAdminOwner"
+        },
         {
           "permission": "interact",
           "from": "eth:0x8098F676033A377b9Defe302e9fE6877cD63D575",

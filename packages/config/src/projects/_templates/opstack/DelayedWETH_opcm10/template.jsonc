@@ -10,7 +10,7 @@
       // implementation's bounds, also for withdrawals already unlocked
       "severity": "HIGH"
     },
-    "owner": {
+    "proxyAdminOwner": {
       "permissions": [
         {
           "type": "interact",
