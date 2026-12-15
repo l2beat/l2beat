@@ -866,9 +866,20 @@
       "config": {
         "type": "ethereum",
         "daLayer": "ethereum",
+        "sinceBlock": 19434945,
+        "untilBlock": 26597044,
         "inbox": "0xFFEEDDCcBbAA0000000000000000000000000000",
-        "sequencers": ["0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"],
-        "sinceBlock": 19434945
+        "sequencers": ["0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"]
+      }
+    },
+    {
+      "id": "ab5f22046f91",
+      "config": {
+        "type": "ethereum",
+        "daLayer": "ethereum",
+        "inbox": "0xFFEEDDCcBbAA0000000000000000000000000000",
+        "sequencers": ["0x9864b02eB83f2618DA01A1c3dAF27e9e7D42CE08"],
+        "sinceBlock": 26597044
       }
     }
   ],
