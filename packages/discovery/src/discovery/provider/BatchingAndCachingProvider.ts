@@ -31,7 +31,7 @@ export const REUSABLE_CACHE_INVOCATIONS = {
   getBlock: 'getBlock',
   getBlobs: 'getBlobs',
   getDebugTrace: 'getDebugTrace',
-  getBlockNumberAtOrBefore: 'getBlockNumberAtOrBefore',
+  getBlockNumberAtOrBefore: 'getBlockNumberAtOrBefore-v2',
 } as const
 
 interface ScheduledCall {
