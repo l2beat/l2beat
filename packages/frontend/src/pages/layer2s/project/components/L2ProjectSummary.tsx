@@ -69,12 +69,6 @@ export function ProjectL2Summary({ project, merged }: Props) {
       data-role="nav-section"
       className="w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-xl md:bg-surface-primary md:px-6 md:py-5"
     >
-      {project.header.description && (
-        <AboutSection
-          className="mb-4 border-divider border-b pb-4 max-md:hidden"
-          description={project.header.description}
-        />
-      )}
       <div className="flex">
         <div className="w-full">
           <ProjectL2Stats project={project} columns={merged && 4} />
@@ -295,15 +289,20 @@ export function ProjectL2Summary({ project, merged }: Props) {
         </div>
       )}
 
+      <HorizontalSeparator className="max-md:-mx-4 mt-2 max-md:w-[calc(100%+2rem)] md:my-4" />
       <div className="md:hidden">
-        <HorizontalSeparator className="-mx-4 mt-2 w-[calc(100%+2rem)]" />
         <MobileProjectLinks projectLinks={project.header.links} />
       </div>
-      {project.header.badges && project.header.badges.length > 0 && (
-        <div className="mt-4 border-divider border-t pt-4 max-md:hidden">
-          <BadgesSection badges={project.header.badges} withDialog />
+      <div className="max-md:hidden">
+        <div className="mt-6 flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
+          {project.header.badges && project.header.badges.length > 0 && (
+            <BadgesSection badges={project.header.badges} withDialog />
+          )}
+          {project.header.description && (
+            <AboutSection description={project.header.description} />
+          )}
         </div>
-      )}
+      </div>
     </section>
   )
 }

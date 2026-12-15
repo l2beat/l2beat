@@ -36,19 +36,27 @@ export function ProjectZkCatalogSummary({ project }: Props) {
       data-role="nav-section"
       className="w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-lg md:bg-surface-primary md:p-6"
     >
-      {project.header.description && (
-        <AboutSection
-          description={project.header.description}
-          className="mb-4 max-md:hidden"
-        />
-      )}
-      <TvsStat {...project.header.tvs} />
-      <HorizontalSeparator className="my-4" />
+      <div className="md:hidden">
+        <TvsStat {...project.header.tvs} />
+        <HorizontalSeparator className="my-4" />
+      </div>
       <TrustedSetupsByProofSystemSection
         trustedSetupsByProofSystem={project.header.trustedSetupsByProofSystem}
       />
       <HorizontalSeparator className="my-4 md:hidden" />
       <TechStackSection techStack={project.header.techStack} />
+      {/* One label row and one value row shared by both columns, each on a
+          common baseline, so "Value secured" lines up with "About". */}
+      <div className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto] gap-x-6 gap-y-2 max-md:hidden md:mt-4">
+        <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
+          <TvsStat {...project.header.tvs} />
+        </div>
+        {project.header.description && (
+          <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
+            <AboutSection description={project.header.description} />
+          </div>
+        )}
+      </div>
       <HorizontalSeparator className="-mx-4 mt-4 w-[calc(100%+2rem)] md:hidden" />
       <div className="md:hidden">
         <MobileProjectLinks projectLinks={project.header.links} />

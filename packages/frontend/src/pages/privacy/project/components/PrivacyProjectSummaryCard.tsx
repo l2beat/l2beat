@@ -40,12 +40,6 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
       data-role="nav-section"
       className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0"
     >
-      {entry.description && (
-        <AboutSection
-          description={entry.description}
-          className="mb-4 border-divider border-b pb-4 max-md:hidden"
-        />
-      )}
       <div className="flex">
         <div className="w-full min-w-0">
           <PrivacyProjectStats
@@ -114,11 +108,17 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
           </ul>
         </>
       )}
-      {entry.badges.length > 0 && (
-        <div className="mt-4 border-divider border-t pt-4 max-md:hidden">
-          <BadgesSection badges={entry.badges} withDialog />
+      <HorizontalSeparator className="my-4 max-md:hidden" />
+      <div className="max-md:hidden">
+        <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
+          {entry.badges && entry.badges.length > 0 && (
+            <BadgesSection badges={entry.badges} withDialog />
+          )}
+          {entry.description && (
+            <AboutSection description={entry.description} />
+          )}
         </div>
-      )}
+      </div>
     </PrimaryCard>
   )
 }

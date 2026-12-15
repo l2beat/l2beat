@@ -61,18 +61,20 @@ export function DefiProjectPage({ entry, ...props }: Props) {
           <HorizontalSeparator
             className={cn('my-4 md:hidden', !entry.liquidStaking && 'mb-0')}
           />
-          <div className="flex flex-col gap-4 max-md:hidden lg:flex-row lg:gap-8">
-            {entry.description && (
-              <AboutSection description={entry.description} />
-            )}
-            {badges && <BadgesSection badges={badges} withDialog />}
-          </div>
           {entry.liquidStaking && (
             <>
-              <HorizontalSeparator className="my-4 max-md:hidden" />
               <LiquidStakingProjectSummary summary={entry.liquidStaking} />
+              <HorizontalSeparator className="my-4 max-md:hidden" />
             </>
           )}
+          <div className="max-md:hidden">
+            <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
+              {badges && <BadgesSection badges={badges} withDialog />}
+              {entry.description && (
+                <AboutSection description={entry.description} />
+              )}
+            </div>
+          </div>
         </PrimaryCard>
       }
       sections={entry.sections}

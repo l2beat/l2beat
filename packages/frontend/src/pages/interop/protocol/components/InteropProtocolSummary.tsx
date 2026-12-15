@@ -42,12 +42,6 @@ export function InteropProtocolSummary({
           </a>
         </div>
       )}
-      {protocol.header.description && (
-        <AboutSection
-          className="mb-4 border-divider border-b pb-4 max-md:hidden"
-          description={protocol.header.description}
-        />
-      )}
       <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 md:grid-cols-3">
         <StatsItem
           title="Last 24h volume"
@@ -126,6 +120,12 @@ export function InteropProtocolSummary({
         inSummary
         byType={getBridgeTypeVolumes(protocolData?.entry?.byBridgeType)}
       />
+      {protocol.header.description && (
+        <div className="max-md:hidden">
+          <HorizontalSeparator className="my-4" />
+          <AboutSection description={protocol.header.description} />
+        </div>
+      )}
     </section>
   )
 }
