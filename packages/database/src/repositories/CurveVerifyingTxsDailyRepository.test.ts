@@ -24,6 +24,18 @@ describeDatabase(CurveVerifyingTxsDailyRepository.name, (db) => {
     ).toEqual([record(1, 700), missing(2)])
   })
 
+  it('refuses a day whose status it does not know', async () => {
+    // A status only a later version of the code could have written
+    await repository.upsert({
+      timestamp: UnixTime(UnixTime.DAY),
+      status: 'partial',
+    } as unknown as CurveVerifyingTxsDailyRecord)
+
+    await expect(
+      repository.getInRange(UnixTime(0), UnixTime(10 * UnixTime.DAY)),
+    ).toBeRejectedWith('Unknown curve verifying day status')
+  })
+
   it('deletes only the days after the given one', async () => {
     await repository.upsert(record(1, 600))
     await repository.upsert(record(2, 600))

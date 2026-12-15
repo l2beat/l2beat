@@ -6,17 +6,16 @@ import {
   ManagedChildIndexer,
   type ManagedChildIndexerOptions,
 } from '../../tools/uif/ManagedChildIndexer'
-import { getDayBlocks } from '../gas-fees/dayInputs'
 import { DuneDayWait, nextDays, settlesAt } from '../gas-fees/days'
-import type { BlockFinder } from '../gas-fees/types'
 import type { CurveVerifyingDayQueryInput } from './getCurveVerifyingDayQuery'
 import type { CurveVerifyingDay } from './readCurveVerifyingDay'
 
 /** Bump it when a fix changes what past days store: every day is read again from Dune */
 const STORED_DATA_VERSION = '1'
 
-/** Finds a day's blocks, and reads a block's time to check them */
-export interface DayBlockFinder extends BlockFinder {
+/** Finds the last Ethereum block at or before a time, and reads a block's own time */
+export interface DayBlockFinder {
+  getBlockNumberAtOrBefore(timestamp: UnixTime): Promise<number>
   getBlockHeader(number: number): Promise<{ timestamp: number }>
 }
 
@@ -66,7 +65,7 @@ export class CurveVerifyingTxsIndexer extends ManagedChildIndexer {
       day,
       now,
       async (wait) => {
-        const blocks = await getCheckedDayBlocks(this.$.blockFinder, day)
+        const blocks = await getDayBlocks(this.$.blockFinder, day)
         const curve = await this.$.readCurveVerifyingDay({ day, ...blocks })
         // The page says every transaction is signed with secp256k1: a person must check a new type first
         if (curve.unknownTxTypes.length > 0) {
@@ -115,18 +114,24 @@ export class CurveVerifyingTxsIndexer extends ManagedChildIndexer {
 }
 
 /**
- * The day's block range, with its two edges checked against the blocks' own
- * times. `getDayBlocks` makes separate lookups, each bounded by the newest
- * block the node has at that moment: one answered from an older head cuts the
- * day short or starts it early, and every check of the day would still pass on
- * the blocks of that range.
+ * The first and last block of a UTC day, each edge checked against the times
+ * of the blocks on both sides of it. A block at midnight starts a day.
+ *
+ * The two lookups are each bounded by the newest block the node has at that
+ * moment: one answered from an older head cuts the day short or starts it
+ * early, and every check of the day would still pass on the blocks of that
+ * range. Reading the block after the last one also shows the node is past the day.
  */
-async function getCheckedDayBlocks(
+async function getDayBlocks(
   finder: DayBlockFinder,
   day: UnixTime,
 ): Promise<{ firstBlock: number; lastBlock: number }> {
-  const blocks = await getDayBlocks(finder, day)
   const dayEnd = day + UnixTime.DAY
+  const [beforeDay, lastBlock] = await Promise.all([
+    finder.getBlockNumberAtOrBefore(UnixTime(day - 1)),
+    finder.getBlockNumberAtOrBefore(UnixTime(dayEnd - 1)),
+  ])
+  const blocks = { firstBlock: beforeDay + 1, lastBlock }
   const [before, first, last, after] = await Promise.all(
     [
       blocks.firstBlock - 1,

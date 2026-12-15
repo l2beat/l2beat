@@ -121,7 +121,7 @@ describe(EthRpcClient.name, () => {
     ])
   })
 
-  it('traces a block with the call tracer, one root frame per transaction', async () => {
+  it('traces a block with the call tracer, one trace per transaction with its hash', async () => {
     const http = new MockHttp()
     const client = new EthRpcClient(http, 'https://rpc.url', () => 1)
     const root = {
@@ -149,7 +149,9 @@ describe(EthRpcClient.name, () => {
       }),
     )
 
-    expect(await client.traceBlockByNumber(0x10n)).toEqual([root])
+    expect(await client.traceBlockByNumber(0x10n)).toEqual([
+      { txHash: HASH_A, result: root },
+    ])
     expect(JSON.parse(http.lastFetch?.init.body as string)).toEqual({
       jsonrpc: '2.0',
       id: 1,

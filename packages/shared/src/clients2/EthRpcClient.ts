@@ -250,14 +250,16 @@ export class EthRpcClient {
     return BlockReceiptsResponse.parse(data)
   }
 
-  /** One root frame per transaction, in block order (`debug_traceBlockByNumber` with the call tracer) */
-  async traceBlockByNumber(block: BlockParameter): Promise<RpcCallFrame[]> {
+  /** One trace per transaction, in block order (`debug_traceBlockByNumber` with the call tracer) */
+  async traceBlockByNumber(
+    block: BlockParameter,
+  ): Promise<RpcTransactionTrace[]> {
     const data = await this.rawCall('debug_traceBlockByNumber', [
       encodeBlock(block),
       { tracer: 'callTracer' },
     ])
     // Validated in place, not copied: a block's trace is about 1 MB
-    return BlockTraceResponse.validate(data).map((trace) => trace.result)
+    return BlockTraceResponse.validate(data)
   }
 
   async getLogs(filter: FilterParameter): Promise<RpcLog[]> {
@@ -752,7 +754,17 @@ const RpcCallFrame: Validator<RpcCallFrame> = v.object({
   error: v.string().optional(),
   calls: v.lazy(() => v.array(RpcCallFrame)).optional(),
 })
-const BlockTraceResponse = v.array(v.object({ result: RpcCallFrame }))
+
+/** A transaction of a traced block */
+export interface RpcTransactionTrace {
+  /** Which transaction it is. Not every node says */
+  txHash?: string
+  /** The transaction's root frame */
+  result: RpcCallFrame
+}
+const BlockTraceResponse: Validator<RpcTransactionTrace[]> = v.array(
+  v.object({ txHash: v.string().optional(), result: RpcCallFrame }),
+)
 
 const Bytes32Response = vData(32)
 const BytesResponse = vData()
