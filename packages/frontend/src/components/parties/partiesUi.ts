@@ -7,9 +7,9 @@ export const PARTIES = {
   title: 'Powers',
   rosetteTitle: 'Powers',
   intro:
-    'Three parties stand between you and your funds: the app, the servers it calls and whoever holds a key in the contracts. Two stand outside: the public and the codebreaker. Each row says what one of them can see, stop or take.',
+    'Who can see private activity, stop you from using the app or take control? Each slice shows one party’s strongest power. Taking control includes acting in your name or blocking your last exit.',
   tooltip:
-    'What five parties around every app can do: the app itself, its servers, the keyholders of its contracts, the public and the codebreaker. A slice takes the colour of the worst power its party holds: to see what the app hides, to stop you, or to take your funds.',
+    'Each slice shows one party’s strongest power. It can expose private information, prevent ordinary use or put funds at risk.',
   verbs: { see: 'See', stop: 'Stop', take: 'Take' } satisfies Record<
     PartyVerb,
     string

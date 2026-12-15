@@ -1,9 +1,14 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
+import { formatSeconds } from '@l2beat/shared-pure'
+import { defineParties, setupPower } from '../../common/parties'
+import { PRIVACY_EXIT_WINDOW } from '../../common/privacySummaryValues'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
-import { defineParties } from '../../common/parties'
-
-export function railgunParties(v: { upgradeDelay: string }) {
+export function railgunParties(v: {
+  keySetterAuthorized: boolean
+  upgradeDelay: number
+}) {
+  const notice = formatSeconds(v.upgradeDelay, { fullUnit: true })
+  const sentiment = PRIVACY_EXIT_WINDOW.delay(v.upgradeDelay).sentiment
   return defineParties({
     public: {
       see: {
@@ -37,27 +42,32 @@ export function railgunParties(v: { upgradeDelay: string }) {
     },
     keyholders: {
       see: {
-        sentiment: 'warning',
-        text: `Nobody holds a viewing key. RAIL voters can change the pool ${v.upgradeDelay} after a vote call.`,
+        sentiment,
+        text: `A vote can change what the pool requires users to reveal after ${notice}. Existing notes stay encrypted.`,
       },
       stop: {
         sentiment: 'warning',
-        text: `RAIL voters can blocklist a token's shields ${v.upgradeDelay} after a vote call.`,
+        text: `RAIL voters can blocklist a token's shields ${notice} after a vote call.`,
       },
-      take: {
-        sentiment: 'warning',
-        text: `RAIL voters can upgrade, pause, replace verification keys or raise the unshield fee ${v.upgradeDelay} after a vote call.`,
-      },
+      take: v.keySetterAuthorized
+        ? {
+            sentiment: 'bad',
+            text: 'A vote has already authorized a key setter. Its owner can install the staged verification keys immediately.',
+          }
+        : {
+            sentiment,
+            text: `RAIL stakers can upgrade or pause the pool, replace verification keys or raise exit fees ${notice} after calling a vote.`,
+          },
     },
     codebreaker: {
       see: {
-        sentiment: 'warning',
-        text: 'Whoever breaks elliptic curves decrypts every archived note sent to a 0zk address they know.',
+        sentiment: 'bad',
+        text: 'An elliptic-curve break recovers viewing keys from shields and transfers, exposing every user’s notes.',
       },
-      take: {
-        sentiment: 'warning',
-        text: 'Whoever holds every secret of the trusted setup can forge proofs. The setup is rated yellow.',
-      },
+      take: setupPower(
+        TRUSTED_SETUPS.Railgun,
+        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+      ),
     },
   })
 }

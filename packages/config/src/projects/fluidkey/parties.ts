@@ -1,13 +1,10 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const fluidkeyParties = defineParties({
   public: {
     see: {
       sentiment: 'good',
-      text: "A fresh Safe hides among every account that claimed Fluidkey's score token.",
+      text: 'Claims of Fluidkey’s score token show thousands of possible owners for a fresh Safe.',
     },
   },
   app: {
@@ -27,11 +24,11 @@ export const fluidkeyParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: "Name lookups, new addresses and sends run on Fluidkey's servers. The open recovery app and Eternal Safe still withdraw.",
+      text: "Name lookups, new addresses and sends run on Fluidkey's servers. You can withdraw through the recovery app and Eternal Safe.",
     },
     take: {
       sentiment: 'bad',
-      text: "Fluidkey's server builds every send, and one confirmed send can move every Safe, with no notice.",
+      text: 'Fluidkey builds the transactions for a send. One confirmation can move funds from every Safe in your account.',
     },
   },
   keyholders: {
@@ -45,17 +42,14 @@ export const fluidkeyParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: "A resolver signer can answer a name lookup with another address at once. With auto-earn on, relayers a multisig names move a Safe's tokens.",
+      text: 'A resolver signer can redirect a payment by name. Auto-earn relayers can move tokens only into vaults your Safe enabled.',
     },
   },
   codebreaker: {
     see: {
       sentiment: 'good',
-      text: 'No announcement is published, and the sign-in step uses a wallet that never sent a transaction.',
+      text: 'No announcement links a Safe to your account. Use a fresh sign-in wallet that never sends a transaction.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

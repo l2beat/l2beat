@@ -1,13 +1,11 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 export const zkmoneyParties = defineParties({
   public: {
     see: {
       sentiment: 'warning',
-      text: "In practice the crowd is zk.money's users on Aztec.",
+      text: 'Only zk.money users on Aztec v5 provide cover. Refunds publish amounts that can identify individual deposits.',
     },
   },
   app: {
@@ -26,26 +24,26 @@ export const zkmoneyParties = defineParties({
       text: "Alchemy, under Aztec Labs' key, sees deposit addresses and withdrawals in one session without your own node.",
     },
     stop: {
-      sentiment: 'good',
-      text: 'No finding in the powers table.',
+      sentiment: 'warning',
+      text: 'Desktop relies on Aztec Labs for its contract lists, even with custom nodes.',
     },
     take: {
-      sentiment: 'good',
-      text: 'The reviewed release takes no transaction from a server.',
+      sentiment: 'UnderReview',
+      text: 'The rated Desktop release cannot refund. Whether a server can redirect refunds in later releases remains unverified.',
     },
   },
   keyholders: {
     see: {
-      sentiment: 'warning',
-      text: 'The registered enclave signers, run by Aztec Labs, read each refund they co-sign.',
+      sentiment: 'bad',
+      text: 'Registered enclaves read the refunds they sign. The approved sUSDS image is unpublished, so its handling of plaintext cannot be checked.',
     },
     stop: {
       sentiment: 'warning',
-      text: 'The DAI signers can refuse to co-sign. Anyone can register another from the public image.',
+      text: 'Aztec Labs can refuse DAI refunds. Another operator can register an enclave using the published DAI image.',
     },
     take: {
       sentiment: 'bad',
-      text: "For sUSDS only Aztec Labs' signers can co-sign a refund, since the approved image is unpublished.",
+      text: 'Only Aztec Labs’ registered signers can authorize sUSDS refunds. Without them, the funds stay locked.',
     },
   },
   codebreaker: {
@@ -53,9 +51,9 @@ export const zkmoneyParties = defineParties({
       sentiment: 'bad',
       text: 'Whoever breaks elliptic curves decrypts the notes and payment events published to Ethereum.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'The trusted setup is rated green.',
-    },
+    take: setupPower(
+      TRUSTED_SETUPS.AztecIgnition,
+      'The proofs rely on the public Aztec Ignition ceremony.',
+    ),
   },
 })

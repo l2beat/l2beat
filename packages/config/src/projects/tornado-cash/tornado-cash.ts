@@ -330,7 +330,7 @@ export const tornadoCash: BaseProject = {
       },
     ],
   },
-  parties: tornadoCashParties({ upgradeDelay }),
+  parties: tornadoCashParties(governanceDelay),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     anonymitySetEllipticCurveBreak: {

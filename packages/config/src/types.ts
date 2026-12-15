@@ -1583,13 +1583,13 @@ export type PartyId =
 
 /**
  * see: learn what the app promises to hide.
- * stop: refuse to serve the user while a way out stays.
- * take: move or destroy funds the user holds or sends, or block their exit.
+ * stop: deny ordinary use while a way out stays.
+ * take: move or destroy funds, act for the user or block their last exit.
  */
 export type PartyVerb = 'see' | 'stop' | 'take'
 
 /**
- * neutral: the app promises nothing hidden here, so the cell has no colour.
+ * neutral: the app has no privacy promise or there is no trusted setup.
  * UnderReview: we have not read enough to rate the cell. Never shown as good.
  */
 export type PartySentiment =
@@ -1599,23 +1599,29 @@ export type PartySentiment =
   | 'neutral'
   | 'UnderReview'
 
-export interface PartyCell {
-  sentiment: PartySentiment
-  /** One sentence of 25 words at most: who can do what, how fast, and the way around. */
+export interface PartyCell<S extends PartySentiment = PartySentiment> {
+  sentiment: S
+  /** Name the actor, reach and any check or delay that limits it. */
   text: string
 }
 
-/**
- * What a project author writes. Each party has only the verbs its position
- * allows. An app that promises nothing hidden gives the public a neutral see
- * cell and leaves the other see cells out.
- */
-export interface PartiesConfig {
-  public: { see: PartyCell }
-  app: { see?: PartyCell; take: PartyCell }
-  servers: { see?: PartyCell; stop: PartyCell; take: PartyCell }
-  keyholders: { see?: PartyCell; stop: PartyCell; take: PartyCell }
-  codebreaker: { see?: PartyCell; take: PartyCell }
+type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>
+type StopPower = PartyCell<'good' | 'warning' | 'UnderReview'>
+
+// A privacy promise needs a verdict against all five parties. Otherwise only
+// Public explains what's visible. A blocked last exit belongs under take.
+type Visibility =
+  | Record<PartyId, { see: AssessedPower }>
+  | ({ public: { see: PartyCell<'neutral'> } } & Record<
+      Exclude<PartyId, 'public'>,
+      { see?: never }
+    >)
+
+export type PartiesConfig = Visibility & {
+  app: { take: AssessedPower }
+  servers: { stop: StopPower; take: AssessedPower }
+  keyholders: { stop: StopPower; take: AssessedPower }
+  codebreaker: { take: PartyCell }
 }
 
 export interface PartySlice {
@@ -1625,7 +1631,7 @@ export interface PartySlice {
   description: string
   /** Derived: the colour of the worst cell. */
   sentiment: PartySentiment
-  /** Derived: the verb of the worst cell, take before see before stop. None when no cell is worse than good. */
+  /** Derived: the verb of the worst cell, take before see before stop. Includes unreviewed cells. */
   verb?: PartyVerb
   /** Derived: what the slice says in a table, e.g. "Can take". */
   value: string

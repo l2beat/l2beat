@@ -1,7 +1,5 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 export const zkmoneyv6Parties = defineParties({
   public: {
@@ -27,11 +25,11 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Predicate can block a withdrawal recipient, and the relayer can delay a withdrawal.',
+      text: 'Desktop stops if Predicate refuses a recipient or fails to answer. Direct submission bypasses screening.',
     },
     take: {
       sentiment: 'warning',
-      text: 'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
+      text: 'Aztec Labs can redirect new deposits by changing the unsigned lists that supply the portal and deposit factory.',
     },
   },
   keyholders: {
@@ -41,21 +39,21 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'The enclave signers can refuse to co-sign. Anyone can register another from the approved image.',
+      text: 'An enclave can refuse withdrawals. Replacing it requires running and registering the approved image on AWS Nitro.',
     },
     take: {
       sentiment: 'warning',
-      text: "Aztec Labs' deployer key can set the code of future deposit addresses at once, and redirect later payments to a name.",
+      text: 'Aztec Labs’ deployer can redirect future payments by changing the name resolver or approving new code for the previous deposit factory.',
     },
   },
   codebreaker: {
     see: {
       sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves decrypts the notes and events published to Ethereum.',
+      text: 'An elliptic-curve break opens notes sent to published Aztec addresses. Encrypted sweeps and withdrawals then link both ends.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'The trusted setup is rated green.',
-    },
+    take: setupPower(
+      TRUSTED_SETUPS.AztecIgnition,
+      'The proofs rely on the public Aztec Ignition ceremony.',
+    ),
   },
 })

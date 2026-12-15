@@ -368,7 +368,7 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
-  parties: privacyBoostParties,
+  parties: privacyBoostParties(adminMultisigStats),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

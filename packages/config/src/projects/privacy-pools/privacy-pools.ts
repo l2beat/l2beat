@@ -192,7 +192,7 @@ export const privacyPools: BaseProject = {
       },
     ],
   },
-  parties: privacyPoolsParties,
+  parties: privacyPoolsParties(multisigStats),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {

@@ -1,33 +1,30 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const moneroCakeWalletParties = defineParties({
   public: {
     see: {
       sentiment: 'good',
-      text: 'Only amount and timing can pair the two swaps.',
+      text: 'Monero hides the path between swaps. Matching amounts and timing can still give you away.',
     },
   },
   app: {
     see: {
       sentiment: 'bad',
-      text: 'Cake Labs, or whoever holds its release key or store accounts, ships the build, which does not rebuild from source.',
+      text: 'Cake Labs’ Android release holds your viewing keys. No independent rebuild confirms it matches the public source.',
     },
     take: {
       sentiment: 'bad',
-      text: 'That build holds your seed.',
+      text: 'The same release holds the seed that controls your funds.',
     },
   },
   servers: {
     see: {
       sentiment: 'bad',
-      text: 'Each swap service can hold funds until you pass identity checks, and the two services together match your legs.',
+      text: 'Either swap service can demand identification before paying out. A service handling both swaps can match the identities.',
     },
     stop: {
       sentiment: 'warning',
-      text: 'Deposit and payout both depend on a swap service.',
+      text: 'Cake offers several providers, but you need a willing swap service on each leg.',
     },
     take: {
       sentiment: 'warning',
@@ -51,11 +48,8 @@ export const moneroCakeWalletParties = defineParties({
   codebreaker: {
     see: {
       sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves sees the real spend of every ring.',
+      text: 'An elliptic-curve break identifies the real spend in each Monero ring, revealing the path between swap services.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

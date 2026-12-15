@@ -1,7 +1,5 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 export function hinkalParties(v: { upgradeDelay: string }) {
   return defineParties({
@@ -14,7 +12,7 @@ export function hinkalParties(v: { upgradeDelay: string }) {
     app: {
       see: {
         sentiment: 'bad',
-        text: "Chrome installs the closed extension's updates by itself, through Hinkal's store account.",
+        text: 'Hinkal can read your notes through extension updates that Chrome installs automatically.',
       },
       take: {
         sentiment: 'bad',
@@ -24,11 +22,11 @@ export function hinkalParties(v: { upgradeDelay: string }) {
     servers: {
       see: {
         sentiment: 'bad',
-        text: "Every note is also sealed to Hinkal's enclave key, and its server gets the nullifying key seconds after wallet creation.",
+        text: 'Hinkal’s enclave key opens every note. Its relayers also learn which notes each payment spends.',
       },
       stop: {
         sentiment: 'warning',
-        text: "Hinkal's relayers can refuse a spend, and the extension sends only through them. Only the SDK relays itself.",
+        text: 'Hinkal’s relayers can refuse a spend. The extension offers no other route.',
       },
       take: {
         sentiment: 'warning',
@@ -41,12 +39,12 @@ export function hinkalParties(v: { upgradeDelay: string }) {
         text: 'No contract role reads a note.',
       },
       stop: {
-        sentiment: 'good',
-        text: 'The pool has no pause.',
+        sentiment: 'warning',
+        text: `The multisig can remove all relayers after ${v.upgradeDelay}. The SDK supports direct submission.`,
       },
       take: {
         sentiment: 'bad',
-        text: `One Safe signer can spend leftover approvals and upgrade the deposit-address factory at once. A verifier that accepts any proof takes ${v.upgradeDelay}.`,
+        text: `One Safe signer can spend leftover approvals or upgrade the deposit address factory immediately. Verifier changes take ${v.upgradeDelay}.`,
       },
     },
     codebreaker: {
@@ -54,10 +52,10 @@ export function hinkalParties(v: { upgradeDelay: string }) {
         sentiment: 'bad',
         text: "Whoever breaks elliptic curves recovers the enclave's note key and opens every note.",
       },
-      take: {
-        sentiment: 'bad',
-        text: "One contribution made a circuit's setup. Whoever kept its secret forges proofs.",
-      },
+      take: setupPower(
+        TRUSTED_SETUPS.Hinkal,
+        'Each circuit has a single final contribution. Its maker could retain the secret and forge proofs.',
+      ),
     },
   })
 }

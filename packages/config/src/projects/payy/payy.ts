@@ -257,7 +257,7 @@ export const payy: ScalingProject = {
       multisigStats: discovery.getMultisigStats('PayyMultisig'),
     }),
   },
-  parties: payyParties,
+  parties: payyParties(discovery.getMultisigStats('PayyMultisig')),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

@@ -1,13 +1,11 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 export const tacitPayParties = defineParties({
   public: {
     see: {
       sentiment: 'warning',
-      text: "anon.wei's withdrawals hide only among its own deposits.",
+      text: 'The app’s unused outputs distinguish its withdrawals from other clients’ withdrawals, leaving about 50 possible depositors.',
     },
   },
   app: {
@@ -17,13 +15,13 @@ export const tacitPayParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: 'Through anon.wei.limo the gateway serves unchecked bytes, and a Z DAO vote can repoint the name.',
+      text: 'A saved copy checked against the contract fixes the spending code. The gateway can change it on every visit.',
     },
   },
   servers: {
     see: {
       sentiment: 'warning',
-      text: "Tacit's relay sees each exit's recipient with the IP that asked, and each deposit address you view in the app.",
+      text: 'Keeping deposit lookups and exits apart takes a local node in both wallets and a separate route that hides your IP.',
     },
     stop: {
       sentiment: 'warning',
@@ -51,11 +49,11 @@ export const tacitPayParties = defineParties({
   codebreaker: {
     see: {
       sentiment: 'warning',
-      text: "Whoever breaks elliptic curves recovers each signed-in wallet's key, which opens its notes.",
+      text: 'An elliptic-curve break exposes notes derived from a wallet that has sent transactions. An independent secret avoids that link.',
     },
-    take: {
-      sentiment: 'bad',
-      text: 'The trusted setup is rated red.',
-    },
+    take: setupPower(
+      TRUSTED_SETUPS.TacitPay,
+      'The final contributions are anonymous. One party could control them all and retain the ability to forge spends.',
+    ),
   },
 })
