@@ -170,6 +170,9 @@ export function PostQuantumTable({
     columns,
     getCoreRowModel: getCoreRowModel(),
     manualSorting: true,
+    // The parent sorts by one column: a second one, added with Shift, would
+    // show in the header and change nothing.
+    enableMultiSort: false,
     onSortingChange,
     state: {
       sorting,
