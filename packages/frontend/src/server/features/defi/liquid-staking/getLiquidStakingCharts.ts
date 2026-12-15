@@ -1,6 +1,7 @@
 import {
   computeLiquidStakingCostOfExitChart,
   computeLiquidStakingYieldChart,
+  getLiquidStakingBadRatePeriods,
   getLiquidStakingChartDays,
   getLiquidStakingCostOfExitChartReads,
   getLiquidStakingYieldChartReads,
@@ -55,7 +56,8 @@ export async function getLiquidStakingCharts(
 export async function getLiquidStakingYieldChart(
   params: LiquidStakingChartsParams,
 ): Promise<LiquidStakingYieldPoint[]> {
-  const projectIds = (await getProjects(params)).map((project) => project.id)
+  const projects = await getProjects(params)
+  const projectIds = projects.map((project) => project.id)
   if (env.MOCK) {
     const days = getLiquidStakingYieldChartReads(params.range).days
     const yields = projectIds.map(() => randomWalk(days.length, 0.03, 0.4))
@@ -87,6 +89,7 @@ export async function getLiquidStakingYieldChart(
     days,
     projectIds,
     snapshots,
+    badRatePeriods: getLiquidStakingBadRatePeriods(projects),
     network,
     ethPrices: new Map(ethPrices.map((p) => [p.timestamp, p.priceUsd])),
   })
@@ -189,7 +192,12 @@ export async function getLiquidStakingCostOfExitChart(
     readFrom,
     readTo,
   )
-  return computeLiquidStakingCostOfExitChart({ days, projectIds, snapshots })
+  return computeLiquidStakingCostOfExitChart({
+    days,
+    projectIds,
+    snapshots,
+    badRatePeriods: getLiquidStakingBadRatePeriods(projects),
+  })
 }
 
 /** The synced ones, as only they have chart values. */

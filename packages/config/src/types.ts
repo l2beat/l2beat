@@ -1154,6 +1154,22 @@ export interface ProjectLiquidStakingTracking {
    * Reads before a contract exists fail, and the indexer retries them forever.
    */
   sinceTimestamp?: UnixTime
+  /**
+   * Hours whose exchange rate is known to be wrong, such as an inflation by
+   * a compromised oracle. The charts take no yield to or from them, which
+   * leaves gaps. Only the charts read this: the indexer's configuration id
+   * stays the same, so no history is read again.
+   */
+  badRatePeriods?: ProjectLiquidStakingBadRatePeriod[]
+}
+
+export interface ProjectLiquidStakingBadRatePeriod {
+  /** The first full hour whose read has the wrong rate. */
+  from: UnixTime
+  /** The first full hour whose read has a right rate again. */
+  to: UnixTime
+  /** Why the rate was wrong, in one line. */
+  reason: string
 }
 
 export interface ProjectLiquidStakingRisks {

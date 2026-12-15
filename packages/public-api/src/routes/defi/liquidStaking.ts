@@ -7,12 +7,14 @@ import {
   DEFI_TVL_TOKEN_FILTERS,
   getDefiTvlSources,
   getLatestDefiTvlRange,
+  getLiquidStakingBadRatePeriods,
   getLiquidStakingCostOfExitChartReads,
   getLiquidStakingLatestValues,
   getLiquidStakingLatestValuesRange,
   getLiquidStakingSyncedSince,
   getLiquidStakingYieldChartReads,
   LIQUID_STAKING_RISKS,
+  type LiquidStakingBadRatePeriods,
   type LiquidStakingLatestValue,
   type LiquidStakingLatestValues,
   type LiquidStakingTvl,
@@ -94,7 +96,7 @@ export async function getLiquidStakingAssessments(
     getLiquidStakingSyncedSince(now),
   )
   const [charts, tvlByProject] = await Promise.all([
-    getLatestCharts(db, synced, now),
+    getLatestCharts(db, synced, getLiquidStakingBadRatePeriods(projects), now),
     getLatestTvl(db, projects, now),
   ])
   return new Map(
@@ -171,6 +173,7 @@ function toValue(value: number, timestamp: number): LiquidStakingLatestValue {
 async function getLatestCharts(
   db: Database,
   projectIds: string[],
+  badRatePeriods: LiquidStakingBadRatePeriods,
   now: number,
 ) {
   const range = getLiquidStakingLatestValuesRange(now)
@@ -194,6 +197,7 @@ async function getLatestCharts(
       days: yieldReads.days,
       projectIds,
       snapshots: daySnapshots,
+      badRatePeriods,
       network,
       // Only the USD value of the stake needs it, and no metric shows that.
       ethPrices: new Map(),
@@ -202,6 +206,7 @@ async function getLatestCharts(
       days: exitReads.days,
       projectIds,
       snapshots: hourlySnapshots,
+      badRatePeriods,
     }),
   }
 }

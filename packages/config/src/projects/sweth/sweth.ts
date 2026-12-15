@@ -154,6 +154,14 @@ export const sweth: BaseProject = {
         { type: 'uniswapV3', fee: 500 },
         { type: 'pancakeV3', fee: 500 },
       ],
+      badRatePeriods: [
+        {
+          from: UnixTime.fromDate(new Date('2026-10-22T00:00:00Z')),
+          to: UnixTime.fromDate(new Date('2026-10-31T15:00:00Z')),
+          reason:
+            "Inflated through the compromised oracle-bot key until Swell's multisig walked it back.",
+        },
+      ],
     },
     risks: {
       minting: {

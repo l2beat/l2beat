@@ -37,5 +37,13 @@ export const rsweth = liquidStakingListing({
     ],
     // An hour after rswETH's deployment, 2024-01-26.
     sinceTimestamp: UnixTime(1706244695),
+    badRatePeriods: [
+      {
+        from: UnixTime.fromDate(new Date('2026-10-22T00:00:00Z')),
+        to: UnixTime.fromDate(new Date('2026-10-31T14:00:00Z')),
+        reason:
+          "Inflated through the compromised oracle-bot key until Swell's multisig walked it back.",
+      },
+    ],
   },
 })
