@@ -10,6 +10,14 @@ export function handleParentUpdated(
 ): IndexerReducerResult {
   const newState: IndexerState = {
     ...state,
+    updateCeiling:
+      state.status === 'updating' &&
+      action.safeHeight < state.parents[action.index].safeHeight
+        ? Math.min(
+            state.updateCeiling ?? Number.POSITIVE_INFINITY,
+            action.safeHeight,
+          )
+        : state.updateCeiling,
     parents: state.parents.map((parent, index) => {
       if (index === action.index) {
         const waiting = parent.waiting || action.safeHeight < parent.safeHeight

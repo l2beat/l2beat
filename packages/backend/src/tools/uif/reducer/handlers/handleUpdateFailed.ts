@@ -9,6 +9,7 @@ export function handleUpdateFailed(
   action: UpdateFailedAction,
 ): IndexerReducerResult {
   assertStatus(state.status, 'updating')
+  state = { ...state, updateCeiling: undefined }
   if (action.fatal) {
     return [{ ...state, status: 'errored' }, []]
   }

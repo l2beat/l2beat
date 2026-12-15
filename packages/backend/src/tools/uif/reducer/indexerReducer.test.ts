@@ -408,6 +408,82 @@ describe(indexerReducer.name, () => {
       })
     })
 
+    describe('parent rewinds during an update', () => {
+      const updating = getAfterInit({
+        safeHeight: 103,
+        childCount: 1,
+        parentHeights: [110, 120],
+      })
+
+      it('repairs a replaced block even if the parent already advanced again', () => {
+        const [state, effects] = reduceWithIndexerReducer(updating, [
+          { type: 'ParentUpdated', index: 0, safeHeight: 103 },
+          { type: 'ParentUpdated', index: 0, safeHeight: 110 },
+          { type: 'UpdateSucceeded', from: 104, newHeight: 104 },
+        ])
+        expect(state.safeHeight).toEqual(103)
+        expect(effects).toEqual([
+          { type: 'NotifyReady', parentIndices: [0] },
+          { type: 'Invalidate', targetHeight: 103 },
+        ])
+        const [retry, scheduled] = indexerReducer(state, {
+          type: 'InvalidateSucceeded',
+          targetHeight: 103,
+        })
+        expect(scheduled).toEqual([{ type: 'Update', targetHeight: 110 }])
+        const [done] = indexerReducer(retry, {
+          type: 'UpdateSucceeded',
+          from: 104,
+          newHeight: 110,
+        })
+        expect(done.safeHeight).toEqual(110)
+      })
+
+      it('preserves the valid prefix up to the lowest rewind across parents', () => {
+        const [state, effects] = reduceWithIndexerReducer(updating, [
+          { type: 'ParentUpdated', index: 1, safeHeight: 105 },
+          { type: 'ParentUpdated', index: 1, safeHeight: 120 },
+          { type: 'ParentUpdated', index: 0, safeHeight: 108 },
+          { type: 'ParentUpdated', index: 0, safeHeight: 111 },
+          { type: 'UpdateSucceeded', from: 104, newHeight: 110 },
+        ])
+        expect(state.safeHeight).toEqual(105)
+        expect(effects).toEqual([
+          { type: 'SetSafeHeight', safeHeight: 105 },
+          { type: 'NotifyReady', parentIndices: [0, 1] },
+          { type: 'Invalidate', targetHeight: 105 },
+        ])
+      })
+
+      it('keeps a partial update ending before the replaced suffix', () => {
+        const [state, effects] = reduceWithIndexerReducer(updating, [
+          { type: 'ParentUpdated', index: 0, safeHeight: 107 },
+          { type: 'ParentUpdated', index: 0, safeHeight: 110 },
+          { type: 'UpdateSucceeded', from: 104, newHeight: 106 },
+        ])
+        expect(state.safeHeight).toEqual(106)
+        expect(effects).toEqual([
+          { type: 'SetSafeHeight', safeHeight: 106 },
+          { type: 'NotifyReady', parentIndices: [0] },
+          { type: 'Update', targetHeight: 110 },
+        ])
+      })
+
+      it('clears the rewind when retrying a failed update and invalidation', () => {
+        const [state] = reduceWithIndexerReducer(updating, [
+          { type: 'ParentUpdated', index: 0, safeHeight: 103 },
+          { type: 'ParentUpdated', index: 0, safeHeight: 110 },
+          { type: 'UpdateFailed' },
+          { type: 'InvalidateFailed' },
+          { type: 'RetryInvalidate' },
+          { type: 'InvalidateSucceeded', targetHeight: 103 },
+          { type: 'RetryUpdate' },
+          { type: 'UpdateSucceeded', from: 104, newHeight: 110 },
+        ])
+        expect(state.safeHeight).toEqual(110)
+      })
+    })
+
     describe('parent waiting', () => {
       it('dispatches notify ready when finished updating', () => {
         const initState = getAfterInit({
