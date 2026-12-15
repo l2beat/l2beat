@@ -58,6 +58,8 @@ export function PostQuantumHeadline({
     summary.unavailableTvsProjects > 0 &&
       `${summary.unavailableTvsProjects} without data`,
   ].filter((caveat) => caveat !== false)
+  // Without a sum the caveats still show: they are why there is none
+  const hasTvsNote = totalTvs > 0 || tvsCaveats.length > 0
   const everAffected = summary.affectedProjects + summary.migratedProjects
 
   return (
@@ -115,15 +117,17 @@ export function PostQuantumHeadline({
               {summary.affectedProjects}
               {/* The separator stays with the count, so the sum never wraps
                   onto a line that starts with it. */}
-              {totalTvs > 0 && (
+              {hasTvsNote && (
                 <span className="font-normal text-label-value-13 text-secondary">
                   {DOT_SEPARATOR.trimEnd()}
                 </span>
               )}
             </span>
-            {totalTvs > 0 && (
+            {hasTvsNote && (
               <span className="text-label-value-13 tabular-nums">
-                {formatCurrency(totalTvs, 'usd')} project TVS sum
+                {totalTvs > 0
+                  ? `${formatCurrency(totalTvs, 'usd')} project TVS sum`
+                  : 'no project TVS sum'}
                 {tvsCaveats.length > 0 && (
                   <span className="text-secondary">
                     {` (${tvsCaveats.join(', ')})`}
