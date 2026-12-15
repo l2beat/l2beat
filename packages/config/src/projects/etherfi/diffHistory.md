@@ -1,3 +1,29 @@
+Generated with discovered.json: 0x7f549a25edea5465e88dd76fb2484dc6dea25495
+
+# Diff at Tue, 15 Dec 2026 23:35:48 GMT:
+
+- id: cb4aaf81
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1794868372
+- current timestamp: 1797289629
+
+## Description
+
+Safe (a signer of the GnosisSafe that proposes to the 10-day EtherFiTimelock): Member removed, threshold 2/7 → 2/6.
+
+## Watched changes
+
+```diff
+    contract Safe (eth:0xA195D4A57C4802651F67fB56349e10a7adDADD82) [GnosisSafe] {
+    +++ description: None
+      values.$members.3:
+-        "eth:0xE3fCEE6B6cd564E073346f71394f60eC9aDf5120"
+      values.multisigThreshold:
+-        "2 of 7 (29%)"
++        "2 of 6 (33%)"
+    }
+```
+
 Generated with discovered.json: 0xfe23159dc571c15e4fcc5e6722655a3b571d3f16
 
 # Diff at Tue, 15 Dec 2026 09:57:35 GMT:
