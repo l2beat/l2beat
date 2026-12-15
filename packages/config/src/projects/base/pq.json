@@ -1,0 +1,9 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "eth:0xe0aa6868e14300355001130C6DC29f2f4467D86c",
+      "primitives": ["P-384"]
+    }
+  ]
+}
