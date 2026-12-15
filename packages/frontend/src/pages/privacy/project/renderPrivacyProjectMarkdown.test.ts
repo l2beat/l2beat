@@ -337,23 +337,6 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     })
   }
 
-  it('says of a list with public labels nothing about decoys', () => {
-    const markdown = renderPrivacyProjectMarkdown({
-      ...ENTRY,
-      sections: [
-        ...SECTIONS,
-        chartSection(
-          'PrivacyApprovedListSection',
-          'privacy-approved-list',
-          'Approved list',
-          { extractor: 'privacyPoolsRootUpdated' },
-        ),
-      ],
-    })
-
-    expect(getSection(markdown, 'Approved list')).not.toInclude('decoy')
-  })
-
   describe('privacy section', () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')

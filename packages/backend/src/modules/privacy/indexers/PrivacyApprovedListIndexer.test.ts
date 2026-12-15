@@ -110,6 +110,32 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
+  it('stores a v1 update whose CID is no text as unavailable', async () => {
+    const posted = list(1, [1n, 2n])
+    const log = await entrypointLog(posted, { block: 100, hour: 1 })
+    // The same event with 32 bytes of 0xff in place of the string.
+    const [root, , timestamp] = utils.defaultAbiCoder.decode(
+      ['uint256', 'bytes', 'uint256'],
+      log.data,
+    )
+    log.data = utils.defaultAbiCoder.encode(
+      ['uint256', 'bytes', 'uint256'],
+      [root, `0x${'ff'.repeat(32)}`, timestamp],
+    )
+    const { indexer, upsertMany, fetch } = await setup({
+      logs: [log],
+      files: [],
+    })
+    const v1 = configuration('privacyPoolsRootUpdated')
+
+    await (await indexer.multiUpdate(FROM, TO, [v1]))()
+
+    expect(fetch).not.toHaveBeenCalled()
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
+      expect.subset({ blockNumber: 100, status: 'unavailable', entries: null }),
+    ])
+  })
+
   it('stores a root that is no hash as an empty list, without a fetch', async () => {
     const first = list(1, [1n, 2n])
     // The halt of v1 on 2026-03-11: root 1 with a string that is no CID.
