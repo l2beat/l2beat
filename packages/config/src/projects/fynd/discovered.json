@@ -1,7 +1,7 @@
 {
   "name": "fynd",
-  "timestamp": 1797260486,
-  "configHash": "0x74673e9d42c861e17ce8ae7017c9301aec604b6269d302a925e30b4daabab33c",
+  "timestamp": 1797354405,
+  "configHash": "0xcad3ba316d7e33c748f96d16ec8fae04d45a41a53a92c8a4ed92fa8ba9dfce42",
   "entries": [
     {
       "name": "Permit2",
@@ -17,6 +17,7 @@
       "sinceTimestamp": 1668647879,
       "sinceBlock": 15986406,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "DOMAIN_SEPARATOR": "0x866a5aba21966af95d6c7ab78eb2b2fc913915c28be3b9aa07cc04ff903e3f28"
@@ -26,9 +27,114 @@
       }
     },
     {
+      "name": "UniswapV2Executor",
+      "address": "eth:0x0017c84f2B3414514B67Bfc9a63830c8E0E690d0",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x04bc04e4fc3be8de917d05190ed8c0260ad957155cc49aebd1d07428ab150a45"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778854439,
+      "sinceBlock": 25101074,
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "feeBps": 30 },
+      "implementationNames": {
+        "eth:0x0017c84f2B3414514B67Bfc9a63830c8E0E690d0": "UniswapV2Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x028649e890077eF70D25D53EC7544Aa90d197Ec5",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "SkyExecutor",
+      "address": "eth:0x03AD6010948Ac034c0BbF7E449217798B4504E1D",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x14f21cc734c4d3336b7b1f2a0ba9dbe07d338d53ce353df427ac994c50970873"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1788421223,
+      "sinceBlock": 25895346,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xA188EEC8F81263234dA3622A406892F3D630f98c",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0x03AD6010948Ac034c0BbF7E449217798B4504E1D": "SkyExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "RingSwapV2Executor",
+      "address": "eth:0x08BA9E85c8944098DEAacE0E164b7EC379A7e810",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x9072a44532e8b31722abbedda6b983a5baf8a870c26fb20d4ec54c1d6c8cece5"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1785746831,
+      "sinceBlock": 25673264,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7D86394139bf1122E82FDF45Bb4e3b038A4464DD",
+          "eth:0xeb2A625B704d73e82946D8d026E1F588Eed06416"
+        ],
+        "$immutable": true,
+        "fewFactory": "eth:0x7D86394139bf1122E82FDF45Bb4e3b038A4464DD",
+        "ringSwapFactory": "eth:0xeb2A625B704d73e82946D8d026E1F588Eed06416"
+      },
+      "implementationNames": {
+        "eth:0x08BA9E85c8944098DEAacE0E164b7EC379A7e810": "RingSwapV2Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "MetricFallbackRouter",
+      "address": "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x18973d54a97b26cb1036df204ff7f6ce1a99a0c4fcdd40a3f7989239b805fdf1"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796121659,
+      "sinceBlock": 26534731,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5": "MetricFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "Safe",
@@ -45,6 +151,7 @@
       "sinceTimestamp": 1773657491,
       "sinceBlock": 24669514,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -55,6 +162,7 @@
           "eth:0x5875E7C54C6677332095eC38F2f36687183e5481"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x369767bf4a9ef9a28085b6f369218ec306c9962144c7eb058d486884da8bf857",
         "getChainId": 1,
@@ -88,6 +196,7 @@
       "sinceTimestamp": 1774455647,
       "sinceBlock": 24735719,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -98,6 +207,7 @@
           "eth:0x59E3AfBdc806A0aDA9a479be16a9e356a467a141"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x4db244293bc222c4fd4d9681ee641e090f3ccafbd1f9c04735fb3cc790436de5",
         "getChainId": 1,
@@ -112,6 +222,56 @@
       }
     },
     {
+      "name": "BebopFallbackExecutor",
+      "address": "eth:0x17D76E5EDbf549CE2AE7e106285b847f77dc1A6b",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x533e6ca8838677ef721b504af8a09719379431b5ec90fe60b367eda333f5070c"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796124095,
+      "sinceBlock": 26534931,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5"
+      },
+      "implementationNames": {
+        "eth:0x17D76E5EDbf549CE2AE7e106285b847f77dc1A6b": "BebopFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "DollarStoreExecutor",
+      "address": "eth:0x18e71F60393CC77DC7C418E1C8072ecEB877BBd5",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xa1424597993aabf0e2f1f3c5c305564312fd110804fd880a96ab446995979652"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1796900411,
+      "sinceBlock": 26599358,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x825e1e13D804816b8ccdA405F1a7B7915461dDc4"
+        ],
+        "$immutable": true,
+        "store": "eth:0x825e1e13D804816b8ccdA405F1a7B7915461dDc4"
+      },
+      "implementationNames": {
+        "eth:0x18e71F60393CC77DC7C418E1C8072ecEB877BBd5": "DollarStoreExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x1938eCD26BD270B9536cAfa01CffAb42603DDE0b",
       "type": "EOA",
       "proxyType": "EOA"
@@ -122,9 +282,98 @@
       "proxyType": "EOA"
     },
     {
+      "name": "NativeFallbackRouter",
+      "address": "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0xf892ea567ee68d8161be4ca9228975846da5d420f6a18bcc92f58ca5779c4fc0"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796122007,
+      "sinceBlock": 26534760,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "nativeRouterV6": "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e": "NativeFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x26056145b93720A39EDB2884B94f7a2448bd68Fd",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "HashflowFallbackRouter",
+      "address": "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x53910f4f151aa2822408c027e356f768c5c4820db3ead1e4761f63a2e21419e1"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790973083,
+      "sinceBlock": 26107042,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0x55084eE0fEf03f14a305cd24286359A35D735151",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "hashflowRouter": "eth:0x55084eE0fEf03f14a305cd24286359A35D735151",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F": "HashflowFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "NativeFallbackExecutor",
+      "address": "eth:0x2A0E54de4f120b6596a036B37646332E4DDce7C9",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x01629afcee75b478e2bca583ada2320fb1057f8070381acbfeba3296189fe5f1"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796124323,
+      "sinceBlock": 26534950,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e"
+      },
+      "implementationNames": {
+        "eth:0x2A0E54de4f120b6596a036B37646332E4DDce7C9": "NativeFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x2a7822Ded3Ed88f9e11F99495F760Bf8A73F8b3E",
@@ -137,9 +386,62 @@
       "proxyType": "EOA"
     },
     {
+      "name": "MetricFallbackExecutor",
+      "address": "eth:0x3067880b419209FC6e961F08E0cDFfC1F21d2873",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x2409e5d8f170a08a0b2beb683d4cb44e0419e9eb76cbdd80d0180401103dbeaf"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790973815,
+      "sinceBlock": 26107102,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1"
+      },
+      "implementationNames": {
+        "eth:0x3067880b419209FC6e961F08E0cDFfC1F21d2873": "MetricFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x3132B958D90a1f0F9006c2407f6d73Bf5245B5A1",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "CurveExecutor",
+      "address": "eth:0x315C10bB1456D2f437d6fAFD67bcA7B5ceA6B3B7",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xe1b71f46787bc663ad6a92120a9f848909d981df720cde7520b1122e18364f81"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0xED9a30737747Ce4aBef78F592780bc499A428855",
+      "sinceTimestamp": 1795552019,
+      "sinceBlock": 26487403,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ],
+        "$immutable": true,
+        "hasStETH": true,
+        "nativeToken": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+        "stEthAddress": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+      },
+      "implementationNames": {
+        "eth:0x315C10bB1456D2f437d6fAFD67bcA7B5ceA6B3B7": "CurveExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x33De9E5f9AEC6Cf13AC944A029703f942CD433e7",
@@ -152,9 +454,109 @@
       "proxyType": "EOA"
     },
     {
+      "name": "FallbackExecutor",
+      "address": "eth:0x355d1D7bd40330c235e1132de8D2314b956584c9",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x42ec4cbed617db5422d6c487ff233f842ede9407e56c76f8af645846ad1273dc"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790029115,
+      "sinceBlock": 26028811,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633"
+      },
+      "implementationNames": {
+        "eth:0x355d1D7bd40330c235e1132de8D2314b956584c9": "FallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x378aD71BBeB52228013735fDe9808FD3ecdc1C1d",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "BalancerV2Executor",
+      "address": "eth:0x38e6Dca40C5c96Ca4F5e3F7583571E723F11836f",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x25a0610fa81644e68f1ce767a9b8614653957dc8439d8ab12934873761b123f7"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778855063,
+      "sinceBlock": 25101126,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0x38e6Dca40C5c96Ca4F5e3F7583571E723F11836f": "BalancerV2Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "TychoSubsidizingExecutor",
+      "address": "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x82e4ef6916a3c4a6a5a25ab5fc4e3bbe27552d61ddf59c38f065953c91181aff"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1794854819,
+      "sinceBlock": 26429477,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x08A2427C12Cf9e90Cb7EA57f8242A828c9dc4987",
+          "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789"
+        ],
+        "$immutable": true,
+        "payer": "eth:0x08A2427C12Cf9e90Cb7EA57f8242A828c9dc4987"
+      },
+      "implementationNames": {
+        "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789": "TychoSubsidizingExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "NativeFallbackExecutor",
+      "address": "eth:0x3F66A8010b33823796b6c7dd331455B821d65F9E",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x01629afcee75b478e2bca583ada2320fb1057f8070381acbfeba3296189fe5f1"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x39a695E90385945c83bA55fED0028Cf6dcaD486f",
+      "sinceTimestamp": 1792678751,
+      "sinceBlock": 26248708,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310"
+      },
+      "implementationNames": {
+        "eth:0x3F66A8010b33823796b6c7dd331455B821d65F9E": "NativeFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x42a542be332CCF24947c76e608FF6dBE373e0f15",
@@ -162,9 +564,86 @@
       "proxyType": "EOA"
     },
     {
+      "name": "NativeFallbackExecutor",
+      "address": "eth:0x48890890D73f8213f986EDf67E3c05b09E18CADA",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x01629afcee75b478e2bca583ada2320fb1057f8070381acbfeba3296189fe5f1"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796124431,
+      "sinceBlock": 26534959,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000"
+      },
+      "implementationNames": {
+        "eth:0x48890890D73f8213f986EDf67E3c05b09E18CADA": "NativeFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x48EE2A66215a4e8B1EF2848799B2510924768181",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "NativeExecutor",
+      "address": "eth:0x4bC907e3e487F1C7b5C5414D1ac828bc0eCdA522",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x69a23ffa6466f55d917bf578311b9c2b149683da3778a61f10849f2e19321e2c"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1790220131,
+      "sinceBlock": 26044614,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
+        "$immutable": true,
+        "nativeRouterV6": "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+        "TRADE_RFQT_SELECTOR": "0x7083527c"
+      },
+      "implementationNames": {
+        "eth:0x4bC907e3e487F1C7b5C5414D1ac828bc0eCdA522": "NativeExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BebopFallbackExecutor",
+      "address": "eth:0x4dC7b66A563cEB85D3cD5998294c72ce7026894a",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x533e6ca8838677ef721b504af8a09719379431b5ec90fe60b367eda333f5070c"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790974139,
+      "sinceBlock": 26107129,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xE51A1f575671364f295f61F121992788631553a1"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0xE51A1f575671364f295f61F121992788631553a1"
+      },
+      "implementationNames": {
+        "eth:0x4dC7b66A563cEB85D3cD5998294c72ce7026894a": "BebopFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x5875E7C54C6677332095eC38F2f36687183e5481",
@@ -182,9 +661,75 @@
       "proxyType": "EOA"
     },
     {
+      "name": "NativeFallbackRouter",
+      "address": "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x3ec7f8efe050b3924c5ceda606e4763416d95b0f90889644a59d96a87999e738"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x39a695E90385945c83bA55fED0028Cf6dcaD486f",
+      "sinceTimestamp": 1792674587,
+      "sinceBlock": 26248361,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "nativeRouterV6": "eth:0x4777A6B3A9A889ABfd4C7666Bdd2a7AB633293be",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310": "NativeFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x5D747257029f505921C1fD3AE78F861b3D5832D0",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "LiquoriceFallbackRouter",
+      "address": "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x021ef47e6831aae5ed74477053d260a970546441b8e9fba9184ea0373c65fd2c"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1793143151,
+      "sinceBlock": 26287292,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8",
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "liquoriceBalanceManager": "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+        "liquoriceSettlement": "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A": "LiquoriceFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "Safe",
@@ -201,6 +746,7 @@
       "sinceTimestamp": 1773656783,
       "sinceBlock": 24669455,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -214,6 +760,7 @@
           "eth:0xC995039E7bCC5D2B746a82204Bf98768FFcE7F77"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x267de0d063aca78292e7e139fa3e137598f0921fa5391cc85d60aadf2fc5a173",
         "getChainId": 1,
@@ -228,14 +775,381 @@
       }
     },
     {
+      "name": "PropAMMFallbackRouter",
+      "address": "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0xbe687a60243a0934218533890b94d16022fd6aa3d06159648db9f503563eb41c"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796121503,
+      "sinceBlock": 26534718,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11": "PropAMMFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "HashflowFallbackExecutor",
+      "address": "eth:0x61d575bE001Aa88A0C5F5D2DD0Ac3bD087969892",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x79ce2d7e0de50b5ecb52c2c006157cb09293cc450c4990fc17c578f401230d86"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796124215,
+      "sinceBlock": 26534941,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47"
+      },
+      "implementationNames": {
+        "eth:0x61d575bE001Aa88A0C5F5D2DD0Ac3bD087969892": "HashflowFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BopAMMExecutor",
+      "address": "eth:0x63A1ffF3A4b6e93D5687f7B340Ff51bA3a88901C",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x9a6f5c95dc6daee501f4c07701164c0be989ed2030e132d22870f1f8118a23e3"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1782722627,
+      "sinceBlock": 25422204,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xdB13ad0fcD134E9c48f2fDaEa8f6751a0F5349ca"
+        ],
+        "$immutable": true,
+        "settlement": "eth:0xdB13ad0fcD134E9c48f2fDaEa8f6751a0F5349ca"
+      },
+      "implementationNames": {
+        "eth:0x63A1ffF3A4b6e93D5687f7B340Ff51bA3a88901C": "BopAMMExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "UniswapV3Executor",
+      "address": "eth:0x667cB014F2b3C470b53089d984c3CCA840d23052",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x715d2ac38749ae334a27d0be3e8dc444e189d5aab134ea3ed537f60baed3ba17"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778854607,
+      "sinceBlock": 25101088,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0x667cB014F2b3C470b53089d984c3CCA840d23052": "UniswapV3Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "HashflowExecutor",
+      "address": "eth:0x67336209a32e14F52Ea3466A2064C49885CD5A0b",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x366e777cd346b1930c98798ab8b13ddd763dcd500ab079b3f228511e15eb36bd"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x39a695E90385945c83bA55fED0028Cf6dcaD486f",
+      "sinceTimestamp": 1790071043,
+      "sinceBlock": 26032275,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x55084eE0fEf03f14a305cd24286359A35D735151"
+        ],
+        "$immutable": true,
+        "hashflowRouter": "eth:0x55084eE0fEf03f14a305cd24286359A35D735151",
+        "NATIVE_TOKEN": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "implementationNames": {
+        "eth:0x67336209a32e14F52Ea3466A2064C49885CD5A0b": "HashflowExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BebopExecutor",
+      "address": "eth:0x69eae6eb2C924567912fBC435b915663c9D3D11e",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x936584afe89e84c36f514ca0614fad6ab6ff8d7d91f9720d69bd9ed7a90b14ab"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1783055663,
+      "sinceBlock": 25449830,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+          "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F"
+        ],
+        "$immutable": true,
+        "bebopRouter": "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+        "bebopSettlement": "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F"
+      },
+      "implementationNames": {
+        "eth:0x69eae6eb2C924567912fBC435b915663c9D3D11e": "BebopExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x70f32e4cF9798c1b611f641BD4492daB94A69a5d",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
+      "name": "PropAMMFallbackExecutor",
+      "address": "eth:0x71990c2e2124e6A50283A2F906B3D2E7B9141804",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x62a1844a1b5c5c3dbe1dcd2269403a1a1ec60b71656caef7bd84a66cd2babdf7"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796123867,
+      "sinceBlock": 26534914,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11"
+      },
+      "implementationNames": {
+        "eth:0x71990c2e2124e6A50283A2F906B3D2E7B9141804": "PropAMMFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "LiquoriceFallbackExecutor",
+      "address": "eth:0x8c54853D51BB615db48FCeA9A8cc8257847f1458",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x86e326bf5272ada106a17fd4a056d976b4a68287f149a9e6559d10d72f70a22c"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1793143439,
+      "sinceBlock": 26287316,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A"
+      },
+      "implementationNames": {
+        "eth:0x8c54853D51BB615db48FCeA9A8cc8257847f1458": "LiquoriceFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "LiquoriceExecutor",
+      "address": "eth:0x8FD1749a1AB8d3b1Faa44902F89feB4caEb1df50",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xd1bd92280b72a4b4362f48ff799ae674bcc96b2f02f2bf7e8d1e7381cb1c459a"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1793143331,
+      "sinceBlock": 26287307,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8",
+          "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
+        "$immutable": true,
+        "liquoriceBalanceManager": "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+        "liquoriceSettlement": "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8"
+      },
+      "implementationNames": {
+        "eth:0x8FD1749a1AB8d3b1Faa44902F89feB4caEb1df50": "LiquoriceExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "NativeWrapExecutor",
+      "address": "eth:0x8FD892DD5F8E153fe15cc3A7567E18ed6f7b1E0A",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x0dcf67e457f2bbf915a15320c66ce6de6fe380edf30100376a1ca98ae51781c1"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1780684379,
+      "sinceBlock": 25252991,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
+        "$immutable": true,
+        "wrapped": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      },
+      "implementationNames": {
+        "eth:0x8FD892DD5F8E153fe15cc3A7567E18ed6f7b1E0A": "NativeWrapExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x91DA22c36904361d2735802f9cb9A35FA6c9929C",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "BebopFallbackRouter",
+      "address": "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x4c78ea6a78b8d0a8ff25b53f11bdad0236303fd6aa56dc34302fbd986741770e"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796121779,
+      "sinceBlock": 26534741,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+          "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "bebopRouter": "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+        "bebopSettlement": "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F",
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5": "BebopFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "LiquidityPartyExecutor",
+      "address": "eth:0x95cA663A10736A748981139F3071cdb21BAAC954",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xf52cf23c267b6daa37e3a34f5eb9a3296265c1254430df71a5ee970156c8adaf"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1786517015,
+      "sinceBlock": 25737199,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0x95cA663A10736A748981139F3071cdb21BAAC954": "LiquidityPartyExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "LiquoriceFallbackRouter",
+      "address": "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x40a746edab51b90ea1351bdd10c0b4748471994bf3f9ffb8913c4fcb449576fc"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796122139,
+      "sinceBlock": 26534771,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8",
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "liquoriceBalanceManager": "eth:0x56B4720e40dF52C560E520238E34e9C33d57E593",
+        "liquoriceSettlement": "eth:0x43Dcd6586e6209eE7235A21bDC4aa301E5Bc44e8",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000": "LiquoriceFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "AeroBasicExecutor",
+      "address": "eth:0x9929EE6e01C0d599C4b791c6D6093293b05Ea91C",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x4923d8906aa01f33e0b63a23e26142d1f483f4005b6b254a4800d18c9d9edeb7"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1793048027,
+      "sinceBlock": 26279382,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0x9929EE6e01C0d599C4b791c6D6093293b05Ea91C": "AeroBasicExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "FeeCalculator",
@@ -251,6 +1165,7 @@
       "sinceTimestamp": 1794514775,
       "sinceBlock": 26401211,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -278,6 +1193,36 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "TychoFallbackRouter",
+      "address": "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0xddb9892473acaae5ffde185f82a1b8af8dc2dbe023646647cc3beff7c1aa8413"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790027771,
+      "sinceBlock": 26028699,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633": "TychoFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "Safe",
       "address": "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14",
       "type": "Contract",
@@ -292,6 +1237,7 @@
       "sinceTimestamp": 1773658079,
       "sinceBlock": 24669563,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -303,6 +1249,7 @@
           "eth:0x0Eb77FFc01B51Ddc3caFBe96f1C546b78eb4De0C"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x961c7af4d9a117ea691c0ce768196be162b9a01ea677e49380400bc0ec5b80c4",
         "getChainId": 1,
@@ -315,6 +1262,120 @@
         "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14": "SafeProxy",
         "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
       }
+    },
+    {
+      "name": "EtherfiExecutor",
+      "address": "eth:0xA96354Bb15c3914d33332C6b898f801BabE7B814",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x37f5751b85be425cec0b8ad72135930531e5ab99ecd458dd5556023bf0e20ba0"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1790059859,
+      "sinceBlock": 26031352,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
+        "$immutable": true,
+        "eethAddress": "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+        "ethAddress": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+        "liquidityPoolAddress": "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+        "redemptionManagerAddress": "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0",
+        "weethAddress": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      },
+      "implementationNames": {
+        "eth:0xA96354Bb15c3914d33332C6b898f801BabE7B814": "EtherfiExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "FluidV1Executor",
+      "address": "eth:0xAB081CBB3c88219A030928Ece277feAd99cAB742",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x288935cfd120c825459660b4c141552c90491e571c1e4ca5f54c3c8a5d500daf"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778856107,
+      "sinceBlock": 25101213,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
+        "$immutable": true,
+        "liquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497"
+      },
+      "implementationNames": {
+        "eth:0xAB081CBB3c88219A030928Ece277feAd99cAB742": "FluidV1Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "MetricFallbackExecutor",
+      "address": "eth:0xB4a03a16BB9489c89F3F51bB5Ca5602485Ad7436",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x7834e68b9052529899ae4b01a733d09703a643fe42ea2666cea452813a458bf5"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796123987,
+      "sinceBlock": 26534922,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5"
+      },
+      "implementationNames": {
+        "eth:0xB4a03a16BB9489c89F3F51bB5Ca5602485Ad7436": "MetricFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "MetricFallbackRouter",
+      "address": "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x234605e84ccdb090ddf7b582f5fe6d288a30f9448885f8888b37db2f9e77d343"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790972807,
+      "sinceBlock": 26107019,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1": "MetricFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0xB6593d7997a0118da5D94CDE44C36511D3807e96",
@@ -332,9 +1393,116 @@
       "proxyType": "EOA"
     },
     {
+      "name": "HashflowFallbackRouter",
+      "address": "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x0fd1553a32fde97eb4157260865a5cd73ff6664cdd10e5726ea930b5bbb485a4"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1796121887,
+      "sinceBlock": 26534750,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0x55084eE0fEf03f14a305cd24286359A35D735151",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "hashflowRouter": "eth:0x55084eE0fEf03f14a305cd24286359A35D735151",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47": "HashflowFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "LidoV4Executor",
+      "address": "eth:0xbf33aa159aF2d96f4A10937B83Da8409264A760f",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x97519a55b06aaf1a5f7797bbdab22d41565f557b8e7f6b2083c2e99810776a79"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1790059763,
+      "sinceBlock": 26031345,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ],
+        "$immutable": true,
+        "stEth": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+        "wstEth": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      },
+      "implementationNames": {
+        "eth:0xbf33aa159aF2d96f4A10937B83Da8409264A760f": "LidoV4Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xBfcD2a013fb4Ab73233fAF92d22B3C4Cc31689c9",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "EkuboV3Executor",
+      "address": "eth:0xC03CC4ec87B999f28172840fc402b3216906Cc5f",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x2022dec05aa8f1e6fc6c24b73169a0af62379ff83956dab832b22d945de1f6c1"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1793044391,
+      "sinceBlock": 26279079,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x550CFe1292d0D9c0d28f232b3F42Edb4439B1D09",
+          "eth:0x5555fF9Ff2757500BF4EE020DcfD0210CFfa41Be",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xfFFFFfffFFFfFfFFffFFFfFfffFFfFfF00000000"
+        ],
+        "$immutable": true,
+        "signedExclusiveSwap": "eth:0x550CFe1292d0D9c0d28f232b3F42Edb4439B1D09"
+      },
+      "implementationNames": {
+        "eth:0xC03CC4ec87B999f28172840fc402b3216906Cc5f": "EkuboV3Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "PropAMMExecutor",
+      "address": "eth:0xc196f22d69d41A2B1DbF6ef8d28C09bc2CA4E4fa",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xc21f2ace945e619ca8addf09f0393c35a8ba1db4376c2635f8c2f0d2d53a97e0"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1786430795,
+      "sinceBlock": 25730058,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0xc196f22d69d41A2B1DbF6ef8d28C09bc2CA4E4fa": "PropAMMExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0xC995039E7bCC5D2B746a82204Bf98768FFcE7F77",
@@ -345,6 +1513,138 @@
       "address": "eth:0xce8176EC8E8814b0e517bD1eC54d4f425fF8f7f2",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "UniswapV4Executor",
+      "address": "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xeb7599adb4519257158eda75c184a181655b5a11a7cc273198e2f8dc8473bebd"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778854943,
+      "sinceBlock": 25101116,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0000000aa232009084Bd71A5797d089AA4Edfad4",
+          "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90"
+      },
+      "implementationNames": {
+        "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04": "UniswapV4Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "HashflowFallbackExecutor",
+      "address": "eth:0xd2D7794bF5b6266Ba6C753BD3dc392a90a8b6a28",
+      "type": "Contract",
+      "template": "fynd/FallbackExecutor",
+      "sourceHashes": [
+        "0x27035e2576256f4298c5dd74181078016e5d7a3bd5a7af4def89685a88407067"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context and can route it through a fallback router.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790974235,
+      "sinceBlock": 26107137,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F"
+        ],
+        "$immutable": true,
+        "fallbackRouter": "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F"
+      },
+      "implementationNames": {
+        "eth:0xd2D7794bF5b6266Ba6C753BD3dc392a90a8b6a28": "HashflowFallbackExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "RocketpoolExecutor",
+      "address": "eth:0xDa551e2AA856101ea172F0F6eFE25bF27DfdF9e0",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xd0ab94bb6565a946a598d4d84f89f9ea8cf8d9b6691c42079a4dfeacb995590e"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778856335,
+      "sinceBlock": 25101232,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xCE15294273CFb9D9b628F4D61636623decDF4fdC",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393"
+        ],
+        "$immutable": true,
+        "RETH": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+        "rocketDepositPool": "eth:0xCE15294273CFb9D9b628F4D61636623decDF4fdC"
+      },
+      "implementationNames": {
+        "eth:0xDa551e2AA856101ea172F0F6eFE25bF27DfdF9e0": "RocketpoolExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "EuclidExecutor",
+      "address": "eth:0xdF9317B0b37Ac12C5B7e6cbA0189b5A26bD971b0",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xaa6a0a336589dbf167b5122ea2b5918baf94b1f45660bbae318eb761fcd07a3d"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1795160351,
+      "sinceBlock": 26454867,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111111254EEB25477B68fb85Ed929f73A960582"
+        ],
+        "$immutable": true,
+        "euclidSettlement": "eth:0x1111111254EEB25477B68fb85Ed929f73A960582",
+        "FILL_ORDER_RFQ_TO_SELECTOR": "0x5a099843"
+      },
+      "implementationNames": {
+        "eth:0xdF9317B0b37Ac12C5B7e6cbA0189b5A26bD971b0": "EuclidExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "FermiSwapExecutor",
+      "address": "eth:0xe2c352232127AfC9803e7eD79F129E458B20925e",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xffe38caec93d6c337124832388eb1bc3a47f579e92e62d094ac2fad84c4fc2b4"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x727DCdd4BD78eB7480Dce4C12f1a67048a32e2F8",
+      "sinceTimestamp": 1780675379,
+      "sinceBlock": 25252245,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xb1076fE3AB5e28005C7c323Bac5AC06a680d452e"
+        ],
+        "$immutable": true,
+        "fermiSwapper": "eth:0xb1076fE3AB5e28005C7c323Bac5AC06a680d452e"
+      },
+      "implementationNames": {
+        "eth:0xe2c352232127AfC9803e7eD79F129E458B20925e": "FermiSwapExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "TychoRouterV3",
@@ -360,6 +1660,10 @@
       "sinceTimestamp": 1794848783,
       "sinceBlock": 26428974,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xe41c726421007e133a59365432fE886a73B45126"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "accessControl": {
@@ -394,6 +1698,51 @@
         "DELAY_EXECUTOR_ACTIVATION": 86400,
         "DELAY_FEE_CALCULATOR_ACTIVATION": 86400,
         "EXECUTOR_SETTER_ROLE": "0x6a1dd52dcad5bd732e45b6af4e7344fa284e2d7d4b23b5b09cb55d36b0685c87",
+        "executors": [
+          "eth:0x0017c84f2B3414514B67Bfc9a63830c8E0E690d0",
+          "eth:0x03AD6010948Ac034c0BbF7E449217798B4504E1D",
+          "eth:0x08BA9E85c8944098DEAacE0E164b7EC379A7e810",
+          "eth:0x3067880b419209FC6e961F08E0cDFfC1F21d2873",
+          "eth:0x355d1D7bd40330c235e1132de8D2314b956584c9",
+          "eth:0x38e6Dca40C5c96Ca4F5e3F7583571E723F11836f",
+          "eth:0x3F66A8010b33823796b6c7dd331455B821d65F9E",
+          "eth:0x4bC907e3e487F1C7b5C5414D1ac828bc0eCdA522",
+          "eth:0x4dC7b66A563cEB85D3cD5998294c72ce7026894a",
+          "eth:0x63A1ffF3A4b6e93D5687f7B340Ff51bA3a88901C",
+          "eth:0x667cB014F2b3C470b53089d984c3CCA840d23052",
+          "eth:0x67336209a32e14F52Ea3466A2064C49885CD5A0b",
+          "eth:0x69eae6eb2C924567912fBC435b915663c9D3D11e",
+          "eth:0x8FD1749a1AB8d3b1Faa44902F89feB4caEb1df50",
+          "eth:0x8FD892DD5F8E153fe15cc3A7567E18ed6f7b1E0A",
+          "eth:0x8c54853D51BB615db48FCeA9A8cc8257847f1458",
+          "eth:0x95cA663A10736A748981139F3071cdb21BAAC954",
+          "eth:0x9929EE6e01C0d599C4b791c6D6093293b05Ea91C",
+          "eth:0xA96354Bb15c3914d33332C6b898f801BabE7B814",
+          "eth:0xAB081CBB3c88219A030928Ece277feAd99cAB742",
+          "eth:0xC03CC4ec87B999f28172840fc402b3216906Cc5f",
+          "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04",
+          "eth:0xDa551e2AA856101ea172F0F6eFE25bF27DfdF9e0",
+          "eth:0xF7561795536Ede0f4122BeD2Cc9328511E1f7135",
+          "eth:0xFb89Ca30E5Ff1863237dD24aAF2189bD1cA6CC0D",
+          "eth:0xbf33aa159aF2d96f4A10937B83Da8409264A760f",
+          "eth:0xc196f22d69d41A2B1DbF6ef8d28C09bc2CA4E4fa",
+          "eth:0xd2D7794bF5b6266Ba6C753BD3dc392a90a8b6a28",
+          "eth:0xe2c352232127AfC9803e7eD79F129E458B20925e",
+          "eth:0xeCD7D651C0D5E477018c0949a01a46350461c8ED",
+          "eth:0xeE2452ce461EA71e15F06aF8055FFAAd4B7B90ae",
+          "eth:0xf9AE8127E35612DA9d750058fCf61f326E00cA10",
+          "eth:0xfee95e97db5FdFcde672B9A06F4be87032Dd7689",
+          "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789",
+          "eth:0xdF9317B0b37Ac12C5B7e6cbA0189b5A26bD971b0",
+          "eth:0x315C10bB1456D2f437d6fAFD67bcA7B5ceA6B3B7",
+          "eth:0x71990c2e2124e6A50283A2F906B3D2E7B9141804",
+          "eth:0xB4a03a16BB9489c89F3F51bB5Ca5602485Ad7436",
+          "eth:0x17D76E5EDbf549CE2AE7e106285b847f77dc1A6b",
+          "eth:0x61d575bE001Aa88A0C5F5D2DD0Ac3bD087969892",
+          "eth:0x2A0E54de4f120b6596a036B37646332E4DDce7C9",
+          "eth:0x48890890D73f8213f986EDf67E3c05b09E18CADA",
+          "eth:0x18e71F60393CC77DC7C418E1C8072ecEB877BBd5"
+        ],
         "executorSetters": ["eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455"],
         "feeCalculatorSetters": [
           "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D"
@@ -417,8 +1766,67 @@
         "unpausers": ["eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf"],
         "vaultPaused": true
       },
+      "fieldMeta": {
+        "executors": {
+          "severity": "HIGH",
+          "description": "Executors approved to run in the router’s context, including those awaiting activation."
+        }
+      },
       "implementationNames": {
         "eth:0xe41c726421007e133a59365432fE886a73B45126": "TychoRouterV3"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BebopFallbackRouter",
+      "address": "eth:0xE51A1f575671364f295f61F121992788631553a1",
+      "type": "Contract",
+      "template": "fynd/FallbackRouter",
+      "sourceHashes": [
+        "0x78e90336bc14d825686144c7a18bfc9b8cc94d5a2549f8238247223680d76c33"
+      ],
+      "proxyType": "immutable",
+      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1790973011,
+      "sinceBlock": 26107036,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+          "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+          "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F",
+          "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "bebopRouter": "eth:0xBeb0009ACa35087ce7cCF11637E24dd1Aad3bf2A",
+        "bebopSettlement": "eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F",
+        "fluidLiquidity": "eth:0x52Aa899454998Be5b000Ad077a46Bbe360F4e497",
+        "poolManager": "eth:0x000000000004444c5dc75cB358380D2e3dE08A90",
+        "uniswapV3StaticQuoter": "eth:0xc80f61d1bdAbD8f5285117e1558fDDf8C64870FE"
+      },
+      "implementationNames": {
+        "eth:0xE51A1f575671364f295f61F121992788631553a1": "BebopFallbackRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "MaverickV2Executor",
+      "address": "eth:0xeCD7D651C0D5E477018c0949a01a46350461c8ED",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x5b34a7ddbac757be0b6279421840e6a1ed860f3c3edf1d45363bda95ffc8e27b"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778855579,
+      "sinceBlock": 25101169,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0xeCD7D651C0D5E477018c0949a01a46350461c8ED": "MaverickV2Executor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -452,14 +1860,130 @@
       }
     },
     {
+      "name": "ERC4626Executor",
+      "address": "eth:0xeE2452ce461EA71e15F06aF8055FFAAd4B7B90ae",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x350072ad7d97b8ad42cd4b67800ee3893b9b15e56f9e6b6b5c4eb835d81ea97f"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778856239,
+      "sinceBlock": 25101224,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0xeE2452ce461EA71e15F06aF8055FFAAd4B7B90ae": "ERC4626Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xF40edaF18DcDf10a6E884d351e5c42c256E5B9b5",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
+      "name": "CurveExecutor",
+      "address": "eth:0xF7561795536Ede0f4122BeD2Cc9328511E1f7135",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xc355a20d48afe34f7d41a32b80fdb73c12db2f51c4148bdd77d81a0c8e59f123"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778855411,
+      "sinceBlock": 25101155,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ],
+        "$immutable": true,
+        "hasStETH": true,
+        "nativeToken": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+        "stEthAddress": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+      },
+      "implementationNames": {
+        "eth:0xF7561795536Ede0f4122BeD2Cc9328511E1f7135": "CurveExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BalancerV3Executor",
+      "address": "eth:0xf9AE8127E35612DA9d750058fCf61f326E00cA10",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x1ae77da06a37277540e13c992f343897ed9f4b156a12df7ce0599293311bd6ae"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778855747,
+      "sinceBlock": 25101183,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xbA1333333333a1BA1108E8412f11850A5C319bA9"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0xf9AE8127E35612DA9d750058fCf61f326E00cA10": "BalancerV3Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "UniswapV2Executor",
+      "address": "eth:0xFb89Ca30E5Ff1863237dD24aAF2189bD1cA6CC0D",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0x04bc04e4fc3be8de917d05190ed8c0260ad957155cc49aebd1d07428ab150a45"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778854535,
+      "sinceBlock": 25101082,
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "feeBps": 25 },
+      "implementationNames": {
+        "eth:0xFb89Ca30E5Ff1863237dD24aAF2189bD1cA6CC0D": "UniswapV2Executor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xfd3d34f1Dc0b9d9e57CB0463afAA21CEf8f16777",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "EkuboExecutor",
+      "address": "eth:0xfee95e97db5FdFcde672B9A06F4be87032Dd7689",
+      "type": "Contract",
+      "template": "fynd/Executor",
+      "sourceHashes": [
+        "0xb29a981d714cd1b3f643818be8545358c5113e23a116dbbbaeffb7d0fb7b8b50"
+      ],
+      "proxyType": "immutable",
+      "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1778855207,
+      "sinceBlock": 25101138,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x553a2EFc570c9e104942cEC6aC1c18118e54C091",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xe0e0e08A6A4b9Dc7bD67BCB7aadE5cF48157d444"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0xfee95e97db5FdFcde672B9A06F4be87032Dd7689": "EkuboExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     }
   ],
   "abis": {
@@ -496,11 +2020,222 @@
       "function transferFrom(tuple(address from, address to, uint160 amount, address token)[] transferDetails)",
       "function transferFrom(address from, address to, uint160 amount, address token)"
     ],
+    "eth:0x0017c84f2B3414514B67Bfc9a63830c8E0E690d0": [
+      "constructor(uint256 feeBps_)",
+      "error UniswapV2Executor__InvalidDataLength()",
+      "error UniswapV2Executor__InvalidFee()",
+      "function feeBps() view returns (uint256)",
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x03AD6010948Ac034c0BbF7E449217798B4504E1D": [
+      "constructor(address psm_, address wrapper_, address converter_)",
+      "error SkyExecutor__InvalidDataLength()",
+      "error SkyExecutor__InvalidDirection()",
+      "error SkyExecutor__InvalidTarget()",
+      "error SkyExecutor__TokenMismatch()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x08BA9E85c8944098DEAacE0E164b7EC379A7e810": [
+      "constructor(address fewFactory_, address ringSwapFactory_)",
+      "error RingSwapV2Executor__InsufficientLiquidity()",
+      "error RingSwapV2Executor__InvalidDataLength()",
+      "error RingSwapV2Executor__InvalidFewToken(address token, address fwToken)",
+      "error RingSwapV2Executor__InvalidPair(address pair, address fwTokenIn, address fwTokenOut)",
+      "error RingSwapV2Executor__ZeroFewFactory()",
+      "error RingSwapV2Executor__ZeroRingSwapFactory()",
+      "function fewFactory() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function ringSwapFactory() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_)",
+      "error MetricFallbackRouter__InvalidDataLength(uint256 length)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function simulatePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pool, bytes metricData)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pool, bytes metricData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
     "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf": [
       "constructor(address _singleton)"
     ],
     "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D": [
       "constructor(address _singleton)"
+    ],
+    "eth:0x17D76E5EDbf549CE2AE7e106285b847f77dc1A6b": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x18e71F60393CC77DC7C418E1C8072ecEB877BBd5": [
+      "constructor(address store_)",
+      "error DollarStoreExecutor__InvalidDataLength()",
+      "error DollarStoreExecutor__ZeroStoreAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function store() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address nativeRouterV6_)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error NativeFallbackRouter__AddressZero()",
+      "error NativeFallbackRouter__InvalidAmountIn()",
+      "error NativeFallbackRouter__InvalidDataLength(uint256 length)",
+      "error NativeFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error NativeFallbackRouter__UnexpectedOverride()",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function nativeRouterV6() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes nativeData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address hashflowRouter_)",
+      "error HashflowFallbackRouter__AddressZero()",
+      "error HashflowFallbackRouter__InvalidDataLength(uint256 length)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function hashflowRouter() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes hashflowQuote, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x2A0E54de4f120b6596a036B37646332E4DDce7C9": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x3067880b419209FC6e961F08E0cDFfC1F21d2873": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x315C10bB1456D2f437d6fAFD67bcA7B5ceA6B3B7": [
+      "constructor(address nativeToken_, address stEthAddress_)",
+      "error CurveExecutor__AddressZero()",
+      "error CurveExecutor__InvalidDataLength()",
+      "error CurveExecutor__InvalidTaker(address taker)",
+      "error CurveExecutor__NotAContract(address addr)",
+      "error CurveExecutor__TokenAddressZero()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function hasStETH() view returns (bool)",
+      "function nativeToken() view returns (address)",
+      "function stEthAddress() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x355d1D7bd40330c235e1132de8D2314b956584c9": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x38e6Dca40C5c96Ca4F5e3F7583571E723F11836f": [
+      "constructor()",
+      "error BalancerV2Executor__InvalidDataLength()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789": [
+      "constructor(address payer_)",
+      "error TychoSubsidizingExecutor__InvalidDataLength()",
+      "error TychoSubsidizingExecutor__NonContractPayer()",
+      "error TychoSubsidizingExecutor__UnapprovedInnerExecutor(address executor)",
+      "event SubsidyPayerReverted(uint256 indexed nonce, bytes reason)",
+      "function fundsExpectedAddress(bytes data) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function payer() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x3F66A8010b33823796b6c7dd331455B821d65F9E": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
     ],
     "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
       "constructor()",
@@ -550,8 +2285,157 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
+    "eth:0x48890890D73f8213f986EDf67E3c05b09E18CADA": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x4bC907e3e487F1C7b5C5414D1ac828bc0eCdA522": [
+      "constructor(address _nativeRouterV6)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error NativeExecutor__InvalidAmountIn()",
+      "error NativeExecutor__InvalidDataLength()",
+      "error NativeExecutor__InvalidPayload()",
+      "error NativeExecutor__InvalidTarget()",
+      "error NativeExecutor__NotAContract()",
+      "error NativeExecutor__UnexpectedOverride()",
+      "error NativeExecutor__ZeroAddress()",
+      "function TRADE_RFQT_SELECTOR() view returns (bytes4)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function nativeRouterV6() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address) payable"
+    ],
+    "eth:0x4dC7b66A563cEB85D3cD5998294c72ce7026894a": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address nativeRouterV6_)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error NativeFallbackRouter__AddressZero()",
+      "error NativeFallbackRouter__InvalidAmountIn()",
+      "error NativeFallbackRouter__InvalidDataLength(uint256 length)",
+      "error NativeFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error NativeFallbackRouter__UnexpectedOverride()",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function nativeRouterV6() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes nativeData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address liquoriceSettlement_, address liquoriceBalanceManager_)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error LiquoriceFallbackRouter__AddressZero()",
+      "error LiquoriceFallbackRouter__InvalidDataLength(uint256 length)",
+      "error LiquoriceFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function liquoriceBalanceManager() view returns (address)",
+      "function liquoriceSettlement() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes settlementCalldata, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
     "eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455": [
       "constructor(address _singleton)"
+    ],
+    "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pamm, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x61d575bE001Aa88A0C5F5D2DD0Ac3bD087969892": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x63A1ffF3A4b6e93D5687f7B340Ff51bA3a88901C": [
+      "constructor(address settlement_)",
+      "error BopAMMExecutor__InvalidDataLength()",
+      "error BopAMMExecutor__ZeroSettlementAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function settlement() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
     ],
     "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B": [
       "constructor(address _delegationManager, address _entryPoint)",
@@ -604,6 +2488,163 @@
       "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
       "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
       "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
+    ],
+    "eth:0x667cB014F2b3C470b53089d984c3CCA840d23052": [
+      "constructor()",
+      "error UniswapV3Executor__InvalidDataLength()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getCallbackTransferData(bytes, address, address caller) pure returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes) pure returns (bytes)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x67336209a32e14F52Ea3466A2064C49885CD5A0b": [
+      "constructor(address hashflowRouter_)",
+      "error HashflowExecutor__InvalidDataLength()",
+      "error HashflowExecutor__InvalidHashflowRouter()",
+      "function NATIVE_TOKEN() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function hashflowRouter() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x69eae6eb2C924567912fBC435b915663c9D3D11e": [
+      "constructor(address bebopSettlement_, address bebopRouter_)",
+      "error AddressEmptyCode(address target)",
+      "error BebopExecutor__InvalidDataLength()",
+      "error BebopExecutor__InvalidSelector()",
+      "error BebopExecutor__InvalidTarget()",
+      "error BebopExecutor__ZeroAddress()",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "function bebopRouter() view returns (address)",
+      "function bebopSettlement() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x71990c2e2124e6A50283A2F906B3D2E7B9141804": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x8c54853D51BB615db48FCeA9A8cc8257847f1458": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x8FD1749a1AB8d3b1Faa44902F89feB4caEb1df50": [
+      "constructor(address _liquoriceSettlement, address _liquoriceBalanceManager)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error LiquoriceExecutor__AmountBelowMinimum()",
+      "error LiquoriceExecutor__InvalidDataLength()",
+      "error LiquoriceExecutor__InvalidSelector()",
+      "error LiquoriceExecutor__NotAContract()",
+      "error LiquoriceExecutor__ZeroAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function liquoriceBalanceManager() view returns (address)",
+      "function liquoriceSettlement() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x8FD892DD5F8E153fe15cc3A7567E18ed6f7b1E0A": [
+      "constructor(address wrappedAddress)",
+      "error NativeWrapExecutor__InvalidDataLength()",
+      "error NativeWrapExecutor__ZeroAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function wrapped() view returns (address)"
+    ],
+    "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address bebopSettlement_, address bebopRouter_)",
+      "error AddressEmptyCode(address target)",
+      "error BebopFallbackRouter__AddressZero()",
+      "error BebopFallbackRouter__InvalidDataLength(uint256 length)",
+      "error BebopFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error BebopFallbackRouter__InvalidTarget(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function bebopRouter() view returns (address)",
+      "function bebopSettlement() view returns (address)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address target, bytes bebopData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x95cA663A10736A748981139F3071cdb21BAAC954": [
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address liquoriceSettlement_, address liquoriceBalanceManager_)",
+      "error AddressEmptyCode(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error LiquoriceFallbackRouter__AddressZero()",
+      "error LiquoriceFallbackRouter__InvalidDataLength(uint256 length)",
+      "error LiquoriceFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function liquoriceBalanceManager() view returns (address)",
+      "function liquoriceSettlement() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes settlementCalldata, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0x9929EE6e01C0d599C4b791c6D6093293b05Ea91C": [
+      "error AerodromeV1Executor__InvalidDataLength()",
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
     ],
     "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA": [
       "constructor(address routerFeeSetter, address routerFeeReceiver)",
@@ -668,8 +2709,220 @@
       "function setTokenPairFee(address tokenA, address tokenB, uint32 feeBps)",
       "function supportsInterface(bytes4 interfaceId) view returns (bool)"
     ],
+    "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed pamm, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePropAMM(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pamm)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pamm, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
     "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14": [
       "constructor(address _singleton)"
+    ],
+    "eth:0xA96354Bb15c3914d33332C6b898f801BabE7B814": [
+      "constructor(address _ethAddress, address _eethAddress, address _liquidityPoolAddress, address _weethAddress, address _redemptionManagerAddress)",
+      "error EtherfiExecutor__InvalidDataLength()",
+      "error EtherfiExecutor__InvalidDirection()",
+      "error EtherfiExecutor__NotAContract()",
+      "error EtherfiExecutor__ZeroAddress()",
+      "function eethAddress() view returns (address)",
+      "function ethAddress() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function liquidityPoolAddress() view returns (address)",
+      "function redemptionManagerAddress() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function weethAddress() view returns (address)"
+    ],
+    "eth:0xAB081CBB3c88219A030928Ece277feAd99cAB742": [
+      "constructor(address liquidity_)",
+      "error FluidV1Executor__InvalidCallback()",
+      "error FluidV1Executor__InvalidDataLength()",
+      "error FluidV1Executor__ZeroLiquidityAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getCallbackTransferData(bytes, address, address) view returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes data) view returns (bytes result)",
+      "function liquidity() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function verifyCallback(bytes data) view"
+    ],
+    "eth:0xB4a03a16BB9489c89F3F51bB5Ca5602485Ad7436": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_)",
+      "error MetricFallbackRouter__InvalidDataLength(uint256 length)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function simulatePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pool, bytes metricData)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address pool, bytes metricData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address hashflowRouter_)",
+      "error HashflowFallbackRouter__AddressZero()",
+      "error HashflowFallbackRouter__InvalidDataLength(uint256 length)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function hashflowRouter() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes hashflowQuote, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0xbf33aa159aF2d96f4A10937B83Da8409264A760f": [
+      "constructor(address stEthAddress, address wstEthAddress)",
+      "error LidoV4Executor__InvalidDataLength()",
+      "error LidoV4Executor__InvalidDirection()",
+      "error LidoV4Executor__NativeTransferFailed()",
+      "error LidoV4Executor__ZeroAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function stEth() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address) payable",
+      "function wstEth() view returns (address)"
+    ],
+    "eth:0xC03CC4ec87B999f28172840fc402b3216906Cc5f": [
+      "constructor(address signedExclusiveSwap_)",
+      "error EkuboV3Executor__CoreOnly()",
+      "error EkuboV3Executor__InvalidDataLength()",
+      "error EkuboV3Executor__UnknownCallback()",
+      "error EkuboV3Executor__ZeroSignedExclusiveSwapAddress()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getCallbackTransferData(bytes, address tokenIn, address) view returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes raw) returns (bytes)",
+      "function signedExclusiveSwap() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function verifyCallback(bytes raw) view"
+    ],
+    "eth:0xc196f22d69d41A2B1DbF6ef8d28C09bc2CA4E4fa": [
+      "error PropAMMExecutor__InvalidDataLength()",
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04": [
+      "constructor(address poolManager_, address angstromHook)",
+      "error UniswapV4Executor__DeltaNotPositive(address currency)",
+      "error UniswapV4Executor__InvalidAngstromAttestationDataLength(uint256 length)",
+      "error UniswapV4Executor__InvalidDataLength()",
+      "error UniswapV4Executor__NotPoolManager()",
+      "error UniswapV4Executor__UnknownCallback(bytes4 selector)",
+      "error UniswapV4Executor__ZeroAddressAngstromHook()",
+      "function fundsExpectedAddress(bytes data) view returns (address receiver)",
+      "function getCallbackTransferData(bytes, address tokenIn, address) view returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes data) returns (bytes)",
+      "function poolManager() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function swapExactInput(address currencyIn, uint128 amountIn, address receiver, tuple(address intermediateCurrency, uint24 fee, int24 tickSpacing, address hooks, bytes hookData)[] path)",
+      "function swapExactInputSingle(tuple(address currency0, address currency1, uint24 fee, int24 tickSpacing, address hooks) poolKey, bool zeroForOne, uint128 amountIn, address receiver, bytes hookData)",
+      "function verifyCallback(bytes) view"
+    ],
+    "eth:0xd2D7794bF5b6266Ba6C753BD3dc392a90a8b6a28": [
+      "constructor(address fallbackRouter_)",
+      "error FallbackExecutor__AddressZero()",
+      "error FallbackExecutor__InvalidDataLength(uint256 length)",
+      "function fallbackRouter() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xDa551e2AA856101ea172F0F6eFE25bF27DfdF9e0": [
+      "constructor(address _rocketDepositPool)",
+      "error RocketpoolExecutor__InvalidDataLength()",
+      "function RETH() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function rocketDepositPool() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xdF9317B0b37Ac12C5B7e6cbA0189b5A26bD971b0": [
+      "constructor(address euclidSettlement_)",
+      "error AddressEmptyCode(address target)",
+      "error EuclidExecutor__InvalidDataLength()",
+      "error EuclidExecutor__InvalidSelector()",
+      "error EuclidExecutor__ZeroAddress()",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "function FILL_ORDER_RFQ_TO_SELECTOR() view returns (bytes4)",
+      "function euclidSettlement() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address) payable"
+    ],
+    "eth:0xe2c352232127AfC9803e7eD79F129E458B20925e": [
+      "constructor(address fermiSwapper_)",
+      "error FermiSwapExecutor__AmountTooLarge()",
+      "error FermiSwapExecutor__InvalidDataLength()",
+      "error FermiSwapExecutor__ZeroSwapperAddress()",
+      "function fermiSwapper() view returns (address)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
     ],
     "eth:0xe41c726421007e133a59365432fE886a73B45126": [
       "constructor(address permit2_, address feeCalculator, address[] executors, address[] pausers, address unpauserAdmin, address executorSetterAdmin, address routerFeeSetterAdmin)",
@@ -788,16 +3041,116 @@
       "function unpauseVault()",
       "function vaultPaused() view returns (bool)",
       "function withdraw(address token, uint256 amount)"
+    ],
+    "eth:0xE51A1f575671364f295f61F121992788631553a1": [
+      "constructor(address poolManager_, address fluidLiquidity_, address uniswapV3StaticQuoter_, address bebopSettlement_, address bebopRouter_)",
+      "error AddressEmptyCode(address target)",
+      "error BebopFallbackRouter__AddressZero()",
+      "error BebopFallbackRouter__InvalidDataLength(uint256 length)",
+      "error BebopFallbackRouter__InvalidSelector(bytes4 selector)",
+      "error BebopFallbackRouter__InvalidTarget(address target)",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TychoFallbackRouter__CallbackTokenMismatch(address requested, address expected)",
+      "error TychoFallbackRouter__InvalidCallback()",
+      "error TychoFallbackRouter__InvalidSwapLength(uint256 length)",
+      "error TychoFallbackRouter__InvalidUniswapV2Fee(uint256 feeBps)",
+      "error TychoFallbackRouter__NoOutput()",
+      "error TychoFallbackRouter__NotPoolManager()",
+      "error TychoFallbackRouter__NotSelf()",
+      "error TychoFallbackRouter__ProtocolUnavailable(uint8 protocol)",
+      "error TychoFallbackRouter__SimulatedAmountOut(uint256 amountOut)",
+      "error TychoFallbackRouter__UnknownProtocol(uint8 protocol)",
+      "error UniswapV2Math__ZeroReserves()",
+      "event FallbackSwap(address indexed primary, address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint8 protocol, uint8 reason)",
+      "function bebopRouter() view returns (address)",
+      "function bebopSettlement() view returns (address)",
+      "function dexCallback(address token_, uint256)",
+      "function executePrimary(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address primary, bytes primaryData)",
+      "function fluidLiquidity() view returns (address)",
+      "function poolManager() view returns (address)",
+      "function quoteFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap) returns (uint256 amountOut)",
+      "function simulateFallback(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, bytes fallbackSwap)",
+      "function swap(tuple(address tokenIn, address tokenOut, uint256 amountIn, address receiver) swap_, address target, bytes bebopData, bytes fallbackSwap)",
+      "function uniswapV3StaticQuoter() view returns (address)",
+      "function unlockCallback(bytes data) returns (bytes)"
+    ],
+    "eth:0xeCD7D651C0D5E477018c0949a01a46350461c8ED": [
+      "constructor()",
+      "error MaverickV2Executor__InvalidDataLength()",
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xeE2452ce461EA71e15F06aF8055FFAAd4B7B90ae": [
+      "constructor()",
+      "error ERC4626Executor__InvalidDataLength()",
+      "error ERC4626Executor__InvalidTarget()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xF7561795536Ede0f4122BeD2Cc9328511E1f7135": [
+      "constructor(address nativeToken_, address stEthAddress_)",
+      "error CurveExecutor__AddressZero()",
+      "error CurveExecutor__InvalidDataLength()",
+      "error CurveExecutor__TokenAddressZero()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getTransferData(bytes data) view returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function hasStETH() view returns (bool)",
+      "function nativeToken() view returns (address)",
+      "function stEthAddress() view returns (address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xf9AE8127E35612DA9d750058fCf61f326E00cA10": [
+      "constructor()",
+      "error BalancerV3Executor__InvalidDataLength()",
+      "error BalancerV3Executor__SenderIsNotVault(address sender)",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getCallbackTransferData(bytes, address, address) view returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes data) returns (bytes result)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function verifyCallback(bytes) view"
+    ],
+    "eth:0xFb89Ca30E5Ff1863237dD24aAF2189bD1cA6CC0D": [
+      "constructor(uint256 feeBps_)",
+      "error UniswapV2Executor__InvalidDataLength()",
+      "error UniswapV2Executor__InvalidFee()",
+      "function feeBps() view returns (uint256)",
+      "function fundsExpectedAddress(bytes data) pure returns (address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable"
+    ],
+    "eth:0xfee95e97db5FdFcde672B9A06F4be87032Dd7689": [
+      "constructor(address core, address mevResist)",
+      "error EkuboExecutor__AddressZero()",
+      "error EkuboExecutor__CoreOnly()",
+      "error EkuboExecutor__InvalidDataLength()",
+      "error EkuboExecutor__UnknownCallback()",
+      "function fundsExpectedAddress(bytes) view returns (address receiver)",
+      "function getCallbackTransferData(bytes data, address tokenIn, address) view returns (uint8 transferType, address receiver)",
+      "function getTransferData(bytes data) pure returns (uint8 transferType, address receiver, address tokenIn, address tokenOut, bool outputToRouter)",
+      "function handleCallback(bytes raw) returns (bytes)",
+      "function locked(uint256)",
+      "function payCallback(uint256, address)",
+      "function swap(uint256 amountIn, bytes data, address receiver) payable",
+      "function verifyCallback(bytes) view"
     ]
   },
   "usedTemplates": {
+    "fynd/Executor": "0x377fe7f8b6f44b5a1f23058bd836e2f89cb1f103e392319492612cabc9931d74",
+    "fynd/FallbackExecutor": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "fynd/FallbackRouter": "0x377fe7f8b6f44b5a1f23058bd836e2f89cb1f103e392319492612cabc9931d74",
     "fynd/FeeCalculator": "0x448438c01f6047b19239c81ac928158af6fa873b7644271cac392e5d819a3bf9",
-    "fynd/TychoRouterV3": "0x965b641d2768d9cb158c3b6eff05ae207c63c573d559fad15fbce8c31e35f138",
+    "fynd/TychoRouterV3": "0x921d6ecfc7670cc062e6d273605e8a28845cd9ce78c7379dfcfb605c4f2394a2",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "uniswapv3/Permit2": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26629279 },
-  "permissionsConfigHash": "0xf43dc2ee4c2925b97fb54d5af4d51a83aa91ef44b1c1db9eef9dc544e0c1abb2",
+  "usedBlockNumbers": { "ethereum": 26637090 },
+  "permissionsConfigHash": "0xa78cc24fff98654d35b8481d0d244f410c524ae15232ff9fe97a92e5f6043576",
   "permissions": {
     "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf": {
       "receivedPermissions": [
@@ -852,7 +3205,13 @@
           "permission": "interact",
           "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
           "delay": 86400,
-          "description": "approve executors, which the router runs by delegatecall with its own token allowances, and remove them.",
+          "description": "approve executors, which the router runs by delegatecall with its own token allowances.",
+          "role": ".executorSetters"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "remove executors immediately.",
           "role": ".executorSetters"
         }
       ]

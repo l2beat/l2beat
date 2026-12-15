@@ -103,6 +103,7 @@ const emergencyEnd = new Date(
   .slice(0, 10)
 
 const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`
+const upgradeTiming = `DAO upgrades normally take at least ${days(dgSubmitDays + dgScheduleDays)}. In emergency mode, the committee can execute a scheduled upgrade just ${days(dgSubmitDays)} after submission.`
 const stakeLimit = discovery.getContractValue<{
   maxStakeLimit: string
   maxStakeLimitGrowthBlocks: number
@@ -194,7 +195,7 @@ export const lido: BaseProject = {
     badges: [],
   },
   parties: lidoParties({
-    upgradeDelay: days(dgSubmitDays + dgScheduleDays),
+    upgradeTiming,
     rageQuitPercent,
     oracleQuorum,
     oracleMembers,
@@ -269,9 +270,9 @@ export const lido: BaseProject = {
       },
       upgrades: {
         value: 'Lido DAO',
-        secondLine: `${dgSubmitDays + dgScheduleDays}d min · stETH veto`,
+        secondLine: `${dgSubmitDays + dgScheduleDays}d normally · stETH veto`,
         sentiment: 'neutral',
-        description: `Code changes go through Dual Governance and take at least ${days(dgSubmitDays + dgScheduleDays)}. Holders locking ${vetoPercent}% of stETH delay a change; at ${rageQuitPercent}% they can exit before it applies. Until ${emergencyEnd}, emergency committees can freeze execution.`,
+        description: `${upgradeTiming} Holders locking ${vetoPercent}% of stETH delay a change. At ${rageQuitPercent}% they can exit before it applies. Until ${emergencyEnd}, emergency committees can freeze execution.`,
       },
     },
   },

@@ -14,7 +14,7 @@ Fynd is a routing server built on Tycho, Propeller Heads' indexer and simulation
 
 ### Roles
 
-Each role administers itself, and nobody holds a general admin role. An executor setter approves executors, which become active after {{executorDelay}}. A fee setter changes fee values at once and replaces the FeeCalculator after {{feeCalculatorDelay}}. Pausers halt the router, and an unpauser resumes it. A direct approval survives cancellation of the swap. Revoke unused allowances on the router.
+Unpausers grant and revoke the pauser role. All other roles administer themselves. Nobody holds the general admin role. New executors become active {{executorDelay}} after approval. The executor setter can remove them immediately. A fee setter changes fee values at once and replaces the FeeCalculator after {{feeCalculatorDelay}}. Pausers halt the router, and an unpauser resumes it. A direct approval survives cancellation of the swap. Revoke unused allowances on the router.
 
 ### App
 

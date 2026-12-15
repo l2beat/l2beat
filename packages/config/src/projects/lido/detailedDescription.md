@@ -22,4 +22,6 @@ Isolated StakingVaults let operators mint stETH against 0x02-credential collater
 
 ### Governance and Dual Governance
 
-Every protocol-critical action is controlled by the Lido DAO and must pass Dual Governance: Aragon Voting proposes, and execution flows through a timelock ({{dgSubmitDays}}-day submit + {{dgScheduleDays}}-day schedule minimum) to the DAO Agent, which is proxy-admin of the entire protocol. stETH and wstETH holders can veto by locking ≥{{vetoPercent}}% of supply in the signalling Escrow, and rage-quit at ≥{{rageQuitPercent}}% to exit before a contested proposal executes. A time-boxed emergency committee set can freeze execution or, until {{emergencyEnd}}, reset governance to a no-veto fallback. Because the DAO can re-point the whole protocol by swapping the LidoLocator implementation, the ultimate trust assumption is the DAO acting through Dual Governance’s economic-veto timelock.
+The Lido DAO can redirect the protocol by upgrading LidoLocator through the DAO Agent. Aragon Voting submits proposals to the Dual Governance timelock. Scheduling requires a {{dgSubmitDays}}-day wait. In emergency mode, the Emergency Execution Committee can skip the additional {{dgScheduleDays}}-day wait after scheduling. Until {{emergencyEnd}}, emergency committees can freeze execution or reset governance to a fallback without a veto.
+
+stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, they can exit before a contested proposal executes.

@@ -6,6 +6,16 @@
   "ignoreMethods": ["eip712Domain"],
   "fields": {
     "accessControl": { "handler": { "type": "accessControl" } },
+    "executors": {
+      "description": "Executors approved to run in the router’s context, including those awaiting activation.",
+      "severity": "HIGH",
+      "handler": {
+        "type": "event",
+        "select": "executor",
+        "add": { "event": "ExecutorSet" },
+        "remove": { "event": "ExecutorRemoved" }
+      }
+    },
     "executorSetters": {
       "handler": {
         "type": "accessControl",
@@ -15,7 +25,11 @@
         {
           "type": "interact",
           "delay": "{{DELAY_EXECUTOR_ACTIVATION}}",
-          "description": "approve executors, which the router runs by delegatecall with its own token allowances, and remove them."
+          "description": "approve executors, which the router runs by delegatecall with its own token allowances."
+        },
+        {
+          "type": "interact",
+          "description": "remove executors immediately."
         }
       ]
     },

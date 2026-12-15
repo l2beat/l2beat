@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Runs a swap step in the Tycho router’s context by delegatecall.",
+  "category": "core",
+  "ignoreRelatives": true
+}

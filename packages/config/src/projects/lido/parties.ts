@@ -6,7 +6,7 @@
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export function lidoParties(v: {
-  upgradeDelay: string
+  upgradeTiming: string
   rageQuitPercent: number
   oracleQuorum: number
   oracleMembers: number
@@ -43,7 +43,7 @@ export function lidoParties(v: {
       },
       take: {
         sentiment: 'bad',
-        text: `DAO upgrades take at least ${v.upgradeDelay}. Triggering a group exit requires locking ${v.rageQuitPercent}% of stETH. Without ${v.oracleQuorum}/${v.oracleMembers} oracle votes, withdrawals cannot finish.`,
+        text: `${v.upgradeTiming} A group exit requires locking ${v.rageQuitPercent}% of stETH. Withdrawals need ${v.oracleQuorum}/${v.oracleMembers} oracle votes.`,
       },
     },
     codebreaker: {
