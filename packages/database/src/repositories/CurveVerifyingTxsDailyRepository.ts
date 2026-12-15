@@ -20,7 +20,13 @@ function toRecord(
   row: Selectable<CurveVerifyingTxsDaily>,
 ): CurveVerifyingTxsDailyRecord {
   const timestamp = UnixTime.fromDate(row.timestamp)
-  if (row.status !== 'complete') return { timestamp, status: 'missing' }
+  if (row.status === 'missing') return { timestamp, status: 'missing' }
+  // Read as missing, a status this code doesn't know would pass for a day Dune never had
+  if (row.status !== 'complete') {
+    throw new Error('Unknown curve verifying day status', {
+      cause: { timestamp, status: row.status },
+    })
+  }
   const stat = (value: number | null) => {
     if (value === null) {
       throw new Error('Complete curve verifying day lacks a figure', {
