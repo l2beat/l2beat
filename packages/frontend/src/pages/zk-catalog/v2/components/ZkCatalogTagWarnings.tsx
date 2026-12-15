@@ -54,7 +54,7 @@ function TagWarning({
       color="yellow"
       icon={<RoundedWarningIcon sentiment="warning" className="size-5" />}
       body={
-        <p className="text-paragraph-15">
+        <div className="text-paragraph-15">
           <Markdown inline ignoreGlossary>
             {tag.warning}
           </Markdown>{' '}
@@ -77,7 +77,7 @@ function TagWarning({
           >
             {isFiltered ? 'Show all' : `Show only ${tag.name}`}
           </button>
-        </p>
+        </div>
       }
     />
   )

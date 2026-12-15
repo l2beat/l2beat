@@ -21,7 +21,8 @@ export function TechStackTag({
   className?: string
 }) {
   return (
-    <Tooltip>
+    // A warning links to its source, so the pointer must be able to reach it.
+    <Tooltip disableHoverableContent={tag.warning ? false : undefined}>
       <TooltipTrigger asChild disabled={withoutTooltip}>
         <div
           className={cn(
@@ -43,7 +44,9 @@ export function TechStackTag({
             : tag[displayType]}
         </div>
       </TooltipTrigger>
-      <TooltipContent>
+      {/* Closer than the 4px between rows of tags, or a tag in the row above
+          takes over the tooltip on the way to the link. */}
+      <TooltipContent sideOffset={3}>
         <span className="mb-1 block font-medium text-label-value-14">
           {tag.type}: {tag.name}
         </span>
