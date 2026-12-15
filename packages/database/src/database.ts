@@ -14,6 +14,7 @@ import { BlobFeeRepository } from './repositories/BlobFeeRepository'
 import { BlobsRepository } from './repositories/BlobsRepository'
 import { CropAttestationRepository } from './repositories/CropAttestationRepository'
 import { CurrentPriceRepository } from './repositories/CurrentPriceRepository'
+import { CurveVerifyingTxsDailyRepository } from './repositories/CurveVerifyingTxsDailyRepository'
 import { DaBeatStatsRepository } from './repositories/DaBeatStatsRepository'
 import { DataAvailabilityRepository } from './repositories/DataAvailabilityRepository'
 import { DefiTvlRepository } from './repositories/DefiTvlRepository'
@@ -142,6 +143,10 @@ export function createDatabase(
     gasFeesWalletTip: new GasFeesWalletTipRepository(db),
     gasFeesMempool: new GasFeesMempoolRepository(db),
     gasFeesTipPayersDaily: new GasFeesTipPayersDailyRepository(db),
+    // #endregion
+
+    // #region Post-quantum
+    curveVerifyingTxsDaily: new CurveVerifyingTxsDailyRepository(db),
     // #endregion
 
     // #region UIF
