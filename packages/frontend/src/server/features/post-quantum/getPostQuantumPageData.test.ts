@@ -56,9 +56,28 @@ describe(toPageData.name, () => {
         protocolUpgrade: 500,
         signerMigration: 0,
       },
+      staleTvsProjects: 0,
       projectsByPrimitive: { BN254: 2, ECDSA: 2 },
       projectsNeedingRedeploy: 1,
     })
+  })
+
+  it('counts the projects whose value in the sums stopped updating', () => {
+    const stale: PostQuantumProject = {
+      ...project('stale', [immutable(1, 'Bridge')]),
+      tvsUsd: 100,
+      statuses: { syncWarning: 'No Value Secured data since 1 Dec 2026.' },
+    }
+    // Stale too, but with no value there is nothing of it in the sums
+    const untracked: PostQuantumProject = {
+      ...project('untracked', [immutable(2, 'Vault')]),
+      statuses: { syncWarning: 'No Value Secured data since 1 Dec 2026.' },
+    }
+    const fresh = { ...project('fresh', [immutable(3, 'Pool')]), tvsUsd: 5 }
+
+    expect(
+      toPageData(projects([stale, untracked, fresh])).summary.staleTvsProjects,
+    ).toEqual(1)
   })
 
   it('groups multiple contracts behind one upgrade mechanism', () => {

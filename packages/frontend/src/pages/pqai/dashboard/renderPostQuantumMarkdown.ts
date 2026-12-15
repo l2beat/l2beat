@@ -137,7 +137,7 @@ function renderTotals(
     [
       ...tvsLines,
       `- Affected projects: ${summary.affectedProjects} of ${summary.reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${summary.reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
-      '- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication):',
+      `- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication${summary.staleTvsProjects > 0 ? `; ${summary.staleTvsProjects} ${summary.staleTvsProjects === 1 ? "project's value has" : "projects' values have"} stopped updating and count at the last known value` : ''}):`,
       ...tierLines,
       `- Migrated projects: ${summary.migratedProjects} of ${everAffected}`,
       `- Affected contracts and signers by migration path: ${totalContracts} (shared contracts take their highest-friction classification across projects)`,

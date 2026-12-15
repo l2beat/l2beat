@@ -81,6 +81,9 @@ export interface PostQuantumSummary {
   projectsByTier: Record<PostQuantumActionKind, number>
   /** Current tracked TVS grouped by each project's highest-friction blocker. */
   tvsByTier: Record<PostQuantumActionKind, number>
+  /** Projects in `tvsByTier` whose value stopped updating: the sums then hold
+   *  their last known values. */
+  staleTvsProjects: number
   /** Affected projects with a contract that relies on the cryptography. A
    *  project counts under each one it uses, so these add up to more than
    *  `affectedProjects`. */
@@ -165,6 +168,7 @@ export function getPostQuantumSummary(
   }
 
   const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
+  let staleTvsProjects = 0
   for (const project of projects.affected) {
     for (const primitive of getPrimitives(project.contracts)) {
       projectsByPrimitive[primitive] = (projectsByPrimitive[primitive] ?? 0) + 1
@@ -173,6 +177,7 @@ export function getPostQuantumSummary(
     projectsByTier[tier]++
     if (isIncludedInPostQuantumTvs(project, excluded) && project.tvsUsd) {
       tvsByTier[tier] += project.tvsUsd
+      if (project.statuses?.syncWarning) staleTvsProjects++
     }
   }
 
@@ -187,6 +192,7 @@ export function getPostQuantumSummary(
     contracts,
     projectsByTier,
     tvsByTier,
+    staleTvsProjects,
     projectsByPrimitive,
     projectsNeedingRedeploy: projectsByTier.userMigration,
   }

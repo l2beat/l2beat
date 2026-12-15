@@ -118,6 +118,8 @@ export function PostQuantumHeadline({
             {totalTvs > 0 && (
               <span className="text-label-value-13 text-secondary tabular-nums">
                 {formatCurrency(totalTvs, 'usd')} project TVS sum
+                {summary.staleTvsProjects > 0 &&
+                  ` (${summary.staleTvsProjects} not synced)`}
               </span>
             )}
           </div>
