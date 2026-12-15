@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xfa24243ddea7d1f8a83b64a7f5aea1e60ab97adc
+Generated with discovered.json: 0xb4a52c7b2597f9268e9b29bb248b942aa60d7775
 
-# Diff at Tue, 15 Dec 2026 00:26:45 GMT:
+# Diff at Tue, 15 Dec 2026 10:13:41 GMT:
 
 - id: c15d2b6e
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -20,7 +20,7 @@ The SuperFaultDisputeGame (game type 9, still the respected type) was replaced. 
 In a second transaction, OP Mainnet and Unichain moved to one shared DisputeGameFactory, AnchorStateRegistry and ETHLockbox, and the INTEROP feature was enabled on both SystemConfigs.
 
 - Both OptimismPortal2 contracts are authorized on the shared ETHLockbox, which received all the ETH of the two old lockboxes. The lockbox keeps no balance per chain: a withdrawal finalized through either portal can use ETH deposited through the other.
-- Each game in the shared factory commits to one super root that covers both chains. The respected game type is still 9 (SuperFaultDisputeGame).
+- The proposer's games in the shared factory commit to one super root that covers both chains. The respected game type is still 9 (SuperFaultDisputeGame).
 - Games of the old factory are not valid in the new AnchorStateRegistry, so withdrawals proven before the migration must be proven again. All game implementations were removed from the old factory.
 
 SuperchainConfig was re-initialized in the Superchain upgrade to OPCM 10.0.0. Its implementation and guardian are unchanged.
@@ -414,7 +414,7 @@ Version changes and implementation diffs:
 ```diff
 +   Status: CREATED
     contract SuperFaultDisputeGame (eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8) [opstack/SuperFaultDisputeGame]
-    +++ description: Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. Each game commits to the roots of OP Mainnet and Unichain, which share one DisputeGameFactory. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it.
+    +++ description: Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. OP Mainnet and Unichain share one DisputeGameFactory, and the games of their proposer commit to the roots of both chains in one super root. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it.
 ```
 
 ```diff
