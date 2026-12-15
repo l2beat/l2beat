@@ -8,7 +8,6 @@ import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { POST_QUANTUM_TIER_LABELS } from '../postQuantumConstants'
-import { sortPostQuantumEntries } from '../sortPostQuantumEntries'
 import { PostQuantumProjectsDialog } from './PostQuantumProjectsDialog'
 import { PostQuantumTable } from './PostQuantumTable'
 
@@ -83,8 +82,11 @@ function FilteredTable({ entries }: Props) {
   const filterEntries = useFilterEntries()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [activeTier, setActiveTier] = useState<PostQuantumTierFilter>('all')
-  // Shared with the dialog, so both list the projects in one order.
-  const [sorting, setSorting] = useState<SortingState>([])
+  // Shared with the dialog, so both list the projects in one order. `#` is
+  // the server's order, by value secured.
+  const [sorting, setSorting] = useState<SortingState>([
+    { id: '#', desc: false },
+  ])
   const buttonRef = useRef<HTMLButtonElement>(null)
   const fallbackFocusRef = useRef<HTMLDivElement>(null)
 
@@ -93,18 +95,12 @@ function FilteredTable({ entries }: Props) {
     [entries, filterEntries],
   )
 
-  // Sorted before the first rows are cut, so a sort reaches every project.
-  const filtered = useMemo(() => {
-    const tierFiltered =
+  const filtered = useMemo(
+    () =>
       activeTier === 'all'
         ? baseFiltered
-        : baseFiltered.filter((entry) => entry.tier === activeTier)
-    return sortPostQuantumEntries(tierFiltered, sorting)
-  }, [baseFiltered, activeTier, sorting])
-
-  const previewEntries = useMemo(
-    () => filtered.slice(0, INITIAL_ROWS),
-    [filtered],
+        : baseFiltered.filter((entry) => entry.tier === activeTier),
+    [baseFiltered, activeTier],
   )
 
   return (
@@ -118,7 +114,8 @@ function FilteredTable({ entries }: Props) {
         <TableFilters entries={entries} />
       </div>
       <PostQuantumTable
-        entries={previewEntries}
+        entries={filtered}
+        maxRows={INITIAL_ROWS}
         sorting={sorting}
         onSortingChange={setSorting}
       />

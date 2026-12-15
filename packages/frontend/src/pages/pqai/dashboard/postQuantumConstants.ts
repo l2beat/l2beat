@@ -46,6 +46,9 @@ export const POST_QUANTUM_ACTIVITY_NOTE =
 export const POST_QUANTUM_DESCRIPTION =
   'Smart contracts and permissioned signers relying on cryptography a quantum computer could break, the value their projects secure, and what action migration requires.'
 
+/** The migration paths, highest friction first. The page lists them in this
+ *  order, and where kinds compete (a project's path, a contract two projects
+ *  classify differently, the table's sort) the earlier one wins. */
 export const POST_QUANTUM_ACTION_ORDER: readonly PostQuantumActionKind[] = [
   'userMigration',
   'unknown',

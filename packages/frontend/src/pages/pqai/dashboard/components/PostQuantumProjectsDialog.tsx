@@ -32,7 +32,7 @@ interface Props {
   allEntries: PostQuantumEntry[]
   /** Entries after Type/Cryptography filters, before tier tab filtering. */
   baseFilteredEntries: PostQuantumEntry[]
-  /** Entries after applying all active filters and tier tab, sorted by `sorting`. */
+  /** Entries after applying all active filters and tier tab. */
   filteredEntries: PostQuantumEntry[]
   activeTier: PostQuantumTierFilter
   onActiveTierChange: (tier: PostQuantumTierFilter) => void

@@ -3,6 +3,8 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
   getCoreRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
   type OnChangeFn,
   type SortingState,
 } from '@tanstack/react-table'
@@ -31,6 +33,7 @@ import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQua
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { compareContractMigration } from '../compareContractMigration'
 import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
@@ -45,16 +48,9 @@ import {
 
 const columnHelper = createColumnHelper<PostQuantumEntry>()
 
-// The server sorts by value secured. The numeric columns sort too, but the
-// parent sorts the whole list (`sortPostQuantumEntries`) before it cuts it to
-// the rows shown, so the table only keeps the sort state.
+// The server sorts by value secured, which is the order `#` numbers.
 const columns = [
-  // `#` does not sort: it numbers the rows as shown, so sorting by it could
-  // only reverse the list under the same numbers.
-  ...getCommonProjectColumns(columnHelper, (entry) => entry.href).map(
-    (column) =>
-      column.header === '#' ? { ...column, enableSorting: false } : column,
-  ),
+  ...getCommonProjectColumns(columnHelper, (entry) => entry.href),
   columnHelper.accessor('name', {
     header: 'Name',
     enableSorting: false,
@@ -133,6 +129,7 @@ const columns = [
     id: 'contracts',
     header: 'Contract migration',
     sortDescFirst: true,
+    sortingFn: (a, b) => compareContractMigration(a.original, b.original),
     meta: {
       tooltip:
         'Migration action required across affected non-signer contracts (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade paths.',
@@ -157,25 +154,31 @@ export function PostQuantumTable({
   entries,
   sorting,
   onSortingChange,
+  maxRows,
   stickyHeader,
 }: {
-  /** Already sorted by `sorting`. */
   entries: PostQuantumEntry[]
   sorting: SortingState
   onSortingChange: OnChangeFn<SortingState>
+  /** Shows only the first rows. The sort still reaches every project: the
+   *  rows are cut after it. */
+  maxRows?: number
   stickyHeader?: boolean
 }) {
   const table = useTable('PostQuantumTable', {
     data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    manualSorting: true,
-    // The parent sorts by one column: a second one, added with Shift, would
-    // show in the header and change nothing.
-    enableMultiSort: false,
+    getSortedRowModel: getSortedRowModel(),
+    ...(maxRows !== undefined && {
+      getPaginationRowModel: getPaginationRowModel(),
+    }),
     onSortingChange,
     state: {
       sorting,
+      ...(maxRows !== undefined && {
+        pagination: { pageIndex: 0, pageSize: maxRows },
+      }),
       columnPinning: {
         left: ['#', 'logo'],
       },
