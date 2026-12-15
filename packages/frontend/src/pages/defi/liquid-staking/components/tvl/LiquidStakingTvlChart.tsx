@@ -37,15 +37,12 @@ import type { ChartRange } from '~/utils/range/range'
 import { SUPPLY_SOURCE } from '../../liquidStakingMetrics'
 import type { LiquidStakingChartProject } from '../LiquidStakingCharts'
 import type { LiquidStakingChartSeries } from '../LiquidStakingLineChart'
-import { getCompanyColors, getCompanyLayers } from './companyLayers'
 import { LiquidStakingTvlBanner } from './LiquidStakingTvlBanner'
 import { LiquidStakingTvlRail } from './LiquidStakingTvlRail'
 import { LiquidStakingTvlTooltip } from './LiquidStakingTvlTooltip'
 import {
   getProtocolLayers,
   inUnit,
-  NOT_STAKED_LAYER,
-  OTHERS_LAYER,
   stackOnKnown,
   type TvlLayer,
   type TvlScope,
@@ -93,51 +90,15 @@ export function LiquidStakingTvlChart({
     [data, latest],
   )
 
-  // PREVIEW ONLY: the companies as layers, with a view of only the other
-  // stakers.
-  const effectiveScope = scope
-  const view = VIEWS[effectiveScope]
+  const view = VIEWS[scope]
   const protocolLayers = useMemo(
     () => getProtocolLayers(projectSeries),
     [projectSeries],
   )
-  // In colour only where the protocols aren't drawn beside them.
-  const companyColors = useMemo(
-    () =>
-      stakingCompanies
-        ? getCompanyColors(
-            stakingCompanies.companies,
-            effectiveScope === 'others',
-          )
-        : undefined,
-    [stakingCompanies, effectiveScope],
+  const layers = useMemo(
+    () => [...protocolLayers, ...view.layers],
+    [protocolLayers, view],
   )
-  const split = useMemo(
-    () =>
-      stakingCompanies && companyColors
-        ? getCompanyLayers(
-            stakingCompanies.companies,
-            OTHERS_LAYER,
-            companyColors,
-          )
-        : undefined,
-    [stakingCompanies, companyColors],
-  )
-  const layers = useMemo(() => {
-    if (split && effectiveScope === 'others') {
-      return [...split.companies, split.rest]
-    }
-    // Staked and vs. Supply split Other stakers too, in greys.
-    if (split && effectiveScope !== 'liquid') {
-      return [
-        ...protocolLayers,
-        ...split.companies,
-        split.rest,
-        ...(effectiveScope === 'supply' ? [NOT_STAKED_LAYER] : []),
-      ]
-    }
-    return [...protocolLayers, ...view.layers]
-  }, [protocolLayers, view, split, effectiveScope])
   const stakedLayers = useMemo(
     () => [...protocolLayers, ...VIEWS.staked.layers],
     [protocolLayers],
@@ -158,16 +119,13 @@ export function LiquidStakingTvlChart({
     useChartDataKeys(protocolMeta)
   // Other stakers stays in the legend in every view, as in the rail, so the
   // button that switched the view can switch it back.
-  // PREVIEW ONLY: with the companies, Other stakers is drawn as its rest.
-  const legendLayers = useMemo(() => {
-    const drawnOthers = layers.find((layer) => layer.key === OTHERS_LAYER.key)
-    return [
-      ...protocolLayers,
-      ...layers.filter((layer) => layer.role === 'company'),
-      drawnOthers ?? OTHERS_LAYER,
-      ...layers.filter((layer) => layer.role === 'notStaked'),
-    ]
-  }, [protocolLayers, layers])
+  const legendLayers = useMemo(
+    () => [
+      ...stakedLayers,
+      ...layers.filter((layer) => !stakedLayers.includes(layer)),
+    ],
+    [stakedLayers, layers],
+  )
   const chartMeta = useMemo(() => toMeta(legendLayers), [legendLayers])
   const visibleKeys = useMemo(
     () =>
@@ -184,7 +142,7 @@ export function LiquidStakingTvlChart({
     [layers, visibleKeys],
   )
   const onToggleLayer = (layer: TvlLayer) => {
-    if (layer.toggleScope) setScope(layer.toggleScope(effectiveScope))
+    if (layer.toggleScope) setScope(layer.toggleScope(scope))
     else toggleDataKey(layer.key)
   }
   const onLegendClick = (key: string) => {
@@ -228,8 +186,6 @@ export function LiquidStakingTvlChart({
           layers={stakedLayers}
           latest={latest}
           stakingCompanies={stakingCompanies}
-          companyColors={companyColors}
-          onlyOthers={effectiveScope === 'others'}
           unit={unit}
           visibleKeys={visibleKeys}
           showAllSelected={showAllSelected}
@@ -279,16 +235,14 @@ export function LiquidStakingTvlChart({
               {isClient ? (
                 <RadioGroup
                   name="liquidStakingTvlScope"
-                  value={effectiveScope}
+                  value={scope}
                   onValueChange={(value) => setScope(value as TvlScope)}
                 >
-                  {Object.entries(VIEWS)
-                    .filter(([value]) => value !== 'others' || split)
-                    .map(([value, { label }]) => (
-                      <RadioGroupItem key={value} value={value}>
-                        {label}
-                      </RadioGroupItem>
-                    ))}
+                  {Object.entries(VIEWS).map(([value, { label }]) => (
+                    <RadioGroupItem key={value} value={value}>
+                      {label}
+                    </RadioGroupItem>
+                  ))}
                 </RadioGroup>
               ) : (
                 <Skeleton className="h-8 w-[228px]" />
@@ -343,7 +297,7 @@ export function LiquidStakingTvlChart({
                     row={row}
                     layers={drawnLayers}
                     unit={unit}
-                    scope={effectiveScope}
+                    scope={scope}
                   />
                 )}
               />
