@@ -246,7 +246,7 @@ export const APPROVED_LIST_COPY: Record<
       notApproved: {
         label: 'Not approved',
         tooltip:
-          'Deposits that no list approved. A future list may still approve the newest ones.',
+          'Deposits (up to the latest list update) that were not approved. A future list may still approve the newest ones.',
       },
       depositToUpdate: DEPOSIT_TO_UPDATE_COPY,
     },
