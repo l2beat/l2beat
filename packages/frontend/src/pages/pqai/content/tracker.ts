@@ -320,13 +320,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 
 export const DECISIONS_DUE: DatedEvent[] = [
   {
-    date: '2026-12-15',
-    title: 'Glamsterdam Hoodi fork',
-    description:
-      'Glamsterdam is scheduled to fork Hoodi at 19:12 UTC (epoch 143,616).',
-    sources: [call('acdt', 107, '00:17:46')],
-  },
-  {
     date: '2026-12-16',
     title: 'orb-devnet-0 launch target',
     description:
@@ -370,8 +363,14 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01-26',
     title: 'Glamsterdam on mainnet',
     description:
-      'Confirmed for January 26, 2027 at 14:40 UTC (epoch 505,600), clearing the mainnet slot ahead of Hegotá.',
-    sources: [call('acdt', 107, '00:20:37')],
+      'Confirmed for January 26, 2027 at 14:40 UTC (epoch 505,600) following Hoodi’s fork and finalization on December 15, clearing the mainnet slot ahead of Hegotá.',
+    sources: [
+      call('acdt', 107, '00:20:37'),
+      {
+        label: 'Hoodi Dora explorer',
+        href: 'https://dora.hoodi.ethpandaops.io',
+      },
+    ],
   },
   {
     date: '2027',
