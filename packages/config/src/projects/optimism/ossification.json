@@ -240,6 +240,14 @@
       "contract": "oeth:0x4200000000000000000000000000000000000018",
       "transaction": "0x48aa8d6a9d281bf0eaa204e895acdfe0ba38640c34f6d133b2f4ecb879f5c72c",
       "reason": "First recorded upgrade of the L2ProxyAdmin predeploy replaced an already initialized implementation (reviewed: a real code change, not an initialization)."
+    },
+    {
+      "timestamp": 1797258011,
+      "type": "code",
+      "contract": "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
+      "transaction": "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+      "updateId": "c15d2b6e",
+      "reason": "L1StandardBridge: the EIP-1967 implementation slot changed in the reviewed upgrade transaction."
     }
   ]
 }

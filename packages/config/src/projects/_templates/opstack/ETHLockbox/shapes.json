@@ -15,5 +15,11 @@
     "address": "eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe",
     "chain": "ethereum",
     "blockNumber": 26430859
+  },
+  "ETHLockbox_v2_1_0": {
+    "hash": "0x6936a4a3d278806f91055d1c2db624e0d4d2056bdfbcd8cd9c2d1e6afaadfa3b",
+    "address": "eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1",
+    "chain": "ethereum",
+    "blockNumber": 26629073
   }
 }

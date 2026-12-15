@@ -143,6 +143,14 @@
       "transaction": "0x1a33b8796ec4b48ea30a2333b9e6dc045a4a880c1125deaa1ebb49e6fe5a57e7",
       "updateId": "cd925ce0",
       "reason": "Transferred the L2ProxyAdmin from the aliased UnichainProxyAdminOwner to the aliased SuperchainProxyAdminOwner, matching the L1 ProxyAdmin transfer."
+    },
+    {
+      "timestamp": 1797258011,
+      "type": "code",
+      "contract": "eth:0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA",
+      "transaction": "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+      "updateId": "69a11e7d",
+      "reason": "L1StandardBridge: the EIP-1967 implementation slot changed in the reviewed upgrade transaction."
     }
   ],
   "ignoredTransactions": [
