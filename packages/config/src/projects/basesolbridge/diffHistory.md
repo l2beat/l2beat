@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x778e0a761224f0d0ba2381aae139be2c16f66675
+Generated with discovered.json: 0x9ac58b30e63613cb7ed5c00b6c1cf151ca2bd49f
 
-# Diff at Tue, 15 Dec 2026 09:46:42 GMT:
+# Diff at Tue, 15 Dec 2026 11:28:40 GMT:
 
 - id: 39febd4b
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -25,6 +25,11 @@ discovery. Values are for block 1796304029 (main branch discovery), not current.
 +        "ERC1967Factory proxy"
       values.$adminProvenance:
 -        "ownerFallback"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:47.000Z","0xee0d10969a73e91d58b54bdd8f96dd22feff9a47486b20ede6df51b676df1051",["base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48"]]
+      values.$upgradeCount:
+-        0
++        1
       values.$factory:
 +        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
     }
@@ -54,6 +59,11 @@ discovery. Values are for block 1796304029 (main branch discovery), not current.
 +        "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
       values.$adminProvenance:
 -        "zero"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:37.000Z","0xcd4041d7bfbdf3a32ceff0630b2bc0d23085df2dc8e3b96a26a558b6e8ec3579",["base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a"]]
+      values.$upgradeCount:
+-        0
++        1
       values.$factory:
 +        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
       fieldMeta.baseValidators.description:
@@ -73,6 +83,11 @@ discovery. Values are for block 1796304029 (main branch discovery), not current.
 +        "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
       values.$adminProvenance:
 -        "zero"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:25.000Z","0x59ba4ca570887d20f5b14e19798da4a1aa8f635770870b961a1372753ea133cb",["base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c"]]
+      values.$upgradeCount:
+-        0
++        1
       values.$factory:
 +        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
     }

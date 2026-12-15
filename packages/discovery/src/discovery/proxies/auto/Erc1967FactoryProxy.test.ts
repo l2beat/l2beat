@@ -65,7 +65,8 @@ describe(parseErc1967FactoryAddress.name, () => {
 })
 
 describe(detectErc1967FactoryProxy.name, () => {
-  it('detects proxy admin, factory, implementation, and filtered upgrade logs', async () => {
+  it('detects proxy admin, factory, implementation, and filtered deploy/upgrade logs', async () => {
+    const deployedTopic = utils.id('Deployed(address,address,address)')
     const upgradedTopic = utils.id('Upgraded(address,address)')
     const paddedProxy = utils.hexZeroPad(
       ChainSpecificAddress.address(PROXY).toString().toLowerCase(),
@@ -75,7 +76,14 @@ describe(detectErc1967FactoryProxy.name, () => {
       ChainSpecificAddress.address(IMPL).toString().toLowerCase(),
       32,
     )
-    const txHash = Hash256(
+    const paddedAdmin = utils.hexZeroPad(
+      ChainSpecificAddress.address(ADMIN).toString().toLowerCase(),
+      32,
+    )
+    const deployTxHash = Hash256(
+      '0x9999999999999999999999999999999999999999999999999999999999999999',
+    )
+    const upgradeTxHash = Hash256(
       '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
     )
 
@@ -101,23 +109,32 @@ describe(detectErc1967FactoryProxy.name, () => {
         receivedLogTopics = topics
         return [
           {
+            blockNumber: 90,
+            transactionHash: deployTxHash.toString(),
+            topics: [deployedTopic, paddedProxy, paddedImpl, paddedAdmin],
+            data: '0x',
+          } as never,
+          {
             blockNumber: 100,
-            transactionHash: txHash.toString(),
+            transactionHash: upgradeTxHash.toString(),
             topics: [upgradedTopic, paddedProxy, paddedImpl],
             data: '0x',
           } as never,
         ]
       },
-      getBlock: async () =>
+      getBlock: async (blockNumber) =>
         ({
-          number: 100,
-          timestamp: UnixTime(1700000000),
+          number: blockNumber,
+          timestamp: UnixTime(blockNumber === 90 ? 1699999000 : 1700000000),
         }) as never,
     })
 
     const res = await detectErc1967FactoryProxy(provider, PROXY)
     expect(receivedLogAddress).toEqual(FACTORY)
-    expect(receivedLogTopics).toEqual([[upgradedTopic], paddedProxy])
+    expect(receivedLogTopics).toEqual([
+      [deployedTopic, upgradedTopic],
+      paddedProxy,
+    ])
     expect(res).toEqual({
       type: 'ERC1967Factory proxy',
       values: {
@@ -125,9 +142,10 @@ describe(detectErc1967FactoryProxy.name, () => {
         $implementation: IMPL.toString(),
         $factory: FACTORY.toString(),
         $pastUpgrades: [
-          [UnixTime.toDate(1700000000).toISOString(), txHash, [IMPL]],
+          [UnixTime.toDate(1699999000).toISOString(), deployTxHash, [IMPL]],
+          [UnixTime.toDate(1700000000).toISOString(), upgradeTxHash, [IMPL]],
         ],
-        $upgradeCount: 1,
+        $upgradeCount: 2,
       },
     })
   })

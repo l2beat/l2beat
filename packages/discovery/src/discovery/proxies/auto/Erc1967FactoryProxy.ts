@@ -116,7 +116,10 @@ export async function detectErc1967FactoryProxy(
   const pastUpgrades = await getPastUpgradesSingleEvent(
     provider,
     factory,
-    'event Upgraded(address indexed proxy, address indexed implementation)',
+    [
+      'event Deployed(address indexed proxy, address indexed implementation, address indexed admin)',
+      'event Upgraded(address indexed proxy, address indexed implementation)',
+    ],
     undefined,
     [paddedProxy],
   )

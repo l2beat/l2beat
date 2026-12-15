@@ -60,8 +60,14 @@
         "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
         "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:47.000Z",
+            "0xee0d10969a73e91d58b54bdd8f96dd22feff9a47486b20ede6df51b676df1051",
+            ["base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "BRIDGE_VALIDATOR": "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
         "CROSS_CHAIN_ERC20_FACTORY": "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2",
         "getNextNonce": 3773,
@@ -340,8 +346,14 @@
         "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
         "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:37.000Z",
+            "0xcd4041d7bfbdf3a32ceff0630b2bc0d23085df2dc8e3b96a26a558b6e8ec3579",
+            ["base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "baseValidators": [
           "base:0xa0F80e237Be74A580cCAEd06236075C17f1fEc69",
           "base:0xe018748703F74b806399dd1ECe608453578DDE79"
@@ -454,8 +466,14 @@
         "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
         "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:25.000Z",
+            "0x59ba4ca570887d20f5b14e19798da4a1aa8f635770870b961a1372753ea133cb",
+            ["base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "BEACON": "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552"
       },
       "implementationNames": {
