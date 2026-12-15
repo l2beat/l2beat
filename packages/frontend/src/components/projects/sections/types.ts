@@ -89,7 +89,7 @@ export type SectionId =
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
   | 'privacy-adversaries'
-  | 'powers'
+  | 'sovereignty'
   | 'stay-private'
   | 'exit-window'
   | 'external-dependencies'
