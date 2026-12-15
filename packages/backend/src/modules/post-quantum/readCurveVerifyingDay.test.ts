@@ -47,7 +47,8 @@ describe(readCurveVerifyingDay.name, () => {
       transactions: DUNE_FIGURES.transactions + 2,
       curveVerifyingTransactions: DUNE_FIGURES.curveVerifyingTransactions + 1,
     })
-    expect(node.getBlockWithTransactions).toHaveBeenOnlyCalledWith(OTHER_BLOCK)
+    expect(node.getBlockWithTransactions).toHaveBeenCalledTimes(2)
+    expect(node.getBlockWithTransactions).toHaveBeenCalledWith(OTHER_BLOCK)
   })
 
   it(`leaves a day Dune lacks more than ${MAX_NODE_BLOCKS} blocks of to Dune`, async () => {
@@ -77,6 +78,7 @@ describe(readCurveVerifyingDay.name, () => {
     )
 
     expect(day.whole).toEqual(true)
+    expect(node.getBlockWithTransactions).toHaveBeenOnlyCalledWith(CHECK_BLOCK)
     expect(node.getBlockCallFrames).toHaveBeenOnlyCalledWith(CHECK_BLOCK)
   })
 
@@ -118,26 +120,33 @@ describe(readCurveVerifyingDay.name, () => {
     expect(node.getBlockCallFrames).toHaveBeenOnlyCalledWith(CHECK_BLOCK)
   })
 
-  it('fails when the node answers with another block, or with traces of other transactions', async () => {
-    for (const node of [
-      mockNode(undefined, { number: (asked) => asked + 1 }),
-      // As many traces as the block has transactions, but not of them
-      mockNode(undefined, { traceHashes: ['0xaa00', '0xbb01'] }),
-      // In another order
-      mockNode(undefined, { traceHashes: ['0xaa01', '0xaa00'] }),
-      // A node that does not name the transactions cannot show they are the block's
-      mockNode(undefined, { traceHashes: [] }),
-    ]) {
-      await expect(
-        readCurveVerifyingDay(
-          mockDune({ missing_blocks: [OTHER_BLOCK] }),
-          node,
-          Logger.SILENT,
-          INPUT,
-        ),
-      ).toBeRejectedWith('Node block is not the block asked for')
-    }
-  })
+  for (const [purpose, row] of [
+    ['daily sample', {}],
+    [
+      'missing block repair',
+      {
+        missing_blocks: [CHECK_BLOCK],
+        check_block_transactions: null,
+        check_block_curve_verifying_transactions: null,
+      },
+    ],
+  ] satisfies [string, Partial<CurveVerifyingRow>][]) {
+    it(`rejects a wrong block or mismatched traces during the ${purpose}`, async () => {
+      for (const node of [
+        mockNode(undefined, { number: (asked) => asked + 1 }),
+        // As many traces as the block has transactions, but not of them
+        mockNode(undefined, { traceHashes: ['0xaa00', '0xbb01'] }),
+        // In another order
+        mockNode(undefined, { traceHashes: ['0xaa01', '0xaa00'] }),
+        // A node that does not name the transactions cannot show they are the block's
+        mockNode(undefined, { traceHashes: [] }),
+      ]) {
+        await expect(
+          readCurveVerifyingDay(mockDune(row), node, Logger.SILENT, INPUT),
+        ).toBeRejectedWith('Node block is not the block asked for')
+      }
+    })
+  }
 
   it('lists a transaction type it does not know in a block read from the node', async () => {
     const day = await readCurveVerifyingDay(

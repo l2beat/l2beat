@@ -6,8 +6,8 @@ export interface PostQuantumConfig {
   /**
    * Whether to read the blocks Dune lacks from the Ethereum RPC, and compare one
    * block a day with it. The endpoint must serve `debug_traceBlockByNumber` with
-   * the call tracer and name each trace's transaction (`txHash`): about one
-   * trace call a day, plus two per block Dune lacks
+   * the call tracer and name each trace's transaction (`txHash`). Each sampled
+   * or missing block costs one block read and one trace call.
    */
   nodeChecks: boolean
 }
