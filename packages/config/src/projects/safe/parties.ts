@@ -18,7 +18,7 @@ export const safeParties = defineParties({
   servers: {
     stop: {
       sentiment: 'warning',
-      text: 'Safe’s Client Gateway loads the account and collects signatures. Owners can use another client if it stops.',
+      text: 'Safe’s Client Gateway loads the account and collects signatures. Without it, owners can collect signatures offline and submit directly to the Safe contract.',
     },
     take: {
       sentiment: 'bad',

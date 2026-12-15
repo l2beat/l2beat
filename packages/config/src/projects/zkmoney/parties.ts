@@ -103,8 +103,8 @@ export const zkmoneyParties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'Aztec Labs can refuse DAI refunds. You can run the published DAI image on AWS Nitro and register your own enclave to sign them.',
+      sentiment: 'bad',
+      text: 'Only Aztec Labs can sign sUSDS refunds. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
       sources: [
         {
           title: 'The image list has no download for the sUSDS image',

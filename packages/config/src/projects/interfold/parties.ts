@@ -65,7 +65,7 @@ export function interfoldParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: 'Interfold hosts both the main and fallback endpoints the app uses to read the chain.',
+        text: 'Interfold hosts both endpoints the app uses to read the chain. Using your own node requires changing the app.',
       },
       take: {
         sentiment: 'good',
@@ -93,7 +93,7 @@ export function interfoldParties(v: {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'Every ballot needs a signature from Interfold’s CRISP server. The contract fixes the signer.',
       },
       take: {

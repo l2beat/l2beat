@@ -103,7 +103,7 @@ export function payyParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: "Payy's backend can block a wallet or IP from its services.",
       },
       take: {
@@ -117,7 +117,7 @@ export function payyParties(multisig: string) {
         text: 'Proving a batch requires note commitments and the public spend graph. Payy learns the owners through its separate registry.',
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'Payy’s sole prover can exclude individual payments. Settlement has halted.',
       },
       take: {

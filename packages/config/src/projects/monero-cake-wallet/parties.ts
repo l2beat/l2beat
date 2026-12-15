@@ -76,8 +76,8 @@ export const moneroCakeWalletParties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'Cake offers several providers, but you need a willing swap service on each leg.',
+      sentiment: 'bad',
+      text: 'Cake offers several providers. If all refuse, you cannot swap between Ethereum and Monero.',
     },
     take: {
       sentiment: 'warning',

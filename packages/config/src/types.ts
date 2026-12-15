@@ -1567,7 +1567,7 @@ export type PartyId =
 
 /**
  * see: learn what the app promises to hide.
- * stop: deny ordinary use while a way out stays.
+ * stop: interrupt ordinary use or prevent the action altogether.
  * take: move or destroy funds, act for the user or block their last exit.
  */
 export type PartyVerb = 'see' | 'stop' | 'take'
@@ -1592,7 +1592,6 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
 }
 
 type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>
-type StopPower = PartyCell<'good' | 'warning' | 'UnderReview'>
 
 // A privacy promise needs a verdict against all five parties. Otherwise only
 // Public explains what's visible. A blocked last exit belongs under take.
@@ -1605,8 +1604,8 @@ type Visibility =
 
 export type PartiesConfig = Visibility & {
   app: { take: AssessedPower }
-  servers: { stop: StopPower; take: AssessedPower }
-  keyholders: { stop: StopPower; take: AssessedPower }
+  servers: { stop: AssessedPower; take: AssessedPower }
+  keyholders: { stop: AssessedPower; take: AssessedPower }
   codebreaker: { take: PartyCell }
 }
 

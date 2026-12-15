@@ -36,9 +36,10 @@ export function getPrivacyMethodologySections() {
       `We follow the reference app through settlement and recovery. We assume you follow the [privacy steps](#${PRIVACY_ADVICE_ANCHOR}) with that app. Each slice takes the highest risk rating for that party. Ties favor take, then see, then stop.`,
       bulletList([
         '**See** — Green means the promised secret stays hidden. Yellow means partial disclosure or protection that takes substantial effort. Red means the party can learn the secret.',
-        '**Stop** — Green means ordinary use survives the providers disappearing together. Yellow means they can refuse service. A recovery path alone does not preserve ordinary use.',
+        '**Stop** — Can you complete the same action privately if all providers disappear? If you cannot, Stop is red. If you can, rate what happens when one provider refuses. Green means ordinary effort, such as switching providers in settings. Yellow means substantial effort or delay.',
         '**Take** — Green means the party cannot take control. Yellow covers the current action alone. Red covers existing funds, lasting authority, destruction or blocking your last exit.',
       ]),
+      'The walkaway test allows extra work, including running your own infrastructure. A public exit or a fallback that misses the deadline does not count.',
       'We include whoever controls inputs that determine a payout. A single signature can expose an entire account. An independent wallet limits the rating to yellow only if you can check the recipient, amount and approvals. A hash works only if you reproduce it.',
       'Grey means the power does not apply. Missing evidence means not reviewed. A party cannot earn green while a power remains unreviewed.',
       heading(3, 'Time to leave'),

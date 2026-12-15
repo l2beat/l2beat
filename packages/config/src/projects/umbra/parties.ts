@@ -100,7 +100,7 @@ export const umbraParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'ScopeLift can refuse token withdrawals. Funding the stealth address for a direct withdrawal publicly links it to the gas payer.',
+      text: 'If ScopeLift refuses a token withdrawal, you can export the stealth key and submit directly. Funding the address links it to the gas payer.',
     },
     take: {
       sentiment: 'warning',
@@ -120,7 +120,7 @@ export const umbraParties = defineParties({
       text: 'Only you hold your viewing key, and the contracts are immutable.',
     },
     stop: {
-      sentiment: 'warning',
+      sentiment: 'bad',
       text: 'The owner can raise the toll enough to stop new payments. Existing funds can still leave.',
     },
     take: {

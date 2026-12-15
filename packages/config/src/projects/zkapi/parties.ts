@@ -72,7 +72,7 @@ export function zkapiParties(setup: TrustedSetup) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'Open Anonymity can refuse to issue an API key, cutting off access to the models.',
       },
       take: {
@@ -86,7 +86,7 @@ export function zkapiParties(setup: TrustedSetup) {
         text: 'No contract role reads a note.',
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'The owner can pause deposits and new escapes immediately. The pause does not stop pending escapes.',
       },
       take: {

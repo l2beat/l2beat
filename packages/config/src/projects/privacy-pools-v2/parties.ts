@@ -125,7 +125,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: '0xbow runs the only relayer the app offers and can refuse any private spend.',
+        text: 'The app relies on 0xbow’s relayer. You can submit a proof through the SDK from an unlinked address.',
       },
       take: {
         sentiment: 'warning',
@@ -144,7 +144,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         text: 'The ASP postman can withhold or revoke approval for your deposit. The admin Safe can pause spending. Both leave a public ragequit.',
         sources: [
           {

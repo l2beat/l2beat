@@ -16,13 +16,13 @@ const LEGEND = [
   {
     sentiment: 'warning',
     label: 'Limited protection',
-    description: 'A party can interfere, or protection takes extra work.',
+    description: 'You may need a fallback or have only partial protection.',
   },
   {
     sentiment: 'bad',
     label: 'High risk',
     description:
-      'A party can expose a secret or take control of existing funds or authority.',
+      'A party can expose a secret, block an action or take control of your funds or account.',
   },
 ] as const
 const EXAMPLE_ROSETTE: RosetteValue[] = [

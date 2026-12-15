@@ -37,6 +37,31 @@ describe(defineParties.name, () => {
       'Low risk',
     ])
   })
+  it('distinguishes a fallback from a blocked action', () => {
+    const { slices } = defineParties({
+      ...config,
+      servers: {
+        see: good,
+        stop: { sentiment: 'warning', text: 'You can submit directly.' },
+        take: good,
+      },
+      keyholders: {
+        see: good,
+        stop: { sentiment: 'bad', text: 'The signer can veto any ballot.' },
+        take: good,
+      },
+    })
+    expect(slices.find((s) => s.id === 'servers')).toEqual(
+      expect.subset({
+        verb: 'stop',
+        sentiment: 'warning',
+        value: 'Can disrupt',
+      }),
+    )
+    expect(slices.find((s) => s.id === 'keyholders')).toEqual(
+      expect.subset({ verb: 'stop', sentiment: 'bad', value: 'Can stop' }),
+    )
+  })
   it('requires Codebreaker to include existing public information', () => {
     expect(() => defineParties({ ...config, public: { see: bad } })).toThrow(
       'Codebreaker must account for what Public can already see',
