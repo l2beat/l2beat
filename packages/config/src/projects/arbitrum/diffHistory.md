@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xf552c02eae717c32be652930f250c9bd9a1502c3
+
+# Diff at Tue, 15 Dec 2026 23:35:24 GMT:
+
+- id: ec130e8e
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1796161680
+- current timestamp: 1797289629
+
+## Description
+
+L2ArbitrumToken: minor `totalSupply` decrease, 0.000683 ARB burned by a contract.
+
+## Watched changes
+
+```diff
+    contract L2ArbitrumToken (arb1:0x912CE59144191C1204E64559FE8253a0e49E6548) [orbitstack/layer2/L2ArbitrumToken] {
+    +++ description: The ARB token contract. Supply can be increased by the owner once per year by a maximum of 2%.
+      values.totalSupply:
+-        "9999998977610261816650915825"
++        "9999998977609578648733710083"
+    }
+```
+
 Generated with discovered.json: 0x1028f7b73bad2bfde718233d2c319c7188bb329c
 
 # Diff at Mon, 14 Dec 2026 17:52:41 GMT:
