@@ -6,7 +6,12 @@ import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
-import { addLiveFlows, type LiveBn254Tracker } from './addLiveFlows'
+import {
+  addLiveFlows,
+  type LiveBn254Hour,
+  type LiveBn254Tracker,
+} from './addLiveFlows'
+import { NO_FLOWS } from './bn254Stats'
 import { type Bn254Tracker, getBn254Tracker } from './getBn254Tracker'
 
 /** Every open page polls; one read serves them all for this long. */
@@ -53,7 +58,7 @@ export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
 
 /** The hourly figures, and the live ones and the snapshot they are from. */
 export async function readLive() {
-  const [{ tracker, valuePriceIds, tokenByBucketId }, snapshot] =
+  const [{ tracker, valuePriceIds, tokenByBucketId, indexedHours }, snapshot] =
     await Promise.all([
       cache.get(
         { key: ['hourly'], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
@@ -68,7 +73,13 @@ export async function readLive() {
     hourly: tracker,
     live:
       snapshot &&
-      addLiveFlows(tracker, snapshot, valuePriceIds, tokenByBucketId),
+      addLiveFlows(
+        tracker,
+        snapshot,
+        valuePriceIds,
+        tokenByBucketId,
+        indexedHours,
+      ),
     snapshot,
     tokenByBucketId,
   }
@@ -102,7 +113,36 @@ async function getHourly() {
       ),
     ),
   )
-  return { tracker, valuePriceIds, tokenByBucketId }
+  const indexedHours = await getIndexedHours(tracker)
+  return { tracker, valuePriceIds, tokenByBucketId, indexedHours }
+}
+
+// A daily point can start before the 12-hour live snapshot.
+async function getIndexedHours({
+  protocols,
+  flowsUntil,
+}: Bn254Tracker): Promise<LiveBn254Hour[]> {
+  if (flowsUntil === undefined) return []
+  const from = flowsUntil - UnixTime.DAY
+  const rows = await getDb().privacyFlowEvent.getBucketedByProjectIds(
+    protocols.filter((p) => typeof p.flows === 'object').map((p) => p.id),
+    from,
+    flowsUntil,
+    'hour',
+  )
+  const hours = Array.from({ length: 24 }, (_, i) => ({
+    hour: from + i * UnixTime.HOUR,
+    ...NO_FLOWS,
+  }))
+  for (const row of rows) {
+    const hour = hours[(row.timestamp - from) / UnixTime.HOUR]
+    if (!hour) continue
+    hour.depositsCount += row.depositCount
+    hour.withdrawalsCount += row.withdrawalCount
+    hour.depositsUsd += row.depositValueUsd
+    hour.withdrawalsUsd += row.withdrawalValueUsd
+  }
+  return hours
 }
 
 async function readSnapshot(): Promise<LivePrivacyFlows | undefined> {

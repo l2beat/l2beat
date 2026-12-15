@@ -3,7 +3,7 @@ import { assert, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { addLiveFlows } from './addLiveFlows'
-import { getBn254Totals } from './bn254Stats'
+import { getBn254Totals, NO_FLOWS } from './bn254Stats'
 import type { Bn254Protocol, Bn254Tracker } from './getBn254Tracker'
 
 const BASE = UnixTime.toNext(BN254_ADVISORY.timestamp, 'hour')
@@ -24,6 +24,7 @@ describe(addLiveFlows.name, () => {
           snapshot(),
           { a: ['ethereum'] },
           {},
+          [],
         )
 
         expect(result?.protocols[0]?.flows).toEqual({
@@ -52,6 +53,7 @@ describe(addLiveFlows.name, () => {
       { ...snapshot(), projectIds: ['a', 'notIndexed', 'noValue'] },
       { a: ['ethereum'] },
       {},
+      [],
     )
 
     expect(result?.hourlyProtocolIds).toEqual([
@@ -72,31 +74,46 @@ describe(addLiveFlows.name, () => {
         { ...snapshot(), from: hourAt(1) },
         { a: ['ethereum'] },
         {},
+        [],
       )
 
       expect(result).toEqual(undefined)
     }
   })
 
-  it('has the live protocols’ flows per hour, quiet hours included', () => {
+  it('joins indexed and live hours without counting their overlap twice', () => {
     const { hours, ...rest } = snapshot()
     const result = addLiveFlows(
       tracker(['a']),
       {
         ...rest,
         hours: [
-          ...hours.filter((h) => h.hour !== hourAt(1)),
+          ...hours.filter((h) => h.hour !== hourAt(2)),
           ...hours.map((h) => ({ ...h, projectId: 'not-on-the-page' })),
         ],
       },
       { a: ['ethereum'] },
       {},
+      [
+        {
+          ...NO_FLOWS,
+          hour: hourAt(0),
+          withdrawalsUsd: 12,
+          withdrawalsCount: 1,
+        },
+        {
+          ...NO_FLOWS,
+          hour: hourAt(1),
+          withdrawalsUsd: 20,
+          withdrawalsCount: 1,
+        },
+      ],
     )
 
     expect(result?.flowHours.map((h) => [h.hour, h.withdrawalsUsd])).toEqual([
-      [hourAt(0), 10],
-      [hourAt(1), 0],
-      [hourAt(2), 40],
+      [hourAt(0), 12],
+      [hourAt(1), 20],
+      [hourAt(2), 0],
       [hourAt(3), 80],
     ])
   })
@@ -107,6 +124,7 @@ describe(addLiveFlows.name, () => {
       snapshot('not-in-value'),
       { a: ['ethereum'] },
       {},
+      [],
     )
 
     expect(result?.totals.flows?.withdrawalsUsd).toEqual(150)
@@ -118,7 +136,7 @@ describe(addLiveFlows.name, () => {
     assert(hourly.protocols[0])
     hourly.protocols[0].valueSecured = 100
 
-    const result = addLiveFlows(hourly, snapshot(), { a: ['ethereum'] }, {})
+    const result = addLiveFlows(hourly, snapshot(), { a: ['ethereum'] }, {}, [])
 
     expect(result?.protocols[0]?.valueSecured).toEqual(0)
   })
