@@ -114,6 +114,19 @@ describe(CurveVerifyingTxsIndexer.name, () => {
     }
   })
 
+  it('fails, reading nothing, while the node has no block past the day', async () => {
+    const { indexer, daily, readCurveVerifyingDay } = createIndexer(
+      CURVE,
+      undefined,
+      BLOCKS,
+      BLOCKS.lastBlock,
+    )
+
+    await expect(indexer.update(next, next)).toBeRejectedWith('Block not found')
+    expect(readCurveVerifyingDay).not.toHaveBeenCalled()
+    expect(daily.upsert).not.toHaveBeenCalled()
+  })
+
   it('starts at its first day when called from below it', async () => {
     const { indexer, readCurveVerifyingDay } = createIndexer(CURVE)
 
@@ -132,6 +145,8 @@ describe(CurveVerifyingTxsIndexer.name, () => {
     curve: CurveVerifyingDay,
     now?: () => UnixTime,
     found = BLOCKS,
+    /** The node's newest block */
+    head = BLOCKS.lastBlock + 300,
   ) {
     const daily = mockObject<Database['curveVerifyingTxsDaily']>({
       upsert: mockFn().resolvesTo(undefined),
@@ -148,18 +163,19 @@ describe(CurveVerifyingTxsIndexer.name, () => {
         firstDay: day,
         db: mockDatabase({ curveVerifyingTxsDaily: daily }),
         blockFinder: {
-          getBlockNumberAtOrBefore: mockFn(async (t: UnixTime) => {
-            if (t < day) return found.firstBlock - 1
-            if (t < next) return found.lastBlock
-            return BLOCKS.lastBlock + 300
-          }),
+          getBlockNumberAtOrBefore: mockFn(async (t: UnixTime) =>
+            t < day ? found.firstBlock - 1 : found.lastBlock,
+          ),
           // The chain itself: the day's blocks are BLOCKS, 12 seconds apart
-          getBlockHeader: mockFn(async (number: number) => ({
-            timestamp:
-              number > BLOCKS.lastBlock
-                ? next + (number - BLOCKS.lastBlock - 1) * 12
-                : day + (number - BLOCKS.firstBlock) * 12,
-          })),
+          getBlockHeader: mockFn(async (number: number) => {
+            if (number > head) throw new Error('Block not found')
+            return {
+              timestamp:
+                number > BLOCKS.lastBlock
+                  ? next + (number - BLOCKS.lastBlock - 1) * 12
+                  : day + (number - BLOCKS.firstBlock) * 12,
+            }
+          }),
         },
         readCurveVerifyingDay,
         now,
