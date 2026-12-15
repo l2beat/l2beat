@@ -256,6 +256,7 @@ const navGroups: NavigationGroup[] = [
             title: 'UOPS coverage',
             url: '/website/status/uops',
           },
+          { title: 'UOPS backfills', url: '/website/status/uops/backfills' },
         ],
       },
     ],
