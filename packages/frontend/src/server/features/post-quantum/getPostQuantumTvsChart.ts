@@ -132,6 +132,13 @@ function getSeries(
   ).map((c) => ({ id: c, name: POST_QUANTUM_CATEGORY_LABELS[c] }))
 }
 
+/**
+ * A project is expected to have a value from its first one in the range, or
+ * from when it entered the dashboard if it has none, until it migrated. A
+ * point is known only when every project expected then has a value at that
+ * time: a late or skipped snapshot must not look like a withdrawal, and a
+ * project that never reported must not drop out of the total unnoticed.
+ */
 export function buildPostQuantumTvsChart(
   records: { projectId: string; timestamp: number; value: number }[],
   projects: TvsProjectRange[],
@@ -139,144 +146,79 @@ export function buildPostQuantumTvsChart(
   range: ChartRange,
   now: UnixTime,
 ): PostQuantumTvsChartData {
-  if (records.length === 0) return EMPTY
-
-  const resolution = rangeToResolution(range)
-  const seriesOf = new Map(projects.map((p) => [p.projectId, p.seriesId]))
-  const totals = new Map<number, Map<string, number>>()
-  const presentByTimestamp = new Map<number, Set<string>>()
-  const firstTsByProject = new Map<string, number>()
-  const lastTsByProject = new Map<string, number>()
-  let minTimestamp = Number.POSITIVE_INFINITY
-  let maxRecordTimestamp = Number.NEGATIVE_INFINITY
-
-  for (const record of records) {
-    const seriesId = seriesOf.get(ProjectId(record.projectId))
-    if (seriesId === undefined) continue
-    let values = totals.get(record.timestamp)
-    if (!values) {
-      values = new Map()
-      totals.set(record.timestamp, values)
+  const valuesOf = new Map<string, Map<number, number>>()
+  for (const { projectId, timestamp, value } of records) {
+    const values = valuesOf.get(projectId) ?? new Map<number, number>()
+    valuesOf.set(projectId, values)
+    values.set(timestamp, (values.get(timestamp) ?? 0) + value)
+  }
+  const counted = projects.map((project) => {
+    const values = valuesOf.get(project.projectId)
+    return {
+      seriesId: project.seriesId,
+      values,
+      from: values ? Math.min(...values.keys()) : project.sinceTimestamp,
+      until: project.untilTimestamp ?? Number.POSITIVE_INFINITY,
     }
-    values.set(seriesId, (values.get(seriesId) ?? 0) + record.value)
-    let present = presentByTimestamp.get(record.timestamp)
-    if (!present) {
-      present = new Set()
-      presentByTimestamp.set(record.timestamp, present)
-    }
-    present.add(record.projectId)
+  })
 
-    minTimestamp = Math.min(minTimestamp, record.timestamp)
-    maxRecordTimestamp = Math.max(maxRecordTimestamp, record.timestamp)
-
-    const prevFirst = firstTsByProject.get(record.projectId)
-    if (prevFirst === undefined || record.timestamp < prevFirst) {
-      firstTsByProject.set(record.projectId, record.timestamp)
+  /** The series' values at a time, and how many projects they add up. Nothing
+   *  while a project expected then has no value. */
+  const getPoint = (timestamp: number) => {
+    const values: Record<string, number> = {}
+    for (const { id } of series) values[id] = 0
+    let expected = 0
+    for (const project of counted) {
+      if (timestamp < project.from || timestamp > project.until) continue
+      const value = project.values?.get(timestamp)
+      if (value === undefined) return undefined
+      values[project.seriesId] = (values[project.seriesId] ?? 0) + value
+      expected++
     }
-    const prevLast = lastTsByProject.get(record.projectId)
-    if (prevLast === undefined || record.timestamp > prevLast) {
-      lastTsByProject.set(record.projectId, record.timestamp)
-    }
+    return { values, expected }
   }
 
-  const activeLastTimestamps: number[] = []
-  for (const project of projects) {
-    if (project.untilTimestamp !== undefined) continue
-    if (project.sinceTimestamp > range[1]) continue
-    const lastTs = lastTsByProject.get(project.projectId)
-    if (lastTs === undefined) {
-      // An active affected project returned no rows in this window, so no
-      // summed total can be published as complete.
-      return EMPTY
-    }
-    activeLastTimestamps.push(lastTs)
-  }
-
-  const projectsWithRecords = projects.filter((p) =>
-    firstTsByProject.has(p.projectId),
-  )
-
-  const getPointState = (
-    timestamp: number,
-  ): 'complete' | 'empty' | 'incomplete' => {
-    const present = presentByTimestamp.get(timestamp)
-    let anyExpected = false
-    for (const project of projectsWithRecords) {
-      const first = firstTsByProject.get(project.projectId)
-      const expected =
-        first !== undefined &&
-        timestamp >= first &&
-        (project.untilTimestamp === undefined ||
-          timestamp <= project.untilTimestamp)
-      if (!expected) continue
-      anyExpected = true
-      if (!present?.has(project.projectId)) {
-        return 'incomplete'
-      }
-    }
-    return anyExpected ? 'complete' : 'empty'
-  }
+  const recorded = [
+    ...new Set(
+      counted.flatMap((project) => [...(project.values?.keys() ?? [])]),
+    ),
+  ].sort((a, b) => a - b)
+  const first = recorded.at(0)
+  const last = recorded.at(-1)
+  if (first === undefined || last === undefined) return EMPTY
 
   const rangeEnd = Math.min(range[1], UnixTime.toStartOf(now, 'hour'))
-
-  // When every affected project has migrated, post-migration points are a
-  // confirmed 0. Otherwise, stop publishing totals at the latest timestamp
-  // where every expected project has a snapshot, so lagging or skipped rows
-  // never look like a withdrawal or hide the latest complete snapshot.
-  let syncedUntil: number
-  if (activeLastTimestamps.length > 0) {
-    const ceiling = Math.min(...activeLastTimestamps)
-    const candidateTimestamps = [...presentByTimestamp.keys()]
-      .filter((ts) => ts <= ceiling)
-      .sort((a, b) => b - a)
-    const latestComplete = candidateTimestamps.find(
-      (ts) => getPointState(ts) === 'complete',
-    )
-    if (latestComplete === undefined) return EMPTY
-    syncedUntil = latestComplete
-  } else {
-    syncedUntil = Math.max(maxRecordTimestamp, rangeEnd)
-  }
+  // While a project still counts, totals are published up to the latest
+  // snapshot every expected project has. Once all have migrated, the points
+  // after the last migration are a known 0.
+  const stillCounted = counted.some(
+    (project) =>
+      project.until === Number.POSITIVE_INFINITY && project.from <= range[1],
+  )
+  const syncedUntil = stillCounted
+    ? recorded.findLast((timestamp) => (getPoint(timestamp)?.expected ?? 0) > 0)
+    : Math.max(last, rangeEnd)
+  if (syncedUntil === undefined) return EMPTY
 
   const endTimestamp = isTvsSynced(UnixTime(syncedUntil))
-    ? Math.max(syncedUntil, maxRecordTimestamp)
-    : Math.max(syncedUntil, maxRecordTimestamp, rangeEnd)
-
+    ? Math.max(syncedUntil, last)
+    : Math.max(syncedUntil, last, rangeEnd)
   const timestamps = generateTimestamps(
-    [UnixTime(minTimestamp), UnixTime(endTimestamp)],
-    resolution,
+    [UnixTime(first), UnixTime(endTimestamp)],
+    rangeToResolution(range),
     { addTarget: true },
   )
-  // Keep the latest complete snapshot in the series even if a lagging or
-  // skipped project splits `syncedUntil` from `endTimestamp`.
-  if (
-    syncedUntil >= minTimestamp &&
-    syncedUntil <= endTimestamp &&
-    !timestamps.includes(UnixTime(syncedUntil))
-  ) {
+  // The latest known snapshot stays in the chart when it is off the grid
+  if (!timestamps.includes(UnixTime(syncedUntil))) {
     timestamps.push(UnixTime(syncedUntil))
     timestamps.sort((a, b) => a - b)
   }
 
-  // Every series is in every synced point, at 0 where it holds nothing then.
-  const toValues = (timestamp: number) => {
-    const values: Record<string, number> = {}
-    for (const { id } of series) {
-      values[id] = totals.get(timestamp)?.get(id) ?? 0
-    }
-    return values
-  }
-
   const chart = timestamps.map(
-    (timestamp): PostQuantumTvsChartData['chart'][number] => {
-      if (timestamp > syncedUntil) return [timestamp, null]
-      const state = getPointState(timestamp)
-      if (state === 'incomplete') return [timestamp, null]
-      if (state === 'complete' && !totals.has(timestamp)) {
-        return [timestamp, null]
-      }
-      return [timestamp, toValues(timestamp)]
-    },
+    (timestamp): PostQuantumTvsChartData['chart'][number] => [
+      timestamp,
+      timestamp > syncedUntil ? null : (getPoint(timestamp)?.values ?? null),
+    ],
   )
   return { series: sortByLatest(series, chart), chart, syncedUntil }
 }
