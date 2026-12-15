@@ -342,6 +342,7 @@ export async function getPrivacyProjectEntry(
       referenceApp,
       software: details.software,
       recovery: details.recovery,
+      hasAdvice: !!details.advice,
       isUnderReview: !!details.statuses.reviewStatus,
     },
   }

@@ -158,7 +158,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('summarizes the promise and the strongest power of each party', () => {
+  it('summarizes the promise and the highest risk from each party', () => {
     const summary = getSection(renderPrivacyProjectMarkdown(ENTRY), 'Summary')
     expect(summary).toInclude(
       'Privacy promise: Hides which deposit funds which withdrawal.',
@@ -290,6 +290,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('keeps verification and recovery details with the assessment', () => {
       expect(privacy()).toInclude(
+        'We assume you follow the privacy steps with the reference app.',
         'The client can be built locally.',
         'Withdraw with a local node.',
       )
@@ -493,6 +494,7 @@ const SECTIONS: ProjectDetailsSection[] = [
       parties: PARTIES,
       software: 'The client can be built locally.',
       recovery: 'Withdraw with a local node.',
+      hasAdvice: true,
       referenceApp: REFERENCE_APP,
     },
   },
