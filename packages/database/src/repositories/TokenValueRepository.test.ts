@@ -939,6 +939,31 @@ describeDatabase(TokenValueRepository.name, (db) => {
     describe(
       TokenValueRepository.prototype.getSummedByTimestampByProjects.name,
       () => {
+        it('keeps chart boundaries and the latest point passing the token filters', async () => {
+          const day = UnixTime.DAY
+          const hour = UnixTime.HOUR
+          await repository.upsertMany([
+            tokenValue('f', 'arbitrum', day, 1, 10, 10, 10, 10),
+            tokenValue('f', 'arbitrum', day + hour, 1, 20, 20, 20, 20),
+            tokenValue('f', 'arbitrum', day + 6 * hour, 1, 30, 30, 30, 30),
+            tokenValue('f', 'arbitrum', day + 8 * hour, 1, 40, 40, 40, 40),
+            tokenValue('g', 'arbitrum', day + 9 * hour, 1, 50, 50, 50, 50),
+          ])
+
+          const rows = await repository.getSummedByTimestampByProjects(
+            ['arbitrum'],
+            day,
+            day * 2,
+            {
+              timestamps: [day, day + 6 * hour, day + 12 * hour],
+              forSummary: true,
+              excludeAssociatedTokens: false,
+              excludeRwaRestrictedTokens: true,
+            },
+          )
+          expect(rows.map((row) => row.value)).toEqualUnsorted([10, 30, 40])
+        })
+
         it('sums values by timestamp for multiple projects using valueForProject', async () => {
           const result = await repository.getSummedByTimestampByProjects(
             ['ethereum', 'arbitrum'],
