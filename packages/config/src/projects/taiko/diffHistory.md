@@ -1,3 +1,264 @@
+Generated with discovered.json: 0x740124ee1e860533383bca5fe578cac597e650aa
+
+# Diff at Tue, 15 Dec 2026 09:57:33 GMT:
+
+- id: 998a35b1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796304487
+- current timestamp: 1796304487
+
+## Description
+
+Model MainnetInbox and AutomataDcapV3Attestation UUPS upgrade permissions and remove misleading emergency-bypass condition from TaikoDAO delayed act permission.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304487 (main branch discovery), not current.
+
+```diff
+    contract SignerList (Security Council) (eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2) [taiko/SignerList] {
+    +++ description: A signer list for storing multisig members and their agents, stores the addresses of the Multisigs that use this signer list. Each signer delegates their permissions to their agent address that they can configure here.
+      receivedPermissions.0.via.1.delay:
+-        604800
+      receivedPermissions.0.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.1.via.1.delay:
+-        604800
+      receivedPermissions.1.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.2.via.0.delay:
+-        604800
+      receivedPermissions.2.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.3.via.1.delay:
+-        604800
+      receivedPermissions.3.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.4.via.0.delay:
+-        604800
+      receivedPermissions.4.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.5.via.1.delay:
+-        604800
+      receivedPermissions.5.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.6.via.1.delay:
+-        604800
+      receivedPermissions.6.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.7.via.1.delay:
+-        604800
+      receivedPermissions.7.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.8.via.1.delay:
+-        604800
+      receivedPermissions.8.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.9.via.1.delay:
+-        604800
+      receivedPermissions.9.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.10.via.0.delay:
+-        604800
+      receivedPermissions.10.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.11.via.1.delay:
+-        604800
+      receivedPermissions.11.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.12.via.0.delay:
+-        604800
+      receivedPermissions.12.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.13.via.1.delay:
+-        604800
+      receivedPermissions.13.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.14.via.1.delay:
+-        604800
+      receivedPermissions.14.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.15.via.1.delay:
+-        604800
+      receivedPermissions.15.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.16.via.1.delay:
+-        604800
+      receivedPermissions.16.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.17.via.0.delay:
+-        604800
+      receivedPermissions.17.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.18.via.1.delay:
+-        604800
+      receivedPermissions.18.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.19.via.1.delay:
+-        604800
+      receivedPermissions.19.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.20.via.2.delay:
+-        604800
+      receivedPermissions.20.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.21.via.2.delay:
+-        604800
+      receivedPermissions.21.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.22.via.2.delay:
+-        604800
+      receivedPermissions.22.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.23.via.2.delay:
+-        604800
+      receivedPermissions.23.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.24.via.2.delay:
+-        604800
+      receivedPermissions.24.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.25.via.2.delay:
+-        604800
+      receivedPermissions.25.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.26.via.1.delay:
+-        604800
+      receivedPermissions.26.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.27.description:
++        "upgrade the AutomataDcapV3Attestation UUPS implementation."
+      receivedPermissions.27.via.1.delay:
+-        604800
+      receivedPermissions.27.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.27.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.28.via.1.delay:
+-        604800
+      receivedPermissions.28.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.29.description:
++        "upgrade the MainnetInbox UUPS implementation."
+      receivedPermissions.29.via.1.delay:
+-        604800
+      receivedPermissions.29.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.29.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.30.via.0.delay:
+-        604800
+      receivedPermissions.30.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.31.description:
++        "upgrade the AutomataDcapV3Attestation UUPS implementation."
+      receivedPermissions.31.via.1.delay:
+-        604800
+      receivedPermissions.31.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.31.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.32.via.1.delay:
+-        604800
+      receivedPermissions.32.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.33.via.1.delay:
+-        604800
+      receivedPermissions.33.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.34.via.0.delay:
+-        604800
+      receivedPermissions.34.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.35.via.1.delay:
+-        604800
+      receivedPermissions.35.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.36.via.1.delay:
+-        604800
+      receivedPermissions.36.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.37.via.1.delay:
+-        604800
+      receivedPermissions.37.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.38.via.1.delay:
+-        604800
+      receivedPermissions.38.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.39.via.0.delay:
+-        604800
+      receivedPermissions.39.via.0.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.40.via.1.delay:
+-        604800
+      receivedPermissions.40.via.1.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.41.via.2.delay:
+-        604800
+      receivedPermissions.41.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.42.via.2.delay:
+-        604800
+      receivedPermissions.42.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.43.via.2.delay:
+-        604800
+      receivedPermissions.43.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.44.via.2.delay:
+-        604800
+      receivedPermissions.44.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.45.via.2.delay:
+-        604800
+      receivedPermissions.45.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.46.via.2.delay:
+-        604800
+      receivedPermissions.46.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.47.via.2.delay:
+-        604800
+      receivedPermissions.47.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      receivedPermissions.48.via.2.delay:
+-        604800
+      receivedPermissions.48.via.2.condition:
+-        "(emergency proposals bypass the delay)"
+      directlyReceivedPermissions.0.condition:
+-        "(emergency proposals bypass the delay)"
+      directlyReceivedPermissions.0.delay:
+-        604800
+    }
+```
+
+```diff
+    contract TaikoDAOController (eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a) [taiko/TaikoDAOController] {
+    +++ description: Middleware contract that maintains ownership of DAO-controlled assets and contracts. Its token weight does not count towards the DAO quorum.
+      directlyReceivedPermissions.17.description:
++        "upgrade the AutomataDcapV3Attestation UUPS implementation."
+      directlyReceivedPermissions.17.role:
+-        "admin"
++        ".owner"
+      directlyReceivedPermissions.19.description:
++        "upgrade the MainnetInbox UUPS implementation."
+      directlyReceivedPermissions.19.role:
+-        "admin"
++        ".owner"
+      directlyReceivedPermissions.20.description:
++        "upgrade the AutomataDcapV3Attestation UUPS implementation."
+      directlyReceivedPermissions.20.role:
+-        "admin"
++        ".owner"
+    }
+```
+
 Generated with discovered.json: 0x235a5110f81473f12af2b0d260d4e8e693adb36b
 
 # Diff at Mon, 14 Dec 2026 17:53:22 GMT:

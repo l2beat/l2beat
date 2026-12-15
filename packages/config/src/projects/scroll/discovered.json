@@ -1599,6 +1599,7 @@
           }
         },
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultAdmins": ["eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd"],
         "opsFast": ["eth:0x0e58939204eEDa84F796FBc86840A50af10eC4F4"],
         "opsNoDelay": ["eth:0x826714adD4dDA2b8750794A467C892c0Cd49216b"],
         "scMinorityNoDelay": ["eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761"],
@@ -1606,6 +1607,7 @@
       },
       "fieldMeta": {
         "accessControl": { "severity": "MEDIUM" },
+        "defaultAdmins": { "severity": "MEDIUM" },
         "scNoDelay": { "severity": "MEDIUM" },
         "opsFast": { "severity": "MEDIUM" },
         "opsNoDelay": { "severity": "MEDIUM" },
@@ -4780,7 +4782,7 @@
       "type": "Contract",
       "template": "scroll/PauseController",
       "sourceHashes": [
-        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1",
         "0xb77c71261ba124ec5867a07a7ea820670c5142e6878b94bb7c4d74e3de75b1bc"
       ],
       "proxyType": "EIP1967 proxy",
@@ -7916,13 +7918,13 @@
     "scroll/MultipleVersionRollupVerifier": "0xff9cd5aa3e6c2458e93060c9733349c1374dc2779ab34385fb33d11e65d328e2",
     "scroll/PauseController": "0x22273bf385b1dfae48730cb9a521c1da630621c409d2101f90bd0b607727d8a6",
     "scroll/ScrollChain": "0x5fb3652d856db5419963c8f2aeb1f105376c6f21b752c204691eea62c15300fe",
-    "scroll/ScrollOwner": "0x14d7a582f7d39f4ed732aa56a3c9031c8fc613fa58dfaf42f4f572f19fae54b3",
+    "scroll/ScrollOwner": "0xbeabda129855cf1cfb28fc98a40587aeee5689fa5aeb7f4fe03b43202e1d1ef1",
     "scroll/ScrollOwnerL2": "0x77eb1863ff595be1f6d216e4eb34cc75c37aae99c08c2cd56f8adaa13c218141",
     "scroll/SystemConfig": "0x9b33b6c888c1460d4702e2f5ef9eb200122d6c94a2f8db964ba3d798d8e23fd8",
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
   "usedBlockNumbers": { "ethereum": 26600918, "scroll": 36546452 },
-  "permissionsConfigHash": "0x8422c8877a67efe41d329cffb587ebcb7f7098d8d875ab839717ca8b36dc0932",
+  "permissionsConfigHash": "0xf5ddd2b43911b25cf9213464654c5e6dc404b61f76196d981302a684e4e575ec",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [
@@ -8067,6 +8069,12 @@
           "from": "eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd",
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
+          "description": "execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.",
+          "role": ".defaultAdmins"
         }
       ]
     },
@@ -8542,6 +8550,18 @@
           "role": ".scNoDelay",
           "via": [
             { "address": "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
+          "description": "execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.",
+          "role": ".defaultAdmins",
+          "via": [
+            {
+              "address": "eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd",
+              "delay": 259200
+            }
           ]
         },
         {

@@ -2,6 +2,10 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "OpenVmBfvCiphertextVerifier",
   "category": "core",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "openVmVerifier": "fixed"
+  },
   "description": "Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.",
   "fields": {
     "imageId": {

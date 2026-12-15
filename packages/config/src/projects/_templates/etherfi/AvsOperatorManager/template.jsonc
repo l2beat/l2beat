@@ -4,5 +4,19 @@
   "category": "core",
   "description": "Deploys and controls per-AVS operator contracts (behind a beacon) for EigenLayer AVS registration. EigenLayer core is external.",
   "ignoreMethods": ["avsOperators", "proxiableUUID"],
-  "canActIndependently": false
+  "canActIndependently": false,
+  "fields": {
+    "owner": {
+      "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the AvsOperatorManager UUPS implementation."
+        },
+        {
+          "type": "interact",
+          "description": "upgrade the AvsOperator UpgradeableBeacon implementation via upgradeEtherFiAvsOperator."
+        }
+      ]
+    }
+  }
 }
