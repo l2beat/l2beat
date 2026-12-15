@@ -1,0 +1,384 @@
+import type {
+  ContractMutabilityOutput,
+  EntryParameters,
+} from '@l2beat/discovery'
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
+import { expect } from 'earl'
+import { getPostQuantumInfo } from './getPostQuantumInfo'
+import { PostQuantumPatch } from './PostQuantumPatch'
+
+const VERIFIER = address(1)
+const BRIDGE = address(2)
+const SAFE = address(3)
+const TOKEN = address(4)
+const ADMIN = address(5)
+const PROXY = address(6)
+const POOL = address(7)
+const MULTISIG = address(8)
+
+const NO_CALLER: ContractMutabilityOutput = {
+  verdict: 'unknown',
+  reasons: ['no modeled caller path'],
+}
+
+describe(getPostQuantumInfo.name, () => {
+  it('lists contracts that call a curve precompile, not modexp alone', () => {
+    const result = getPostQuantumInfo(
+      [
+        contract(VERIFIER, 'Verifier', ['bn254Add', 'bn254Pairing', 'modexp']),
+        contract(TOKEN, 'Token', []),
+        contract(BRIDGE, 'StarkVerifier', ['modexp']),
+      ],
+      patch({}),
+      verdicts([VERIFIER, NO_CALLER]),
+    )
+    expect(result.contracts).toEqual([
+      {
+        address: VERIFIER,
+        name: 'Verifier',
+        primitives: ['BN254'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
+      },
+    ])
+  })
+
+  it('refuses to classify a contract without a mutability verdict', () => {
+    expect(() =>
+      getPostQuantumInfo(
+        [contract(VERIFIER, 'Verifier', ['bn254Pairing'])],
+        patch({}),
+        verdicts(),
+      ),
+    ).toThrow('has no mutability verdict')
+  })
+
+  it('classifies upgradeable and replaceable contracts as protocolUpgrade, with who can do it', () => {
+    const result = getPostQuantumInfo(
+      [
+        contract(BRIDGE, 'Bridge', ['ecrecover']),
+        contract(VERIFIER, 'Groth16Verifier', ['bn254Pairing']),
+        contract(PROXY, 'Router', []),
+        { type: 'EOA', address: ADMIN, name: 'AdminEOA' },
+        {
+          type: 'Contract',
+          address: SAFE,
+          name: 'GovSafe',
+          proxyType: 'gnosis safe',
+          values: {},
+        },
+      ],
+      patch({}),
+      verdicts(
+        [BRIDGE, { verdict: 'upgradeable', actors: [ADMIN] }],
+        [
+          VERIFIER,
+          {
+            verdict: 'replaceable',
+            replacedVia: [
+              {
+                via: PROXY,
+                field: 'verifiers',
+                operation: 'overwrite',
+                actors: [SAFE],
+              },
+            ],
+          },
+        ],
+      ),
+    )
+    expect(result.contracts).toEqual([
+      {
+        address: BRIDGE,
+        name: 'Bridge',
+        primitives: ['ECDSA'],
+        kind: 'protocolUpgrade',
+        mutability: 'upgradeable',
+        replacedVia: [
+          { parentAddress: BRIDGE, parentName: 'Bridge', actors: ['AdminEOA'] },
+        ],
+      },
+      {
+        address: VERIFIER,
+        name: 'Groth16Verifier',
+        primitives: ['BN254'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [
+          {
+            parentAddress: PROXY,
+            parentName: 'Router',
+            field: 'verifiers',
+            actors: ['GovSafe'],
+          },
+        ],
+      },
+    ])
+  })
+
+  it('classifies proven immutable contracts as userMigration, with what pins them', () => {
+    const result = getPostQuantumInfo(
+      [
+        contract(VERIFIER, 'Verifier', ['bn254Pairing']),
+        contract(POOL, 'Pool', []),
+      ],
+      patch({}),
+      verdicts([VERIFIER, { verdict: 'immutable', blockedBy: [POOL] }]),
+    )
+    expect(result.contracts).toEqual([
+      {
+        address: VERIFIER,
+        name: 'Verifier',
+        primitives: ['BN254'],
+        kind: 'userMigration',
+        mutability: 'immutable',
+        blockedBy: ['Pool'],
+      },
+    ])
+  })
+
+  it('lists Safes and EOAs holding a permission themselves as signerMigration, and other multisigs by their mutability', () => {
+    const safe = {
+      ...contract(SAFE, 'Multisig', ['ecrecover']),
+      proxyType: 'gnosis safe',
+    }
+    expect(getPostQuantumInfo([safe], patch({}), verdicts()).contracts).toEqual(
+      [],
+    )
+    const result = getPostQuantumInfo(
+      [
+        {
+          ...safe,
+          receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
+        },
+        {
+          type: 'Contract',
+          address: MULTISIG,
+          name: 'SecurityCouncil',
+          values: {
+            $precompiles: ['ecrecover'],
+            $threshold: 3,
+            $members: [ADMIN.toString()],
+          },
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          type: 'EOA',
+          address: ADMIN,
+          name: 'DirectAdmin',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          type: 'EOA',
+          address: ChainSpecificAddress(
+            'eth:0x0000000000000000000000000000000000000000',
+          ),
+          name: 'ZeroAddress',
+          receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
+        },
+        {
+          // The L2 alias of ADMIN
+          type: 'EOA',
+          address: ChainSpecificAddress(
+            'base:0x1111000000000000000000000000000000001116',
+          ),
+          name: 'AliasedAdmin',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          type: 'EOA',
+          address: TOKEN,
+          name: 'SafeMemberOnly',
+          receivedPermissions: [
+            { permission: 'upgrade', from: BRIDGE, via: [{ address: SAFE }] },
+          ],
+          directlyReceivedPermissions: [
+            { permission: 'act', from: SAFE, role: 'member' },
+          ],
+        },
+      ],
+      patch({}),
+      verdicts([MULTISIG, NO_CALLER]),
+    )
+    expect(result.contracts).toEqual([
+      {
+        address: SAFE,
+        name: 'Multisig',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'safe',
+      },
+      {
+        address: MULTISIG,
+        name: 'SecurityCouncil',
+        primitives: ['ECDSA'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
+      },
+      {
+        address: ADMIN,
+        name: 'DirectAdmin',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'eoa',
+      },
+    ])
+  })
+
+  it('says when the precompile scan of some contract was incomplete', () => {
+    const result = getPostQuantumInfo(
+      [
+        {
+          type: 'Contract',
+          address: BRIDGE,
+          name: 'DynamicContract',
+          values: { $precompilesIncomplete: true },
+        },
+      ],
+      patch({}),
+      verdicts(),
+    )
+    expect(result.hasIncompletePrecompileScan).toEqual(true)
+  })
+
+  it('drops excluded contracts and adds included ones', () => {
+    const result = getPostQuantumInfo(
+      [
+        contract(TOKEN, 'Token', ['ecrecover']),
+        contract(VERIFIER, 'SolidityVerifier', []),
+      ],
+      patch({
+        exclude: [TOKEN],
+        include: [{ address: VERIFIER, primitives: ['STARK curve'] }],
+      }),
+      verdicts([VERIFIER, NO_CALLER]),
+    )
+    expect(result.contracts.map((c) => [c.name, c.primitives])).toEqual([
+      ['SolidityVerifier', ['STARK curve']],
+    ])
+  })
+
+  it('rates a replaceable contract unknown unless every path has an actor, and merges upgrades of one parent', () => {
+    const emptyPath = address(10)
+    const missingActor = address(11)
+    const dupSteps = address(12)
+    const parent = address(13)
+    const actor = address(14)
+
+    const result = getPostQuantumInfo(
+      [
+        contract(emptyPath, 'StandaloneBridge', ['ecrecover']),
+        contract(missingActor, 'ActorlessTarget', ['bn254Pairing']),
+        contract(dupSteps, 'SecurityCouncil', ['ecrecover']),
+        { type: 'Contract', address: parent, name: 'UpgradeHandler' },
+        { type: 'Contract', address: actor, name: 'Board' },
+      ],
+      patch({}),
+      verdicts(
+        [emptyPath, { verdict: 'replaceable', replacedVia: [] }],
+        [
+          missingActor,
+          {
+            verdict: 'replaceable',
+            replacedVia: [
+              {
+                via: parent,
+                field: 'verifier',
+                operation: 'upgrade',
+                actors: [],
+              },
+            ],
+          },
+        ],
+        [
+          dupSteps,
+          {
+            verdict: 'replaceable',
+            replacedVia: [
+              {
+                via: parent,
+                field: 'securityCouncil',
+                operation: 'upgrade',
+                actors: [actor],
+              },
+              {
+                via: parent,
+                field: 'guardian',
+                operation: 'upgrade',
+                actors: [actor],
+              },
+            ],
+          },
+        ],
+      ),
+    )
+    const noPath = {
+      kind: 'unknown' as const,
+      mutability: 'unknown' as const,
+      unknownReasons: ['no active onchain upgrade path'],
+    }
+    expect(result.contracts).toEqual([
+      {
+        address: emptyPath,
+        name: 'StandaloneBridge',
+        primitives: ['ECDSA'],
+        ...noPath,
+      },
+      {
+        address: missingActor,
+        name: 'ActorlessTarget',
+        primitives: ['BN254'],
+        ...noPath,
+      },
+      {
+        address: dupSteps,
+        name: 'SecurityCouncil',
+        primitives: ['ECDSA'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [
+          {
+            parentAddress: parent,
+            parentName: 'UpgradeHandler',
+            actors: ['Board'],
+          },
+        ],
+      },
+    ])
+  })
+
+  it('rejects a correction for an address discovery does not have', () => {
+    expect(() =>
+      getPostQuantumInfo([], patch({ exclude: [TOKEN] }), verdicts()),
+    ).toThrow('not a contract or EOA in discovery')
+  })
+})
+
+function patch(value: unknown): PostQuantumPatch {
+  return PostQuantumPatch.parse(value)
+}
+
+function verdicts(
+  ...entries: [ChainSpecificAddress, ContractMutabilityOutput][]
+): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+  return new Map(entries)
+}
+
+function contract(
+  address: ChainSpecificAddress,
+  name: string,
+  precompiles: string[],
+): EntryParameters {
+  return {
+    type: 'Contract',
+    address,
+    name,
+    values: precompiles.length > 0 ? { $precompiles: precompiles } : {},
+  }
+}
+
+function address(n: number): ChainSpecificAddress {
+  return ChainSpecificAddress(`eth:0x${n.toString().padStart(40, '0')}`)
+}
