@@ -1,5 +1,7 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { StructureEntry } from '../output/types'
-import { get$Admins } from '../utils/extractors'
+import { get$Admins, get$Factories } from '../utils/extractors'
+import { CANONICAL_ERC1967_FACTORY } from './auto/Erc1967FactoryProxy'
 
 const NON_PROXY_TYPES = new Set([
   'immutable',
@@ -63,6 +65,18 @@ export function getProxyAdminUpgradeAuthority(
   if (entry.proxyType === 'EIP1967 proxy') {
     const provenance = entry.values?.['$adminProvenance']
     if (provenance === 'slot' && admins.length > 0) {
+      return { kind: 'verified', admins }
+    }
+    return { kind: 'unverified' }
+  }
+
+  if (entry.proxyType === 'ERC1967Factory proxy') {
+    const factories = get$Factories(entry.values)
+    const isCanonicalFactory =
+      factories.length === 1 &&
+      factories[0] !== undefined &&
+      ChainSpecificAddress.address(factories[0]) === CANONICAL_ERC1967_FACTORY
+    if (isCanonicalFactory && admins.length > 0) {
       return { kind: 'verified', admins }
     }
     return { kind: 'unverified' }
