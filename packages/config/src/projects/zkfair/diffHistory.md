@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xd057da04ba72e844d151dbd783128c4b1a503664
+Generated with discovered.json: 0x10f225be3953fb07cd67812a1fa5647b4b9d7484
 
-# Diff at Tue, 15 Dec 2026 09:57:39 GMT:
+# Diff at Tue, 15 Dec 2026 11:27:54 GMT:
 
 - id: 43b0ecf2
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -27,6 +27,8 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
 -        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]}]
       directlyReceivedPermissions.0:
 +        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdmins"}
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","role":".timelockAdmins","condition":"when ZKFairValidium is in emergency state"}
       fieldMeta:
 +        {"timelockAdmins":{"severity":"HIGH"}}
     }
@@ -36,9 +38,9 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
     EOA (eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527) {
     +++ description: None
       receivedPermissions:
-+        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}]
++        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"when ZKFairValidium is in emergency state"}]},{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"when ZKFairValidium is in emergency state"}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"when ZKFairValidium is in emergency state"}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"when ZKFairValidium is in emergency state"}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}]
       directlyReceivedPermissions:
-+        [{"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdmins"}]
++        [{"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdmins"},{"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","role":".timelockAdmins","condition":"when ZKFairValidium is in emergency state"}]
       eoaWithUpgradePermissions:
 +        true
     }

@@ -102,14 +102,21 @@
             "type": "accessControl",
             "pickRoleMembers": "TIMELOCK_ADMIN_ROLE"
           },
-          "permissions": [{ "type": "act", "delay": "{{ getMinDelay }}" }]
+          "permissions": [
+            { "type": "act", "delay": "{{ getMinDelay }}" },
+            {
+              "type": "act",
+              "delay": 0,
+              "condition": "when ZKFairValidium is in emergency state"
+            }
+          ]
         }
       }
     },
     "eth:0x769E285d2120472c3400A09684B82A842012F46d": {
       "retirement": {
         "kind": "protocol",
-        "reason": "Stateless ZKFair Fflonk verifier replaced by upgrading ZKFairValidium, holds no state or user funds."
+        "reason": "Stateless ZKFair Fflonk verifier, can be replaced by upgrading ZKFairValidium, holds no state or user funds."
       }
     },
     "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b": {
