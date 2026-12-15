@@ -98,7 +98,7 @@
       "isAssociated": false
     },
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "bob-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -123,6 +123,14 @@
             "escrowAddress": "0x3F6cE1b36e5120BBc59D0cFe8A5aC8b6464ac1f7",
             "decimals": 18,
             "sinceTimestamp": 1712862107
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0xbFbE28646a1d7847be1b79fBcF0222dD5402b688",
+            "decimals": 18,
+            "sinceTimestamp": 1796125031
           }
         ]
       },

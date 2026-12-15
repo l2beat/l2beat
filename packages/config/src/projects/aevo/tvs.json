@@ -3,7 +3,7 @@
   "projectId": "aevo",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "aevo-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0x4082C9647c098a6493fb499EaE63b5ce3259c574",
             "decimals": 18,
             "sinceTimestamp": 1679193071
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x299d26eC4De1534344920B5Cca0fC1264E798A65",
+            "decimals": 18,
+            "sinceTimestamp": 1796143439
           }
         ]
       },
