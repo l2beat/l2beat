@@ -1,5 +1,4 @@
 import type { PostQuantumActionKind } from '@l2beat/config'
-import { Fragment } from 'react'
 import {
   Tooltip,
   TooltipContent,
@@ -106,7 +105,7 @@ export function PostQuantumContractsBreakdownCell({
   if (buckets.length === 0) {
     return (
       <Tooltip>
-        <TooltipTrigger className="text-label-value-13 text-secondary underline decoration-divider decoration-dotted underline-offset-4">
+        <TooltipTrigger className="text-label-value-13 text-primary underline decoration-divider decoration-dotted underline-offset-4">
           None
         </TooltipTrigger>
         <TooltipContent className="max-w-[280px]">
@@ -119,7 +118,12 @@ export function PostQuantumContractsBreakdownCell({
   return (
     <div className="flex flex-wrap items-center gap-y-0.5">
       {buckets.map((bucket, index) => (
-        <Fragment key={bucket.kind}>
+        // One flex item for a bucket and its separator: the cell wraps
+        // between buckets, so no line starts with the separator.
+        <span
+          key={bucket.kind}
+          className="inline-flex items-center whitespace-pre"
+        >
           <ContractBucketTrigger
             group={bucket.group}
             kind={bucket.kind}
@@ -130,7 +134,7 @@ export function PostQuantumContractsBreakdownCell({
               {DOT_SEPARATOR}
             </span>
           )}
-        </Fragment>
+        </span>
       ))}
     </div>
   )
@@ -144,7 +148,7 @@ export function PostQuantumSignersCell({
   group: PostQuantumContractGroup
 }) {
   if (group.count === 0) {
-    return <span className="text-label-value-13 text-secondary">None</span>
+    return <span className="text-label-value-13 text-primary">None</span>
   }
 
   return (

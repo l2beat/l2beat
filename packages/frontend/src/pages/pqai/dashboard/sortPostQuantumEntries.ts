@@ -36,9 +36,9 @@ const SORT_VALUES: Record<
 
 /**
  * Sorts the whole list before the table shows its first rows, so a sort
- * reaches every project, not only the ones on screen. Without a sort, or by
- * `#`, the order is the server's: by value secured. Projects without a value
- * go last either way, and ties keep the server's order.
+ * reaches every project, not only the ones on screen. Without a sort the
+ * order is the server's: by value secured. Projects without a value go last
+ * either way, and ties keep the server's order.
  */
 export function sortPostQuantumEntries(
   entries: PostQuantumEntry[],
@@ -46,7 +46,6 @@ export function sortPostQuantumEntries(
 ): PostQuantumEntry[] {
   const [sort] = sorting
   if (!sort) return entries
-  if (sort.id === '#') return sort.desc ? [...entries].reverse() : entries
   const getValue = SORT_VALUES[sort.id]
   if (!getValue) return entries
   return [...entries].sort((a, b) => {

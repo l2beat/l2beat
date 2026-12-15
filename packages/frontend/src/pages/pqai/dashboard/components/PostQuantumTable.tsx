@@ -49,7 +49,12 @@ const columnHelper = createColumnHelper<PostQuantumEntry>()
 // parent sorts the whole list (`sortPostQuantumEntries`) before it cuts it to
 // the rows shown, so the table only keeps the sort state.
 const columns = [
-  ...getCommonProjectColumns(columnHelper, (entry) => entry.href),
+  // `#` does not sort: it numbers the rows as shown, so sorting by it could
+  // only reverse the list under the same numbers.
+  ...getCommonProjectColumns(columnHelper, (entry) => entry.href).map(
+    (column) =>
+      column.header === '#' ? { ...column, enableSorting: false } : column,
+  ),
   columnHelper.accessor('name', {
     header: 'Name',
     enableSorting: false,
@@ -204,7 +209,7 @@ function TvsCell({
   }
   return (
     <Tooltip>
-      <TooltipTrigger disabledOnTouch className="tabular-nums">
+      <TooltipTrigger className="tabular-nums">
         <SyncStatusWrapper isSynced={!syncWarning}>
           <ValueWithPercentageChange
             className="font-medium md:text-label-value-15"

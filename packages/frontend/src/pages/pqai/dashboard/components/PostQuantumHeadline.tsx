@@ -116,17 +116,24 @@ export function PostQuantumHeadline({
               )}
             </span>
             {totalTvs > 0 && (
-              <span className="text-label-value-13 text-secondary tabular-nums">
+              <span className="text-label-value-13 tabular-nums">
                 {formatCurrency(totalTvs, 'usd')} project TVS sum
-                {summary.staleTvsProjects > 0 &&
-                  ` (${summary.staleTvsProjects} not synced)`}
+                {summary.staleTvsProjects > 0 && (
+                  <span className="text-secondary">
+                    {` (${summary.staleTvsProjects} not synced)`}
+                  </span>
+                )}
               </span>
             )}
           </div>
           <div
             className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
             role="img"
-            aria-label={`TVS by migration path: ${KINDS.map((k) => `${k.tierLabel} ${formatCurrency(summary.tvsByTier[k.key], 'usd')} across ${summary.projectsByTier[k.key]} projects`).join(', ')}`}
+            aria-label={
+              totalTvs > 0
+                ? `TVS by migration path: ${KINDS.map((k) => `${k.tierLabel} ${formatCurrency(summary.tvsByTier[k.key], 'usd')} across ${summary.projectsByTier[k.key]} projects`).join(', ')}`
+                : `Projects by migration path: ${KINDS.map((k) => `${k.tierLabel} ${summary.projectsByTier[k.key]}`).join(', ')}`
+            }
           >
             {KINDS.map((kind) => {
               const value =
@@ -146,12 +153,16 @@ export function PostQuantumHeadline({
                     width: `${(value / denom) * 100}%`,
                     background: kind.color,
                   }}
-                  title={`${kind.tierLabel}: ${formatCurrency(summary.tvsByTier[kind.key], 'usd')} (${summary.projectsByTier[kind.key]} projects)`}
+                  title={
+                    totalTvs > 0
+                      ? `${kind.tierLabel}: ${formatCurrency(summary.tvsByTier[kind.key], 'usd')} (${summary.projectsByTier[kind.key]} projects)`
+                      : `${kind.tierLabel}: ${summary.projectsByTier[kind.key]} projects`
+                  }
                 />
               )
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-label-value-13">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
             {KINDS.map((kind) => {
               const projectsCount = summary.projectsByTier[kind.key]
               const tierTvs = summary.tvsByTier[kind.key]

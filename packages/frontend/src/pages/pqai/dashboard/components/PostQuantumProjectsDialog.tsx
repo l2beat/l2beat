@@ -151,8 +151,12 @@ export function PostQuantumProjectsDialog({
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
       <Drawer open={isOpen} onOpenChange={handleOpenChange}>
+        {/* A fixed height inside the viewport: the table takes what the
+            title and the filters leave, so they stay on screen however tall
+            they are, and the drawer does not jump as the list is filtered. */}
         <DrawerContent
-          contentClassName="pb-0"
+          className="h-[90dvh]"
+          contentClassName="flex min-h-0 flex-1 flex-col pb-0"
           onCloseAutoFocus={onCloseAutoFocus}
         >
           <DrawerTitle className="mb-2 flex items-center gap-2 text-xl">
@@ -160,7 +164,9 @@ export function PostQuantumProjectsDialog({
             <CountBadge>{visibleEntries.length}</CountBadge>
           </DrawerTitle>
           <div className="mb-3">{controls}</div>
-          <div className="h-[65dvh] overflow-y-auto pb-4">{tableContent}</div>
+          <div className="min-h-0 flex-1 overflow-y-auto pb-4">
+            {tableContent}
+          </div>
         </DrawerContent>
       </Drawer>
     )
