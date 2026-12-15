@@ -390,29 +390,33 @@ describe(getPostQuantumInfo.name, () => {
     ])
   })
 
-  it('classifies a standalone retirement step with active actors as protocolUpgrade', () => {
+  it('classifies direct and inherited standalone retirement steps as protocolUpgrade', () => {
     const standalone = ChainSpecificAddress.random()
+    const child = ChainSpecificAddress.random()
     const validator = ChainSpecificAddress.random()
+    const retireStep = {
+      via: standalone,
+      operation: 'retire' as const,
+      actors: [validator],
+    }
     const result = getPostQuantumInfo(
       [
         contract(standalone, 'HyperliquidBridge', ['ecrecover']),
+        contract(child, 'PinnedVerifier', ['bn254Pairing']),
         { type: 'EOA', address: validator, name: 'HotValidator' },
       ],
       patch({}),
-      verdicts([
-        standalone,
-        {
-          verdict: 'replaceable',
-          replacedVia: [
-            {
-              via: standalone,
-              operation: 'retire',
-              actors: [validator],
-            },
-          ],
-        },
-      ]),
+      verdicts(
+        [standalone, { verdict: 'replaceable', replacedVia: [retireStep] }],
+        [child, { verdict: 'replaceable', replacedVia: [retireStep] }],
+      ),
     )
+    const expectedRef = {
+      parentAddress: standalone,
+      parentName: 'HyperliquidBridge',
+      operation: 'retire' as const,
+      actors: ['HotValidator'],
+    }
     expect(result.contracts).toEqual([
       {
         address: standalone,
@@ -420,13 +424,15 @@ describe(getPostQuantumInfo.name, () => {
         primitives: ['ECDSA'],
         kind: 'protocolUpgrade',
         mutability: 'replaceable',
-        replacedVia: [
-          {
-            parentAddress: standalone,
-            parentName: 'HyperliquidBridge',
-            actors: ['HotValidator'],
-          },
-        ],
+        replacedVia: [expectedRef],
+      },
+      {
+        address: child,
+        name: 'PinnedVerifier',
+        primitives: ['BN254'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [expectedRef],
       },
     ])
   })

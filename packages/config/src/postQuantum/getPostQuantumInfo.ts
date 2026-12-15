@@ -266,11 +266,17 @@ function getReplacementPaths(
   const paths = new Map<string, PostQuantumMechanismRef>()
   for (const step of verdict.replacedVia ?? []) {
     const field = step.operation === 'overwrite' ? step.field : undefined
-    const key = field === undefined ? step.via : `${step.via}.${field}`
+    const isRetire = step.operation === 'retire'
+    const key = isRetire
+      ? `${step.via}::retire`
+      : field === undefined
+        ? step.via
+        : `${step.via}.${field}`
     const path = paths.get(key) ?? {
       parentAddress: step.via,
       parentName: nameOf(step.via),
       ...(field !== undefined ? { field } : {}),
+      ...(isRetire ? { operation: 'retire' as const } : {}),
       actors: [],
     }
     path.actors = unique([...path.actors, ...(step.actors ?? []).map(nameOf)])

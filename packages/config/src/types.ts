@@ -3031,6 +3031,8 @@ export interface PostQuantumMechanismRef {
   parentName: string
   /** Missing when the step upgrades or retires the parent directly. */
   field?: string
+  /** Set when the step retires a standalone parent rather than upgrading it or overwriting a field. */
+  operation?: 'retire'
   /** Names of the actors who can take the step. */
   actors: string[]
 }

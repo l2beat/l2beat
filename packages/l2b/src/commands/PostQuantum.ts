@@ -93,8 +93,7 @@ function describe(contract: ProjectPostQuantumContract): string[] {
         const action =
           path.field !== undefined
             ? `set ${path.field} in`
-            : contract.mutability === 'replaceable' &&
-                path.parentAddress === contract.address
+            : path.operation === 'retire'
               ? 'retire'
               : 'upgrade'
         return `${action} ${path.parentName} (${path.parentAddress}) by ${path.actors.join(', ')}`
