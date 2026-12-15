@@ -37,7 +37,6 @@ import type { ChartRange } from '~/utils/range/range'
 import { SUPPLY_SOURCE } from '../../liquidStakingMetrics'
 import type { LiquidStakingChartProject } from '../LiquidStakingCharts'
 import type { LiquidStakingChartSeries } from '../LiquidStakingLineChart'
-import { useCompaniesVariant } from './companiesVariant'
 import { getCompanyColors, getCompanyLayers } from './companyLayers'
 import { LiquidStakingTvlBanner } from './LiquidStakingTvlBanner'
 import { LiquidStakingTvlRail } from './LiquidStakingTvlRail'
@@ -94,10 +93,9 @@ export function LiquidStakingTvlChart({
     [data, latest],
   )
 
-  // PREVIEW ONLY: the companies as layers, in the variant chosen on the page.
-  const variant = useCompaniesVariant()
-  const effectiveScope: TvlScope =
-    variant !== 'tab' && scope === 'others' ? 'staked' : scope
+  // PREVIEW ONLY: the companies as layers, with a view of only the other
+  // stakers.
+  const effectiveScope = scope
   const view = VIEWS[effectiveScope]
   const protocolLayers = useMemo(
     () => getProtocolLayers(projectSeries),
@@ -106,13 +104,13 @@ export function LiquidStakingTvlChart({
   // In colour only where the protocols aren't drawn beside them.
   const companyColors = useMemo(
     () =>
-      variant !== 'now' && stakingCompanies
+      stakingCompanies
         ? getCompanyColors(
             stakingCompanies.companies,
             effectiveScope === 'others',
           )
         : undefined,
-    [variant, stakingCompanies, effectiveScope],
+    [stakingCompanies, effectiveScope],
   )
   const split = useMemo(
     () =>
@@ -129,7 +127,7 @@ export function LiquidStakingTvlChart({
     if (split && effectiveScope === 'others') {
       return [...split.companies, split.rest]
     }
-    // Both variants split Other stakers in Staked and vs. Supply too, in greys.
+    // Staked and vs. Supply split Other stakers too, in greys.
     if (split && effectiveScope !== 'liquid') {
       return [
         ...protocolLayers,

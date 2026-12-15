@@ -24,7 +24,6 @@ import {
   StakingCompaniesCredit,
   StakingCompanyDetails,
 } from '../StakingCompanies'
-import { CompaniesVariantSwitcher } from './companiesVariant'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -303,7 +302,6 @@ export function LiquidStakingTvlRail({
           />
         )}
       </div>
-      <CompaniesVariantSwitcher />
     </div>
   )
 }
