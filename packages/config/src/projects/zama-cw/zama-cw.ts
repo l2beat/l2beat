@@ -362,7 +362,13 @@ export const zamaCw: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
-  parties: zamaCwParties({ kmsKeyThreshold, kmsThreshold, kmsSignerCount }),
+  parties: zamaCwParties({
+    kmsKeyThreshold,
+    kmsThreshold,
+    kmsSignerCount,
+    coprocessorThreshold,
+    coprocessorSignerCount,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,
     referenceApp: {
@@ -402,7 +408,6 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    recovery: `Every unwrap needs a decryption signed by ${kmsThreshold} of ${kmsSignerCount} KMS operators, and every input needs ${coprocessorThreshold} of ${coprocessorSignerCount} coprocessors.`,
     software: "Zama's app is closed source.",
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,

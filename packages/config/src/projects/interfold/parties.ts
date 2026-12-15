@@ -94,7 +94,7 @@ export function interfoldParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The CRISP signer fixed in the contract can refuse the attestation every ballot needs.',
+        text: 'Every ballot needs a signature from Interfold’s CRISP server. The contract fixes the signer.',
       },
       take: {
         sentiment: 'bad',

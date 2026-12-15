@@ -77,7 +77,7 @@ export const cloakedParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Cloaked can refuse quotes or relays per IP, jurisdiction or token. Only the open recovery tool goes around it.',
+      text: 'Cloaked handles new addresses, ENS lookups, payment indexing and transaction building. It can refuse quotes or relays by IP, jurisdiction or token. Its open recovery tool lets you withdraw one address at a time.',
     },
     take: {
       sentiment: 'warning',

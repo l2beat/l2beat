@@ -74,7 +74,7 @@ export const strk20Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Bramble needs a prover with screening credentials for deposits from Starknet addresses.',
+      text: 'You can run discovery and proving yourself. Deposits from Starknet addresses still need a prover with screening credentials.',
     },
     take: {
       sentiment: 'good',
@@ -104,7 +104,7 @@ export const strk20Parties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: "The governance multisig can upgrade the pool at once, and nobody exits without StarkWare's sequencer.",
+      text: 'Only StarkWare’s sequencer checks proofs and includes withdrawals. If it stops, nobody can exit. The governance multisig can upgrade the pool immediately.',
     },
   },
   codebreaker: {

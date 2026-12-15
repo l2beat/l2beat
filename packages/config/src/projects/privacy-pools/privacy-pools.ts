@@ -258,8 +258,6 @@ export const privacyPools: BaseProject = {
       sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
       extractor: 'privacyPoolsRootUpdated',
     },
-    recovery:
-      'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
     software:
       'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],

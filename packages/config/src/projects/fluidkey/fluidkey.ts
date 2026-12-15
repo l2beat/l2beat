@@ -105,8 +105,6 @@ export const fluidkey: BaseProject = {
       description:
         'Fluidkey sends funds to individual stealth Safes instead of mixing deposits in a shared pool.',
     },
-    recovery:
-      "Name lookups, new addresses in the app, finding the user's Safes and submitting sends all run on Fluidkey's servers.",
     software:
       'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey.',
     promise: {

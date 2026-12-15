@@ -88,8 +88,6 @@ export const cloaked: BaseProject = {
       description:
         'Cloaked sends funds to one-time stealth addresses instead of mixing deposits in a shared pool.',
     },
-    recovery:
-      'New payment-address generation, ENS resolution, address indexing, transaction construction, and relaying depend on the hosted Cloaked service.',
     software:
       'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked.',
     attributes: [

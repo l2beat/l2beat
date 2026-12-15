@@ -39,7 +39,7 @@ There is a handy script for it: `pnpm tokens:verify`
 
 ### How to review a privacy project?
 
-Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define each party’s powers and sources in `parties.ts` with [defineParties](src/common/parties.ts). The rosette derives its five ratings from those powers. Keep the privacy promise, reference app, verification details, recovery and user steps in `privacyInfo`.
+Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define each party’s powers and sources in `parties.ts` with [defineParties](src/common/parties.ts). The rosette derives its five ratings from those powers. Under **Stop**, explain what still works if the providers disappear together. Under **Take**, identify who can block the last exit. Keep the privacy promise, reference app, verification details and user steps in `privacyInfo`.
 
 ### How to list a liquid staking protocol before reviewing it?
 

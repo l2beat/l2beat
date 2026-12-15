@@ -81,7 +81,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: 'Each swap pays the deposit address the service returns, and the service holds the funds until it pays out.',
+      text: 'The swap service chooses the deposit address and holds your funds until payout. If it stops, only the service can refund you.',
       sources: [
         {
           title:

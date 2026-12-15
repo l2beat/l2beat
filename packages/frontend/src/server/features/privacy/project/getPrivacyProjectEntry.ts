@@ -342,7 +342,6 @@ export async function getPrivacyProjectEntry(
       parties: resolvePartySources(details.parties, sections),
       referenceApp,
       software: details.software,
-      recovery: details.recovery,
       hasAdvice: !!details.advice,
       isUnderReview: !!details.statuses.reviewStatus,
     },

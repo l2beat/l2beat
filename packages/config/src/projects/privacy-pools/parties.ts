@@ -101,7 +101,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'Removing your deposit from the list blocks a private withdrawal. You can still use ragequit publicly.',
+        text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
         sources: [
           {
             contract: 'PrivacyPoolETH',

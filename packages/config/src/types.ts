@@ -1286,8 +1286,6 @@ export interface ProjectPrivacyInfo {
   advice?: PrivacyAdviceStep[]
   /** What users can verify or rebuild independently. */
   software: string
-  /** What stops working if the providers disappear. */
-  recovery?: string
   /**
    * Privacy-specific quantum-resistance flag. Distinct in meaning from
    * ProjectZkCatalogInfo.quantumResistant

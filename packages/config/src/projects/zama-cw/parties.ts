@@ -14,6 +14,8 @@ export function zamaCwParties(v: {
   kmsKeyThreshold: number
   kmsThreshold: number
   kmsSignerCount: number
+  coprocessorThreshold: number
+  coprocessorSignerCount: number
 }) {
   return defineParties({
     public: {
@@ -122,7 +124,7 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The token owner can block users. A wrapper can also enforce its underlying token’s blacklist.',
+        text: `Each encrypted input needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors. The token owner can block users. A wrapper can also enforce the underlying token’s blacklist.`,
       },
       take: {
         sentiment: 'bad',

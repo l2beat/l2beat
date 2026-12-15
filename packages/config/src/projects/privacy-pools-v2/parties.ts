@@ -145,7 +145,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The admin Safe can pause spending and the postman can remove a label. Both leave a public ragequit.',
+        text: 'The ASP postman can withhold or revoke approval for your deposit. The admin Safe can pause spending. Both leave a public ragequit.',
         sources: [
           {
             contract: 'PoolVault',

@@ -102,11 +102,10 @@ export function renderParties(
     parties,
     referenceApp,
     software,
-    recovery,
     hasAdvice,
   }: Pick<
     PartiesSectionProps,
-    'parties' | 'referenceApp' | 'software' | 'recovery' | 'hasAdvice'
+    'parties' | 'referenceApp' | 'software' | 'hasAdvice'
   >,
   level: number,
 ) {
@@ -117,7 +116,6 @@ export function renderParties(
       : '',
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
-    recovery ? joinBlocks(['**If providers disappear**', recovery]) : '',
     ...parties.slices.map((slice) =>
       joinBlocks([
         heading(level, slice.label),

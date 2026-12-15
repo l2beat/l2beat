@@ -113,7 +113,7 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'Hinkal’s relayers can refuse a spend. The extension offers no other route.',
+        text: 'Every released app depends on Hinkal’s relayers for withdrawals. They can refuse a spend.',
       },
       take: {
         sentiment: 'warning',
@@ -135,7 +135,7 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       },
       stop: {
         sentiment: 'warning',
-        text: `The multisig can remove all relayers after ${v.upgradeDelay}. The SDK supports direct submission.`,
+        text: `The multisig can remove all relayers after ${v.upgradeDelay}. Only the SDK lets you withdraw directly from your own wallet.`,
       },
       take: {
         sentiment: 'bad',

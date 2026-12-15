@@ -99,7 +99,7 @@ export const fluidkeyParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: "Name lookups, new addresses and sends run on Fluidkey's servers. You can withdraw through the recovery app and Eternal Safe.",
+      text: 'Fluidkey’s servers resolve names, generate addresses, find your Safes and submit sends. You can withdraw through the recovery app and Eternal Safe.',
     },
     take: {
       sentiment: 'bad',

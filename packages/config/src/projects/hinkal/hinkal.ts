@@ -252,8 +252,6 @@ export const hinkal: BaseProject = {
     // so tracking would need a trace-based extractor.
     tokens: [],
     anonymitySet: { type: 'too-small' },
-    recovery:
-      "No released app withdraws without Hinkal's relayers and servers. Only the SDK can submit a withdrawal from the user's own wallet.",
     software:
       'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
     attributes: [

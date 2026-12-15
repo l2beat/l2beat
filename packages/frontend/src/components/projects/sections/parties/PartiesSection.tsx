@@ -26,7 +26,6 @@ export interface PartiesSectionProps extends ProjectSectionProps {
   parties: ProjectParties
   referenceApp?: PrivacyReferenceApp
   software?: string
-  recovery?: string
   hasAdvice?: boolean
 }
 
@@ -34,7 +33,6 @@ export function PartiesSection({
   parties,
   referenceApp,
   software,
-  recovery,
   hasAdvice,
   ...sectionProps
 }: PartiesSectionProps) {
@@ -68,14 +66,6 @@ export function PartiesSection({
           <Party key={slice.id} slice={slice} />
         ))}
       </ul>
-      {recovery && (
-        <div className="mt-5 border-divider border-t pt-4">
-          <h3 className="mb-1 font-semibold text-heading-16">
-            If providers disappear
-          </h3>
-          <p className="text-paragraph-15 md:text-paragraph-16">{recovery}</p>
-        </div>
-      )}
     </ProjectSection>
   )
 }

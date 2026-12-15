@@ -83,7 +83,6 @@ export interface PrivacyProjectDetails {
   promise: ProjectPrivacyInfo['promise']
   advice?: ProjectPrivacyInfo['advice']
   software: string
-  recovery?: string
   parties: ProjectParties
   referenceApp?: ProjectPrivacyReferenceApp
   anonymitySetType: PrivacyAnonymitySetType | undefined
@@ -318,7 +317,6 @@ export async function getPrivacyProjectDetails(
     promise: project.privacyInfo.promise,
     advice: project.privacyInfo.advice,
     software: project.privacyInfo.software,
-    recovery: project.privacyInfo.recovery,
     parties: project.parties,
     referenceApp: project.privacyInfo.referenceApp,
     anonymitySetType: getPrivacyAnonymitySetType(project),

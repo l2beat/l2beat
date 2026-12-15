@@ -106,7 +106,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Every entry from Ethereum and exit to it needs Intents Technology.',
+      text: 'Every Ethereum deposit and withdrawal depends on Intents Technology processing it offchain.',
     },
     take: {
       sentiment: 'warning',
@@ -120,7 +120,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Single keys can lock any account in the Verifier or pause all swaps, at once.',
+      text: 'Single keys can immediately lock any Verifier account or pause all swaps. Relaying Zcash headers requires staking 1,000 NEAR and waiting seven days. The Rainbow Bridge multisig can reject applicants.',
     },
     take: {
       sentiment: 'warning',

@@ -297,11 +297,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Sovereignty')
 
-    it('keeps verification and recovery details with the assessment', () => {
+    it('keeps verification details and describes recovery under Stop', () => {
       expect(privacy()).toInclude(
         'We assume you follow the privacy steps with the reference app.',
         'The client can be built locally.',
-        'Withdraw with a local node.',
+        '**Stop** Withdraw with a local node. (sentiment: good)',
       )
     })
 
@@ -398,7 +398,11 @@ const PARTIES = defineParties({
     see: low,
     take: { sentiment: 'bad', text: 'An update can steal notes.' },
   },
-  servers: { see: low, take: low, stop: low },
+  servers: {
+    see: low,
+    take: low,
+    stop: { sentiment: 'good', text: 'Withdraw with a local node.' },
+  },
   keyholders: { see: low, take: low, stop: low },
   codebreaker: {
     see: { sentiment: 'bad', text: 'The archive exposes deposits.' },
@@ -502,7 +506,6 @@ const SECTIONS: ProjectDetailsSection[] = [
       title: 'Sovereignty',
       parties: PARTIES,
       software: 'The client can be built locally.',
-      recovery: 'Withdraw with a local node.',
       hasAdvice: true,
       referenceApp: REFERENCE_APP,
     },
