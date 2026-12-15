@@ -12,7 +12,13 @@ import {
 const STORAGE_KEY = 'pqai.leansphincs.passed'
 const UNLOCK_KEY = 'pqai.leansphincs.unlockedAll'
 
+const PROGRESS_ROOT_ATTR = 'data-ls-progress'
+const PROGRESS_APPLIED_ATTR = 'data-ls-applied'
+const PREPAINT_STYLE_ATTR = 'data-ls-prepaint'
+
 interface ProgressValue {
+  /** True once persisted browser state has been applied to React state. */
+  applied: boolean
   /** Contiguous quizzes passed from level 1, so levels `1` to `passed + 1` are open. */
   passed: number
   /** Whether the reader specifically passed quiz `level`. */
@@ -29,6 +35,7 @@ interface ProgressValue {
 }
 
 const ProgressContext = createContext<ProgressValue>({
+  applied: false,
   passed: 0,
   hasPassed: () => false,
   hasAnyPassed: false,
@@ -91,8 +98,39 @@ function writeUnlockedAll(unlocked: boolean) {
 }
 
 /**
- * The server renders the first level only. After hydration the levels the
- * reader opened before come back, and a link to one of them scrolls to it.
+ * Inline pre-paint script that applies persisted localStorage visibility via a
+ * `<style>` in `<head>` during HTML parsing, before first paint and before
+ * browser scroll restoration. Once React hydrates and marks `data-ls-applied`,
+ * the rules stop matching and plain React state takes over without any layout shift.
+ */
+function getPrePaintProgressScript(levels: number): string {
+  const storageKey = JSON.stringify(STORAGE_KEY)
+  const unlockKey = JSON.stringify(UNLOCK_KEY)
+  const prefix = JSON.stringify(
+    `[${PROGRESS_ROOT_ATTR}]:not([${PROGRESS_APPLIED_ATTR}]) `,
+  )
+  const total = levels + 1
+  return (
+    `try{var raw=localStorage.getItem(${storageKey}),ps={},any=false;` +
+    `if(raw){if(/^\\d+$/.test(raw)){var c=Math.min(Math.max(Number(raw),0),${levels});for(var i=1;i<=c;i++){ps[i]=true;any=true}}` +
+    `else{var a=JSON.parse(raw);if(Array.isArray(a))for(var j=0;j<a.length;j++){var n=a[j];if(typeof n==="number"&&n>=1&&n<=${levels}&&Math.floor(n)===n){ps[n]=true;any=true}}}}` +
+    `var u=localStorage.getItem(${unlockKey})==="1",p=0;while(ps[p+1])p++;` +
+    `var pre=${prefix},css="";` +
+    `if(!any&&!u)css+=pre+"[data-ls-progress-note]{display:none}";` +
+    `for(var l=1;l<=${total};l++){var vis=u||l<=p+2,op=u||l<=p+1;` +
+    `if(!vis)css+=pre+'[data-ls-level="'+l+'"]{display:none}';` +
+    `else if(op)css+=pre+'[data-ls-locked-card="'+l+'"]{display:none}';` +
+    `else css+=pre+'[data-ls-open-body="'+l+'"]{display:none}';}` +
+    `for(var q in ps)css+=pre+'[data-ls-quiz-questions="'+q+'"]{display:none}';` +
+    `var old=document.head.querySelector("style[${PREPAINT_STYLE_ATTR}]");if(old)old.remove();` +
+    `if(css){var s=document.createElement("style");s.setAttribute("${PREPAINT_STYLE_ATTR}","");s.textContent=css;document.head.appendChild(s)}}catch(e){}`
+  )
+}
+
+/**
+ * The server renders every level so browser scroll restoration lands on the
+ * right height once the pre-paint script reveals the reader's unlocked levels.
+ * After hydration, React applies the same localStorage state and takes over.
  */
 export function ProgressProvider({
   levels,
@@ -101,6 +139,7 @@ export function ProgressProvider({
   levels: number
   children: ReactNode
 }) {
+  const [applied, setApplied] = useState(false)
   const [passedLevels, setPassedLevels] = useState<number[]>([])
   const [unlockedAll, setUnlockedAllState] = useState(false)
   const [generation, setGeneration] = useState(0)
@@ -110,12 +149,7 @@ export function ProgressProvider({
     const storedUnlocked = readUnlockedAll()
     setPassedLevels(storedLevels)
     setUnlockedAllState(storedUnlocked)
-    const hash = window.location.hash.slice(1)
-    if ((storedLevels.length > 0 || storedUnlocked) && hash) {
-      requestAnimationFrame(() =>
-        document.getElementById(hash)?.scrollIntoView(),
-      )
-    }
+    setApplied(true)
   }, [levels])
 
   const passedSet = useMemo(() => new Set(passedLevels), [passedLevels])
@@ -156,6 +190,7 @@ export function ProgressProvider({
   return (
     <ProgressContext.Provider
       value={{
+        applied,
         passed,
         hasPassed,
         hasAnyPassed: passedLevels.length > 0,
@@ -166,7 +201,22 @@ export function ProgressProvider({
         generation,
       }}
     >
-      {children}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: getPrePaintProgressScript(levels),
+        }}
+      />
+      <noscript>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              '[data-ls-locked-card],[data-ls-progress-note]{display:none}',
+          }}
+        />
+      </noscript>
+      <div data-ls-progress="" data-ls-applied={applied ? '' : undefined}>
+        {children}
+      </div>
     </ProgressContext.Provider>
   )
 }

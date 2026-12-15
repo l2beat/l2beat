@@ -22,14 +22,21 @@ export function LevelView({
   total: number
   next?: Level
 }) {
-  const { passed, unlockedAll, setUnlockedAll, generation } = useProgress()
-  if (!unlockedAll && number > passed + 2) {
+  const { applied, passed, unlockedAll, setUnlockedAll, generation } =
+    useProgress()
+  if (applied && !unlockedAll && number > passed + 2) {
     return null
   }
   const open = unlockedAll || number <= passed + 1
+  const renderOpenBody = !applied || open
+  const renderLockedCard = number > 1 && (!applied || !open)
 
   return (
-    <section id={level.id} className="mt-12 scroll-mt-4 md:mt-16">
+    <section
+      id={level.id}
+      data-ls-level={number}
+      className="mt-12 scroll-mt-4 md:mt-16"
+    >
       <div className="mb-5 md:mb-6">
         <span
           className={cn(
@@ -49,8 +56,8 @@ export function LevelView({
           <InlineMarkdown>{level.title}</InlineMarkdown>
         </h2>
       </div>
-      {open ? (
-        <div className="flex flex-col gap-5">
+      {renderOpenBody && (
+        <div data-ls-open-body={number} className="flex flex-col gap-5">
           <Blocks blocks={level.blocks} />
           {level.quiz && next && (
             <Quiz
@@ -61,8 +68,12 @@ export function LevelView({
             />
           )}
         </div>
-      ) : (
-        <div className="flex flex-col gap-1 rounded-lg bg-surface-secondary p-4">
+      )}
+      {renderLockedCard && (
+        <div
+          data-ls-locked-card={number}
+          className="flex flex-col gap-1 rounded-lg bg-surface-secondary p-4"
+        >
           <p className="text-paragraph-15 md:text-paragraph-16">
             <InlineMarkdown>{level.summary}</InlineMarkdown>
           </p>

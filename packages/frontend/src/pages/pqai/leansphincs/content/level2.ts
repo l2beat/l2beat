@@ -1,4 +1,4 @@
-import { SPEC_FILE, WOTS_C } from './sources'
+import { FIPS_205, SPEC_FILE, WOTS_C } from './sources'
 import type { Level } from './types'
 
 export const LEVEL_2: Level = {
@@ -25,12 +25,12 @@ export const LEVEL_2: Level = {
     },
     {
       kind: 'prose',
-      text: 'Now one chain signs a 4-bit digit `d` from `0` to `15`. To sign `d = 9`, the signer reveals position `9`, and the verifier hashes it `15 − 9 = 6` more times to check whether it lands on position `15`. leanSPHINCS signs 18-byte (144-bit) values by splitting them into **36 digits** of 4 bits each, using just **36 chains** (648 bytes of chain values plus the 4-byte counter, 652 bytes per one-time signature).',
+      text: 'Now one chain signs a 4-bit digit `d` from `0` to `15`. To sign `d = 9`, the signer reveals position `9`, and the verifier hashes it `15 − 9 = 6` more times to check whether it lands on position `15`. Each one-time key in leanSPHINCS signs an 18-byte internal hash (144 bits), such as a tree root or FORS public key, by splitting it into **36 digits** of 4 bits each across **36 chains**. Revealing one 18-byte hash per chain gives `36 × 18 = 648` bytes of chain values.',
     },
     { kind: 'widget', widget: 'singleChain' },
     {
       kind: 'prose',
-      text: 'There is a subtle trap, though. Once the signer reveals position `9` on a chain, anyone can hash it forward to compute positions `10` through `15`, forging a valid signature for any *larger* digit on that chain. Standard WOTS+ (used in FIPS 205) plugs this hole by appending extra checksum chains whose digits shrink whenever message digits grow. leanSPHINCS uses a more compact trick called **WOTS+C**: it only ever signs 36-digit strings whose digits add up to exactly **340**, called **codewords**.',
+      text: `There is a subtle trap, though. Once the signer reveals position \`9\` on a chain, anyone can hash it forward to compute positions \`10\` through \`15\`, forging a valid signature for any *larger* digit on that chain. Standard WOTS+ (used in [FIPS 205](${FIPS_205.href})) plugs this hole by appending extra checksum chains whose digits shrink whenever message digits grow. leanSPHINCS uses a more compact trick called [**WOTS+C**](${WOTS_C.href}): it only ever signs 36-digit strings whose digits add up to exactly **340**, called **codewords**.`,
     },
     {
       kind: 'prose',
@@ -44,7 +44,7 @@ export const LEVEL_2: Level = {
     { kind: 'heading', text: 'Finding a codeword with a counter' },
     {
       kind: 'prose',
-      text: 'Of course, an arbitrary 18-byte value’s digits almost never happen to sum to 340. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 36 base-16 digits of the first 18 bytes of that hash. Random 4-bit digits average `7.5`, so 36 of them average a sum of **270**, and only about **1 in 1,719** hashes sums to exactly **340**. The signer keeps incrementing `c` until it hits a sum of 340, signs those 36 digits, and includes the winning 4-byte counter `c` in the signature. Across all $2^{32}$ values of a 4-byte counter, roughly 2.5 million hit 340 on average, so running out of counters has probability about $2^{-3{,}605{,}284}$, like picking the same atom in the observable universe 13,500 times in a row.',
+      text: 'Of course, an arbitrary 18-byte value’s digits almost never happen to sum to 340. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 36 base-16 digits of the first 18 bytes of that hash. Random 4-bit digits average `7.5`, so 36 of them average a sum of **270**, and only about **1 in 1,719** hashes sums to exactly **340**. The signer keeps incrementing `c` until it hits a sum of 340, signs those 36 digits, and includes the winning 4-byte counter `c` in the signature, bringing each one-time signature to `648 + 4 = 652` bytes. Across all $2^{32}$ values of a 4-byte counter, roughly 2.5 million hit 340 on average, so running out of counters has probability about $2^{-3{,}605{,}284}$, like picking the same atom in the observable universe 13,500 times in a row.',
     },
     {
       kind: 'prose',

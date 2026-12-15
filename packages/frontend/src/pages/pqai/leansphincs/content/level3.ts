@@ -24,7 +24,7 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'leanSPHINCS puts **$2^{28}$ one-time keys** at the bottom, over 268 million. In a single flat Merkle tree of height 28, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 268 million bottom leaves up front, taking roughly 148 billion Keccak permutations.',
+      text: 'leanSPHINCS puts **$2^{28}$ one-time keys** at the bottom, over 268 million. In a single flat Merkle tree of height 28, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 268 million bottom leaves up front. That takes roughly 148 billion Keccak permutations: hours on a single laptop core, and months on a hardware wallet.',
     },
     {
       kind: 'prose',
@@ -40,23 +40,28 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures (1,304 bytes). In exchange, key generation never touches the 268 million bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 35,326 permutations. That leaves one question: how does a normal user generate a key without building all 262,144 leaves of the height-18 top tree?',
+      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,304 bytes. In exchange, key generation never touches the 268 million bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 35,326 permutations. Still, building all 262,144 leaves of the height-18 top tree up front takes 144.7 million permutations and 9.4 MB of cached tree nodes. That finishes in a few seconds on a laptop, but takes hours on a hardware wallet. That leaves one question: how does a normal user generate a key without paying that cost?',
     },
     {
       kind: 'prose',
-      text: 'The answer is **hypertree pruning** (an idea from Conduition). The verifier always verifies a height-18 top path and never even knows whether the signer built the full top tree. At key generation, the signer chooses one of two profiles:',
+      text: `The answer is [**hypertree pruning**](${HYPERTREE_PRUNING.href}), a technique introduced by cryptographer [Conduition](https://conduition.io). The verifier always verifies a height-18 top path and never even knows whether the signer built the full top tree. At key generation, the signer chooses one of two profiles:`,
     },
     {
       kind: 'prose',
       text: [
-        '- **Standard profile ($b = 10$):** builds only the first $2^{10} = 1{,}024$ leaves of the top tree (565,258 permutations total, keeping 36,990 bytes of tree nodes). The 8 missing sibling subtrees above height 10 are replaced with pseudorandom **surrogate** hashes derived from SHAKE256. When signing, the signer grinds the randomizer `R` about 256 times until the digest lands inside those 1,024 kept top leaves.',
-        '- **Automated profile ($b = 18$):** builds all $2^{18} = 262{,}144$ top leaves up front (144.7 million permutations, 9.4 MB of cached tree nodes) for high-volume keys such as paymasters, needing zero randomizer grinding and supporting nearly 100× more signatures.',
+        '- **Standard profile ($b = 10$):** builds only the first $2^{10} = 1{,}024$ leaves of the top tree. That takes 565,258 permutations and keeps 36,990 bytes of tree nodes, running in tens of milliseconds on a laptop or under a minute on a hardware wallet. Climbing the remaining 8 levels up to `PK.root` still needs 8 sibling hashes, which would normally be the roots of the 8 huge unbuilt subtrees on the right. Because the signer never uses any leaf in those skipped subtrees, it plugs in 8 random-looking stand-in (**surrogate**) hashes derived from its secret seed with SHAKE256, and nobody can invert SHAKE256 to forge a subtree beneath them.',
+        '- **Automated profile ($b = 18$):** builds all $2^{18} = 262{,}144$ top leaves up front, spending 144.7 million permutations and keeping 9.4 MB of cached tree nodes. It is designed for high-volume keys on servers or laptops such as paymasters and supports nearly 100× more signatures.',
       ].join('\n'),
     },
-    { kind: 'heading', text: 'Turning a 28-bit index into three keys' },
+    { kind: 'widget', widget: 'hypertreePruning' },
+    { kind: 'heading', text: 'How a stateless signer picks a leaf' },
     {
       kind: 'prose',
-      text: 'Every bottom leaf has a unique 28-bit address called `idx`. Reading `idx` from left to right splits directly into the three layers: the top 18 bits name the leaf in the top tree, the next 5 bits name the leaf in the middle tree, and the final 5 bits name the leaf in the bottom tree. The bits *above* a layer’s leaf tell you which tree you are in, so the top 18 bits select the middle tree and the top 23 bits select the bottom tree. For a standard-profile signature, grinding forces the top 8 bits of `idx` to be zero.',
+      text: 'Because leanSPHINCS is stateless, the signer does not keep a counter of used leaves. Instead, it hashes the message together with a per-signature randomizer `R` into a pseudorandom 32-byte **digest** and reads 28 bits of that digest as `idx`. For an automated key, all 262,144 top leaves exist, so the first `R` always lands on a valid leaf. For a standard key, only the first 1,024 top leaves exist, a 1-in-256 slice, so the signer increments `R` and re-hashes about 256 times on average until the top 8 bits of `idx` are zero and the digest lands inside the kept subtree. This randomizer search only picks the path `idx`: once the path is chosen, both profiles still run the separate WOTS+C counter `c` search from Level 2 at each of the three layers to hit a digit sum of 340.',
+    },
+    {
+      kind: 'prose',
+      text: 'Reading that 28-bit `idx` from left to right splits directly into the three layers: the top 18 bits name the leaf in the top tree, the next 5 bits name the leaf in the middle tree, and the final 5 bits name the leaf in the bottom tree. The bits *above* a layer’s leaf tell you which tree you are in, so the top 18 bits select the middle tree and the top 23 bits select the bottom tree.',
     },
     { kind: 'widget', widget: 'hypertreeIndex' },
     {
@@ -65,16 +70,16 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'Every message whose index begins with the same 18 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the public key of the few-time signature sitting directly beneath it (covered in Level 4).',
+      text: 'Every message whose index begins with the same 18 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the fixed public key of the **FORS** instance sitting beneath it. Unlike a one-time key, a FORS instance is built to sign a *few* distinct messages safely, which we unpack in Level 4.',
     },
     {
       kind: 'prose',
       text: 'Those roots never change, and the counter search is deterministic, always picking the smallest valid counter. So no matter how many messages pass through the same upper key, it produces the exact same signature and reveals the exact same chain positions every single time.',
     },
-    { kind: 'heading', text: 'How a stateless signer picks a leaf' },
+    { kind: 'heading', text: 'Why bottom leaves still collide' },
     {
       kind: 'prose',
-      text: 'Because leanSPHINCS keeps no list of previously used leaves, it lets the message and randomizer pick the leaf. The signer hashes them into a pseudorandom 32-byte **digest** and reads 28 bits as `idx`. Even under the standard profile’s 340,000-signature cap (spread across $2^{20} = 1{,}048{,}576$ reachable bottom leaves), the birthday paradox guarantees many bottom leaves will get picked multiple times. A one-time WOTS+C key cannot survive signing two different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS**, the subject of Level 4.',
+      text: 'Because `idx` is chosen pseudorandomly from the digest rather than sequentially, two signatures can still land on the exact same bottom leaf. Even under the standard profile’s 340,000-signature cap across $2^{20} = 1{,}048{,}576$ reachable bottom leaves, the birthday paradox guarantees many bottom leaves will get picked multiple times. A one-time WOTS+C key cannot survive signing two different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS**, the subject of Level 4.',
     },
     {
       kind: 'sources',

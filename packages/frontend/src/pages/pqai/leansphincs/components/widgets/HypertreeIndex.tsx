@@ -1,17 +1,33 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { cn } from '~/utils/cn'
 import { InlineMarkdown } from '../../../components/DataTable'
 import { formatCount } from '../../../format'
+import { concatBytes } from '../../crypto/bytes'
 import {
+  AUTOMATED_KEPT_HEIGHT,
   HEIGHT,
   LOWER_HEIGHT,
+  N,
+  PROFILE_KEPT_HEIGHT,
+  type Profile,
   STANDARD_KEPT_HEIGHT,
   TOP_HEIGHT,
 } from '../../crypto/constants'
+import { digestIndex, hMsg, initialRandomizer } from '../../crypto/digest'
+import { keccak256, shake256 } from '../../crypto/keccak'
+import { expandKey } from '../../crypto/keyGen'
 import { type Layer, otsKeyOfIndex } from '../../crypto/types'
 import { pow2 } from '../../format'
-import { useInspected } from '../Inspected'
-import { Label, Pill, WidgetFrame } from './ui'
+import { KAT } from '../../kat'
+import { Field, Hex, Label, Pill, WidgetFrame } from './ui'
+
+const PRESETS = [
+  'Send 1 ETH to Alice',
+  'Swap 500 USDC for ETH',
+  'Approve Uniswap router',
+  'Vote yes on proposal #42',
+  'Bridge 2 ETH to Arbitrum',
+]
 
 const LAYERS: {
   layer: Layer
@@ -49,6 +65,87 @@ const TREE_BRACKETS: { layer: Layer; name: string; bits: number }[] = [
   { layer: 'bottom', name: 'Bottom', bits: TOP_HEIGHT + LOWER_HEIGHT },
 ]
 
+/** Pre-expanded demo key material derived from the Spec.lean seed for each profile. */
+const DEMO_KEYS: Record<
+  Profile,
+  { pkSeed: Uint8Array; skPrf: Uint8Array; pkRoot: Uint8Array }
+> = (() => {
+  const std = expandKey(shake256, KAT.seed, STANDARD_KEPT_HEIGHT)
+  const auto = expandKey(shake256, KAT.seed, AUTOMATED_KEPT_HEIGHT)
+  return {
+    standard: {
+      pkSeed: std.pkSeed,
+      skPrf: std.skPrf,
+      pkRoot: KAT.publicKey.subarray(N, 2 * N),
+    },
+    automated: {
+      pkSeed: auto.pkSeed,
+      skPrf: auto.skPrf,
+      // Demo root for automated digest hashing (avoids building 2^18 leaves on load).
+      pkRoot: keccak256(auto.pkSeed).subarray(0, N),
+    },
+  }
+})()
+
+/** Increment an 18-byte big-endian unsigned integer by 1 modulo 2^144. */
+function incrementBe(bytes: Uint8Array): Uint8Array {
+  const out = bytes.slice()
+  for (let i = out.length - 1; i >= 0; i--) {
+    const next = ((out[i] ?? 0) + 1) & 0xff
+    out[i] = next
+    if (next !== 0) break
+  }
+  return out
+}
+
+/** EIP-8141 pads a 32-byte message hash with 4 trailing zero bytes to 36 bytes. */
+function messageOf(text: string): Uint8Array {
+  return concatBytes(
+    keccak256(new TextEncoder().encode(text)),
+    new Uint8Array(4),
+  )
+}
+
+interface GrindResult {
+  r0: Uint8Array
+  r0Top8: string
+  r0TopLeaf: number
+  winningR: Uint8Array
+  trials: number
+  idx: number
+}
+
+function runRandomizerSearch(text: string, profile: Profile): GrindResult {
+  const key = DEMO_KEYS[profile]
+  const msg = messageOf(text)
+  const r0 = initialRandomizer(keccak256, key.skPrf, key.pkSeed, msg)
+  const d0 = hMsg(keccak256, r0, key.pkSeed, key.pkRoot, msg)
+  const idx0 = digestIndex(d0)
+  const r0Top8 = idx0.toString(2).padStart(HEIGHT, '0').slice(0, 8)
+  const r0TopLeaf = otsKeyOfIndex('top', idx0).leaf
+
+  if (profile === 'automated') {
+    return { r0, r0Top8, r0TopLeaf, winningR: r0, trials: 1, idx: idx0 }
+  }
+
+  const keptLeaves = 2 ** PROFILE_KEPT_HEIGHT.standard
+  if (r0TopLeaf < keptLeaves) {
+    return { r0, r0Top8, r0TopLeaf, winningR: r0, trials: 1, idx: idx0 }
+  }
+
+  let r = r0
+  for (let attempt = 1; attempt < 8192; attempt++) {
+    r = incrementBe(r)
+    const d = hMsg(keccak256, r, key.pkSeed, key.pkRoot, msg)
+    const idx = digestIndex(d)
+    if (otsKeyOfIndex('top', idx).leaf < keptLeaves) {
+      return { r0, r0Top8, r0TopLeaf, winningR: r, trials: attempt + 1, idx }
+    }
+  }
+
+  return { r0, r0Top8, r0TopLeaf, winningR: r0, trials: 1, idx: idx0 }
+}
+
 /** The grid column of bit `i`: one spacer column after the top and the middle leaf. */
 function column(i: number) {
   return (
@@ -56,61 +153,118 @@ function column(i: number) {
   )
 }
 
-/** A 28-bit index split into the one-time keys that sign on its way up. */
+/** Live randomizer `R` grinding on real Keccak-256 and the resulting 28-bit index split. */
 export function HypertreeIndex() {
-  const { trace, inspected } = useInspected()
-  const signatureIdx = trace.fields?.idx ?? 0
-  const [random, setRandom] = useState<number>()
-  const idx = random ?? signatureIdx
-  const bits = idx.toString(2).padStart(HEIGHT, '0').split('')
-  const topLeaf = otsKeyOfIndex('top', idx).leaf
-  const inStandardSlice = topLeaf < 2 ** STANDARD_KEPT_HEIGHT
+  const [text, setText] = useState(PRESETS[0] ?? 'Send 1 ETH to Alice')
+  const [profile, setProfile] = useState<Profile>('standard')
+
+  const result = useMemo(
+    () => runRandomizerSearch(text, profile),
+    [text, profile],
+  )
+
+  const bits = result.idx.toString(2).padStart(HEIGHT, '0').split('')
+  const topLeaf = otsKeyOfIndex('top', result.idx).leaf
+  const isStandard = profile === 'standard'
+
+  function tryAnother() {
+    const current = PRESETS.indexOf(text)
+    const next = PRESETS[(current + 1) % PRESETS.length] ?? PRESETS[0]
+    if (next) setText(next)
+  }
 
   return (
     <WidgetFrame
-      title="From a 28-bit index to three one-time keys"
-      hint="The 28-bit index picks one leaf on every layer (18 + 5 + 5 bits). Standard keys grind R until the first 8 bits are zero, keeping the top leaf below 1,024."
+      title="Live randomizer R search and 28-bit index split"
+      hint="Type any message to watch real Keccak-256 derive starting R0 from the signer’s secret key, grind R until the first 8 bits hit 00000000 (standard profile), and split the resulting 28-bit idx across all three layers."
     >
-      <div className="flex flex-wrap gap-2">
-        <Pill
-          selected={random === undefined}
-          onClick={() => setRandom(undefined)}
-        >
-          {inspected.text
-            ? 'Your signature’s index'
-            : 'A real signature’s index'}
-        </Pill>
-        <Pill
-          selected={random !== undefined}
-          onClick={() => setRandom(Math.floor(Math.random() * 2 ** HEIGHT))}
-        >
-          Random full index
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <label className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="font-semibold text-label-value-12 uppercase">
+            Message
+          </span>
+          <input
+            type="text"
+            value={text}
+            maxLength={80}
+            onChange={(e) => setText(e.target.value)}
+            className="h-9 rounded-md border border-divider bg-surface-primary px-2.5 text-label-value-15 focus-visible:border-brand focus-visible:outline-none"
+          />
+        </label>
+        <Pill onClick={tryAnother} className="h-9 shrink-0 px-3">
+          Try another message
         </Pill>
       </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        <Pill
+          selected={profile === 'standard'}
+          onClick={() => setProfile('standard')}
+        >
+          Standard (b = {STANDARD_KEPT_HEIGHT})
+        </Pill>
+        <Pill
+          selected={profile === 'automated'}
+          onClick={() => setProfile('automated')}
+        >
+          Automated (b = {AUTOMATED_KEPT_HEIGHT})
+        </Pill>
+      </div>
+
+      <div className="flex flex-col gap-2.5 rounded-md bg-surface-primary p-3">
+        <Field
+          label="Starting R0"
+          detail={
+            isStandard
+              ? result.trials === 1
+                ? `top leaf ${formatCount(result.r0TopLeaf)} < 1,024`
+                : `top leaf ${formatCount(result.r0TopLeaf)} ≥ 1,024`
+              : `top leaf ${formatCount(result.r0TopLeaf)} of 262,144`
+          }
+        >
+          <Hex bytes={result.r0} />
+        </Field>
+        <Field
+          label={isStandard ? 'Winning R' : 'Used R (= R0)'}
+          detail={
+            isStandard
+              ? `${formatCount(result.trials)} ${result.trials === 1 ? 'try' : 'tries'} (R0 + ${formatCount(result.trials - 1)})`
+              : '1 try (0 retries)'
+          }
+        >
+          <Hex bytes={result.winningR} />
+        </Field>
+      </div>
+
       <div className="overflow-x-auto">
         <p className="text-label-value-14">
-          <span className="font-semibold">idx = {formatCount(idx)}</span> of{' '}
-          <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>
-          {inStandardSlice
-            ? ' (inside the standard profile’s kept slice)'
-            : ' (outside standard’s kept slice, reachable by automated keys)'}
+          <span className="font-semibold">idx = {formatCount(result.idx)}</span>{' '}
+          of <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>
+          {isStandard
+            ? ` (top leaf ${formatCount(topLeaf)} < 1,024, first 8 bits forced to 00000000)`
+            : ` (top leaf ${formatCount(topLeaf)} of 262,144)`}
           :
         </p>
         <div className="mt-2 grid grid-cols-[repeat(18,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))] gap-x-px gap-y-1 sm:grid-cols-[repeat(18,16px)_8px_repeat(5,16px)_8px_repeat(5,16px)]">
           {LAYERS.map((l, g) => {
             const start = g === 0 ? 0 : TOP_HEIGHT + (g - 1) * LOWER_HEIGHT
-            return bits.slice(start, start + l.height).map((bit, i) => (
-              <span
-                key={`${l.layer}-${i}`}
-                style={{ gridColumn: column(start + i), gridRow: 1 }}
-                className={cn(
-                  'flex h-6 items-center justify-center rounded-[2px] font-mono text-[11px] sm:text-xs',
-                  l.tint,
-                )}
-              >
-                {bit}
-              </span>
-            ))
+            return bits.slice(start, start + l.height).map((bit, i) => {
+              const forcedZero = isStandard && g === 0 && i < 8
+              return (
+                <span
+                  key={`${l.layer}-${i}`}
+                  style={{ gridColumn: column(start + i), gridRow: 1 }}
+                  className={cn(
+                    'flex h-6 items-center justify-center rounded-[2px] font-mono text-[11px] sm:text-xs',
+                    forcedZero
+                      ? 'border border-brand/50 bg-brand/15 font-semibold text-brand'
+                      : l.tint,
+                  )}
+                >
+                  {bit}
+                </span>
+              )
+            })
           })}
           {LAYERS.map((l, g) => {
             const start = g === 0 ? 0 : TOP_HEIGHT + (g - 1) * LOWER_HEIGHT
@@ -138,19 +292,20 @@ export function HypertreeIndex() {
             >
               <Label
                 label={`${b.name} tree`}
-                detail={formatCount(otsKeyOfIndex(b.layer, idx).tree)}
+                detail={formatCount(otsKeyOfIndex(b.layer, result.idx).tree)}
               />
             </span>
           ))}
         </div>
       </div>
+
       <ul className="flex flex-col gap-3">
         {LAYERS.map((l, g) => {
-          const key = otsKeyOfIndex(l.layer, idx)
+          const key = otsKeyOfIndex(l.layer, result.idx)
           const below = LAYERS[g + 1]
           const signs = below
-            ? `the root of ${below.name.toLowerCase()} tree ${formatCount(otsKeyOfIndex(below.layer, idx).tree)}`
-            : `the public key of the few-time signature below it, number ${formatCount(idx)}`
+            ? `the root of ${below.name.toLowerCase()} tree ${formatCount(otsKeyOfIndex(below.layer, result.idx).tree)}`
+            : `the public key of FORS instance ${formatCount(result.idx)}`
           return (
             <li key={l.layer} className="flex flex-col gap-1">
               <p className="text-paragraph-14">

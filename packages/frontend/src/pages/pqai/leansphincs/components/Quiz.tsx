@@ -21,7 +21,7 @@ export function Quiz({
   questions: Question[]
   next: Level
 }) {
-  const { hasPassed, unlockedAll, pass } = useProgress()
+  const { applied, hasPassed, unlockedAll, pass } = useProgress()
   const [tried, setTried] = useState<number[][]>(() => questions.map(() => []))
   const [answeredHere, setAnsweredHere] = useState(false)
   const [showAnswers, setShowAnswers] = useState(false)
@@ -73,8 +73,8 @@ export function Quiz({
           </span>
         )}
       </div>
-      {(!passedBefore || showAnswers) && (
-        <ol className="flex flex-col gap-6">
+      {(!applied || !passedBefore || showAnswers) && (
+        <ol data-ls-quiz-questions={number} className="flex flex-col gap-6">
           {questions.map((question, q) => (
             <QuestionView
               key={question.prompt}

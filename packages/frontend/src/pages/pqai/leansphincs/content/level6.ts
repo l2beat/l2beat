@@ -31,7 +31,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: '`th(P, ADRS, x) = Keccak-256(P | ADRS | x)[0..17]` (where `|` denotes byte concatenation, keeping the first 18 bytes).',
+      text: '`th(P, ADRS, x) = Keccak-256(P | ADRS | x)[0..17]`, where `|` denotes byte concatenation and `[0..17]` keeps the first 18 bytes.',
     },
     {
       kind: 'prose',
@@ -40,7 +40,7 @@ export const LEVEL_6: Level = {
     { kind: 'heading', text: '22-byte compressed addresses (ADRSc)' },
     {
       kind: 'prose',
-      text: 'Instead of FIPS 205’s 32-byte address, leanSPHINCS adopts FIPS 205’s **22-byte compressed address** (`ADRSc`, Section 11.2) and extends the 7 standard types (`0` through `6`) with three scheme-specific types (`7`, `8`, and `9`):',
+      text: `Instead of [FIPS 205](${FIPS_205.href})’s 32-byte address, leanSPHINCS adopts FIPS 205’s **22-byte compressed address** (\`ADRSc\`, Section 11.2) and extends the 7 standard types (\`0\` through \`6\`) with three scheme-specific types (\`7\`, \`8\`, and \`9\`):`,
     },
     {
       kind: 'prose',
@@ -158,7 +158,7 @@ export const LEVEL_6: Level = {
     {
       kind: 'prose',
       text: [
-        '- **Key expansion (`KEYS`):** one SHAKE256 call over `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | S` (72 bytes in, 50 bytes out) yields the 18-byte public salt **`P`** and the 32-byte **`SK.prf`**. Because `b` sits in `P`’s slot, the standard and automated profiles produce completely separate keys from the same seed.',
+        '- **Key expansion (`KEYS`):** one SHAKE256 call over `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | S` (72 bytes in, 50 bytes out) yields the 18-byte public salt **`P`** and the 32-byte secret PRF (pseudorandom function) key **`SK.prf`**, used only to derive each message’s starting randomizer `R0`. Because `b` sits in `P`’s slot, the standard and automated profiles produce completely separate keys from the same seed.',
         '- **Secrets (`secrets(P, S, count, ADRS)`):** `SHAKE256(P | ADRS | S, 18 × count)` (72 bytes in) sliced into 18-byte chunks generates all 36 WOTS+C chain starts (`WOTS_PRF`), all 1,024 leaf secrets of a FORS tree (`FORS_PRF`), or the `18 − b` top-tree surrogates (`SURROGATE`).',
       ].join('\n'),
     },
@@ -186,12 +186,12 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15` (always **200 steps total** per layer since $36 \\times 15 - 340 = 200$) and hashes all 36 chain ends (688 bytes, 6 permutations) under `WOTS_PK` to recover the leaf.',
+      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15`, always taking **200 steps total** per layer since $36 \\times 15 - 340 = 200$, and hashes all 36 chain ends (688 bytes, 6 permutations) under `WOTS_PK` to recover the leaf.',
     },
     { kind: 'heading', text: 'Every input and the exact 829 permutations' },
     {
       kind: 'prose',
-      text: 'Keccak-256 absorbs 136 bytes per `Keccak-f[1600]` permutation and appends at least one byte of padding, so an input of `k` bytes costs `⌊k / 136⌋ + 1` permutations (and SHAKE256 adds one permutation per extra 136-byte output block past the first). Because every input has a fixed length, verification cost is completely constant:',
+      text: 'Keccak-256 absorbs 136 bytes per `Keccak-f[1600]` permutation and appends at least one byte of padding, so an input of `k` bytes costs `⌊k / 136⌋ + 1` permutations. SHAKE256 adds one permutation per extra 136-byte output block past the first. Because every input has a fixed length, verification cost is completely constant:',
     },
     {
       kind: 'table',
@@ -288,7 +288,7 @@ export const LEVEL_6: Level = {
     { kind: 'widget', widget: 'permutations' },
     {
       kind: 'prose',
-      text: 'Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 `Keccak-f[1600]` permutations** inside leanSPHINCS itself (invalid signatures whose digits fail to sum to 340 abort earlier, while corrupting the top layer’s chain values or Merkle path runs all 829 permutations before failing at `PK.root`). EIP-8141’s `LEANSPHINCS_VERIFIER` adds 1 permutation to hash the 36-byte public key (`keccak256(pk)`), totaling **830 permutations**. Pricing each permutation at 25.5 gas (matching the `KECCAK256` opcode’s rate of 6 gas per 32-byte word) gives `830 × 25.5 = 21,165`, which EIP-8141 rounds up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier (`LeanSphincs.sol`) without a precompile costs at most **82,952 warm gas** across any input (+2,500 cold).',
+      text: `Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 \`Keccak-f[1600]\` permutations** inside leanSPHINCS itself. Invalid signatures whose digits fail to sum to 340 abort earlier, while corrupting the top layer’s chain values or Merkle path runs all 829 permutations before failing at \`PK.root\`. EIP-8141’s \`LEANSPHINCS_VERIFIER\` adds 1 permutation to hash the 36-byte public key (\`keccak256(pk)\`), totaling **830 permutations**. Pricing each permutation at 25.5 gas to match the \`KECCAK256\` opcode’s rate of 6 gas per 32-byte word gives \`830 × 25.5 = 21,165\`, which EIP-8141 rounds up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier [\`LeanSphincs.sol\`](${EVM_VERIFIER.href}) without a precompile costs at most **82,952 warm gas** across any input, plus 2,500 cold.`,
     },
     { kind: 'heading', text: 'Where leanSPHINCS departs from FIPS 205' },
     {

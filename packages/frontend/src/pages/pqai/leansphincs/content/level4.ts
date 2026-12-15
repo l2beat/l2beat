@@ -32,12 +32,17 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: 'One FORS instance consists of **16 independent Merkle trees**, each with **1,024 leaves** (height 10), where every leaf is the hash of an 18-byte secret value (16,384 secrets in all). When signing a message, its digest supplies 16 numbers of 10 bits each, picking one leaf inside each of the 16 trees. The signer reveals those 16 secrets alongside each leaf’s 10 Merkle siblings, together called an **opening**.',
+      text: 'How can a hash-based key survive signing more than once when Level 2’s one-time keys break immediately? The trick is **dilution**. A Lamport or WOTS+C key holds only a small number of secrets, so two signatures expose enough pieces for a forger to mix and match right away. A few-time key instead generates a **huge pool of secrets** (16,384 in leanSPHINCS) and reveals only a tiny random subset on each signature (16 secrets, less than 0.1% of the pool). Signing two, four, or even eight distinct messages still leaves almost the entire pool hidden, so security erodes gradually rather than snapping on the second signature.',
+    },
+    {
+      kind: 'prose',
+      text: 'To commit to all 16,384 secrets in a single 18-byte public key, one FORS instance organizes them into **16 independent Merkle trees**, each with **1,024 leaves** (height 10), where every leaf is the hash of an 18-byte secret value. Unlike the 18-byte hashes stored inside the signature, such as Merkle nodes and chain values, the message digest is a full 32-byte (256-bit) Keccak-256 output. Its first 160 bits supply 16 numbers of 10 bits each, picking one leaf inside each of the 16 trees, while 28 of the next bits supply `idx`, the 28-bit hypertree address that picks *which* of the $2^{28}$ FORS instances signs this message. The signer reveals those 16 secrets alongside each leaf’s 10 Merkle siblings, together called an **opening**.',
     },
     {
       kind: 'prose',
       text: 'To verify, the verifier hashes each revealed secret into its leaf, climbs all 16 Merkle trees to their roots, and hashes those 16 roots together into a single 18-byte **FORS public key**. That FORS public key is the fixed value signed by the bottom one-time key from Level 3.',
     },
+    { kind: 'widget', widget: 'forsAnatomy' },
     { kind: 'heading', text: 'The cover attack' },
     {
       kind: 'prose',
@@ -63,7 +68,7 @@ export const LEVEL_4: Level = {
     { kind: 'heading', text: 'Why the randomizer R lets a forger grind' },
     {
       kind: 'prose',
-      text: 'To compute the message digest, the signer hashes the message, parameter frame, and public key together with an 18-byte **randomizer** `R`, and includes `R` inside the signature. Because the verifier has no way to check how `R` was generated, a forger is free to try as many `(R, message)` pairs as they have compute to burn. Each attempt costs just **one** Keccak-256 call (132 bytes, 1 permutation) and lands on a random FORS instance out of all $2^{28}$ with 16 random leaf picks.',
+      text: 'To compute the message digest, the signer hashes the message, a fixed parameter tag (explained in Level 6), and the public key together with an 18-byte **randomizer** `R`, and includes `R` inside the signature. Because the verifier has no way to check how `R` was generated, a forger is free to try as many `(R, message)` pairs as they have compute to burn. Each attempt costs just **one** Keccak-256 call (132 bytes, 1 permutation) and lands on a random FORS instance out of all $2^{28}$ with 16 random leaf picks.',
     },
     {
       kind: 'prose',
@@ -72,7 +77,7 @@ export const LEVEL_4: Level = {
     { kind: 'heading', text: 'Security bits and the two signature ceilings' },
     {
       kind: 'prose',
-      text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. At their proved limits in Lean 4, cover-attack security stands at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** for a standard key (${formatCount(PROVED_LIMITS.standard)} signatures) and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** for an automated key (${formatCount(PROVED_LIMITS.automated)} signatures). Combined with every other attack path in the random-permutation model, both profiles prove **143 bits** of single-user strong unforgeability.`,
+      text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. At their [proved limits in Lean 4](${STATEMENTS_SECURITY.href}), cover-attack security stands at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** for a standard key (${formatCount(PROVED_LIMITS.standard)} signatures) and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** for an automated key (${formatCount(PROVED_LIMITS.automated)} signatures). Combined with every other attack path in the random-permutation model, both profiles prove **143 bits** of single-user strong unforgeability.`,
     },
     { kind: 'widget', widget: 'lifetime' },
     {
@@ -95,12 +100,12 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: 'For an individual user signing 10 transactions a day, a standard key lasts over 93 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once (a few minutes of CPU work) for 32.6 million signatures and rotate before reaching the cap.',
+      text: 'For an individual user signing 10 transactions a day, a standard key lasts over 93 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once in a few seconds on a modern server for 32.6 million signatures and rotate before reaching the cap.',
     },
     { kind: 'heading', text: 'Why 16 trees of height 10' },
     {
       kind: 'prose',
-      text: `Every FORS tree adds 198 bytes to the signature (one 18-byte secret plus ten 18-byte siblings) and 11 permutations to verification. Sixteen is the fewest height-10 trees that keep both profiles above 143 bits: dropping to 15 trees would cut the automated cover-attack lifetime from ${formatLarge(coverLifetime('automated', 16))} down to ${formatLarge(coverLifetime('automated', 15))} signatures, and standard from ${formatLarge(coverLifetime('standard', 16))} down to ${formatLarge(coverLifetime('standard', 15))}.`,
+      text: `Every FORS tree adds 198 bytes to the signature, from one 18-byte secret plus ten 18-byte siblings, and 11 permutations to verification. Sixteen is the fewest height-10 trees that keep both profiles above 143 bits: dropping to 15 trees would cut the automated cover-attack lifetime from ${formatLarge(coverLifetime('automated', 16))} down to ${formatLarge(coverLifetime('automated', 15))} signatures, and standard from ${formatLarge(coverLifetime('standard', 16))} down to ${formatLarge(coverLifetime('standard', 15))}.`,
     },
     {
       kind: 'sources',
@@ -159,7 +164,7 @@ export const LEVEL_4: Level = {
         {
           text: 'Its signatures keep verifying normally, while its security steadily degrades',
           correct: true,
-          why: 'Nothing stops signing onchain, and past the proved cap the Lean unforgeability bound no longer applies as revealed FORS leaves accumulate (even though seed-recovery resistance still holds).',
+          why: 'Nothing stops signing onchain, and past the proved cap the Lean unforgeability bound no longer applies as revealed FORS leaves accumulate, even though seed-recovery resistance still holds.',
         },
         {
           text: 'Ethereum rejects signatures past the cap automatically',

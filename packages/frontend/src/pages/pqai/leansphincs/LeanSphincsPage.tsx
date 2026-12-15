@@ -1,4 +1,3 @@
-import { CustomLink } from '~/components/link/CustomLink'
 import { MainPageHeader } from '~/components/MainPageHeader'
 import { Markdown } from '~/components/markdown/Markdown'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
@@ -8,7 +7,7 @@ import { DepthMap } from './components/DepthMap'
 import { InspectedProvider } from './components/Inspected'
 import { LevelView } from './components/LevelView'
 import { ProgressProvider } from './components/Progress'
-import { HOW_IT_WORKS, INTRO, LEVELS, SPEC_LINK } from './content'
+import { HOW_IT_WORKS, INTRO, LEVELS } from './content'
 
 export function LeanSphincsPage(props: AppLayoutProps) {
   return (
@@ -58,9 +57,6 @@ function Hero() {
         </Markdown>
         <p className="mt-4 text-pretty text-paragraph-16 md:text-paragraph-18">
           {HOW_IT_WORKS}
-        </p>
-        <p className="mt-4 text-paragraph-14 text-secondary">
-          <CustomLink href={SPEC_LINK.href}>{SPEC_LINK.label}</CustomLink>
         </p>
       </div>
       <DepthMap levels={LEVELS} />

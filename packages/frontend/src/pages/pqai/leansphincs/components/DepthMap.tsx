@@ -8,6 +8,7 @@ import { useProgress } from './Progress'
 /** The levels from the surface down, with the reader's progress through them. */
 export function DepthMap({ levels }: { levels: Level[] }) {
   const {
+    applied,
     passed,
     hasPassed,
     hasAnyPassed,
@@ -81,8 +82,11 @@ export function DepthMap({ levels }: { levels: Level[] }) {
           )
         })}
       </ol>
-      {(hasAnyPassed || unlockedAll) && (
-        <p className="mt-3 text-paragraph-13 text-secondary">
+      {(!applied || hasAnyPassed || unlockedAll) && (
+        <p
+          data-ls-progress-note=""
+          className="mt-3 text-paragraph-13 text-secondary"
+        >
           Your progress is kept in this browser.{' '}
           <button
             type="button"

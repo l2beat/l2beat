@@ -11,6 +11,7 @@ import {
   FORS_TREES,
   FRAMED_LEN,
   HASH_LEN,
+  HEIGHT,
   LOWER_HEIGHT,
   N,
   PREFIX_LEN,
@@ -77,6 +78,13 @@ export const KEYGEN_PERMUTATIONS = keygenPermutations('standard')
 
 /** Automated-profile key generation permutations: 144,703,488. */
 export const AUTOMATED_KEYGEN_PERMUTATIONS = keygenPermutations('automated')
+
+/** Hypothetical single flat height-28 Merkle tree keygen permutations: ~148.2 billion. */
+export const FLAT_TREE_KEYGEN_PERMUTATIONS =
+  KEYS_DERIVE + treePermutations(HEIGHT)
+
+/** Permutations to build the 1 middle and 1 bottom height-5 tree on demand at signing: 35,326. */
+export const LOWER_TREES_SIGN_PERMUTATIONS = 2 * treePermutations(LOWER_HEIGHT)
 
 /** Bytes of kept top-tree nodes and surrogates cached in `SecretKey`: 36,990 B (standard). */
 export function secretKeyStateBytes(profile: Profile = 'standard'): number {

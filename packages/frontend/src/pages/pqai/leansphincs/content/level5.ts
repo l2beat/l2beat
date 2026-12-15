@@ -13,7 +13,7 @@ export const LEVEL_5: Level = {
     { kind: 'heading', text: 'Inside all 5,646 bytes' },
     {
       kind: 'prose',
-      text: 'Now we can put all the pieces together on real data. Below is the standard-profile known-answer test vector from `formal/Tests/Spec.lean` in `ethereum/lean-sphincs` (verified automatically against our TypeScript port on every build). Its 32-byte secret seed runs `0x80` through `0x9f` and its 36-byte message runs `0xa0` through `0xc3`. Everything you inspect below is decoded and verified live in your browser.',
+      text: `Now we can put all the pieces together on real data. Below is the standard-profile known-answer test vector from [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) in [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), verified automatically against our TypeScript port on every build. Its 32-byte secret seed runs \`0x80\` through \`0x9f\` and its 36-byte message runs \`0xa0\` through \`0xc3\`. Everything you inspect below is decoded and verified live in your browser.`,
     },
     { kind: 'widget', widget: 'signatureMap' },
     { kind: 'heading', text: 'Verification, step by step' },
@@ -24,12 +24,12 @@ export const LEVEL_5: Level = {
     { kind: 'widget', widget: 'verifier' },
     {
       kind: 'prose',
-      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at the next layer’s codeword check rather than at the final `PK.root` comparison. Why? Because each layer’s 4-byte counter was mined specifically for the exact 18-byte hash produced by the layer below it. Altering a single bit lower down feeds a completely different 18-byte value into the next layer, whose 36 digits have only a 1-in-1,719 chance of still summing to 340 under the original counter. Corruptions inside the top layer’s own chain values or Merkle path always make it all the way to the final `PK.root` check, while earlier corruptions almost always trip the next layer’s codeword check (and tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check).',
+      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at the next layer’s codeword check rather than at the final `PK.root` comparison. Why? Because each layer’s 4-byte counter was mined specifically for the exact 18-byte hash produced by the layer below it. Altering a single bit lower down feeds a completely different 18-byte value into the next layer, whose 36 digits have only a 1-in-1,719 chance of still summing to 340 under the original counter. Corruptions inside the top layer’s own chain values or Merkle path always make it all the way to the final `PK.root` check, while earlier corruptions almost always trip the next layer’s codeword check. Tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check.',
     },
     { kind: 'heading', text: 'Signing in your browser' },
     {
       kind: 'prose',
-      text: `Signing is roughly a hundred times more work than verifying once a key is prepared. Key generation runs once per standard key: it builds the 1,024 kept top leaves and 8 surrogates (${formatCount(KEYGEN_PERMUTATIONS)} permutations, keeping 36,990 bytes of tree nodes). Each signature then grinds \`R\` into those 1,024 leaves (${KAT_RANDOMIZER_TRIALS} tries for the test vector above), builds one 16-tree FORS instance plus two 32-leaf lower trees, and runs three WOTS+C counter searches. For the test vector above, signing took ${formatCount(KAT_SIGN_PERMUTATIONS)} Keccak permutations, compared to 829 to verify.`,
+      text: `Signing is roughly a hundred times more work than verifying once a key is prepared. Key generation runs once per standard key: it builds the 1,024 kept top leaves and 8 surrogates in ${formatCount(KEYGEN_PERMUTATIONS)} permutations and keeps 36,990 bytes of tree nodes. Each signature then grinds \`R\` into those 1,024 leaves, taking ${KAT_RANDOMIZER_TRIALS} tries for the test vector above, builds one 16-tree FORS instance plus two 32-leaf lower trees, and runs three WOTS+C counter searches. For the test vector above, signing took ${formatCount(KAT_SIGN_PERMUTATIONS)} Keccak permutations, compared to 829 to verify.`,
     },
     { kind: 'widget', widget: 'signer' },
     {
@@ -57,7 +57,7 @@ export const LEVEL_5: Level = {
         },
         {
           text: 'At the final comparison with PK.root',
-          why: 'Corruptions inside the top layer’s own chain values or Merkle path always reach the final root comparison, whereas earlier corruptions almost always trip the next layer’s codeword check (only passing it by chance about once in 1,719 times).',
+          why: 'Corruptions inside the top layer’s own chain values or Merkle path always reach the final root comparison, whereas earlier corruptions almost always trip the next layer’s codeword check, passing it by chance only about once in 1,719 times.',
         },
       ],
     },
@@ -87,7 +87,7 @@ export const LEVEL_5: Level = {
         {
           text: 'You get the exact same 5,646 bytes both times',
           correct: true,
-          why: 'The initial randomizer R0 is derived deterministically from SK.prf and the framed message, grinding always stops at the first R that lands in the kept slice, and every counter search picks the smallest valid counter.',
+          why: 'The initial randomizer R0 is derived deterministically from the secret seed and the framed message, grinding always stops at the first R that lands in the kept subtree, and every counter search picks the smallest valid counter.',
         },
         {
           text: 'You get two different valid signatures',

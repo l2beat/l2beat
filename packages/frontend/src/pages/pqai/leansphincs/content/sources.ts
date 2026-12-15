@@ -88,9 +88,3 @@ export const HYPERTREE_PRUNING: Source = {
   label: 'Hypertree pruning (Conduition)',
   href: 'https://github.com/conduition/hypertree-pruning-paper',
 }
-
-/** The frozen specification repository at the commit EIP-8141 pins. */
-export const SPEC_LINK: Source = {
-  label: 'The spec, at the ethereum/lean-sphincs commit EIP-8141 pins',
-  href: `https://github.com/ethereum/lean-sphincs/tree/${LEAN_SPHINCS_COMMIT}`,
-}

@@ -6,7 +6,7 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { formatCount } from '../format'
-import { absoluteLinks, linkList, sources } from '../markdownLinks'
+import { absoluteLinks, sources } from '../markdownLinks'
 import {
   type Block,
   HOW_IT_WORKS,
@@ -14,7 +14,6 @@ import {
   LEVELS,
   type Level,
   type Question,
-  SPEC_LINK,
   type WidgetId,
 } from './content'
 import { coverBits, instanceBits } from './cover'
@@ -58,9 +57,9 @@ function build() {
   return `${joinBlocks([
     heading(1, 'leanSPHINCS'),
     LEANSPHINCS_DESCRIPTION,
-    INTRO,
+    absoluteLinks(INTRO),
     note(
-      `On the page, ${HOW_IT_WORKS.charAt(0).toLowerCase()}${HOW_IT_WORKS.slice(1)} This version has every level, and every quiz with its answers. ${linkList([SPEC_LINK])}.`,
+      `On the page, ${HOW_IT_WORKS.charAt(0).toLowerCase()}${HOW_IT_WORKS.slice(1)} This version has every level, and every quiz with its answers.`,
     ),
     bulletList(
       LEVELS.map(
@@ -147,14 +146,48 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     case 'merklePath': {
       const leaf = 6
       return onPage(
-        `a Merkle tree of 16 leaves. For leaf ${leaf}, the signature carries the siblings ${list(pathSiblings(leaf, 4))}, from the bottom: node $\\lfloor ${leaf}/2^z \\rfloor \\oplus 1$ at height $z$.`,
+        `a Merkle tree of 16 leaves. For leaf ${leaf}, the signature carries the siblings ${list(pathSiblings(leaf, 4))} from the bottom up (numbering nodes from 0 left to right at each level).`,
       )
     }
+    case 'hypertreePruning':
+      return joinBlocks([
+        onPage(
+          'an interactive comparison of a flat height-28 Merkle tree, the automated 3-layer hypertree (b = 18), and the pruned standard hypertree (b = 10), showing what is built at key generation versus on demand at signing.',
+        ),
+        table(
+          [
+            'Mode',
+            'Keygen work',
+            'Cached tree state',
+            'Per-signature tree work',
+          ],
+          [
+            [
+              'Standard (b = 10)',
+              '565,258 perms (tens of ms on a laptop, under a minute on a hardware wallet)',
+              '36,990 B',
+              '35,326 perms (2 lower trees on the fly)',
+            ],
+            [
+              'Automated (b = 18)',
+              '144.7M perms (a few seconds on a laptop, hours on a hardware wallet)',
+              '9.4 MB',
+              '35,326 perms (2 lower trees on the fly)',
+            ],
+            [
+              'Flat tree (no layers)',
+              '~148B perms (hours on a laptop, months on a hardware wallet)',
+              '~9.7 GB',
+              '0 lower trees',
+            ],
+          ],
+        ),
+      ])
     case 'hypertreeIndex': {
       const idx = trace.fields?.idx ?? 0
       return joinBlocks([
         onPage(
-          `the 28-bit index of the Spec.lean known answer, ${formatCount(idx)}, or ${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits, split into one key per layer.`,
+          `a live randomizer R search on real Keccak-256 for any message you type, comparing Standard (b = 10, grinding R from secret-derived R0 until the first 8 bits of idx are 00000000) with Automated (b = 18, accepting R0 on the first try), and splitting the 28-bit index into one key per layer. For the Spec.lean known answer, idx = ${formatCount(idx)} (${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits):`,
         ),
         table(
           ['Layer', 'Tree', 'Leaf', 'Its key signs'],
@@ -172,6 +205,10 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
         ),
       ])
     }
+    case 'forsAnatomy':
+      return onPage(
+        'an interactive diagram of one FORS instance: the 32-byte Keccak-256 message digest supplies 16 10-bit leaf indices (bytes 0–19) across 16 height-10 Merkle trees (each opening carries one 18-byte secret and 10 siblings, 198 bytes per tree or 3,168 bytes total) whose 16 roots hash into one 18-byte FORS public key.',
+      )
     case 'forsCover': {
       const { trees, leaves, height } = FORS_TOY
       return joinBlocks([

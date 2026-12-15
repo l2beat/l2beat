@@ -8,8 +8,10 @@ import { ArchitectureMap } from './widgets/ArchitectureMap'
 import { ChainForge } from './widgets/ChainForge'
 import { CounterSearch } from './widgets/CounterSearch'
 import { DigestBits } from './widgets/DigestBits'
+import { ForsAnatomy } from './widgets/ForsAnatomy'
 import { ForsCover } from './widgets/ForsCover'
 import { HypertreeIndex } from './widgets/HypertreeIndex'
+import { HypertreePruning } from './widgets/HypertreePruning'
 import { LamportKey } from './widgets/LamportKey'
 import { LifetimeChart } from './widgets/LifetimeChart'
 import { MerklePath } from './widgets/MerklePath'
@@ -25,7 +27,9 @@ const WIDGETS: Record<WidgetId, () => ReactNode> = {
   chainForge: () => <ChainForge />,
   counterSearch: () => <CounterSearch />,
   merklePath: () => <MerklePath />,
+  hypertreePruning: () => <HypertreePruning />,
   hypertreeIndex: () => <HypertreeIndex />,
+  forsAnatomy: () => <ForsAnatomy />,
   forsCover: () => <ForsCover />,
   lifetime: () => <LifetimeChart />,
   signatureMap: () => <SignatureMap />,
