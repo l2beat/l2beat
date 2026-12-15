@@ -1,4 +1,5 @@
 import type { EVMTransaction, IRpcClient, ReceiptLog } from '@l2beat/shared'
+import { assert } from '@l2beat/shared-pure'
 
 /**
  * Batched portal operations share a receipt and transaction, so fetch each at most once.
@@ -9,7 +10,10 @@ export class ReceiptLogCache {
   private readonly logs = new Map<string, Promise<ReceiptLog[]>>()
   private readonly transactions = new Map<string, Promise<EVMTransaction>>()
 
-  constructor(private readonly rpc: IRpcClient) {}
+  constructor(
+    private readonly rpc: IRpcClient,
+    private readonly expectedBlocks?: ReadonlyMap<string, string>,
+  ) {}
 
   get(transactionHash: string): Promise<ReceiptLog[]> {
     const key = transactionHash.toLowerCase()
@@ -18,7 +22,16 @@ export class ReceiptLogCache {
 
     const logs = this.rpc
       .getTransactionReceipt(transactionHash)
-      .then((receipt) => receipt.logs)
+      .then((receipt) => {
+        if (this.expectedBlocks) {
+          const expected = this.expectedBlocks.get(key)
+          assert(
+            expected && receipt.blockHash === expected,
+            'Receipt from a different block',
+          )
+        }
+        return receipt.logs
+      })
     this.logs.set(key, logs)
     return logs
   }
