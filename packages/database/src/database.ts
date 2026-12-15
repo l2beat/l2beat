@@ -64,6 +64,8 @@ import { TvsBlockTimestampRepository } from './repositories/TvsBlockTimestampRep
 import { TvsEscrowValueRepository } from './repositories/TvsEscrowValueRepository'
 import { TvsPriceRepository } from './repositories/TvsPriceRepository'
 import { UnreadUopsRepository } from './repositories/UnreadUopsRepository'
+import { UopsBackfillDayRepository } from './repositories/UopsBackfillDayRepository'
+import { UopsBackfillRepository } from './repositories/UopsBackfillRepository'
 import { UpdateDiffRepository } from './repositories/UpdateDiffRepository'
 import { UpdateMessageRepository } from './repositories/UpdateMessageRepository'
 import { UpdateMonitorRepository } from './repositories/UpdateMonitorRepository'
@@ -86,6 +88,8 @@ export function createDatabase(
     activity: new ActivityRepository(db),
     hourlyActivity: new HourlyActivityRepository(db),
     liveActivityBlock: new LiveActivityBlockRepository(db),
+    uopsBackfill: new UopsBackfillRepository(db),
+    uopsBackfillDay: new UopsBackfillDayRepository(db),
     unreadUops: new UnreadUopsRepository(db),
     countedUops: new CountedUopsRepository(db),
     // #endregion

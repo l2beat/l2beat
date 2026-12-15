@@ -66,6 +66,16 @@ export class IndexerStateRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  async lockSafeHeight(indexerId: string) {
+    const row = await this.db
+      .selectFrom('IndexerState')
+      .select('safeHeight')
+      .where('indexerId', '=', indexerId)
+      .forUpdate()
+      .executeTakeFirst()
+    return row?.safeHeight
+  }
+
   async findByIndexerId(
     indexerId: string,
   ): Promise<IndexerStateRecord | undefined> {

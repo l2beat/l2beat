@@ -43,6 +43,33 @@ export function toRow(record: ActivityRecord): Insertable<Activity> {
 }
 
 export class ActivityRepository extends BaseRepository {
+  async lockRange(projectId: ProjectId, firstDay: UnixTime, lastDay: UnixTime) {
+    const rows = await this.db
+      .selectFrom('Activity')
+      .selectAll()
+      .where('projectId', '=', projectId)
+      .where('timestamp', '>=', UnixTime.toDate(firstDay))
+      .where('timestamp', '<', UnixTime.toDate(lastDay + UnixTime.DAY))
+      .orderBy('timestamp')
+      .forUpdate()
+      .execute()
+    return rows.map(toRecord)
+  }
+
+  async updateUopsCount(
+    projectId: ProjectId,
+    timestamp: UnixTime,
+    uopsCount: number | null,
+  ) {
+    const result = await this.db
+      .updateTable('Activity')
+      .set({ uopsCount })
+      .where('projectId', '=', projectId)
+      .where('timestamp', '=', UnixTime.toDate(timestamp))
+      .executeTakeFirst()
+    return result.numUpdatedRows === 1n
+  }
+
   async getAll(): Promise<ActivityRecord[]> {
     const rows = await this.db.selectFrom('Activity').selectAll().execute()
     return rows.map(toRecord)
