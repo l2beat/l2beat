@@ -1,7 +1,9 @@
 import { Logger } from '@l2beat/backend-tools'
 import type { IRpcClient } from '@l2beat/shared'
+import { MULTICALL_V3 } from '@l2beat/shared/uops'
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockObject } from 'earl'
+import { encodeFunctionData, parseAbi, zeroAddress } from 'viem'
 import type { ActivityConfigProject } from '../../../config/Config'
 import { describeDatabase } from '../../../test/database'
 import { BlockTxsCountService } from '../services/txs/BlockTxsCountService'
@@ -13,15 +15,23 @@ import { SignatureDatabase } from '../trpc/SignatureDatabase'
 import {
   activityIndexerId,
   type BackfillProject,
+  startUopsBackfill,
   supportsBackfill,
 } from './planUopsBackfill'
+import { UopsBackfillNotifier } from './UopsBackfillNotifier'
 import { UopsBackfillRunner } from './UopsBackfillRunner'
+import {
+  UOPS_BACKFILLS,
+  type UopsBackfillRequest,
+  validateBackfill,
+} from './uopsBackfills'
 
 const projectId = ProjectId('base')
 const indexerId = activityIndexerId(projectId)
 const lastDay = UnixTime.toStartOf(UnixTime.now(), 'day') - UnixTime.DAY
 const firstDay = lastDay - UnixTime.DAY
-const range = { projectId, firstDay, lastDay }
+const id = 'base-fix'
+const range = { id, projectId, firstDay, lastDay, allowDecrease: true }
 const email = 'dev@l2beat.com'
 const activities = [firstDay, lastDay].map((timestamp, i) => ({
   projectId,
@@ -41,11 +51,9 @@ const hours = [firstDay, lastDay].flatMap((day) =>
 )
 
 describeDatabase(UopsBackfillRunner.name, (db) => {
-  const projects = new Map<string, BackfillProject>()
+  let messages: string[]
   const api = createActivityTrpcRouter({
     projects: [],
-    backfills: projects,
-    commitSha: 'sha',
     signatures: new SignatureDatabase(),
   }).createCaller({ db, session: { email }, headers: new Headers() })
   const limit = { queueLength: 0, effectiveCallsPerMinute: 1000000 }
@@ -55,7 +63,8 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
   let parent: (n: number) => string
   let timestamp: (n: number) => number
   let coverage: UopsCoverageBuffer
-  function runner(config = project) {
+  let batch: string | undefined
+  function runner(config = project, requests: UopsBackfillRequest[] = [range]) {
     const liveAnalyzer = new RpcUopsAnalyzer(coverage.observer(projectId))
     const counter = new BlockTxsCountService(
       {
@@ -71,11 +80,25 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
       },
       Logger.SILENT,
     )
-    return new UopsBackfillRunner(db, config, counter, Logger.SILENT)
+    return new UopsBackfillRunner(
+      db,
+      config,
+      counter,
+      Logger.SILENT,
+      requests,
+      'sha',
+      new UopsBackfillNotifier(db, Logger.SILENT, {
+        sendMessage: async (message) => {
+          messages.push(message)
+          return 'message-id'
+        },
+      }),
+    )
   }
   beforeEach(async () => {
     coverage = new UopsCoverageBuffer()
     calls = []
+    batch = undefined
     onBlock = async () => {}
     parent = (n) => String(n - 1)
     timestamp = (n) => (n < 12 ? firstDay : lastDay) + (n % 2) * UnixTime.HOUR
@@ -104,14 +127,17 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
           timestamp: timestamp(n),
           hash: String(n),
           parentHash: parent(n),
-          transactions: [tx, tx],
+          transactions: [
+            tx,
+            batch ? { ...tx, to: MULTICALL_V3, data: batch } : tx,
+          ],
           gasUsed: 1,
           logsBloom: '0x',
         }
       },
     })
     project = { id: projectId, rpc, adjustCountHash: 'adjust' }
-    projects.set(projectId, project)
+    messages = []
     await db.activity.addMany(activities)
     await db.hourlyActivity.addMany(hours)
     await db.indexerState.upsert({ indexerId, safeHeight: 14 })
@@ -131,13 +157,17 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
     await db.indexerState.deleteAll()
     await db.syncMetadata.deleteAll()
     await db.uopsBackfill.deleteAll()
+    await db.notifications.deleteAll()
   })
+  const start = (request: UopsBackfillRequest = range) =>
+    startUopsBackfill(db, project, request, 'sha')
+  const days = () => db.uopsBackfillDay.getByBackfillId(id)
+  const job = () => db.uopsBackfill.getById(id)
   async function compute() {
-    const { id } = await api.startUopsBackfill(range)
     const worker = runner()
     await worker.run()
     await worker.run()
-    return { id }
+    return worker
   }
   async function published() {
     return {
@@ -172,64 +202,52 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
         },
       ]),
     ).toEqual(false)
+    expect(await start({ ...range, lastDay: lastDay + UnixTime.DAY })).toEqual(
+      undefined,
+    )
     await expect(
-      api.startUopsBackfill({ ...range, projectId: 'starknet' }),
-    ).toBeRejectedWith(/EVM RPC/)
-    await expect(
-      api.startUopsBackfill({ ...range, lastDay: lastDay + UnixTime.DAY }),
-    ).toBeRejectedWith(/closed/)
-    await expect(
-      api.startUopsBackfill({
-        ...range,
-        firstDay: lastDay - 30 * UnixTime.DAY,
-      }),
+      start({ ...range, firstDay: lastDay - 30 * UnixTime.DAY }),
     ).toBeRejectedWith(/30 days/)
     await db.indexerState.updateSafeHeight(indexerId, 13)
-    await expect(api.startUopsBackfill(range)).toBeRejectedWith(/safely/)
+    expect(await start()).toEqual(undefined)
+    await db.indexerState.updateSafeHeight(indexerId, 14)
+    await runner().run()
+    expect(calls).toEqual([10, 11])
   })
-  it('serializes competing starts and rejects overlaps with computed days', async () => {
-    const results = await Promise.allSettled([
-      api.startUopsBackfill(range),
-      api.startUopsBackfill(range),
+  it('creates one job across replicas and rejects a different active job', async () => {
+    const [a, b] = await Promise.all([start(), start()])
+    expect(a).toEqual(b)
+    await compute()
+    await expect(start({ ...range, id: 'another' })).toBeRejectedWith(/active/)
+  })
+  it('checks neighbouring blocks and skips missing UOPS', async () => {
+    await db.activity.upsertMany([
+      { ...activities[1], start: 13, uopsCount: null },
     ])
-    expect(results.filter((r) => r.status === 'fulfilled').length).toEqual(1)
-    await runner().run()
-    await runner().run()
-    await expect(
-      api.startUopsBackfill({ ...range, firstDay: lastDay }),
-    ).toBeRejectedWith(/overlap/)
-  })
-  it('checks neighbours beyond the range and skips null UOPS', async () => {
-    await db.activity.upsertMany([{ ...activities[1], start: 13 }])
-    const { id } = await api.startUopsBackfill({ ...range, lastDay: firstDay })
-    expect((await api.uopsBackfill({ id })).days[0].note ?? '').toMatchRegex(
-      /contiguous/,
-    )
-    await api.cancelUopsBackfill({ id })
-    await db.activity.upsertMany([{ ...activities[1], uopsCount: null }])
-    expect((await api.previewUopsBackfill(range)).skipped).toEqual(1)
+    await start()
+    const rows = await days()
+    expect(rows[0].note ?? '').toMatchRegex(/contiguous/)
+    expect(rows[1].note ?? '').toMatchRegex(/No stored UOPS/)
   })
   it('resumes saved sums and parent hash on another worker after yielding', async () => {
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     onBlock = async (n) => {
       if (n === 10) limit.queueLength = 1
     }
     await runner().run()
-    const saved = await api.uopsBackfill({ id })
+    const saved = { days: await days(), job: await job() }
     expect(saved.days[0].nextBlock).toEqual(11)
     expect(saved.days[0].hours[0].uopsCount).toEqual(1)
     expect(saved.job.waitingSince).not.toEqual(null)
     await runner().run()
-    expect((await api.uopsBackfill({ id })).job.waitingSince).toEqual(
-      saved.job.waitingSince,
-    )
+    expect((await job()).waitingSince).toEqual(saved.job.waitingSince)
     limit.queueLength = 0
     await runner().run()
     expect(calls).toEqual([10, 11])
-    expect((await api.uopsBackfill({ id })).days[0].uopsCount).toEqual(2)
+    expect((await days())[0].uopsCount).toEqual(2)
   })
   it('replays a chunk lost before commit without double counting', async () => {
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     await expect(
       db.transaction(async () => {
         await runner().run()
@@ -238,21 +256,19 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
     ).toBeRejectedWith('crash')
     await runner().run()
     expect(calls).toEqual([10, 11, 10, 11])
-    expect((await api.uopsBackfill({ id })).days[0].count).toEqual(2)
+    expect((await days())[0].count).toEqual(2)
   })
   it('yields to the next tick when a quarter of the effective rate permits only one call per minute', async () => {
     limit.effectiveCallsPerMinute = 4
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     const worker = runner()
     await worker.run()
     await worker.run()
     expect(calls).toEqual([10])
-    expect((await api.uopsBackfill({ id })).job.waitingReason).toEqual(
-      'Pacing RPC requests',
-    )
+    expect((await job()).waitingReason).toEqual('Pacing RPC requests')
   })
   it('sends nothing behind the live indexer or a queued caller', async () => {
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     await db.syncMetadata.updateSyncedUntil(
       'activity',
       [projectId],
@@ -260,9 +276,7 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
       13,
     )
     await runner().run()
-    expect(
-      (await api.uopsBackfill({ id })).job.waitingReason ?? '',
-    ).toMatchRegex(/indexer/)
+    expect((await job()).waitingReason ?? '').toMatchRegex(/indexer/)
     await db.syncMetadata.updateSyncedUntil(
       'activity',
       [projectId],
@@ -271,80 +285,69 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
     )
     limit.queueLength = 1
     await runner().run()
-    expect(
-      (await api.uopsBackfill({ id })).job.waitingReason ?? '',
-    ).toMatchRegex(/queue/)
+    expect((await job()).waitingReason ?? '').toMatchRegex(/queue/)
     expect(calls).toEqual([])
   })
   it('accepts just one checkpoint from two workers that fetched the same block', async () => {
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     onBlock = async () => {
       if (calls.length === 1) await runner().run()
       limit.queueLength = 1
     }
     await runner().run()
     expect(calls).toEqual([10, 10])
-    expect((await api.uopsBackfill({ id })).days[0].count).toEqual(1)
+    expect((await days())[0].count).toEqual(1)
   })
-  for (const restart of [false, true]) {
-    it(`discards in-flight sums after ${restart ? 'Restart' : 'Cancel'}`, async () => {
-      const { id } = await api.startUopsBackfill(range)
-      onBlock = async (n) => {
-        if (n !== 10) return
-        if (restart) {
-          projects.set(projectId, { ...project, adjustCountHash: 'new' })
-          const fresh = await api.restartUopsBackfill({ id })
-          expect(fresh.id).not.toEqual(id)
-          expect((await api.uopsBackfill({ id: fresh.id })).job.status).toEqual(
-            'queued',
-          )
-        } else await api.cancelUopsBackfill({ id })
-      }
-      await runner().run()
-      const old = await api.uopsBackfill({ id })
-      expect(old.job.status).toEqual('cancelled')
-      expect(old.days[0].nextBlock).toEqual(10)
+  it('discards an in-flight checkpoint after cancellation', async () => {
+    onBlock = async (n) => {
+      if (n === 10) await api.cancelUopsBackfill({ id })
+    }
+    await runner().run()
+    expect((await job()).status).toEqual('cancelled')
+    expect((await days())[0].nextBlock).toEqual(10)
+  })
+  for (const computed of [false, true]) {
+    it(`leaves a ${computed ? 'computed' : 'running'} job waiting on an adjustment change`, async () => {
+      await start()
+      if (computed) await compute()
+      const old = await job()
+      const before = await published()
+      await runner({ ...project, adjustCountHash: 'new' }).run()
+      await runner({ ...project, adjustCountHash: 'new' }).run()
+      expect(await job()).toEqual(old)
+      expect(await published()).toEqual(before)
+      expect(messages.length).toEqual(1)
+      expect(messages[0]).toMatchRegex(/Waiting/)
     })
   }
-  it('makes a rules mismatch visible without a runner writing anything', async () => {
-    const { id } = await api.startUopsBackfill(range)
-    const old = await db.uopsBackfill.getById(id)
-    projects.set(projectId, { ...project, adjustCountHash: 'new' })
-    await runner(projects.get(projectId)).run()
-    expect(await db.uopsBackfill.getById(id)).toEqual(old)
-    expect(
-      (await api.uopsBackfills()).jobs[0].waitingReason ?? '',
-    ).toMatchRegex(/rules/)
-    expect(calls).toEqual([])
-  })
-  it('pauses on a step down and waits for explicit resume', async () => {
-    const { id } = await api.startUopsBackfill(range)
+  it('honors a durable cooldown on throttling and then resumes automatically', async () => {
     onBlock = async () => {
       limit.effectiveCallsPerMinute = 500000
     }
-    const worker = runner()
-    await worker.run()
-    expect((await api.uopsBackfill({ id })).job.status).toEqual('paused')
+    await runner().run()
     await runner().run()
     expect(calls).toEqual([10])
-    await api.resumeUopsBackfill({ id })
-    await worker.run()
+    await db.uopsBackfill.update(id, 'running', {
+      waitingSince: new Date(Date.now() - 301000),
+    })
+    await runner().run()
     expect(calls).toEqual([10, 11])
   })
-  it('fails with the RPC error and restarts in a new row', async () => {
-    const { id } = await api.startUopsBackfill(range)
+  it('keeps failed work stopped, alerts once and allows a new declaration', async () => {
     onBlock = async () => {
       throw new Error('Archive unavailable')
     }
     await runner().run()
-    expect((await api.uopsBackfill({ id })).job.error ?? '').toMatchRegex(
-      /Archive unavailable/,
-    )
-    await api.restartUopsBackfill({ id })
-    expect((await api.uopsBackfill({ id })).job.status).toEqual('failed')
+    expect((await job()).error ?? '').toMatchRegex(/Archive unavailable/)
+    await runner().run()
+    await runner().run()
+    expect(calls).toEqual([10])
+    expect(messages.length).toEqual(1)
+    expect(messages[0]).toMatchRegex(/failed/)
+    expect((await start({ ...range, id: 'retry' }))?.status).toEqual('running')
   })
   it('skips broken parents across checkpoints and timestamps outside the day', async () => {
-    const { id } = await api.startUopsBackfill(range)
+    await start()
     onBlock = async (n) => {
       if (n === 10) limit.queueLength = 1
     }
@@ -354,55 +357,112 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
     await runner().run()
     timestamp = () => firstDay
     await runner().run()
-    const { days } = await api.uopsBackfill({ id })
-    expect(days.map((d) => d.status)).toEqual(['skipped', 'skipped'])
-    expect(days[0].note ?? '').toMatchRegex(/parent/)
-    expect(days[1].note ?? '').toMatchRegex(/UTC/)
+    const rows = await days()
+    expect(rows.map((d) => d.status)).toEqual(['skipped', 'skipped'])
+    expect(rows[0].note ?? '').toMatchRegex(/parent/)
+    expect(rows[1].note ?? '').toMatchRegex(/UTC/)
+    expect((await job()).status).toEqual('failed')
   })
-  it('only publishes days with matching daily and hourly transactions', async () => {
+  it('publishes only matching days and alerts on a skipped hour', async () => {
     await db.hourlyActivity.addMany([{ ...hours[0], count: 1, uopsCount: 0 }])
-    const job = await compute()
-    expect((await api.uopsBackfill(job)).days[0].note ?? '').toMatchRegex(
-      /Hourly/,
-    )
-    await api.applyUopsBackfill(job)
+    const worker = await compute()
+    await worker.run()
+    await worker.run()
     expect((await published()).days.map((d) => d.uopsCount)).toEqual([3, 2])
+    expect(messages[0]).toMatchRegex(/Hourly/)
   })
   it('skips a day with a changed transaction count', async () => {
     await db.activity.upsertMany([{ ...activities[0], count: 9 }])
-    expect(
-      (await api.uopsBackfill(await compute())).days[0].note ?? '',
-    ).toMatchRegex(/Daily/)
+    await compute()
+    expect((await days())[0].note ?? '').toMatchRegex(/Daily/)
   })
-  it('stages and flags decreases until review, applies and restores only UOPS', async () => {
-    const before = await published()
-    const job = await compute()
-    expect(await published()).toEqual(before)
-    const detail = await api.uopsBackfill(job)
-    expect(detail.days[0].note ?? '').toMatchRegex(/Below previous/)
-    expect(detail.job.createdBy).toEqual(email)
-    expect(detail.job.commitSha).toEqual('sha')
+  it('automatically corrects a missed batch without changing transactions or coverage', async () => {
+    const call = {
+      target: zeroAddress,
+      allowFailure: false,
+      callData: '0x12345678',
+    } as const
+    batch = encodeFunctionData({
+      abi: parseAbi([
+        'function aggregate3((address target, bool allowFailure, bytes callData)[] calls)',
+      ]),
+      functionName: 'aggregate3',
+      args: [[call, call, call]],
+    })
+    const worker = runner(project, [{ id, projectId, firstDay, lastDay }])
+    for (let i = 0; i < 4; i++) await worker.run()
+    expect(await published()).toEqual({
+      days: activities.map((day) => ({ ...day, uopsCount: 6 })),
+      hours: hours.map((hour) => ({ ...hour, uopsCount: 3 })),
+    })
     expect(coverage.take()).toEqual({ counted: [], unread: [] })
-    await api.applyUopsBackfill(job)
-    expect((await api.uopsBackfill(job)).job.appliedBy).toEqual(email)
+    expect(messages).toEqual([])
+  })
+  it('rejects unexpected decreases unless reviewed in the declaration', async () => {
+    const worker = runner(project, [{ ...range, allowDecrease: false }])
+    const before = await published()
+    for (let i = 0; i < 3; i++) await worker.run()
+    expect((await job()).status).toEqual('failed')
+    expect((await days())[0].note ?? '').toMatchRegex(/decrease/)
+    expect(await published()).toEqual(before)
+  })
+  it('publishes automatically after a process restart and never repeats a completed declaration', async () => {
+    const before = await published()
+    await compute()
+    expect(await published()).toEqual(before)
+    expect((await job()).status).toEqual('computed')
+    expect((await job()).commitSha).toEqual('sha')
+    expect(coverage.take()).toEqual({ counted: [], unread: [] })
+    await Promise.all([runner().run(), runner().run()])
+    expect((await job()).status).toEqual('applied')
     expect(await published()).toEqual({
       days: activities.map((d) => ({ ...d, uopsCount: 2 })),
       hours: hours.map((h) => ({ ...h, uopsCount: 1 })),
     })
-    await api.revertUopsBackfill(job)
+    await runner().run()
+    expect(calls).toEqual([10, 11, 12, 13])
+    await api.revertUopsBackfill({ id })
+    await runner().run()
     expect(await published()).toEqual(before)
-    expect((await api.uopsBackfill(job)).job.status).toEqual('reverted')
+    expect((await job()).status).toEqual('reverted')
   })
-  for (const change of [
-    'day',
-    'hour',
-    'missing',
-    'height',
-    'rules',
-    'adjustment',
-  ]) {
-    it(`rolls back Apply and marks stale on changed ${change}`, async () => {
-      const job = await compute()
+  it('processes multiple declarations for a project in order', async () => {
+    const worker = runner(project, [
+      { ...range, lastDay: firstDay },
+      { ...range, id: 'second', firstDay: lastDay },
+    ])
+    for (let i = 0; i < 6; i++) await worker.run()
+    expect((await job()).status).toEqual('applied')
+    expect((await db.uopsBackfill.getById('second')).status).toEqual('applied')
+    expect(calls).toEqual([10, 11, 12, 13])
+  })
+  it('leaves a computed job with an older rules hash untouched', async () => {
+    await compute()
+    const saved = await days()
+    await db.uopsBackfill.deleteAll()
+    await db.uopsBackfill.insert({
+      ...range,
+      commitSha: 'sha',
+      adjustCountHash: 'adjust',
+      rulesHash: 'old',
+    })
+    await db.uopsBackfillDay.insertMany(saved)
+    await db.uopsBackfill.update(id, 'running', { status: 'computed' })
+    const old = await job()
+    await runner().run()
+    expect(await job()).toEqual(old)
+    expect(messages[0]).toMatchRegex(/Waiting/)
+    expect((await published()).days).toEqual(activities)
+  })
+  it('refuses to publish a reused ID with different dates', async () => {
+    await compute()
+    await runner(project, [{ ...range, lastDay: firstDay }]).run()
+    expect((await job()).status).toEqual('computed')
+    expect(messages.length).toEqual(1)
+  })
+  for (const change of ['day', 'hour', 'missing', 'height']) {
+    it(`rolls back publication and marks stale on changed ${change}`, async () => {
+      const worker = await compute()
       switch (change) {
         case 'day':
           await db.activity.updateUopsCount(projectId, lastDay, 4)
@@ -416,53 +476,40 @@ describeDatabase(UopsBackfillRunner.name, (db) => {
         case 'height':
           await db.indexerState.updateSafeHeight(indexerId, 13)
           break
-        case 'rules': {
-          // Model a previously deployed ruleset by creating a job with its hash.
-          const old = await db.uopsBackfill.getById(job.id)
-          const days = await db.uopsBackfillDay.getByBackfillId(job.id)
-          await db.uopsBackfill.deleteAll()
-          const { id, createdBy, commitSha, note, adjustCountHash } = old
-          await db.uopsBackfill.insert({
-            ...range,
-            id,
-            createdBy,
-            commitSha,
-            note,
-            adjustCountHash,
-            rulesHash: 'old',
-          })
-          await db.uopsBackfillDay.insertMany(days)
-          await db.uopsBackfill.update(id, 'queued', { status: 'computed' })
-          break
-        }
-        case 'adjustment':
-          projects.set(projectId, { ...project, adjustCountHash: 'new' })
-          break
       }
       const before = await published()
-      await expect(api.applyUopsBackfill(job)).toBeRejectedWith(
-        /changed|removed|safe/,
-      )
+      await worker.run()
       expect(await published()).toEqual(before)
-      expect((await api.uopsBackfill(job)).job.status).toEqual('stale')
+      expect((await job()).status).toEqual('stale')
+      await worker.run()
+      expect(messages.length).toEqual(1)
     })
   }
   it('skips pruned hours in both directions', async () => {
-    const job = await compute()
+    const worker = await compute()
     await db.hourlyActivity.deleteByProjectIdUntil(projectId, lastDay)
-    await api.applyUopsBackfill(job)
+    await worker.run()
     expect((await published()).hours.length).toEqual(2)
     await db.hourlyActivity.deleteAll()
-    await api.revertUopsBackfill(job)
+    await api.revertUopsBackfill({ id })
     expect(await published()).toEqual({ days: activities, hours: [] })
   })
   it('refuses to revert over an intervening edit', async () => {
-    const job = await compute()
-    await api.applyUopsBackfill(job)
+    const worker = await compute()
+    await worker.run()
     await db.hourlyActivity.updateUopsCount(projectId, lastDay, 8)
     const before = await published()
-    await expect(api.revertUopsBackfill(job)).toBeRejectedWith(/changed/)
+    await expect(api.revertUopsBackfill({ id })).toBeRejectedWith(/changed/)
     expect(await published()).toEqual(before)
-    expect((await api.uopsBackfill(job)).job.status).toEqual('stale')
+    expect((await job()).status).toEqual('stale')
+  })
+})
+
+describe('UOPS_BACKFILLS', () => {
+  it('has unique IDs and bounded UTC ranges', () => {
+    for (const request of UOPS_BACKFILLS) validateBackfill(request)
+    expect(new Set(UOPS_BACKFILLS.map((r) => r.id)).size).toEqual(
+      UOPS_BACKFILLS.length,
+    )
   })
 })

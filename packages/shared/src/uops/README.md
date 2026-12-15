@@ -39,11 +39,26 @@ When changing counting code, run the following from `packages/backend` and copy 
 pnpm exec mocha --no-config --node-option import=tsx src/modules/activity/services/uops/uopsRulesHash.test.ts
 ```
 
-A deploy changes counts going forward. To correct history, open Website → Status → UOPS backfills in the back office.
+A rule change only fixes new blocks. To correct earlier counts, include the affected projects and dates in the **same PR**. The rule, its example transaction and the scope of the correction get one review. The coverage page only samples recent activity, so use contract deployment or account launch dates to establish the affected period.
 
-1. Choose an EVM block project and up to 30 closed UTC days. Include the deploy day once the activity indexer has safely passed it. The head follower may still have blocks counted under the previous rules. Use the contract deployment or account launch for the start of the gap. Coverage only records recent examples. A one-day recount that you cancel after review can test an older date.
-2. Work newest first, including the last two complete days together so the correction alone does not appear as daily growth. For one publication window, compute disjoint jobs and apply them back to back. Only one job per project can run or pause at a time.
-3. Check the estimate. One full block is fetched at a time, at up to a quarter of the effective rate. Queueing, retries and response times add to that minimum. The runner yields to the shared queue and the live indexer. A rate step-down pauses the job. Check live lag, RPC metrics and retry warnings before resuming. Other clients can use the same provider quota. Retries also consume it, and throttling can occur without a step-down. Cancel if live traffic suffers.
-4. Review the daily comparison. Check decreases and counts below the transaction count. Missing UOPS, non-contiguous ranges, bad timestamps or parent hashes, and daily or hourly transaction mismatches skip a day. Investigate transaction history separately. No public number changes until Apply.
-5. Apply replaces UOPS on passing days and retained hours in one transaction. Revert restores the previous counts if the published rows still match. Pruned hours stay pruned. Charts, maxima, totals and comparisons reflect corrections as caches expire. The shared back-office token records `dev@l2beat.com` for creation and publication.
-6. A changed snapshot or unsafe height stops publication. Restart a stale or failed job after investigating. If the counting rules or project adjustment changed, cancel or restart under the current rules. Restart creates a new job and recounts the full range.
+Add an entry to `packages/backend/src/modules/activity/backfill/uopsBackfills.ts` for each EVM block project. For example, a hypothetical fix for three days on Base would look like this, with `ProjectId` and `UnixTime` imported from `@l2beat/shared-pure`.
+
+```ts
+{
+  id: 'base-batch-fix-december-2026',
+  projectId: ProjectId('base'),
+  firstDay: UnixTime.fromDate(new Date('2026-12-07')),
+  lastDay: UnixTime.fromDate(new Date('2026-12-09')),
+}
+```
+
+- Use a unique, permanent ID and fixed, inclusive UTC dates. Cover at most 30 days per entry. Split longer ranges into entries, newest first. Include the deployment day if it may contain old counts. Entries run in order per project, waiting for the day to close and its last block to fall below the activity indexer's persisted safe height.
+- The backend saves a copy of the published counts and reads the original blocks one at a time. It yields to live traffic, targets a quarter of the effective RPC rate and cools down for five minutes after a rate cut. Progress survives restarts.
+- Each day must match the stored daily and retained hourly transaction totals. Invalid block ranges, timestamps, parent hashes, missing daily UOPS or UOPS below transaction counts skip the day. A decrease in daily or retained hourly UOPS also skips the day unless the declaration explicitly sets `allowDecrease: true`. Explain any expected decrease in the PR.
+- The backend automatically publishes passing days and retained hours in one transaction. If the safe height regresses past a requested end or the published values changed, the whole update stops. Pruned hours stay pruned. Only UOPS change. The public chart remains available and reflects corrections as caches expire.
+
+### If a recount stops
+
+The backend logs problems and uses the existing UOPS Discord webhook when enabled. Check the job by ID in `UopsBackfill` and its days in `UopsBackfillDay`. Failed and stale jobs never retry under the same ID. A changed rule or project adjustment leaves unfinished work waiting. Investigate skipped days before declaring another attempt.
+
+The protected activity tRPC procedures `cancelUopsBackfill` and `revertUopsBackfill` both take `{ id }`. Cancel stops unfinished work. Revert restores saved UOPS only while the published data still matches. Neither operation triggers a new run. To restart under new rules, cancel any active job for the project and declare the range under a new ID. Keep entries until every target deployment has finished them. Removing an entry alone does not cancel a running job on an older deployment.

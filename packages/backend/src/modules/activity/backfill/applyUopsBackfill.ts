@@ -2,7 +2,7 @@ import type { Database, UopsBackfillDayRecord } from '@l2beat/database'
 import { assert, UnixTime } from '@l2beat/shared-pure'
 import {
   activityIndexerId,
-  type BackfillProjects,
+  type BackfillProject,
   sameRules,
 } from './planUopsBackfill'
 
@@ -10,19 +10,19 @@ class StaleBackfill extends Error {}
 
 export async function applyUopsBackfill(
   db: Database,
-  projects: BackfillProjects,
   id: string,
-  action: { applyBy: string } | 'revert',
+  action: BackfillProject | 'revert',
 ) {
   const revert = action === 'revert'
   const expected = revert ? 'applied' : 'computed'
   try {
     await db.transaction(async () => {
       const job = await db.uopsBackfill.getById(id, true)
-      assert(job.status === expected, `Job must be ${expected}`)
+      if (!revert && job.status !== expected) return // Another replica finished or cancelled.
+      assert(job.status === expected, 'Job must be applied')
       const { projectId, firstDay, lastDay } = job
-      if (!revert && !sameRules(job, projects.get(projectId)))
-        throw new StaleBackfill('Counting rules or project adjustment changed')
+      if (!revert && (action.id !== projectId || !sameRules(job, action)))
+        return
       const days = await db.uopsBackfillDay.getByBackfillId(id)
       assert(
         days.some((day) => day.status === 'passed') &&
@@ -101,18 +101,19 @@ export async function applyUopsBackfill(
           ? { status: 'reverted', revertedAt: new Date() }
           : {
               status: 'applied',
-              appliedBy: action.applyBy,
               appliedAt: new Date(),
             },
       )
     })
   } catch (error) {
     // Outside the rolled-back transaction. Never clobber a concurrent successful action.
-    if (error instanceof StaleBackfill)
+    if (error instanceof StaleBackfill) {
       await db.uopsBackfill.update(id, expected, {
         status: 'stale',
         error: error.message,
       })
+      if (!revert) return
+    }
     throw error
   }
 }

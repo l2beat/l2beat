@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto'
 import type {
   ActivityRecord,
   Database,
@@ -12,6 +11,7 @@ import type { ActivityConfigProject } from '../../../config/Config'
 import type { ChainApi } from '../../../config/chain/ChainApi'
 import { createIndexerId } from '../../../tools/uif/indexerIdentity'
 import { UOPS_RULES_HASH } from '../services/uops/uopsRulesHash'
+import { type UopsBackfillRequest, validateBackfill } from './uopsBackfills'
 
 export const RATE_SHARE = 0.25
 export interface BackfillProject {
@@ -19,7 +19,6 @@ export interface BackfillProject {
   rpc: IRpcClient
   adjustCountHash: string
 }
-export type BackfillProjects = Map<string, BackfillProject>
 
 export function supportsBackfill(
   project: ActivityConfigProject,
@@ -35,13 +34,10 @@ export function supportsBackfill(
   )
 }
 
-export function sameRules(
-  job: UopsBackfillRecord,
-  project: BackfillProject | undefined,
-) {
+export function sameRules(job: UopsBackfillRecord, project: BackfillProject) {
   return (
     job.rulesHash === UOPS_RULES_HASH &&
-    job.adjustCountHash === project?.adjustCountHash
+    job.adjustCountHash === project.adjustCountHash
   )
 }
 
@@ -49,28 +45,17 @@ export function activityIndexerId(projectId: ProjectId) {
   return createIndexerId('activity_block_indexer', projectId)
 }
 
-interface Range {
-  projectId: string
-  firstDay: UnixTime
-  lastDay: UnixTime
-}
-
-export function planUopsBackfill(
-  id: string,
-  range: Range,
+function planUopsBackfill(
+  range: UopsBackfillRequest,
   safeHeight: number,
   activity: ActivityRecord[],
   hours: HourlyActivityRecord[],
 ) {
   const days: UopsBackfillDayRecord[] = []
-  let blocks = 0
   for (const [i, row] of activity.entries()) {
     if (row.timestamp < range.firstDay || row.timestamp > range.lastDay)
       continue
-    assert(
-      row.end < safeHeight,
-      'The indexer has not safely passed the requested day',
-    )
+    if (row.end >= safeHeight) return
     const before = activity[i - 1]
     const after = activity[i + 1]
     let note = null
@@ -81,9 +66,8 @@ export function planUopsBackfill(
       (after && after.start !== row.end + 1)
     )
       note = 'Non-contiguous block range'
-    if (!note) blocks += row.end - row.start + 1
     days.push({
-      backfillId: id,
+      backfillId: range.id,
       day: row.timestamp,
       start: row.start,
       end: row.end,
@@ -106,97 +90,57 @@ export function planUopsBackfill(
       note,
     })
   }
-  assert(days.length > 0, 'No activity rows in this range')
-  return { days, blocks }
+  assert(
+    days.length === (range.lastDay - range.firstDay) / UnixTime.DAY + 1,
+    'Missing activity day',
+  )
+  return days
 }
 
-export async function prepareBackfill(
+// Lock the same indexer row across replicas before checking for an existing job.
+// A deployment can precede the end of the last requested UTC day.
+export async function startUopsBackfill(
   db: Database,
-  projects: BackfillProjects,
-  range: Range,
-  create?: { createdBy: string; commitSha: string; note: string | null },
+  project: BackfillProject,
+  request: UopsBackfillRequest,
+  commitSha: string,
 ) {
-  const { firstDay, lastDay } = range
-  const project = projects.get(range.projectId)
-  assert(project, 'Requires a block project with an EVM RPC')
-  assert(
-    firstDay >= 0 &&
-      firstDay % UnixTime.DAY === 0 &&
-      lastDay % UnixTime.DAY === 0 &&
-      firstDay <= lastDay &&
-      lastDay < UnixTime.toStartOf(UnixTime.now(), 'day'),
-    'Choose closed UTC days',
-  )
-  assert(lastDay - firstDay < 30 * UnixTime.DAY, 'Choose at most 30 days')
-  const rate = project.rpc.getRateLimit()?.effectiveCallsPerMinute
-  assert(rate && rate > 0, 'No RPC rate limit available')
-  const id = randomUUID()
-  const indexerId = activityIndexerId(project.id)
-  // Serialize starts for this project, including a concurrent transition to computed.
-  const height = create
-    ? await db.indexerState.lockSafeHeight(indexerId)
-    : (await db.indexerState.findByIndexerId(indexerId))?.safeHeight
-  assert(height !== undefined, 'Missing activity indexer state')
-  assert(
-    !(await db.uopsBackfill.hasConflict(project.id, firstDay, lastDay)),
-    'Project already active or overlapping a computed job',
-  )
-  const activity = await db.activity.getDailyCountsPerProject(project.id)
-  const hours = await db.hourlyActivity.getByProjectsAndTimeRange(
-    [project.id],
-    [firstDay, lastDay + UnixTime.DAY - 1],
-  )
-  const { days, blocks } = planUopsBackfill(id, range, height, activity, hours)
-  if (create) {
+  validateBackfill(request)
+  const { id, projectId, firstDay, lastDay } = request
+  assert(project.id === projectId, 'Wrong backfill project')
+  if (lastDay >= UnixTime.toStartOf(UnixTime.now(), 'day')) return
+  return await db.transaction(async () => {
+    const height = await db.indexerState.lockSafeHeight(
+      activityIndexerId(projectId),
+    )
+    if (height === undefined) return
+    const existing = await db.uopsBackfill.findById(id)
+    if (existing) return existing
+    const active = await db.uopsBackfill.findActive(projectId)
+    assert(!active, 'Another backfill is active for this project')
+    const activity = await db.activity.getDailyCountsPerProject(project.id)
+    if (
+      activity.length === 0 ||
+      activity[activity.length - 1].timestamp < lastDay
+    )
+      return
+    const hours = await db.hourlyActivity.getByProjectsAndTimeRange(
+      [project.id],
+      [firstDay, lastDay + UnixTime.DAY - 1],
+    )
+    const days = planUopsBackfill(request, height, activity, hours)
+    if (!days) return
     await db.uopsBackfill.insert({
       id,
-      projectId: project.id,
+      projectId,
       firstDay,
       lastDay,
+      commitSha,
+      allowDecrease: request.allowDecrease ?? false,
       rulesHash: UOPS_RULES_HASH,
       adjustCountHash: project.adjustCountHash,
-      ...create,
     })
     await db.uopsBackfillDay.insertMany(days)
-  }
-  return {
-    id,
-    days: days.length,
-    skipped: days.filter((d) => d.status === 'skipped').length,
-    blocks,
-    minimumMinutes: blocks / (rate * RATE_SHARE),
-  }
-}
-
-export function startUopsBackfill(
-  db: Database,
-  projects: BackfillProjects,
-  input: Range | { restartId: string },
-  createdBy: string,
-  commitSha: string,
-  note: string | null = null,
-) {
-  return db.transaction(async () => {
-    if ('restartId' in input) {
-      const old = await db.uopsBackfill.getById(input.restartId, true)
-      if (old.status !== 'failed' && old.status !== 'stale') {
-        assert(
-          ['queued', 'running', 'paused', 'computed'].includes(old.status) &&
-            !sameRules(old, projects.get(old.projectId)),
-          'Job cannot be restarted',
-        )
-        await db.uopsBackfill.update(old.id, old.status, {
-          status: 'cancelled',
-          waitingReason: null,
-          waitingSince: null,
-        })
-      }
-      return prepareBackfill(db, projects, old, {
-        createdBy,
-        commitSha,
-        note: old.note,
-      })
-    }
-    return prepareBackfill(db, projects, input, { createdBy, commitSha, note })
+    return db.uopsBackfill.getById(id)
   })
 }

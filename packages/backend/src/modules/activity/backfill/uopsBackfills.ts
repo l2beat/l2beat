@@ -1,0 +1,26 @@
+import { assert, type ProjectId, UnixTime } from '@l2beat/shared-pure'
+
+export interface UopsBackfillRequest {
+  id: string
+  projectId: ProjectId
+  firstDay: UnixTime
+  lastDay: UnixTime
+  allowDecrease?: boolean
+}
+
+// Add one immutable entry per project and range in the counting-rule PR.
+// See packages/shared/src/uops/README.md. Never derive the range from recent coverage.
+export const UOPS_BACKFILLS: UopsBackfillRequest[] = []
+
+export function validateBackfill(request: UopsBackfillRequest) {
+  const { id, firstDay, lastDay } = request
+  assert(/^[a-z0-9-]{1,100}$/.test(id), 'Expected a stable backfill ID')
+  assert(
+    firstDay >= 0 &&
+      firstDay % UnixTime.DAY === 0 &&
+      lastDay % UnixTime.DAY === 0 &&
+      firstDay <= lastDay,
+    'Expected an inclusive UTC day range',
+  )
+  assert(lastDay - firstDay < 30 * UnixTime.DAY, 'Choose at most 30 days')
+}

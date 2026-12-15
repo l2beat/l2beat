@@ -11,15 +11,23 @@ import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcM
 import { TimeLoop } from '../../../tools/TimeLoop'
 import type { BlockTxsCountService } from '../services/txs/BlockTxsCountService'
 import { RpcUopsAnalyzer } from '../services/uops/RpcUopsAnalyzer'
-import { type BackfillProject, RATE_SHARE, sameRules } from './planUopsBackfill'
+import { applyUopsBackfill } from './applyUopsBackfill'
+import {
+  type BackfillProject,
+  RATE_SHARE,
+  sameRules,
+  startUopsBackfill,
+} from './planUopsBackfill'
+import type { UopsBackfillNotifier } from './UopsBackfillNotifier'
+import type { UopsBackfillRequest } from './uopsBackfills'
 
-const THROTTLED =
-  'Provider throttling reduced the RPC rate. Resume after checking RPC metrics.'
+const THROTTLED = 'Provider throttled. Retrying in five minutes.'
 const CHUNK_SIZE = 25
 
 export class UopsBackfillRunner extends TimeLoop {
   private readonly analyzer = new RpcUopsAnalyzer()
   private nextPoll = 0
+  private index = 0
   private nextCall = 0
   private previousRate?: { id: string; rate: number }
 
@@ -28,6 +36,9 @@ export class UopsBackfillRunner extends TimeLoop {
     private readonly project: BackfillProject,
     private readonly counter: BlockTxsCountService,
     protected logger: Logger,
+    private readonly requests: readonly UopsBackfillRequest[],
+    private readonly commitSha: string,
+    private readonly notifier: UopsBackfillNotifier,
   ) {
     super({ intervalMs: 1000 })
     this.logger = logger.for(this).tag({
@@ -39,29 +50,111 @@ export class UopsBackfillRunner extends TimeLoop {
 
   async run() {
     if (Date.now() < this.nextPoll) return
-    const job = await this.db.uopsBackfill.findRunnable(this.project.id)
-    if (!job || !sameRules(job, this.project)) {
-      this.nextPoll = Date.now() + 15000
+    const request = this.requests[this.index]
+    if (!request) {
+      this.pause()
       return
     }
-    if (job.status === 'queued') {
-      if (
-        !(await this.db.uopsBackfill.update(job.id, 'queued', {
-          status: 'running',
-          startedAt: new Date(),
-        }))
+    try {
+      await this.processRequest(request)
+    } catch (error) {
+      this.nextPoll = Date.now() + 60000
+      this.logger.error('Backfill failed', error, { id: request.id })
+      await this.notifier.alert(
+        request,
+        'error',
+        'Could not plan or publish. Check the backend logs.',
       )
-        return
-      this.logger.info('Started recount', { id: job.id })
     }
+  }
+
+  private async processRequest(request: UopsBackfillRequest) {
+    const job =
+      (await this.db.uopsBackfill.findById(request.id)) ??
+      (await startUopsBackfill(this.db, this.project, request, this.commitSha))
+    if (!job) {
+      this.nextPoll = Date.now() + 60000
+      if (UnixTime.now() > request.lastDay + UnixTime.DAY + UnixTime.HOUR) {
+        await this.notifier.alert(
+          request,
+          'not-ready',
+          'Waiting for closed activity data and a safe indexer height.',
+        )
+      }
+      return
+    }
+    assert(
+      job.projectId === this.project.id &&
+        job.projectId === request.projectId &&
+        job.firstDay === request.firstDay &&
+        job.lastDay === request.lastDay &&
+        job.allowDecrease === (request.allowDecrease ?? false),
+      'Reused backfill ID with a different scope',
+    )
+    if (job.status !== 'running' && job.status !== 'computed') {
+      if (job.status === 'failed' || job.status === 'stale') {
+        await this.notifier.alert(
+          request,
+          job.status,
+          job.status === 'stale'
+            ? `Publication stopped. ${job.error}`
+            : 'Job failed. Check the saved job and backend logs.',
+        )
+      } else if (job.status === 'applied') {
+        const days = await this.db.uopsBackfillDay.getByBackfillId(job.id)
+        const skipped = days.filter((d) => d.status === 'skipped')
+        if (skipped.length)
+          await this.notifier.alert(
+            request,
+            'skipped',
+            skipped
+              .map((d) => `${UnixTime.toYYYYMMDD(d.day)} skipped — ${d.note}`)
+              .join('\n'),
+          )
+      }
+      this.index++
+      return
+    }
+    if (!sameRules(job, this.project)) {
+      this.nextPoll = Date.now() + 60000
+      await this.notifier.alert(
+        request,
+        'waiting',
+        'Waiting for matching counting rules and project adjustment. Cancel and use a new ID to restart under changed rules.',
+      )
+      return
+    }
+    if (job.status === 'computed') {
+      await applyUopsBackfill(this.db, job.id, this.project)
+      return
+    }
+    if (
+      job.waitingReason === THROTTLED &&
+      job.waitingSince &&
+      Date.now() - job.waitingSince.getTime() < 5 * 60_000
+    )
+      return
+    if (
+      job.waitingSince &&
+      Date.now() - job.waitingSince.getTime() >= 60 * 60_000
+    ) {
+      await this.notifier.alert(
+        request,
+        'delayed',
+        `Waiting for an hour. ${job.waitingReason}`,
+      )
+    }
+    await this.advance(job)
+  }
+
+  private async advance(job: UopsBackfillRecord) {
     const days = await this.db.uopsBackfillDay.getByBackfillId(job.id)
     const index = days.findIndex((day) => day.status === 'pending')
     const day = days[index]
     if (!day) {
-      // All days were skipped during planning, or the last block paused the job.
+      // All days were skipped during planning, or the last block hit a rate limit.
       await this.db.uopsBackfill.update(job.id, 'running', {
-        status: 'computed',
-        computedAt: new Date(),
+        ...finish(days),
         waitingReason: null,
         waitingSince: null,
       })
@@ -80,7 +173,7 @@ export class UopsBackfillRunner extends TimeLoop {
     // checkpoint (including its JSON snapshot) on every poll.
     if (
       result.wait &&
-      !result.pause &&
+      result.wait !== THROTTLED &&
       result.wait === job.waitingReason &&
       day.nextBlock === expected
     )
@@ -93,29 +186,25 @@ export class UopsBackfillRunner extends TimeLoop {
       if (!(await this.db.uopsBackfillDay.checkpoint(day, expected))) return
       const waitingReason = result.wait ?? null
       const waitingSince =
-        waitingReason === current.waitingReason
+        waitingReason !== THROTTLED && waitingReason === current.waitingReason
           ? current.waitingSince
           : waitingReason
             ? new Date()
             : null
-      const status = result.error
-        ? 'failed'
-        : result.pause
-          ? 'paused'
-          : finished
-            ? 'computed'
-            : 'running'
+      const outcome = result.error
+        ? { status: 'failed' as const, error: result.error }
+        : finished && !result.wait
+          ? finish(days)
+          : { status: 'running' as const }
       await this.db.uopsBackfill.update(job.id, 'running', {
-        status,
+        ...outcome,
         waitingReason,
         waitingSince,
-        error: result.error ?? null,
-        computedAt: status === 'computed' ? new Date() : null,
       })
-      if (status !== 'running')
+      if (outcome.status !== 'running')
         this.logger.info('Recount stopped', {
           id: job.id,
-          status,
+          status: outcome.status,
           block: day.nextBlock,
         })
     })
@@ -125,11 +214,11 @@ export class UopsBackfillRunner extends TimeLoop {
     job: UopsBackfillRecord,
     day: UopsBackfillDayRecord,
     parent: string | null,
-  ): Promise<{ wait?: string; pause?: boolean; error?: string }> {
+  ): Promise<{ wait?: string; error?: string }> {
     const { rpc, id } = this.project
     const pause = () => {
       this.previousRate = undefined
-      return { wait: THROTTLED, pause: true }
+      return { wait: THROTTLED }
     }
     const deadline = Date.now() + 10000
     for (let i = 0; i < CHUNK_SIZE; i++) {
@@ -194,7 +283,7 @@ export class UopsBackfillRunner extends TimeLoop {
           error: `Block ${day.nextBlock}: ${error instanceof Error ? error.message : 'RPC request failed'}`,
         }
       }
-      if (day.nextBlock > day.end) checkCounts(day)
+      if (day.nextBlock > day.end) checkCounts(day, job.allowDecrease)
       if ((rpc.getRateLimit()?.effectiveCallsPerMinute ?? rate) < rate)
         return pause()
       if (day.status !== 'pending' || Date.now() >= deadline) break
@@ -209,15 +298,24 @@ function skip(day: UopsBackfillDayRecord, reason: string) {
   return {}
 }
 
-function checkCounts(day: UopsBackfillDayRecord) {
+function checkCounts(day: UopsBackfillDayRecord, allowDecrease: boolean) {
   if (day.count !== day.storedCount)
     return skip(day, 'Daily transaction count differs')
   if (day.hours.some((h) => h.count !== h.storedCount))
     return skip(day, 'Hourly transaction count differs')
+  if (day.uopsCount < day.count || day.hours.some((h) => h.uopsCount < h.count))
+    return skip(day, 'Below transaction count')
+  if (
+    !allowDecrease &&
+    (day.uopsCount < (day.storedUopsCount ?? 0) ||
+      day.hours.some((h) => h.uopsCount < (h.storedUopsCount ?? 0)))
+  )
+    return skip(day, 'Unexpected decrease in UOPS')
   day.status = 'passed'
-  const flags = []
-  if (day.uopsCount < (day.storedUopsCount ?? 0))
-    flags.push('Below previous UOPS')
-  if (day.uopsCount < day.count) flags.push('Below transaction count')
-  day.note = flags.join(', ') || null
+}
+
+function finish(days: UopsBackfillDayRecord[]) {
+  return days.some((day) => day.status === 'passed')
+    ? { status: 'computed' as const, computedAt: new Date() }
+    : { status: 'failed' as const, error: 'No days passed validation' }
 }

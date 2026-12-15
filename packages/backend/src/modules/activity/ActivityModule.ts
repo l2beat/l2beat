@@ -3,11 +3,10 @@ import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
-import {
-  type BackfillProjects,
-  supportsBackfill,
-} from './backfill/planUopsBackfill'
+import { supportsBackfill } from './backfill/planUopsBackfill'
+import { UopsBackfillNotifier } from './backfill/UopsBackfillNotifier'
 import { UopsBackfillRunner } from './backfill/UopsBackfillRunner'
+import { UOPS_BACKFILLS } from './backfill/uopsBackfills'
 import { BlockActivityIndexer } from './indexers/BlockActivityIndexer'
 import { BlockTargetIndexer } from './indexers/BlockTargetIndexer'
 import { DayActivityIndexer } from './indexers/DayActivityIndexer'
@@ -46,7 +45,12 @@ export function initActivityModule({
   const indexerService = new IndexerService(database)
 
   const indexers: ActivityIndexer[] = []
-  const backfills: BackfillProjects = new Map()
+  const uopsNotifications = config.notifications && config.notifications.uops
+  const discord = uopsNotifications
+    ? new DiscordClient(uopsNotifications.discordWebhookUrl)
+    : undefined
+  const backfillNotifier = new UopsBackfillNotifier(database, logger, discord)
+  const unassigned = new Set(UOPS_BACKFILLS)
   const runners: UopsBackfillRunner[] = []
   const headFollowers: HeadFollower[] = []
 
@@ -88,11 +92,26 @@ export function initActivityModule({
         const adjustCountHash = hashJson(
           project.activityConfig.adjustCount ?? null,
         )
-        if (rpc && supportsBackfill(project, config.chainConfig)) {
+        const requests = UOPS_BACKFILLS.filter(
+          (r) => r.projectId === project.id,
+        )
+        if (
+          requests.length &&
+          rpc &&
+          supportsBackfill(project, config.chainConfig)
+        ) {
+          for (const request of requests) unassigned.delete(request)
           const backfill = { id: project.id, rpc, adjustCountHash }
-          backfills.set(project.id, backfill)
           runners.push(
-            new UopsBackfillRunner(database, backfill, blockSource, logger),
+            new UopsBackfillRunner(
+              database,
+              backfill,
+              blockSource,
+              logger,
+              requests,
+              config.health.commitSha,
+              backfillNotifier,
+            ),
           )
         }
         const fetcher =
@@ -248,19 +267,19 @@ export function initActivityModule({
     database,
     logger,
   )
-  const uopsNotifications = config.notifications && config.notifications.uops
-  const uopsCoverageNotifier = uopsNotifications
-    ? new UopsCoverageNotifier(
-        {
-          clock,
-          db: database,
-          discord: new DiscordClient(uopsNotifications.discordWebhookUrl),
-          projects: config.activity.projects,
-          backofficeEnvironment: uopsNotifications.backofficeEnvironment,
-        },
-        logger,
-      )
-    : undefined
+  const uopsCoverageNotifier =
+    uopsNotifications && discord
+      ? new UopsCoverageNotifier(
+          {
+            clock,
+            db: database,
+            discord,
+            projects: config.activity.projects,
+            backofficeEnvironment: uopsNotifications.backofficeEnvironment,
+          },
+          logger,
+        )
+      : undefined
 
   return {
     trpc: {
@@ -268,8 +287,6 @@ export function initActivityModule({
       trpcRouter: createActivityTrpcRouter({
         projects: config.activity.projects,
         signatures: new SignatureDatabase(),
-        backfills,
-        commitSha: config.health.commitSha,
       }),
     },
     start: async () => {
@@ -279,6 +296,17 @@ export function initActivityModule({
           await indexer.start()
         }),
       )
+      for (const request of unassigned) {
+        void backfillNotifier
+          .alert(
+            request,
+            'unsupported',
+            'Project is disabled or has no supported EVM block RPC.',
+          )
+          .catch((error) =>
+            logger.error('Could not report unsupported backfill', error),
+          )
+      }
       for (const runner of runners) runner.start()
       cleaner.start()
       uopsCoverageWriter.start()
