@@ -219,6 +219,7 @@
       "sinceBlock": 19550128,
       "values": {
         "$admin": "hyperevm:0x8E66c6AC847f06b9502fA2512435a62005f5Fb92",
+        "$adminProvenance": "slot",
         "$implementation": "hyperevm:0x7537af00779cc053a696e47ebd451b5bc4790DA3",
         "$pastUpgrades": [
           [

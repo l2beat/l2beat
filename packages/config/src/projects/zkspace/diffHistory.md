@@ -1,3 +1,104 @@
+Generated with discovered.json: 0x0c7d84a974f15dd8dfabffaeab438fc83e88c153
+
+# Diff at Mon, 14 Dec 2026 17:53:29 GMT:
+
+- id: dba57283
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1722503255
+- current timestamp: 1722503255
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1722503255 (main branch discovery), not current.
+
+```diff
+    contract VerifierExit (eth:0x1d8d584F1aef51ad5E2f436F057E43e0d788Be81) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSync (eth:0x5CDAF83E077DBaC2692b5864CA18b61d67453Be8) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Governance (eth:0x83Cb1531Ec8447366501aE440478da245EcffB89) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSwapListing (eth:0x8aA2C56dca9d59F4317c2fad632c192b18127709) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x686F756c64206E6f74206C657373207468656E20"]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Verifier (eth:0xB7A4f3eFBe8e2B2FC973FfDb1b1D7F19F012A7af) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract UniswapV2Factory (eth:0xc07f850b60E0EEd49a09E455b01a869C25963735) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2Ab734b9bBB0B82b191D102327a92124A22222A7","eth:0x64732d6D6174682d6164642d6F766572666c6f77"]
+    }
+```
+
+```diff
+    contract ZkSeaNFT (eth:0xc632347cc96A4400653E3514eA148630455295b5) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Zks Token (eth:0xe4815AE53B124e7263F08dcDBBB757d41Ed658c6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x20616C6c6f77616E636545524332303a20747261","eth:0x656420616C6C6F77616E63652062656c6F77207A"]
+    }
+```
+
 Generated with discovered.json: 0x496e5ec9fde2b110cd9aea264bfde9638f00c100
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

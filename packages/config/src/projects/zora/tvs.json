@@ -3,7 +3,7 @@
   "projectId": "zora",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "zora-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0x3e2Ea9B92B7E48A52296fD261dc26fd995284631",
             "decimals": 18,
             "sinceTimestamp": 1686693995
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0xD8AE5D4abB3D69656FEFF511839dd839A551104c",
+            "decimals": 18,
+            "sinceTimestamp": 1796143343
           }
         ]
       },

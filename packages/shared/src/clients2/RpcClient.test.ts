@@ -253,6 +253,31 @@ describe(RpcClient.name, () => {
       })
     })
 
+    it('logs each split, as the old client did', async () => {
+      const getLogs = mockFn<EthRpcClient['getLogs']>()
+        .rejectsWithOnce(
+          new Error(
+            'RPC call failed. RPC code: -32602, message: Log response size exceeded',
+          ),
+        )
+        .resolvesTo([])
+      const logger = mockObject<Logger>({ warn: () => {} })
+      const client = new RpcClient(
+        mockObject<EthRpcClient>({ getLogs }),
+        'ethereum',
+        undefined,
+        logger,
+      )
+
+      await client.getLogs(100, 200)
+
+      expect(logger.warn).toHaveBeenOnlyCalledWith(
+        'Limit exceeded for logs. Splitting in half',
+        { from: 100, to: 200, midpoint: 150 },
+      )
+      expect(getLogs).toHaveBeenCalledTimes(3)
+    })
+
     it('does not split a single block when limit exceeded', async () => {
       const error = new Error(
         'RPC call failed. RPC code: -32602, message: Log response size exceeded',

@@ -1,3 +1,130 @@
+Generated with discovered.json: 0xf358003eca2e02edc08d7bc72c03a73c7ffef2ab
+
+# Diff at Mon, 14 Dec 2026 17:52:57 GMT:
+
+- id: 21ed727b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1765784148
+- current timestamp: 1765784148
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1765784148 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0x07a00a617e1DaB02Aa31887Eb5d521d4529a32E3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract HermezAuctionProtocol (eth:0x15468b45eD46C8383F5c0b1b6Cf2EcF403C2AeC2) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Verifier2048 (eth:0x1DC4b451DFcD0e848881eDE8c7A99978F00b1342) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract WithdrawalDelayer (eth:0x392361427Ef5e17b69cFDd1294F31ab555c86124) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4465706f7369743a204445504f5349545F4f5645"]
+    }
+```
+
+```diff
+    contract Verifier400 (eth:0x3DAa0B2a994b1BC60dB9e312aD0a8d87a1Bb16D2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract VerifierWithdraw (eth:0x4464A1E499cf5443541da6728871af1D5C4920ca) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Hermez2 (eth:0x6D85D79D69b7e190E671C16e8611997152bD3e95) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1DC4b451DFcD0e848881eDE8c7A99978F00b1342","eth:0x3A204D41585f4e554D5f4255434B455453486572","eth:0x3DAa0B2a994b1BC60dB9e312aD0a8d87a1Bb16D2","eth:0x3a20524154455f424C4F434b535f4d5553545F42","eth:0x3a205749544844524157414C535F4d5553545f42","eth:0x4464A1E499cf5443541da6728871af1D5C4920ca","eth:0x616665417070726F76653a2045524332305F4150","eth:0x6166655472616E736665723a2045524332305F54","eth:0x6166655472616E7366657246726f6d3A20455243","eth:0x6166655472616e736665723A204554485F545241","eth:0xb6D3f1056c015962fA66A4020E50522B58292D1E"]
+    }
+```
+
+```diff
+    contract HermezAuctionProtocol2 (eth:0x9D62Cdc389caaB35ada830A7C6Ae847D5E8512C6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Hermez (eth:0xA68D85dF56E733A06443306A095646317B5Fa633) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1DC4b451DFcD0e848881eDE8c7A99978F00b1342","eth:0x3A204D41585f4e554D5f4255434B455453486572","eth:0x3DAa0B2a994b1BC60dB9e312aD0a8d87a1Bb16D2","eth:0x3a20524154455f424C4F434b535f4d5553545F42","eth:0x3a205749544844524157414C535F4d5553545f42","eth:0x4464A1E499cf5443541da6728871af1D5C4920ca","eth:0x616665417070726F76653a2045524332305F4150","eth:0x6166655472616E736665723a2045524332305F54","eth:0x6166655472616E7366657246726f6d3A20455243","eth:0x6166655472616e736665723A204554485F545241","eth:0xb6D3f1056c015962fA66A4020E50522B58292D1E"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xe1bbC673E537053c3536310851C6554BcfcF11Cd) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract HermezGovernance (eth:0xf1B3b124842555782F98bE08d1357ABb8013F11c) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Timelock (eth:0xf7b20368Fe3Da5CD40EA43d61F52B23145544Ec3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x616374696f6E3A2043616c6c206D75737420636F"]
+    }
+```
+
 Generated with discovered.json: 0x5bea5880af890f02d55d803c787a21a1a23dbda9
 
 # Diff at Mon, 15 Dec 2025 07:37:30 GMT:

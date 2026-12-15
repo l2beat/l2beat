@@ -14,6 +14,10 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import {
+  APPROVED_LIST_EVENTS,
+  PrivacyApprovedListIndexer,
+} from '../../modules/privacy/indexers/PrivacyApprovedListIndexer'
 import { PrivacyRelayerSampler } from '../../modules/privacy/PrivacyRelayerSampler'
 import { ERC20_TRANSFER_TOPIC } from '../../modules/privacy/utils/erc20'
 import { FeatureFlags } from '../FeatureFlags'
@@ -145,6 +149,62 @@ describe(getPrivacyConfig.name, () => {
     expect(config.priceConfigs).toHaveLength(0)
     expect(config.relayerConfigs).toHaveLength(1)
     expect(config.blockTimestampConfigs).toHaveLength(1)
+  })
+
+  it('follows the approved list of a project that tracks nothing else', async () => {
+    const project = await ps.getProject({
+      slug: 'privacy-pools',
+      select: ['privacyInfo'],
+    })
+    if (!project) throw new Error('Privacy Pools project not found')
+
+    const registry = ChainSpecificAddress.fromLong('ethereum', POOL)
+    const sinceTimestamp = UnixTime(1_700_000_000)
+    const listOnlyProject = {
+      ...project,
+      privacyInfo: {
+        ...project.privacyInfo,
+        tokens: [],
+        relayerTracking: undefined,
+        anonymitySet: undefined,
+        approvedList: {
+          registry,
+          sinceTimestamp,
+          extractor: 'privacyPoolsV2AspRootUpdated' as const,
+        },
+      },
+    }
+    const projectService = mockObject<ProjectService>({
+      getProjects: mockFn().resolvesToOnce([listOnlyProject]),
+    })
+
+    const config = await getPrivacyConfig(
+      projectService,
+      env,
+      new FeatureFlags('privacy'),
+      [],
+    )
+
+    if (!config) throw new Error('Privacy config not created')
+    const properties = {
+      projectId: project.id.toString(),
+      chain: 'ethereum',
+      address: POOL,
+      sinceTimestamp,
+      event: APPROVED_LIST_EVENTS.privacyPoolsV2AspRootUpdated,
+      extractor: 'privacyPoolsV2AspRootUpdated' as const,
+    }
+    expect(config.approvedListConfigs).toEqual([
+      {
+        id: PrivacyApprovedListIndexer.idToConfigurationId(properties),
+        ...properties,
+      },
+    ])
+    expect(config.chains).toEqual(['ethereum'])
+    expect(config.blockTimestampConfigs).toHaveLength(1)
+    expect(config.blockTimestampConfigs[0]?.sinceTimestamp).toEqual(
+      sinceTimestamp,
+    )
   })
 
   it('indexes key registrations of a project without token buckets', async () => {

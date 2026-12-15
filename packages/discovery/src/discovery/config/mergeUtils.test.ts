@@ -3,6 +3,7 @@ import {
   type MergePolicy,
   mergeRecordByName,
   mergeWithPolicy,
+  overrideDefined,
   overrideScalar,
   replaceArray,
 } from './mergeUtils'
@@ -14,7 +15,7 @@ describe(mergeWithPolicy.name, () => {
     tags: replaceArray,
   }
 
-  it('applies the per-key policy and produces every key of the policy', () => {
+  it('applies the per-key policy to defined merged values', () => {
     const result = mergeWithPolicy(
       samplePolicy,
       { name: 'base', tags: ['a', 'b'] },
@@ -22,6 +23,13 @@ describe(mergeWithPolicy.name, () => {
     )
 
     expect(result).toEqual({ name: 'base', tags: ['c'] })
+  })
+
+  it('omits keys whose merged value is undefined', () => {
+    const result = mergeWithPolicy(samplePolicy, { tags: ['a'] }, { tags: [] })
+
+    expect('name' in result).toEqual(false)
+    expect(Object.keys(result)).toEqual(['tags'])
   })
 
   it('refuses inputs carrying a key the policy does not name', () => {
@@ -71,5 +79,15 @@ describe(mergeRecordByName.name, () => {
       b: { severity: 'HIGH', tags: [] },
       c: { tags: ['z'] },
     })
+  })
+})
+
+describe(overrideDefined.name, () => {
+  it('keeps base only when override is undefined, and accepts null and falsy overrides', () => {
+    expect(overrideDefined<unknown>('base', undefined)).toEqual('base')
+    expect(overrideDefined<unknown>('base', null)).toEqual(null)
+    expect(overrideDefined<unknown>(true, false)).toEqual(false)
+    expect(overrideDefined<unknown>(1, 0)).toEqual(0)
+    expect(overrideDefined<unknown>('base', '')).toEqual('')
   })
 })

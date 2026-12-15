@@ -1,6 +1,7 @@
 import { expect } from 'earl'
 import {
   createPrivacyAnonymitySetConfigurationId,
+  createPrivacyApprovedListConfigurationId,
   stringifyPrivacyConfigurationParams,
 } from './createPrivacyConfigurationId'
 
@@ -23,5 +24,37 @@ describe(createPrivacyAnonymitySetConfigurationId.name, () => {
     expect(stringifyPrivacyConfigurationParams({ z: 1, a: 'two' })).toEqual(
       'a=two,z=1',
     )
+  })
+})
+
+describe(createPrivacyApprovedListConfigurationId.name, () => {
+  const identity = {
+    projectId: 'project-1',
+    chain: 'ethereum',
+    address: '0x1111111111111111111111111111111111111111',
+    extractor: 'privacyPoolsV2AspRootUpdated',
+  }
+
+  it('is stable, as stored rows are found by it', () => {
+    expect(createPrivacyApprovedListConfigurationId(identity)).toEqual(
+      'e7334577bb11',
+    )
+  })
+
+  it('tells projects and registries apart', () => {
+    const id = createPrivacyApprovedListConfigurationId(identity)
+
+    expect(
+      createPrivacyApprovedListConfigurationId({
+        ...identity,
+        projectId: 'project-2',
+      }),
+    ).not.toEqual(id)
+    expect(
+      createPrivacyApprovedListConfigurationId({
+        ...identity,
+        address: '0x2222222222222222222222222222222222222222',
+      }),
+    ).not.toEqual(id)
   })
 })

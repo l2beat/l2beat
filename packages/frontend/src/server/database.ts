@@ -1,16 +1,11 @@
-import type {
-  Database,
-  IdleConnectionError,
-  KyselyLogEvent,
+import type { Database, IdleConnectionError } from '@l2beat/database'
+import {
+  createDatabase,
+  createQueryLogger,
+  wrapDatabaseWithQueryNames,
 } from '@l2beat/database'
-import { compiledToSqlQuery, createDatabase } from '@l2beat/database'
 import { env } from '~/env'
 import { getLogger } from './utils/logger'
-import {
-  getQueryName,
-  getRequestContext,
-  wrapDatabaseWithQueryNames,
-} from './utils/requestContext'
 
 let db: Database | undefined
 let liveBlobsDb: Database | undefined
@@ -153,36 +148,5 @@ function readErrorCode(error: Error): string | undefined {
 }
 
 export function makeDbLogger(tag: string, baseLogger = getLogger()) {
-  const logger = baseLogger.for(tag)
-
-  return (event: KyselyLogEvent) => {
-    const requestContext = getRequestContext()
-    const userWaiting = requestContext?.userWaiting ?? false
-    const failed = event.level === 'error'
-    // Polling and cache refreshes would bury the queries users wait on.
-    if (!failed && !userWaiting) {
-      return
-    }
-
-    const fields = {
-      queryName: getQueryName(),
-      durationMs: event.queryDurationMillis,
-      userWaiting,
-      requestId: requestContext?.requestId,
-      requestPath: requestContext?.requestPath,
-      trpcPath: requestContext?.trpcPath,
-      sql: compiledToSqlQuery(event.query),
-      ...(env.NODE_ENV === 'production'
-        ? {
-            sqlTemplate: event.query.sql,
-            queryParameters: JSON.stringify(event.query.parameters),
-          }
-        : {}),
-    }
-    if (failed) {
-      logger.error('Query failed', { ...fields, error: event.error })
-    } else {
-      logger.info('Query executed', fields)
-    }
-  }
+  return createQueryLogger(baseLogger.for(tag), env.NODE_ENV === 'production')
 }

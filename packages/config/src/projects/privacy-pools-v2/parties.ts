@@ -44,8 +44,9 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       see: {
         sentiment: 'warning',
-        text: 'Later payees inherit the note’s label. The first update listing it often points to a single deposit, even among decoys.',
+        text: 'Recipients can compare a note’s label with approved list updates to narrow its source, often to one deposit.',
         sources: [
+          { section: 'privacy-approved-list' },
           { contract: 'PoolVault' },
           {
             title: 'Transact circuit',

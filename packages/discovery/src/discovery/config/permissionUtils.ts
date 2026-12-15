@@ -2,6 +2,7 @@ import {
   type MergePolicy,
   mergeRecordByName,
   mergeWithPolicy,
+  overrideDefined,
   overrideScalar,
   replaceArray,
 } from './mergeUtils'
@@ -23,6 +24,8 @@ export const permissionFieldPolicy: MergePolicy<ContractPermissionField> = {
 
 const permissionContractPolicy: MergePolicy<ContractPermission> = {
   canActIndependently: overrideScalar,
+  dependencies: mergeRecordByName(overrideDefined),
+  nonBlockingSafeGuardFor: overrideScalar,
   fields: mergeRecordByName<ContractPermissionField>((base, override) =>
     mergeWithPolicy(permissionFieldPolicy, base, override),
   ),

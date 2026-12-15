@@ -15,6 +15,8 @@
       "sinceBlock": 19093746,
       "values": {
         "$admin": "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0",
         "$pastUpgrades": [
           [
@@ -60,6 +62,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "blockedLibrary": "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862",
@@ -114,7 +119,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "messageLibType": 2,
         "version": {
           "major": "18446744073709551615",
@@ -155,6 +162,7 @@
       "sinceTimestamp": 1706495231,
       "sinceBlock": 19109198,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -195,6 +203,7 @@
       "sinceTimestamp": 1706307995,
       "sinceBlock": 19093742,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -260,6 +269,9 @@
       "sinceTimestamp": 1730488859,
       "sinceBlock": 21094853,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getTreasuryAndNativeFeeCap": [
           "eth:0x0000000000000000000000000000000000000000",
@@ -302,6 +314,10 @@
       "sinceTimestamp": 1707185231,
       "sinceBlock": 19166120,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "composeMsgSender": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
@@ -345,6 +361,7 @@
       "sinceTimestamp": 1706307875,
       "sinceBlock": 19093732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5"
       },
@@ -367,6 +384,7 @@
       "sinceTimestamp": 1732036019,
       "sinceBlock": 21223166,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -399,6 +417,7 @@
       "sinceTimestamp": 1706489567,
       "sinceBlock": 19108732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -435,6 +454,7 @@
       "sinceTimestamp": 1715005223,
       "sinceBlock": 19811600,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -451,6 +471,7 @@
           "eth:0x746d6a9f789999799AE7f5d62Aa70422F86826b6"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 6,
         "domainSeparator": "0x0655f07c5e4870059d3d504f319f9b29efce350208a163197b093c66abf5f8f2",
         "getChainId": 1,
@@ -483,6 +504,9 @@
       "sinceTimestamp": 1706307839,
       "sinceBlock": 19093729,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getExecutorConfig": {
           "maxMessageSize": 10000,
@@ -533,6 +557,7 @@
       "sinceTimestamp": 1748566235,
       "sinceBlock": 22592087,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$members": [
           "eth:0x67D4d42CEB2144C7CB92e820CA74000910563B23",
@@ -580,6 +605,9 @@
       "sinceTimestamp": 1706307863,
       "sinceBlock": 19093731,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getUlnConfig": {
           "confirmations": 64,

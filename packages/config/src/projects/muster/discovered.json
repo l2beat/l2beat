@@ -20,6 +20,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x660ea1675F7323dC3Ba0c8dDFB593225Eb01E3C1",
         "$pastUpgrades": [
           [
@@ -76,6 +77,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xDD262dfDf2FCe29696f54eC5bB82C6994Ec2F639",
         "$pastUpgrades": [
           [
@@ -172,6 +174,7 @@
       "sinceBlock": 358506342,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x1Ef281CD6BD48affD9C44Cb590858FCfF92DE821",
         "$pastUpgrades": [
           [
@@ -298,6 +301,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xf4d69939895E5f1d1ddCa96E5f93A878c80368c3",
         "$pastUpgrades": [
           [
@@ -366,6 +370,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x81F6f682cA9bB29D759ce12d7067E1c6EF533096",
         "$pastUpgrades": [
           [
@@ -453,6 +458,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x4ca08847418DE7860a6da0De2e5536F1Cd78458A",
         "$pastUpgrades": [
           [
@@ -662,6 +668,7 @@
       "sinceBlock": 159001296,
       "values": {
         "$admin": "arb1:0x37119EAcFBc1c83DDAf80F6705b6B19630C101C4",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xfEB2537afD8519d16d0CcEa741A70f97f3D4288B",
         "$pastUpgrades": [
           [

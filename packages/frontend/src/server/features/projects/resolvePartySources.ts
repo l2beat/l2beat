@@ -12,6 +12,7 @@ type PartySectionSource = Extract<PartySource, { section: string }>
  * silently dropping every link to that section.
  */
 const SOURCE_SECTION_ID: Record<PartySectionSource['section'], SectionId> = {
+  'privacy-approved-list': 'privacy-approved-list',
   permissions: 'permissions',
   verifiers: 'verifiers',
   'trusted-setups': 'trusted-setups',

@@ -1,6 +1,7 @@
 import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import type { ContractSource } from '../../utils/IEtherscanClient'
 import { BatchingAndCachingProvider } from './BatchingAndCachingProvider'
 import type { LowLevelProvider } from './LowLevelProvider'
 import type { MulticallClient } from './multicall/MulticallClient'
@@ -294,6 +295,54 @@ describe(BatchingAndCachingProvider.name, () => {
     })
   })
 
+  describe(BatchingAndCachingProvider.prototype.getSource.name, () => {
+    const address = EthereumAddress.random()
+    const cached = source('Fallback', 'blockscout:https://fallback.example')
+
+    function setup(preferred: ContractSource | undefined) {
+      const write = mockFn<[string], void>().returns(undefined)
+      const cache = mockObject<ReorgAwareCache>({
+        entry: mockFn().resolvesTo({
+          read: () => JSON.stringify(cached),
+          write,
+        }),
+      })
+      const provider = mockObject<LowLevelProvider>({
+        getSourceRankedAbove: mockFn().resolvesTo(preferred),
+      })
+      const batchingProvider = new BatchingAndCachingProvider(
+        cache,
+        provider,
+        mockObject<MulticallClient>(),
+        logger,
+      )
+      return { batchingProvider, provider, write }
+    }
+
+    it('replaces a cached source once a preferred explorer verifies the contract', async () => {
+      const preferred = source('Primary', 'sourcify:default')
+      const { batchingProvider, provider, write } = setup(preferred)
+
+      const result = await batchingProvider.getSource(address)
+
+      expect(result).toEqual(preferred)
+      expect(provider.getSourceRankedAbove).toHaveBeenOnlyCalledWith(
+        address,
+        cached.explorer,
+      )
+      expect(write).toHaveBeenOnlyCalledWith(JSON.stringify(preferred))
+    })
+
+    it('keeps the cached source when no preferred explorer verifies the contract', async () => {
+      const { batchingProvider, write } = setup(undefined)
+
+      const result = await batchingProvider.getSource(address)
+
+      expect(result).toEqual(cached)
+      expect(write).not.toHaveBeenCalled()
+    })
+  })
+
   describe('batch flush failure', () => {
     function setup() {
       const cache = mockObject<ReorgAwareCache>({
@@ -341,3 +390,18 @@ describe(BatchingAndCachingProvider.name, () => {
     })
   })
 })
+
+function source(name: string, explorer: string): ContractSource {
+  return {
+    name,
+    rootFile: `${name}.sol`,
+    isVerified: true,
+    abi: [],
+    solidityVersion: '0.8.28',
+    constructorArguments: '',
+    files: { [`${name}.sol`]: `contract ${name} {}` },
+    remappings: [],
+    libraries: {},
+    explorer,
+  }
+}

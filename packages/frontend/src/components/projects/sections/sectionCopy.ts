@@ -176,6 +176,48 @@ export function anonymitySetCoverageNote(
   return `Depositors were identified for ${formatNumberWithCommas(coverage.attributed)} of ${formatNumberWithCommas(coverage.total)} deposits (${percentage}%) during the last ${windowDays} complete UTC days. The remaining deposits are not counted.`
 }
 
+/** The approved list section of a privacy project, shared with its markdown. */
+export const APPROVED_LIST_COPY = {
+  description: [
+    'An association set provider (ASP) decides which deposits can be withdrawn or spent privately.',
+    "Every private transfer gives the recipient the original deposit's label. They can check past lists to see when its hash first appeared. Often only one deposit falls between updates, making it the likely source.",
+    'Each deposit includes encrypted data that lets the ASP derive its label. The ASP controls the root, a hash of the approved list. Every private spend must prove its label is approved under the latest root. By listing just one real label among decoys, the ASP could link every succesful withdrawal to that deposit, for example.',
+  ],
+  indexingNote:
+    'The published lists are still being indexed. The section fills once the first one is read.',
+  chartTitle: 'List entries and deposits',
+  chartDescription:
+    'Where list entries outnumber deposits, the gap shows the minimum number of decoys.',
+  removalsTitle: 'Removals',
+  removalsDescription:
+    'Removing a label blocks private withdrawal of all funds carrying it, even after they change hands.',
+  noRemovals: 'No removals detected in the verified lists.',
+  sourceNote:
+    'Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
+  stats: {
+    removed: {
+      label: 'Entries removed',
+      tooltip:
+        'An update usually removes an entry to ban a deposit and its descendants from the anonymous pool. “Still off” counts entries missing from the latest verified list.',
+    },
+    decoys: {
+      label: 'Minimum decoys',
+      tooltip:
+        'Decoys are entries that belong to no deposit. They are added to make it harder to publicly link labels to their deposit. Each deposit has one label, so any entries beyond the number of deposits must be decoys.',
+    },
+    singleDeposit: {
+      label: 'Updates after one deposit',
+      tooltip:
+        'The share of list updates with exactly one deposit since the previous update. The ASP may approve that deposit later.',
+    },
+    depositToUpdate: {
+      label: 'Median deposit to next update',
+      tooltip:
+        'The median time from a deposit to the next list update, whether or not it includes that deposit.',
+    },
+  },
+} as const
+
 export function gardenVerdictText(listing: GardenListing) {
   switch (listing) {
     case 'listed':

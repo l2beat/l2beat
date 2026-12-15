@@ -34,6 +34,7 @@
           "arb-nova:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C",
           "arb-nova:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe"
         ],
+        "$safeGuard": "arb-nova:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xb109fb948717f8bb6700d20995d08fce138e8d65c54620fa126ece0b222b3831",
         "getChainId": 42170,
@@ -217,6 +218,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x660ea1675F7323dC3Ba0c8dDFB593225Eb01E3C1",
         "$pastUpgrades": [
           [
@@ -273,6 +275,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x18FD37A4FB9E1F06d9383958aFd236771F15A8cb",
         "$pastUpgrades": [
           [
@@ -386,6 +389,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x8F77B0d1e891C87F2987Afb476d74e2a71341b0d",
         "$pastUpgrades": [
           [
@@ -547,6 +551,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x302275067251F5FcdB9359Bda735fD8f7A4A54c0",
         "$pastUpgrades": [
           [
@@ -605,6 +610,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0xe0978394BEe15a49583fF833a80Bd426c17B68e4",
         "$pastUpgrades": [
           [
@@ -692,6 +698,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x1Cc23D484454468C208e4d737288937862b8ecC9",
         "$pastUpgrades": [
           [
@@ -817,6 +824,7 @@
       "sinceBlock": 55663578,
       "values": {
         "$admin": "arb-nova:0x27C7Bfd2cC11429e9b80c443b42FDBe4754F6c91",
+        "$adminProvenance": "slot",
         "$implementation": "arb-nova:0x001B9eDD86D3674fc8aACc98Bf85f08851281Bc4",
         "$pastUpgrades": [
           [

@@ -87,6 +87,8 @@ export interface PrivacyProjectDetails {
   referenceApp?: ProjectPrivacyReferenceApp
   anonymitySetType: PrivacyAnonymitySetType | undefined
   ellipticCurveBreakNote: string | undefined
+  /** The project's approved list is followed, see `ProjectPrivacyApprovedList`. */
+  hasApprovedList: boolean
   hasTvl: boolean
   detailedDescription?: string
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
@@ -321,6 +323,7 @@ export async function getPrivacyProjectDetails(
     anonymitySetType: getPrivacyAnonymitySetType(project),
     ellipticCurveBreakNote:
       project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
+    hasApprovedList: project.privacyInfo.approvedList !== undefined,
     hasTvl: project.tvsConfig !== undefined,
     detailedDescription:
       project.privacyInfo.detailedDescription ??

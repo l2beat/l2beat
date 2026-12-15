@@ -34,6 +34,7 @@
       "sinceTimestamp": 1626352379,
       "sinceBlock": 12831566,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "hasRegisteredFact": true,
         "identify": "StarkWare_OrderRegistry_2021_1"
@@ -54,6 +55,11 @@
       "sinceTimestamp": 1648452775,
       "sinceBlock": 14473373,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xc00e94Cb662C3520282E6f5717214004A7f26888"
+        ],
         "$immutable": true,
         "broker": "eth:0xe7c753895d492f8D4B06a2A1B16c1aEF2A7d16E5",
         "comp": "eth:0xc00e94Cb662C3520282E6f5717214004A7f26888",
@@ -79,6 +85,7 @@
       "sinceTimestamp": 1640107463,
       "sinceBlock": 13849860,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "gpsContract": "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60",
         "hasRegisteredFact": true,
@@ -145,6 +152,25 @@
       "sinceBlock": 14225869,
       "values": {
         "$admin": "eth:0x1E153596BceB29c6EAE88DDB290eBeCC3FE9735e",
+        "$bytecodeAddresses": [
+          "eth:0x105111149154d4D7D393d517d0d3d395149050D5",
+          "eth:0x11115413d4D25517d393D517D0D05390d1531151",
+          "eth:0x11115413d4d25517D25394D551919250D2515395",
+          "eth:0x115395149657D113D154d7D393d517D1561254d5",
+          "eth:0x1253959053125117d3919517d054d4D15517d251",
+          "eth:0x13D491115497d493D3d517D25390d3D4949150d5",
+          "eth:0x159055531517d493D3D517d25390d3d4949150d5",
+          "eth:0x24b7383abA1037bABa1037B3103137BAB7323997",
+          "eth:0x2e436F6E646974696f6E20666F72207468652063",
+          "eth:0x2e7075626C6963496E70757420646F6573206e6F",
+          "eth:0x454e5452595f414C52454144595f455849535453",
+          "eth:0x474f5645524E4f525f53454C465f52454d4f5645",
+          "eth:0x494E56414c49445f41535345545f535452494E47",
+          "eth:0x494e53554646494349454E545f42414C414e4345",
+          "eth:0x616374696f6E2062617463682E496e76616c6964",
+          "eth:0x696F6E2E556E737570706F72746564206D6f6469",
+          "eth:0x6d736748617368206f7574206F662072616E6765"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0x4EDD62189732e9fF476ABa880b48c29432A7AC9B",
@@ -273,6 +299,7 @@
       "sinceTimestamp": 1583280535,
       "sinceBlock": 9601359,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "decimals": 18,
         "DELEGATION_TYPEHASH": "0xe48329057bfd03d55e49b547132e39cffd9c1820ad7b9d4c5307691425d15adf",
@@ -307,6 +334,7 @@
       "sinceTimestamp": 1648452641,
       "sinceBlock": 14473363,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "EXP_TIME": 2000000,
         "nonce": 23,
@@ -328,7 +356,7 @@
       "deployerAddress": "eth:0x1E153596BceB29c6EAE88DDB290eBeCC3FE9735e",
       "sinceTimestamp": 1650870230,
       "sinceBlock": 14652355,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xF000A3B10e1920aDC6e7D829828e3357Fc5128A9": ""
       }

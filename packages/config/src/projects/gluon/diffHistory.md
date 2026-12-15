@@ -1,3 +1,110 @@
+Generated with discovered.json: 0x35ec42a5a06852a16d7d365d86a73c7d41544314
+
+# Diff at Mon, 14 Dec 2026 17:52:55 GMT:
+
+- id: a40b60e9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1737625319
+- current timestamp: 1737625319
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1737625319 (main branch discovery), not current.
+
+```diff
+    contract SpotData (eth:0x0d283D685F0A741C463846176e4c8EFF90D3F9EC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RegistryData (eth:0x0fC25C7931679B838209c484d49Df0Cb9E633C41) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SpotLogic (eth:0x2D627FF93d32f5FEBb04d68409A889895B4aef2D) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x657175656E6365696e76616c69642073656e6465","eth:0x746F55696e7436345F6f75744f66426F756e6473","eth:0x746f55696e7433325f6F75744F66426f756E6473"]
+    }
+```
+
+```diff
+    contract RegistryLogic (eth:0x385827aC8d1AC7B2960D4aBc303c843D9f87Bb0C) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656E6465723B206d757374206265207570677261"]
+    }
+```
+
+```diff
+    contract DerivativesData (eth:0x563052914Fd973a2305763269A106a7B0B6D50Cc) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Gluon (eth:0x75ACe7a086eA0FB1a79e43Cc6331Ad053d8C67cB) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x206e6F74207965742070726F766973696f6E6564","eth:0x75636365737366756c207472616e736665726E6F"]
+    }
+```
+
+```diff
+    contract ApiKeyRegistry (eth:0x7B70aCD346892736f9f6c7F4f196B07400a50Da0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakeLogic (eth:0x84e34fD82FC368F1a072075114AdC4b552a7a1F4) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520617070206f776e657263616e206F6E"]
+    }
+```
+
+```diff
+    contract StakeData (eth:0xaB3AC436D66CBEeDc734ed2c1562c3a213c9bc77) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LegacyTokensExtension (eth:0xDA88EfA53c85Afa30564bb651A2E76b99a232082) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DerivativesLogic (eth:0xDfBFe895e07e5115773Cb9631CB2148114589caC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x657175656E6365696e76616c69642073656e6465"]
+    }
+```
+
 Generated with discovered.json: 0x12b22e2f2f109f7b0f36c05b9b8d80452d143150
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

@@ -1,9 +1,6 @@
+import { getRequestContext, runWithRequestContext } from '@l2beat/database'
 import { trpcTransformer } from '@l2beat/shared-pure'
 import { initTRPC } from '@trpc/server'
-import {
-  getRequestContext,
-  runWithRequestContext,
-} from '~/server/utils/requestContext'
 
 export const createTRPCContext = (opts: { headers: Headers }) => {
   return {
