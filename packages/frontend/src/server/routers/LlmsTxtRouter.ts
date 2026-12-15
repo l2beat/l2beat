@@ -14,6 +14,7 @@ import {
   SITE_NAME_WITH_FORMER,
 } from '~/consts/siteName'
 import { env } from '~/env'
+import { POST_QUANTUM_PATH } from '~/pages/post-quantum/postQuantumConstants'
 import { BN254_FLOWS_PATH } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import {
   type LinkListSection,
@@ -274,6 +275,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
         path: markdownAlternate('/zk-catalog.md'),
         description:
           'Markdown list of every active proving system in the ZK catalog with creator, trusted setups, verifier counts and page URL.',
+      },
+      {
+        name: 'PQ smart contract readiness',
+        path: `${POST_QUANTUM_PATH}.md`,
+        description:
+          'Contracts relying on cryptography that is not post-quantum secure, per project.',
       },
       {
         name: 'All liquid staking protocols',

@@ -1,0 +1,19 @@
+{
+  "exclude": [
+    "eth:0x2C24B57e2CCd1f273045Af6A5f632504C432374F",
+    "eth:0x2DC70fb75b88d2eB4715bc06E1595E6D97c34DFF",
+    "eth:0x3DD459dE96F9C28e3a343b831cbDC2B93c8C4855",
+    "eth:0x53E82ABbb12638F09d9e624578ccB666217a765e",
+    "eth:0x6d4f9f9f8f0155509ecd6Ac6c544fF27999845CC"
+  ],
+  "include": [
+    {
+      "address": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "katana:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

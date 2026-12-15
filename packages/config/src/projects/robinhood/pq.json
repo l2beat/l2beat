@@ -1,0 +1,13 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "robinhood:0x6b9F63817F1442e40Bb9c3C2207758934C323FdC",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "robinhood:0x4C0360aFedD31e53718e4343F95E40b692402462",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}
