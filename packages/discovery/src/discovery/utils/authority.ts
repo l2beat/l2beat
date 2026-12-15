@@ -357,6 +357,15 @@ export function deriveContractAuthority(
       for (const { actorField, perm } of mutators) {
         if (entry.errors?.[actorField] !== undefined) {
           unresolved = true
+          continue
+        }
+        if (
+          actorField === '$admin' &&
+          perm.type === 'upgrade' &&
+          proxyAuth.kind !== 'verified'
+        ) {
+          unresolved = true
+          continue
         }
         rawHolders.push(...toAddressArray(entry.values?.[actorField]))
 
