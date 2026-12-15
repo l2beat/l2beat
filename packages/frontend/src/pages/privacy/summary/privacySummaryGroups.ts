@@ -10,7 +10,6 @@ export const PRIVACY_SUMMARY_OPTIONAL_COLUMNS = {
   tvl: 'totalValueLockedUsd',
   volume30d: 'totalValueDeposited30dUsd',
   anonymitySet: 'anonymitySet',
-  trustedSetup: 'trustedSetup',
 } as const
 
 export type PrivacySummaryOptionalColumn =
@@ -52,8 +51,8 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
     label: 'Recipient privacy',
     description:
       'Hides who is paid. Each payment lands at a fresh one-time address.',
-    // Stealth payments lock nothing in a contract and need no ZK proofs.
-    hiddenColumns: [COLUMNS.tvl, COLUMNS.trustedSetup],
+    // Stealth payments have no pooled balance to track.
+    hiddenColumns: [COLUMNS.tvl],
     // Stealth payments have no pool to hide in; the crowd is everyone who
     // registered keys.
     anonymitySetType: 'key-registrations',
@@ -62,24 +61,16 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
     field: 'amount',
     label: 'Amount privacy',
     description: 'Hides how much moves. Balances and transfers are encrypted.',
-    // No ZK proofs, and the crowd a deposit hides in says nothing about how
-    // well its amount is hidden.
-    hiddenColumns: [
-      COLUMNS.volume30d,
-      COLUMNS.trustedSetup,
-      COLUMNS.anonymitySet,
-    ],
+    // A depositor count does not measure how well an amount is hidden.
+    hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet],
   },
 ]
 
-/** Keeps the entries' order, so each group stays ranked by privacy. */
+/** Keeps the entries' order, so each group stays ranked by Sovereignty. */
 export function getPrivacySummaryGroups(
   entries: PrivacySummaryEntry[],
 ): PrivacySummaryGroup[] {
-  const byField = groupBy(
-    entries,
-    (entry) => entry.adversaries.promise.protects,
-  )
+  const byField = groupBy(entries, (entry) => entry.promise.protects)
   const unsupported = Object.keys(byField).filter(
     (field) => !GROUPS.some((group) => group.field === field),
   )

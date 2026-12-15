@@ -84,7 +84,7 @@ async function loadPrivacyProjectPage(manifest: Manifest, slug: string) {
           name: details.name,
           category: details.category.label,
           description: details.display.description,
-          promise: details.adversaries.promise.text,
+          promise: details.promise.text,
         }),
         // Derived from the slug, not the request URL: the cache entry is
         // shared by every request for the project, including the .md one.

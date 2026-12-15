@@ -9,10 +9,7 @@ export const CROP_NOTES = {
       : 'Passes the walkaway test.',
   infiniteExitWindow:
     'The core contracts are immutable and cannot be paused, so the exit window is infinite.',
-  /**
-   * For privacy projects, whose exit window also counts the app and servers,
-   * so immutable contracts alone do not make it infinite.
-   */
+  /** Immutable contracts alone say nothing about app or server control. */
   immutableCore: 'The core contracts are immutable and cannot be paused.',
   notReviewed: {
     circuitBreakers: 'Circuit breakers and rate limits.',

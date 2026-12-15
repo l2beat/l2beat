@@ -12,7 +12,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet requires a registered name to access an account on a new device.
+Accounts sign with a passkey. The released wallet requires a registered name to access an account on a new device. Losing the last passkey can lock the user out of their account.
 
 ### App
 The ratings cover DAI payments and sUSDS savings.
@@ -38,7 +38,7 @@ For ENS lookups, the resolver operator derives each deposit address from a secre
 
 ### Exits
 
-**Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portal, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum and use proofs without zero knowledge.
+**Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portal, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum and use proofs without zero knowledge. An invalid execution or refund proof would also have to get past the enclave checks to release funds.
 
 ### Compliance
 The assessed wallet sends Ethereum addresses to Predicate through zk.money for screening. Funding a deposit SIPA directly sends none. The relayer screens token movements against OFAC and optionally Predicate, and self-submitted sweeps and withdrawals skip it. Screening happens only in these offchain services.

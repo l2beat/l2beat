@@ -18,28 +18,16 @@ import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { ValueWithPercentageChange } from '~/components/table/cells/ValueWithPercentageChange'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { withChangeSort } from '~/components/table/sorting/changeSortColumn'
-import {
-  adjustTableValue,
-  sortTableValues,
-} from '~/components/table/sorting/sortTableValues'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
-import { getPrivacyAdversariesTableValue } from '../../adversaries/privacyAdversaryUi'
-import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS,
-  PRIVACY_COLUMN_SECTION_IDS,
-} from '../../privacySummaryColumns'
-import { PrivacyRosetteCell } from '../../rosette/PrivacyRosetteCell'
 import { toPrivacyProjectCellProject } from '../../toPrivacyProjectCellProject'
+import { compareSovereignty } from '../compareSovereignty'
 import {
   PRIVACY_SUMMARY_OPTIONAL_COLUMNS as OPTIONAL_COLUMNS,
   type PrivacySummaryOptionalColumn,
 } from '../privacySummaryGroups'
 import { AnonymitySetCell } from './AnonymitySetCell'
-import { PrivacyAssessmentCell } from './PrivacyAssessmentCell'
-import { PrivacyTrustedSetupCell } from './PrivacyTrustedSetupCell'
 
 const columnHelper = createColumnHelper<PrivacySummaryEntry>()
 
@@ -77,10 +65,10 @@ export function PrivacySummaryTable({
         left: ['#', 'logo'],
       },
     },
-    // The server already hands the entries over in privacy order; starting the
+    // The server already hands the entries over in Sovereignty order; starting the
     // table on the same column marks its arrow so the ordering is visible.
     initialState: {
-      sorting: [{ id: 'adversaries', desc: true }],
+      sorting: [{ id: PARTIES.sectionId, desc: false }],
     },
   })
 
@@ -117,47 +105,22 @@ function getColumns(anonymitySetTooltip: string | undefined) {
         headClassName: 'pl-4',
       },
     }),
-    columnHelper.accessor(
-      (entry) => getPrivacyAdversariesTableValue(entry.adversaries),
-      {
-        id: 'adversaries',
-        header: PRIVACY_ASSESSMENT.title,
-        cell: (ctx) => (
-          <PrivacyRosetteCell
-            adversaries={ctx.row.original.adversaries}
-            href={ctx.row.original.href}
-            isUnderReview={ctx.row.original.isUnderReview}
-          />
-        ),
-        sortDescFirst: true,
-        sortingFn: (a, b) =>
-          sortTableValues(
-            getPrivacyAdversariesTableValue(a.original.adversaries),
-            getPrivacyAdversariesTableValue(b.original.adversaries),
-          ),
-        meta: {
-          align: 'center',
-          tooltip: PRIVACY_ASSESSMENT.tooltip,
-        },
-      },
-    ),
-    // Prototype of the rosette proposal, beside today's rosette for comparison.
-    columnHelper.display({
-      id: 'parties',
+    columnHelper.accessor('parties', {
+      id: PARTIES.sectionId,
       header: PARTIES.title,
-      cell: (ctx) =>
-        ctx.row.original.parties ? (
-          <PartiesCell
-            values={ctx.row.original.parties}
-            href={ctx.row.original.href}
-          />
-        ) : (
-          <NoDataBadge />
-        ),
+      cell: (ctx) => (
+        <PartiesCell
+          values={ctx.getValue()}
+          href={ctx.row.original.href}
+          isUnderReview={ctx.row.original.isUnderReview}
+        />
+      ),
+      sortDescFirst: false,
+      sortingFn: (a, b) => compareSovereignty(a.original, b.original),
       meta: {
         align: 'center',
         tooltip:
-          'Each slice shows one party’s strongest power. It can expose private information, prevent ordinary use or put funds at risk.',
+          'Who can see private activity, stop you or take control? Each slice shows one party’s strongest power.',
       },
     }),
     ...withChangeSort(
@@ -232,65 +195,5 @@ function getColumns(anonymitySetTooltip: string | undefined) {
         },
       },
     ),
-    columnHelper.group({
-      id: 'protocolRisks',
-      columns: [
-        columnHelper.display({
-          id: OPTIONAL_COLUMNS.trustedSetup,
-          header: 'Setup',
-          cell: (ctx) => (
-            <PrivacyTrustedSetupCell
-              trustedSetup={ctx.row.original.trustedSetup}
-              href={ctx.row.original.href}
-            />
-          ),
-          enableSorting: false,
-          meta: {
-            align: 'center',
-            tooltip: PRIVACY_COLUMN_DESCRIPTIONS.trustedSetup,
-          },
-        }),
-        columnHelper.accessor((entry) => adjustTableValue(entry.exitWindow), {
-          id: 'exitWindow',
-          header: 'Exit',
-          cell: (ctx) => (
-            <PrivacyAssessmentCell
-              value={ctx.row.original.exitWindow}
-              walkawayTest={ctx.row.original.exitWindow.walkawayTest}
-              href={`${ctx.row.original.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
-            />
-          ),
-          sortDescFirst: true,
-          sortUndefined: 'last',
-          sortingFn: (a, b) =>
-            sortTableValues(a.original.exitWindow, b.original.exitWindow),
-          meta: {
-            align: 'center',
-            tooltip: `${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow} ${PRIVACY_COLUMN_DESCRIPTIONS.walkawayTest}`,
-          },
-        }),
-        columnHelper.accessor(
-          (entry) => adjustTableValue(entry.reproducibility),
-          {
-            id: 'reproducibility',
-            header: 'Repro',
-            cell: (ctx) => (
-              <PrivacyAssessmentCell value={ctx.row.original.reproducibility} />
-            ),
-            sortDescFirst: true,
-            sortUndefined: 'last',
-            sortingFn: (a, b) =>
-              sortTableValues(
-                a.original.reproducibility,
-                b.original.reproducibility,
-              ),
-            meta: {
-              align: 'center',
-              tooltip: PRIVACY_COLUMN_DESCRIPTIONS.reproducibility,
-            },
-          },
-        ),
-      ],
-    }),
   ]
 }

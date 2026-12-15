@@ -14,7 +14,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it only in Apple's, Google's or 1Password's synced passkey manager, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept.
+Accounts sign with a passkey. The released wallet creates it only in Apple's, Google's or 1Password's synced passkey manager, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept. Losing the last passkey can lock the user out of their account.
 
 ### App
 
@@ -46,7 +46,7 @@ Balances of the frozen v5 deployment move here through refunds. The wallet refun
 
 ### Exits
 
-**Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum.
+**Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum. An invalid execution or refund proof would also have to get past the enclave checks to release funds.
 
 ### Compliance
 

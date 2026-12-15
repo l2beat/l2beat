@@ -1,4 +1,4 @@
 export const PARTIES = {
-  sectionId: 'powers',
-  title: 'Powers',
+  sectionId: 'sovereignty',
+  title: 'Sovereignty',
 } as const

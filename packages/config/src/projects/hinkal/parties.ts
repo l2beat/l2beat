@@ -1,5 +1,43 @@
 import { defineParties, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
+
+export const CIRCUITS_REPOSITORY =
+  'https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits'
+export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
+const CIRCUITS = `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/`
+const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
+const POOL =
+  'https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4'
+export const REFERENCE_APP = {
+  name: 'Hinkal Wallet',
+  url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
+  since: '2026-11-20',
+  version: '0.0.65',
+  checked: '2026-11-26',
+  delivery: { type: 'latestOnly', store: 'Chrome Web Store' },
+  checkedApps: [
+    {
+      name: 'Hinkal Pay',
+      icon: 'hinkal',
+      finding:
+        "Sends the wallet signature that derives every Hinkal key, the spending key included, to Hinkal's enclave at sign-in, and scans and proves in the enclave with no local option.",
+      fix: 'Derive keys on the device and offer local proving, as the Hinkal Wallet extension does.',
+      source: 'https://app.hinkal.io',
+      checked: '2026-11-23',
+    },
+    {
+      name: 'Hinkal MCP',
+      icon: 'hinkal',
+      finding:
+        "Hinkal's server creates and holds the wallet's recovery phrase and builds every transaction, while the user's machine keeps only an access key.",
+      fix: "Derive the keys on the user's machine and prove there, as the Hinkal Wallet extension does with Local Proving.",
+      source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
+      checked: '2026-11-20',
+    },
+  ],
+} satisfies ProjectPrivacyReferenceApp
 
 export function hinkalParties(v: { upgradeDelay: string }) {
   return defineParties({
@@ -7,6 +45,29 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       see: {
         sentiment: 'warning',
         text: 'A withdrawal hides among fewer than 1,000 depositors of its token.',
+        sources: [
+          { contract: 'Hinkal', title: 'transact and prooflessDeposit' },
+          { title: 'Main circuit', url: `${CIRCUITS}MainEVMCircuit.circom` },
+          {
+            title:
+              'A private send adds its 0.25% fee to the public flat fee (calculateModifiedFeeStructure)',
+            url: `${SDK}functions/utils/fees.utils.mjs`,
+            checked: '2026-11-24',
+          },
+          { contract: 'LifiExternalAction', title: 'Swaps' },
+          {
+            title:
+              'Deposits since 2026-07-16 through every path: ETH 382 from 187 addresses, USDT 364 from 117, USDC 218 from 118',
+            url: POOL,
+            checked: '2026-11-24',
+          },
+          {
+            title:
+              'Deposits followed within ten minutes by a withdrawal of the same amount less up to 3%: USDT 68%, USDC 47%, ETH 39%. With such pairs of one day left out, 119 ETH, 55 USDT and 56 USDC addresses remain',
+            url: POOL,
+            checked: '2026-11-24',
+          },
+        ],
       },
     },
     app: {
@@ -23,6 +84,32 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       see: {
         sentiment: 'bad',
         text: 'Hinkal’s enclave key opens every note. Its relayers also learn which notes each payment spends.',
+        sources: [
+          {
+            title:
+              'Hinkal Wallet 0.0.65 reads the balance of every public account at publicnode.com every 10 seconds',
+            url: REFERENCE_APP.url,
+            checked: '2026-11-26',
+          },
+          {
+            title:
+              'After a send it polls publicnode.com for new blocks until the transaction confirms (waitForTransaction)',
+            url: REFERENCE_APP.url,
+            checked: '2026-11-20',
+          },
+          {
+            title:
+              'Relay requests carry the commitments, amounts and nullifiers of the spent notes',
+            url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs`,
+            checked: '2026-11-24',
+          },
+          {
+            title:
+              'Hinkal Wallet 0.0.65 posts the sealed nullifying key to enclave-server.hinkal.io 6 seconds after wallet setup',
+            url: REFERENCE_APP.url,
+            checked: '2026-11-26',
+          },
+        ],
       },
       stop: {
         sentiment: 'warning',
@@ -37,6 +124,14 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       see: {
         sentiment: 'good',
         text: 'No contract role reads a note.',
+        sources: [
+          {
+            title:
+              'Every note is sealed to the recipient and to ENCLAVE_PUBKEY',
+            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs`,
+            checked: '2026-11-24',
+          },
+        ],
       },
       stop: {
         sentiment: 'warning',
@@ -45,12 +140,29 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       take: {
         sentiment: 'bad',
         text: `One Safe signer can spend leftover approvals or upgrade the deposit address factory immediately. Verifier changes take ${v.upgradeDelay}.`,
+        sources: [{ section: 'upgrades-and-governance' }],
       },
     },
     codebreaker: {
       see: {
         sentiment: 'bad',
         text: "Whoever breaks elliptic curves recovers the enclave's note key and opens every note.",
+        sources: [
+          {
+            title: 'ENCLAVE_PUBKEY, a constant Curve25519 key',
+            url: `${SDK}constants/protocol.constants.mjs`,
+            checked: '2026-11-24',
+          },
+          {
+            title: 'H1 = k·H0 in the stealth address',
+            url: `${CIRCUITS}StealthAddressCalculator.circom#L22-L33`,
+          },
+          {
+            title: 'The note key derives from the nullifying key',
+            url: `${SDK}data-structures/crypto-keys/keys.mjs`,
+            checked: '2026-11-24',
+          },
+        ],
       },
       take: setupPower(
         TRUSTED_SETUPS.Hinkal,
@@ -59,3 +171,20 @@ export function hinkalParties(v: { upgradeDelay: string }) {
     },
   })
 }
+
+export const hinkalAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Shield',
+    text: 'Shield ETH, the token with the most depositors who keep funds in the pool.',
+  },
+  {
+    name: 'Wait',
+    text: A.wait,
+
+    randomWait: true,
+  },
+  {
+    name: 'Withdraw',
+    text: `${A.commonAmounts} ${A.freshAddress}`,
+  },
+]

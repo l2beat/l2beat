@@ -4,7 +4,7 @@ import type { PrivacyProject } from './types'
 
 type RawPrivacyProject = Omit<PrivacyProject, 'trustedSetups'>
 
-const SELECT = ['display', 'privacyInfo', 'statuses'] as const
+const SELECT = ['display', 'privacyInfo', 'statuses', 'parties'] as const
 const OPTIONAL = [
   'tvsConfig',
   'contracts',
@@ -16,7 +16,6 @@ const OPTIONAL = [
   'ossificationHistory',
   'milestones',
   'archivedAt',
-  'parties',
 ] as const
 
 /** Archived projects drop out of the summary and are listed on the archived

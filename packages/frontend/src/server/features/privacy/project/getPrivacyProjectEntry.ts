@@ -1,26 +1,20 @@
-import type {
-  PrivacyAttribute,
-  PrivacyExitWindow,
-  PrivacySummaryValue,
-  ProjectRedWarning,
-} from '@l2beat/config'
+import type { PrivacyAttribute, ProjectRedWarning } from '@l2beat/config'
 import type { ProjectId, UnixTime } from '@l2beat/shared-pure'
-import mapValues from 'lodash/mapValues'
 import type { ProjectIconListItem } from '~/components/ProjectIconList'
 import { PARTIES } from '~/components/parties/partiesUi'
+import { getPartyRosetteValues } from '~/components/parties/partyDetails'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
-import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/privacyAdversaryUi'
+import type { RosetteValue } from '~/components/rosette/types'
 import { ADVICE } from '~/pages/privacy/adviceUi'
-import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
-import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
+import { resolvePartySources } from '~/server/features/projects/resolvePartySources'
 import { ps } from '~/server/projects'
 import type { SsrHelpers } from '~/trpc/server'
 import { manifest } from '~/utils/Manifest'
@@ -44,13 +38,6 @@ import {
   getPrivacyReferenceApp,
   type PrivacyReferenceApp,
 } from '../utils/getPrivacyReferenceApp'
-import {
-  getPrivacyTrustedSetup,
-  type PrivacyTrustedSetupSummary,
-  toTrustedSetupSummaryValue,
-} from '../utils/getPrivacyTrustedSetup'
-import { renderPrivacyRiskSummary } from '../utils/renderPrivacyRiskSummary'
-import { resolvePrivacySources } from '../utils/resolvePrivacySources'
 
 export interface ProjectPrivacyEntry {
   id: ProjectId
@@ -76,9 +63,8 @@ export interface ProjectPrivacyEntry {
   attributes: PrivacyAttribute[]
   trackedOn: ProjectIconListItem[]
   scalingProjects: ProjectIconListItem[]
-  exitWindow: PrivacyExitWindow
-  trustedSetup: PrivacyTrustedSetupSummary
-  reproducibility: PrivacySummaryValue
+  promise: string
+  sovereignty: RosetteValue[]
   referenceApp?: PrivacyReferenceApp
   summary: {
     totalValueLockedUsd: number | undefined
@@ -181,7 +167,7 @@ export async function getPrivacyProjectEntry(
 
   // Filled in once every other section exists, so that its source links can
   // point only at sections this page renders.
-  const adversariesSectionIndex = sections.length
+  const sovereigntyIndex = sections.length
 
   const chartProject = {
     id: details.id,
@@ -255,29 +241,6 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.riskSummary && details.riskSummary.length > 0) {
-    sections.push({
-      type: 'MarkdownSection',
-      sideNavTitle: 'Risk summary',
-      props: {
-        id: 'risk-summary',
-        title: 'Risk summary',
-        content: renderPrivacyRiskSummary(details.riskSummary),
-        mdClassName:
-          '[&_.mdc-h2]:mb-0 [&_.mdc-h2]:font-bold [&_.mdc-h2]:text-red-300 [&_.mdc-h2]:text-paragraph-15 md:[&_.mdc-h2]:text-paragraph-16 [&_ol]:mb-0 [&_ol]:list-inside [&_ol]:pl-1.5 [&_li]:ml-0',
-      },
-    })
-  }
-
-  sections.push({
-    type: 'PrivacyExitWindowSection',
-    props: {
-      id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
-      title: EXIT_WINDOW.title,
-      exitWindow: details.exitWindow,
-    },
-  })
-
   if (details.upgradesAndGovernance) {
     sections.push({
       type: 'UpgradesAndGovernanceSection',
@@ -294,7 +257,7 @@ export async function getPrivacyProjectEntry(
     sections.push({
       type: 'TrustedSetupSection',
       props: {
-        id: PRIVACY_COLUMN_SECTION_IDS.trustedSetup,
+        id: 'trusted-setups',
         title: 'Trusted setup',
         ...getTrustedSetupsSectionFromTrustedSetups(details.trustedSetups),
       },
@@ -357,43 +320,27 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  const advice = details.adversaries.advice
-  if (advice) {
-    sections.splice(adversariesSectionIndex, 0, {
+  const sovereignty: ProjectDetailsSection = {
+    type: 'PartiesSection',
+    props: {
+      id: PARTIES.sectionId,
+      title: PARTIES.title,
+      parties: resolvePartySources(details.parties, sections),
+      referenceApp,
+      software: details.software,
+      recovery: details.recovery,
+      isUnderReview: !!details.statuses.reviewStatus,
+    },
+  }
+  sections.splice(sovereigntyIndex, 0, sovereignty)
+  if (details.advice) {
+    sections.splice(sovereigntyIndex + 1, 0, {
       type: 'PrivacyAdviceSection',
       props: {
         id: ADVICE.sectionId,
         title: ADVICE.title,
-        steps: advice,
-        adversaries: details.adversaries.adversaries,
-        sentiments: mapValues(
-          details.adversaries.cells,
-          (cell) => cell.sentiment,
-        ),
+        steps: details.advice,
         waitWindowDays: ANONYMITY_SET_WINDOW_DAYS,
-      },
-    })
-  }
-
-  sections.splice(adversariesSectionIndex, 0, {
-    type: 'PrivacyAdversariesSection',
-    props: {
-      id: PRIVACY_ADVERSARIES_SECTION_ID,
-      title: 'Privacy',
-      isUnderReview: !!details.statuses.reviewStatus,
-      adversaries: resolvePrivacySources(details.adversaries, sections),
-      referenceApp,
-    },
-  })
-
-  // Prototype: the five parties of the rosette proposal, above today's adversaries.
-  if (details.parties) {
-    sections.splice(adversariesSectionIndex, 0, {
-      type: 'PartiesSection',
-      props: {
-        id: PARTIES.sectionId,
-        title: PARTIES.title,
-        parties: details.parties,
       },
     })
   }
@@ -419,11 +366,8 @@ export async function getPrivacyProjectEntry(
     attributes: details.attributes,
     trackedOn: details.trackedOn,
     scalingProjects: details.scalingProjects,
-    exitWindow: details.exitWindow,
-    trustedSetup: toTrustedSetupSummaryValue(
-      getPrivacyTrustedSetup(details.trustedSetups),
-    ),
-    reproducibility: details.reproducibility,
+    promise: details.promise.text,
+    sovereignty: getPartyRosetteValues(details.parties),
     referenceApp,
     summary: {
       totalValueLockedUsd: details.hasTvl

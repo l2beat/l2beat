@@ -1,30 +1,21 @@
 import {
-  PRIVACY_ADVERSARIES,
-  PRIVACY_ADVERSARY_ORDER,
-} from '@l2beat/config/build/common/privacyAdversaries'
-import { PRIVACY_EXIT_WINDOW_DAYS } from '@l2beat/config/build/common/privacySummaryValues'
+  NOTICE_DAYS,
+  PARTIES,
+  PARTY_ORDER,
+} from '@l2beat/config/build/common/parties'
 import {
   PRIVACY_TOOLS,
   type PrivacyTool,
 } from '@l2beat/config/build/common/privacyTools'
 import lowerFirst from 'lodash/lowerFirst'
-import { externalLinks } from '~/consts/externalLinks'
 import { ANONYMITY_SET_TOOLTIPS } from '~/server/features/privacy/anonymity-set/anonymitySetTooltips'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
-import {
-  bulletList,
-  heading,
-  joinBlocks,
-  link,
-} from '~/server/markdown/markdown'
+import { bulletList, heading, joinBlocks } from '~/server/markdown/markdown'
 import { TRUSTED_SETUP_FRAMEWORK_LINK } from '~/server/markdown/zkSectionBodies'
-import { PRIVACY_ADVERSARY_VERDICT as VERDICT } from '../adversaries/privacyAdversaryUi'
-import { PRIVACY_COLUMN_DESCRIPTIONS as COLUMNS } from '../privacySummaryColumns'
 import { DELIVERY, VERIFIED_BUILD } from '../referenceAppUi'
 import {
   PRIVACY_ADVICE_ANCHOR,
   PRIVACY_ADVICE_TITLE,
-  PRIVACY_EXIT_WINDOW_ANCHOR,
   PRIVACY_IP_HIDING_ROUTES_ANCHOR,
   PRIVACY_REFERENCE_APP_ANCHOR,
   PRIVACY_ROUTES_ANCHOR,
@@ -34,48 +25,40 @@ export type PrivacyMethodologySections = ReturnType<
   typeof getPrivacyMethodologySections
 >
 
-/**
- * The page's markdown, split where the figures go. The framework sections
- * follow the privacy adversaries framework post on the forum; keep them in
- * sync with it. The summary table section quotes the table's own column
- * tooltips.
- */
 export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
-      'Privacy tools can hide activity from the public yet still leak it to specific parties. Our five adversary archetypes reveal who can learn what a privacy protocol promises to hide, and whom users must trust. They assess the live protocol and a released app, using source code, onchain data and observed behaviour.',
-      'Each project promises at least one private field: sender, recipient, amount, asset or the link between two actions. We rate that field against each adversary independently and report other exposed fields separately. An adversary is a capability that different people or companies may have.',
+      'The Sovereignty rosette asks who can see your private activity, stop you from using an app or take control of your funds.',
+      'We start with the privacy promise. A pool might hide which deposit funded a withdrawal while publishing both amounts. The example below isolates what each party can see. The timing estimates apply only to this example.',
     ]),
-
     ratings: joinBlocks([
-      heading(2, 'Ratings'),
-      `The ratings assume a careful user takes the steps a project page lists under [${PRIVACY_ADVICE_TITLE}](#${PRIVACY_ADVICE_ANCHOR}), with settings the reference app offers. They assess technology, not whether using a project is legal where the user lives.`,
+      heading(2, 'Sovereignty'),
+      `We follow one released app through settlement and recovery. The ratings assume you follow the project’s [privacy steps](#${PRIVACY_ADVICE_ANCHOR}). Each slice shows the strongest power of one party. Ties favor take, then see, then stop.`,
       bulletList([
-        `**${VERDICT.good}** (green): the promised field stays hidden from this adversary.`,
-        `**${VERDICT.warning}** (yellow): protection is limited, private use can be denied, or keeping the field hidden takes substantial effort beyond the app's options. A workaround must preserve ordinary use of the protocol.`,
-        `**${VERDICT.bad}** (red): the field is exposed with no reasonable workaround, or no usable app supports private use. A custodian who can require disclosure to release funds also earns red.`,
+        '**See** — Green means the promised secret stays hidden. Yellow means partial disclosure or protection that takes substantial effort. Red means the party can learn the secret.',
+        '**Stop** — Green means ordinary use survives the providers disappearing together. Yellow means they can refuse service. A recovery path alone does not preserve ordinary use.',
+        '**Take** — Green means the party cannot take control. Yellow covers the current action alone. Red covers existing funds, lasting authority, destruction or blocking your last exit.',
       ]),
-      'Substantial effort is what a non-developer cannot be expected to do, such as a second operating system, a source build or a system-file change. Installing an app or verifying a release by hash is not. Reviewing the release is our work. A local Ethereum node is the only chain node we expect a careful user to run. Needing it together with a route outside the app is substantial.',
-      "A closed app's delivery risk falls to the privileged insider. When the review reads and pins the code a closed web app or extension serves, the other cells rate that code like open code. A native closed app caps the network observer at yellow.",
-      'When privacy depends on hiding among other users, the size of that group (anonymity set) affects the adversary who sees the later action. Under 1,000 members the cell is yellow, under 50 red. For a young protocol, ratings rest on what the design allows.',
+      'We include whoever controls inputs that determine a payout. A single signature can expose an entire account. An independent wallet limits the rating to yellow only if you can check the recipient, amount and approvals. A hash works only if you reproduce it.',
+      'Grey means the power does not apply. Missing evidence means not reviewed. A party cannot earn green while a power remains unreviewed.',
+      heading(3, 'Time to leave'),
+      'Count from the first public act that enables the power. Subtract the time to finish an exit without help, a vote or a buyer. You need the data, tools and any required bond. An existing power or blocked exit gives zero notice.',
+      `With ${NOTICE_DAYS.yellow} days to react, see and take are at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, both become green. Leaving cannot undo past disclosure.`,
+      heading(3, 'Hiding in a crowd'),
+      'Count plausible users for the action, excluding decoys. Fewer than 1,000 means at best yellow and fewer than 50 means red. Use yellow when credible estimates straddle a threshold.',
     ]),
-
-    adversaries: joinBlocks([
-      heading(2, 'Adversaries'),
+    parties: joinBlocks([
+      heading(2, 'Five parties'),
       bulletList(
-        PRIVACY_ADVERSARY_ORDER.map(
-          (id) =>
-            `**${PRIVACY_ADVERSARIES[id].label}**: ${PRIVACY_ADVERSARIES[id].description}`,
+        PARTY_ORDER.map(
+          (id) => `**${PARTIES[id].label}** — ${PARTIES[id].description}`,
         ),
       ),
-      'A third party ties requests to one user by content, session or timing. Content is what a request names, like an account or a hash. Session is what requests share, like an IP, a Tor circuit, a fingerprint or a login. Timing narrows the candidates to users active at the same moment. The network observer is green only when no third party ties both sides of the promised field by content or session. Timing must leave many candidates.',
-      "Vendors behind an operator's backend are third parties. Each one the backend needs or the operator declares, such as an RPC provider, is presumed to receive what its job needs, grouped by user. Open backend code or a specific public statement from the operator rebuts this.",
-      `Bulk downloads and a local node keep content out of requests. An [IP-hiding route](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}) keeps the IP out. An app that routes its own traffic can also give each step its own session. A mixnet's cover traffic hides when the user is online, but only the app can hide when they act.`,
-      'For the privileged insider, a key that reads the promised field is red. An enclave whose attestation the app checks is yellow. A power to change what the insider learns is green behind a delay of 7 days or more, yellow below it.',
-      'Counterparties (e.g. private transfer recipients) also learn what the protocol hands them, such as a received note. We report this under the chain analyst and rate it only when it reaches parties the user never dealt with voluntarily.',
-      'The public observer, chain analyst and future adversary see the same public data with increasing ability, so none is rated greener than the one before.',
+      'One operator can hold several positions. Changing code belongs to App. Refusing to serve it belongs to Servers. A signature that another client can bypass belongs to Servers. One the protocol requires belongs to Keyholders.',
+      'Count mandatory dependencies and restrictions the protocol adopts. An optional token issuer’s independent powers stay separate. We identify the smallest group that can act and combine roles under common control.',
+      'A provider can combine content, sessions and timing. We count disclosure to a counterparty when the information travels beyond them. A disclosure key or compulsory disclosure makes privacy red. Verified enclave isolation or a list keeper able to narrow the crowd makes it yellow.',
+      'Codebreaker inherits public information and reads the archive after elliptic curves, pairings and RSA break. Its take verdict follows the [trusted setup assessment](#trusted-setup). Without a trusted setup, take is grey. Bugs and future signature or proof forgery fall outside this rating. A broken proof system could still let someone withdraw funds.',
     ]),
-
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
       `<h2 id="${PRIVACY_IP_HIDING_ROUTES_ANCHOR}">IP-hiding routes</h2>`,
@@ -136,8 +119,8 @@ export function getPrivacyMethodologySections() {
         ),
       ),
       `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**.`,
-      'Hosted public source makes the privileged insider yellow, hosted closed code red.',
-      `App teams can propose their app in the ${link('Privacy adversaries framework', externalLinks.articles.privacyAdversariesFramework)} thread on the ETHBEAT forum.`,
+      'Public source alone cannot protect a hosted app. Verify the release hash when loading or installing it and compare binaries with a public rebuild.',
+      'Installation, hash checks and running a local Ethereum node count as ordinary effort. Developer work, a second operating system or combining that node with an external privacy route earn yellow at best.',
     ]),
 
     categories: joinBlocks([
@@ -147,26 +130,13 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'Next to the adversary ratings, the [privacy summary](/privacy/summary) shows:',
+      'The [privacy summary](/privacy/summary) groups projects by what they hide. Fewer red slices rank first, then fewer yellow slices. Incomplete reviews come last.',
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
-        `**Trusted setup**: ${COLUMNS.trustedSetup} Risks follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
-        `**Walkaway test**: ${COLUMNS.walkawayTest}`,
-        `**Reproducibility**: ${COLUMNS.reproducibility} Reproducible needs all of them, with the reference app as a ${lowerFirst(VERIFIED_BUILD.label)}. Services an operator runs count under the walkaway test.`,
+        'Value locked measures funds in the protocol. Volume counts deposits over the last 30 days.',
       ]),
-      `<h3 id="${PRIVACY_EXIT_WINDOW_ANCHOR}">Exit window</h3>`,
-      'The exit window is the time a user has before anyone else can move their funds or block their exit. It counts three channels:',
-      bulletList([
-        '**Onchain**: the deployed code and everyone it gives a power to, such as multisigs, signers, sequencers and provers.',
-        "**App**: the code of the app that holds the user's keys, and anyone who holds a share of them.",
-        "**Servers**: what the app signs or pays on a server's word, like a transaction, an address or a quote, and whoever holds funds in transit.",
-      ]),
-      'A confirmation protects only when the app decodes what it signs on the device.',
-      'The window is the shortest delay over the three channels. A delay counts from the public act that starts it, such as a vote call. It also counts when the act grants a power without fixing its content. The user then knows when to leave, but not what will change. An app counts as fixed, and a change to it as delayed, only for a build anyone can rebuild and compare, loaded through software that checks its hash.',
-      "Moving funds is rated on the app the user runs every day. Blocking exit is rated on every path the contracts allow, with emergency effort: another tool, the user's own transactions or an AI agent's help.",
-      `The value counts powers over funds the user holds. A delay is green from ${PRIVACY_EXIT_WINDOW_DAYS.green} days, yellow from ${PRIVACY_EXIT_WINDOW_DAYS.yellow} and red below. Without a delay the window is None. A power that reaches only the funds of an action the user starts leaves the value unchanged. It turns a green window yellow unless it waits ${PRIVACY_EXIT_WINDOW_DAYS.yellow} days or more.`,
-      "Bugs and broken cryptography are outside the exit window. So are a token issuer's powers over its own token, which the project page names. The user's platform stays outside too: the operating system, the browser and shared app runtimes.",
-      `Feedback on the framework is welcome in the ${link('Privacy adversaries framework', externalLinks.articles.privacyAdversariesFramework)} thread on the ETHBEAT forum.`,
+      '<h3 id="trusted-setup">Trusted setup</h3>',
+      `A compromised ceremony can let someone forge proofs. The project page lists the ceremonies and links their evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}. Without a relevant setup, this power is inapplicable.`,
     ]),
   }
 }

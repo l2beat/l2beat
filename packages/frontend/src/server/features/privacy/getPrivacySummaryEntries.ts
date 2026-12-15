@@ -1,21 +1,19 @@
 import type {
   PrivacyCategory,
-  PrivacyExitWindow,
-  PrivacySummaryValue,
+  PrivacyPromise,
   ProjectRedWarning,
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import { getPartyRosetteValues } from '~/components/parties/partyDetails'
 import type { RosetteValue } from '~/components/rosette/types'
-import { sortTableValues } from '~/components/table/sorting/sortTableValues'
 import {
   getRowBackgroundColor,
   type RowBackgroundColor,
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
-import { getPrivacyAdversariesTableValue } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
+import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { getDb } from '~/server/database'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../layer2s/tvs/get7dTvsBreakdown'
@@ -23,13 +21,7 @@ import {
   getPrivacyAnonymitySetSummaries,
   type PrivacyAnonymitySetSummary,
 } from './anonymity-set/getPrivacyAnonymitySetSummaries'
-import type { PrivacyAdversariesSummary, PrivacyProject } from './types'
-import {
-  getPrivacyTrustedSetup,
-  type PrivacyTrustedSetup,
-} from './utils/getPrivacyTrustedSetup'
-import { toPrivacyAdversariesSummary } from './utils/toPrivacyAdversariesSummary'
-
+import type { PrivacyProject } from './types'
 export interface PrivacySummaryEntry {
   id: string
   slug: string
@@ -49,12 +41,9 @@ export interface PrivacySummaryEntry {
   redWarning?: ProjectRedWarning
   backgroundColor: RowBackgroundColor
   category: PrivacyCategory
-  trustedSetup: PrivacyTrustedSetup
-  exitWindow: PrivacyExitWindow
-  reproducibility: PrivacySummaryValue
-  adversaries: PrivacyAdversariesSummary
-  /** Prototype of the rosette proposal, absent until a project has its cells. */
-  parties?: RosetteValue[]
+  promise: PrivacyPromise
+  parties: RosetteValue[]
+  hasUnreviewedPower: boolean
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
   verifiedBuild: boolean
@@ -182,13 +171,12 @@ function getPrivacySummaryBaseEntry(
       redWarning: project.statuses.redWarning,
     }),
     category: project.privacyInfo.category,
-    trustedSetup: getPrivacyTrustedSetup(project.trustedSetups),
-    exitWindow: project.privacyInfo.exitWindow,
-    reproducibility: project.privacyInfo.reproducibility,
-    adversaries: toPrivacyAdversariesSummary(project.privacyInfo.adversaries),
-    parties: project.parties
-      ? getPartyRosetteValues(project.parties)
-      : undefined,
+    promise: project.privacyInfo.promise,
+    parties: getPartyRosetteValues(project.parties),
+    // A known red or yellow power can mask an unreviewed cell in the slice.
+    hasUnreviewedPower: project.parties.slices.some((slice) =>
+      slice.cells.some((cell) => cell.sentiment === 'UnderReview'),
+    ),
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
       !!project.privacyInfo.referenceApp &&
@@ -222,18 +210,13 @@ function getPoolsTracked(project: PrivacyProject): number {
   )
 }
 
-/** Sorts by privacy. */
+/** Break Sovereignty ties by tracking coverage and TVL. */
 function comparePrivacySummaryEntries(
   a: PrivacySummaryEntry,
   b: PrivacySummaryEntry,
 ): number {
-  const byPrivacy = sortTableValues(
-    getPrivacyAdversariesTableValue(b.adversaries),
-    getPrivacyAdversariesTableValue(a.adversaries),
-  )
-  if (byPrivacy !== 0) {
-    return byPrivacy
-  }
+  const order = compareSovereignty(a, b)
+  if (order !== 0) return order
 
   if (a.isTracked !== b.isTracked) {
     return a.isTracked ? -1 : 1

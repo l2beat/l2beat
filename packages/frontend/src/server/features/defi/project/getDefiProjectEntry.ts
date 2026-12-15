@@ -8,6 +8,7 @@ import { env } from '~/env'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { getProjectOssification } from '~/server/features/projects/ossification/getProjectOssification'
+import { resolvePartySources } from '~/server/features/projects/resolvePartySources'
 import { ps } from '~/server/projects'
 import type { SsrHelpers } from '~/trpc/server'
 import { manifest } from '~/utils/Manifest'
@@ -154,18 +155,7 @@ export async function getDefiProjectEntry(
     sections.push(gardenCropsSection)
   }
 
-  // Prototype: the five parties of the rosette proposal.
-  if (project.parties) {
-    sections.push({
-      type: 'PartiesSection',
-      props: {
-        id: PARTIES.sectionId,
-        title: PARTIES.title,
-        parties: project.parties,
-      },
-    })
-  }
-
+  const sovereigntyIndex = sections.length
   if (
     project.display.detailedDescription ||
     (project.display.references && project.display.references.length > 0)
@@ -275,6 +265,17 @@ export async function getDefiProjectEntry(
         id: 'contracts',
         title: 'Smart contracts',
         discoUi,
+      },
+    })
+  }
+
+  if (project.parties) {
+    sections.splice(sovereigntyIndex, 0, {
+      type: 'PartiesSection',
+      props: {
+        id: PARTIES.sectionId,
+        title: PARTIES.title,
+        parties: resolvePartySources(project.parties, sections),
       },
     })
   }

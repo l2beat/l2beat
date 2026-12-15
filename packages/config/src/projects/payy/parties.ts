@@ -1,18 +1,73 @@
 import { defineParties, setupPower } from '../../common/parties'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
+const PAYY =
+  'https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/'
+const BB =
+  'https://github.com/polybase/aztec-packages/blob/14afe4c5e350ca8a650f8e5929385a27a0294275/barretenberg/cpp/src/barretenberg/'
+const HONK_README =
+  'https://github.com/AztecProtocol/aztec-packages/blob/58bf73a289f7da78c8920c9c73604a8e5d105025/barretenberg/cpp/src/barretenberg/ultra_honk/README.md'
+
 export function payyParties(multisig: string) {
   return defineParties({
     public: {
       see: {
         sentiment: 'bad',
         text: 'The public note graph links deposits to withdrawals and fixes amounts along paths without splits or merges.',
+        sources: [
+          {
+            title: 'Spend graph explorer built from Payy blocks',
+            url: 'https://sekuba.github.io/payy-graph/',
+          },
+          {
+            title:
+              'UTXO circuit: spent and created commitments are public, no nullifier',
+            url: PAYY + 'noir/utxo/src/main.nr#L9-L15',
+          },
+          {
+            title:
+              'Note commitment: a Poseidon hash over kind, value, owner address and psi',
+            url: PAYY + 'noir/common/src/note.nr#L8-L18',
+          },
+          {
+            title: 'A new note draws psi at random',
+            url: PAYY + 'pkg/zk-primitives/src/note.rs#L30-L40',
+          },
+          {
+            title:
+              'Public amounts fix every note along a path without splits or merges',
+            url: 'https://github.com/sekuba/payy-graph/blob/8b41a6b340ab46dde414ed6f8bb7acba970aeacc/src/graph/amounts.ts#L11-L23',
+          },
+          {
+            title: 'One deposit address stored per wallet',
+            url: PAYY + 'pkg/database/src/schema.rs#L464-L481',
+          },
+          {
+            title:
+              'Deposit relayed from the deposit address with a signed USDC authorization',
+            url: PAYY + 'pkg/guild-interface/src/mint.rs#L56-L90',
+          },
+          {
+            title: 'Wallet FAQ: the deposit address forwards to the bridge',
+            url: 'https://docs.payy.network/payy-wallet/payy-wallet-faq',
+          },
+        ],
       },
     },
     app: {
       see: {
         sentiment: 'bad',
         text: 'Payy distributes a closed wallet that knows the owner and amount of each note it receives.',
+        sources: [
+          {
+            title: 'The repository publishes only type bindings of the app',
+            url: PAYY + 'app/packages/payy/src',
+          },
+          {
+            title: 'The open TypeScript client knows only dev and testnet',
+            url: PAYY + 'app/packages/payy-client/src/network.ts#L6-L17',
+          },
+        ],
       },
       take: {
         sentiment: 'bad',
@@ -23,6 +78,29 @@ export function payyParties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: "Payy's backend stores per wallet the deposit address, KYC record and the owner of every note the app reports.",
+        sources: [
+          {
+            title: 'Analytics with default settings on the link website',
+            url: PAYY + 'app/packages/link/src/config/posthog.ts#L10-L18',
+          },
+          {
+            title: 'Send links carry the secret in the URL fragment',
+            url: PAYY + 'pkg/parse-link/src/lib.rs#L50-L56',
+          },
+          {
+            title: 'Session bound to a wallet address by signature',
+            url: PAYY + 'pkg/guild-interface/src/auth.rs#L1-L16',
+          },
+          {
+            title:
+              'Link and ramp notes are created with their private key on the backend',
+            url: PAYY + 'pkg/guild-interface/src/notes/create.rs#L36-L45',
+          },
+          {
+            title: 'Wallet table: deposit address, KYC, country, IP country',
+            url: PAYY + 'pkg/database/src/schema.rs#L464-L481',
+          },
+        ],
       },
       stop: {
         sentiment: 'warning',
@@ -45,12 +123,37 @@ export function payyParties(multisig: string) {
       take: {
         sentiment: 'bad',
         text: `The ${multisig} Payy multisig can upgrade the escrow immediately. Without the prover there is no forced exit.`,
+        sources: [
+          {
+            contract: 'RollupV1',
+            title: 'setRoot, provers, validators, burn substitutors',
+          },
+        ],
       },
     },
     codebreaker: {
       see: {
         sentiment: 'bad',
         text: 'An elliptic-curve break adds nothing to the public spend graph. The graph already links notes.',
+        sources: [
+          {
+            title: 'Note commitment and owner address are Poseidon hashes',
+            url: PAYY + 'noir/common/src/note.nr#L8-L22',
+          },
+          {
+            title: 'The aggregation circuit verifies client proofs as type 7',
+            url: PAYY + 'noir/agg_utxo/src/main.nr#L98-L112',
+          },
+          {
+            title: 'Type 7 is the zero-knowledge Honk proof',
+            url: BB + 'dsl/acir_format/recursion_constraint.hpp#L20',
+          },
+          {
+            title:
+              'Honk docs: zero-knowledge flavors make every prover message statistically independent of the witness',
+            url: HONK_README + '#zero-knowledge',
+          },
+        ],
       },
       take: setupPower(
         TRUSTED_SETUPS.AztecIgnition,

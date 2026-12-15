@@ -1,5 +1,43 @@
 import { defineParties, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
+
+export const REFERENCE_APP = {
+  name: 'Privacy Pools release bundle',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.0',
+  since: '2026-11-18',
+  version: '1.9.0',
+  delivery: {
+    type: 'pinned',
+    pin: {
+      type: 'ipfs',
+      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
+    },
+    rebuild:
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
+  },
+  source: {
+    repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
+    commit: 'b04611f6388424a2bf82442952dc0ff3ec4a6c9f',
+  },
+  checkedApps: [
+    {
+      name: 'Casberi',
+      finding:
+        "The Mac app names the user's account to 0xbow's relayer in a fee quote when the send screen opens, before the relay names the recipient.",
+      fix: 'Quote fees without naming an account until the recipient is set, as the release bundle does.',
+      source:
+        'https://github.com/alexanderchopan/casberi/blob/095e43840070f5c4fcb0264d1c701ba68111c9db/Casberi/Casberi/Model/PrivateMove.swift#L367-L372',
+    },
+  ],
+} satisfies ProjectPrivacyReferenceApp
+const WEBSITE = `${REFERENCE_APP.source.repository}/blob/${REFERENCE_APP.source.commit}/`
+export const MONOREPO_REPOSITORY =
+  'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
+export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
+const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
+const DOCS = 'https://docs.privacypools.com/'
 
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
@@ -7,6 +45,43 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'warning',
         text: 'Later payees inherit the note’s label. The first update listing it often points to a single deposit, even among decoys.',
+        sources: [
+          { contract: 'PoolVault' },
+          {
+            title: 'Transact circuit',
+            url:
+              MONOREPO + 'packages/circuits/circuits/templates/Transact.circom',
+          },
+          {
+            title: 'Relayed transfers pay the fee as a public output',
+            checked: '2026-10-30',
+            url: DOCS + 'operations/transfer',
+          },
+          {
+            title: 'Ragequit publishes the label and owner',
+            checked: '2026-10-30',
+            url: DOCS + 'operations/ragequit',
+          },
+          {
+            title: 'Every output note inherits the label of an input',
+            url:
+              MONOREPO +
+              'packages/circuits/circuits/templates/helpers/ValueConservation.circom',
+          },
+          {
+            contract: 'ASPRegistry',
+            title: 'Each root update links its list on IPFS',
+          },
+          {
+            title: 'Share counts encode the exchange rate at deposit',
+            checked: '2026-10-30',
+            url: DOCS + 'concepts/yield-shares',
+          },
+          {
+            title: 'Tutela (arXiv:2201.06811)',
+            url: 'https://arxiv.org/abs/2201.06811',
+          },
+        ],
       },
     },
     app: {
@@ -23,6 +98,29 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'warning',
         text: '0xbow can substitute a recipient’s viewing key and read that payment. Reshielding first separates its label from the original deposit.',
+        sources: [
+          {
+            title: 'Account reads come only from the local registry',
+            url: WEBSITE + 'services/keystore-registry-reads.ts#L29-L33',
+          },
+          {
+            title: 'Public node when the build has no Alchemy key',
+            url: WEBSITE + 'config/prod-deployments.ts#L99-L105',
+          },
+          {
+            title: "The deposit screen polls a connected wallet's balances",
+            url: WEBSITE + 'components/home/action-hub.tsx#L2412-L2427',
+          },
+          {
+            title: 'Viewing keys from the ASP feed are used unchecked',
+            url: WEBSITE + 'services/viewing-key-cache.ts#L276-L312',
+          },
+          {
+            title: 'What the relayer receives, the IP included',
+            checked: '2026-10-30',
+            url: DOCS + 'introduction/threat-model',
+          },
+        ],
       },
       stop: {
         sentiment: 'warning',
@@ -37,10 +135,22 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'warning',
         text: 'The ASP postman can narrow the next spend to one real label, even in a long list.',
+        sources: [
+          {
+            contract: 'ASPRegistry',
+            title: 'updateASPRoot: the postman sets a new root with no delay',
+          },
+        ],
       },
       stop: {
         sentiment: 'warning',
         text: 'The admin Safe can pause spending and the postman can remove a label. Both leave a public ragequit.',
+        sources: [
+          {
+            contract: 'PoolVault',
+            title: 'transact: only the latest ASP root is accepted',
+          },
+        ],
       },
       take: {
         sentiment: 'bad',
@@ -51,6 +161,37 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers viewing keys from the Keystore, revealing registered accounts’ notes and their deposit history.',
+        sources: [
+          {
+            contract: 'Keystore',
+            title: 'viewingKeys: X25519 public key per account',
+          },
+          {
+            title: 'Notes encrypted with X25519 ECDH and XChaCha20',
+            url:
+              MONOREPO +
+              'packages/core-sdk/src/services/NoteComputationService.ts#L242-L260',
+          },
+          {
+            title: "Change notes go to the sender's own viewing key",
+            url:
+              MONOREPO +
+              'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L439-L462',
+          },
+          {
+            title: 'Account keys come from a wallet signature',
+            url:
+              MONOREPO +
+              'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+          },
+          {
+            title:
+              "Each deposit encrypts its note data to the ASP's public key",
+            url:
+              MONOREPO +
+              'packages/core-sdk/src/services/poolSessions/PoolSessionDeposit.ts#L656-L674',
+          },
+        ],
       },
       take: setupPower(
         TRUSTED_SETUPS.PrivacyPoolsV2,
@@ -59,3 +200,40 @@ export function privacyPoolsV2Parties(multisig: string) {
     },
   })
 }
+
+export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.`,
+
+    outside: true,
+  },
+  {
+    name: 'Load',
+    text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+
+    outside: true,
+  },
+  {
+    name: 'Deposit',
+    text: "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount.",
+  },
+  {
+    name: 'Pay',
+    text: 'Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.',
+  },
+  {
+    name: 'Wait',
+    text: A.wait,
+
+    randomWait: true,
+  },
+  {
+    name: 'Withdraw',
+    text: `Sign in with the account key in a private window instead of with a wallet, and withdraw common amounts rather than everything at once. ${A.relayer('relayer')} ${A.freshAddress}`,
+  },
+  {
+    name: 'Ragequit',
+    text: 'Ragequit only notes you deposited and never spent from.',
+  },
+]

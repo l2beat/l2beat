@@ -1,13 +1,7 @@
-import type {
-  PrivacyAdversaryId,
-  PrivacyAdversarySentiment,
-  PrivacyPromise,
-  Project,
-  ProjectZkCatalogInfo,
-} from '@l2beat/config'
+import type { Project, ProjectZkCatalogInfo } from '@l2beat/config'
 
 export type PrivacyProject = Project<
-  'display' | 'privacyInfo' | 'statuses',
+  'display' | 'privacyInfo' | 'statuses' | 'parties',
   | 'tvsConfig'
   | 'contracts'
   | 'permissions'
@@ -18,7 +12,6 @@ export type PrivacyProject = Project<
   | 'ossificationHistory'
   | 'milestones'
   | 'archivedAt'
-  | 'parties'
 > & {
   /** Own zkCatalogInfo trusted setups, or those of privacyInfo.zkCatalogId. */
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
@@ -70,22 +63,4 @@ export interface PrivacyAsset {
   }
   depositedValueUsd: PrivacyDepositedValueUsd
   buckets: PrivacyBucket[]
-}
-
-/** One adversary cell, reduced to what the rosette and dots need. */
-export interface PrivacyAdversarySummaryCell {
-  id: PrivacyAdversaryId
-  label: string
-  value: string
-  sentiment: PrivacyAdversarySentiment
-  /** The cell's short description, which carries the reason for the sentiment. */
-  reason: string
-}
-
-export interface PrivacyAdversariesSummary {
-  promise: PrivacyPromise
-  /** Name of the promise, e.g. "Link privacy". */
-  promiseLabel: string
-  /** In spine order: public observer, chain analyst, network observer, insider, future. */
-  cells: PrivacyAdversarySummaryCell[]
 }

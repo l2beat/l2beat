@@ -15,7 +15,7 @@ Balances are encrypted notes in a public tree of commitments. Spending a note pu
 
 ### Keys
 
-The user's wallet derives spending and viewing keys from a recovery phrase. The user can share a read-only viewing key, which discloses all their private transactions.
+The user's wallet derives spending and viewing keys from a recovery phrase. The user can share a read-only viewing key, which discloses all their private transactions. Losing the spending key and its recovery phrase leaves the balance inaccessible.
 
 ### App
 

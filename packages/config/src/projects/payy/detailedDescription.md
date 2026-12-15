@@ -14,7 +14,7 @@ Each balance is a set of notes. A note holds an amount of USDC and an owner key,
 
 ### Keys
 
-The app is closed source, so how it creates and backs up keys is unverified. Payy's backend keeps wallet backups, and its diagnostics reports have a required field for the recovery phrase.
+The app is closed source, so how it creates and backs up keys is unverified. Payy's backend keeps wallet backups, and its diagnostics reports have a required field for the recovery phrase. A user needs both note data and keys to spend. Ethereum does not verify that the offchain note data remains available.
 
 ### App
 

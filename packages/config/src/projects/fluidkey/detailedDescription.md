@@ -10,7 +10,7 @@ The user trusts Fluidkey, which holds a key that sees all their addresses, runs 
 
 ### Keys
 
-The user's keys come from a wallet signature and a four-digit PIN. On the web, that wallet is a Privy wallet behind a Google, Apple, email or Farcaster login, unless the user connects their own. Privy's code creates the signature, and Privy holds part of the wallet's key. The mobile apps create keys on the device instead. Fluidkey gets a viewing key that shows all the user's addresses, while only the user's keys can spend.
+The user's keys come from a wallet signature and a four-digit PIN. On the web, that wallet is a Privy wallet behind a Google, Apple, email or Farcaster login, unless the user connects their own. Privy's code creates the signature, and Privy holds part of the wallet's key. The mobile apps create keys on the device instead. Fluidkey gets a viewing key that shows all the user's addresses, while only the user's keys can spend. If the server gives a payer an address derived from a different Safe setup, the recipient’s keys may be unable to withdraw the funds.
 
 ### App
 
