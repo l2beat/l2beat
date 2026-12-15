@@ -104,7 +104,7 @@ export async function readCurveVerifyingDay(
       curveVerifyingTransactions: row.check_block_curve_verifying_transactions,
     }
     const onNode = countCurveVerifyingBlock(
-      await node.getBlockCallFrames(checkBlock),
+      (await node.getBlockCallFrames(checkBlock)).map((trace) => trace.result),
     )
     if (
       onNode.transactions !== onDune.transactions ||
@@ -175,21 +175,35 @@ async function readNodeBlock(
   node: CurveVerifyingNode,
   blockNumber: number,
 ): Promise<{ figures: BlockFigures; unknownTxTypes: string[] }> {
-  const [block, frames] = await Promise.all([
+  const [block, traces] = await Promise.all([
     node.getBlockWithTransactions(blockNumber),
     node.getBlockCallFrames(blockNumber),
   ])
-  if (frames.length !== block.transactions.length) {
-    throw new Error('Node block trace malformed', {
+  // The figures go into a day stored as complete with nothing else to check them.
+  // A node can answer with another block than the one asked for, and the two
+  // calls can reach nodes on different forks: as many traces as transactions
+  // would still pass, so each trace must name the transaction at its place
+  if (
+    block.number !== blockNumber ||
+    traces.length !== block.transactions.length ||
+    traces.some(
+      (trace, i) =>
+        trace.txHash === undefined ||
+        trace.txHash.toLowerCase() !==
+          block.transactions[i]?.hash.toLowerCase(),
+    )
+  ) {
+    throw new Error('Node block is not the block asked for', {
       cause: {
         block: blockNumber,
+        received: block.number,
         transactions: block.transactions.length,
-        traces: frames.length,
+        traces: traces.length,
       },
     })
   }
   return {
-    figures: countCurveVerifyingBlock(frames),
+    figures: countCurveVerifyingBlock(traces.map((trace) => trace.result)),
     unknownTxTypes: block.transactions
       .map((tx) =>
         tx.type === undefined ? 'none' : `0x${BigInt(tx.type).toString(16)}`,

@@ -172,7 +172,12 @@ describe(RpcClient.name, () => {
 
   describe(RpcClient.prototype.getBlockCallFrames.name, () => {
     it('traces the block by its number', async () => {
-      const frames = [{ type: 'CALL', from: '0x1', to: '0x2', input: '0x' }]
+      const frames = [
+        {
+          txHash: '0xa',
+          result: { type: 'CALL', from: '0x1', to: '0x2', input: '0x' },
+        },
+      ]
       const traceBlockByNumber = mockFn().resolvesTo(frames)
       const client = new RpcClient(
         mockObject<EthRpcClient>({ traceBlockByNumber }),

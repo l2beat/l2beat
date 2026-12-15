@@ -118,6 +118,27 @@ describe(readCurveVerifyingDay.name, () => {
     expect(node.getBlockCallFrames).toHaveBeenOnlyCalledWith(CHECK_BLOCK)
   })
 
+  it('fails when the node answers with another block, or with traces of other transactions', async () => {
+    for (const node of [
+      mockNode(undefined, { number: (asked) => asked + 1 }),
+      // As many traces as the block has transactions, but not of them
+      mockNode(undefined, { traceHashes: ['0xaa00', '0xbb01'] }),
+      // In another order
+      mockNode(undefined, { traceHashes: ['0xaa01', '0xaa00'] }),
+      // A node that does not name the transactions cannot show they are the block's
+      mockNode(undefined, { traceHashes: [] }),
+    ]) {
+      await expect(
+        readCurveVerifyingDay(
+          mockDune({ missing_blocks: [OTHER_BLOCK] }),
+          node,
+          Logger.SILENT,
+          INPUT,
+        ),
+      ).toBeRejectedWith('Node block is not the block asked for')
+    }
+  })
+
   it('lists a transaction type it does not know in a block read from the node', async () => {
     const day = await readCurveVerifyingDay(
       mockDune({ missing_blocks: [OTHER_BLOCK] }),
@@ -184,8 +205,14 @@ function mockDune(change: Partial<CurveVerifyingRow>) {
   })
 }
 
-/** Every block holds two transactions, one curve-verifying */
-function mockNode(types = ['2', '2']) {
+/**
+ * Every block holds two transactions, one curve-verifying. `answer` changes
+ * what the node returns for a block: another block, or other traces
+ */
+function mockNode(
+  types = ['2', '2'],
+  answer: { number?: (asked: number) => number; traceHashes?: string[] } = {},
+) {
   const frame = (to: string, calls?: RpcCallFrame[]): RpcCallFrame => ({
     type: 'CALL',
     from: USER,
@@ -193,21 +220,24 @@ function mockNode(types = ['2', '2']) {
     input: '0x',
     calls,
   })
+  const hashes = types.map((_, i) => `0xAA0${i}`)
+  const traceHashes = answer.traceHashes ?? hashes
   return mockObject<CurveVerifyingNode>({
     getBlockCallFrames: mockFn(async () => [
-      frame(USER, [frame(ECRECOVER)]),
-      frame(USER),
+      { txHash: traceHashes[0], result: frame(USER, [frame(ECRECOVER)]) },
+      { txHash: traceHashes[1], result: frame(USER) },
     ]),
     getBlockWithTransactions: mockFn(
-      async (): Promise<EVMBlockWithTransactions> => ({
+      async (asked: number | 'latest'): Promise<EVMBlockWithTransactions> => ({
         timestamp: 0,
         hash: '0x',
         parentHash: '0x',
         logsBloom: '0x',
-        number: 0,
+        number:
+          typeof asked === 'number' ? (answer.number?.(asked) ?? asked) : 0,
         gasUsed: 0,
-        transactions: types.map((type) => ({
-          hash: '0x',
+        transactions: types.map((type, i) => ({
+          hash: hashes[i]?.toLowerCase() ?? '0x',
           from: USER,
           to: USER,
           value: undefined,
