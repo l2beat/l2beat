@@ -71,6 +71,17 @@ export function LiquidStakingTvlRail({
   const companySegments = latest
     ? fitCompanies(companies, shareOf(latest.others, latest.staked) ?? 0)
     : []
+  const otherLayers = layers.filter((layer) => layer.role !== 'protocol')
+  // The companies dim with Other stakers when it's unticked.
+  const othersOn =
+    !isToggleable ||
+    otherLayers.every((layer) => visibleKeys.includes(layer.key))
+  // Other stakers outside the companies the bar splits off.
+  const restShare = Math.max(
+    (latest ? (shareOf(latest.others, latest.staked) ?? 0) : 0) -
+      companySegments.reduce((sum, company) => sum + company.barShare, 0),
+    0,
+  )
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
@@ -178,46 +189,65 @@ export function LiquidStakingTvlRail({
         <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
           {/* Beside the chart, the protocols fill the height the chart sets
               and scroll in it, so adding one doesn't stretch the card. With
-              no height of their own (basis 0), they never set it. */}
+              no height of their own (basis 0), they never set it. With
+              companies, Other stakers and its companies scroll with them. */}
           <div
             ref={trackScrollFades}
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
-          </div>
-          <div
-            className={cn(
-              ROW_GROUP,
-              'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
-              // In the two-column grid the companies stay under their row.
-              companies.length > 0 && 'md:max-lg:col-start-1 md:max-lg:flex',
-            )}
-          >
-            {layers.filter((layer) => layer.role !== 'protocol').map(renderRow)}
             {companies.length > 0 && (
-              <div
-                className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
-                aria-label="Largest staking companies"
-              >
-                {companies.map((company) => (
+              <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
+                {otherLayers.map(renderRow)}
+                <div
+                  className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
+                  aria-label="Largest staking companies"
+                >
+                  {companies.map((company) => (
+                    <ShareRow
+                      key={company.id}
+                      active={othersOn}
+                      swatch={
+                        <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                      }
+                      label={<CompanyLabel company={company} />}
+                      value={
+                        inChosenUnit?.staked != null
+                          ? company.stakedEthShare * inChosenUnit.staked
+                          : null
+                      }
+                      unit={unit}
+                      share={formatPercent(company.stakedEthShare)}
+                    />
+                  ))}
                   <ShareRow
-                    key={company.id}
+                    active={othersOn}
                     swatch={
-                      <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                      <Swatch style={{ backgroundColor: OTHER_STAKED_COLOR }} />
                     }
-                    label={<CompanyLabel company={company} />}
+                    label="Rest"
                     value={
                       inChosenUnit?.staked != null
-                        ? company.stakedEthShare * inChosenUnit.staked
+                        ? restShare * inChosenUnit.staked
                         : null
                     }
                     unit={unit}
-                    share={formatPercent(company.stakedEthShare)}
+                    share={formatPercent(restShare)}
                   />
-                ))}
+                </div>
               </div>
             )}
           </div>
+          {companies.length === 0 && (
+            <div
+              className={cn(
+                ROW_GROUP,
+                'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+              )}
+            >
+              {otherLayers.map(renderRow)}
+            </div>
+          )}
         </div>
         {stakingCompanies && companies.length > 0 && (
           <StakingCompaniesCredit
