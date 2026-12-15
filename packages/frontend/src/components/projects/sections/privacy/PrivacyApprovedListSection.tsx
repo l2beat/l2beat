@@ -182,6 +182,23 @@ function PrivacyApprovedListStatsRow({
           </>
         )}
       </ChartStatsItem>
+      {copy.stats.notApproved && (
+        <ChartStatsItem
+          className={STACKED_ITEM}
+          label={copy.stats.notApproved.label}
+          tooltip={copy.stats.notApproved.tooltip}
+          isLoading={isLoading}
+        >
+          {compared && (
+            <>
+              {formatNumberWithCommas(compared.notApproved)}
+              <StatNote>
+                of {formatNumberWithCommas(compared.deposits)} deposits
+              </StatNote>
+            </>
+          )}
+        </ChartStatsItem>
+      )}
       {copy.stats.decoys && (
         <ChartStatsItem
           className={STACKED_ITEM}

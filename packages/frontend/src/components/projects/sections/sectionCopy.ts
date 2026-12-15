@@ -194,6 +194,8 @@ interface ApprovedListCopy {
   sourceNote?: string
   stats: {
     removed: ApprovedListStatCopy
+    /** Only where every entry stands for a deposit. */
+    notApproved?: ApprovedListStatCopy
     /** Both only where the list can hold decoys. */
     decoys?: ApprovedListStatCopy
     singleDeposit?: ApprovedListStatCopy
@@ -240,6 +242,11 @@ export const APPROVED_LIST_COPY: Record<
       removed: {
         label: 'Entries removed',
         tooltip: `An update removes an entry to ban its deposit from private withdrawal. ${STILL_OFF_TOOLTIP}`,
+      },
+      notApproved: {
+        label: 'Not approved',
+        tooltip:
+          'Deposits that no list approved. A future list may still approve the newest ones.',
       },
       depositToUpdate: DEPOSIT_TO_UPDATE_COPY,
     },
