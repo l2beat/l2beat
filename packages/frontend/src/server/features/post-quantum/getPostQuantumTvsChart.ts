@@ -181,8 +181,14 @@ export function buildPostQuantumTvsChart(
       counted.flatMap((project) => [...(project.values?.keys() ?? [])]),
     ),
   ].sort((a, b) => a - b)
-  const first = recorded.at(0)
-  const last = recorded.at(-1)
+  // Once every project has migrated the total is a known 0, with or without
+  // records, so the chart then starts where the range does.
+  const allMigrated =
+    counted.length > 0 &&
+    counted.every((project) => project.until !== Number.POSITIVE_INFINITY)
+  const first =
+    recorded.at(0) ?? (allMigrated ? (range[0] ?? undefined) : undefined)
+  const last = recorded.at(-1) ?? first
   if (first === undefined || last === undefined) return EMPTY
 
   const rangeEnd = Math.min(range[1], UnixTime.toStartOf(now, 'hour'))

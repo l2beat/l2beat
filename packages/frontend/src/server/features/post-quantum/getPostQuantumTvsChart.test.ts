@@ -217,6 +217,25 @@ describe(`${buildPostQuantumTvsChart.name} over time`, () => {
     ])
   })
 
+  it('shows zero when every project migrated before the range and none has a value in it', () => {
+    const data = build([], [project('m', 'all', T0 - 400 * DAY)], 1)
+
+    expect(data.syncedUntil).toEqual(T0 + DAY)
+    expect(data.chart.at(0)).toEqual([T0 - 300 * DAY, { all: 0 }])
+    expect(data.chart.at(-1)).toEqual([T0 + DAY, { all: 0 }])
+    expect(data.chart.every(([, values]) => values?.all === 0)).toEqual(true)
+  })
+
+  it('leaves out the points before the last migration when no project has a value', () => {
+    const data = build([], [project('m', 'all', T0)], 2)
+
+    expect(data.chart.slice(-3)).toEqual([
+      [T0, null],
+      [T0 + DAY, { all: 0 }],
+      [T0 + 2 * DAY, { all: 0 }],
+    ])
+  })
+
   it('ignores a project that migrated before the chart starts', () => {
     const data = build(
       [record('a', T0, 10), record('a', T0 + DAY, 11)],
