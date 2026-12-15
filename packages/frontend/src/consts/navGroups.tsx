@@ -167,6 +167,10 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           title: 'ZK Catalog',
           href: '/zk-catalog',
         },
+        // Behind a flag, and not listed until it is on.
+        ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+          ? [{ title: 'PQAI', href: '/pqai' }]
+          : []),
         // Behind a flag: listed, but not a link.
         {
           title: 'Ossification',

@@ -95,6 +95,7 @@ export const pageLoaders = {
     (await import('./governance/GovernancePage')).GovernancePage,
   NativeRollupsPage: async () =>
     (await import('./native-rollups/NativeRollupsPage')).NativeRollupsPage,
+  PqaiPage: async () => (await import('./pqai/PqaiPage')).PqaiPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,

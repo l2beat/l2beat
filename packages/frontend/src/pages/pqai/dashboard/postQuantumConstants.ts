@@ -1,0 +1,153 @@
+import type {
+  Milestone,
+  PostQuantumActionKind,
+  PostQuantumPrimitive,
+} from '@l2beat/config'
+import { UnixTime } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
+import type { ChartRangePredefinedOption } from '~/utils/range/range'
+
+/**
+ * The moment the dashboard counts from. The time is that of the X post,
+ * decoded from its id (X ids carry their creation time in milliseconds).
+ */
+export const POST_QUANTUM_COUNTDOWN = {
+  url: 'https://x.com/drakefjustin/status/2128545577956782355',
+  // 2026-12-03 17:43:06 UTC
+  timestamp: UnixTime(1796319786),
+}
+
+export const POST_QUANTUM_MILESTONE: Milestone = {
+  type: 'disclosure',
+  title: 'Post-quantum countdown',
+  date: new Date(POST_QUANTUM_COUNTDOWN.timestamp * 1000).toISOString(),
+  url: POST_QUANTUM_COUNTDOWN.url,
+  linkLabel: 'Read the post',
+  description:
+    'Justin Drake announced an accelerated Ethereum Foundation push on post-quantum protocols, ahead of the December 6 BN254 security advisory.',
+}
+
+/** The period both charts show, side by side. */
+export const POST_QUANTUM_CHART_RANGE =
+  '1y' satisfies ChartRangePredefinedOption
+
+/** Both charts' height, shorter than the default so the cards beside each
+ *  other stay level with their headers. */
+export const POST_QUANTUM_CHART_CLASS_NAME =
+  'h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]'
+
+export const POST_QUANTUM_ACTIVITY_TITLE =
+  'Daily share of transactions verifying elliptic curves or RSA in the EVM'
+
+/** Under the activity chart, and with its table on the markdown page. */
+export const POST_QUANTUM_ACTIVITY_NOTE =
+  'Counts transactions in which a contract calls an elliptic-curve or RSA precompile. Every transaction is also signed with secp256k1, which this does not count.'
+
+export const POST_QUANTUM_DESCRIPTION =
+  'Smart contracts and permissioned signers relying on cryptography a quantum computer could break, the value their projects secure, and what action migration requires.'
+
+export const POST_QUANTUM_ACTION_ORDER: readonly PostQuantumActionKind[] = [
+  'userMigration',
+  'unknown',
+  'protocolUpgrade',
+  'signerMigration',
+] as const
+
+/** Action-oriented buckets derived from discovery mutability. */
+export const POST_QUANTUM_KIND_LABELS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'User migration',
+  unknown: 'Unreviewed',
+  protocolUpgrade: 'Protocol upgrade',
+  signerMigration: 'Signers',
+}
+
+/** Project-level highest-friction remaining migration path labels. */
+export const POST_QUANTUM_TIER_LABELS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'User migration',
+  unknown: 'Unreviewed',
+  protocolUpgrade: 'Protocol upgrade',
+  signerMigration: 'Signers only',
+}
+
+/** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
+ *  colour blindness and without implying upgradeable is "good" or immutable "bad". */
+export const POST_QUANTUM_KIND_COLORS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'var(--chart-stacked-purple)',
+  unknown: 'var(--secondary)',
+  protocolUpgrade: 'var(--chart-cyan)',
+  signerMigration: 'var(--chart-ethereum)',
+}
+
+export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
+  {
+    userMigration:
+      'Proven immutable against a contract holding user funds or state. Moving off this cryptography requires deploying new contracts and users migrating.',
+    unknown:
+      'Insufficient dependency or authority coverage in discovery to prove whether replacement needs user migration or only a protocol upgrade.',
+    protocolUpgrade:
+      'Proven upgradeable in place or replaceable through an upstream contract swap by an active authority, without requiring users to move funds.',
+    signerMigration:
+      'Permissioned Gnosis Safes, custom multisigs, and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
+  }
+
+export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
+  {
+    userMigration:
+      'At least one affected contract is proven immutable behind user funds or state, so users must migrate to a new deployment.',
+    unknown:
+      'At least one affected contract lacks complete dependency or authority proof in discovery, so its migration path is not yet settled.',
+    protocolUpgrade:
+      'Every affected non-signer contract is proven upgradeable in place or replaceable through an upstream contract swap, with no user fund migration required.',
+    signerMigration:
+      'No affected core contracts remain. Only permissioned Safes, custom multisigs, or direct EOA signers need post-quantum signer migration.',
+  }
+
+export const POST_QUANTUM_TVS_DISCLAIMER =
+  'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'
+
+/** On every value in the table's TVS column, and on the markdown page. */
+export const POST_QUANTUM_PROJECT_TVS_DISCLAIMER =
+  'TVS by a project is not necessarily fully exploitable by a quantum attacker'
+
+/** What kind of project it is: decides its page and its Type in the table. */
+export const POST_QUANTUM_CATEGORIES = [
+  'layer2s',
+  'interop',
+  'privacy',
+  'defi',
+] as const
+export type PostQuantumCategory = (typeof POST_QUANTUM_CATEGORIES)[number]
+
+export const POST_QUANTUM_CATEGORY_LABELS: Record<PostQuantumCategory, string> =
+  {
+    layer2s: 'Layer 2',
+    interop: 'Interop',
+    privacy: 'Privacy',
+    defi: 'DeFi',
+  }
+
+/** What each cryptography tag stands for, in one line. */
+export const POST_QUANTUM_PRIMITIVE_NOTES: Record<
+  PostQuantumPrimitive,
+  string
+> = {
+  ECDSA:
+    'ECDSA signatures on the secp256k1 curve, the kind Ethereum accounts make.',
+  BN254:
+    'Pairing-friendly elliptic curve (alt_bn128), used to verify SNARK proofs.',
+  'BLS12-381':
+    'Pairing-friendly elliptic curve, used for BLS signatures and SNARK proofs.',
+  KZG: 'KZG polynomial commitments on the BLS12-381 curve, used to check blob data (EIP-4844).',
+  'P-256': 'ECDSA signatures on the NIST P-256 curve (secp256r1).',
+  'P-384': 'ECDSA signatures on the NIST P-384 curve (secp384r1).',
+  'STARK curve': 'Elliptic curve native to Starknet, used for its signatures.',
+  Ed25519: 'EdDSA signatures on the Curve25519 elliptic curve.',
+}
+
+/** BN254 is marked apart from the other primitives: the Ethereum Foundation
+ *  advises against it for attackers without a quantum computer too. */
+export const POST_QUANTUM_BN254_ADVISORY = {
+  url: BN254_ADVISORY.url,
+  timestamp: BN254_ADVISORY.timestamp,
+  text: 'The Ethereum Foundation advises treating BN254 as insecure already, against classical (non-quantum) attackers.',
+}

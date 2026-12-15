@@ -18,6 +18,11 @@ interface Props {
    */
   accessoryAfterTitle?: boolean
   /**
+   * On phones, puts `subtitle` under the title rather than beside it, so
+   * `accessory` keeps its place opposite the title instead of wrapping.
+   */
+  subtitleBelowOnMobile?: boolean
+  /**
    * Controls opposite the figure, or opposite `meta` when there is no figure,
    * for a card whose title row holds the link. Wraps under them when the card
    * is too narrow.
@@ -55,6 +60,7 @@ export function ChartCardHeader({
   link,
   accessory,
   accessoryAfterTitle,
+  subtitleBelowOnMobile,
   valueAccessory,
   meta,
   metaAccessory,
@@ -101,6 +107,7 @@ export function ChartCardHeader({
           className={cn(
             'flex min-w-0 flex-wrap justify-between gap-x-4 gap-y-2',
             accessory ? 'items-center' : 'items-baseline',
+            subtitleBelowOnMobile && 'max-md:items-start max-md:gap-x-3',
           )}
         >
           {accessoryAfterTitle ? (
@@ -109,7 +116,12 @@ export function ChartCardHeader({
               {accessoryGroup}
             </div>
           ) : subtitle ? (
-            <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <div
+              className={cn(
+                'flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1',
+                subtitleBelowOnMobile && 'max-md:flex-col max-md:items-start',
+              )}
+            >
               {heading}
               <span className="whitespace-nowrap font-normal text-label-value-13 text-secondary">
                 {subtitle}

@@ -24,6 +24,12 @@ export const mainPages: MainPage[] = [
       'How long each project’s critical contracts have gone unchanged, and the value they secured meanwhile.',
   },
   {
+    path: 'pqai',
+    title: 'PQAI',
+    description:
+      'What relies on cryptography a quantum computer could break, and the value it secures.',
+  },
+  {
     path: 'layer2s/summary',
     title: 'Layer 2s',
     description:
