@@ -568,6 +568,77 @@ describe(AddressAnalyzer.name, () => {
         expect('$stateless' in result.values).toEqual(false)
       }
     })
+
+    it('ignores zero $safeGuard as a relative while keeping the value and following non-zero guards', async () => {
+      const safeAddr = ChainSpecificAddress.random('zksync')
+      const implAddr = ChainSpecificAddress.random('zksync')
+      const zeroGuard = ChainSpecificAddress.ZERO('zksync2')
+      const activeGuard = ChainSpecificAddress.random('zksync')
+
+      const runWithGuard = async (guard: ChainSpecificAddress) => {
+        const provider = mockObject<IProvider>({
+          getBytecode: async () => Bytes.fromHex('0x1234'),
+          chain: 'zksync2',
+        })
+        const analyzer = new AddressAnalyzer(
+          mockObject<ProxyDetector>({
+            detectProxy: async () => ({
+              type: 'gnosis safe',
+              values: {
+                $implementation: implAddr.toString(),
+                $safeGuard: guard.toString(),
+              },
+              deployment: undefined,
+              addresses: [safeAddr, implAddr],
+            }),
+          }),
+          mockObject<SourceCodeService>({
+            getSources: async () => ({
+              name: 'GnosisSafe',
+              isVerified: true,
+              abi: [],
+              abis: {},
+              sources: [],
+            }),
+          }),
+          mockObject<HandlerExecutor>({
+            execute: async () => ({
+              results: [],
+              values: {},
+              usedTypes: [],
+              errors: {},
+            }),
+          }),
+          mockObject<TemplateService>({
+            findMatchingTemplates: () => [],
+          }),
+        )
+        const result = await analyzer.analyze(
+          provider,
+          safeAddr,
+          makeEntryStructureConfig({}, safeAddr),
+        )
+        if (result.type !== 'Contract') {
+          throw new Error('expected a contract')
+        }
+        return result
+      }
+
+      const zeroResult = await runWithGuard(zeroGuard)
+      expect(zeroResult.values.$safeGuard).toEqual(zeroGuard.toString())
+      expect(zeroResult.relatives).toEqual({})
+      expect(zeroResult.followedFields).toEqual(['$implementation'])
+
+      const activeResult = await runWithGuard(activeGuard)
+      expect(activeResult.values.$safeGuard).toEqual(activeGuard.toString())
+      expect(activeResult.relatives).toEqual({
+        [activeGuard.toString()]: new Set(),
+      })
+      expect(activeResult.followedFields).toEqual([
+        '$implementation',
+        '$safeGuard',
+      ])
+    })
   })
 
   describe(AddressAnalyzer.prototype.templateChanged.name, () => {
