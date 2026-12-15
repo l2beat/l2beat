@@ -54,9 +54,14 @@ export function PrivacyApprovedListSection({
 
   return (
     <ProjectSection {...projectSectionProps}>
-      <p className="mb-4 text-paragraph-15 md:text-paragraph-16">
-        {copy.description}
-      </p>
+      {copy.description.map((paragraph) => (
+        <p
+          key={paragraph}
+          className="mb-4 text-paragraph-15 md:text-paragraph-16"
+        >
+          {paragraph}
+        </p>
+      ))}
       {data !== undefined && stats === undefined ? (
         <div className="rounded bg-surface-secondary px-4 py-3 text-paragraph-15 text-secondary">
           {copy.indexingNote}
