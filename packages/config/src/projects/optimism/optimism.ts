@@ -313,8 +313,9 @@ export const optimism: ScalingProject = opStackL2({
       },
     },
     {
-      // DisputeGameFactory shared with Unichain: one game covers both chains.
-      // The OP Mainnet proposer creates the games, so their cost is counted here.
+      // DisputeGameFactory shared with Unichain: the proposer's games cover both chains,
+      // so each chain counts half of its cost.
+      _hackCostMultiplier: 0.5,
       uses: [
         { type: 'liveness', subtype: 'stateUpdates' },
         { type: 'l2costs', subtype: 'stateUpdates' },

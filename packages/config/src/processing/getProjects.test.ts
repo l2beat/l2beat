@@ -19,6 +19,7 @@ import { existsSync } from 'fs'
 import groupBy from 'lodash/groupBy'
 import isEqual from 'lodash/isEqual'
 import sortBy from 'lodash/sortBy'
+import sumBy from 'lodash/sumBy'
 import uniq from 'lodash/uniq'
 import {
   ADVICE_SNIPPETS,
@@ -1236,13 +1237,21 @@ describe('getProjects', () => {
         }
       })
 
-      it('the cost of a shared function call is counted by one project', () => {
+      it('the cost of a shared function call is split, never counted more than once', () => {
         const costs = functionCalls.filter((e) => e.config.type === 'l2costs')
         const byConfig = groupBy(costs, (e) => configKey(e.config))
-        const doubleCounted = Object.values(byConfig)
+        const overcounted = Object.values(byConfig)
           .filter((entries) => entries.length > 1)
+          .filter(
+            (entries) =>
+              sumBy(entries, (e) =>
+                e.config.type === 'l2costs'
+                  ? (e.config.costMultiplier ?? 1)
+                  : 0,
+              ) > 1,
+          )
           .map((entries) => entries.map((e) => e.projectId).join(', '))
-        expect(doubleCounted).toEqual([])
+        expect(overcounted).toEqual([])
       })
 
       it('every project named in sharedWith tracks the same function call', () => {

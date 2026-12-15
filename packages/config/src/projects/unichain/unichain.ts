@@ -150,9 +150,13 @@ export const unichain: ScalingProject = opStackL2({
       },
     },
     {
-      // DisputeGameFactory shared with OP Mainnet: one game covers both chains.
-      // The OP Mainnet proposer creates the games, so their cost is counted there.
-      uses: [{ type: 'liveness', subtype: 'stateUpdates' }],
+      // DisputeGameFactory shared with OP Mainnet: the proposer's games cover both chains,
+      // so each chain counts half of its cost.
+      _hackCostMultiplier: 0.5,
+      uses: [
+        { type: 'liveness', subtype: 'stateUpdates' },
+        { type: 'l2costs', subtype: 'stateUpdates' },
+      ],
       query: {
         formula: 'functionCall',
         address: ChainSpecificAddress.address(

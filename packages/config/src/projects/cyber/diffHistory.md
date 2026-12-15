@@ -13,7 +13,7 @@ Cyber Multisig 1 upgraded OptimismPortal2 on 2026-12-07 to a new implementation 
 
 https://disco.l2beat.com/diff/eth:0xe2F826324b2faf99E513D16D266c3F80aE87832B/eth:0x04d71be16EE83dd961A267a90BD9FeEaB0C412Eb
 
-SuperchainConfig was re-initialized in the Superchain upgrade to OPCM 10.0.0. Its implementation and guardian are unchanged.
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
 
 ## Watched changes
 

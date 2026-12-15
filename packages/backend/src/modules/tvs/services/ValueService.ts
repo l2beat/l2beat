@@ -145,6 +145,12 @@ export class ValueService {
       })
     }
 
+    // An ETHLockbox share is a signed running sum: below zero the chain holds
+    // none of the pooled ETH.
+    if (formula.type === 'ethLockboxShare' && amount < 0n) {
+      return BigIntWithDecimals(0n, config.decimals)
+    }
+
     return BigIntWithDecimals(amount, config.decimals)
   }
 

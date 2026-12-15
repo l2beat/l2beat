@@ -51,13 +51,11 @@ describe(EthLockboxShareProvider.name, () => {
     )
   })
 
-  it('continues after a known share and reads the blocks in chunks', async () => {
-    const logsProvider = mockObject<LogsProvider>({
-      getLogs: mockFn(async (from: number) =>
-        from === 201 ? [log('ETHLocked(address,uint256)', portal, 5n)] : [],
-      ),
-    })
-    const provider = new EthLockboxShareProvider(() => logsProvider, 100)
+  it('continues after a known share and reads only the blocks since', async () => {
+    const logsProvider = mockLogs([
+      log('ETHLocked(address,uint256)', portal, 5n),
+    ])
+    const provider = new EthLockboxShareProvider(() => logsProvider)
 
     const share = await provider.getShareAfter(
       formula,
@@ -67,9 +65,7 @@ describe(EthLockboxShareProvider.name, () => {
 
     expect(share).toEqual(45n)
     expect(logsProvider.getLogs.calls.map((c) => c.args.slice(0, 2))).toEqual([
-      [201, 300],
-      [301, 400],
-      [401, 420],
+      [201, 420],
     ])
   })
 
@@ -93,7 +89,7 @@ describe(EthLockboxShareProvider.name, () => {
     expect(await provider.getShare(formula, 99)).toEqual(0n)
   })
 
-  it('is zero when the portal unlocked more than came in through it', async () => {
+  it('goes below zero when the portal unlocked more than came in through it', async () => {
     const provider = new EthLockboxShareProvider(() =>
       mockLogs([
         log('ETHLocked(address,uint256)', portal, 5n),
@@ -101,7 +97,21 @@ describe(EthLockboxShareProvider.name, () => {
       ]),
     )
 
-    expect(await provider.getShare(formula, 150)).toEqual(0n)
+    expect(await provider.getShare(formula, 150)).toEqual(-3n)
+  })
+
+  it('continues a share below zero as a full recount would', async () => {
+    const provider = new EthLockboxShareProvider(() =>
+      mockLogs([log('ETHLocked(address,uint256)', portal, 2n)]),
+    )
+
+    const share = await provider.getShareAfter(
+      formula,
+      { amount: -3n, blockNumber: 150 },
+      200,
+    )
+
+    expect(share).toEqual(-1n)
   })
 
   function mockLogs(logs: Log[]) {

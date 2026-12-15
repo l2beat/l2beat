@@ -9,7 +9,7 @@ Generated with discovered.json: 0x1060148b8ab5b0c2f1b5d32476bcb7bee4159f97
 
 ## Description
 
-Superchain upgrade through OPContractsManagerV2 (10.0.0).
+Upgrade 22 (op-contracts/v10.0.0): core L1 contracts upgraded through OPContractsManagerV2 (10.0.0).
 
 Three delays are no longer fixed in the implementations. The SuperchainProxyAdminOwner can change each one without an upgrade, within bounds fixed in the implementation: the proof maturity delay in OptimismPortal2 (`1d` to `7d`), the dispute game finality delay in AnchorStateRegistry (`12h` to `3d 12h`) and the bond withdrawal delay in DelayedWETH (`12h` to `7d`). A new value also applies to withdrawals already proven, games already resolved and bond withdrawals already unlocked. The current values are unchanged: `7d`, `3d 12h` and `3d 12h`.
 
@@ -23,7 +23,7 @@ In a second transaction, OP Mainnet and Unichain moved to one shared DisputeGame
 - The proposer's games in the shared factory commit to one super root that covers both chains. The respected game type is still 9 (SuperFaultDisputeGame).
 - Games of the old factory are not valid in the new AnchorStateRegistry, so withdrawals proven before the migration must be proven again. All game implementations were removed from the old factory.
 
-SuperchainConfig was re-initialized in the Superchain upgrade to OPCM 10.0.0. Its implementation and guardian are unchanged.
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
 
 4 members rotated in the 6/9 Safe that is the only owner of the MintManagerOwner on OP Mainnet.
 

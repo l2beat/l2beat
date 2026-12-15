@@ -9,7 +9,7 @@ Generated with discovered.json: 0x1eecea34fd501e2b8a9d3149ae3cb4d7914dbf2e
 
 ## Description
 
-Superchain upgrade through OPContractsManagerV2 (10.0.0).
+Upgrade 22 (op-contracts/v10.0.0): core L1 contracts upgraded through OPContractsManagerV2 (10.0.0).
 
 Three delays are no longer fixed in the implementations. The SuperchainProxyAdminOwner can change each one without an upgrade, within bounds fixed in the implementation: the proof maturity delay in OptimismPortal2 (`1d` to `7d`), the dispute game finality delay in AnchorStateRegistry (`12h` to `3d 12h`) and the bond withdrawal delay in DelayedWETH (`12h` to `7d`). A new value also applies to withdrawals already proven, games already resolved and bond withdrawals already unlocked. The current values are unchanged: `7d`, `3d 12h` and `3d 12h`.
 
@@ -17,7 +17,7 @@ OptimismPortal2 gets a `bridgeHook` slot. It is unset, and this version does not
 
 The SuperFaultDisputeGame (game type 9, still the respected type) was replaced. Its absolute prestate changed from `0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9` to `0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d` (kona-client v1.10.0). Games created before the upgrade keep the old prestate.
 
-SuperchainConfig was re-initialized in the Superchain upgrade to OPCM 10.0.0. Its implementation and guardian are unchanged.
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
 
 Version changes and implementation diffs:
 

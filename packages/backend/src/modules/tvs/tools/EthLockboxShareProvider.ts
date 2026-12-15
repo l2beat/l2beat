@@ -7,18 +7,20 @@ const ETH_LOCKED = utils.id('ETHLocked(address,uint256)')
 const ETH_UNLOCKED = utils.id('ETHUnlocked(address,uint256)')
 const LIQUIDITY_RECEIVED = utils.id('LiquidityReceived(address,uint256)')
 
-const BLOCKS_PER_QUERY = 10_000
-
 /**
  * An ETHLockbox shared by several portals keeps no balance per portal. A
  * chain's share is what its old lockboxes migrated in, plus what its portal
  * locked, minus what its portal unlocked, all of which the lockbox emits as
  * events indexed by the portal or the old lockbox.
+ *
+ * The share is a signed running sum. The lockbox lets any authorized portal
+ * unlock the pooled ETH, so a portal can unlock more than came in through it
+ * and its sum goes below zero. The sum is kept as it is, so that it can be
+ * continued from any saved point; a reader values a negative share as zero.
  */
 export class EthLockboxShareProvider {
   constructor(
     private readonly getLogsProvider: (chain: string) => LogsProvider,
-    private readonly blocksPerQuery = BLOCKS_PER_QUERY,
   ) {}
 
   /** The chain's share at the end of `toBlock`, counted from `sinceBlock`. */
@@ -44,12 +46,10 @@ export class EthLockboxShareProvider {
         : Math.max(known.blockNumber + 1, formula.sinceBlock)
     let share = known?.amount ?? 0n
 
-    const logsProvider = this.getLogsProvider(formula.chain)
-    for (let from = fromBlock; from <= toBlock; from += this.blocksPerQuery) {
-      const to = Math.min(from + this.blocksPerQuery - 1, toBlock)
-      const logs = await logsProvider.getLogs(
-        from,
-        to,
+    if (fromBlock <= toBlock) {
+      const logs = await this.getLogsProvider(formula.chain).getLogs(
+        fromBlock,
+        toBlock,
         [formula.escrowAddress],
         [[ETH_LOCKED, ETH_UNLOCKED, LIQUIDITY_RECEIVED]],
       )
@@ -58,9 +58,7 @@ export class EthLockboxShareProvider {
       }
     }
 
-    // The lockbox lets any authorized portal unlock the pooled ETH, so a
-    // portal can unlock more than came in through it. Its share is then zero.
-    return share < 0n ? 0n : share
+    return share
   }
 }
 

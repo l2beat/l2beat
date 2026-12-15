@@ -3,6 +3,7 @@ import type {
   BalanceOfEscrowAmountFormula,
   CalculationFormula,
   ConstAmountFormula,
+  EthLockboxShareAmountFormula,
   TotalSupplyAmountFormula,
   TvsToken,
 } from '@l2beat/config'
@@ -79,6 +80,45 @@ describe(ValueService.name, () => {
           priceUsd: 200,
         },
       ])
+    })
+
+    it('values an ETHLockbox share below zero as zero', async () => {
+      const priceId = 'price-ETH'
+      const share = {
+        type: 'ethLockboxShare',
+        chain: 'chain',
+        address: 'native',
+        decimals: 0,
+        escrowAddress: EthereumAddress.random(),
+        portalAddress: EthereumAddress.random(),
+        migratedLockboxes: [],
+        sinceTimestamp: UnixTime(0),
+        sinceBlock: 1,
+      } as EthLockboxShareAmountFormula
+
+      const tvsConfig = mockObject<ProjectTvsConfig>({
+        projectId: ProjectId('project'),
+        tokens: [
+          mockObject<TvsToken>({
+            id: TokenId('tokenId'),
+            priceId,
+            amount: share,
+            valueForProject: undefined,
+            valueForSummary: undefined,
+          }),
+        ],
+      })
+      const timestamp = UnixTime.now()
+      const storage = mockObject<DataStorage>({
+        getAmount: mockFn().resolvesTo(-3n),
+        getPrice: mockFn().resolvesTo(200),
+      })
+      const valueService = new ValueService(storage, Logger.SILENT)
+
+      const [result] = await valueService.calculate(tvsConfig, [timestamp])
+
+      expect(result.amount).toEqual(0)
+      expect(result.value).toEqual(0)
     })
 
     it('should calculate TVS - wrapped token (solvBTC)', async () => {

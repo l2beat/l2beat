@@ -9,7 +9,7 @@ Generated with discovered.json: 0x3d95d539d386723bb4abd5e3bd71005a9e9837ee
 
 ## Description
 
-SuperchainConfig was re-initialized in the Superchain upgrade to OPCM 10.0.0. Its implementation and guardian are unchanged.
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
 
 ## Watched changes
 

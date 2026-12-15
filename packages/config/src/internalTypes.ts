@@ -228,7 +228,7 @@ interface FunctionCall {
   topics?: string[]
   /** Other projects that track this same call, e.g. chains proposing to one
    *  shared DisputeGameFactory. Every project sharing the call lists the
-   *  others, and only one of them may count its cost. */
+   *  others, and their cost multipliers may not add up to more than 1. */
   sharedWith?: ProjectId[]
   /** Inclusive */
   sinceTimestamp: UnixTime
