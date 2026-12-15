@@ -13,6 +13,7 @@ import { EthereumAddress, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import type { OnchainAmountConfig } from '../types'
 import { DataFormulaExecutor } from './DataFormulaExecutor'
+import type { EthLockboxShareProvider } from './EthLockboxShareProvider'
 import type { LocalStorage } from './LocalStorage'
 
 describe(DataFormulaExecutor.name, () => {
@@ -90,6 +91,7 @@ describe(DataFormulaExecutor.name, () => {
         mockObject<StarknetTotalSupplyProvider>({}),
         mockObject<StarknetBalanceProvider>({}),
         balanceProvider,
+        mockObject<EthLockboxShareProvider>({}),
         [],
         Logger.SILENT,
       )
@@ -217,6 +219,7 @@ function executorWithoutCoingecko(localStorage: LocalStorage) {
     mockObject<StarknetTotalSupplyProvider>({}),
     mockObject<StarknetBalanceProvider>({}),
     mockObject<BalanceProvider>({}),
+    mockObject<EthLockboxShareProvider>({}),
     CORRECTIONS,
     Logger.SILENT,
   )

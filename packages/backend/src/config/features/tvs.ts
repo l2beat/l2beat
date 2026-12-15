@@ -79,6 +79,7 @@ export async function getTvsConfig(
           case 'totalSupply':
           case 'starknetTotalSupply':
           case 'starknetBalanceOf':
+          case 'ethLockboxShare':
             return a.chain
           case 'const':
             return undefined

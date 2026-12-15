@@ -69,6 +69,7 @@ export function getEscrowAddresses(formula: AmountFormula): string[] {
       return formula.escrowAddresses
     case 'balanceOfEscrow':
     case 'starknetBalanceOf':
+    case 'ethLockboxShare':
       return [formula.escrowAddress]
     default:
       return []

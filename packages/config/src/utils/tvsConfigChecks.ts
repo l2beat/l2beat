@@ -514,6 +514,10 @@ function getAmountSources(formula: AmountFormula): string[] {
         (escrow) =>
           `the balance of ${formula.chain}:${lower(formula.address)} in ${lower(escrow)}`,
       )
+    case 'ethLockboxShare':
+      return [
+        `the share of ${lower(formula.portalAddress)} in ${formula.chain}:${lower(formula.escrowAddress)}`,
+      ]
     case 'totalSupply':
     case 'starknetTotalSupply':
       return [`the supply of ${formula.chain}:${lower(formula.address)}`]

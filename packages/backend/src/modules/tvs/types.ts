@@ -3,6 +3,7 @@ import type {
   BalanceOfEscrowsAmountFormula,
   CirculatingSupplyAmountFormula,
   ConstAmountFormula,
+  EthLockboxShareAmountFormula,
   StarknetBalanceOfAmountFormula,
   StarknetTotalSupplyAmountFormula,
   TotalSupplyAmountFormula,
@@ -49,6 +50,9 @@ export type StarknetTotalSupplyAmountConfig = StarknetTotalSupplyAmountFormula &
 export type StarknetBalanceOfAmountConfig = StarknetBalanceOfAmountFormula &
   AmountConfigBase
 
+export type EthLockboxShareAmountConfig = EthLockboxShareAmountFormula &
+  AmountConfigBase
+
 export type CirculatingSupplyAmountConfig = CirculatingSupplyAmountFormula &
   AmountConfigBase
 
@@ -60,6 +64,7 @@ export type AmountConfig =
   | TotalSupplyAmountConfig
   | StarknetTotalSupplyAmountConfig
   | StarknetBalanceOfAmountConfig
+  | EthLockboxShareAmountConfig
   | CirculatingSupplyAmountConfig
   | ConstAmountConfig
 
@@ -69,6 +74,7 @@ export type OnchainAmountConfig =
   | TotalSupplyAmountConfig
   | StarknetTotalSupplyAmountConfig
   | StarknetBalanceOfAmountConfig
+  | EthLockboxShareAmountConfig
 
 export function isOnchainAmountConfig(
   config: AmountConfig,
@@ -78,7 +84,8 @@ export function isOnchainAmountConfig(
     config.type === 'balanceOfEscrow' ||
     config.type === 'balanceOfEscrows' ||
     config.type === 'starknetTotalSupply' ||
-    config.type === 'starknetBalanceOf'
+    config.type === 'starknetBalanceOf' ||
+    config.type === 'ethLockboxShare'
   )
 }
 

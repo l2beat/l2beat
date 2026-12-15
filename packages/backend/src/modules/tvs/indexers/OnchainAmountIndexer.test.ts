@@ -11,6 +11,7 @@ import { expect, mockFn, mockObject } from 'earl'
 import { mockDatabase } from '../../../test/database'
 import type { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
+import type { EthLockboxShareProvider } from '../tools/EthLockboxShareProvider'
 import type { SyncOptimizer } from '../tools/SyncOptimizer'
 import { OnchainAmountIndexer } from './OnchainAmountIndexer'
 
@@ -93,6 +94,7 @@ describe(OnchainAmountIndexer.name, () => {
           totalSupplyProvider,
           starknetTotalSupplyProvider,
           starknetBalanceProvider,
+          ethLockboxShareProvider: mockObject<EthLockboxShareProvider>({}),
           db: mockDatabase({
             tvsAmount: tvsAmountRepository,
             tvsBlockTimestamp: tvsBlockTimestampRepository,
@@ -218,6 +220,7 @@ describe(OnchainAmountIndexer.name, () => {
           totalSupplyProvider,
           starknetTotalSupplyProvider,
           starknetBalanceProvider,
+          ethLockboxShareProvider: mockObject<EthLockboxShareProvider>({}),
           db: mockDatabase({
             tvsAmount: tvsAmountRepository,
             tvsBlockTimestamp: tvsBlockTimestampRepository,
@@ -288,6 +291,7 @@ describe(OnchainAmountIndexer.name, () => {
             {},
           ),
           starknetBalanceProvider: mockObject<StarknetBalanceProvider>({}),
+          ethLockboxShareProvider: mockObject<EthLockboxShareProvider>({}),
           db: mockDatabase({}),
           syncOptimizer,
           parents: [],
@@ -334,6 +338,7 @@ describe(OnchainAmountIndexer.name, () => {
             {},
           ),
           starknetBalanceProvider: mockObject<StarknetBalanceProvider>({}),
+          ethLockboxShareProvider: mockObject<EthLockboxShareProvider>({}),
           db: mockDatabase({
             tvsBlockTimestamp: tvsBlockTimestampRepository,
           }),
@@ -377,6 +382,7 @@ describe(OnchainAmountIndexer.name, () => {
             {},
           ),
           starknetBalanceProvider: mockObject<StarknetBalanceProvider>({}),
+          ethLockboxShareProvider: mockObject<EthLockboxShareProvider>({}),
           db: mockDatabase({ tvsAmount: tvsAmountRepository }),
           syncOptimizer: mockObject<SyncOptimizer>({}),
           parents: [],
@@ -417,6 +423,93 @@ describe(OnchainAmountIndexer.name, () => {
 
   beforeEach(() => {
     _TEST_ONLY_resetUniqueIds()
+  })
+  describe('ETHLockbox shares', () => {
+    const lockbox = EthereumAddress.random()
+    const share = {
+      type: 'ethLockboxShare' as const,
+      chain: 'ethereum',
+      address: 'native' as const,
+      decimals: 18,
+      escrowAddress: lockbox,
+      portalAddress: EthereumAddress.random(),
+      migratedLockboxes: [EthereumAddress.random()],
+      sinceTimestamp: 100,
+      sinceBlock: 1000,
+    }
+    const configs = [
+      { id: 'share', minHeight: 100, maxHeight: null, properties: share },
+    ]
+
+    function setup(previous: TvsAmountRecord | undefined) {
+      const ethLockboxShareProvider = mockObject<EthLockboxShareProvider>({
+        getShareAfter: mockFn().resolvesTo(700n),
+      })
+      const tvsAmount = mockObject<Database['tvsAmount']>({
+        getLatestAmountBefore: mockFn().resolvesTo(previous),
+        upsertMany: mockFn().resolvesTo(1),
+      })
+      const tvsBlockTimestamp = mockObject<Database['tvsBlockTimestamp']>({
+        findBlockNumberByChainAndTimestamp: mockFn(
+          async (_chain: string, timestamp: UnixTime) =>
+            timestamp === UnixTime(200) ? 2000 : 1500,
+        ),
+      })
+      const indexer = new OnchainAmountIndexer(
+        {
+          configurations: configs,
+          chain: 'ethereum',
+          balanceProvider: mockObject<BalanceProvider>({}),
+          totalSupplyProvider: mockObject<TotalSupplyProvider>({}),
+          starknetTotalSupplyProvider: mockObject<StarknetTotalSupplyProvider>(
+            {},
+          ),
+          starknetBalanceProvider: mockObject<StarknetBalanceProvider>({}),
+          ethLockboxShareProvider,
+          db: mockDatabase({ tvsAmount, tvsBlockTimestamp }),
+          syncOptimizer: mockObject<SyncOptimizer>({
+            getTimestampToSync: mockFn().returns(UnixTime(200)),
+          }),
+          parents: [],
+          indexerService: mockObject<IndexerService>({}),
+        },
+        Logger.SILENT,
+      )
+      return { indexer, ethLockboxShareProvider, tvsAmount }
+    }
+
+    it('continues from the last saved share', async () => {
+      const { indexer, ethLockboxShareProvider, tvsAmount } = setup({
+        configurationId: 'share',
+        timestamp: UnixTime(150),
+        amount: 500n,
+      })
+
+      const updateFn = await indexer.multiUpdate(100, 300, configs)
+      await updateFn()
+
+      expect(ethLockboxShareProvider.getShareAfter).toHaveBeenOnlyCalledWith(
+        share,
+        { amount: 500n, blockNumber: 1500 },
+        2000,
+      )
+      expect(tvsAmount.upsertMany).toHaveBeenOnlyCalledWith([
+        { configurationId: 'share', amount: 700n, timestamp: UnixTime(200) },
+      ])
+    })
+
+    it('counts from the first block when nothing is saved yet', async () => {
+      const { indexer, ethLockboxShareProvider } = setup(undefined)
+
+      const updateFn = await indexer.multiUpdate(100, 300, configs)
+      await updateFn()
+
+      expect(ethLockboxShareProvider.getShareAfter).toHaveBeenOnlyCalledWith(
+        share,
+        undefined,
+        2000,
+      )
+    })
   })
 })
 
