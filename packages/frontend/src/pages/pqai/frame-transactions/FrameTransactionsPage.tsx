@@ -322,9 +322,13 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                     columns={['w-[150px]', 'w-[104px]', 'w-[150px]', '']}
                     headers={['Devnet', 'Launched', 'Status', 'Adds']}
                     rows={DEVNETS.map((d) => [
-                      <CustomLink key="name" href={d.spec.href}>
-                        {d.name}
-                      </CustomLink>,
+                      d.spec ? (
+                        <CustomLink key="name" href={d.spec.href}>
+                          {d.name}
+                        </CustomLink>
+                      ) : (
+                        d.name
+                      ),
                       d.launched ? formatEventDate(d.launched) : '',
                       d.status,
                       d.adds,

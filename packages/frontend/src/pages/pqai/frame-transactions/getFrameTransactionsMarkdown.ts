@@ -234,7 +234,7 @@ export function getFrameTransactionsMarkdown() {
         d.launched ? formatEventDate(d.launched) : '',
         d.status,
         d.adds,
-        linkList([d.spec, ...d.sources]),
+        linkList([...(d.spec ? [d.spec] : []), ...d.sources]),
       ]),
     ),
     DEVNETS_NOTE,
