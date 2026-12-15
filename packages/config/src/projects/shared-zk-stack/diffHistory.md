@@ -1,28 +1,3 @@
-Generated with discovered.json: 0x7619bf74c0c11da7c605088381e2a3ebf8aefd46
-
-# Diff at Tue, 15 Dec 2026 09:58:25 GMT:
-
-- id: b175aa88
-- author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796919129
-- current timestamp: 1796919129
-
-## Description
-
-Model ChainTypeManager executeUpgrade authority on Diamond (upgrade permission for the ChainTypeManager owner) and annotate Diamond getVerifier and RollupDAManager daPairs.
-
-## Config/verification related changes
-
-Following changes come from updates made to the config file,
-or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1796919129 (main branch discovery), not current.
-
-```diff
-+   Status: CREATED
-    contract XssTest (zksync:0x0000000000000000000000000000000000000000) [N/A]
-    +++ description: None
-```
-
 Generated with discovered.json: 0xb656948fd9fc295ba0b08c302a842fad65846040
 
 # Diff at Mon, 14 Dec 2026 17:53:17 GMT:

@@ -1,6 +1,7 @@
 import {
   type Bytes,
   ChainSpecificAddress,
+  EthereumAddress,
   type Hash256,
   type UnixTime,
   unique,
@@ -171,7 +172,11 @@ export class AddressAnalyzer {
       await this.handlerExecutor.execute(provider, address, sources.abi, config)
 
     const proxyResults = Object.entries(proxy.values).map(
-      ([field, value]): HandlerResult => ({ field, value }),
+      ([field, value]): HandlerResult => ({
+        field,
+        value,
+        ...(isZeroSafeGuard(field, value) ? { ignoreRelative: true } : {}),
+      }),
     )
 
     const libraryResults: HandlerResult[] =
@@ -319,4 +324,18 @@ export function getBytecodeAnalysisValues(
   }
   result.$bytecodeAddresses = format([...implAddresses].sort())
   return result
+}
+
+function isZeroSafeGuard(
+  field: string,
+  value: ContractValue | undefined,
+): boolean {
+  if (field !== '$safeGuard' || typeof value !== 'string') {
+    return false
+  }
+  const address = ChainSpecificAddress.tryParse(value)
+  return (
+    address !== undefined &&
+    ChainSpecificAddress.address(address) === EthereumAddress.ZERO
+  )
 }
