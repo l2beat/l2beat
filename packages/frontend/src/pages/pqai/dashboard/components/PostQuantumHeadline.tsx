@@ -52,6 +52,12 @@ export function PostQuantumHeadline({
     0,
   )
   const safeTvsTotal = Math.max(totalTvs, 1)
+  // What keeps the sum from being every project's current value
+  const tvsCaveats = [
+    summary.staleTvsProjects > 0 && `${summary.staleTvsProjects} not synced`,
+    summary.unavailableTvsProjects > 0 &&
+      `${summary.unavailableTvsProjects} without data`,
+  ].filter((caveat) => caveat !== false)
   const everAffected = summary.affectedProjects + summary.migratedProjects
 
   return (
@@ -118,9 +124,9 @@ export function PostQuantumHeadline({
             {totalTvs > 0 && (
               <span className="text-label-value-13 tabular-nums">
                 {formatCurrency(totalTvs, 'usd')} project TVS sum
-                {summary.staleTvsProjects > 0 && (
+                {tvsCaveats.length > 0 && (
                   <span className="text-secondary">
-                    {` (${summary.staleTvsProjects} not synced)`}
+                    {` (${tvsCaveats.join(', ')})`}
                   </span>
                 )}
               </span>

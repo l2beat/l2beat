@@ -1,13 +1,21 @@
-import type {
-  PostQuantumPrimitive,
-  Project,
-  ProjectPostQuantumContract,
+import {
+  POST_QUANTUM_PRIMITIVES,
+  type PostQuantumPrimitive,
+  type Project,
+  type ProjectPostQuantumContract,
 } from '@l2beat/config'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
 import { env } from '~/env'
 import type { PostQuantumCategory } from '~/pages/pqai/dashboard/postQuantumConstants'
+import {
+  getTvsUsd,
+  type PostQuantumTvs,
+} from '~/pages/pqai/dashboard/postQuantumTvs'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
-import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
+import {
+  get7dTvsBreakdown,
+  type ProjectSevenDayTvsBreakdown,
+} from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import { getTvsSyncWarning } from '~/server/features/layer2s/tvs/utils/syncStatus'
 import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
 import { ps } from '~/server/projects'
@@ -27,11 +35,7 @@ export interface PostQuantumProject
   href?: `/${string}`
   contracts: ProjectPostQuantumContract[]
   hasIncompletePrecompileScan: boolean
-  hasTvs: boolean
-  /** Value secured, in USD; absent when we don't track it. */
-  tvsUsd?: number
-  /** Change in value secured over the last 7 days, as a ratio. */
-  tvsChange7d?: number
+  tvs: PostQuantumTvs
   sinceTimestamp?: number
   migratedAt?: number
 }
@@ -45,14 +49,6 @@ export interface PostQuantumProjects {
   reviewedProjects: number
   /** Active projects of the kinds the dashboard covers, reviewed or not. */
   trackedProjects: number
-}
-
-/** Shared eligibility predicate so chart totals and coverage counts always agree. */
-export function isIncludedInPostQuantumTvs(
-  project: Pick<PostQuantumProject, 'id' | 'hasTvs'>,
-  excluded: ReadonlySet<string> = new Set(env.EXCLUDED_TVS_PROJECTS ?? []),
-): boolean {
-  return project.hasTvs && !excluded.has(project.id)
 }
 
 type PlacedProject = Project<
@@ -111,10 +107,13 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
     projectIds: reviewed.map(({ project }) => project.id),
   })
 
+  const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
   const entries = reviewed.map(
     ({ project, placement, postQuantum }): PostQuantumProject => {
-      const tvsUsd = tvs.projects[project.id]?.breakdown.total
-      const tvsChange7d = tvs.projects[project.id]?.change.total
+      const projectTvs = toTvs(
+        !!project.tvsConfig && !excluded.has(project.id),
+        tvs.projects[project.id],
+      )
       const statuses = {
         yellowWarning: project.statuses?.yellowWarning,
         redWarning: project.statuses?.redWarning,
@@ -123,7 +122,8 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
           impactfulChange: false,
         }),
         // A value that stopped updating is shown as such, as in the scaling tables
-        syncWarning: getTvsSyncWarning(tvs.projects[project.id]?.syncState),
+        syncWarning:
+          projectTvs.status === 'stale' ? projectTvs.warning : undefined,
       }
       return {
         id: project.id,
@@ -136,16 +136,14 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         contracts: postQuantum.contracts,
         hasIncompletePrecompileScan:
           postQuantum.hasIncompletePrecompileScan ?? false,
-        hasTvs: !!project.tvsConfig,
-        tvsUsd,
-        tvsChange7d,
+        tvs: projectTvs,
         sinceTimestamp: postQuantum.sinceTimestamp,
         migratedAt: postQuantum.migratedAt,
       }
     },
   )
 
-  const tvsOf = (entry: PostQuantumProject) => entry.tvsUsd ?? -1
+  const tvsOf = (entry: PostQuantumProject) => getTvsUsd(entry.tvs) ?? -1
 
   return {
     affected: entries
@@ -162,6 +160,27 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
     reviewedProjects: entries.length,
     trackedProjects: placed.length,
   }
+}
+
+/**
+ * @param tracked whether the project's value is tracked and in our totals
+ * @param breakdown what the reader has of it. It leaves out a tracked project
+ *   that has no value in the last days, or whose sync was never recorded
+ */
+export function toTvs(
+  tracked: boolean,
+  breakdown: ProjectSevenDayTvsBreakdown | undefined,
+): PostQuantumTvs {
+  if (!tracked) return { status: 'untracked' }
+  if (breakdown === undefined) return { status: 'unavailable' }
+  const value = {
+    usd: breakdown.breakdown.total,
+    change7d: breakdown.change.total,
+  }
+  const warning = getTvsSyncWarning(breakdown.syncState)
+  return warning === undefined
+    ? { status: 'synced', ...value }
+    : { status: 'stale', warning, ...value }
 }
 
 function getPlacement(
@@ -186,21 +205,10 @@ function getPlacement(
   }
 }
 
-/** Curves first, plain signatures last: the order the table shows them in. */
-const PRIMITIVE_ORDER: PostQuantumPrimitive[] = [
-  'BN254',
-  'BLS12-381',
-  'KZG',
-  'P-256',
-  'P-384',
-  'STARK curve',
-  'Ed25519',
-  'ECDSA',
-]
-
+/** What the contracts rely on, in the order config lists primitives in. */
 export function getPrimitives(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumPrimitive[] {
   const used = new Set(contracts.flatMap((contract) => contract.primitives))
-  return PRIMITIVE_ORDER.filter((primitive) => used.has(primitive))
+  return POST_QUANTUM_PRIMITIVES.filter((primitive) => used.has(primitive))
 }

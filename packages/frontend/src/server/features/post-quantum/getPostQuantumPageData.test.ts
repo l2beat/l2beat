@@ -5,10 +5,12 @@ import type {
 } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import type { PostQuantumTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
 import { toPageData } from './getPostQuantumPageData'
-import type {
-  PostQuantumProject,
-  PostQuantumProjects,
+import {
+  type PostQuantumProject,
+  type PostQuantumProjects,
+  toTvs,
 } from './getPostQuantumProjects'
 
 describe(toPageData.name, () => {
@@ -20,14 +22,14 @@ describe(toPageData.name, () => {
             immutable(1, 'SharedVerifier', ['BN254']),
             safe(2, 'Safe A'),
           ]),
-          tvsUsd: 100,
+          tvs: synced(100),
         },
         {
           ...project('b', [
             upgradeable(1, 'SharedVerifier', ['BN254']),
             upgradeable(3, 'Bridge'),
           ]),
-          tvsUsd: 500,
+          tvs: synced(500),
         },
       ]),
     )
@@ -57,27 +59,66 @@ describe(toPageData.name, () => {
         signerMigration: 0,
       },
       staleTvsProjects: 0,
+      unavailableTvsProjects: 0,
       projectsByPrimitive: { BN254: 2, ECDSA: 2 },
       projectsNeedingRedeploy: 1,
     })
   })
 
-  it('counts the projects whose value in the sums stopped updating', () => {
-    const stale: PostQuantumProject = {
-      ...project('stale', [immutable(1, 'Bridge')]),
-      tvsUsd: 100,
-      statuses: { syncWarning: 'No Value Secured data since 1 Dec 2026.' },
-    }
-    // Stale too, but with no value there is nothing of it in the sums
-    const untracked: PostQuantumProject = {
-      ...project('untracked', [immutable(2, 'Vault')]),
-      statuses: { syncWarning: 'No Value Secured data since 1 Dec 2026.' },
-    }
-    const fresh = { ...project('fresh', [immutable(3, 'Pool')]), tvsUsd: 5 }
+  it('tells a value that is missing or stale from one that is not tracked', () => {
+    const { summary } = toPageData(
+      projects([
+        { ...project('fresh', [immutable(1, 'Pool')]), tvs: synced(5) },
+        {
+          ...project('stale', [immutable(2, 'Bridge')]),
+          tvs: {
+            status: 'stale',
+            usd: 100,
+            change7d: 0,
+            warning: 'No Value Secured data since 1 Dec 2026.',
+          },
+        },
+        // Tracked, but the reader has no value of it
+        {
+          ...project('unavailable', [immutable(3, 'Vault')]),
+          tvs: { status: 'unavailable' },
+        },
+        {
+          ...project('untracked', [immutable(4, 'Safe')]),
+          tvs: { status: 'untracked' },
+        },
+      ]),
+    )
 
-    expect(
-      toPageData(projects([stale, untracked, fresh])).summary.staleTvsProjects,
-    ).toEqual(1)
+    expect(summary.tvsByTier.userMigration).toEqual(105)
+    expect(summary.affectedProjectsWithTvs).toEqual(3)
+    expect(summary.staleTvsProjects).toEqual(1)
+    expect(summary.unavailableTvsProjects).toEqual(1)
+  })
+
+  it('counts contracts behind one upgrade mechanism by address, as several share a name', () => {
+    const rollup = address(9)
+    const via = [{ parentAddress: rollup, parentName: 'Rollup', actors: [] }]
+    const data = toPageData(
+      projects([
+        project('a', [
+          replaceable(1, 'Verifier', via),
+          replaceable(2, 'Verifier', via),
+          replaceable(3, 'Verifier', via),
+          replaceable(4, 'Bridge', via),
+        ]),
+        project('b', [
+          replaceable(5, 'Verifier', via),
+          replaceable(6, 'Verifier', via),
+        ]),
+      ]),
+    )
+
+    expect(data.entries.map((e) => e.protocolUpgrade)).toEqual([
+      { count: 4, items: ['Rollup upgrade (4 contracts)'], itemsTotal: 1 },
+      // Two that share a name are counted, not named twice
+      { count: 2, items: ['Rollup upgrade (2 contracts)'], itemsTotal: 1 },
+    ])
   })
 
   it('groups multiple contracts behind one upgrade mechanism', () => {
@@ -96,9 +137,8 @@ describe(toPageData.name, () => {
 
     expect(data.entries[0]?.protocolUpgrade).toEqual({
       count: 5,
-      mechanismCount: 1,
-      names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
-      details: ['Hinkal.verifiers (5 contracts) via Hinkal Multisig'],
+      items: ['Hinkal.verifiers (5 contracts) via Hinkal Multisig'],
+      itemsTotal: 1,
     })
   })
 
@@ -126,12 +166,11 @@ describe(toPageData.name, () => {
 
     expect(data.entries[0]?.protocolUpgrade).toEqual({
       count: 1,
-      mechanismCount: 2,
-      names: ['SharedVerifier'],
-      details: [
+      items: [
         'RouterA.verifier (SharedVerifier) via AdminA',
         'RouterB.verifier (SharedVerifier) via AdminB',
       ],
+      itemsTotal: 2,
     })
   })
 
@@ -143,13 +182,13 @@ describe(toPageData.name, () => {
 
     expect(data.entries[0]?.userMigration).toEqual({
       count: 6,
-      names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
-      details: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
+      items: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
+      itemsTotal: 6,
     })
     expect(data.entries[0]?.signers).toEqual({
       count: 0,
-      names: [],
-      details: [],
+      items: [],
+      itemsTotal: 0,
     })
   })
 
@@ -180,11 +219,11 @@ describe(toPageData.name, () => {
 
     const entry = data.entries[0]
     expect(entry?.tier).toEqual('userMigration')
-    expect(entry?.userMigration.details).toEqual([
+    expect(entry?.userMigration.items).toEqual([
       'Verifier (pinned by Pool, Router +1)',
     ])
-    expect(entry?.unknown.details).toEqual(['Oracle (no modeled caller path)'])
-    expect(entry?.signers.details).toEqual(['Council (Safe)', 'Operator (EOA)'])
+    expect(entry?.unknown.items).toEqual(['Oracle (no modeled caller path)'])
+    expect(entry?.signers.items).toEqual(['Council (Safe)', 'Operator (EOA)'])
   })
 
   it('exposes project type and cryptography as table filters', () => {
@@ -220,6 +259,36 @@ describe(toPageData.name, () => {
   })
 })
 
+describe(toTvs.name, () => {
+  const TARGET = 1_790_000_000
+  const breakdown = (syncedUntil: number) =>
+    ({
+      breakdown: { total: 120 },
+      change: { total: 0.2 },
+      syncState: {
+        isSynced: syncedUntil >= TARGET,
+        syncedUntil,
+        target: TARGET,
+      },
+    }) as Parameters<typeof toTvs>[1]
+
+  it('keeps apart a value we do not track, one we lack, and one that is old', () => {
+    expect(toTvs(false, breakdown(TARGET))).toEqual({ status: 'untracked' })
+    expect(toTvs(true, undefined)).toEqual({ status: 'unavailable' })
+    expect(toTvs(true, breakdown(TARGET))).toEqual({
+      status: 'synced',
+      usd: 120,
+      change7d: 0.2,
+    })
+    expect(toTvs(true, breakdown(TARGET - 86_400))).toEqual({
+      status: 'stale',
+      usd: 120,
+      change7d: 0.2,
+      warning: expect.includes('No Value Secured data since'),
+    })
+  })
+})
+
 function projects(affected: PostQuantumProject[]): PostQuantumProjects {
   return {
     affected,
@@ -243,8 +312,12 @@ function project(
     category: 'layer2s',
     contracts,
     hasIncompletePrecompileScan: false,
-    hasTvs: true,
+    tvs: { status: 'unavailable' },
   }
+}
+
+function synced(usd: number): PostQuantumTvs {
+  return { status: 'synced', usd, change7d: 0 }
 }
 
 function address(n: number) {

@@ -22,7 +22,8 @@ describe(compareContractMigration.name, () => {
 function entry(slug: string, tier: PostQuantumActionKind, count: number) {
   const group = (kind: PostQuantumActionKind) => ({
     count: kind === tier ? count : 0,
-    names: [],
+    items: [],
+    itemsTotal: 0,
   })
   return {
     slug,

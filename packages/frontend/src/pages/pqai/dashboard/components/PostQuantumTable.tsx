@@ -42,6 +42,11 @@ import {
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
 } from '../postQuantumConstants'
 import {
+  getTvsChange7d,
+  getTvsUsd,
+  type PostQuantumTvs,
+} from '../postQuantumTvs'
+import {
   PostQuantumContractsBreakdownCell,
   PostQuantumSignersCell,
 } from './PostQuantumContractsCell'
@@ -78,7 +83,7 @@ const columns = [
   }),
   ...withChangeSort(
     columnHelper,
-    columnHelper.accessor('tvsUsd', {
+    columnHelper.accessor((entry) => getTvsUsd(entry.tvs), {
       id: 'tvs',
       header: 'TVS',
       sortUndefined: 'last',
@@ -88,15 +93,9 @@ const columns = [
         tooltip:
           'Value secured by the project, shown together with a percentage change compared to 7 days ago.',
       },
-      cell: (ctx) => (
-        <TvsCell
-          tvsUsd={ctx.row.original.tvsUsd}
-          change={ctx.row.original.tvsChange7d}
-          syncWarning={ctx.row.original.statuses?.syncWarning}
-        />
-      ),
+      cell: (ctx) => <TvsCell tvs={ctx.row.original.tvs} />,
     }),
-    (entry) => ({ change: entry.tvsChange7d, period: '7D' }),
+    (entry) => ({ change: getTvsChange7d(entry.tvs), period: '7D' }),
   ),
   columnHelper.display({
     id: 'cryptography',
@@ -190,52 +189,44 @@ export function PostQuantumTable({
 
 /** A project's value secured. Every value carries the caveat that not all of
  *  it is at risk, since the figure alone reads as the amount exposed. */
-function TvsCell({
-  tvsUsd,
-  change,
-  syncWarning,
-}: {
-  tvsUsd: number | undefined
-  /** Over the last 7 days, as a ratio. */
-  change: number | undefined
-  /** Set when the value stopped updating: it is then greyed out. */
-  syncWarning: string | undefined
-}) {
-  if (tvsUsd === undefined) {
+function TvsCell({ tvs }: { tvs: PostQuantumTvs }) {
+  if (tvs.status === 'untracked' || tvs.status === 'unavailable') {
     return (
       <Tooltip>
         <TooltipTrigger>
           <NoDataBadge />
         </TooltipTrigger>
         <TooltipContent className="max-w-[260px]">
-          Value secured is not tracked for this project.
+          {tvs.status === 'untracked'
+            ? 'Value secured is not tracked for this project.'
+            : 'Value secured is tracked for this project, but it has no recent value.'}
         </TooltipContent>
       </Tooltip>
     )
   }
+  // A value that stopped updating is greyed out
+  const syncWarning = tvs.status === 'stale' ? tvs.warning : undefined
   return (
     <Tooltip>
       <TooltipTrigger className="tabular-nums">
         <SyncStatusWrapper isSynced={!syncWarning}>
           <ValueWithPercentageChange
             className="font-medium md:text-label-value-15"
-            change={change}
+            change={tvs.change7d}
             changePeriod="7D"
             containerClassName="flex-nowrap justify-end"
             disabledOnTouch
           >
-            {formatCurrency(tvsUsd, 'usd')}
+            {formatCurrency(tvs.usd, 'usd')}
           </ValueWithPercentageChange>
         </SyncStatusWrapper>
       </TooltipTrigger>
       <TooltipContent className="flex max-w-[320px] flex-col gap-2">
         {syncWarning && <NoDataBanner content={syncWarning} />}
         <span>{POST_QUANTUM_PROJECT_TVS_DISCLAIMER}</span>
-        {change !== undefined && (
-          <TooltipFootnote>
-            <PercentageChangeTooltipContent period="7D" />
-          </TooltipFootnote>
-        )}
+        <TooltipFootnote>
+          <PercentageChangeTooltipContent period="7D" />
+        </TooltipFootnote>
       </TooltipContent>
     </Tooltip>
   )

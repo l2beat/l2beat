@@ -8,6 +8,7 @@ import {
   POST_QUANTUM_CATEGORIES,
   POST_QUANTUM_CHART_RANGE,
 } from '../postQuantumConstants'
+import { hasTrackedTvs } from '../postQuantumTvs'
 import { PostQuantumActivityChart } from './PostQuantumActivityChart'
 import { PostQuantumBn254Flows } from './PostQuantumBn254Flows'
 import { PostQuantumHeadline } from './PostQuantumHeadline'
@@ -39,7 +40,7 @@ export function PostQuantumDashboard({
   bn254Range: ChartRange
 }) {
   const tvsCategories = POST_QUANTUM_CATEGORIES.filter((category) =>
-    data.entries.some((e) => e.category === category && e.tvsUsd !== undefined),
+    data.entries.some((e) => e.category === category && hasTrackedTvs(e)),
   )
   const tvsChart = (
     <PostQuantumTvsChart

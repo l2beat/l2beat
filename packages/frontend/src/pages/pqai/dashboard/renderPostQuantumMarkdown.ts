@@ -46,6 +46,7 @@ import {
   POST_QUANTUM_TIER_LABELS,
 } from './postQuantumConstants'
 import { POST_QUANTUM_METHODOLOGY } from './postQuantumMethodology'
+import type { PostQuantumTvs } from './postQuantumTvs'
 
 const CONTRACT_KIND_LABELS: Record<ProjectPostQuantumContract['kind'], string> =
   {
@@ -137,7 +138,7 @@ function renderTotals(
     [
       ...tvsLines,
       `- Affected projects: ${summary.affectedProjects} of ${summary.reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${summary.reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
-      `- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication${summary.staleTvsProjects > 0 ? `; ${summary.staleTvsProjects} ${summary.staleTvsProjects === 1 ? "project's value has" : "projects' values have"} stopped updating and count at the last known value` : ''}):`,
+      `- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication${summary.staleTvsProjects > 0 ? `; ${summary.staleTvsProjects} ${summary.staleTvsProjects === 1 ? "project's value has" : "projects' values have"} stopped updating and count at the last known value` : ''}${summary.unavailableTvsProjects > 0 ? `; ${summary.unavailableTvsProjects} ${summary.unavailableTvsProjects === 1 ? 'project with tracked TVS has' : 'projects with tracked TVS have'} no recent value and ${summary.unavailableTvsProjects === 1 ? 'is' : 'are'} missing from the sums` : ''}):`,
       ...tierLines,
       `- Migrated projects: ${summary.migratedProjects} of ${everAffected}`,
       `- Affected contracts and signers by migration path: ${totalContracts} (shared contracts take their highest-friction classification across projects)`,
@@ -258,7 +259,7 @@ function renderAffected({ affected }: PostQuantumProjects) {
         heading(3, projectLink(project)),
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
         `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? ' (note: at least one contract hit dynamic jump tables during precompile scanning, so more curve calls may exist)' : ''}`,
-        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : `${formatUsd(project.tvsUsd)}${project.tvsChange7d === undefined ? '' : ` (${formatSignedPercent(project.tvsChange7d)} / 7d)`}`}${project.statuses?.syncWarning ? ` (${project.statuses.syncWarning})` : ''}`,
+        `TVS: ${formatProjectTvs(project.tvs)}`,
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         table(
           ['Contract', 'Address', 'Cryptography', 'Action', 'Provenance'],
@@ -273,6 +274,18 @@ function renderAffected({ affected }: PostQuantumProjects) {
       ]),
     ),
   ])
+}
+
+function formatProjectTvs(tvs: PostQuantumTvs): string {
+  switch (tvs.status) {
+    case 'untracked':
+      return 'not tracked'
+    case 'unavailable':
+      return 'tracked, but no recent value'
+    case 'synced':
+    case 'stale':
+      return `${formatUsd(tvs.usd)} (${formatSignedPercent(tvs.change7d)} / 7d)${tvs.status === 'stale' ? ` (${tvs.warning})` : ''}`
+  }
 }
 
 function formatProvenance(contract: ProjectPostQuantumContract): string {

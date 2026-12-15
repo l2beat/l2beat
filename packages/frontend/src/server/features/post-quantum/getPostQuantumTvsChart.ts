@@ -6,6 +6,7 @@ import {
   POST_QUANTUM_CATEGORY_LABELS,
   type PostQuantumCategory,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
+import { hasTrackedTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
 import { getDb } from '~/server/database'
 import { isTvsSynced } from '~/server/features/layer2s/tvs/utils/isTvsSynced'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
@@ -13,7 +14,6 @@ import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import {
   getCachedPostQuantumProjects,
-  isIncludedInPostQuantumTvs,
   type PostQuantumProject,
 } from './getPostQuantumProjects'
 
@@ -70,13 +70,11 @@ export async function getPostQuantumTvsChart({
 }: PostQuantumTvsChartParams): Promise<PostQuantumTvsChartData> {
   const range = pinTvsRange(requestedRange)
   const resolution = rangeToResolution(range)
-  const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
 
   const { affected, migrated } = await getCachedPostQuantumProjects()
   const counted = [...affected, ...migrated].filter(
     (p) =>
-      isIncludedInPostQuantumTvs(p, excluded) &&
-      (category === undefined || p.category === category),
+      hasTrackedTvs(p) && (category === undefined || p.category === category),
   )
   const projects: TvsProjectRange[] = counted.map((p) => ({
     projectId: ProjectId(p.id),

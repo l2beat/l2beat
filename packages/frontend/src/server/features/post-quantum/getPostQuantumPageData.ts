@@ -4,12 +4,14 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
-import { env } from '~/env'
-import { POST_QUANTUM_CATEGORY_LABELS } from '~/pages/pqai/dashboard/postQuantumConstants'
+import {
+  POST_QUANTUM_ACTION_ORDER,
+  POST_QUANTUM_CATEGORY_LABELS,
+} from '~/pages/pqai/dashboard/postQuantumConstants'
+import { getTvsUsd, hasTrackedTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
 import {
   getCachedPostQuantumProjects,
   getPrimitives,
-  isIncludedInPostQuantumTvs,
   type PostQuantumProject,
   type PostQuantumProjects,
 } from './getPostQuantumProjects'
@@ -17,24 +19,15 @@ import {
 /** How many contract or mechanism lines a table tooltip spells out before "+N more". */
 export const POST_QUANTUM_NAMES_SHOWN = 4
 
-/** Strict fail-closed priority when a shared contract is classified differently
- *  across projects, and when choosing a project's highest-friction tier. */
-const KIND_PRIORITY: Record<PostQuantumActionKind, number> = {
-  userMigration: 3,
-  unknown: 2,
-  protocolUpgrade: 1,
-  signerMigration: 0,
-}
-
 export interface PostQuantumContractGroup {
+  /** Affected contracts or signers of the kind. */
   count: number
-  /** Distinct replacement mechanisms (when `kind === 'protocolUpgrade'`), so
-   *  21 verifiers behind one router read as 1 mechanism rather than 21 tasks. */
-  mechanismCount?: number
-  /** First few contract names or grouped mechanism labels for tooltips. */
-  names: string[]
-  /** Optional concise provenance lines (replacement path, blocking root, or unknown reason). */
-  details?: string[]
+  /** The first lines of the tooltip, each with its provenance: a contract or
+   *  signer per line, or for protocol upgrades an upgrade path per line, so
+   *  21 verifiers behind one router read as one path rather than 21 tasks. */
+  items: string[]
+  /** How many such lines there are in all. */
+  itemsTotal: number
 }
 
 export interface PostQuantumEntry
@@ -47,8 +40,7 @@ export interface PostQuantumEntry
       | 'statuses'
       | 'href'
       | 'category'
-      | 'tvsUsd'
-      | 'tvsChange7d'
+      | 'tvs'
     >,
     FilterableEntry {
   primitives: PostQuantumPrimitive[]
@@ -84,6 +76,9 @@ export interface PostQuantumSummary {
   /** Projects in `tvsByTier` whose value stopped updating: the sums then hold
    *  their last known values. */
   staleTvsProjects: number
+  /** Projects with tracked value secured but no recent value: `tvsByTier`
+   *  has nothing of them, so its sums are short by what they hold. */
+  unavailableTvsProjects: number
   /** Affected projects with a contract that relies on the cryptography. A
    *  project counts under each one it uses, so these add up to more than
    *  `affectedProjects`. */
@@ -116,33 +111,43 @@ export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
   }
 }
 
+/** A project's migration path is the highest-friction one any of its
+ *  contracts needs. */
 export function getProjectTier(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumActionKind {
-  let highest: PostQuantumActionKind = 'signerMigration'
-  for (const contract of contracts) {
-    if (KIND_PRIORITY[contract.kind] > KIND_PRIORITY[highest]) {
-      highest = contract.kind
-    }
-  }
-  return highest
+  return contracts.reduce<PostQuantumActionKind>(
+    (highest, contract) => higherFriction(highest, contract.kind),
+    'signerMigration',
+  )
+}
+
+/** The one earlier in `POST_QUANTUM_ACTION_ORDER`: fail-closed, so a contract
+ *  two projects classify differently counts as the harder case. */
+function higherFriction(
+  a: PostQuantumActionKind,
+  b: PostQuantumActionKind,
+): PostQuantumActionKind {
+  return POST_QUANTUM_ACTION_ORDER.indexOf(a) <=
+    POST_QUANTUM_ACTION_ORDER.indexOf(b)
+    ? a
+    : b
 }
 
 export function getPostQuantumSummary(
   projects: PostQuantumProjects,
 ): PostQuantumSummary {
-  // Fail-closed global tie-breaker: userMigration > unknown > protocolUpgrade > signerMigration
   const kinds = new Map<string, PostQuantumActionKind>()
   for (const project of projects.affected) {
     for (const contract of project.contracts) {
       const key = contract.address.toLowerCase()
       const existing = kinds.get(key)
-      if (
-        existing === undefined ||
-        KIND_PRIORITY[contract.kind] > KIND_PRIORITY[existing]
-      ) {
-        kinds.set(key, contract.kind)
-      }
+      kinds.set(
+        key,
+        existing === undefined
+          ? contract.kind
+          : higherFriction(existing, contract.kind),
+      )
     }
   }
   const contracts: Record<PostQuantumActionKind, number> = {
@@ -167,25 +172,22 @@ export function getPostQuantumSummary(
     signerMigration: 0,
   }
 
-  const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
   let staleTvsProjects = 0
+  let unavailableTvsProjects = 0
   for (const project of projects.affected) {
     for (const primitive of getPrimitives(project.contracts)) {
       projectsByPrimitive[primitive] = (projectsByPrimitive[primitive] ?? 0) + 1
     }
     const tier = getProjectTier(project.contracts)
     projectsByTier[tier]++
-    if (isIncludedInPostQuantumTvs(project, excluded) && project.tvsUsd) {
-      tvsByTier[tier] += project.tvsUsd
-      if (project.statuses?.syncWarning) staleTvsProjects++
-    }
+    tvsByTier[tier] += getTvsUsd(project.tvs) ?? 0
+    if (project.tvs.status === 'stale') staleTvsProjects++
+    if (project.tvs.status === 'unavailable') unavailableTvsProjects++
   }
 
   return {
     affectedProjects: projects.affected.length,
-    affectedProjectsWithTvs: projects.affected.filter((p) =>
-      isIncludedInPostQuantumTvs(p, excluded),
-    ).length,
+    affectedProjectsWithTvs: projects.affected.filter(hasTrackedTvs).length,
     migratedProjects: projects.migrated.length,
     reviewedProjects: projects.reviewedProjects,
     trackedProjects: projects.trackedProjects,
@@ -193,6 +195,7 @@ export function getPostQuantumSummary(
     projectsByTier,
     tvsByTier,
     staleTvsProjects,
+    unavailableTvsProjects,
     projectsByPrimitive,
     projectsNeedingRedeploy: projectsByTier.userMigration,
   }
@@ -209,8 +212,7 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     statuses: project.statuses,
     href: project.href,
     category: project.category,
-    tvsUsd: project.tvsUsd,
-    tvsChange7d: project.tvsChange7d,
+    tvs: project.tvs,
     primitives,
     tier,
     hasIncompletePrecompileScan: project.hasIncompletePrecompileScan,
@@ -239,38 +241,39 @@ function ofKind<K extends PostQuantumActionKind>(
   )
 }
 
-function firstNames(contracts: ProjectPostQuantumContract[]): string[] {
-  return contracts.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => c.name)
+/** `lines` are all of the kind's tooltip lines, of which the first are kept. */
+function toGroup(count: number, lines: string[]): PostQuantumContractGroup {
+  return {
+    count,
+    items: lines.slice(0, POST_QUANTUM_NAMES_SHOWN),
+    itemsTotal: lines.length,
+  }
 }
 
 function toUserMigrationGroup(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumContractGroup {
   const listed = ofKind(contracts, 'userMigration')
-  return {
-    count: listed.length,
-    names: firstNames(listed),
-    details: listed.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => {
+  return toGroup(
+    listed.length,
+    listed.map((c) => {
       if (c.blockedBy.length === 0) return c.name
       const more = c.blockedBy.length > 2 ? ` +${c.blockedBy.length - 2}` : ''
       return `${c.name} (pinned by ${c.blockedBy.slice(0, 2).join(', ')}${more})`
     }),
-  }
+  )
 }
 
 function toProtocolUpgradeGroup(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumContractGroup {
   const listed = ofKind(contracts, 'protocolUpgrade')
-  if (listed.length === 0) {
-    return { count: 0, mechanismCount: 0, names: [] }
-  }
 
-  // Group by replacement mechanism `(parentAddress, field)` so 21 verifiers
-  // behind one router read as one work item rather than 21 separate tasks.
+  // Grouped by replacement mechanism `(parentAddress, field)`. A contract is
+  // told apart by its address: several of one mechanism often share a name.
   const groups = new Map<
     string,
-    { label: string; contracts: string[]; actors: Set<string> }
+    { label: string; contracts: Map<string, string>; actors: Set<string> }
   >()
   for (const c of listed) {
     const vias = c.replacedVia.length > 0 ? c.replacedVia : [undefined]
@@ -285,62 +288,54 @@ function toProtocolUpgradeGroup(
         : c.name
       let group = groups.get(key)
       if (!group) {
-        group = { label, contracts: [], actors: new Set() }
+        group = { label, contracts: new Map(), actors: new Set() }
         groups.set(key, group)
       }
-      if (!group.contracts.includes(c.name)) {
-        group.contracts.push(c.name)
-      }
+      group.contracts.set(c.address.toLowerCase(), c.name)
       for (const actor of via?.actors ?? []) group.actors.add(actor)
     }
   }
 
   const ordered = [...groups.values()].sort(
     (a, b) =>
-      b.contracts.length - a.contracts.length || a.label.localeCompare(b.label),
+      b.contracts.size - a.contracts.size || a.label.localeCompare(b.label),
   )
-  const details = ordered.slice(0, POST_QUANTUM_NAMES_SHOWN).map((g) => {
-    const targetSummary =
-      g.contracts.length > 2
-        ? `${g.contracts.length} contracts`
-        : g.contracts.join(', ')
-    const actorList = [...g.actors].slice(0, 2)
-    const actorPart = actorList.length > 0 ? ` via ${actorList.join(', ')}` : ''
-    const targetPart = g.label === targetSummary ? '' : ` (${targetSummary})`
-    return `${g.label}${targetPart}${actorPart}`
-  })
-
-  return {
-    count: listed.length,
-    mechanismCount: ordered.length,
-    names: firstNames(listed),
-    details,
-  }
+  return toGroup(
+    listed.length,
+    ordered.map((g) => {
+      const names = [...new Set(g.contracts.values())]
+      // Named only while that tells them apart
+      const targets =
+        g.contracts.size > 2 || names.length < g.contracts.size
+          ? `${g.contracts.size} contracts`
+          : names.join(', ')
+      const actors = [...g.actors].slice(0, 2)
+      const actorPart = actors.length > 0 ? ` via ${actors.join(', ')}` : ''
+      const targetPart = g.label === targets ? '' : ` (${targets})`
+      return `${g.label}${targetPart}${actorPart}`
+    }),
+  )
 }
 
 function toSignerGroup(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumContractGroup {
   const listed = ofKind(contracts, 'signerMigration')
-  return {
-    count: listed.length,
-    names: firstNames(listed),
-    details: listed
-      .slice(0, POST_QUANTUM_NAMES_SHOWN)
-      .map((c) => `${c.name} (${c.actorType === 'eoa' ? 'EOA' : 'Safe'})`),
-  }
+  return toGroup(
+    listed.length,
+    listed.map((c) => `${c.name} (${c.actorType === 'eoa' ? 'EOA' : 'Safe'})`),
+  )
 }
 
 function toUnknownGroup(
   contracts: ProjectPostQuantumContract[],
 ): PostQuantumContractGroup {
   const listed = ofKind(contracts, 'unknown')
-  return {
-    count: listed.length,
-    names: firstNames(listed),
-    details: listed.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => {
+  return toGroup(
+    listed.length,
+    listed.map((c) => {
       const reason = c.unknownReasons[0]
       return reason ? `${c.name} (${reason})` : c.name
     }),
-  }
+  )
 }

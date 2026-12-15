@@ -37,19 +37,12 @@ function ContractBucketTrigger({
   inline?: boolean
 }) {
   const label = POST_QUANTUM_KIND_LABELS[kind]
-  const hasGroupedMechanisms =
-    kind === 'protocolUpgrade' &&
-    group.mechanismCount !== undefined &&
-    group.mechanismCount > 0 &&
-    group.mechanismCount < group.count
-
-  const items =
-    group.details && group.details.length > 0 ? group.details : group.names
-  const totalForMore =
-    kind === 'protocolUpgrade' && group.mechanismCount !== undefined
-      ? group.mechanismCount
-      : group.count
-  const more = Math.max(0, totalForMore - items.length)
+  // Protocol upgrades list upgrade paths, which several contracts can share
+  const upgradePaths =
+    kind === 'protocolUpgrade' && group.itemsTotal < group.count
+      ? group.itemsTotal
+      : undefined
+  const more = group.itemsTotal - group.items.length
 
   return (
     <Tooltip>
@@ -69,13 +62,14 @@ function ContractBucketTrigger({
       <TooltipContent className="max-w-[340px]">
         <div className="font-bold">
           {label}
-          {hasGroupedMechanisms
-            ? `: ${group.count} contracts (${group.mechanismCount} ${group.mechanismCount === 1 ? 'upgrade path' : 'upgrade paths'})`
+          {upgradePaths !== undefined
+            ? `: ${group.count} contracts (${upgradePaths} ${upgradePaths === 1 ? 'upgrade path' : 'upgrade paths'})`
             : ` (${group.count})`}
         </div>
         <ul className="mt-1 list-disc space-y-0.5 pl-4 text-paragraph-12">
-          {items.map((item) => (
-            <li key={item}>{item}</li>
+          {/* By place: several contracts of a project can share a name */}
+          {group.items.map((item, index) => (
+            <li key={index}>{item}</li>
           ))}
           {more > 0 && <li className="text-secondary">+{more} more</li>}
         </ul>
