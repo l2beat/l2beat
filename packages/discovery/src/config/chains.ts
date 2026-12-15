@@ -399,10 +399,9 @@ export const chains: ChainConfig[] = [
     chainId: 4162,
     shortName: 'sxr',
     multicall: getMulticall3Config(7208281),
-    explorer: {
-      type: 'blockscout',
-      url: 'https://explorerl2.sx.technology/api',
-    },
+    // SX's explorer asks for a login since 2026-11-16. Sourcify does not know
+    // this chain, so its contracts need `manualSourcePaths`.
+    explorer: { type: 'sourcify' },
   },
   {
     name: 'earnm',

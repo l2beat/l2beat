@@ -23,7 +23,8 @@
           "eth:0x4241445f534551494e424F585f4d455353414745",
           "eth:0x57524F4e475f434f5448524541445f454D505459"
         ],
-        "$immutable": true
+        "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"]
       },
       "implementationNames": {
         "eth:0x0003A96B27ce73505b43ea1b71a5aB06bec568C4": "OneStepProverHostIo"
@@ -172,6 +173,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "anyTrustFastConfirmer": "eth:0x7e0963D243d2476aF65dd2cA3c8F1843db57FCaA",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -486,6 +488,7 @@
           "eth:0xccE352373918121cC8F9AcBE7e86e58BD7C77fdD",
           "eth:0xC711f8aCC65306D4f16F874Fe88C43eF23504F5c"
         ],
+        "$precompiles": ["ecrecover"],
         "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x77427cd811f2c95947448012a31676abf00c21eab78e19812a63698d919a2bf6",
@@ -624,6 +627,7 @@
             ["eth:0xEfA1De858293593732a09c9dAA238BEC49595751"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "activeOutbox": "eth:0x0000000000000000000000000000000000000000",
         "allowedDelayedInboxList": [
@@ -696,6 +700,7 @@
           "eth:0x8C773CAF4adFCBB720404De9D6BB92ab3DFbF7a2",
           "eth:0x86135362aAAf5C00E51b003fb00A34c72A88027A"
         ],
+        "$precompiles": ["ecrecover"],
         "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x982a07e10025474c9bceb1862d7f2203c2c490e2ed89bdb0b95ad2365ce3f8f1",
@@ -904,6 +909,7 @@
             ["eth:0xaEd84B70Be8117112a5aa0d93a7fBff463A03b18"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "batchCount": 26569,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
@@ -983,6 +989,7 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": ["eth:0xC711f8aCC65306D4f16F874Fe88C43eF23504F5c"],
+        "$precompiles": ["ecrecover"],
         "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x6a4be7562e23de58849d8bcf1d781566035fa0ad923a0f0c06532d475a4dc627",
@@ -1090,9 +1097,6 @@
       ],
       "proxyType": "immutable",
       "description": "ArbOS transaction-filtering precompile (0x..74), available from ArbOS 60. An authorized filterer registers tx hashes here; the state transition function then forcibly fails those transactions, including force-included ones, without delay. With no filterers set, no transaction hashes can be added or removed; hashes added earlier stay filtered.",
-      "deployerAddress": "sxr:0x0000000000000000000000000000000000000000",
-      "sinceTimestamp": 1720173479,
-      "sinceBlock": 0,
       "values": {
         "$immutable": true,
         "filteredTransactionsAdded": 0,
