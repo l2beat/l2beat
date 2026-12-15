@@ -36,9 +36,18 @@ describe('sections of a project in two site sections', function () {
     // One value section: the privacy page's is the same TVS config.
     expect(ids).not.toInclude('privacy-tvl')
     expect(aliasIdsOf(sections, 'tvs')).toEqual(['privacy-tvl'])
-    expect(ids.indexOf('privacy-adversaries')).toBeGreaterThan(
-      ids.indexOf('risk-summary'),
-    )
+    expect(
+      ids.slice(
+        ids.indexOf('detailed-description'),
+        ids.indexOf('trusted-setups') + 1,
+      ),
+    ).toEqual([
+      'detailed-description',
+      'risk-summary',
+      'risk-analysis',
+      'privacy-adversaries',
+      'trusted-setups',
+    ])
     expectUnique(ids)
   })
 
@@ -51,6 +60,14 @@ describe('sections of a project in two site sections', function () {
     expect(
       riskSummary?.props.riskGroups.map((group) => group.name) ?? [],
     ).toInclude('Privacy can be lost if')
+    const items =
+      riskSummary?.props.riskGroups.flatMap((group) => group.items) ?? []
+    expect(
+      items.filter((item) => item.isCritical).map((item) => item.referencedId),
+    ).toEqual(['contracts', 'data-availability'])
+    expect(
+      items.filter((item) => item.text.includes('becomes unavailable')).length,
+    ).toEqual(1)
   })
 
   it('keeps the approved list on the merged Privacy Pools v2 page', async () => {
@@ -82,6 +99,8 @@ describe('sections of a project in two site sections', function () {
     const props = await getProps('avalanche')
 
     expect(props.chainFlows.props.id).toEqual('interop-flows')
+    expect(props.chainFlows.props.title).toEqual('Avalanche network flows')
+    expect(props.chainFlows.sideNavTitle).toEqual('Network flows')
     expect(props.chainFlows.props.aliasIds).toEqual(['interop-volume'])
   })
 })

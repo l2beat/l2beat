@@ -3,7 +3,6 @@ import type {
   PrivacySummaryValue,
   PrivacyWalkawayTest,
 } from '@l2beat/config'
-import type { ReactNode } from 'react'
 import {
   Tooltip,
   TooltipContent,
@@ -39,8 +38,6 @@ interface Props {
   href: string
   isUnderReview: boolean
   reproducibility: PrivacySummaryValue
-  /** More about the trusted setup, under its value. */
-  trustedSetupDetails?: ReactNode
   className?: string
 }
 
@@ -51,7 +48,6 @@ export function PrivacyProjectRiskProfile({
   href,
   isUnderReview,
   reproducibility,
-  trustedSetupDetails,
   className,
 }: Props) {
   return (
@@ -83,7 +79,6 @@ export function PrivacyProjectRiskProfile({
                   : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
               }
             />
-            {trustedSetupDetails}
           </span>
         }
       />

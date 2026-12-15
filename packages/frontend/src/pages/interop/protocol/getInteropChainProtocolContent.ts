@@ -37,7 +37,13 @@ async function getInteropChainProtocolContent(
       // the protocol's own volume. Links to that section land on the flows.
       chainFlows: chainFlows && {
         ...chainFlows,
-        props: { ...chainFlows.props, aliasIds: ['interop-volume'] },
+        sideNavTitle: 'Network flows',
+        props: {
+          ...chainFlows.props,
+          title: `${content.props.projectEntry.name} network flows`,
+          aliasIds: ['interop-volume'],
+          networkName: content.props.projectEntry.name,
+        },
       },
     },
   }

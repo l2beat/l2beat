@@ -149,11 +149,11 @@ function getProtocolFacts(
 ) {
   return compact([
     entry.trackedOn.length > 0 && {
-      label: 'Tracked on',
+      label: 'Tracked deployments',
       value: entry.trackedOn.map((chain) => chain.name).join(', '),
     },
     entry.scalingProjects.length > 0 && {
-      label: 'Runs on',
+      label: 'Scaling networks',
       value: entry.scalingProjects.map((project) => project.name).join(', '),
     },
     entry.attributes.length > 0 && {

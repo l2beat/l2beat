@@ -51,9 +51,8 @@ export function InteropProtocolPage({
     <AppLayout {...props}>
       <HydrationBoundary state={queryState}>
         <Content
-          projectEntry={
-            chainFlows ? withChainFlows(projectEntry, chainFlows) : projectEntry
-          }
+          projectEntry={projectEntry}
+          chainFlows={chainFlows}
           projectSections={projectSections}
           versionLinks={versionLinks}
           apiSelection={apiSelection}
@@ -65,23 +64,9 @@ export function InteropProtocolPage({
   )
 }
 
-function withChainFlows(
-  entry: InteropProtocolEntry,
-  chainFlows: NonNullable<Props['chainFlows']>,
-): InteropProtocolEntry {
-  return {
-    ...entry,
-    sections: [
-      chainFlows,
-      ...entry.sections.filter(
-        (section) => section.type !== 'InteropVolumeSection',
-      ),
-    ],
-  }
-}
-
 function Content({
   projectEntry,
+  chainFlows,
   projectSections,
   versionLinks,
   apiSelection,
@@ -89,15 +74,22 @@ function Content({
   selectedUpdateId,
 }: {
   projectEntry: InteropProtocolEntry
+  chainFlows?: Props['chainFlows']
   projectSections: ProjectSection[]
   versionLinks?: ProjectVersionLinks
   apiSelection: InteropSelection
   protocolData: InteropProtocolDashboardData
   selectedUpdateId?: string
 }) {
-  const navigationSections = projectDetailsToNavigationSections(
-    projectEntry.sections,
-  )
+  const sections = chainFlows
+    ? [
+        ...projectEntry.sections.filter(
+          (section) => section.type !== 'InteropVolumeSection',
+        ),
+        chainFlows,
+      ]
+    : projectEntry.sections
+  const navigationSections = projectDetailsToNavigationSections(sections)
   const isNavigationEmpty = navigationSections.length === 0
 
   return (
@@ -137,6 +129,7 @@ function Content({
     >
       <InteropProtocolSummary
         protocol={projectEntry}
+        hasNetworkFlows={!!chainFlows}
         apiSelection={apiSelection}
         protocolData={protocolData}
       />
@@ -155,10 +148,7 @@ function Content({
       />
 
       <HighlightableLinkContextProvider>
-        <ProjectDetails
-          items={projectEntry.sections}
-          selectedUpdateId={selectedUpdateId}
-        />
+        <ProjectDetails items={sections} selectedUpdateId={selectedUpdateId} />
       </HighlightableLinkContextProvider>
     </InteropEntityPageLayout>
   )

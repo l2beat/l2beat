@@ -25,7 +25,7 @@ export function getPrivacyMergedSummary(
     rows: (
       <>
         <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-        <div className="grid grid-cols-1 gap-x-6 gap-y-3 md:mt-4 md:grid-cols-4">
+        <div className="flex flex-col gap-3 md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-4">
           <PrivacyAssessmentStat
             adversaries={adversaries}
             href={privacy.href}

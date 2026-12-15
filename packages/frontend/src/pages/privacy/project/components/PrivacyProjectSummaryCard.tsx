@@ -40,6 +40,12 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
       data-role="nav-section"
       className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0"
     >
+      {entry.description && (
+        <AboutSection
+          description={entry.description}
+          className="mb-4 border-divider border-b pb-4 max-md:hidden"
+        />
+      )}
       <div className="flex">
         <div className="w-full min-w-0">
           <PrivacyProjectStats
@@ -62,28 +68,10 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
             href={entry.href}
             isUnderReview={entry.isUnderReview}
             reproducibility={entry.reproducibility}
-            trustedSetupDetails={
-              zkCatalog && (
-                <ProofSystemsWithVerifiers
-                  trustedSetupsByProofSystem={
-                    zkCatalog.trustedSetupsByProofSystem
-                  }
-                />
-              )
-            }
             className="md:mt-4"
           />
-          <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-          <div
-            className={cn(
-              'flex flex-col md:mt-4 md:flex-row md:gap-8',
-              MOBILE_SUMMARY_ROWS,
-            )}
-          >
-            {getPrivacySummaryStats(entry, { techStack: zkCatalog?.techStack })}
-          </div>
         </div>
-        <VerticalSeparator className="mr-8 ml-12 h-[unset] self-stretch max-xl:hidden" />
+        <VerticalSeparator className="mx-6 h-[unset] self-stretch max-xl:hidden" />
         <PrivacySummaryRosette
           adversaries={adversaries}
           isUnderReview={entry.isUnderReview}
@@ -91,44 +79,76 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
         />
       </div>
 
-      <HorizontalSeparator className="my-4 max-md:hidden" />
-      <div className="max-md:hidden">
-        <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
-          {entry.badges && entry.badges.length > 0 && (
-            <BadgesSection badges={entry.badges} withDialog />
-          )}
-          {entry.description && (
-            <AboutSection description={entry.description} />
-          )}
+      <HorizontalSeparator className="max-md:my-2 md:mt-4" />
+      <ul
+        className={cn(
+          'flex flex-col md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-x-6 md:gap-y-4',
+          MOBILE_SUMMARY_ROWS,
+        )}
+      >
+        {getPrivacySummaryStats(entry)}
+      </ul>
+      {zkCatalog && (
+        <>
+          <HorizontalSeparator className="my-4 max-md:my-2" />
+          <ul
+            className={cn(
+              'grid md:grid-cols-[1fr_2fr] md:gap-6',
+              MOBILE_SUMMARY_ROWS,
+            )}
+          >
+            <ProjectSummaryStat
+              title="Proof system"
+              value={
+                <ProofSystemsWithVerifiers
+                  trustedSetupsByProofSystem={
+                    zkCatalog.trustedSetupsByProofSystem
+                  }
+                />
+              }
+            />
+            <ProjectSummaryStat
+              title="Proving stack"
+              value={<TechStackTags techStack={zkCatalog.techStack} />}
+            />
+          </ul>
+        </>
+      )}
+      {entry.badges.length > 0 && (
+        <div className="mt-4 border-divider border-t pt-4 max-md:hidden">
+          <BadgesSection badges={entry.badges} withDialog />
         </div>
-      </div>
+      )}
     </PrimaryCard>
   )
 }
 
 /**
- * Where the protocol runs, its attributes, zkVM (from the ZK Catalog's tech
- * stack) and reference app.
+ * Where the protocol runs, its attributes and reference app.
  */
 export function getPrivacySummaryStats(
   entry: Pick<
     ProjectPrivacyEntry,
     'name' | 'trackedOn' | 'scalingProjects' | 'attributes' | 'referenceApp'
   >,
-  options: { techStack?: ZkCatalogSummary['techStack'] } = {},
 ) {
   const trackedOn = (
     <ProjectSummaryStat
       key="tracked-on"
-      title="Tracked on"
+      title="Tracked deployments"
       tooltip="Chains on which the protocol deployment is tracked by ETHBEAT."
-      value={<ProjectIconList projects={entry.trackedOn} title="Tracked on" />}
+      value={
+        <ProjectIconList
+          projects={entry.trackedOn}
+          title="Tracked deployments"
+        />
+      }
     />
   )
   const runsOn = entry.scalingProjects.length > 0 && (
     <ProjectSummaryStat
       key="runs-on"
-      title="Runs on"
+      title="Scaling networks"
       tooltip="Scaling projects the protocol runs on."
       value={
         <ProjectIconList
@@ -149,14 +169,6 @@ export function getPrivacySummaryStats(
       ))}
     />
   )
-  const zkVm = options.techStack && (
-    <ProjectSummaryStat
-      key="zkvm"
-      title="zkVM"
-      tooltip="The proving stack the protocol's circuits run on."
-      value={<TechStackTags techStack={options.techStack} />}
-    />
-  )
   const referenceApp = entry.referenceApp && (
     <PrivacyReferenceAppStat
       key="reference-app"
@@ -164,7 +176,7 @@ export function getPrivacySummaryStats(
       href={`#${PRIVACY_ADVERSARIES_SECTION_ID}`}
     />
   )
-  return compact([trackedOn, runsOn, attributes, zkVm, referenceApp])
+  return compact([trackedOn, runsOn, attributes, referenceApp])
 }
 
 /** The adversaries as a rosette, beside the summary. */

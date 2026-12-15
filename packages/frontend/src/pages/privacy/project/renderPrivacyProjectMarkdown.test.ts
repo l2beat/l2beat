@@ -46,7 +46,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- Deposits 30d: 540',
       '- Deposits total: 98.00 K',
       '- Active relayers 30d: 7',
-      '- Tracked on: Ethereum, BNB Smart Chain',
+      '- Tracked deployments: Ethereum, BNB Smart Chain',
       '- Attributes: ZK, Fixed amounts',
       '- Reference app: Classic app (verified build, most private of 2 checked)',
       'Tornado Cash is a non-custodial mixer.',
@@ -69,8 +69,8 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(summary).toInclude(
-      '- Tracked on: Ethereum, BNB Smart Chain',
-      '- Runs on: Aztec Network',
+      '- Tracked deployments: Ethereum, BNB Smart Chain',
+      '- Scaling networks: Aztec Network',
     )
   })
 
@@ -207,7 +207,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const merged = getPrivacySummaryMarkdown(ENTRY, ENTRY.sections)
 
     expect(merged.facts.map((fact) => fact.label)).toEqual([
-      'Tracked on',
+      'Tracked deployments',
       'Attributes',
       'Reference app',
     ])

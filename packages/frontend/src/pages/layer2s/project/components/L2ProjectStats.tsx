@@ -58,7 +58,8 @@ export function ProjectL2Stats({ project, columns, className }: Props) {
               </Tooltip>
             )}
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               className={HEADLINE_FIGURE_CLASS}
               changeClassName="text-label-value-14 font-bold"
               changeContainerClassName="min-w-0"
@@ -92,7 +93,8 @@ export function ProjectL2Stats({ project, columns, className }: Props) {
               </Tooltip>
             )}
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               change={project.header.activity.uopsWeeklyChange}
               changePeriod={project.header.activity.uopsWeeklyChangePeriod}
               className={HEADLINE_FIGURE_CLASS}

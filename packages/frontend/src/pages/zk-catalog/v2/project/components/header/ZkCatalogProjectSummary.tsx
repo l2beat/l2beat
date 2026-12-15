@@ -23,6 +23,7 @@ import { TechStackCell } from '../../../components/TechStackCell'
 import { TechStackTag } from '../../../components/TechStackTag'
 import { TrustedSetupCell } from '../../../components/TrustedSetupCell'
 import { VerifiedCountWithDetails } from '../../../components/VerifiedCountWithDetails'
+import { VERIFIER_STATUS_ORDER } from '../../../components/zkCatalogUi'
 
 interface Props {
   project: ProjectZkCatalogEntry
@@ -35,27 +36,19 @@ export function ProjectZkCatalogSummary({ project }: Props) {
       data-role="nav-section"
       className="w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-lg md:bg-surface-primary md:p-6"
     >
-      <div className="md:hidden">
-        <TvsStat {...project.header.tvs} />
-        <HorizontalSeparator className="my-4" />
-      </div>
+      {project.header.description && (
+        <AboutSection
+          description={project.header.description}
+          className="mb-4 max-md:hidden"
+        />
+      )}
+      <TvsStat {...project.header.tvs} />
+      <HorizontalSeparator className="my-4" />
       <TrustedSetupsByProofSystemSection
         trustedSetupsByProofSystem={project.header.trustedSetupsByProofSystem}
       />
       <HorizontalSeparator className="my-4 md:hidden" />
       <TechStackSection techStack={project.header.techStack} />
-      {/* One label row and one value row shared by both columns, each on a
-          common baseline, so "Value secured" lines up with "About". */}
-      <div className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto] gap-x-6 gap-y-2 max-md:hidden md:mt-4">
-        <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
-          <TvsStat {...project.header.tvs} />
-        </div>
-        {project.header.description && (
-          <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
-            <AboutSection description={project.header.description} />
-          </div>
-        )}
-      </div>
       <HorizontalSeparator className="-mx-4 mt-4 w-[calc(100%+2rem)] md:hidden" />
       <div className="md:hidden">
         <MobileProjectLinks projectLinks={project.header.links} />
@@ -83,16 +76,29 @@ export function ProofSystemsWithVerifiers({
     ([key, { trustedSetups, verifiers }]) => {
       const proofSystem = trustedSetups[0]?.proofSystem
       if (!proofSystem) return null
+      const total = verifierTotalCount(verifiers)
       return (
         <span
           key={key}
           className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-label-value-12 text-secondary"
         >
           <TechStackTag tag={proofSystem} displayType="type" />
-          <span className="flex items-center gap-2 whitespace-nowrap">
-            Verifiers
-            <VerifiedCountWithDetails data={verifiers} horizontal />
-          </span>
+          {total > 0 && (
+            <span className="flex items-center gap-1 whitespace-nowrap">
+              <CustomLink href="#verifiers">
+                {total} {total === 1 ? 'verifier' : 'verifiers'}
+              </CustomLink>
+              <VerifiedCountWithDetails
+                data={verifiers}
+                horizontal
+                hideCount={
+                  VERIFIER_STATUS_ORDER.filter(
+                    (status) => verifiers[status]?.count,
+                  ).length === 1
+                }
+              />
+            </span>
+          )}
         </span>
       )
     },
@@ -521,7 +527,8 @@ function TvsStat({
         value ? (
           <span className="mb-0.5 flex items-center gap-2">
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               className="text-nowrap font-semibold text-label-value-20! tabular-nums leading-6!"
               changeClassName="text-label-value-14 font-bold"
               change={change}

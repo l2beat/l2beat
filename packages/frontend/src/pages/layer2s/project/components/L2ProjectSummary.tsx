@@ -27,6 +27,7 @@ import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLin
 import { ProjectInteropMetrics } from '~/components/projects/ProjectInteropMetrics'
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
+import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { ProjectL2Entry } from '~/server/features/layer2s/project/getL2ProjectEntry'
 import { cn } from '~/utils/cn'
@@ -68,6 +69,12 @@ export function ProjectL2Summary({ project, merged }: Props) {
       data-role="nav-section"
       className="w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-xl md:bg-surface-primary md:px-6 md:py-5"
     >
+      {project.header.description && (
+        <AboutSection
+          className="mb-4 border-divider border-b pb-4 max-md:hidden"
+          description={project.header.description}
+        />
+      )}
       <div className="flex">
         <div className="w-full">
           <ProjectL2Stats project={project} columns={merged && 4} />
@@ -236,6 +243,24 @@ export function ProjectL2Summary({ project, merged }: Props) {
               <ProjectInteropMetrics interop={project.header.interop} />
             </>
           )}
+          {merged && (
+            <a
+              href="#risk-analysis"
+              className="mt-4 flex items-center justify-between gap-2 border-divider border-t pt-3 lg:hidden"
+            >
+              <span className="text-label-value-13">Scaling risks</span>
+              <span className="flex items-center gap-2 font-bold text-label-value-16">
+                <PizzaRosetteIcon
+                  values={project.rosette.stacked ?? project.rosette.self}
+                  isUnderReview={project.underReviewStatus === 'config'}
+                  className="size-6 md:size-8"
+                  background={false}
+                  disableSectionLinking
+                />
+                View analysis
+              </span>
+            </a>
+          )}
           {merged?.rows}
         </div>
         <VerticalSeparator className="mx-6 h-[unset] self-stretch max-lg:hidden" />
@@ -270,20 +295,15 @@ export function ProjectL2Summary({ project, merged }: Props) {
         </div>
       )}
 
-      <HorizontalSeparator className="max-md:-mx-4 mt-2 max-md:w-[calc(100%+2rem)] md:my-4" />
       <div className="md:hidden">
+        <HorizontalSeparator className="-mx-4 mt-2 w-[calc(100%+2rem)]" />
         <MobileProjectLinks projectLinks={project.header.links} />
       </div>
-      <div className="max-md:hidden">
-        <div className="mt-6 flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
-          {project.header.badges && project.header.badges.length > 0 && (
-            <BadgesSection badges={project.header.badges} withDialog />
-          )}
-          {project.header.description && (
-            <AboutSection description={project.header.description} />
-          )}
+      {project.header.badges && project.header.badges.length > 0 && (
+        <div className="mt-4 border-divider border-t pt-4 max-md:hidden">
+          <BadgesSection badges={project.header.badges} withDialog />
         </div>
-      </div>
+      )}
     </section>
   )
 }

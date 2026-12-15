@@ -25,7 +25,7 @@ import {
  * The page of a scaling project that is also a privacy protocol: the scaling
  * page, with what only the privacy page has.
  *
- * - The privacy sections go between the risk summary and the risk analysis.
+ * - Keep the description before the risks and the two assessments together.
  * - The page has one description: the scaling one if it has one.
  * - The page has one value section: the privacy page's Value Locked has the
  *   same TVS config, so links to it land on Value Secured.
@@ -38,9 +38,9 @@ export function addPrivacyToL2Entry(
   const hasOwnDescription = entry.sections.some(
     (section) => section.props.id === 'detailed-description',
   )
+  const adversaries = getPrivacyAdversariesSection(privacy)
   const privacySections = compact([
-    !hasOwnDescription && getPrivacyDescriptionSection(privacy),
-    getPrivacyAdversariesSection(privacy),
+    { ...adversaries, props: { ...adversaries.props, title: 'Privacy risks' } },
     getPrivacyAdviceSection(privacy),
     getPrivacyAnonymitySetSection(privacy),
     getPrivacyApprovedListSection(privacy),
@@ -58,7 +58,30 @@ export function addPrivacyToL2Entry(
       entry,
     )
   }
-  sections = insertSectionsBefore(sections, ['risk-analysis'], privacySections)
+  if (!hasOwnDescription) {
+    const description = getPrivacyDescriptionSection(privacy)
+    if (description)
+      sections = insertSectionsBefore(
+        sections,
+        ['risk-summary', 'risk-analysis'],
+        [description],
+      )
+  }
+  // Put the two assessments together, retaining their original anchor IDs.
+  const analysisIndex = sections.findIndex(
+    (section) => section.props.id === 'risk-analysis',
+  )
+  const analysis = sections[analysisIndex]
+  if (
+    analysis?.type === 'RiskAnalysisSection' ||
+    analysis?.type === 'L3RiskAnalysisSection'
+  ) {
+    const scaling = { ...analysis }
+    scaling.props = { ...analysis.props, title: 'Scaling risks' }
+    sections.splice(analysisIndex, 1, scaling, ...privacySections)
+  } else {
+    sections = [...sections, ...privacySections]
+  }
   return { ...entry, sections: linkPrivacySources(sections, privacy) }
 }
 

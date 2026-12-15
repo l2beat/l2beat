@@ -16,10 +16,12 @@ import type { InteropSelection } from '../../utils/types'
 
 export function InteropProtocolSummary({
   protocol,
+  hasNetworkFlows,
   apiSelection,
   protocolData,
 }: {
   protocol: InteropProtocolEntry
+  hasNetworkFlows: boolean
   apiSelection: InteropSelection
   protocolData: InteropProtocolDashboardData
 }) {
@@ -29,6 +31,23 @@ export function InteropProtocolSummary({
       data-role="nav-section"
       className="mt-4 flex w-full scroll-mt-[100vh] flex-col border-divider px-4 max-md:border-b max-md:pb-6 md:rounded-lg md:bg-surface-primary md:p-6"
     >
+      {hasNetworkFlows && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-heading-20">{protocol.name} Bridge</h2>
+          <a
+            className="text-label-value-14 text-link hover:underline"
+            href="#interop-flows"
+          >
+            View network flows
+          </a>
+        </div>
+      )}
+      {protocol.header.description && (
+        <AboutSection
+          className="mb-4 border-divider border-b pb-4 max-md:hidden"
+          description={protocol.header.description}
+        />
+      )}
       <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 md:grid-cols-3">
         <StatsItem
           title="Last 24h volume"
@@ -107,12 +126,6 @@ export function InteropProtocolSummary({
         inSummary
         byType={getBridgeTypeVolumes(protocolData?.entry?.byBridgeType)}
       />
-      {protocol.header.description && (
-        <div className="max-md:hidden">
-          <HorizontalSeparator className="my-4" />
-          <AboutSection description={protocol.header.description} />
-        </div>
-      )}
     </section>
   )
 }

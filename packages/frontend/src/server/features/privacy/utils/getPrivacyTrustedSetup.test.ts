@@ -95,6 +95,25 @@ describe(toTrustedSetupSummaryValue.name, () => {
     label: '123 participants',
   }
 
+  it('identifies a phase only when its count and unit match uniquely', () => {
+    const phase = { count: 123, unit: 'participants' } as const
+    expect(
+      toTrustedSetupSummaryValue({
+        ...trustedSetup,
+        phases: {
+          phase1: { count: 123, unit: 'contributions' },
+          phase2: phase,
+        },
+      }).value,
+    ).toEqual('123 participants (phase 2)')
+    expect(
+      toTrustedSetupSummaryValue({
+        ...trustedSetup,
+        phases: { phase1: phase, phase2: phase },
+      }).value,
+    ).toEqual('123 participants')
+  })
+
   it('formats the trusted setup as a privacy summary value', () => {
     expect(toTrustedSetupSummaryValue(trustedSetup)).toEqual({
       value: '123 participants',
