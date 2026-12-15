@@ -1,4 +1,4 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
+import type { PartyId } from '@l2beat/config'
 import type { ThemeTokens } from '~/hooks/useThemeTokens'
 import { toRgba } from '~/utils/color'
 import {
@@ -17,16 +17,16 @@ import {
 
 /**
  * A made-up pool that never stops: senders deposit, coins wait inside, and
- * leave to fresh addresses. The pool's design decides what each adversary
- * can see; the drawing shows it through one adversary's eyes.
+ * leave to fresh addresses. The pool's design decides what each party
+ * can see; the drawing shows it through one party's eyes.
  */
 
-export type Lens = PrivacyAdversaryId
+export type Lens = PartyId
 
-/** The protocol choices the reader can change, one per adversary. */
+/** The protocol choices the reader can change, one per party. */
 export interface PoolDesign {
-  /** A withdrawal can be linked to the deposit it spends, in public. */
-  linksDeposit: boolean
+  /** The provider can replace the code that handles deposits and withdrawals. */
+  canChangeApp: boolean
   /** 0 (quiet) to 1 (busy). */
   traffic: number
   /** The client sends requests from the user's own IP to a public RPC. */
@@ -64,13 +64,13 @@ const OWNERS = OWNER_COLORS.length
 const PERSON_R = 10
 const TRAVEL_S = 1.4
 const FADE_S = 0.8
-/** How long a logged connection stays in the network observer's view. */
+/** How long a logged connection stays in the server logs. */
 const LOG_S = 9
-/** How long an archived note resists the future adversary. */
+/** How long an archived note resists the codebreaker. */
 const CRACK_S = 0.9
 /** How long a broken lock takes to spring open and fade. */
 const UNLOCK_S = 0.6
-/** How long the chain analyst's magnifier takes to reach a stamp. */
+/** How long the public's magnifier takes to reach a stamp. */
 const MAGNIFIER_MOVE_S = 0.4
 /** How long it stays on a stamp to read it. */
 const MAGNIFIER_READ_S = 0.9
@@ -88,13 +88,13 @@ interface Note {
   envelope: Envelope
   /** Seconds since the note reached the pool, kept after it leaves. */
   sincePool: number
-  /** The chain analyst has read its stamp. */
+  /** The public has read its stamp. */
   read: boolean
   inIp: string
   outIp: string
 }
 
-/** A connection the network observer logs: to the RPC or from the relayer. */
+/** A connection logged by a server, either to the RPC or from the relayer. */
 interface Request {
   side: 'in' | 'out'
   ip: string
@@ -111,11 +111,12 @@ interface Trace {
 }
 
 export interface PoolScene {
+  randomTiming: () => number
   time: number
   spawnIn: number
   nextId: number
   shuffleIn: number
-  /** The chain analyst's magnifier, moving between notes' stamps. */
+  /** The public's magnifier, moving between notes' stamps. */
   magnifier: { from?: number; to?: number; since: number }
   notes: Note[]
   traces: Trace[]
@@ -125,8 +126,12 @@ export interface PoolScene {
   caught: number
 }
 
-export function createPoolScene(design: PoolDesign): PoolScene {
+export function createPoolScene(
+  design: PoolDesign,
+  randomTiming = Math.random,
+): PoolScene {
   const scene: PoolScene = {
+    randomTiming,
     time: 0,
     spawnIn: 0,
     nextId: 0,
@@ -150,7 +155,8 @@ export function stepPoolScene(
   scene.time += dt
   scene.spawnIn = Math.min(scene.spawnIn - dt, spawnInterval(design.traffic))
   if (scene.spawnIn <= 0) {
-    scene.spawnIn = spawnInterval(design.traffic) * (0.7 + Math.random() * 0.6)
+    scene.spawnIn =
+      spawnInterval(design.traffic) * (0.7 + scene.randomTiming() * 0.6)
     const note = newNote(scene, design)
     scene.notes.push(note)
     scene.requests.push({ side: 'in', ip: note.inIp, age: 0 })
@@ -226,7 +232,7 @@ function newNote(scene: PoolScene, design: PoolDesign): Note {
     recipient: (owner + 1 + Math.floor(Math.random() * (OWNERS - 1))) % OWNERS,
     phase: 'in',
     t: 0,
-    stay: 2.5 + Math.random() * 5,
+    stay: 2.5 + scene.randomTiming() * 5,
     envelope: {
       slot: pickSlot(
         scene.notes.filter(hasEnvelope).map((n) => n.envelope.slot),
@@ -308,13 +314,19 @@ function requestIp(owner: number, design: PoolDesign) {
  */
 export function estimateCaughtShare(traffic: number) {
   const design: PoolDesign = {
-    linksDeposit: false,
+    canChangeApp: false,
     traffic,
     publicRpc: false,
     viewingKeys: false,
     ellipticCurves: false,
   }
-  const scene = createPoolScene(design)
+  // Replay the same arrival and withdrawal times on the server and client.
+  // Random placement and animation do not affect the estimate.
+  let seed = 1
+  const scene = createPoolScene(design, () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  })
   scene.withdrawals = 0
   scene.caught = 0
   for (let i = 0; i < 800 * 10; i++) stepPoolScene(scene, 1 / 10, design)
@@ -341,18 +353,15 @@ export function drawPoolScene(
   const l = getLayout(width, height)
   ctx.clearRect(0, 0, width, height)
 
-  const insider = lens === 'privilegedInsider'
-  const future = lens === 'futureAdversary'
-  const network = lens === 'networkObserver'
-  const readsChain =
-    lens === 'publicObserver' || lens === 'chainAnalyst' || future
-  // What links this adversary can make, given the pool's design.
+  const insider = lens === 'keyholders'
+  const future = lens === 'codebreaker'
+  const network = lens === 'servers'
   const seesInside = insider && design.viewingKeys
   const breaksNotes = future && design.ellipticCurves
-  const publicLinks = readsChain && design.linksDeposit
+  const appLinks = lens === 'app' && design.canChangeApp
   const ipLinks = network && design.publicRpc
-  const links = seesInside || breaksNotes || publicLinks || ipLinks
-  const linkLabel = publicLinks
+  const links = seesInside || breaksNotes || appLinks || ipLinks
+  const linkLabel = appLinks
     ? 'linked'
     : ipLinks
       ? 'same IP'
@@ -412,13 +421,13 @@ export function drawPoolScene(
   ctx.textAlign = 'right'
   ctx.fillText('Recipients', width - 2, 14)
   ctx.textAlign = 'center'
-  // The chain analyst's heading counts the waiting coins, drawn last.
-  if (lens !== 'chainAnalyst') {
+  // The public's heading counts the waiting coins, drawn last.
+  if (lens !== 'public') {
     ctx.fillText(
       insider
-        ? 'The pool, as its operator sees it'
+        ? 'With a protocol viewing key'
         : future
-          ? 'The pool, read in 2040'
+          ? 'After a curve break'
           : 'The pool',
       l.pool.x + l.pool.width / 2,
       14,
@@ -470,7 +479,7 @@ export function drawPoolScene(
         to.y - 18,
         { color, background, opacity: fade, align: 'right' },
       ])
-    if (lens === 'chainAnalyst' && trace.kind === 'fan') {
+    if (lens === 'public' && trace.kind === 'fan') {
       ctx.setLineDash([3, 4])
       ctx.strokeStyle = toRgba(tokens.secondary, 0.45 * fade)
       for (const owner of new Set(trace.candidates)) {
@@ -483,8 +492,8 @@ export function drawPoolScene(
         tokens.surface,
       )
     }
-    // The future adversary inherits every catch the chain analyst makes.
-    if ((lens === 'chainAnalyst' || future) && trace.kind === 'caught') {
+    // The codebreaker inherits every catch the public makes.
+    if ((lens === 'public' || future) && trace.kind === 'caught') {
       ctx.strokeStyle = toRgba(tokens.negative, fade)
       ctx.lineWidth = 2
       link(ctx, from(trace.owner), to)
@@ -499,13 +508,8 @@ export function drawPoolScene(
       ctx.lineWidth = 1
       if (linkLabel) corner(linkLabel, '#ffffff', tokens.negative)
     }
-    // The chain analyst and future adversary mark withdrawals with timing catches instead.
-    if (
-      !links &&
-      trace.kind === 'unknown' &&
-      lens !== 'chainAnalyst' &&
-      !future
-    ) {
+    // The public and codebreaker mark withdrawals with timing catches instead.
+    if (!links && trace.kind === 'unknown' && lens !== 'public' && !future) {
       tags.set(trace.recipient, [
         ctx,
         '?',
@@ -541,14 +545,14 @@ export function drawPoolScene(
             ? OWNER_COLORS[note.owner]
             : undefined,
         stamp:
-          lens === 'chainAnalyst' && note.read
+          lens === 'public' && note.read
             ? tokens.brand
             : toRgba(tokens.secondary, 0.35),
         opacity: note.phase === 'out' ? 1 - note.t / EMPTY_S : 1,
       },
       tokens,
     )
-    if (lens === 'chainAnalyst' && note.read && note.phase === 'pool') {
+    if (lens === 'public' && note.read && note.phase === 'pool') {
       tag(
         ctx,
         `${Math.round(note.sincePool)}s ago`,
@@ -563,7 +567,7 @@ export function drawPoolScene(
         },
       )
     }
-    // The future adversary's view: each envelope is locked by its
+    // The codebreaker's view: each envelope is locked by its
     // cryptography, and an elliptic-curve lock springs open once broken.
     if (future && note.phase === 'pool' && seal > 0.6) {
       const opened = breaksNotes ? (note.sincePool - CRACK_S) / UNLOCK_S : 0
@@ -571,7 +575,7 @@ export function drawPoolScene(
     }
   }
 
-  if (lens === 'chainAnalyst') drawMagnifier(ctx, scene, l, tokens)
+  if (lens === 'public') drawMagnifier(ctx, scene, l, tokens)
 
   // Coins, outside their envelopes
   for (const note of scene.notes) {
@@ -584,7 +588,7 @@ export function drawPoolScene(
       note.phase === 'in' ||
       seesInside ||
       cracked ||
-      ((publicLinks || ipLinks) && left)
+      ((appLinks || ipLinks) && left)
     const opacity = note.phase === 'done' ? 1 - note.t / FADE_S : 1
 
     ctx.globalAlpha = opacity
@@ -608,7 +612,7 @@ export function drawPoolScene(
     ctx.globalAlpha = 1
   }
 
-  if (lens === 'chainAnalyst') {
+  if (lens === 'public') {
     const waiting = countWaiting(scene)
     // In the heading, clear of the stamps on the envelopes below.
     tag(
@@ -637,7 +641,7 @@ function getLayout(width: number, height: number) {
   const rightStart = pool.x + pool.width + 12
   const rightBand = { x: rightStart, width: recipientX - 18 - rightStart }
   const rowY = (i: number) => top + ((i + 0.5) * (bottom - top)) / OWNERS
-  // Room above for open flaps, and below for the chain analyst's readings.
+  // Room above for open flaps, and below for the public's readings.
   const tray = {
     x: pool.x + 6,
     y: top + 16,
@@ -680,7 +684,7 @@ function notePosition(note: Note, l: Layout) {
   return inPool
 }
 
-/** The chain analyst's magnifier, gliding from one stamp to the next. */
+/** The public's magnifier, gliding from one stamp to the next. */
 function drawMagnifier(
   ctx: CanvasRenderingContext2D,
   scene: PoolScene,

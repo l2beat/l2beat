@@ -1,4 +1,4 @@
-import { assert } from '@l2beat/shared-pure'
+import { assert, UnixTime } from '@l2beat/shared-pure'
 import type {
   PartiesConfig,
   PartyCell,
@@ -51,7 +51,11 @@ export function setupPower(setup: TrustedSetup, text: string): PartyCell {
     red: 'bad',
     'N/A': 'neutral',
   } as const
-  return { sentiment: sentiment[setup.risk], text }
+  return {
+    sentiment: sentiment[setup.risk],
+    text,
+    sources: [{ section: 'trusted-setups' }],
+  }
 }
 
 export const PARTY_ORDER: PartyId[] = [
@@ -76,7 +80,11 @@ const SEVERITY: Record<PartySentiment, number> = {
   bad: 2,
 }
 
-function getValue(id: PartyId, sentiment: PartySentiment, verb: PartyVerb) {
+export function getPartyValue(
+  id: PartyId,
+  sentiment: PartySentiment,
+  verb: PartyVerb,
+) {
   switch (sentiment) {
     case 'neutral':
       return id === 'public' ? 'Public by design' : 'No trusted setup'
@@ -126,9 +134,20 @@ export function defineParties(config: PartiesConfig): ProjectParties {
         sentiment,
         verb:
           sentiment === 'good' || sentiment === 'neutral' ? undefined : verb,
-        value: getValue(id, sentiment, verb),
+        value: getPartyValue(id, sentiment, verb),
         cells,
       }
     }),
   }
+}
+
+export const NOTICE_DAYS = { green: 30, yellow: 7 } as const
+
+/** Time left to start a unilateral exit, after any forced wait. */
+export function noticeSentiment(seconds: number, reach: 'holdings' | 'action') {
+  if (seconds >= NOTICE_DAYS.green * UnixTime.DAY) return 'good'
+  if (seconds >= NOTICE_DAYS.yellow * UnixTime.DAY) {
+    return reach === 'action' ? 'good' : 'warning'
+  }
+  return reach === 'action' ? 'warning' : 'bad'
 }

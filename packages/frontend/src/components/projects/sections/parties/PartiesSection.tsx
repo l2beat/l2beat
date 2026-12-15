@@ -1,4 +1,5 @@
 import type { PartySentiment, ProjectParties } from '@l2beat/config'
+import { CustomLink } from '~/components/link/CustomLink'
 import {
   getPartyBlockId,
   getPartyRosetteValues,
@@ -7,22 +8,25 @@ import {
 } from '~/components/parties/partyDetails'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import { PrivacySentimentDot } from '~/pages/privacy/PrivacySentimentDot'
+import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import { cn } from '~/utils/cn'
 import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { ProjectSection } from '../ProjectSection'
+import { PrivacyReferenceApps } from '../privacy/PrivacyReferenceApps'
 import type { ProjectSectionProps } from '../types'
 
 export interface PartiesSectionProps extends ProjectSectionProps {
   parties: ProjectParties
+  referenceApp?: PrivacyReferenceApp
+  software?: string
+  recovery?: string
 }
 
-/**
- * Prototype of the rosette proposal: what each of the five parties around the
- * app can see, stop or take. The rosette shows one colour per party, the rows
- * below carry the verbs.
- */
 export function PartiesSection({
   parties,
+  referenceApp,
+  software,
+  recovery,
   ...sectionProps
 }: PartiesSectionProps) {
   const values = getPartyRosetteValues(parties)
@@ -36,6 +40,19 @@ export function PartiesSection({
         />
         <p className="text-paragraph-15 md:text-paragraph-16">{PARTY_INTRO}</p>
       </div>
+      {referenceApp && <PrivacyReferenceApps app={referenceApp} />}
+      {software && (
+        <p className="mt-3 text-paragraph-15">
+          <strong className="block">Software</strong>
+          {software}
+        </p>
+      )}
+      {recovery && (
+        <p className="mt-3 text-paragraph-15">
+          <strong className="block">If providers disappear</strong>
+          {recovery}
+        </p>
+      )}
       <ul className="mt-6 flex flex-col divide-y divide-divider">
         {parties.slices.map((slice) => (
           <li
@@ -65,7 +82,28 @@ export function PartiesSection({
                     <PartyDot sentiment={cell.sentiment} />
                     {PARTY_VERBS[cell.verb]}
                   </span>
-                  <span>{cell.text}</span>
+                  <div className="min-w-0">
+                    {cell.text}
+                    {cell.sources?.length ? (
+                      <details className="mt-1 text-paragraph-13">
+                        <summary className="w-fit cursor-pointer text-secondary hover:underline">
+                          Sources ({cell.sources.length})
+                        </summary>
+                        <ul className="mt-1 list-disc space-y-1 pl-5">
+                          {cell.sources.map(
+                            (source, i) =>
+                              'url' in source && (
+                                <li key={i}>
+                                  <CustomLink href={source.url}>
+                                    {source.title}
+                                  </CustomLink>
+                                </li>
+                              ),
+                          )}
+                        </ul>
+                      </details>
+                    ) : null}
+                  </div>
                 </li>
               ))}
             </ul>

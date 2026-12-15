@@ -19,4 +19,4 @@ Screening runs in the app only. It refuses wallets, recipients and withdrawal ad
 
 ### Fees
 
-Each payment through the Umbra contract pays the owner's ETH toll, {{toll}}. Token withdrawals through the relayer pay its fee in the withdrawn token, and ETH withdrawals pay only gas.
+Each payment through the Umbra contract pays the owner's ETH toll, {{toll}}. Token withdrawals through the relayer pay its fee in the withdrawn token, and ETH withdrawals pay only gas. The owner can raise the toll without a cap. Fee-on-transfer and rebasing tokens can leave the contract holding less than it owes.

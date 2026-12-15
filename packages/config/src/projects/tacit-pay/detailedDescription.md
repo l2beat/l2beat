@@ -8,7 +8,7 @@ A note is a private record of ETH, published only as a hash of its value, its ow
 
 ### Deposit addresses
 
-A deposit address is an ordinary address derived from the user's keys. Anyone can pay it, and anyone can sweep its balance into the pool as a note for that user. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature over it by the payee's view key.
+A deposit address is an ordinary address derived from the user's keys. Anyone can pay it, and anyone can sweep its balance into the pool as a note for that user. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature over it by the payee's view key. These addresses release only ETH. Other tokens sent there are stuck.
 
 ### Flow
 

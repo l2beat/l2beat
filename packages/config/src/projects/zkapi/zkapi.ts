@@ -9,11 +9,7 @@ import {
 import { utils } from 'ethers'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
@@ -21,9 +17,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zkApiAdversaries } from './adversaries'
-import { zkapiParties } from './parties'
-import { zkApiRiskSummary } from './riskSummary'
+import { zkApiAdvice, zkapiParties } from './parties'
 
 const discovery = new ProjectDiscovery('zkapi')
 const vault = discovery.getContract('ZkApiVault')
@@ -246,38 +240,17 @@ export const zkapi: BaseProject = {
         ],
       },
     ],
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The app signs only the one vault call each button authorizes.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "Starting an escape needs an unpaused vault and the user's latest signed balance. The operator can cancel it with any request proof it holds for that balance, and only a new operator signature restores normal use.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The browser app and the local daemon have public source and build instructions. The hosted app adds a private layer for its sign-in pages and analytics, so it does not rebuild from that source. The verifier enclave's attested image rebuilds from public source. The daemon releases and the stations remain unreproduced.",
-    },
+    recovery:
+      "Starting an escape needs an unpaused vault and the user's latest signed balance. The operator can cancel it with any request proof it holds for that balance, and only a new operator signature restores normal use.",
+    software:
+      "The browser app and the local daemon have public source and build instructions. The hosted app adds a private layer for its sign-in pages and analytics, so it does not rebuild from that source. The verifier enclave's attested image rebuilds from public source. The daemon releases and the stations remain unreproduced.",
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
-    adversaries: zkApiAdversaries,
-    riskSummary: zkApiRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public, and the provider can read prompts.',
+    },
+    advice: zkApiAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('zkapi', 'upgradesAndGovernance'),
     },

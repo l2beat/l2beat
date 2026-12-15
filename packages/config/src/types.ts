@@ -253,7 +253,7 @@ export interface BaseProject {
   // privacy data
   privacyInfo?: ProjectPrivacyInfo
 
-  /** Prototype of the rosette proposal, for any project. Author with defineParties. */
+  /** Sovereignty for any project. Author with defineParties. */
   parties?: ProjectParties
 
   // defi data
@@ -1239,7 +1239,7 @@ export interface ProjectPrivacyInfo {
    */
   relayerTracking?: ProjectPrivacyRelayerTracking
   /**
-   * The most private released app found for the protocol, which the adversary
+   * The most private released app found for the protocol, which the Sovereignty
    * ratings assume. The project page lists it above the other apps checked.
    */
   referenceApp?: ProjectPrivacyReferenceApp
@@ -1273,18 +1273,18 @@ export interface ProjectPrivacyInfo {
    * Falls back to display.detailedDescription when not set.
    */
   detailedDescription?: string
-  exitWindow: PrivacyExitWindow
-  reproducibility: PrivacySummaryValue
   attributes?: PrivacyAttribute[]
-  /** Per-adversary privacy assessment. Author with definePrivacyAdversaries. */
-  adversaries: ProjectPrivacyAdversaries
+  promise: PrivacyPromise
+  advice?: PrivacyAdviceStep[]
+  /** What users can verify or rebuild independently. */
+  software: string
+  /** What stops working if the providers disappear. */
+  recovery?: string
   /**
    * Privacy-specific quantum-resistance flag. Distinct in meaning from
    * ProjectZkCatalogInfo.quantumResistant
    */
   quantumResistant?: true
-  /** Author with definePrivacyRisks. */
-  riskSummary?: PrivacyRiskGroup[]
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   /** ZK catalog project whose trusted setups are shown when this project has no own zkCatalogInfo. */
   zkCatalogId?: ProjectId
@@ -1325,7 +1325,7 @@ export interface ProjectPrivacyReferenceApp {
   source?: {
     /** GitHub repository, e.g. https://github.com/owner/repo */
     repository: string
-    /** Full commit hash. Adversary sources into the repository pin it. */
+    /** Full commit hash used by source links into this repository. */
     commit: string
   }
   /**
@@ -1507,46 +1507,6 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
   sinceTimestamp: UnixTime
 }
 
-export interface PrivacyExitWindow extends ExitWindowRisk {
-  description: string
-  /** Each channel's own window, which the project page lists. */
-  channels: Record<PrivacyExitChannelId, PrivacySummaryValue>
-  walkawayTest: PrivacyWalkawayTest
-}
-
-export type PrivacyExitChannelId = 'onchain' | 'app' | 'servers'
-
-export type PrivacyWalkawayTest =
-  | { passed: true }
-  | { passed: false; reason: string }
-
-export interface PrivacySummaryValue extends TableReadyValue {
-  description: string
-}
-
-export type PrivacyRiskCategory =
-  | 'Funds can be stolen if'
-  | 'Funds can be lost if'
-  | 'Funds can be frozen if'
-  | 'Use can be stopped if'
-  | 'Privacy can be lost if'
-
-/** The risks under one heading of the risk summary, in page order. */
-export interface PrivacyRiskGroup {
-  category: PrivacyRiskCategory
-  risks: PrivacyRisk[]
-}
-
-export interface PrivacyRisk {
-  /**
-   * Completes the category into one sentence of at most 25 words. Markdown,
-   * which may link a section of the project page.
-   */
-  text: string
-  /** The adversary cells that explain the risk. The page links them. */
-  see?: PrivacyAdversaryId[]
-}
-
 export interface PrivacyAttribute {
   id: string
   label: string
@@ -1601,6 +1561,8 @@ export type PartySentiment =
 
 export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
+  /** Evidence for this specific power. */
+  sources?: PartySource[]
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
 }
@@ -1638,117 +1600,9 @@ export interface PartySlice {
   cells: (PartyCell & { verb: PartyVerb })[]
 }
 
-/** The rosette proposal: what each of five parties can see, stop or take. Author with defineParties. */
+/** Sovereignty: what each of five parties can see, stop or take. Author with defineParties. */
 export interface ProjectParties {
   slices: PartySlice[]
-}
-
-// #region privacy adversaries
-
-/**
- * Adversaries are defined by capability, never by identity. Real-world actors
- * (governments, data brokers, chain analytics firms) are unions of these
- * capabilities and are described as personas on top of the assessments.
- */
-export type PrivacyAdversaryId =
-  | 'publicObserver'
-  | 'chainAnalyst'
-  | 'networkObserver'
-  | 'privilegedInsider'
-  | 'futureAdversary'
-
-export interface PrivacyAdversary {
-  id: PrivacyAdversaryId
-  label: string
-  /** What this adversary can observe or do, as a sentence that completes the label. */
-  description: string
-  /** Real-world actors that hold (at least) this capability. */
-  examples: string
-}
-
-/**
- * What can be learned about a single user action. Web2 identifiers (IP,
- * session, account, API key) are a route by which a field is exposed, named
- * in that field's note, never a field.
- */
-export type PrivacyField =
-  | 'sender'
-  | 'recipient'
-  | 'amount'
-  | 'asset'
-  | 'linkage'
-
-export interface PrivacyFieldInfo {
-  id: PrivacyField
-  label: string
-  /** Noun used in derived cell values, e.g. "Link" in "Link at risk". */
-  subject: string
-  /**
-   * Caption under the dots that grade this field, e.g. "Link privacy". A noun
-   * phrase, not a claim: the dots say how well the promise holds.
-   */
-  promiseLabel: string
-  description: string
-}
-
-/**
- * private: private by construction.
- * atRisk: private only under a condition named in `note`, e.g. the user avoids
- *   a footgun or a counterparty never shared a key. No note where the verdict
- *   is inherited from the public observer or the previous spine adversary.
- * exposed: visible to this adversary by design.
- * unverifiable: cannot be derived from onchain state or published source.
- */
-export type PrivacyExposure = 'private' | 'atRisk' | 'exposed' | 'unverifiable'
-
-export type PrivacyFieldExposure =
-  | PrivacyExposure
-  | { verdict: PrivacyExposure; note: string }
-
-/** Complete: every field has a verdict. */
-export type PrivacyExposureMap = Record<PrivacyField, PrivacyFieldExposure>
-
-export type PrivacyAdversarySentiment = 'good' | 'warning' | 'bad'
-
-export interface PrivacyAdversaryAssessment {
-  /**
-   * The one judgment per cell. Answers "can a careful user defeat this
-   * adversary using only the protocol and the supported options of its
-   * reference client?": good = yes, warning = only outside supported options
-   * or by accepting a leak to another adversary, bad = no. It judges the
-   * promised field only; other leaks are a derived marker. User
-   * hygiene never lowers the sentiment (it goes into the advice steps and `atRisk`
-   * notes); facts about the deployment do, such as an anonymity set too small
-   * for care to matter or a structural leak the adversary exploits. Network
-   * observer baseline: Tor, and an own node where the client has an RPC
-   * setting. Tor hides only the IP; identifiers the client sends stay
-   * attributed, and one server still sees a session's requests together.
-   * Services the operator runs are judged as the privileged insider. The cell
-   * value is derived from it and from the project's `protects` field.
-   */
-  sentiment: PrivacyAdversarySentiment
-  /**
-   * The reason for the sentiment, in one plain sentence. Shown alone in the
-   * rosette tooltip, and followed by `exposureContinued` on the project page.
-   * Never refers to other cells or quotes live numbers; the tracked anonymity
-   * set stands in for them.
-   */
-  exposureShort: string
-  /**
-   * The rest of what this adversary learns beyond the public observer and
-   * what stays hidden, under the same rules. Omit when `exposureShort`
-   * says it all.
-   */
-  exposureContinued?: string
-  /**
-   * Actions taken while shielded (private transfers, in-pool DeFi). Present
-   * for all adversaries of a project or for none. Entry and exit are public
-   * Ethereum transactions; whether the promised field survives them is the
-   * cell's sentiment.
-   */
-  interior?: PrivacyExposureMap
-  /** Pointers to the onchain state or source code backing the verdicts. */
-  sources?: PrivacySource[]
 }
 
 /**
@@ -1757,7 +1611,7 @@ export interface PrivacyAdversaryAssessment {
  * id links to another section of the project page. Contract names are
  * validated against the project's contracts in tests.
  */
-export type PrivacySource =
+export type PartySource =
   | {
       title: string
       url: string
@@ -1777,32 +1631,34 @@ export type PrivacySource =
       title?: string
     }
 
-/** What a project author writes. definePrivacyAdversaries derives the rest. */
+// #endregion
+
+export type PrivacyField =
+  | 'sender'
+  | 'recipient'
+  | 'amount'
+  | 'asset'
+  | 'linkage'
+
 export interface PrivacyPromise {
-  /** The field the protocol promises to protect. Cell values are derived from it. */
+  /** Compare projects that promise to protect the same field. */
   protects: PrivacyField
   /**
    * The same promise in one plain sentence, e.g. "Hides which deposit funds
-   * which withdrawal. Everything else is public." Shown on hover / in intros.
+   * which withdrawal. Everything else is public." Shown in the project summary.
    */
   text: string
 }
 
 /**
  * One step of our advice for the reference app, shown under How to stay
- * private. The steps run in the order the user takes them and are the single
- * home of the advice. Each adversary block links the steps that defend it.
+ * private. The steps run in the order the user takes them in the reference app.
  */
 export interface PrivacyAdviceStep {
   /** One or two words, e.g. "Exit". Unique within the project. */
   name: string
   /** What the user does, imperative markdown, three sentences at most. */
   text: string
-  /**
-   * The adversaries this step keeps the promised field from, or a field their
-   * cell marks at risk. Never a red cell.
-   */
-  against: PrivacyAdversaryId[]
   /**
    * True when the step needs something the reference app does not ship:
    * another program, a node, a build from source or a system setting. The page
@@ -1816,48 +1672,6 @@ export interface PrivacyAdviceStep {
    */
   randomWait?: boolean
 }
-
-export interface PrivacyAdversariesConfig {
-  promise: PrivacyPromise
-  /** Overrides the default field description for this project, e.g. when linkage means something other than a transfer link. */
-  fieldDescriptions?: Partial<Record<PrivacyField, string>>
-  cells: Record<PrivacyAdversaryId, PrivacyAdversaryAssessment>
-  /** Our advice as ordered steps. Absent when no step changes a cell, e.g. every cell is red. */
-  advice?: PrivacyAdviceStep[]
-}
-
-/** A field this adversary learns more about than the public observer. */
-export interface PrivacyAlsoExposed {
-  field: PrivacyField
-  /** This adversary's interior verdict for the field. */
-  exposure: PrivacyExposure
-}
-
-export interface PrivacyAdversaryCell extends PrivacyAdversaryAssessment {
-  id: PrivacyAdversaryId
-  /** Derived: "<promised subject> <state>", e.g. "Link private". */
-  value: string
-  /**
-   * Derived: fields other than the promised one whose interior verdict is
-   * worse than the public observer's. Empty for the public observer itself,
-   * whose leaks the promise text already describes.
-   */
-  alsoExposed: PrivacyAlsoExposed[]
-}
-
-/**
- * Shipped to the frontend, which has no access to config code, so the
- * adversary and field registries travel with the data (as attributes do).
- */
-export interface ProjectPrivacyAdversaries {
-  promise: PrivacyPromise
-  adversaries: PrivacyAdversary[]
-  fields: PrivacyFieldInfo[]
-  cells: Record<PrivacyAdversaryId, PrivacyAdversaryCell>
-  advice?: PrivacyAdviceStep[]
-}
-
-// #endregion
 
 export interface ProjectPrivacyToken {
   token: {

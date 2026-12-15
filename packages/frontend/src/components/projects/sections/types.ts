@@ -27,11 +27,9 @@ import type { MilestonesAndIncidentsSectionProps } from './MilestonesAndIncident
 import type { ExtendedProjectSectionProps } from './ProjectSection'
 import type { PartiesSectionProps } from './parties/PartiesSection'
 import type { PermissionsSectionProps } from './permissions/PermissionsSection'
-import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
-import type { PrivacyExitWindowSectionProps } from './privacy/PrivacyExitWindowSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
 import type { ProgramHashesSectionProps } from './program-hashes/ProgramHashesSection'
 import type { RiskAnalysisSectionProps } from './RiskAnalysisSection'
@@ -88,7 +86,6 @@ export type SectionId =
   | 'privacy-anonymity-set'
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
-  | 'privacy-adversaries'
   | 'sovereignty'
   | 'stay-private'
   | 'exit-window'
@@ -329,19 +326,9 @@ interface ProjectDetailsPrivacyAnonymitySetSection {
   props: ProjectDetailsProps<PrivacyAnonymitySetSectionProps>
 }
 
-interface ProjectDetailsPrivacyAdversariesSection {
-  type: 'PrivacyAdversariesSection'
-  props: ProjectDetailsProps<PrivacyAdversariesSectionProps>
-}
-
 interface ProjectDetailsPrivacyAdviceSection {
   type: 'PrivacyAdviceSection'
   props: ProjectDetailsProps<PrivacyAdviceSectionProps>
-}
-
-interface ProjectDetailsPrivacyExitWindowSection {
-  type: 'PrivacyExitWindowSection'
-  props: ProjectDetailsProps<PrivacyExitWindowSectionProps>
 }
 
 interface ProjectDetailsPartiesSection {
@@ -408,9 +395,7 @@ export type ProjectDetailsSection = {
   | ProjectDetailsPrivacyFlowsSection
   | ProjectDetailsPrivacyAnonymitySetSection
   | ProjectDetailsPrivacyAssetsBreakdownSection
-  | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection
-  | ProjectDetailsPrivacyExitWindowSection
   | ProjectDetailsPartiesSection
   | ProjectDetailsExternalDependenciesSection
 )

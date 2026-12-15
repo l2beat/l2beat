@@ -28,7 +28,7 @@ export function PrivacyMethodologyPage({
       <PoolLensFigure data={figures} />
       <Section>{sections.ratings}</Section>
       <CrowdFigure />
-      <Section>{sections.adversaries}</Section>
+      <Section>{sections.parties}</Section>
       <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>

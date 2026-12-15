@@ -1,27 +1,20 @@
-import type { PrivacySummaryValue, PrivacyWalkawayTest } from '@l2beat/config'
 import { assertUnreachable } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import { anonymitySetCoverageNote } from '~/components/projects/sections/sectionCopy'
-import type { RosetteValue } from '~/components/rosette/types'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
-import type { PrivacyAdversariesSummary } from '~/server/features/privacy/types'
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
-import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
 import {
   formatChange,
   formatCount,
   formatUsd,
   NO_DATA,
-  withSentiment,
 } from '~/server/markdown/markdown'
 import {
   getProjectStatusWarnings,
   renderProjectMarkdown,
 } from '~/server/markdown/renderProjectMarkdown'
-import { PRIVACY_ASSESSMENT } from '../privacyAssessment'
-import { PRIVACY_WALKAWAY_TEST_TOOLTIPS } from '../privacyWalkawayTest'
 import {
   getReferenceAppDelivery,
   getReferenceAppLabel,
@@ -51,8 +44,11 @@ export function renderPrivacyProjectMarkdown(
           entry.warnings.yellow,
         ]),
       ],
-      facts: getFacts(entry),
-      risks: getRiskProfile(entry),
+      facts: [
+        { label: 'Privacy promise', value: entry.promise },
+        ...getFacts(entry),
+      ],
+      risks: entry.sovereignty,
       description: entry.description,
     },
     header: {
@@ -186,62 +182,6 @@ function notTrackedFact(copy: { title: string; description: string }) {
     label: copy.title,
     value: `${COPY.notTracked}. ${copy.description}`,
   }
-}
-
-/**
- * The four values of the risk profile under the stats. The HTML explains each
- * one on hover; the explanation is kept here, after the sentiment, since the
- * summary has no other place for it.
- */
-function getRiskProfile(entry: ProjectPrivacyEntry): RosetteValue[] {
-  return [
-    privacyRisk(getPrivacyAdversariesSummary(entry.sections)),
-    explainedRisk('Trusted setup', entry.trustedSetup),
-    explainedRisk(
-      'Exit window',
-      entry.exitWindow,
-      describeWalkawayTest(entry.exitWindow.walkawayTest),
-    ),
-    explainedRisk('Reproducibility', entry.reproducibility),
-  ]
-}
-
-function explainedRisk(
-  name: string,
-  risk: PrivacySummaryValue,
-  ...explanations: string[]
-): RosetteValue {
-  return {
-    name,
-    value: [
-      `${withSentiment(risk.value, risk.sentiment)}.`,
-      risk.description,
-      ...explanations,
-    ]
-      .filter((part) => part !== '')
-      .join(' '),
-  }
-}
-
-/**
- * The promise, then the grade against each adversary, one per slice of the
- * HTML rosette. No overall grade: the page gives none, only the summary table
- * sorts by one.
- */
-function privacyRisk(adversaries: PrivacyAdversariesSummary): RosetteValue {
-  const perAdversary = adversaries.cells.map(
-    (cell) => `${cell.label}: ${withSentiment(cell.value, cell.sentiment)}`,
-  )
-  return {
-    name: PRIVACY_ASSESSMENT.title,
-    value: `${adversaries.promiseLabel}. ${perAdversary.join('; ')}.`,
-  }
-}
-
-function describeWalkawayTest(walkawayTest: PrivacyWalkawayTest) {
-  return walkawayTest.passed
-    ? PRIVACY_WALKAWAY_TEST_TOOLTIPS.passed
-    : `${PRIVACY_WALKAWAY_TEST_TOOLTIPS.notPassed} ${walkawayTest.reason}`
 }
 
 function formatRelayerLabel({

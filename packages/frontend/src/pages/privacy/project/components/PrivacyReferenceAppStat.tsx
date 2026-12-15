@@ -9,7 +9,7 @@ import {
 
 interface Props {
   app: PrivacyReferenceApp
-  /** The privacy section, which lists the commit and the other apps. */
+  /** The Sovereignty section, which lists the commit and the other apps. */
   href: string
 }
 

@@ -9,11 +9,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -23,9 +19,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyPoolsAdversaries } from './adversaries'
-import { privacyPoolsParties } from './parties'
-import { privacyPoolsRiskSummary } from './riskSummary'
+import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
 
@@ -256,38 +250,17 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
-    },
+    recovery:
+      'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
+    software:
+      'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
-    adversaries: privacyPoolsAdversaries,
-    riskSummary: privacyPoolsRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal, for deposits the ASP approves. Everything else is public.',
+    },
+    advice: privacyPoolsAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-pools', 'upgradesAndGovernance', {
         multisigStats,

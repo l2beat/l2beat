@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { getPartyBlockId } from '~/components/parties/partyDetails'
 import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
@@ -26,10 +27,6 @@ import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stat
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { cn } from '~/utils/cn'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS,
-  PRIVACY_COLUMN_SECTION_IDS,
-} from '../../privacySummaryColumns'
 import type { PrivacyFlowsMetric } from '../../project/components/PrivacyFlowsMetricControls'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
@@ -84,9 +81,9 @@ const COLUMNS: {
       'Value deposited since the advisory, for the tokens we index in the protocol.',
   },
   {
-    label: 'Onchain exit',
+    label: 'Keyholders',
     align: 'center',
-    tooltip: `Onchain exit window. ${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}`,
+    tooltip: 'Can protocol authorities move funds or block your last exit?',
   },
 ]
 
@@ -185,7 +182,7 @@ export function Bn254ProtocolsTable({
               </FlowCell>
             </TableCell>
             <TableCell align="center">
-              <ExitWindowCell protocol={protocol} />
+              <KeyholdersCell protocol={protocol} />
             </TableCell>
           </TableRow>
         ))}
@@ -199,27 +196,25 @@ export function Bn254ProtocolsTable({
  * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
  * project page once a third page kind shares it (e2e/nav-perf).
  */
-function ExitWindowCell({ protocol }: { protocol: Bn254Protocol }) {
+function KeyholdersCell({ protocol }: { protocol: Bn254Protocol }) {
   return (
     <Tooltip>
       <TooltipTrigger
         asChild
         disabledOnTouch
-        aria-label={protocol.exitWindow.value}
+        aria-label={protocol.keyholders.value}
       >
-        <TableLink
-          href={`${protocol.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
-        >
+        <TableLink href={`${protocol.href}#${getPartyBlockId('keyholders')}`}>
           <DotWithLabel
             dot={
-              <PrivacySentimentDot sentiment={protocol.exitWindow.sentiment} />
+              <PrivacySentimentDot sentiment={protocol.keyholders.sentiment} />
             }
-            label={protocol.exitWindow.value}
+            label={protocol.keyholders.value}
           />
         </TableLink>
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
-        {protocol.exitWindow.description}
+        {protocol.keyholders.description}
       </TooltipContent>
     </Tooltip>
   )

@@ -4,7 +4,7 @@ The user trusts Cloaked, which holds a key that sees all their addresses, runs t
 
 ### Keys
 
-The app creates the user's keys in their browser, from a passkey, a wallet signature and a four-digit PIN, or an email login through Web3Auth. The passkey must support the PRF extension, as Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret do. Cloaked gets a viewing key that shows all the user's addresses, while only the user can spend.
+The app creates the user's keys in their browser, from a passkey, a wallet signature and a four-digit PIN, or an email login through Web3Auth. The passkey must support the PRF extension, as Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret do. Cloaked gets a viewing key that shows all the user's addresses, while only the user can spend. Recovery requires the passkey or its encrypted backup, or the original wallet and PIN. If the service and the app derive different addresses, the recipient may never be able to spend the payment.
 
 ### Flow
 

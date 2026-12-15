@@ -12,11 +12,7 @@ import { getPrivacySummaryGroups } from './privacySummaryGroups'
 function entry(id: string, protects: PrivacyField): PrivacySummaryEntry {
   const fields: Partial<PrivacySummaryEntry> = {
     id,
-    adversaries: {
-      promise: { protects, text: '' },
-      promiseLabel: '',
-      cells: [],
-    },
+    promise: { protects, text: '' },
   }
   return fields as PrivacySummaryEntry
 }
@@ -66,22 +62,17 @@ describe(getPrivacySummaryGroups.name, () => {
     )
   })
 
-  it('has a table, labelled as in the config, for every promise in it', async () => {
+  it('has a table for every promise in it', async () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.adversaries.promise.protects),
+        entry(project.id, project.privacyInfo.promise.protects),
       ),
     )
 
     expect(groups.flatMap((group) => group.entries).length).toEqual(
       projects.length,
     )
-    const fields = projects[0]?.privacyInfo.adversaries.fields ?? []
-    for (const group of groups) {
-      const field = fields.find((field) => field.id === group.field)
-      expect(field?.promiseLabel).toEqual(group.label)
-    }
   })
 
   // The header names one kind of anonymity set per table, so a project
@@ -90,7 +81,7 @@ describe(getPrivacySummaryGroups.name, () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.adversaries.promise.protects),
+        entry(project.id, project.privacyInfo.promise.protects),
       ),
     )
 

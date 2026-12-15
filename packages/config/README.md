@@ -39,7 +39,7 @@ There is a handy script for it: `pnpm tokens:verify`
 
 ### How to review a privacy project?
 
-Follow the [privacy adversaries framework](https://forum.ethbeat.org/t/privacy-adversaries-framework/455). The site publishes it at `/publications/privacy-methodology`.
+Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define each party’s powers and sources in `parties.ts` with [defineParties](src/common/parties.ts). The rosette derives its five ratings from those powers. Keep the privacy promise, reference app, verification details, recovery and user steps in `privacyInfo`.
 
 ### How to list a liquid staking protocol before reviewing it?
 

@@ -1,10 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { CustomLink } from '~/components/link/CustomLink'
 import { CustomLinkIcon } from '~/icons/Outlink'
-import {
-  PRIVACY_CHIP_BASE_CLASS_NAME,
-  PRIVACY_EXPOSURE_CHIP_CLASS_NAME,
-} from '~/pages/privacy/adversaries/privacyAdversaryUi'
+import { PRIVACY_CHIP_BASE_CLASS_NAME } from '~/pages/privacy/privacyChips'
 import {
   type DeliveryPart,
   getCheckedAppSourceLabel,
@@ -28,7 +25,7 @@ const CHIPS = {
   },
   checked: {
     label: REFERENCE_APP.checkedChip,
-    className: PRIVACY_EXPOSURE_CHIP_CLASS_NAME.exposed,
+    className: 'text-[#5D1111] bg-[#FFC9C9] border-[#E06565]',
   },
 } as const
 

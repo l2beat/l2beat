@@ -11,11 +11,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -33,11 +29,10 @@ import { readProjectMarkdown } from '../../utils/readMarkdown'
 import {
   MONOREPO_COMMIT,
   MONOREPO_REPOSITORY,
-  privacyPoolsV2Adversaries,
+  privacyPoolsV2Advice,
+  privacyPoolsV2Parties,
   REFERENCE_APP,
-} from './adversaries'
-import { privacyPoolsV2Parties } from './parties'
-import { privacyPoolsV2RiskSummary } from './riskSummary'
+} from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools-v2')
 
@@ -251,43 +246,22 @@ export const privacyPoolsV2: BaseProject = {
       type: 'onchainEvents',
       sources: [relayerSource(POOL_VAULT, 'privacyPoolsV2Withdrawal')],
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release bundle loads by its hash and rebuilds from public source.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
-    },
+    recovery:
+      "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
+    software:
+      "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: privacyPoolsV2Adversaries,
-    riskSummary: privacyPoolsV2RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits the ASP approves. Deposits and withdrawals are public.',
+    },
+    advice: privacyPoolsV2Advice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'privacy-pools-v2',

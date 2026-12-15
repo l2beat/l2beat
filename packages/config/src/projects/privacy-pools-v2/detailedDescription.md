@@ -20,7 +20,7 @@ Each deposit gets a label, a private ID that only the depositor and the ASP can 
 
 ### Keys
 
-All keys derive from one signature of the user's wallet. Contract wallets and signers that cannot sign the same way twice can use a passkey instead. The derived account key can be exported from the app. Sharing the viewing private key reveals every incoming note, a receipt reveals one payment. The revocable key can be rotated, and the old one stays valid for {{rootLiveness}}.
+All keys derive from one signature of the user's wallet. Contract wallets and signers that cannot sign the same way twice can use a passkey instead. The derived account key can be exported from the app. Sharing the viewing private key reveals every incoming note, a receipt reveals one payment. The revocable key can be rotated, and the old one stays valid for {{rootLiveness}}. Losing both the signing wallet and the exported account key leaves the notes unspendable.
 
 ### App
 
@@ -28,7 +28,7 @@ The rated app is the website's v1.9.0 release bundle, loaded by its CID. It read
 
 ### Swaps and yield
 
-The yield shares keep a fixed share count while their value grows, so the share count encodes the exchange rate on the deposit day. Withdraw-and-swap sends the withdrawn asset through LI.FI to another token or chain, with the route bound into the proof. A reshield swaps into another pool asset and deposits again in the same transaction, as a fresh deposit that needs approval again.
+The yield shares keep a fixed share count while their value grows, so the share count encodes the exchange rate on the deposit day. Withdraw-and-swap sends the withdrawn asset through LI.FI to another token or chain, with the route bound into the proof. A reshield swaps into another pool asset and deposits again in the same transaction, as a fresh deposit that needs approval again. Losses in the underlying Aave reserve also affect the shares.
 
 ### Exits
 
