@@ -37,11 +37,11 @@ export const POST_QUANTUM_CHART_CLASS_NAME =
   'h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]'
 
 export const POST_QUANTUM_ACTIVITY_TITLE =
-  'Daily share of transactions verifying elliptic curves or RSA in the EVM'
+  'Transactions using selected cryptographic precompiles'
 
 /** Under the activity chart, and with its table on the markdown page. */
 export const POST_QUANTUM_ACTIVITY_NOTE =
-  'Counts transactions in which a contract calls an elliptic-curve or RSA precompile. Every transaction is also signed with secp256k1, which this does not count.'
+  'A transaction counts once if a contract calls a selected elliptic-curve or RSA-related precompile and the call succeeds. An invalid signature or a later revert can still count. The share uses all transactions from complete days.'
 
 export const POST_QUANTUM_DESCRIPTION =
   'Smart contracts and permissioned signers relying on cryptography a quantum computer could break, the value their projects secure, and what action migration requires.'

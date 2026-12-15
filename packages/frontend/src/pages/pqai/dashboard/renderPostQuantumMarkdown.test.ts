@@ -2,7 +2,10 @@ import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { PostQuantumTvsChartData } from '~/server/features/post-quantum/getPostQuantumTvsChart'
 import { getPostQuantumTvsStats } from './getPostQuantumTvsStats'
-import { renderPostQuantumMarkdown } from './renderPostQuantumMarkdown'
+import {
+  renderActivity,
+  renderPostQuantumMarkdown,
+} from './renderPostQuantumMarkdown'
 
 const DAY = UnixTime.DAY
 // 15 Dec 2026, 00:00 UTC
@@ -95,5 +98,30 @@ describe(renderPostQuantumMarkdown.name, () => {
       expect(getPostQuantumTvsStats(chart)?.change).toEqual(undefined)
       expect(render(chart)).toInclude('overlap counted once, synced')
     }
+  })
+})
+
+describe(renderActivity.name, () => {
+  it('labels the pooled share and excludes days without data', () => {
+    const result = renderActivity({
+      days: [
+        [NEWEST - 2 * DAY, 10, 5],
+        [NEWEST - DAY, null, null],
+        [NEWEST, 90, 9],
+      ],
+      total: {
+        transactions: 100,
+        curveVerifyingTransactions: 14,
+        completeDays: 2,
+        lastCompleteDay: NEWEST,
+      },
+      daysWithoutData: 1,
+    })
+    expect(result).toInclude(
+      'Transactions using selected cryptographic precompiles',
+    )
+    expect(result).toInclude('Share across 2 complete days')
+    expect(result).toInclude('14.0% (14 of 100 transactions)')
+    expect(result).toInclude('No data for 1 of 3 days')
   })
 })

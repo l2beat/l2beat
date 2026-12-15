@@ -20,7 +20,7 @@ import { InfoIcon } from '~/icons/Info'
 import { BN254_ADVISORY_MILESTONE } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import type { CurveVerifyingTxs } from '~/server/features/post-quantum/getCurveVerifyingTxs'
 import { formatSnapshotTimestamp, formatTimestamp } from '~/utils/dates'
-import { formatShare } from '../formatShare'
+import { formatActivityPeriod, formatShare } from '../formatShare'
 import {
   POST_QUANTUM_ACTIVITY_NOTE,
   POST_QUANTUM_ACTIVITY_TITLE,
@@ -30,7 +30,7 @@ import {
 
 const chartMeta = {
   inEvm: {
-    label: 'Verify curves or RSA in the EVM',
+    label: 'Using selected precompiles',
     color: 'var(--chart-ethereum)',
     indicatorType: { shape: 'line' },
   },
@@ -45,12 +45,7 @@ interface Row {
   transactions: number | null
 }
 
-/**
- * Mainnet activity next to the value secured: the share of each day's
- * transactions in which a contract verified an elliptic curve or RSA. A day
- * without a complete count breaks the line, and the figure averages the
- * complete days only.
- */
+/** Each point is a daily share. The headline pools transactions across complete days. */
 export function PostQuantumActivityChart({
   activity,
 }: {
@@ -88,12 +83,13 @@ export function PostQuantumActivityChart({
   return (
     <div className="flex flex-col gap-3">
       <ChartCardHeader
-        title="Curve-verifying txs"
+        title="Cryptographic precompiles"
         subtitle={
           total
-            ? `${total.completeDays}-day average in EVM`
-            : 'daily share in EVM'
+            ? formatActivityPeriod(total.completeDays)
+            : 'Daily share of transactions'
         }
+        subtitleBelowOnMobile
         accessory={
           <Tooltip>
             <TooltipTrigger aria-label="About this chart">

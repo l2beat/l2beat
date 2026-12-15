@@ -5,7 +5,7 @@ const COUNTING_CODE_URL = `${REPO_URL}/backend/src/modules/post-quantum`
 /**
  * Where the dashboard's figures come from, shown under it and on the markdown
  * page. Keep it in step with `getPostQuantumInfo` in the config package and
- * with `getCurveVerifyingDayQuery` and `countCurveVerifyingBlock` in the
+ * with `getCurveVerifyingDayQuery` and `isCurveVerifyingTransaction` in the
  * backend: every sentence here is a claim about what that code does.
  */
 export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
@@ -31,8 +31,10 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
   {
     title: 'Transactions',
     body: [
-      'Counted per UTC day on Ethereum mainnet, from Dune’s `ethereum.traces`. No day before December 4, 2025 is counted: `P256VERIFY` arrived with Fusaka on December 3, 2025, so every counted day has the same precompiles. A transaction counts once if, inside the EVM rather than as its top-level call, it makes at least one call that did not itself fail to a precompile that verifies elliptic-curve or RSA cryptography: `ecrecover` (`0x01`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`) and `P256VERIFY` (`0x100`), and `modexp` (`0x05`) only when its modulus is a known curve field or group order or is at least 128 bytes long (RSA-1024 and larger). A call that returns nothing, as `ecrecover` and `P256VERIFY` do for an invalid signature, still counts, and so does a call whose transaction reverts later. Verification written in plain EVM code, without a precompile, is not counted, nor is the secp256k1 signature every transaction carries.',
-      'A day is shown only when every one of its blocks is whole on Dune: the block’s header is there, its transactions’ gas adds up to the block’s gas used, each transaction has its top-level trace, and every trace those report is there. Where the indexer is set up to read from an Ethereum node, up to 100 blocks a day that Dune lacks are read from the node instead, and one block a day is counted on both to check that they agree. A day that is still not whole three days after it ended is shown as having no data, never as zero.',
+      'We count Ethereum mainnet transactions by UTC day using Dune’s `ethereum.traces`. The earliest supported day is December 4, 2025, the first full day after Fusaka introduced `P256VERIFY`. The chart shows daily shares. The headline divides the total number of qualifying transactions by all transactions across the same complete days.',
+      'A transaction counts once if a contract makes a call that returns without an error to `ecrecover` (`0x01`), BN254 (`0x06`–`0x08`), KZG point evaluation (`0x0a`), BLS12-381 (`0x0b`–`0x11`), `P256VERIFY` (`0x100`) or a qualifying `modexp` call (`0x05`). Invalid signatures can return an empty result without an error. A later revert also leaves the call in the count. We exclude top-level calls, transaction signatures and cryptography implemented without precompiles.',
+      'For `modexp`, we apply the EVM’s right-padding rule for missing bytes and ignore leading zeros. We count a known curve field modulus or group order. We also count moduli with at least 128 significant bytes as a proxy for RSA. Other arithmetic can use moduli of that size too.',
+      'We check for one header per block, compare transaction gas with header gas and check trace counts and transaction indices. These aggregate checks can miss substitutions within a transaction or errors that cancel out. When node checks are enabled, an Ethereum node supplies up to 100 missing blocks per day. For one block that Dune has, we also compare the transaction count and the hashes of qualifying transactions. If a day still has gaps three days after it ends, we show it as missing and exclude it from the headline.',
       `The [code](${COUNTING_CODE_URL}) is public.`,
     ].join('\n\n'),
   },

@@ -29,7 +29,7 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { formatTimestamp } from '~/utils/dates'
-import { formatPercent, formatShare } from './formatShare'
+import { formatActivityPeriod, formatPercent, formatShare } from './formatShare'
 import {
   getPostQuantumTvsStats,
   type PostQuantumTvsStats,
@@ -202,7 +202,7 @@ export function renderActivity(activity: CurveVerifyingTxs | undefined) {
   return joinBlocks([
     intro,
     bulletList([
-      `Share over the ${total.completeDays} complete days, through ${formatTimestamp(total.lastCompleteDay)}: ${formatShare(total.curveVerifyingTransactions, total.transactions)} (${formatCount(total.curveVerifyingTransactions)} of ${formatCount(total.transactions)} transactions)`,
+      `${formatActivityPeriod(total.completeDays)}, through ${formatTimestamp(total.lastCompleteDay)}: ${formatShare(total.curveVerifyingTransactions, total.transactions)} (${formatCount(total.curveVerifyingTransactions)} of ${formatCount(total.transactions)} transactions)`,
       ...(daysWithoutData > 0
         ? [
             `No data for ${daysWithoutData} of ${days.length} days: missing on Dune, or not read yet. They are left out of the share, not counted as zero.`,
@@ -210,7 +210,7 @@ export function renderActivity(activity: CurveVerifyingTxs | undefined) {
         : []),
     ]),
     table(
-      ['Date', 'Transactions', 'Verifying elliptic curves or RSA in the EVM'],
+      ['Date', 'Transactions', 'Using selected precompiles'],
       days.map(([timestamp, transactions, curveVerifying]) => [
         UnixTime.toYYYYMMDD(UnixTime(timestamp)),
         transactions === null ? 'no data' : formatCount(transactions),

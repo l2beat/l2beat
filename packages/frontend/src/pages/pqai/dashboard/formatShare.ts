@@ -11,3 +11,7 @@ export function formatShare(part: number, total: number) {
   const share = Math.min(99.9, Math.max(0.1, (part / total) * 100))
   return `${share.toFixed(1)}%`
 }
+
+export function formatActivityPeriod(completeDays: number) {
+  return `Share across ${completeDays} complete ${completeDays === 1 ? 'day' : 'days'}`
+}

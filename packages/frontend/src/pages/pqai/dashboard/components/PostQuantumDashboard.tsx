@@ -58,7 +58,7 @@ export function PostQuantumDashboard({
       <ChartTabs
         className="lg:hidden"
         charts={[tvsChart, activityChart]}
-        labels={['Value secured chart', 'Curve-verifying transactions chart']}
+        labels={['Value secured chart', 'Cryptographic precompile use chart']}
       />
       <PrimaryCard className={CARD_CLASS_NAME}>
         <PostQuantumHeadline summary={data.summary} migrated={data.migrated} />
