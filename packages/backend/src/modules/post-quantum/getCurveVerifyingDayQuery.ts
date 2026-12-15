@@ -50,14 +50,15 @@ export const MAX_NODE_BLOCKS = 100
  * beneficiary, which calls nothing. A call that failed is `error is not null`;
  * `success` is also false for a call that worked inside a parent that reverted.
  *
- * They sum only the blocks Dune has whole: its header, all its transactions
+ * They sum only the blocks Dune has whole: its header, once, all its transactions
  * (their gas adds up to the block's, as Dune has lost a block's transactions
  * and kept its header and traces, block 26406452), a root trace per
  * transaction, and every trace those roots say they have. The others are
  * listed, `MAX_NODE_BLOCKS + 1` at most, to be read elsewhere.
  *
  * With them, the same two figures for `checkBlock` alone, null when Dune
- * hasn't got it whole.
+ * hasn't got it whole, and `day_blocks`: the blocks Dune has for the date,
+ * whatever their number, to tell a block range that stops short of the day.
  *
  * The curve calls and the check are separate scans of the traces, so `input`
  * is read only for the precompile calls.
@@ -82,9 +83,10 @@ with day_blocks as (
   select number from unnest(sequence(${input.firstBlock}, ${input.lastBlock})) as s(number)
 ),
 b as (
-  select number, gas_used
+  select number, count(*) as headers, max(gas_used) as gas_used
   from ethereum.blocks
   where date = ${date} and number ${blocks}
+  group by 1
 ),
 t as (
   select block_number, count(*) as txs, sum(gas_used) as gas
@@ -136,7 +138,7 @@ cv as (
 ),
 per_block as (
   select d.number,
-    b.number is not null as header,
+    coalesce(b.headers, 0) = 1 as header,
     coalesce(t.txs, 0) as txs,
     coalesce(cv.curve_txs, 0) as curve_txs,
     coalesce(t.gas, 0) = b.gas_used as gas_ok,
@@ -166,7 +168,12 @@ select
     select array_agg(distinct type)
     from ethereum.transactions
     where block_date = ${date} and block_number ${blocks}
-  ) as tx_types
+  ) as tx_types,
+  (
+    select cast(count(distinct number) as integer)
+    from ethereum.blocks
+    where date = ${date}
+  ) as day_blocks
 from checked
 `
 }

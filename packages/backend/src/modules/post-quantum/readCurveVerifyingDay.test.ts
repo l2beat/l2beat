@@ -32,6 +32,17 @@ describe(readCurveVerifyingDay.name, () => {
     expect(day.figures).toEqual(DUNE_FIGURES)
   })
 
+  it('fails when Dune has more blocks for the day than the range holds', async () => {
+    await expect(
+      readCurveVerifyingDay(
+        mockDune({ day_blocks: 4 }),
+        undefined,
+        Logger.SILENT,
+        INPUT,
+      ),
+    ).toBeRejectedWith('Block range shorter than the day on Dune')
+  })
+
   it('reads the blocks Dune lacks from the node and adds them', async () => {
     const node = mockNode()
 
@@ -175,6 +186,7 @@ const ROW: CurveVerifyingRow = {
   check_block_transactions: 2,
   check_block_curve_verifying_transactions: 1,
   tx_types: ['Legacy', 'AccessList', 'DynamicFee', '3', 'EIP-7702'],
+  day_blocks: 3,
 }
 
 function mockDune(change: Partial<CurveVerifyingRow>) {

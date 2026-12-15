@@ -46,6 +46,7 @@ const CurveVerifyingRow = v.object({
   check_block_transactions: v.union([v.number(), v.null()]),
   check_block_curve_verifying_transactions: v.union([v.number(), v.null()]),
   tx_types: v.union([v.array(v.string()), v.null()]),
+  day_blocks: v.number(),
 })
 export type CurveVerifyingRow = v.infer<typeof CurveVerifyingRow>
 
@@ -86,6 +87,19 @@ export async function readCurveVerifyingDay(
   if (rows.length !== 1 || row === undefined) {
     throw new Error('Curve verifying day malformed', {
       cause: { day: input.day },
+    })
+  }
+  // The range comes from separate RPC lookups, which can see different heads.
+  // A range cut short would pass every check on its own blocks
+  const rangeBlocks = input.lastBlock - input.firstBlock + 1
+  if (row.day_blocks > rangeBlocks) {
+    throw new Error('Block range shorter than the day on Dune', {
+      cause: {
+        day: UnixTime.toYYYYMMDD(input.day),
+        firstBlock: input.firstBlock,
+        lastBlock: input.lastBlock,
+        duneBlocks: row.day_blocks,
+      },
     })
   }
   const fromDune = toCurveVerifyingDay(row)
