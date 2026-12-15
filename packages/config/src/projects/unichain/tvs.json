@@ -219,6 +219,12 @@
             "escrowAddress": "0x08bA0023eD60C7Bd040716dD13C45fA0062df5C5",
             "decimals": 18,
             "sinceTimestamp": 1753380731
+          },
+          {
+            "type": "const",
+            "value": "18914788107848341811613",
+            "decimals": 18,
+            "sinceTimestamp": 1797259451
           }
         ]
       },
