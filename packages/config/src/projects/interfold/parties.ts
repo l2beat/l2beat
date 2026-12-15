@@ -1,7 +1,5 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 export function interfoldParties(v: {
   decryptionThreshold: number
@@ -21,7 +19,7 @@ export function interfoldParties(v: {
       },
       take: {
         sentiment: 'warning',
-        text: 'The served app can ask the wallet to approve or lock FOLD for another spender, which the wallet shows.',
+        text: 'A changed page can encrypt a different vote. Your wallet shows a commitment that conceals the choice.',
       },
     },
     servers: {
@@ -30,18 +28,18 @@ export function interfoldParties(v: {
         text: 'The ballot leaves the browser only as ciphertext with its proof.',
       },
       stop: {
-        sentiment: 'good',
-        text: 'No finding in the powers table.',
+        sentiment: 'warning',
+        text: 'Interfold hosts both the main and fallback endpoints the app uses to read the chain.',
       },
       take: {
         sentiment: 'good',
-        text: 'A ballot carries no value.',
+        text: 'The voter signs the encrypted ballot commitment before the server submits it. The signature moves no funds.',
       },
     },
     keyholders: {
       see: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of a vote's ${v.members} ciphernodes can decrypt every ballot, and the Interfold Safes can shrink future committees at once.`,
+        text: `Any ${v.decryptionThreshold} of ${v.members} ciphernodes can decrypt a round’s ballots. Either Interfold multisig can shrink future committees immediately.`,
       },
       stop: {
         sentiment: 'warning',
@@ -49,18 +47,18 @@ export function interfoldParties(v: {
       },
       take: {
         sentiment: 'bad',
-        text: 'The Interfold Safes can upgrade VotingEscrow, which holds the locked FOLD, or raise the exit fee to its maximum, at once.',
+        text: 'Either Interfold multisig can upgrade VotingEscrow or raise the fee on new exit requests to the full locked amount immediately.',
       },
     },
     codebreaker: {
       see: {
         sentiment: 'warning',
-        text: 'Whoever breaks elliptic curves learns at least what the totals already show.',
+        text: 'An elliptic-curve break leaves the lattice encryption intact. Vote totals still expose some large voters.',
       },
-      take: {
-        sentiment: 'good',
-        text: 'The trusted setup is rated green.',
-      },
+      take: setupPower(
+        TRUSTED_SETUPS.AztecIgnition,
+        'The proofs rely on the public Aztec Ignition ceremony.',
+      ),
     },
   })
 }

@@ -1,7 +1,4 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export function zamaCwParties(v: {
   kmsKeyThreshold: number
@@ -21,14 +18,14 @@ export function zamaCwParties(v: {
         text: 'Zama, or whoever controls app.zama.org, serves closed code at each visit that reads amounts before encryption.',
       },
       take: {
-        sentiment: 'warning',
-        text: 'The served app can ask the wallet to sign a confidential transfer to another address, and no wallet can show its amount.',
+        sentiment: 'bad',
+        text: 'Zama can change the amount before encryption. Your wallet signs an opaque value and cannot check how much leaves your balance.',
       },
     },
     servers: {
       see: {
         sentiment: 'warning',
-        text: "Zama's quote endpoint gets each typed swap amount in cleartext.",
+        text: 'Zama receives each swap amount in cleartext. Ordinary confidential transfers keep their amounts from the quote service.',
       },
       stop: {
         sentiment: 'warning',
@@ -42,26 +39,23 @@ export function zamaCwParties(v: {
     keyholders: {
       see: {
         sentiment: 'bad',
-        text: `Any ${v.kmsKeyThreshold} of ${v.kmsSignerCount} KMS operators can decrypt every balance, and the protocol multisigs can appoint an observer at once.`,
+        text: `Any ${v.kmsKeyThreshold} of ${v.kmsSignerCount} KMS operators can decrypt every amount. Governance can also appoint an observer immediately.`,
       },
       stop: {
         sentiment: 'warning',
-        text: 'The protocol multisigs can block a user on a wrapper at once.',
+        text: 'The token owner can block users. A wrapper can also enforce its underlying token’s blacklist.',
       },
       take: {
         sentiment: 'bad',
-        text: `The protocol multisigs can upgrade every wrapper at once, and ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can release any amount. An issuer's blacklist passes through the wrapper.`,
+        text: `Governance can upgrade wrappers immediately. Any ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can release funds, and without a quorum no unwrap finishes.`,
       },
     },
     codebreaker: {
       see: {
         sentiment: 'bad',
-        text: 'Whoever breaks elliptic curves recovers your wallet key, and the KMS then decrypts your history.',
+        text: 'An elliptic-curve break recovers wallet and governance keys. While the KMS answers, those keys authorize decryption of past amounts.',
       },
-      take: {
-        sentiment: 'good',
-        text: 'No trusted setup.',
-      },
+      take: NO_TRUSTED_SETUP,
     },
   })
 }

@@ -1,8 +1,6 @@
-// Prototype of the rosette proposal. Rated by the draft framework for the
-// Safe{Wallet} web app at web-v1.110.0 (commit 59e5ff41), read in source.
-// The page is hosted and a separate wallet holds the keys.
+// Safe{Wallet} web-v1.110.0 (59e5ff41), with a separate wallet displaying raw fields.
 
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const safeParties = defineParties({
   public: {
@@ -13,18 +11,18 @@ export const safeParties = defineParties({
   },
   app: {
     take: {
-      sentiment: 'warning',
-      text: 'Safe Labs serves the page at each visit and can change it at once. A changed page can ask your wallet to sign another transaction, so read the fields your wallet shows.',
+      sentiment: 'bad',
+      text: 'A changed page can ask owners to sign away control of the Safe. Raw calldata alone hides that effect.',
     },
   },
   servers: {
     stop: {
       sentiment: 'warning',
-      text: "The app loads only through Safe's Client Gateway, which also collects the signatures. Eternal Safe and safe-cli work with a node alone.",
+      text: 'Safe’s Client Gateway loads the account and collects signatures. Owners can use another client if it stops.',
     },
     take: {
-      sentiment: 'warning',
-      text: "Safe's Client Gateway supplies the fields a co-signer signs and their decoded view. A swapped transaction shows only in the raw fields, on screen and in your wallet.",
+      sentiment: 'bad',
+      text: 'The gateway supplies both the proposal and its decoded summary. A substitution needs fresh signatures from enough owners to control the Safe.',
     },
   },
   keyholders: {
@@ -34,13 +32,10 @@ export const safeParties = defineParties({
     },
     take: {
       sentiment: 'good',
-      text: 'The implementations, factories and fallback handlers are immutable and have no owner.',
+      text: 'The standard Safe has no external admin. Owners choose whether to give modules authority over the account.',
     },
   },
   codebreaker: {
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup. A bug in an implementation would reach every account that uses it.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

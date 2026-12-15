@@ -1,61 +1,61 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
+import { defineParties, setupPower } from '../../common/parties'
+import type { TrustedSetup } from '../../types'
 
-import { defineParties } from '../../common/parties'
-
-export const zkapiParties = defineParties({
-  public: {
-    see: {
-      sentiment: 'good',
-      text: 'Authorizations never reach the chain.',
+export function zkapiParties(setup: TrustedSetup) {
+  return defineParties({
+    public: {
+      see: {
+        sentiment: 'good',
+        text: 'Ordinary requests stay offchain. Challenging an escape links one request to its deposit.',
+      },
     },
-  },
-  app: {
-    see: {
-      sentiment: 'bad',
-      text: 'Open Anonymity, or whoever controls its chat site, serves the app at each visit.',
+    app: {
+      see: {
+        sentiment: 'bad',
+        text: 'Open Anonymity can change the hosted chat app at any visit to link your requests to your deposit.',
+      },
+      take: {
+        sentiment: 'bad',
+        text: 'The served code reads the note secret and the funding key from browser storage.',
+      },
     },
-    take: {
-      sentiment: 'bad',
-      text: 'The served code reads the note secret and the funding key from browser storage.',
+    servers: {
+      see: {
+        sentiment: 'bad',
+        text: "The operator ties a request to its deposit, since few active notes cover the default model's tier.",
+      },
+      stop: {
+        sentiment: 'warning',
+        text: 'Open Anonymity can refuse to issue an API key, cutting off access to the models.',
+      },
+      take: {
+        sentiment: 'good',
+        text: 'The app signs only the one vault call each button authorizes.',
+      },
     },
-  },
-  servers: {
-    see: {
-      sentiment: 'bad',
-      text: "The operator ties a request to its deposit, since few active notes cover the default model's tier.",
+    keyholders: {
+      see: {
+        sentiment: 'good',
+        text: 'No contract role reads a note.',
+      },
+      stop: {
+        sentiment: 'warning',
+        text: 'The vault owner can immediately halt new deposits. Escapes already started can still finish.',
+      },
+      take: {
+        sentiment: 'bad',
+        text: 'The owner can block new escapes until deposits expire to its treasury. Withholding a signed balance lets the operator cancel an escape after spending.',
+      },
     },
-    stop: {
-      sentiment: 'good',
-      text: 'No finding in the powers table.',
+    codebreaker: {
+      see: {
+        sentiment: 'good',
+        text: 'Notes and nullifiers are hashes, and nothing encrypted is onchain.',
+      },
+      take: setupPower(
+        setup,
+        'One party generated the keys. Retaining the setup secrets would let it forge withdrawal proofs.',
+      ),
     },
-    take: {
-      sentiment: 'good',
-      text: 'The app signs only the one vault call each button authorizes.',
-    },
-  },
-  keyholders: {
-    see: {
-      sentiment: 'good',
-      text: 'No contract role reads a note.',
-    },
-    stop: {
-      sentiment: 'good',
-      text: 'A pause blocks the exit, so it counts as take.',
-    },
-    take: {
-      sentiment: 'bad',
-      text: 'The owner can pause the vault at once, and expired notes then go to a treasury it sets. The operator can cancel an escape.',
-    },
-  },
-  codebreaker: {
-    see: {
-      sentiment: 'good',
-      text: 'Notes and nullifiers are hashes, and nothing encrypted is onchain.',
-    },
-    take: {
-      sentiment: 'bad',
-      text: 'One party made the trusted setup. Its secrets forge withdrawal proofs.',
-    },
-  },
-})
+  })
+}

@@ -1,10 +1,9 @@
 import { formatSeconds, UnixTime } from '@l2beat/shared-pure'
 import type { PrivacyExitWindow, PrivacySummaryValue } from '../types'
 
-type ExitWindowValue = Pick<
-  PrivacyExitWindow,
-  'value' | 'sentiment' | 'orderHint'
->
+type ExitWindowValue = Pick<PrivacyExitWindow, 'value' | 'orderHint'> & {
+  sentiment: 'good' | 'warning' | 'bad'
+}
 
 /** A delay is green from the first and red under the second. The methodology prints both. */
 export const PRIVACY_EXIT_WINDOW_DAYS = { green: 30, yellow: 7 } as const

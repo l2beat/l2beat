@@ -1,61 +1,61 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
-import { defineParties } from '../../common/parties'
-
-export const privacyPoolsParties = defineParties({
-  public: {
-    see: {
-      sentiment: 'good',
-      text: 'A relayed withdrawal of a common amount hides among all approved deposits of its pool.',
+export function privacyPoolsParties(multisig: string) {
+  return defineParties({
+    public: {
+      see: {
+        sentiment: 'good',
+        text: 'A relayed withdrawal of a common amount hides among all approved deposits of its pool.',
+      },
     },
-  },
-  app: {
-    see: {
-      sentiment: 'bad',
-      text: '0xbow, or whoever controls its Vercel project, serves the site at each visit and can change it.',
+    app: {
+      see: {
+        sentiment: 'bad',
+        text: '0xbow can change the hosted page on any visit to read your deposit secrets.',
+      },
+      take: {
+        sentiment: 'bad',
+        text: 'The served code derives your recovery phrase and can withdraw every note elsewhere.',
+      },
     },
-    take: {
-      sentiment: 'bad',
-      text: 'The served code derives your recovery phrase and can withdraw every note elsewhere.',
+    servers: {
+      see: {
+        sentiment: 'good',
+        text: 'A separate Tor Browser session and a full pool scan keep the withdrawal request from identifying your deposit.',
+      },
+      stop: {
+        sentiment: 'warning',
+        text: 'The app needs either Fast Relay or Cloaked Relay. It cannot submit a withdrawal itself.',
+      },
+      take: {
+        sentiment: 'good',
+        text: 'Relayers cannot change recipient or fee, which the proof binds.',
+      },
     },
-  },
-  servers: {
-    see: {
-      sentiment: 'good',
-      text: 'The site works in Tor Browser and scans every pool whole, so no server learns your deposit.',
+    keyholders: {
+      see: {
+        sentiment: 'warning',
+        text: 'An ASP postman can restrict the approved list to one real deposit, identifying its next withdrawal.',
+      },
+      stop: {
+        sentiment: 'warning',
+        text: 'Removing your deposit from the list blocks a private withdrawal. You can still use ragequit publicly.',
+      },
+      take: {
+        sentiment: 'warning',
+        text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
+      },
     },
-    stop: {
-      sentiment: 'good',
-      text: 'No finding in the powers table.',
+    codebreaker: {
+      see: {
+        sentiment: 'good',
+        text: 'Recovery phrase accounts publish only hash commitments and nullifiers. An elliptic-curve break reveals no link.',
+      },
+      take: setupPower(
+        TRUSTED_SETUPS.PrivacyPools,
+        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+      ),
     },
-    take: {
-      sentiment: 'good',
-      text: 'Relayers cannot change recipient or fee, which the proof binds.',
-    },
-  },
-  keyholders: {
-    see: {
-      sentiment: 'warning',
-      text: 'An ASP postman can post a list holding only a few deposits at once, which points a withdrawal at them.',
-    },
-    stop: {
-      sentiment: 'warning',
-      text: 'A list without your deposit blocks its private withdrawal at once. Ragequit stays, in public.',
-    },
-    take: {
-      sentiment: 'warning',
-      text: 'The Privacy Pools multisig can upgrade the Entrypoint at once, which reaches new deposits and relayed withdrawals.',
-    },
-  },
-  codebreaker: {
-    see: {
-      sentiment: 'good',
-      text: 'Nothing encrypted is onchain, and commitments are hashes.',
-    },
-    take: {
-      sentiment: 'warning',
-      text: 'Whoever holds every secret of the trusted setup can forge proofs. The setup is rated yellow.',
-    },
-  },
-})
+  })
+}

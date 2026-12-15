@@ -264,7 +264,8 @@ export const railgun: BaseProject = {
     ],
   },
   parties: railgunParties({
-    upgradeDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
+    upgradeDelay: executionStartOffset,
+    keySetterAuthorized,
   }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,

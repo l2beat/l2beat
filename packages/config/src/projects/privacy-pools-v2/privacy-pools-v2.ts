@@ -234,7 +234,7 @@ export const privacyPoolsV2: BaseProject = {
       },
     ],
   },
-  parties: privacyPoolsV2Parties,
+  parties: privacyPoolsV2Parties(adminThreshold),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,

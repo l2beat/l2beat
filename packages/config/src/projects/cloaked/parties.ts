@@ -1,23 +1,20 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const cloakedParties = defineParties({
   public: {
     see: {
       sentiment: 'good',
-      text: 'An address hides among all stealth addresses Cloaked has ever spent.',
+      text: 'Cloaked’s relayers identify its users as a group, without naming the account behind each address.',
     },
   },
   app: {
     see: {
       sentiment: 'bad',
-      text: 'Cloaked, or whoever controls its hosted vault, can change the code that derives your keys at any visit.',
+      text: 'Cloaked serves a vault that derives your viewing key on each visit, including inside the extension.',
     },
     take: {
       sentiment: 'bad',
-      text: 'The same served vault can export the keys it derives.',
+      text: 'A changed vault can export your spending keys at unlock.',
     },
   },
   servers: {
@@ -31,7 +28,7 @@ export const cloakedParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: "For a typed ENS name, Cloaked's API picks the address you pay, and the vault checks only the name.",
+      text: 'For a typed name, Cloaked’s API picks the destination and the vault checks only the name.',
     },
   },
   keyholders: {
@@ -45,17 +42,14 @@ export const cloakedParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: "The resolver's sole signer, or the owner of clkd.eth, can answer a name lookup with another address at once. The payer's payment goes there.",
+      text: 'The resolver signer or the owner of clkd.eth can redirect a payment made by name. Sharing a fresh address bypasses both.',
     },
   },
   codebreaker: {
     see: {
       sentiment: 'good',
-      text: 'No announcement is published, so nothing can be replayed from the chain.',
+      text: 'With passkey signup, the chain publishes neither address announcements nor the secret that derives your addresses.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

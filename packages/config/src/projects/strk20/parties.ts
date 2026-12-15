@@ -1,7 +1,4 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const strk20Parties = defineParties({
   public: {
@@ -13,7 +10,7 @@ export const strk20Parties = defineParties({
   app: {
     see: {
       sentiment: 'bad',
-      text: "Chrome installs Bramble's updates by itself, through Starknet Holdings' store account.",
+      text: 'Starknet Holdings can read viewing keys through Bramble updates that Chrome installs automatically.',
     },
     take: {
       sentiment: 'bad',
@@ -23,11 +20,11 @@ export const strk20Parties = defineParties({
   servers: {
     see: {
       sentiment: 'bad',
-      text: "Starknet Holdings' gateway gets the account and viewing key at every unlock, by default.",
+      text: 'Bramble sends your viewing key to the gateway by default. Even with local discovery, a screened deposit gives it to the prover.',
     },
     stop: {
       sentiment: 'warning',
-      text: "Deposits need a prover with screening credentials, today the gateway's.",
+      text: 'Bramble needs a prover with screening credentials for deposits from Starknet addresses.',
     },
     take: {
       sentiment: 'good',
@@ -40,8 +37,8 @@ export const strk20Parties = defineParties({
       text: 'The auditor key decrypts every escrowed viewing key, and the governance multisig can replace it at once.',
     },
     stop: {
-      sentiment: 'good',
-      text: 'The screener key blocks only deposits from a screened address.',
+      sentiment: 'warning',
+      text: 'The screener can refuse a deposit from a Starknet address. The same account can still receive payments and withdraw.',
     },
     take: {
       sentiment: 'bad',
@@ -51,11 +48,8 @@ export const strk20Parties = defineParties({
   codebreaker: {
     see: {
       sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves recovers the auditor key, and with it every viewing key.',
+      text: 'An elliptic-curve break recovers each viewing key directly from the public key stored beside the account, revealing its history.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

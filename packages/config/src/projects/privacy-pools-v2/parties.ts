@@ -1,61 +1,61 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
+import { defineParties, setupPower } from '../../common/parties'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
-import { defineParties } from '../../common/parties'
-
-export const privacyPoolsV2Parties = defineParties({
-  public: {
-    see: {
-      sentiment: 'warning',
-      text: 'Every later payee of a note learns its label and can find the deposit, and the largest pool has under 1,000 depositors.',
+export function privacyPoolsV2Parties(multisig: string) {
+  return defineParties({
+    public: {
+      see: {
+        sentiment: 'warning',
+        text: 'Later payees inherit the note’s label. The first update listing it often points to a single deposit, even among decoys.',
+      },
     },
-  },
-  app: {
-    see: {
-      sentiment: 'good',
-      text: 'Nobody can change the code: the bundle loads by its hash and rebuilds byte for byte from public source.',
+    app: {
+      see: {
+        sentiment: 'good',
+        text: 'Loading the rebuilt release by its IPFS hash prevents 0xbow from silently changing which secrets it reads.',
+      },
+      take: {
+        sentiment: 'good',
+        text: 'The same hash fixes the signing code and proving files.',
+      },
     },
-    take: {
-      sentiment: 'good',
-      text: 'No publisher or host can swap code under the reviewed hash.',
+    servers: {
+      see: {
+        sentiment: 'warning',
+        text: '0xbow can substitute a recipient’s viewing key and read that payment. Reshielding first separates its label from the original deposit.',
+      },
+      stop: {
+        sentiment: 'warning',
+        text: '0xbow runs the only relayer the app offers and can refuse any private spend.',
+      },
+      take: {
+        sentiment: 'warning',
+        text: 'LI.FI can redirect the output of a reshield or cross-chain swap. The app checks only its own deposit.',
+      },
     },
-  },
-  servers: {
-    see: {
-      sentiment: 'warning',
-      text: "0xbow's key feed can return another viewing key for a recipient and read that send, at once. A reshield first keeps the deposit out of the note.",
+    keyholders: {
+      see: {
+        sentiment: 'warning',
+        text: 'The ASP postman can narrow the next spend to one real label, even in a long list.',
+      },
+      stop: {
+        sentiment: 'warning',
+        text: 'The admin Safe can pause spending and the postman can remove a label. Both leave a public ragequit.',
+      },
+      take: {
+        sentiment: 'bad',
+        text: `The ${multisig} Safe can upgrade the vault or block ragequit immediately. Aave can freeze redemption of the yield shares ragequit returns.`,
+      },
     },
-    stop: {
-      sentiment: 'warning',
-      text: "0xbow's relayer, the only one the app offers, can refuse any private spend at once. A public ragequit stays.",
+    codebreaker: {
+      see: {
+        sentiment: 'bad',
+        text: 'An elliptic-curve break recovers viewing keys from the Keystore, revealing registered accounts’ notes and their deposit history.',
+      },
+      take: setupPower(
+        TRUSTED_SETUPS.PrivacyPoolsV2,
+        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+      ),
     },
-    take: {
-      sentiment: 'warning',
-      text: 'LI.FI can redirect the output of a reshield or cross-chain swap you start. Plain withdrawals and sends avoid it.',
-    },
-  },
-  keyholders: {
-    see: {
-      sentiment: 'warning',
-      text: 'The ASP postman can post a list of few labels at once, which points the next spend at them.',
-    },
-    stop: {
-      sentiment: 'warning',
-      text: 'The admin Safe can pause deposits and spends, and the postman can drop any label, both at once. Public ragequit stays.',
-    },
-    take: {
-      sentiment: 'bad',
-      text: 'The admin Safe can upgrade the vault that holds every asset, or cap the tree to block ragequit, with no notice. Aave can pause the reserves behind the yield shares the app deposits into.',
-    },
-  },
-  codebreaker: {
-    see: {
-      sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves decrypts every onchain note from the viewing keys published in the Keystore.',
-    },
-    take: {
-      sentiment: 'warning',
-      text: 'Whoever holds every secret of the trusted setup can forge proofs. The setup is rated yellow.',
-    },
-  },
-})
+  })
+}

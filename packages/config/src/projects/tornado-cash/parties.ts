@@ -1,9 +1,10 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
+import { formatSeconds } from '@l2beat/shared-pure'
+import { defineParties, setupPower } from '../../common/parties'
+import { PRIVACY_EXIT_WINDOW } from '../../common/privacySummaryValues'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
-import { defineParties } from '../../common/parties'
-
-export function tornadoCashParties(v: { upgradeDelay: string }) {
+export function tornadoCashParties(governanceDelay: number) {
+  const notice = formatSeconds(governanceDelay, { fullUnit: true })
   return defineParties({
     public: {
       see: {
@@ -18,7 +19,7 @@ export function tornadoCashParties(v: { upgradeDelay: string }) {
       },
       take: {
         sentiment: 'good',
-        text: `Governance can repoint tornadocash.eth after ${v.upgradeDelay}, not the hash.`,
+        text: `Governance can change tornadocash.eth after ${notice}. The pinned hash keeps your signing code fixed.`,
       },
     },
     servers: {
@@ -28,7 +29,7 @@ export function tornadoCashParties(v: { upgradeDelay: string }) {
       },
       stop: {
         sentiment: 'good',
-        text: 'Any relayer address works, and anyone can call a pool directly.',
+        text: 'You can choose another relayer or run one yourself. The pools accept withdrawals from any address.',
       },
       take: {
         sentiment: 'good',
@@ -38,26 +39,26 @@ export function tornadoCashParties(v: { upgradeDelay: string }) {
     keyholders: {
       see: {
         sentiment: 'good',
-        text: 'The pools are immutable and cannot be made to reveal anything.',
+        text: 'The pools are immutable. No admin can change what withdrawals reveal.',
       },
       stop: {
         sentiment: 'good',
         text: 'The pools cannot be paused.',
       },
       take: {
-        sentiment: 'good',
-        text: `TORN voters can change the router's pool list ${v.upgradeDelay} after a proposal, which reaches only later token deposits.`,
+        sentiment: PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay).sentiment,
+        text: `With approvals capped per deposit, a registry change reaches only later deposits and requires ${notice} of notice.`,
       },
     },
     codebreaker: {
       see: {
         sentiment: 'warning',
-        text: 'Whoever breaks elliptic curves can test whether a given deposit could fund a withdrawal.',
+        text: 'An elliptic-curve break rules out many candidate deposits for each withdrawal, even without an onchain note backup.',
       },
-      take: {
-        sentiment: 'warning',
-        text: 'Whoever holds every secret of the trusted setup can forge proofs. The setup is rated yellow.',
-      },
+      take: setupPower(
+        TRUSTED_SETUPS.TornadoCash,
+        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+      ),
     },
   })
 }

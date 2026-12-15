@@ -1,7 +1,4 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const zcashNearIntentsParties = defineParties({
   public: {
@@ -50,12 +47,9 @@ export const zcashNearIntentsParties = defineParties({
   },
   codebreaker: {
     see: {
-      sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves recovers your viewing key from any payout address.',
+      sentiment: 'warning',
+      text: 'An elliptic-curve break links swaps sharing a viewing key. Vizor’s Enhance swap privacy uses one-time keys whose derivation still awaits review.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })

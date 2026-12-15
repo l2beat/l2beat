@@ -1,7 +1,4 @@
-// Prototype of the rosette proposal. Rated by the draft framework from this
-// project's powers table of 2026-11-30.
-
-import { defineParties } from '../../common/parties'
+import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 export const umbraParties = defineParties({
   public: {
@@ -22,16 +19,16 @@ export const umbraParties = defineParties({
   },
   servers: {
     see: {
-      sentiment: 'bad',
-      text: "ScopeLift's indexer gets your wallet on every scan, and the same session reads and withdraws the matched stealth addresses.",
+      sentiment: 'warning',
+      text: 'The hosted indexer can link scans to withdrawals. Avoiding it takes a local build, your own node and an IP-hiding route.',
     },
     stop: {
       sentiment: 'warning',
-      text: "ScopeLift's relayer can refuse a token withdrawal. The exported key with gas sent to the stealth address links them.",
+      text: 'ScopeLift can refuse token withdrawals. Funding the stealth address for a direct withdrawal publicly links it to the gas payer.',
     },
     take: {
       sentiment: 'warning',
-      text: "The payer's RPC answers the payee's stealth keys, and the payer pays whatever address they give.",
+      text: 'The payer’s RPC can substitute the recipient’s stealth keys and redirect that payment.',
     },
   },
   keyholders: {
@@ -41,7 +38,7 @@ export const umbraParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'The owner can raise the toll on payments at once, which has no cap.',
+      text: 'The owner can raise the toll enough to stop new payments. Existing funds can still leave.',
     },
     take: {
       sentiment: 'good',
@@ -51,11 +48,8 @@ export const umbraParties = defineParties({
   codebreaker: {
     see: {
       sentiment: 'bad',
-      text: 'Whoever breaks elliptic curves matches every past payment to its registered recipient.',
+      text: 'An elliptic-curve break decrypts each announcement and matches past payments to their recipients from public data alone.',
     },
-    take: {
-      sentiment: 'good',
-      text: 'No trusted setup.',
-    },
+    take: NO_TRUSTED_SETUP,
   },
 })
