@@ -101,6 +101,9 @@ function ChainBubble({
 
   const content = (
     <>
+      {/* Cover roads and parked particles under transparent icons. Clipping
+          the animated layer instead makes WebKit repaint the clip each frame. */}
+      <circle cx={x} cy={y} r={4} className="fill-surface-primary" />
       <circle
         cx={x}
         cy={y}
