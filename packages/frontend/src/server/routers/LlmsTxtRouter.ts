@@ -187,7 +187,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
         name: 'PQAI',
         path: '/pqai.md',
         description:
-          'Ethereum’s move off elliptic curves: dashboard of projects and contracts relying on quantum-vulnerable cryptography, Hegotá upgrades, and migration guide.',
+          'Dashboard of contracts relying on quantum-vulnerable cryptography, Hegotá upgrades, and migration guide.',
       },
       {
         name: 'Frame transactions',
@@ -468,7 +468,7 @@ const API_SECTION: LinkListSection = {
     {
       name: 'Migration guide',
       path: `${API_MIGRATION_GUIDE_PATH}.md`,
-      description: `The old ${OLD_PUBLIC_API_PATH} endpoints stop working on ${formatSunsetDate(OLD_PUBLIC_API_SUNSET_AT)}: how to move to the API above.`,
+      description: `The old ${OLD_PUBLIC_API_PATH} endpoints were shut down on ${formatSunsetDate(OLD_PUBLIC_API_SUNSET_AT)}: how to move to the API above.`,
     },
   ],
 }

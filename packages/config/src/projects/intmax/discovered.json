@@ -596,6 +596,7 @@
         "paused": true,
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
       },
+      "fieldMeta": { "owner": { "severity": "HIGH" } },
       "implementationNames": {
         "scr:0x1c88459D014e571c332BF9199aD2D35C93219A2e": "ERC1967Proxy",
         "scr:0xeAc5302f9AA81B38867Ef4Fd37D4e480C0bb8820": "Rollup"
@@ -1689,11 +1690,11 @@
     "intmax/Liquidity": "0xde8c9d16e1b1ecf716deda44f8ebfcc07bf0b913130b73b8b5645e58afcae1cf",
     "intmax/PlonkVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "intmax/PredicatePermitter": "0x3558c47cc4cc15bddb87c33f9c6166935da9199ad3d5a55bd77681d197be6728",
-    "intmax/Rollup": "0x9efdc4c4aebfdd09e6ab16141180d3f9fa8e1bfe833622003535a1d9b98836c6",
+    "intmax/Rollup": "0x86301a7d6ce02225b321f0f19e8be80e066d27f1f5098f4875a9315d84ffe914",
     "intmax/Withdrawal": "0x75b4c1362cc72d9da892fea60e4d80cb34235523f8074a5ba537671b9cd474c7"
   },
   "usedBlockNumbers": { "ethereum": 25796469, "scroll": 34702306 },
-  "permissionsConfigHash": "0x7e731e0a36203f41439c20d9ccd5f4244a1cb290b16204a02ee213a8e8bf3781",
+  "permissionsConfigHash": "0x2c5551b57d0b7137886207bb3b3180b7e36da628bac894bd61a5e5dd550098ac",
   "permissions": {
     "eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E": {
       "directlyReceivedPermissions": [
@@ -1856,17 +1857,17 @@
         {
           "permission": "upgrade",
           "from": "scr:0x1c88459D014e571c332BF9199aD2D35C93219A2e",
-          "role": "admin"
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
           "from": "scr:0x22ac649b3229eC099C32D790e9e46FbA2CE6C9A5",
-          "role": "admin"
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
           "from": "scr:0x86B06D2604D9A6f9760E8f691F86d5B2a7C9c449",
-          "role": "admin"
+          "role": ".owner"
         }
       ]
     }

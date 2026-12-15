@@ -4,6 +4,14 @@ export {
   type KyselyLogEvent,
   type Transaction,
 } from './kysely'
+export {
+  createQueryLogger,
+  getRequestContext,
+  type RequestContext,
+  runInBackground,
+  runWithRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './queryLogging'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
@@ -51,6 +59,7 @@ export type {
 } from './repositories/ChainRepository'
 export type { CropAttestationRecord } from './repositories/CropAttestationRepository'
 export type { CurrentPriceRecord } from './repositories/CurrentPriceRepository'
+export type { CurveVerifyingTxsDailyRecord } from './repositories/CurveVerifyingTxsDailyRepository'
 export type {
   BucketedDataAvailabilityRecord,
   DataAvailabilityRecord,
@@ -177,6 +186,10 @@ export type {
   PrivacyAnonymitySetEventRecord,
   PrivacyAnonymitySetSenderDayRecord,
 } from './repositories/PrivacyAnonymitySetEventRepository'
+export type {
+  PrivacyApprovedListUpdateRecord,
+  PrivacyApprovedListUpdateSummaryRecord,
+} from './repositories/PrivacyApprovedListUpdateRepository'
 export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,

@@ -344,6 +344,32 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
   )
 
   describe(
+    PrivacyFlowEventRepository.prototype.getDepositCountsByTimestamp.name,
+    () => {
+      it('counts the deposits of the project per timestamp, oldest first', async () => {
+        await repository.upsertMany([
+          flowEvent('proj-a', UnixTime(START + 2), 102, 'deposit', 1, 100n),
+          flowEvent('proj-a', START, 100, 'deposit', 1, 100n),
+          flowEvent('proj-a', START, 100, 'deposit', 2, 100n, 0, undefined, 1),
+          flowEvent('proj-a', UnixTime(START + 1), 101, 'withdrawal', 1, 100n),
+          flowEvent('proj-b', UnixTime(START + 1), 103, 'deposit', 1, 100n),
+        ])
+
+        expect(await repository.getDepositCountsByTimestamp('proj-a')).toEqual([
+          { timestamp: START, count: 3 },
+          { timestamp: UnixTime(START + 2), count: 1 },
+        ])
+      })
+
+      it('returns nothing without deposits', async () => {
+        expect(await repository.getDepositCountsByTimestamp('proj-a')).toEqual(
+          [],
+        )
+      })
+    },
+  )
+
+  describe(
     PrivacyFlowEventRepository.prototype.getLatestTimestampByProjectIds.name,
     () => {
       it('returns latest timestamp', async () => {

@@ -1,5 +1,7 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { StructureEntry } from '../output/types'
-import { get$Admins } from '../utils/extractors'
+import { get$Admins, get$Factories } from '../utils/extractors'
+import { CANONICAL_ERC1967_FACTORY } from './auto/Erc1967FactoryProxy'
 
 const NON_PROXY_TYPES = new Set([
   'immutable',
@@ -13,9 +15,10 @@ const NON_PROXY_TYPES = new Set([
  * Proxy detectors whose `$admin` is read directly from a dedicated proxy-admin
  * storage or governance slot rather than an `owner()` heuristic fallback.
  *
- * `Beacon proxy`, `Railgun proxy`, `ZkLink proxy`, and `new Arbitrum proxy`
- * are excluded because their detectors can fall back to `owner()` / `getOwner()`
- * or drop EIP-1967 admin-slot provenance.
+ * `Beacon proxy`, `ZkLink proxy`, and `new Arbitrum proxy` are excluded
+ * because their detectors can fall back to `owner()` / `getOwner()` without
+ * admin-slot provenance. `EIP1967 proxy` and `Railgun proxy` emit
+ * `$adminProvenance` and are verified only when `$adminProvenance === 'slot'`.
  */
 const VERIFIED_ADMIN_SLOT_PROXIES = new Set([
   'resolved delegate proxy',
@@ -60,9 +63,24 @@ export function getProxyAdminUpgradeAuthority(
 
   const admins = get$Admins(entry.values)
 
-  if (entry.proxyType === 'EIP1967 proxy') {
+  if (
+    entry.proxyType === 'EIP1967 proxy' ||
+    entry.proxyType === 'Railgun proxy'
+  ) {
     const provenance = entry.values?.['$adminProvenance']
     if (provenance === 'slot' && admins.length > 0) {
+      return { kind: 'verified', admins }
+    }
+    return { kind: 'unverified' }
+  }
+
+  if (entry.proxyType === 'ERC1967Factory proxy') {
+    const factories = get$Factories(entry.values)
+    const isCanonicalFactory =
+      factories.length === 1 &&
+      factories[0] !== undefined &&
+      ChainSpecificAddress.address(factories[0]) === CANONICAL_ERC1967_FACTORY
+    if (isCanonicalFactory && admins.length > 0) {
       return { kind: 'verified', admins }
     }
     return { kind: 'unverified' }

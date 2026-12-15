@@ -3,20 +3,28 @@ import {
   type EntryParameters,
   isAlias,
   isBurnAddress,
+  type PrecompileCall,
 } from '@l2beat/discovery'
-import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
+import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
+import { isDeepStrictEqual } from 'util'
+import {
+  POST_QUANTUM_PRIMITIVES,
+  type PostQuantumPrimitive,
+} from '../global/postQuantumPrimitives'
 import type {
   PostQuantumMechanismRef,
-  PostQuantumPrimitive,
   ProjectPostQuantum,
   ProjectPostQuantumContract,
 } from '../types'
 import type { PostQuantumPatch } from './PostQuantumPatch'
 
-/** modexp is deliberately missing: on its own it is field arithmetic, used by
- *  hash-based verifiers as much as by RSA. */
-const PRECOMPILE_PRIMITIVES: Record<string, PostQuantumPrimitive> = {
+const PRECOMPILE_PRIMITIVES: Record<
+  PrecompileCall['precompile'],
+  PostQuantumPrimitive | undefined
+> = {
   ecrecover: 'ECDSA',
+  // On its own modexp is field arithmetic, used by hash-based verifiers as much as by RSA.
+  modexp: undefined,
   bn254Add: 'BN254',
   bn254Mul: 'BN254',
   bn254Pairing: 'BN254',
@@ -31,145 +39,121 @@ const PRECOMPILE_PRIMITIVES: Record<string, PostQuantumPrimitive> = {
   p256Verify: 'P-256',
 }
 
-const PRIMITIVE_ORDER: PostQuantumPrimitive[] = [
-  'BN254',
-  'BLS12-381',
-  'KZG',
-  'P-256',
-  'P-384',
-  'STARK curve',
-  'Ed25519',
-  'ECDSA',
-]
-
-const SAFE_PROXY_TYPE = 'gnosis safe'
+/** The `kind` part of a listed contract. Spelled per variant, because `Omit`
+ *  on the union would keep only the fields all variants share. */
+type Classification = ProjectPostQuantumContract extends infer C
+  ? C extends unknown
+    ? Omit<C, 'address' | 'name' | 'primitives'>
+    : never
+  : never
 
 /**
- * Lists the contracts and final permissioned actors of a project whose
- * security relies on cryptography that is not post-quantum secure.
+ * Lists the contracts and permissioned EOAs of a project whose security relies
+ * on cryptography that is not post-quantum secure, with who has to act to move
+ * each of them off it.
  *
- * Non-actor contracts are classified from `@l2beat/discovery`'s 3-valued
- * mutability analysis (`ContractMutabilityOutput`), producing four honest
- * action buckets (`userMigration`, `protocolUpgrade`, `signerMigration`,
- * `unknown`) with verifiable provenance.
+ * The base list is every contract that calls an elliptic-curve or pairing
+ * precompile, plus every Safe and EOA that holds a permission itself: a Safe
+ * acts on its owners' ECDSA signatures, and an EOA's key is an ECDSA key. The
+ * patch removes the ones a reviewer found not to matter and adds the ones the
+ * bytecode scan cannot see.
+ *
+ * @param entries every entry of the project, with permissions attached
+ * @param mutability discovery's verdict for every contract of the project's
+ *   cluster, from `computeProjectMutability`
  */
 export function getPostQuantumInfo(
   entries: EntryParameters[],
   patch: PostQuantumPatch,
-  mutabilityByAddress?: Map<ChainSpecificAddress, ContractMutabilityOutput>,
+  mutability: ReadonlyMap<ChainSpecificAddress, ContractMutabilityOutput>,
 ): ProjectPostQuantum {
-  const contracts = new Map<string, EntryParameters>()
-  const eoas = new Map<string, EntryParameters>()
-  const nameByLower = new Map<string, string>()
-
+  const contracts = new Map<ChainSpecificAddress, EntryParameters>()
+  const eoas = new Map<ChainSpecificAddress, EntryParameters>()
+  const names = new Map<ChainSpecificAddress, string>()
   for (const entry of entries) {
-    const key = entry.address.toLowerCase()
-    if (!nameByLower.has(key)) {
-      nameByLower.set(key, entry.name ?? shortAddress(entry.address))
+    const byType =
+      entry.type === 'Contract'
+        ? contracts
+        : entry.type === 'EOA'
+          ? eoas
+          : undefined
+    if (byType !== undefined && !byType.has(entry.address)) {
+      byType.set(entry.address, entry)
     }
-    if (entry.type === 'Contract') {
-      if (!contracts.has(key)) contracts.set(key, entry)
-    } else if (entry.type === 'EOA') {
-      if (!eoas.has(key)) eoas.set(key, entry)
+    if (!names.has(entry.address)) {
+      names.set(entry.address, entry.name ?? shortAddress(entry.address))
     }
   }
+  const nameOf = (address: ChainSpecificAddress) =>
+    names.get(address) ?? shortAddress(address)
 
-  const excluded = new Set<string>()
+  const known = (address: ChainSpecificAddress) =>
+    contracts.has(address) || eoas.has(address)
   for (const address of patch.exclude) {
-    assertKnown(contracts, eoas, address, 'exclude')
-    excluded.add(address.toLowerCase())
+    assertKnown(known, address, 'exclude')
   }
-  const included = new Map<string, PostQuantumPrimitive[]>()
+  const included = new Map<ChainSpecificAddress, PostQuantumPrimitive[]>()
   for (const { address, primitives } of patch.include) {
-    assertKnown(contracts, eoas, address, 'include')
-    if (primitives.length === 0) {
-      throw new Error(`pq.json: include of ${address} names no primitive`)
-    }
-    if (excluded.has(address.toLowerCase())) {
-      throw new Error(`pq.json: ${address} is both included and excluded`)
-    }
-    included.set(address.toLowerCase(), primitives)
+    assertKnown(known, address, 'include')
+    included.set(address, primitives)
   }
-
-  const mutabilityByLower = new Map<string, ContractMutabilityOutput>()
-  if (mutabilityByAddress !== undefined) {
-    for (const [addr, mut] of mutabilityByAddress) {
-      mutabilityByLower.set(addr.toLowerCase(), mut)
-    }
-  }
-
-  const resolveName = (addr: ChainSpecificAddress): string =>
-    nameByLower.get(addr.toLowerCase()) ?? shortAddress(addr)
-
-  const hasIncompletePrecompileScan = entries.some(
-    (entry) =>
-      entry.type === 'Contract' &&
-      entry.values?.['$precompilesIncomplete'] === true,
-  )
 
   const result: ProjectPostQuantumContract[] = []
+  for (const [address, entry] of contracts) {
+    if (patch.exclude.includes(address)) continue
+    const name = entry.name ?? ChainSpecificAddress.address(address)
 
-  // 1. Contracts (non-actor contracts + permissioned Safes and custom multisigs)
-  for (const [key, entry] of contracts) {
-    if (excluded.has(key)) continue
-    const scanned = getScannedPrimitives(entry)
-    const primitives = sortPrimitives([
-      ...scanned,
-      ...(included.get(key) ?? []),
-    ])
-    if (primitives.length === 0) continue
-
-    const isSafe = entry.proxyType === SAFE_PROXY_TYPE
-    // A Safe matters to a project only through what it is allowed to do.
-    if (isSafe && !holdsPermission(entry)) continue
-
-    const name = entry.name ?? ChainSpecificAddress.address(entry.address)
-
-    if (isSafe) {
+    if (entry.proxyType === 'gnosis safe') {
+      // A Safe matters to a project only through what it is allowed to do.
+      if (!holdsPermission(entry)) continue
       result.push({
-        address: entry.address,
+        address,
         name,
-        primitives,
+        // A Safe acts on its owners' ECDSA signatures. That holds on every
+        // chain, so it does not wait for a bytecode scan to find the call.
+        primitives: sortPrimitives([
+          'ECDSA',
+          ...getScannedPrimitives(entry),
+          ...(included.get(address) ?? []),
+        ]),
         kind: 'signerMigration',
         actorType: 'safe',
       })
       continue
     }
 
-    const mutability = mutabilityByLower.get(key)
-    result.push(
-      classifyNonActorContract(
-        entry,
-        name,
-        primitives,
-        mutability,
-        resolveName,
-      ),
-    )
-  }
+    const primitives = sortPrimitives([
+      ...getScannedPrimitives(entry),
+      ...(included.get(address) ?? []),
+    ])
+    if (primitives.length === 0) continue
 
-  const allAddresses = new Set(entries.map((e) => e.address.toLowerCase()))
-
-  // 2. Direct permissioned EOAs (final permissioned actors not behind a Safe),
-  //    excluding burn/zero addresses and L1->L2 contract aliases.
-  for (const [key, entry] of eoas) {
-    if (excluded.has(key)) continue
-    const extraIncluded = included.get(key)
-    if (
-      extraIncluded === undefined &&
-      (isBurnAddress(entry.address) || isAlias(entry.address, allAddresses))
-    ) {
-      continue
-    }
-    const hasDirectPerm = hasDirectNonMemberPermission(entry)
-    if (!hasDirectPerm && extraIncluded === undefined) continue
-
-    const primitives = sortPrimitives(['ECDSA', ...(extraIncluded ?? [])])
-    const name = entry.name ?? ChainSpecificAddress.address(entry.address)
+    // The analysis covers every contract of the cluster the entries come from.
+    const verdict = mutability.get(address)
+    assert(verdict !== undefined, `${address} has no mutability verdict`)
     result.push({
-      address: entry.address,
+      address,
       name,
       primitives,
+      ...classify(address, name, verdict, nameOf),
+    })
+  }
+
+  const addresses = new Set<string>(entries.map((e) => e.address))
+  for (const [address, entry] of eoas) {
+    if (patch.exclude.includes(address)) continue
+    const extra = included.get(address)
+    if (extra === undefined) {
+      // Nobody holds the key of a burn address, nor of the L2 alias of an L1
+      // contract.
+      if (isBurnAddress(address) || isAlias(address, addresses)) continue
+      // A Safe member is migrated with its Safe, which is listed on its own.
+      if (!holdsNonMemberPermission(entry)) continue
+    }
+    result.push({
+      address,
+      name: entry.name ?? ChainSpecificAddress.address(address),
+      primitives: sortPrimitives(['ECDSA', ...(extra ?? [])]),
       kind: 'signerMigration',
       actorType: 'eoa',
     })
@@ -177,148 +161,130 @@ export function getPostQuantumInfo(
 
   return {
     contracts: result,
-    ...(hasIncompletePrecompileScan
+    ...(entries.some(
+      (e) =>
+        e.type === 'Contract' && e.values?.['$precompilesIncomplete'] === true,
+    )
       ? { hasIncompletePrecompileScan: true }
       : {}),
-    ...(patch.since !== undefined
-      ? { sinceTimestamp: UnixTime(patch.since) }
-      : {}),
-    ...(patch.migratedAt !== undefined
-      ? { migratedAt: UnixTime(patch.migratedAt) }
-      : {}),
+    ...(patch.since !== undefined ? { sinceTimestamp: patch.since } : {}),
+    ...(patch.migratedAt !== undefined ? { migratedAt: patch.migratedAt } : {}),
   }
 }
 
-function classifyNonActorContract(
-  entry: EntryParameters,
-  name: string,
-  primitives: PostQuantumPrimitive[],
-  mutability: ContractMutabilityOutput | undefined,
-  resolveName: (addr: ChainSpecificAddress) => string,
-): ProjectPostQuantumContract {
-  if (mutability === undefined) {
-    return {
-      address: entry.address,
-      name,
-      primitives,
-      kind: 'unknown',
-      mutability: 'unknown',
-      unknownReasons: ['mutability not loaded'],
-    }
-  }
-
-  if (mutability.verdict === 'upgradeable') {
-    const actors = dedupeStrings((mutability.actors ?? []).map(resolveName))
-    if (actors.length === 0) {
-      return {
-        address: entry.address,
-        name,
-        primitives,
-        kind: 'unknown',
-        mutability: 'unknown',
-        unknownReasons: ['no active onchain upgrade path'],
-      }
-    }
-    return {
-      address: entry.address,
-      name,
-      primitives,
-      kind: 'protocolUpgrade',
-      mutability: 'upgradeable',
-      replacedVia: [
-        {
-          parentAddress: entry.address,
-          parentName: name,
-          actors,
-        },
-      ],
-    }
-  }
-
-  if (mutability.verdict === 'replaceable') {
-    const byKey = new Map<
-      string,
-      {
-        parentAddress: ChainSpecificAddress
-        parentName: string
-        field?: string
-        actors: Set<string>
-      }
-    >()
-    for (const step of mutability.replacedVia ?? []) {
-      const field = step.operation !== 'upgrade' ? step.field : undefined
-      const key = `${step.via.toLowerCase()}::${field ?? 'upgrade'}`
-      let group = byKey.get(key)
-      if (!group) {
-        group = {
-          parentAddress: step.via,
-          parentName: resolveName(step.via),
-          ...(field !== undefined ? { field } : {}),
-          actors: new Set(),
-        }
-        byKey.set(key, group)
-      }
-      for (const actor of step.actors ?? []) {
-        group.actors.add(resolveName(actor))
-      }
-    }
-    const replacedVia: PostQuantumMechanismRef[] = [...byKey.values()].map(
-      (g) => ({
-        parentAddress: g.parentAddress,
-        parentName: g.parentName,
-        ...(g.field !== undefined ? { field: g.field } : {}),
-        actors: [...g.actors],
-      }),
+/**
+ * The corrections of a patch that change nothing: an exclude of an address
+ * that is not listed without it, and an include that adds nothing to what is
+ * listed without it. A Safe that holds a permission is listed with ECDSA on
+ * its own, and one that holds none is not listed even when included.
+ *
+ * The patch only corrects the derived list, so a correction that corrects
+ * nothing is a leftover: it reads as a finding of the review that is not one.
+ */
+export function getIneffectiveCorrections(
+  entries: EntryParameters[],
+  patch: PostQuantumPatch,
+  mutability: ReadonlyMap<ChainSpecificAddress, ContractMutabilityOutput>,
+): { list: 'exclude' | 'include'; address: ChainSpecificAddress }[] {
+  const listed = getPostQuantumInfo(entries, patch, mutability)
+  const changesNothing = (without: Partial<PostQuantumPatch>) =>
+    isDeepStrictEqual(
+      getPostQuantumInfo(entries, { ...patch, ...without }, mutability),
+      listed,
     )
-    if (
-      replacedVia.length === 0 ||
-      !replacedVia.every((step) => step.actors.length > 0)
-    ) {
-      return {
-        address: entry.address,
-        name,
-        primitives,
-        kind: 'unknown',
-        mutability: 'unknown',
-        unknownReasons: ['no active onchain upgrade path'],
-      }
-    }
-    return {
-      address: entry.address,
-      name,
-      primitives,
-      kind: 'protocolUpgrade',
-      mutability: 'replaceable',
-      replacedVia,
-    }
-  }
+  return [
+    ...patch.exclude
+      .filter((address) =>
+        changesNothing({ exclude: patch.exclude.filter((a) => a !== address) }),
+      )
+      .map((address) => ({ list: 'exclude' as const, address })),
+    ...patch.include
+      .filter((included) =>
+        changesNothing({
+          include: patch.include.filter((i) => i !== included),
+        }),
+      )
+      .map(({ address }) => ({ list: 'include' as const, address })),
+  ]
+}
 
-  if (mutability.verdict === 'immutable') {
-    return {
-      address: entry.address,
-      name,
-      primitives,
-      kind: 'userMigration',
-      mutability: 'immutable',
-      blockedBy: (mutability.blockedBy ?? []).map(resolveName),
-    }
-  }
-
-  return {
-    address: entry.address,
-    name,
-    primitives,
+/** A contract counts as upgradeable or replaceable only when discovery can
+ *  name an actor who can take each step; anything less stays `unknown`. */
+function classify(
+  address: ChainSpecificAddress,
+  name: string,
+  verdict: ContractMutabilityOutput,
+  nameOf: (address: ChainSpecificAddress) => string,
+): Classification {
+  const noUpgradePath: Classification = {
     kind: 'unknown',
     mutability: 'unknown',
-    unknownReasons: mutability.reasons ?? [],
+    unknownReasons: ['no active onchain upgrade path'],
   }
+  switch (verdict.verdict) {
+    case 'upgradeable': {
+      const actors = unique((verdict.actors ?? []).map(nameOf))
+      if (actors.length === 0) return noUpgradePath
+      return {
+        kind: 'protocolUpgrade',
+        mutability: 'upgradeable',
+        replacedVia: [{ parentAddress: address, parentName: name, actors }],
+      }
+    }
+    case 'replaceable': {
+      const replacedVia = getReplacementPaths(verdict, nameOf)
+      if (
+        replacedVia.length === 0 ||
+        replacedVia.some((path) => path.actors.length === 0)
+      ) {
+        return noUpgradePath
+      }
+      return { kind: 'protocolUpgrade', mutability: 'replaceable', replacedVia }
+    }
+    case 'immutable':
+      return {
+        kind: 'userMigration',
+        mutability: 'immutable',
+        blockedBy: (verdict.blockedBy ?? []).map(nameOf),
+      }
+    case 'unknown':
+      return {
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: verdict.reasons ?? [],
+      }
+  }
+}
+
+/** Discovery lists one step per field it replaces the contract through. An
+ *  upgrade of the parent is the same step whichever of its fields points at
+ *  the contract, so those merge into one. */
+function getReplacementPaths(
+  verdict: ContractMutabilityOutput,
+  nameOf: (address: ChainSpecificAddress) => string,
+): PostQuantumMechanismRef[] {
+  const paths = new Map<string, PostQuantumMechanismRef>()
+  for (const step of verdict.replacedVia ?? []) {
+    const field = step.operation === 'upgrade' ? undefined : step.field
+    const key = field === undefined ? step.via : `${step.via}.${field}`
+    const path = paths.get(key) ?? {
+      parentAddress: step.via,
+      parentName: nameOf(step.via),
+      ...(field !== undefined ? { field } : {}),
+      actors: [],
+    }
+    path.actors = unique([...path.actors, ...(step.actors ?? []).map(nameOf)])
+    paths.set(key, path)
+  }
+  return [...paths.values()]
 }
 
 function getScannedPrimitives(entry: EntryParameters): PostQuantumPrimitive[] {
   const precompiles = entry.values?.['$precompiles']
   if (!Array.isArray(precompiles)) return []
   return precompiles.flatMap((precompile) => {
-    const primitive = PRECOMPILE_PRIMITIVES[String(precompile)]
+    const primitive =
+      PRECOMPILE_PRIMITIVES[String(precompile) as PrecompileCall['precompile']]
     return primitive === undefined ? [] : [primitive]
   })
 }
@@ -326,7 +292,7 @@ function getScannedPrimitives(entry: EntryParameters): PostQuantumPrimitive[] {
 function sortPrimitives(
   primitives: PostQuantumPrimitive[],
 ): PostQuantumPrimitive[] {
-  return PRIMITIVE_ORDER.filter((p) => primitives.includes(p))
+  return POST_QUANTUM_PRIMITIVES.filter((p) => primitives.includes(p))
 }
 
 function holdsPermission(entry: EntryParameters): boolean {
@@ -336,18 +302,15 @@ function holdsPermission(entry: EntryParameters): boolean {
   )
 }
 
-function hasDirectNonMemberPermission(entry: EntryParameters): boolean {
-  const direct = [
+/** Permissions the EOA holds itself, not ones it reaches through a Safe it is
+ *  a member of. */
+function holdsNonMemberPermission(entry: EntryParameters): boolean {
+  return [
     ...(entry.receivedPermissions ?? []).filter(
       (p) => (p.via ?? []).length === 0,
     ),
     ...(entry.directlyReceivedPermissions ?? []),
-  ]
-  return direct.some((p) => p.role !== 'member')
-}
-
-function dedupeStrings(values: string[]): string[] {
-  return [...new Set(values)]
+  ].some((p) => p.role !== 'member')
 }
 
 function shortAddress(address: ChainSpecificAddress): string {
@@ -356,13 +319,11 @@ function shortAddress(address: ChainSpecificAddress): string {
 }
 
 function assertKnown(
-  contracts: Map<string, EntryParameters>,
-  eoas: Map<string, EntryParameters>,
-  address: string,
-  list: string,
+  known: (address: ChainSpecificAddress) => boolean,
+  address: ChainSpecificAddress,
+  list: 'exclude' | 'include',
 ): void {
-  const key = address.toLowerCase()
-  if (!contracts.has(key) && !eoas.has(key)) {
+  if (!known(address)) {
     throw new Error(
       `pq.json: ${list} names ${address}, which is not a contract or EOA in discovery`,
     )

@@ -106,6 +106,17 @@ export class DerivedTxStore {
     return markedEvents
   }
 
+  resetHistoryCheck(chain: string, pluginNames: string[]) {
+    const pluginSet = new Set(pluginNames)
+    for (const entries of this.entriesByChain.get(chain)?.values() ?? []) {
+      for (const entry of entries) {
+        if (pluginSet.has(entry.creatorEvent.plugin)) {
+          entry.checkedInHistory = false
+        }
+      }
+    }
+  }
+
   getCreatorEvents(chain: string, txHash: string, plugin: string) {
     const creatorEvents = this.get(chain, txHash)
       .filter((entry) => entry.creatorEvent.plugin === plugin)

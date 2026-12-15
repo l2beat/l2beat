@@ -6566,7 +6566,7 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
-  "permissionsConfigHash": "0xced6622e43b21505ec5d5f8f2223e4f925137a2681cc22063ca1787afcefcd6a",
+  "permissionsConfigHash": "0x9a0239c74f2eb4024b058b9603647d848216caf8ac5aa6f9229259f69ae766d8",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
@@ -6580,11 +6580,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6594,11 +6590,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6607,11 +6599,7 @@
           "description": "add/remove members from the Security Council and change its minimum size.",
           "role": ".dao",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6621,11 +6609,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6634,11 +6618,7 @@
           "description": "manage critical settings (e.g. threshold and multisig settings) for the emergency proposal governance path.",
           "role": ".dao",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6648,11 +6628,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6662,11 +6638,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6676,11 +6648,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6690,11 +6658,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6704,11 +6668,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6717,11 +6677,7 @@
           "description": "manage critical settings (e.g. thresholds, delays and proposal acceptance criteria) for all governance proposals.",
           "role": ".dao",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6731,11 +6687,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6744,11 +6696,7 @@
           "description": "define all permissions of the central DAO smart contract",
           "role": ".daoPermissions",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6758,11 +6706,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6772,11 +6716,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6786,11 +6726,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6800,11 +6736,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6813,11 +6745,7 @@
           "description": "manage critical settings (e.g. threshold and multisig settings) for the standard proposal governance path.",
           "role": ".dao",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6827,11 +6755,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6841,11 +6765,7 @@
           "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6856,11 +6776,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6871,11 +6787,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6886,11 +6798,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6901,11 +6809,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6916,11 +6820,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6931,11 +6831,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6944,24 +6840,17 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
           "permission": "upgrade",
           "from": "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261",
-          "role": "admin",
+          "description": "upgrade the AutomataDcapV3Attestation UUPS implementation.",
+          "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6970,24 +6859,17 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
           "permission": "upgrade",
           "from": "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f",
-          "role": "admin",
+          "description": "upgrade the MainnetInbox UUPS implementation.",
+          "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -6995,24 +6877,17 @@
           "from": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
           "role": "admin",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
           "permission": "upgrade",
           "from": "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3",
-          "role": "admin",
+          "description": "upgrade the AutomataDcapV3Attestation UUPS implementation.",
+          "role": ".owner",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7021,11 +6896,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7034,11 +6905,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7046,11 +6913,7 @@
           "from": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
           "role": ".daoPermissions",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7059,11 +6922,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7072,11 +6931,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7085,11 +6940,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7098,11 +6949,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7110,11 +6957,7 @@
           "from": "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3",
           "role": "admin",
           "via": [
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7123,11 +6966,7 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7137,11 +6976,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7151,11 +6986,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7165,11 +6996,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7179,11 +7006,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7193,11 +7016,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7207,11 +7026,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7221,11 +7036,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         },
         {
@@ -7235,11 +7046,7 @@
           "via": [
             { "address": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C" },
             { "address": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a" },
-            {
-              "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-              "delay": 604800,
-              "condition": "(emergency proposals bypass the delay)"
-            }
+            { "address": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261" }
           ]
         }
       ],
@@ -7247,9 +7054,7 @@
         {
           "permission": "act",
           "from": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
-          "delay": 604800,
-          "role": ".currentSignerListPermissions",
-          "condition": "(emergency proposals bypass the delay)"
+          "role": ".currentSignerListPermissions"
         }
       ]
     },
@@ -7387,7 +7192,8 @@
         {
           "permission": "upgrade",
           "from": "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261",
-          "role": "admin"
+          "description": "upgrade the AutomataDcapV3Attestation UUPS implementation.",
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
@@ -7397,12 +7203,14 @@
         {
           "permission": "upgrade",
           "from": "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f",
-          "role": "admin"
+          "description": "upgrade the MainnetInbox UUPS implementation.",
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
           "from": "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3",
-          "role": "admin"
+          "description": "upgrade the AutomataDcapV3Attestation UUPS implementation.",
+          "role": ".owner"
         },
         {
           "permission": "upgrade",

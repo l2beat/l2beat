@@ -1,6 +1,7 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { StructureEntry } from '../output/types'
+import { CANONICAL_ERC1967_FACTORY } from './auto/Erc1967FactoryProxy'
 import {
   getProxyAdminUpgradeAuthority,
   isDetectedProxyType,
@@ -36,39 +37,41 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
     })
   })
 
-  it('requires $adminProvenance = "slot" for EIP1967 proxies', () => {
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'slot',
-        }),
-      ),
-    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+  it('requires $adminProvenance = "slot" for EIP1967 and Railgun proxies', () => {
+    for (const proxyType of ['EIP1967 proxy', 'Railgun proxy']) {
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'slot',
+          }),
+        ),
+      ).toEqual({ kind: 'verified', admins: [ADMIN] })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'ownerFallback',
-        }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'ownerFallback',
+          }),
+        ),
+      ).toEqual({ kind: 'unverified' })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', {
-          $admin: ADMIN.toString(),
-          $adminProvenance: 'zero',
-        }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, {
+            $admin: ADMIN.toString(),
+            $adminProvenance: 'zero',
+          }),
+        ),
+      ).toEqual({ kind: 'unverified' })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('EIP1967 proxy', { $admin: ADMIN.toString() }),
-      ),
-    ).toEqual({ kind: 'unverified' })
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(proxyType, { $admin: ADMIN.toString() }),
+        ),
+      ).toEqual({ kind: 'unverified' })
+    }
   })
 
   it('returns none when $immutable is true', () => {
@@ -92,7 +95,6 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
     for (const unverifiedType of [
       'Beacon proxy',
       'EIP2535 diamond proxy',
-      'Railgun proxy',
       'ZkLink proxy',
       'new Arbitrum proxy',
     ]) {
@@ -102,5 +104,35 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
         ),
       ).toEqual({ kind: 'unverified' })
     }
+  })
+
+  it('verifies ERC1967Factory proxies only for the canonical Solady factory', () => {
+    const canonicalFactory = ChainSpecificAddress.fromLong(
+      'ethereum',
+      CANONICAL_ERC1967_FACTORY,
+    )
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', {
+          $admin: ADMIN.toString(),
+          $factory: canonicalFactory.toString(),
+        }),
+      ),
+    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', {
+          $admin: ADMIN.toString(),
+          $factory: ADDR.toString(),
+        }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', { $admin: ADMIN.toString() }),
+      ),
+    ).toEqual({ kind: 'unverified' })
   })
 })

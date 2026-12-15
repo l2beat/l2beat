@@ -7,6 +7,11 @@
     "eth:0x091dF5E1284E49fA682407096aD34cfD42B95B72"
   ],
   "overrides": {
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x732F2ee98d66aC7D29AC73728610573A9cc87534": {
+      "ignoreDiscovery": true
+    },
     // Shared Karst upgrade tooling. Ignored so discovery does not follow it
     // into bare implementations; the upgrade authority is the ProxyAdmin owner.
     "eth:0x392Ec39d81fED36a42Ae8e29e9e493c0AeAa6971": {

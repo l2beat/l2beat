@@ -19,6 +19,8 @@ describe(toPageData.name, () => {
               name: 'SharedVerifier',
               primitives: ['BN254'],
               kind: 'userMigration',
+              mutability: 'immutable',
+              blockedBy: [],
             },
             contract(2, 'Safe A', 'signerMigration'),
           ]),
@@ -31,6 +33,8 @@ describe(toPageData.name, () => {
               name: 'SharedVerifier',
               primitives: ['BN254'],
               kind: 'protocolUpgrade',
+              mutability: 'upgradeable',
+              replacedVia: [],
             },
             contract(3, 'Bridge', 'protocolUpgrade'),
           ]),
@@ -72,17 +76,21 @@ describe(toPageData.name, () => {
 
   it('groups multiple contracts behind one upgrade mechanism', () => {
     const router = ChainSpecificAddress(`eth:0x${'9'.padStart(40, '0')}`)
-    const verifiers = [1, 2, 3, 4, 5].map((n) => ({
-      ...contract(n, `Verifier${n}`, 'protocolUpgrade', ['BN254']),
-      replacedVia: [
-        {
-          parentAddress: router,
-          parentName: 'Hinkal',
-          field: 'verifiers',
-          actors: ['Hinkal Multisig'],
-        },
-      ],
-    }))
+    const verifiers = [1, 2, 3, 4, 5].map((n) =>
+      protocolUpgradeContract(
+        n,
+        `Verifier${n}`,
+        [
+          {
+            parentAddress: router,
+            parentName: 'Hinkal',
+            field: 'verifiers',
+            actors: ['Hinkal Multisig'],
+          },
+        ],
+        ['BN254'],
+      ),
+    )
     const data = toPageData({
       affected: [project('hinkal', verifiers)],
       migrated: [],
@@ -103,9 +111,10 @@ describe(toPageData.name, () => {
     const data = toPageData({
       affected: [
         project('multi', [
-          {
-            ...contract(1, 'SharedVerifier', 'protocolUpgrade', ['BN254']),
-            replacedVia: [
+          protocolUpgradeContract(
+            1,
+            'SharedVerifier',
+            [
               {
                 parentAddress: routerA,
                 parentName: 'RouterA',
@@ -119,7 +128,8 @@ describe(toPageData.name, () => {
                 actors: ['AdminB'],
               },
             ],
-          },
+            ['BN254'],
+          ),
         ]),
       ],
       migrated: [],
@@ -195,18 +205,9 @@ describe(toPageData.name, () => {
     const data = toPageData({
       affected: [
         project('a', [
-          {
-            ...contract(1, 'SP1Verifier', 'protocolUpgrade'),
-            replacedVia: via,
-          },
-          {
-            ...contract(2, 'SP1Verifier', 'protocolUpgrade'),
-            replacedVia: via,
-          },
-          {
-            ...contract(3, 'SP1Verifier', 'protocolUpgrade'),
-            replacedVia: via,
-          },
+          protocolUpgradeContract(1, 'SP1Verifier', via),
+          protocolUpgradeContract(2, 'SP1Verifier', via),
+          protocolUpgradeContract(3, 'SP1Verifier', via),
         ]),
       ],
       migrated: [],
@@ -330,16 +331,69 @@ function project(
   }
 }
 
+function protocolUpgradeContract(
+  n: number,
+  name: string,
+  replacedVia: Extract<
+    ProjectPostQuantumContract,
+    { kind: 'protocolUpgrade' }
+  >['replacedVia'],
+  primitives: ProjectPostQuantumContract['primitives'] = ['ECDSA'],
+): Extract<ProjectPostQuantumContract, { kind: 'protocolUpgrade' }> {
+  return {
+    address: ChainSpecificAddress(`eth:0x${n.toString().padStart(40, '0')}`),
+    name,
+    primitives,
+    kind: 'protocolUpgrade',
+    mutability: 'replaceable',
+    replacedVia,
+  }
+}
+
 function contract(
   n: number,
   name: string,
   kind: ProjectPostQuantumContract['kind'],
   primitives: ProjectPostQuantumContract['primitives'] = ['ECDSA'],
 ): ProjectPostQuantumContract {
-  return {
-    address: ChainSpecificAddress(`eth:0x${n.toString().padStart(40, '0')}`),
-    name,
-    primitives,
-    kind,
+  const address = ChainSpecificAddress(
+    `eth:0x${n.toString().padStart(40, '0')}`,
+  )
+  switch (kind) {
+    case 'userMigration':
+      return {
+        address,
+        name,
+        primitives,
+        kind,
+        mutability: 'immutable',
+        blockedBy: [],
+      }
+    case 'protocolUpgrade':
+      return {
+        address,
+        name,
+        primitives,
+        kind,
+        mutability: 'upgradeable',
+        replacedVia: [],
+      }
+    case 'signerMigration':
+      return {
+        address,
+        name,
+        primitives,
+        kind,
+        actorType: 'safe',
+      }
+    case 'unknown':
+      return {
+        address,
+        name,
+        primitives,
+        kind,
+        mutability: 'unknown',
+        unknownReasons: [],
+      }
   }
 }

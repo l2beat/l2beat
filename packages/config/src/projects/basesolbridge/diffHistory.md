@@ -1,3 +1,98 @@
+Generated with discovered.json: 0x9ac58b30e63613cb7ed5c00b6c1cf151ca2bd49f
+
+# Diff at Tue, 15 Dec 2026 11:28:40 GMT:
+
+- id: 39febd4b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796304029
+- current timestamp: 1796304029
+
+## Description
+
+Detect Solady `ERC1967Factory` proxies on `Bridge`, `BridgeValidator`, and `CrossChainERC20Factory`, exposing their actual proxy admin EOA (`base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2`) instead of zero/ownerFallback, and update `BridgeValidator` description and `Bridge` dependencies.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304029 (main branch discovery), not current.
+
+```diff
+    contract Bridge (base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188) [basesolbridge/Bridge] {
+    +++ description: Core contract of the Base <> Solana bridge on the Base side. Outgoing messages (token transfers and arbitrary Solana instructions) are appended to an onchain merkle mountain range accumulator that is consumed by offchain infrastructure and the bridge program on Solana. Incoming messages from Solana must first be attested in the BridgeValidator and can then be relayed permissionlessly: they mint CrossChainERC20 tokens, release escrowed Base-native assets or execute arbitrary calls through per-user Twin contracts. Base-native assets (ETH, ERC20s) that are bridged to Solana are escrowed in this contract.
+      proxyType:
+-        "EIP1967 proxy"
++        "ERC1967Factory proxy"
+      values.$adminProvenance:
+-        "ownerFallback"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:47.000Z","0xee0d10969a73e91d58b54bdd8f96dd22feff9a47486b20ede6df51b676df1051",["base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48"]]
+      values.$upgradeCount:
+-        0
++        1
+      values.$factory:
++        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
+    }
+```
+
+```diff
+    EOA (base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2) {
+    +++ description: None
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B","role":"admin"}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2","role":"admin"}
+    }
+```
+
+```diff
+    contract BridgeValidator (base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B) [basesolbridge/BridgeValidator] {
+    +++ description: Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The current implementation exposes no functions to change the validator set or thresholds, but the contract is a Solady ERC1967Factory proxy upgradeable by its proxy admin.
+      proxyType:
+-        "EIP1967 proxy"
++        "ERC1967Factory proxy"
+      description:
+-        "Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The validator set and thresholds are fixed at initialization: the contract exposes no functions to change them and its proxy has no admin."
++        "Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The current implementation exposes no functions to change the validator set or thresholds, but the contract is a Solady ERC1967Factory proxy upgradeable by its proxy admin."
+      values.$admin:
+-        "base:0x0000000000000000000000000000000000000000"
++        "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
+      values.$adminProvenance:
+-        "zero"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:37.000Z","0xcd4041d7bfbdf3a32ceff0630b2bc0d23085df2dc8e3b96a26a558b6e8ec3579",["base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a"]]
+      values.$upgradeCount:
+-        0
++        1
+      values.$factory:
++        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
+      fieldMeta.baseValidators.description:
+-        "Base validator set, fixed at initialization."
++        "Base validator set, fixed in the current implementation (can only change via a BridgeValidator proxy upgrade)."
+    }
+```
+
+```diff
+    contract CrossChainERC20Factory (base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2) [basesolbridge/CrossChainERC20Factory] {
+    +++ description: Factory that permissionlessly deploys CrossChainERC20 token contracts (beacon proxies) representing Solana-native assets (SOL and SPL tokens) on Base. The deployed tokens are minted and burned by the Bridge.
+      proxyType:
+-        "EIP1967 proxy"
++        "ERC1967Factory proxy"
+      values.$admin:
+-        "base:0x0000000000000000000000000000000000000000"
++        "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
+      values.$adminProvenance:
+-        "zero"
+      values.$pastUpgrades.0:
++        ["2025-11-26T16:35:25.000Z","0x59ba4ca570887d20f5b14e19798da4a1aa8f635770870b961a1372753ea133cb",["base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c"]]
+      values.$upgradeCount:
+-        0
++        1
+      values.$factory:
++        "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
+    }
+```
+
 Generated with discovered.json: 0xf4f3b6c93f5d881f40038a5e3457eae554a0ad41
 
 # Diff at Mon, 14 Dec 2026 17:52:43 GMT:

@@ -50,7 +50,7 @@
         "0x766723bd69168b226fe66626d42673677daa94caebf329589dde4a609c611579",
         "0x766723bd69168b226fe66626d42673677daa94caebf329589dde4a609c611579"
       ],
-      "proxyType": "EIP1967 proxy",
+      "proxyType": "ERC1967Factory proxy",
       "description": "Core contract of the Base <> Solana bridge on the Base side. Outgoing messages (token transfers and arbitrary Solana instructions) are appended to an onchain merkle mountain range accumulator that is consumed by offchain infrastructure and the bridge program on Solana. Incoming messages from Solana must first be attested in the BridgeValidator and can then be relayed permissionlessly: they mint CrossChainERC20 tokens, release escrowed Base-native assets or execute arbitrary calls through per-user Twin contracts. Base-native assets (ETH, ERC20s) that are bridged to Solana are escrowed in this contract.",
       "ignoreInWatchMode": ["getRoot", "getNextNonce"],
       "deployerAddress": "base:0xfb42764d7038afA33c19F362B7B6d13226891E60",
@@ -58,10 +58,16 @@
       "sinceBlock": 38692800,
       "values": {
         "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
-        "$adminProvenance": "ownerFallback",
+        "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:47.000Z",
+            "0xee0d10969a73e91d58b54bdd8f96dd22feff9a47486b20ede6df51b676df1051",
+            ["base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "BRIDGE_VALIDATOR": "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
         "CROSS_CHAIN_ERC20_FACTORY": "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2",
         "getNextNonce": 3773,
@@ -330,18 +336,24 @@
         "0x0cd9a6376a68595e45526cf4ccf09d827aeae75affee65552a5e28236cde1598",
         "0x0cd9a6376a68595e45526cf4ccf09d827aeae75affee65552a5e28236cde1598"
       ],
-      "proxyType": "EIP1967 proxy",
-      "description": "Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The validator set and thresholds are fixed at initialization: the contract exposes no functions to change them and its proxy has no admin.",
+      "proxyType": "ERC1967Factory proxy",
+      "description": "Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The current implementation exposes no functions to change the validator set or thresholds, but the contract is a Solady ERC1967Factory proxy upgradeable by its proxy admin.",
       "ignoreInWatchMode": ["nextNonce"],
       "deployerAddress": "base:0xfb42764d7038afA33c19F362B7B6d13226891E60",
       "sinceTimestamp": 1764174937,
       "sinceBlock": 38692795,
       "values": {
-        "$admin": "base:0x0000000000000000000000000000000000000000",
-        "$adminProvenance": "zero",
+        "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
+        "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:37.000Z",
+            "0xcd4041d7bfbdf3a32ceff0630b2bc0d23085df2dc8e3b96a26a558b6e8ec3579",
+            ["base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "baseValidators": [
           "base:0xa0F80e237Be74A580cCAEd06236075C17f1fEc69",
           "base:0xe018748703F74b806399dd1ECe608453578DDE79"
@@ -371,7 +383,7 @@
           "description": "The SignerRegistry contract holding the partner validator set."
         },
         "baseValidators": {
-          "description": "Base validator set, fixed at initialization."
+          "description": "Base validator set, fixed in the current implementation (can only change via a BridgeValidator proxy upgrade)."
         }
       },
       "implementationNames": {
@@ -445,17 +457,23 @@
         "0x61ce467bd9aa5a4cf87e2c7442defebdb22a0e2ef1574c8650e8d375e6a63b69",
         "0x61ce467bd9aa5a4cf87e2c7442defebdb22a0e2ef1574c8650e8d375e6a63b69"
       ],
-      "proxyType": "EIP1967 proxy",
+      "proxyType": "ERC1967Factory proxy",
       "description": "Factory that permissionlessly deploys CrossChainERC20 token contracts (beacon proxies) representing Solana-native assets (SOL and SPL tokens) on Base. The deployed tokens are minted and burned by the Bridge.",
       "deployerAddress": "base:0xfb42764d7038afA33c19F362B7B6d13226891E60",
       "sinceTimestamp": 1764174925,
       "sinceBlock": 38692789,
       "values": {
-        "$admin": "base:0x0000000000000000000000000000000000000000",
-        "$adminProvenance": "zero",
+        "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
+        "$factory": "base:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c",
-        "$pastUpgrades": [],
-        "$upgradeCount": 0,
+        "$pastUpgrades": [
+          [
+            "2025-11-26T16:35:25.000Z",
+            "0x59ba4ca570887d20f5b14e19798da4a1aa8f635770870b961a1372753ea133cb",
+            ["base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c"]
+          ]
+        ],
+        "$upgradeCount": 1,
         "BEACON": "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552"
       },
       "implementationNames": {
@@ -901,7 +919,7 @@
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
   "usedBlockNumbers": { "base": 65568271 },
-  "permissionsConfigHash": "0x324f82dd48efe10203f36024788f8d37fa80d8982912c0404d23659f3ad407c7",
+  "permissionsConfigHash": "0xa854007bf58860023938f57bdcc4aa323bfac647df5153cc7c9882b449b2abc1",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {
       "receivedPermissions": [
@@ -1052,6 +1070,16 @@
         {
           "permission": "upgrade",
           "from": "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2",
           "role": "admin"
         }
       ],

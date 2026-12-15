@@ -18,6 +18,7 @@ import { type Parser, v } from '@l2beat/validate'
 import type { ZkCatalogAttester } from './common/zkCatalogAttesters'
 import type { ZkCatalogTagType } from './common/zkCatalogTags'
 import type { OsiLicense, OsiLicenseId } from './crops/osiLicenses'
+import type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 // #region shared types
 export type Sentiment = 'bad' | 'warning' | 'good' | 'neutral' | 'UnderReview'
@@ -1049,6 +1050,8 @@ export interface ZkCatalogTag {
   type: ZkCatalogTagType
   name: string
   description: string
+  /** A known weakness of this component, in markdown. The ZK catalog marks the tag and states it. */
+  warning?: string
 }
 
 export interface TrustedSetup {
@@ -1239,6 +1242,12 @@ export interface ProjectPrivacyInfo {
    */
   relayerTracking?: ProjectPrivacyRelayerTracking
   /**
+   * The list of deposits an association set provider lets users spend
+   * privately. When set, every list it posts is fetched and compared with the
+   * one before, and the project page shows what was added and removed.
+   */
+  approvedList?: ProjectPrivacyApprovedList
+  /**
    * The most private released app found for the protocol, which the adversary
    * ratings assume. The project page lists it above the other apps checked.
    */
@@ -1408,6 +1417,24 @@ export interface ProjectPrivacyCheckedApp {
   source: string
   /** Day the finding was checked, YYYY-MM-DD. Set when `source` is the app itself. */
   checked?: string
+}
+
+export interface ProjectPrivacyApprovedList {
+  /** Contract the provider posts each list's root and IPFS CID to. */
+  registry: ChainSpecificAddress
+  sinceTimestamp: UnixTime
+  /**
+   * Names the registry's update event and the format of the list file. The
+   * CID names a JSON file with every level of a LeanIMT over Poseidon, leaves
+   * first, in both:
+   * - privacyPoolsRootUpdated: `RootUpdated(uint256 _root, string _ipfsCID,
+   *   uint256 _timestamp)`. A leaf is a deposit's label, which the deposit
+   *   event shows, so every entry can be matched to its deposit.
+   * - privacyPoolsV2AspRootUpdated: `ASPRootUpdated(uint256 indexed _root,
+   *   bytes _ipfsCID)`. A leaf is the hash of a label no deposit event shows,
+   *   so the list can hold decoys.
+   */
+  extractor: 'privacyPoolsRootUpdated' | 'privacyPoolsV2AspRootUpdated'
 }
 
 export type ProjectPrivacyRelayerTracking =
@@ -2946,64 +2973,66 @@ export const ProjectTvsConfigSchema = v.object({
 
 // #region post-quantum data
 
-/** Cryptography a contract can rely on that a quantum computer breaks. */
-export const POST_QUANTUM_PRIMITIVES = [
-  'ECDSA',
-  'BN254',
-  'BLS12-381',
-  'KZG',
-  'P-256',
-  'P-384',
-  'STARK curve',
-  'Ed25519',
-] as const
-export type PostQuantumPrimitive = (typeof POST_QUANTUM_PRIMITIVES)[number]
-
-export type PostQuantumActionKind =
-  | 'userMigration'
-  | 'protocolUpgrade'
-  | 'signerMigration'
-  | 'unknown'
-
-export interface PostQuantumMechanismRef {
-  parentAddress: ChainSpecificAddress
-  parentName: string
-  field?: string
-  actors: string[]
-}
+export type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 export interface ProjectPostQuantum {
   /** Empty once the project has migrated. */
   contracts: ProjectPostQuantumContract[]
-  /** True when at least one scanned contract hit `$precompilesIncomplete`
-   *  (dynamic jump tables), so zero hits cannot prove full migration. */
-  hasIncompletePrecompileScan?: boolean
+  /** Set when the bytecode scan of some contract could not follow every jump
+   *  (`$precompilesIncomplete`), so a contract missing from the list is not
+   *  proof that it is safe. */
+  hasIncompletePrecompileScan?: true
   /** When the project entered the dashboard, if later than the default. */
   sinceTimestamp?: UnixTime
   /** When the last affected contract was replaced. */
   migratedAt?: UnixTime
 }
 
-export interface ProjectPostQuantumContract {
+/** Who has to act to move a contract off the vulnerable cryptography, as far
+ *  as discovery's mutability analysis can prove it. */
+export type ProjectPostQuantumContract = {
   address: ChainSpecificAddress
   name: string
   primitives: PostQuantumPrimitive[]
-  /** Action-oriented migration bucket derived from discovery mutability:
-   *  - `userMigration`: proven immutable against a user-retirement root
-   *  - `protocolUpgrade`: proven upgradeable in place or replaceable via parent
-   *  - `signerMigration`: permissioned Safe or direct EOA signer migration
-   *  - `unknown`: insufficient provenance or dependency coverage to prove either */
-  kind: PostQuantumActionKind
-  /** Underlying discovery mutability status for non-actor contracts. */
-  mutability?: 'upgradeable' | 'replaceable' | 'immutable' | 'unknown'
-  /** Actor kind when `kind === 'signerMigration'`. */
-  actorType?: 'safe' | 'eoa'
-  /** Upgrade or swap paths proving `protocolUpgrade`. */
-  replacedVia?: PostQuantumMechanismRef[]
-  /** Proven immutable roots blocking replacement for `userMigration`. */
-  blockedBy?: string[]
-  /** Human-readable reasons when `kind === 'unknown'`. */
-  unknownReasons?: string[]
+} & (
+  | {
+      /** Nobody can replace it, so users have to move to a new deployment. */
+      kind: 'userMigration'
+      mutability: 'immutable'
+      /** Names of the immutable contracts that pin it in place. */
+      blockedBy: string[]
+    }
+  | {
+      /** Some actor can upgrade it in place or swap it out in a contract that
+       *  points at it. */
+      kind: 'protocolUpgrade'
+      mutability: 'upgradeable' | 'replaceable'
+      replacedVia: PostQuantumMechanismRef[]
+    }
+  | {
+      /** A Safe or an EOA that holds a permission: its signers have to move
+       *  to new keys. */
+      kind: 'signerMigration'
+      actorType: 'safe' | 'eoa'
+    }
+  | {
+      /** Discovery can prove neither of the above. */
+      kind: 'unknown'
+      mutability: 'unknown'
+      unknownReasons: string[]
+    }
+)
+export type PostQuantumActionKind = ProjectPostQuantumContract['kind']
+
+/** One way to replace a contract: upgrading `parentAddress` itself, or
+ *  writing a new address into its `field`. */
+export interface PostQuantumMechanismRef {
+  parentAddress: ChainSpecificAddress
+  parentName: string
+  /** Missing when the step is an upgrade of the parent's implementation. */
+  field?: string
+  /** Names of the actors who can take the step. */
+  actors: string[]
 }
 
 // #endregion

@@ -6,6 +6,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
@@ -178,7 +179,7 @@ export const railgun: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. RAIL stakers can upgrade the pool and its verifiers by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} before it can execute.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

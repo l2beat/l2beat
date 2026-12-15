@@ -11,6 +11,7 @@ import { detectEip897Proxy } from './auto/Eip897Proxy'
 import { detectEip1167Proxy } from './auto/Eip1167Proxy'
 import { detectEip1967Proxy } from './auto/Eip1967Proxy'
 import { detectEip2535proxy } from './auto/Eip2535Proxy'
+import { detectErc1967FactoryProxy } from './auto/Erc1967FactoryProxy'
 import { detectGnosisSafe } from './auto/GnosisSafe'
 import { detectGnosisSafeZodiacModule } from './auto/GnosisSafeModule'
 import { detectPolygonProxy } from './auto/PolygonProxy'
@@ -61,6 +62,7 @@ type Detector = (
 const COMMON_AUTO_DETECTORS: Detector[] = [
   detectResolvedDelegateProxy,
   detectArbitrumProxy,
+  detectErc1967FactoryProxy,
   detectEip1967Proxy,
   detectGnosisSafe,
   detectBeaconProxy,

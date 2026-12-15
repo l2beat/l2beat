@@ -16,6 +16,9 @@
     "getReportVariants",
     "getInitialRefSlot"
   ],
+  "dependencies": {
+    "getMembers": false
+  },
   "fields": {
     "members": {
       "description": "Oracle committee members, excluding their changing last-reported reference slots.",

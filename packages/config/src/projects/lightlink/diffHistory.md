@@ -1,3 +1,44 @@
+Generated with discovered.json: 0x14eaacab779fbffc05379bef6b2305b0e5ca73ea
+
+# Diff at Tue, 15 Dec 2026 11:59:45 GMT:
+
+- id: 937a6a5b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Model L1ERC20Predicate and L1BridgeRegistry UUPS upgrade authority of the L1BridgeRegistry multisig and mark LightlinkMultisig as independent.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Lightlink Multisig 1 (eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8) [lightlink/Multisig] {
+    +++ description: Custom multisig implementation with a hardcoded n/2+1 threshold.
+      receivedPermissions.1:
++        {"permission":"upgrade","from":"eth:0x624631881655a310adcF0d1336658Cc977609b72","role":".multisig"}
+      receivedPermissions.2:
++        {"permission":"upgrade","from":"eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9","role":".multisig"}
+    }
+```
+
+```diff
+    contract L1ERC20Predicate (eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9) [lightlink/L1ERC20Predicate] {
+    +++ description: ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.
++++ description: Multisig address read from L1BridgeRegistry, authorized to upgrade this predicate and recover tokens.
++++ severity: HIGH
+      values.multisig:
++        "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8"
+      fieldMeta:
++        {"multisig":{"severity":"HIGH","description":"Multisig address read from L1BridgeRegistry, authorized to upgrade this predicate and recover tokens."}}
+    }
+```
+
 Generated with discovered.json: 0xf04b5353fd5bf75aceba38de85f444d1f05a13d9
 
 # Diff at Mon, 14 Dec 2026 17:53:03 GMT:

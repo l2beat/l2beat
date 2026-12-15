@@ -53,7 +53,11 @@
     },
     "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0": {
       "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
-      "critical": true
+      "critical": true,
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless desert-mode zk proof verifier replaceable via ZkLighter upgrade, holds no state or user funds."
+      }
     }
   }
 }

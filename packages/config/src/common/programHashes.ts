@@ -2674,6 +2674,12 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     verificationSteps:
       'The sources for this program are located in a private repository, shared with ETHBEAT to independently regenerate the wasm module root. This value is not reproducible by members of public, but we attest that it can be obtained from sources.',
   },
+  '0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473': {
+    ...WASM_MODULE_ROOT('Apechain'),
+    verificationStatus: 'unsuccessful',
+    verificationSteps:
+      'The sources for this program are located in a private repository. This value is not reproducible by members of the public.',
+  },
   '0x2c9a9d645ae56304c483709fc710a58a0935ed43893179fe4b275e1400503ea7': {
     ...WASM_MODULE_ROOT('Syndicate'),
     verificationStatus: 'notVerified',
@@ -2855,6 +2861,10 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   },
   '0x583e7aa038d9dbd6ac02ff85270ad47c76b68899886f63563c59e7e1589d2145': {
     title: 'Apechain TEE Enclave hash',
+    verificationStatus: 'notVerified',
+  },
+  '0xf66d76d35b69f53cd033749daa7a538745adec7f3d6a8e3fafa9ccd4f0561a1f': {
+    title: 'Apechain CAS TEE Enclave hash',
     verificationStatus: 'notVerified',
   },
   '0x5731b637d9e3b693fc0d74e570bac76ca6c0defe3e4c119b1cea981a9bd307d6': {

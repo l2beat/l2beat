@@ -6,6 +6,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
@@ -163,7 +164,7 @@ export const privacyBoost: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-08-18')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. The admin multisig can replace all five verifiers at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
