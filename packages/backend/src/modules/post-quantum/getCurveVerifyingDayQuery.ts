@@ -57,8 +57,7 @@ export const MAX_NODE_BLOCKS = 100
  * listed, `MAX_NODE_BLOCKS + 1` at most, to be read elsewhere.
  *
  * With them, the same two figures for `checkBlock` alone, null when Dune
- * hasn't got it whole, and `day_blocks`: the blocks Dune has for the date,
- * whatever their number, to tell a block range that stops short of the day.
+ * hasn't got it whole.
  *
  * The curve calls and the check are separate scans of the traces, so `input`
  * is read only for the precompile calls.
@@ -168,12 +167,7 @@ select
     select array_agg(distinct type)
     from ethereum.transactions
     where block_date = ${date} and block_number ${blocks}
-  ) as tx_types,
-  (
-    select cast(count(distinct number) as integer)
-    from ethereum.blocks
-    where date = ${date}
-  ) as day_blocks
+  ) as tx_types
 from checked
 `
 }

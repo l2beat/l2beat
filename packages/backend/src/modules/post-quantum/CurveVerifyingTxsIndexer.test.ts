@@ -92,6 +92,28 @@ describe(CurveVerifyingTxsIndexer.name, () => {
     expect(daily.upsert).not.toHaveBeenCalled()
   })
 
+  it('fails, reading nothing, when the block range found is not the day', async () => {
+    for (const found of [
+      // A lookup answered from an older head: the day cut short
+      { ...BLOCKS, lastBlock: BLOCKS.lastBlock - 200 },
+      // and one that starts it a block early
+      { ...BLOCKS, firstBlock: BLOCKS.firstBlock - 1 },
+    ]) {
+      _TEST_ONLY_resetUniqueIds()
+      const { indexer, daily, readCurveVerifyingDay } = createIndexer(
+        CURVE,
+        undefined,
+        found,
+      )
+
+      await expect(indexer.update(next, next)).toBeRejectedWith(
+        'Block range is not the day',
+      )
+      expect(readCurveVerifyingDay).not.toHaveBeenCalled()
+      expect(daily.upsert).not.toHaveBeenCalled()
+    }
+  })
+
   it('starts at its first day when called from below it', async () => {
     const { indexer, readCurveVerifyingDay } = createIndexer(CURVE)
 
@@ -106,7 +128,11 @@ describe(CurveVerifyingTxsIndexer.name, () => {
     expect(daily.deleteAfter).toHaveBeenOnlyCalledWith(day)
   })
 
-  function createIndexer(curve: CurveVerifyingDay, now?: () => UnixTime) {
+  function createIndexer(
+    curve: CurveVerifyingDay,
+    now?: () => UnixTime,
+    found = BLOCKS,
+  ) {
     const daily = mockObject<Database['curveVerifyingTxsDaily']>({
       upsert: mockFn().resolvesTo(undefined),
       deleteAfter: mockFn().resolvesTo(0),
@@ -123,10 +149,17 @@ describe(CurveVerifyingTxsIndexer.name, () => {
         db: mockDatabase({ curveVerifyingTxsDaily: daily }),
         blockFinder: {
           getBlockNumberAtOrBefore: mockFn(async (t: UnixTime) => {
-            if (t < day) return BLOCKS.firstBlock - 1
-            if (t < next) return BLOCKS.lastBlock
+            if (t < day) return found.firstBlock - 1
+            if (t < next) return found.lastBlock
             return BLOCKS.lastBlock + 300
           }),
+          // The chain itself: the day's blocks are BLOCKS, 12 seconds apart
+          getBlockHeader: mockFn(async (number: number) => ({
+            timestamp:
+              number > BLOCKS.lastBlock
+                ? next + (number - BLOCKS.lastBlock - 1) * 12
+                : day + (number - BLOCKS.firstBlock) * 12,
+          })),
         },
         readCurveVerifyingDay,
         now,

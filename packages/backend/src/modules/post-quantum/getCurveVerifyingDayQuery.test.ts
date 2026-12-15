@@ -22,19 +22,12 @@ describe(getCurveVerifyingDayQuery.name, () => {
       sql.match(
         /where block_date = date '2026-11-13' and block_number between 26402310 and 26409492/g,
       ) ?? []
-    // The headers are read twice: the range's, and the date's to count them
-    expect(bounded.length).toEqual(tables.length - 2)
+    expect(bounded.length).toEqual(tables.length - 1)
   })
 
   it('takes a block whose header Dune has twice as not whole', () => {
     expect(sql).toInclude('count(*) as headers')
     expect(sql).toInclude('coalesce(b.headers, 0) = 1 as header')
-  })
-
-  it('counts the blocks Dune has for the date, whatever the range', () => {
-    expect(sql).toMatchRegex(
-      /count\(distinct number\) as integer\)\s+from ethereum\.blocks\s+where date = date '2026-11-13'\s+\) as day_blocks/,
-    )
   })
 
   it('sums only the blocks it has whole, listing 101 of the others at most', () => {
