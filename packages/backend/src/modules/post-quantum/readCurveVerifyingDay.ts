@@ -3,14 +3,16 @@ import type { DuneQueryService, IRpcClient } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import {
-  type BlockFigures,
-  countCurveVerifyingBlock,
-} from './countCurveVerifyingBlock'
-import {
   type CurveVerifyingDayQueryInput,
   getCurveVerifyingDayQuery,
   MAX_NODE_BLOCKS,
 } from './getCurveVerifyingDayQuery'
+import { isCurveVerifyingTransaction } from './isCurveVerifyingTransaction'
+
+interface BlockFigures {
+  transactions: number
+  curveVerifyingTransactions: number
+}
 
 export type CurveVerifyingDune = Pick<DuneQueryService, 'query'>
 export type CurveVerifyingNode = Pick<
@@ -44,13 +46,14 @@ const CurveVerifyingRow = v.object({
   transactions: v.number(),
   curve_verifying_transactions: v.number(),
   check_block_transactions: v.union([v.number(), v.null()]),
-  check_block_curve_verifying_transactions: v.union([v.number(), v.null()]),
+  check_block: v.union([v.number(), v.null()]),
+  check_block_hashes: v.union([v.array(v.string()), v.null()]),
   tx_types: v.union([v.array(v.string()), v.null()]),
 })
 export type CurveVerifyingRow = v.infer<typeof CurveVerifyingRow>
 
 export interface CurveVerifyingDay {
-  /** Whether the figures cover every block of the day with all its transactions and traces */
+  /** Whether every block passed the Dune checks or was read from the node */
   whole: boolean
   /** What Dune's check found */
   check: {
@@ -76,7 +79,7 @@ export async function readCurveVerifyingDay(
   logger: Logger,
   input: CurveVerifyingDayQueryInput,
 ): Promise<CurveVerifyingDay> {
-  const checkBlock = getCheckBlock(input)
+  const checkBlock = node ? getCheckBlock(input) : undefined
   const rows = await dune.query(
     getCurveVerifyingDayQuery(input, checkBlock),
     'medium',
@@ -94,26 +97,40 @@ export async function readCurveVerifyingDay(
     return fromDune
   }
 
-  // Dune could change how it records traces, e.g. stop recording internal calls to precompiles, and every check above would still pass
-  if (
-    row.check_block_transactions !== null &&
-    row.check_block_curve_verifying_transactions !== null
-  ) {
-    const onDune = {
-      transactions: row.check_block_transactions,
-      curveVerifyingTransactions: row.check_block_curve_verifying_transactions,
-    }
-    const { figures: onNode } = await readNodeBlock(node, checkBlock)
+  // If every block needs repairing, there is nothing to compare.
+  if (missingBlocks.length < input.lastBlock - input.firstBlock + 1) {
+    const sample = row.check_block
     if (
-      onNode.transactions !== onDune.transactions ||
-      onNode.curveVerifyingTransactions !== onDune.curveVerifyingTransactions
+      sample === null ||
+      sample < input.firstBlock ||
+      sample > input.lastBlock ||
+      missingBlocks.includes(sample) ||
+      row.check_block_transactions === null ||
+      row.check_block_hashes === null
+    ) {
+      throw new Error('Invalid Dune sample block')
+    }
+    const onNode = await readNodeBlock(node, sample)
+    const hashes = row.check_block_hashes
+      .map((hash) => hash.toLowerCase())
+      .sort()
+    const nodeHashes = onNode.hashes.sort()
+    if (
+      onNode.figures.transactions !== row.check_block_transactions ||
+      nodeHashes.length !== hashes.length ||
+      nodeHashes.some((hash, i) => hash !== hashes[i])
     ) {
       throw new Error('Curve verifying block differs on the node', {
         cause: {
           day: UnixTime.toYYYYMMDD(input.day),
-          block: checkBlock,
-          dune: onDune,
-          node: onNode,
+          block: sample,
+          dune: {
+            transactions: row.check_block_transactions,
+            curveVerifyingTransactions: hashes.length,
+          },
+          node: onNode.figures,
+          onlyOnDune: hashes.find((hash) => !nodeHashes.includes(hash)),
+          onlyOnNode: nodeHashes.find((hash) => !hashes.includes(hash)),
         },
       })
     }
@@ -172,7 +189,11 @@ export function toCurveVerifyingDay(row: CurveVerifyingRow): CurveVerifyingDay {
 async function readNodeBlock(
   node: CurveVerifyingNode,
   blockNumber: number,
-): Promise<{ figures: BlockFigures; unknownTxTypes: string[] }> {
+): Promise<{
+  figures: BlockFigures
+  hashes: string[]
+  unknownTxTypes: string[]
+}> {
   const [block, traces] = await Promise.all([
     node.getBlockWithTransactions(blockNumber),
     node.getBlockCallFrames(blockNumber),
@@ -199,8 +220,15 @@ async function readNodeBlock(
       },
     })
   }
+  const hashes = block.transactions
+    .filter((_, i) => isCurveVerifyingTransaction(traces[i].result))
+    .map((tx) => tx.hash.toLowerCase())
   return {
-    figures: countCurveVerifyingBlock(traces.map((trace) => trace.result)),
+    figures: {
+      transactions: traces.length,
+      curveVerifyingTransactions: hashes.length,
+    },
+    hashes,
     unknownTxTypes: block.transactions
       .map((tx) =>
         tx.type === undefined ? 'none' : `0x${BigInt(tx.type).toString(16)}`,
