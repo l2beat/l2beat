@@ -234,6 +234,20 @@ export const searchBarPages = withIndex([
   },
   {
     category: 'other',
+    name: 'Post-Quantum PeerDAS',
+    href: '/pqai/peerdas',
+    tags: [
+      'pages',
+      'eip-8479',
+      'peerdas',
+      'blobs',
+      'leanda',
+      'kzg',
+      'post-quantum',
+    ],
+  },
+  {
+    category: 'other',
     name: 'Glossary',
     href: '/glossary',
     tags: ['pages'],

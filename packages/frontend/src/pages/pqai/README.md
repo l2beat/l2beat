@@ -25,7 +25,7 @@ Then check the manual items the script cannot read:
 4. **leanSPHINCS (`leansphincs/`):** if EIP-8141 moved `LEAN_SPHINCS_COMMIT` in `leansphincs/content/sources.ts`, follow the update steps below.
 5. **Costs (`scripts/pq-costs/costs.ts`):** check the pins in `costs.ts` (`ethereum/lean-sphincs`, `EIP-8038`, `eth-clients/sepolia`, `eth-clients/mainnet`) and rerun `costs.ts` (and `measure-signature.sh`) if parameters, gas formulas, or mainnet's scheduled gas limit changed.
 6. **Census (`scripts/pq-census/`):** refresh `census.json` after new blocks are scanned.
-7. **Verification:** run `pnpm --filter @l2beat/frontend lint`, `pnpm --filter @l2beat/frontend test` (including `LlmsTxtRouter.test.ts` byte ceiling), and check `/pqai.md`, `/pqai/frame-transactions.md`, and `/pqai/leansphincs.md`.
+7. **Verification:** run `pnpm --filter @l2beat/frontend lint`, `pnpm --filter @l2beat/frontend test` (including `LlmsTxtRouter.test.ts` byte ceiling), and check `/pqai.md`, `/pqai/frame-transactions.md`, `/pqai/leansphincs.md`, and `/pqai/peerdas.md`.
 
 ## Refreshing the tracker
 

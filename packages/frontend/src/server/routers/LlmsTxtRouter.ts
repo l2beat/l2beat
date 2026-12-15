@@ -201,6 +201,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
         description:
           'Seven-level guide to leanSPHINCS, the hash-based signature scheme EIP-8141 would verify natively.',
       },
+      {
+        name: 'Post-Quantum PeerDAS',
+        path: '/pqai/peerdas.md',
+        description:
+          'Six-level guide to EIP-8479 post-quantum blobs: Merkle commitments, LeanDA STARK proofs, eth/76, and L2 DA impact.',
+      },
     ],
   },
   {
