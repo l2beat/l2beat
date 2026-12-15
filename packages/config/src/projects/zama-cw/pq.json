@@ -12,10 +12,6 @@
     {
       "address": "zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287",
       "primitives": ["ECDSA"]
-    },
-    {
-      "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE",
-      "primitives": ["ECDSA"]
     }
   ]
 }

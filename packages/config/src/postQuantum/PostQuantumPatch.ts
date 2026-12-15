@@ -30,8 +30,12 @@ export const PostQuantumPatch = v
     migratedAt: v.number().transform(UnixTime).optional(),
   })
   .check((patch) => {
-    const both = patch.include.find(({ address }) =>
-      patch.exclude.includes(address),
-    )
-    return both ? `${both.address} is both included and excluded` : true
+    const included = patch.include.map(({ address }) => address)
+    const both = included.find((address) => patch.exclude.includes(address))
+    if (both) return `${both} is both included and excluded`
+    // The later include would replace the earlier one's primitives unnoticed
+    const twice = [included, patch.exclude]
+      .flatMap((list) => list.filter((a, i) => list.indexOf(a) !== i))
+      .at(0)
+    return twice ? `${twice} is listed twice` : true
   })

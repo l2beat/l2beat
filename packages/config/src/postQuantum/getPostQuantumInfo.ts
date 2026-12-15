@@ -6,6 +6,7 @@ import {
   type PrecompileCall,
 } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
+import { isDeepStrictEqual } from 'util'
 import {
   POST_QUANTUM_PRIMITIVES,
   type PostQuantumPrimitive,
@@ -169,6 +170,42 @@ export function getPostQuantumInfo(
     ...(patch.since !== undefined ? { sinceTimestamp: patch.since } : {}),
     ...(patch.migratedAt !== undefined ? { migratedAt: patch.migratedAt } : {}),
   }
+}
+
+/**
+ * The corrections of a patch that change nothing: an exclude of an address
+ * that is not listed without it, and an include that adds nothing to what is
+ * listed without it. A Safe that holds a permission is listed with ECDSA on
+ * its own, and one that holds none is not listed even when included.
+ *
+ * The patch only corrects the derived list, so a correction that corrects
+ * nothing is a leftover: it reads as a finding of the review that is not one.
+ */
+export function getIneffectiveCorrections(
+  entries: EntryParameters[],
+  patch: PostQuantumPatch,
+  mutability: ReadonlyMap<ChainSpecificAddress, ContractMutabilityOutput>,
+): { list: 'exclude' | 'include'; address: ChainSpecificAddress }[] {
+  const listed = getPostQuantumInfo(entries, patch, mutability)
+  const changesNothing = (without: Partial<PostQuantumPatch>) =>
+    isDeepStrictEqual(
+      getPostQuantumInfo(entries, { ...patch, ...without }, mutability),
+      listed,
+    )
+  return [
+    ...patch.exclude
+      .filter((address) =>
+        changesNothing({ exclude: patch.exclude.filter((a) => a !== address) }),
+      )
+      .map((address) => ({ list: 'exclude' as const, address })),
+    ...patch.include
+      .filter((included) =>
+        changesNothing({
+          include: patch.include.filter((i) => i !== included),
+        }),
+      )
+      .map(({ address }) => ({ list: 'include' as const, address })),
+  ]
 }
 
 /** A contract counts as upgradeable or replaceable only when discovery can

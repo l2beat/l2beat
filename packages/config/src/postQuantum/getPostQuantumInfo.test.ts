@@ -4,7 +4,10 @@ import type {
 } from '@l2beat/discovery'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { getPostQuantumInfo } from './getPostQuantumInfo'
+import {
+  getIneffectiveCorrections,
+  getPostQuantumInfo,
+} from './getPostQuantumInfo'
 import { PostQuantumPatch } from './PostQuantumPatch'
 
 const VERIFIER = address(1)
@@ -391,6 +394,111 @@ describe(getPostQuantumInfo.name, () => {
     expect(() =>
       getPostQuantumInfo([], patch({ exclude: [TOKEN] }), verdicts()),
     ).toThrow('not a contract or EOA in discovery')
+  })
+})
+
+describe(getIneffectiveCorrections.name, () => {
+  const safe = (address: ChainSpecificAddress, permissioned: boolean) => ({
+    type: 'Contract' as const,
+    address,
+    name: 'Multisig',
+    proxyType: 'gnosis safe',
+    values: {},
+    ...(permissioned && {
+      receivedPermissions: [{ permission: 'upgrade' as const, from: BRIDGE }],
+    }),
+  })
+  const entries: EntryParameters[] = [
+    contract(VERIFIER, 'Verifier', ['bn254Pairing']),
+    contract(POOL, 'Pool', []),
+    contract(TOKEN, 'Token', []),
+    safe(SAFE, true),
+    safe(MULTISIG, false),
+    {
+      type: 'EOA',
+      address: ADMIN,
+      name: 'Admin',
+      receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+    },
+  ]
+  const mutability = verdicts([VERIFIER, NO_CALLER], [POOL, NO_CALLER])
+
+  it('finds none where every correction changes the list', () => {
+    expect(
+      getIneffectiveCorrections(
+        entries,
+        patch({
+          exclude: [VERIFIER],
+          include: [
+            // The scan cannot see it
+            { address: POOL, primitives: ['P-256'] },
+            // More than the ECDSA a permissioned Safe is listed with
+            { address: SAFE, primitives: ['BLS12-381'] },
+          ],
+        }),
+        mutability,
+      ),
+    ).toEqual([])
+  })
+
+  it('finds an include of what is listed anyway, and of a Safe without a permission', () => {
+    expect(
+      getIneffectiveCorrections(
+        entries,
+        patch({
+          include: [
+            { address: SAFE, primitives: ['ECDSA'] },
+            { address: MULTISIG, primitives: ['ECDSA'] },
+            { address: VERIFIER, primitives: ['BN254'] },
+            { address: ADMIN, primitives: ['ECDSA'] },
+            { address: POOL, primitives: ['P-256'] },
+          ],
+        }),
+        mutability,
+      ),
+    ).toEqual([
+      { list: 'include', address: SAFE },
+      { list: 'include', address: MULTISIG },
+      { list: 'include', address: VERIFIER },
+      { list: 'include', address: ADMIN },
+    ])
+  })
+
+  it('finds an exclude of what is not listed anyway', () => {
+    expect(
+      getIneffectiveCorrections(
+        entries,
+        patch({ exclude: [TOKEN, MULTISIG, VERIFIER] }),
+        mutability,
+      ),
+    ).toEqual([
+      { list: 'exclude', address: TOKEN },
+      { list: 'exclude', address: MULTISIG },
+    ])
+  })
+})
+
+describe('PostQuantumPatch', () => {
+  it('rejects an address listed twice, or both included and excluded', () => {
+    const included = { address: VERIFIER, primitives: ['BN254'] }
+    for (const [value, message] of [
+      [
+        { include: [included, { ...included, primitives: ['KZG'] }] },
+        'is listed twice',
+      ],
+      [{ exclude: [TOKEN, TOKEN] }, 'is listed twice'],
+      [
+        { exclude: [VERIFIER], include: [included] },
+        'is both included and excluded',
+      ],
+    ] as const) {
+      const result = PostQuantumPatch.safeParse(value)
+      expect(result.success ? '' : result.message).toInclude(message)
+    }
+    expect(
+      PostQuantumPatch.safeParse({ exclude: [TOKEN], include: [included] })
+        .success,
+    ).toEqual(true)
   })
 })
 

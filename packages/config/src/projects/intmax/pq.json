@@ -8,10 +8,6 @@
     {
       "address": "scr:0x1d38545a33740Ab3480d9035bB3126914404423d",
       "primitives": ["BN254"]
-    },
-    {
-      "address": "scr:0xA3C2a579af4cF3853172058e5c76d273DC1542DD",
-      "primitives": ["ECDSA"]
     }
   ]
 }
