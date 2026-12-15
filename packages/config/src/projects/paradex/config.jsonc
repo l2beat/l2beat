@@ -8,7 +8,17 @@
   ],
   "overrides": {
     // canonical USDC escrow of Paradex (the starknet bridge templates carry no critical flag, see starknet/config.jsonc)
-    "eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3": { "critical": true }
+    "eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3": { "critical": true },
+    "eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0": {
+      "dependencies": { "$safeGuard": "$self" }
+    },
+    "eth:0xC03C342bfbb90884c505ae75c2a7fdc476e75a33": {
+      "nonBlockingSafeGuardFor": "safeAddress",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Safe transaction guard. Paradex Multisig 2 can remove it directly in pass-through mode or via its pre-approved 1-day self-revoke timelock."
+      }
+    }
   },
   "names": {
     "eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640": "Paradex",
