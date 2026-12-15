@@ -1,7 +1,6 @@
 import {
   Bytes,
   ChainSpecificAddress,
-  EthereumAddress,
   Hash256,
   UnixTime,
 } from '@l2beat/shared-pure'
@@ -12,7 +11,7 @@ import { IMPLEMENTATION_SLOT } from './Eip1967Proxy'
 import {
   CANONICAL_ERC1967_FACTORY,
   detectErc1967FactoryProxy,
-  parseErc1967FactoryAddress,
+  isCanonicalErc1967FactoryProxy,
 } from './Erc1967FactoryProxy'
 
 const PROXY = ChainSpecificAddress(
@@ -32,35 +31,26 @@ const CANONICAL_PROXY_BYTECODE = Bytes.fromHex(
   '0x3d3d336d6396ff2a80c067f99b3d2ab4df2414605157363d3d37363d7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc545af43d6000803e604c573d6000fd5b3d6000f35b3d3560203555604080361115604c5736038060403d373d3d355af43d6000803e604c573d6000fd',
 )
 
-// Exact runtime bytecode deployed by a non-vanity Solady ERC1967Factory (PUSH20)
-const CUSTOM_FACTORY = EthereumAddress(
-  '0x1234567890abcdef1234567890abcdef12345678',
-)
-const PUSH20_PROXY_BYTECODE = Bytes.fromHex(
+// Runtime bytecode deployed by a non-canonical Solady ERC1967Factory (PUSH20)
+const NON_CANONICAL_PUSH20_BYTECODE = Bytes.fromHex(
   '0x3d3d33731234567890abcdef1234567890abcdef1234567814605757363d3d37363d7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc545af43d6000803e6052573d6000fd5b3d6000f35b3d356020355560408036111560525736038060403d373d3d355af43d6000803e6052573d6000fd',
 )
 
-describe(parseErc1967FactoryAddress.name, () => {
-  it('extracts the canonical Solady factory address from PUSH14 runtime bytecode', () => {
-    expect(parseErc1967FactoryAddress(CANONICAL_PROXY_BYTECODE)).toEqual(
-      CANONICAL_ERC1967_FACTORY,
+describe(isCanonicalErc1967FactoryProxy.name, () => {
+  it('matches only the canonical Solady factory PUSH14 runtime bytecode', () => {
+    expect(isCanonicalErc1967FactoryProxy(CANONICAL_PROXY_BYTECODE)).toEqual(
+      true,
     )
-  })
-
-  it('extracts a 20-byte factory address from PUSH20 runtime bytecode', () => {
-    expect(parseErc1967FactoryAddress(PUSH20_PROXY_BYTECODE)).toEqual(
-      CUSTOM_FACTORY,
-    )
-  })
-
-  it('rejects non-matching or tampered bytecode', () => {
-    expect(parseErc1967FactoryAddress(Bytes.fromHex('0x6080604052'))).toEqual(
-      undefined,
-    )
+    expect(
+      isCanonicalErc1967FactoryProxy(NON_CANONICAL_PUSH20_BYTECODE),
+    ).toEqual(false)
+    expect(
+      isCanonicalErc1967FactoryProxy(Bytes.fromHex('0x6080604052')),
+    ).toEqual(false)
     const tampered = Bytes.fromHex(
       CANONICAL_PROXY_BYTECODE.toString().replace('14605157', '14605257'),
     )
-    expect(parseErc1967FactoryAddress(tampered)).toEqual(undefined)
+    expect(isCanonicalErc1967FactoryProxy(tampered)).toEqual(false)
   })
 })
 
@@ -150,7 +140,15 @@ describe(detectErc1967FactoryProxy.name, () => {
     })
   })
 
-  it('returns undefined when adminOf call reverts or implementation slot is zero', async () => {
+  it('returns undefined for non-canonical factories, reverted adminOf, or zero implementation', async () => {
+    const nonCanonicalProvider = mockObject<IProvider>({
+      chain: 'base',
+      getBytecode: async () => NON_CANONICAL_PUSH20_BYTECODE,
+    })
+    expect(
+      await detectErc1967FactoryProxy(nonCanonicalProvider, PROXY),
+    ).toEqual(undefined)
+
     const revertedAdminProvider = mockObject<IProvider>({
       chain: 'base',
       getBytecode: async () => CANONICAL_PROXY_BYTECODE,
