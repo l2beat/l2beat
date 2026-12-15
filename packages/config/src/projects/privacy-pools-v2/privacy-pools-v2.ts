@@ -252,8 +252,6 @@ export const privacyPoolsV2: BaseProject = {
       sinceTimestamp: getSinceTimestamp(ASP_REGISTRY),
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
-    recovery:
-      "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
     software:
       "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
     attributes: [

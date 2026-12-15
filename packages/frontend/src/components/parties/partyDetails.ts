@@ -3,7 +3,10 @@ import type { RosetteValue } from '~/components/rosette/types'
 import { PARTIES } from './partiesUi'
 
 export const PARTY_INTRO =
-  'Who can see private activity, stop you from using the app or take control? Each slice shows one party’s strongest power. Taking control includes acting in your name or blocking your last exit.'
+  'Who can see your activity, stop you or take control?'
+
+export const PARTY_RATING =
+  'Each slice shows the highest risk you face from one party.'
 
 export const PARTY_VERBS = {
   see: 'See',

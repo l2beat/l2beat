@@ -33,7 +33,7 @@ export function getPrivacyMethodologySections() {
     ]),
     ratings: joinBlocks([
       heading(2, 'Sovereignty'),
-      `We follow one released app through settlement and recovery. The ratings assume you follow the project’s [privacy steps](#${PRIVACY_ADVICE_ANCHOR}). Each slice shows the strongest power of one party. Ties favor take, then see, then stop.`,
+      `We follow the reference app through settlement and recovery. We assume you follow the [privacy steps](#${PRIVACY_ADVICE_ANCHOR}) with that app. Each slice takes the highest risk rating for that party. Ties favor take, then see, then stop.`,
       bulletList([
         '**See** — Green means the promised secret stays hidden. Yellow means partial disclosure or protection that takes substantial effort. Red means the party can learn the secret.',
         '**Stop** — Green means ordinary use survives the providers disappearing together. Yellow means they can refuse service. A recovery path alone does not preserve ordinary use.',

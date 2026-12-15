@@ -102,18 +102,20 @@ export function renderParties(
     parties,
     referenceApp,
     software,
-    recovery,
+    hasAdvice,
   }: Pick<
     PartiesSectionProps,
-    'parties' | 'referenceApp' | 'software' | 'recovery'
+    'parties' | 'referenceApp' | 'software' | 'hasAdvice'
   >,
   level: number,
 ) {
   return joinBlocks([
     PARTY_INTRO,
+    hasAdvice
+      ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
+      : '',
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
-    recovery ? joinBlocks(['**If providers disappear**', recovery]) : '',
     ...parties.slices.map((slice) =>
       joinBlocks([
         heading(level, slice.label),

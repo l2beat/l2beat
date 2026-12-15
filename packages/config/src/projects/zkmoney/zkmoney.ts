@@ -399,8 +399,6 @@ export const zkmoney: BaseProject = {
     runsOn: [ProjectId('aztecnetwork')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    recovery:
-      'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. The approved sUSDS image is absent from the documented public downloads. The assessed wallet requires modification to replace zk.money services.',
     // Hosted wallet build on 2026-12-10: 3fa62ef6, public tag v0.1.28 of
     // aztec-labs-eng/zkmoney. The DAI privacy reference is Desktop v0.5.0.
     // Oxide's enclave image recipe and snapshot service are public since

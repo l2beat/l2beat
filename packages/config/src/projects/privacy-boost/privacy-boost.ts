@@ -379,8 +379,6 @@ export const privacyBoost: BaseProject = {
     // Pools the hosted wallet serves (docs.privacyboost.io contract addresses).
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
-    recovery:
-      'Without the TEE operator, deposits and private transfers stop and only forced withdrawals remain.',
     software:
       "The circuits and the trusted setup transcripts are published, and every deployed verification key reproduces from them. The source code of the TEE and of the SDK's compiled core is unpublished.",
     attributes: [

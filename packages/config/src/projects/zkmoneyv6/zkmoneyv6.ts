@@ -556,8 +556,6 @@ export const zkmoneyv6: BaseProject = {
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    recovery:
-      'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. With Aztec Labs gone, a user has to host and register one themselves.',
     software:
       'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them.',
     attributes: [

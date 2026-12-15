@@ -1,4 +1,4 @@
-import type { Milestone } from '@l2beat/config'
+import type { Milestone, ProjectPrivacyApprovedList } from '@l2beat/config'
 import { formatNumberWithCommas, formatSeconds } from '@l2beat/shared-pure'
 import { useMemo, useState } from 'react'
 import type { ChartProject } from '~/components/core/chart/ChartContext'
@@ -20,20 +20,24 @@ import { ProjectSection } from '../ProjectSection'
 import { APPROVED_LIST_COPY } from '../sectionCopy'
 import type { ProjectSectionProps } from '../types'
 
+type Extractor = ProjectPrivacyApprovedList['extractor']
+
 export interface PrivacyApprovedListSectionProps extends ProjectSectionProps {
+  /** The kind of list, which decides the text and the stats shown. */
+  extractor: Extractor
   defaultRange: ChartRange
   project: ChartProject
   milestones: Milestone[]
 }
 
-const copy = APPROVED_LIST_COPY
-
 export function PrivacyApprovedListSection({
+  extractor,
   defaultRange,
   project,
   milestones,
   ...projectSectionProps
 }: PrivacyApprovedListSectionProps) {
+  const copy = APPROVED_LIST_COPY[extractor]
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
   const { data, isLoading, isPlaceholderData, shownInput } = useChartQuery(
@@ -77,7 +81,11 @@ export function PrivacyApprovedListSection({
               className="mb-4"
             />
           ))}
-          <PrivacyApprovedListStatsRow stats={stats} isLoading={isLoading} />
+          <PrivacyApprovedListStatsRow
+            extractor={extractor}
+            stats={stats}
+            isLoading={isLoading}
+          />
 
           <h3 className="mt-8 mb-2 font-bold text-heading-20">
             {copy.chartTitle}
@@ -139,12 +147,15 @@ export function PrivacyApprovedListSection({
 }
 
 function PrivacyApprovedListStatsRow({
+  extractor,
   stats,
   isLoading,
 }: {
+  extractor: Extractor
   stats: PrivacyApprovedListStats | undefined
   isLoading: boolean
 }) {
+  const copy = APPROVED_LIST_COPY[extractor]
   const compared = stats?.compared
   return (
     <ChartStats className="max-md:gap-y-4 lg:grid-cols-2">
@@ -171,33 +182,54 @@ function PrivacyApprovedListStatsRow({
           </>
         )}
       </ChartStatsItem>
-      <ChartStatsItem
-        className={STACKED_ITEM}
-        label={copy.stats.decoys.label}
-        tooltip={copy.stats.decoys.tooltip}
-        isLoading={isLoading}
-      >
-        {compared && (
-          <>
-            {/* Rounded down, as the share is a lower bound. */}
-            {compared.decoyShare === undefined
-              ? '—'
-              : `${Math.floor(compared.decoyShare * 100)}%`}
-            <StatNote>
-              {formatNumberWithCommas(compared.entries)} entries,{' '}
-              {formatNumberWithCommas(compared.deposits)} deposits
-            </StatNote>
-          </>
-        )}
-      </ChartStatsItem>
-      <ChartStatsItem
-        className={STACKED_ITEM}
-        label={copy.stats.singleDeposit.label}
-        tooltip={copy.stats.singleDeposit.tooltip}
-        isLoading={isLoading}
-      >
-        {compared && `${Math.round(compared.singleDepositShare * 100)}%`}
-      </ChartStatsItem>
+      {copy.stats.notApproved && (
+        <ChartStatsItem
+          className={STACKED_ITEM}
+          label={copy.stats.notApproved.label}
+          tooltip={copy.stats.notApproved.tooltip}
+          isLoading={isLoading}
+        >
+          {compared && (
+            <>
+              {formatNumberWithCommas(compared.notApproved)}
+              <StatNote>
+                of {formatNumberWithCommas(compared.deposits)} deposits
+              </StatNote>
+            </>
+          )}
+        </ChartStatsItem>
+      )}
+      {copy.stats.decoys && (
+        <ChartStatsItem
+          className={STACKED_ITEM}
+          label={copy.stats.decoys.label}
+          tooltip={copy.stats.decoys.tooltip}
+          isLoading={isLoading}
+        >
+          {compared && (
+            <>
+              {/* Rounded down, as the share is a lower bound. */}
+              {compared.decoyShare === undefined
+                ? '—'
+                : `${Math.floor(compared.decoyShare * 100)}%`}
+              <StatNote>
+                {formatNumberWithCommas(compared.entries)} entries,{' '}
+                {formatNumberWithCommas(compared.deposits)} deposits
+              </StatNote>
+            </>
+          )}
+        </ChartStatsItem>
+      )}
+      {copy.stats.singleDeposit && (
+        <ChartStatsItem
+          className={STACKED_ITEM}
+          label={copy.stats.singleDeposit.label}
+          tooltip={copy.stats.singleDeposit.tooltip}
+          isLoading={isLoading}
+        >
+          {compared && `${Math.round(compared.singleDepositShare * 100)}%`}
+        </ChartStatsItem>
+      )}
       <ChartStatsItem
         className={STACKED_ITEM}
         label={copy.stats.depositToUpdate.label}

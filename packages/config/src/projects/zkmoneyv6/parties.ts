@@ -113,7 +113,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'An enclave can refuse withdrawals. Replacing it requires running and registering the approved image on AWS Nitro.',
+      text: 'Withdrawals and refunds need a live enclave signature. If Aztec Labs stops signing, you can run the approved image on AWS Nitro and register the enclave.',
       sources: [
         {
           contract: 'TeeRegistry',

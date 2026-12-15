@@ -275,8 +275,6 @@ export const payy: ScalingProject = {
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
     zkCatalogId: ProjectId('barretenberg'),
-    recovery:
-      'Withdrawals must be included in a proven state update by the permissioned Payy operators. There is no mechanism for users to exit on Ethereum if the operators halt.',
     software:
       'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Transaction data is not posted anywhere public, so the state cannot be rebuilt independently.',
     attributes: [

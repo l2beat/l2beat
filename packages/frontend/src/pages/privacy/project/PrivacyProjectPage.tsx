@@ -207,7 +207,6 @@ export function PrivacyProjectPage({
                             {entry.referenceApp && (
                               <PrivacyReferenceAppStat
                                 app={entry.referenceApp}
-                                href={`#${PARTIES.sectionId}`}
                               />
                             )}
                           </div>

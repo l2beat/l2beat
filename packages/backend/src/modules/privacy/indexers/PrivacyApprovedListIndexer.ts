@@ -23,6 +23,7 @@ import {
   diffApprovedList,
   emptyApprovedListState,
   getLeanImtRoot,
+  isEmptyListRoot,
   parseApprovedListFile,
   toFieldHex,
 } from '../approved-list/approvedList'
@@ -36,14 +37,17 @@ import {
   type PrivacyLogMatch,
 } from '../utils/privacyLogIndexerUtils'
 
+type Extractor = PrivacyApprovedListIndexerConfigProperties['extractor']
+
 const aspRegistryInterface = new utils.Interface([
   'event ASPRootUpdated(uint256 indexed _root, bytes _ipfsCID)',
 ])
+const entrypointInterface = new utils.Interface([
+  'event RootUpdated(uint256 _root, string _ipfsCID, uint256 _timestamp)',
+])
 
-export const APPROVED_LIST_EVENTS: Record<
-  PrivacyApprovedListIndexerConfigProperties['extractor'],
-  string
-> = {
+export const APPROVED_LIST_EVENTS: Record<Extractor, string> = {
+  privacyPoolsRootUpdated: entrypointInterface.getEventTopic('RootUpdated'),
   privacyPoolsV2AspRootUpdated:
     aspRegistryInterface.getEventTopic('ASPRootUpdated'),
 }
@@ -78,7 +82,8 @@ type Match = PrivacyLogMatch<PrivacyApprovedListIndexerConfig>
  * Follows the lists an association set provider posts to its registry. Each
  * list is fetched by the CID posted with it, checked against that CID and to
  * rebuild the posted root, and compared with the last verified list. The
- * difference is stored, not the list.
+ * difference is stored, not the list. A root that is no hash names no file:
+ * it is stored as an empty list, see `isEmptyListRoot`.
  *
  * Rows are differences, so a row is only right after all the rows before it.
  * That is why `trimData` is left out: when a configuration's start moves, the
@@ -190,8 +195,8 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     { log, timestamp, configuration }: Match,
     state: ApprovedListState,
   ): Promise<PrivacyApprovedListUpdateRecord> {
-    const { projectId, chain } = configuration.properties
-    const { root, cid } = decodeUpdate(log)
+    const { projectId, chain, extractor } = configuration.properties
+    const { root, cid } = decodeUpdate(log, extractor)
     const base = {
       configurationId: configuration.id,
       projectId,
@@ -223,6 +228,19 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
       }
     }
 
+    const verified = (leaves: bigint[]): PrivacyApprovedListUpdateRecord => {
+      const diff = diffApprovedList(state, leaves.map(toFieldHex))
+      if (diff.removed.length > 0) {
+        this.logger.warn('Privacy approved list update removed entries', {
+          ...context,
+          removed: diff.removed.length,
+        })
+      }
+      return { ...base, status: 'verified', entries: leaves.length, ...diff }
+    }
+
+    // The root alone says that the list is empty, so no file is needed.
+    if (isEmptyListRoot(root)) return verified([])
     // What is not a CID names no file, now or later.
     if (cid === undefined) return unverified('unavailable')
     const file = await this.$.listProvider.fetch(cid)
@@ -242,14 +260,7 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
       return unverified('mismatch')
     }
 
-    const diff = diffApprovedList(state, leaves.map(toFieldHex))
-    if (diff.removed.length > 0) {
-      this.logger.warn('Privacy approved list update removed entries', {
-        ...context,
-        removed: diff.removed.length,
-      })
-    }
-    return { ...base, status: 'verified', entries: leaves.length, ...diff }
+    return verified(leaves)
   }
 
   static idToConfigurationId(
@@ -294,11 +305,19 @@ export function takeBatch(
   }
 }
 
-function decodeUpdate(log: Log): { root: bigint; cid: string | undefined } {
-  const { args } = aspRegistryInterface.parseLog(log)
+function decodeUpdate(
+  log: Log,
+  extractor: Extractor,
+): { root: bigint; cid: string | undefined } {
+  // The Entrypoint posts the CID as a string, the registry as its bytes.
+  const isEntrypoint = extractor === 'privacyPoolsRootUpdated'
+  const { args } = (
+    isEntrypoint ? entrypointInterface : aspRegistryInterface
+  ).parseLog(log)
   let cid: string | undefined
   try {
-    cid = utils.toUtf8String(args._ipfsCID)
+    // Reading a string that is no UTF-8 throws, as decoding the bytes does.
+    cid = isEntrypoint ? args._ipfsCID : utils.toUtf8String(args._ipfsCID)
   } catch {
     cid = undefined
   }

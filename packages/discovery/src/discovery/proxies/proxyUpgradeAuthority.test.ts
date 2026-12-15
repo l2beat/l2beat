@@ -1,6 +1,7 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { StructureEntry } from '../output/types'
+import { CANONICAL_ERC1967_FACTORY } from './auto/Erc1967FactoryProxy'
 import {
   getProxyAdminUpgradeAuthority,
   isDetectedProxyType,
@@ -102,5 +103,35 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
         ),
       ).toEqual({ kind: 'unverified' })
     }
+  })
+
+  it('verifies ERC1967Factory proxies only for the canonical Solady factory', () => {
+    const canonicalFactory = ChainSpecificAddress.fromLong(
+      'ethereum',
+      CANONICAL_ERC1967_FACTORY,
+    )
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', {
+          $admin: ADMIN.toString(),
+          $factory: canonicalFactory.toString(),
+        }),
+      ),
+    ).toEqual({ kind: 'verified', admins: [ADMIN] })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', {
+          $admin: ADMIN.toString(),
+          $factory: ADDR.toString(),
+        }),
+      ),
+    ).toEqual({ kind: 'unverified' })
+
+    expect(
+      getProxyAdminUpgradeAuthority(
+        entry('ERC1967Factory proxy', { $admin: ADMIN.toString() }),
+      ),
+    ).toEqual({ kind: 'unverified' })
   })
 })

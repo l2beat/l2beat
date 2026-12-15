@@ -1,3 +1,44 @@
+Generated with discovered.json: 0x6a797cf7b594485a265fa85349286778bd584350
+
+# Diff at Tue, 15 Dec 2026 11:50:00 GMT:
+
+- id: 66df1abb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796919961
+- current timestamp: 1797335338
+
+## Description
+
+FastExternalBridge is a Solady ERC1967Factory proxy. Its admin in the factory is the zero address, so the implementation set on 2026-11-12 is final.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919961 (main branch discovery), not current.
+
+```diff
+    contract FastExternalBridge (eth:0x0000000000000b07ED001607f5263D85bf28Ce4C) [facet/FacetEtherBridgeShutdown] {
+    +++ description: Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.
+      proxyType:
+-        "EIP1967 proxy"
++        "ERC1967Factory proxy"
+      values.$adminProvenance:
+-        "zero"
+      values.$pastUpgrades.0:
++        ["2024-12-20T13:32:59.000Z","0xc49cbcb42ab1522fbde6dffc00542ffef5fb8f27478c5f47cbf39d8301d0cc13",["eth:0x100524b68fe88035623F1309Bb3Db9b64e924724"]]
+      values.$pastUpgrades.1:
++        ["2025-01-20T18:56:47.000Z","0x0343fc5db0f45af45200f25fe5e204bbb5b78a7ce46b8a1728a203be2c387491",["eth:0x68c56f4D88846A4Cdce966d92D92a0636baf40FE"]]
+      values.$pastUpgrades.2:
++        ["2026-11-12T20:09:47.000Z","0x4fdfcf90351732d241ac496ba9a0f2dc920dfdabffc5ba51866b7d32dbcbdacb",["eth:0x0490244C989b73952DeaF2AE075DE2E72e877570"]]
+      values.$upgradeCount:
+-        0
++        3
+      values.$factory:
++        "eth:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
+    }
+```
+
 Generated with discovered.json: 0x0940ff9008636c9e42baacd0106a960efa2c7fd3
 
 # Diff at Mon, 14 Dec 2026 17:52:52 GMT:

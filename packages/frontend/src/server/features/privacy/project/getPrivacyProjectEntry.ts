@@ -207,12 +207,13 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.hasApprovedList) {
+  if (details.approvedListExtractor !== undefined) {
     sections.push({
       type: 'PrivacyApprovedListSection',
       props: {
         id: 'privacy-approved-list',
         title: 'Approved list',
+        extractor: details.approvedListExtractor,
         defaultRange: defaultChartRange,
         project: chartProject,
         milestones: details.milestones,
@@ -341,7 +342,7 @@ export async function getPrivacyProjectEntry(
       parties: resolvePartySources(details.parties, sections),
       referenceApp,
       software: details.software,
-      recovery: details.recovery,
+      hasAdvice: !!details.advice,
       isUnderReview: !!details.statuses.reviewStatus,
     },
   }

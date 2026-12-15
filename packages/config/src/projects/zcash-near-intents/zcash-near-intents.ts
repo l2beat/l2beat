@@ -154,8 +154,6 @@ export const zcashNearIntents: BaseProject = {
       description:
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts are public at the pool edge, so an exit hides among the pool entries that could match it in amount and time.",
     },
-    recovery:
-      'The custodial bridge operator executes every Ethereum deposit and withdrawal offchain. For the Zcash light client on NEAR, anyone staking 1,000 NEAR can relay after seven days, unless the Rainbow Bridge multisig rejects them.',
     software:
       "The Verifier, the Zcash bridge, its light client, the ZEC token, the ETH, USDC and USDT bridge tokens and Vizor's Linux release rebuild from public source and match what runs.",
     attributes: [

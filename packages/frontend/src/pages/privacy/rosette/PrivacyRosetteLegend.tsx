@@ -1,4 +1,5 @@
 import { CustomLink } from '~/components/link/CustomLink'
+import { PARTY_RATING } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import type { RosetteValue } from '~/components/rosette/types'
@@ -10,7 +11,7 @@ const LEGEND = [
   {
     sentiment: 'good',
     label: 'Low risk',
-    description: 'The party has little or no power on the reviewed path.',
+    description: 'You face little or no risk from this party.',
   },
   {
     sentiment: 'warning',
@@ -50,8 +51,7 @@ export function PrivacyRosetteLegend({ className }: { className?: string }) {
         <div className="lg:w-64 lg:shrink-0">
           <h2 className="font-semibold text-heading-16">Sovereignty</h2>
           <p className="mt-1 text-pretty text-label-value-13 text-secondary leading-4">
-            Each slice shows one party’s strongest power. Grey means the power
-            does not apply.{' '}
+            {PARTY_RATING} Grey means not applicable.{' '}
             <CustomLink href={PRIVACY_METHODOLOGY_PATH}>
               Read the methodology
             </CustomLink>

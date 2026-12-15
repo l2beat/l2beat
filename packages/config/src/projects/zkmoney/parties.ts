@@ -84,7 +84,7 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Desktop relies on Aztec Labs for its contract lists, even with custom nodes.',
+      text: 'Even with custom nodes, Desktop needs Aztec Labs’ contract lists. Replacing that service requires modifying the app.',
     },
     take: {
       sentiment: 'UnderReview',
@@ -104,7 +104,7 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Aztec Labs can refuse DAI refunds. Another operator can register an enclave using the published DAI image.',
+      text: 'Aztec Labs can refuse DAI refunds. You can run the published DAI image on AWS Nitro and register your own enclave to sign them.',
       sources: [
         {
           title: 'The image list has no download for the sUSDS image',

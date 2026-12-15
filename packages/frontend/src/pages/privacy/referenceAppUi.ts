@@ -13,6 +13,7 @@ import {
 /** Copy shared by the HTML page and its markdown alternate. */
 export const REFERENCE_APP = {
   title: 'Reference app',
+  detailsId: 'reference-app',
   tooltip: 'The most private app we checked. The privacy ratings assume it.',
   listTitle: 'Apps',
   referenceChip: 'Reference',

@@ -189,16 +189,16 @@ export function renderPrivacyAnonymitySetSection(
 
 /** The explanations around the stats, chart and table, which load in the browser. */
 export function renderPrivacyApprovedListSection(
-  props: Pick<PrivacyApprovedListSectionProps, 'id'>,
+  props: Pick<PrivacyApprovedListSectionProps, 'id' | 'extractor'>,
   level: number,
 ) {
-  const copy = APPROVED_LIST_COPY
+  const copy = APPROVED_LIST_COPY[props.extractor]
   return joinBlocks([
     ...copy.description,
     subsection(
       level,
       copy.removalsTitle,
-      joinBlocks([copy.removalsDescription, copy.sourceNote]),
+      joinBlocks(compact([copy.removalsDescription, copy.sourceNote])),
     ),
     htmlPagePointer(
       'The stats, the chart and the removed entries are shown',

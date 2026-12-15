@@ -124,8 +124,6 @@ export const moneroCakeWallet: BaseProject = {
       description:
         'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
     },
-    recovery:
-      'Deposit and payout both depend on the swap service. If it stops, funds in transit are lost or refunded at its discretion.',
     software:
       'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
     attributes: [

@@ -87,11 +87,11 @@ export function zkapiParties(setup: TrustedSetup) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The vault owner can immediately halt new deposits. Escapes already started can still finish.',
+        text: 'The owner can pause deposits and new escapes immediately. The pause does not stop pending escapes.',
       },
       take: {
         sentiment: 'bad',
-        text: 'The owner can block new escapes until deposits expire to its treasury. Withholding a signed balance lets the operator cancel an escape after spending.',
+        text: 'The owner can block new escapes until deposits expire to its treasury. You need your latest signed balance to escape. The operator can cancel with a request proof for that balance and withhold the next signature.',
       },
     },
     codebreaker: {

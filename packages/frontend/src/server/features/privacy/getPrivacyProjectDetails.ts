@@ -8,6 +8,7 @@ import type {
   ProjectGarden,
   ProjectParties,
   ProjectPermissions,
+  ProjectPrivacyApprovedList,
   ProjectPrivacyInfo,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
@@ -82,13 +83,12 @@ export interface PrivacyProjectDetails {
   promise: ProjectPrivacyInfo['promise']
   advice?: ProjectPrivacyInfo['advice']
   software: string
-  recovery?: string
   parties: ProjectParties
   referenceApp?: ProjectPrivacyReferenceApp
   anonymitySetType: PrivacyAnonymitySetType | undefined
   ellipticCurveBreakNote: string | undefined
-  /** The project's approved list is followed, see `ProjectPrivacyApprovedList`. */
-  hasApprovedList: boolean
+  /** Set when the project's approved list is followed, see `ProjectPrivacyApprovedList`. */
+  approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
@@ -317,13 +317,12 @@ export async function getPrivacyProjectDetails(
     promise: project.privacyInfo.promise,
     advice: project.privacyInfo.advice,
     software: project.privacyInfo.software,
-    recovery: project.privacyInfo.recovery,
     parties: project.parties,
     referenceApp: project.privacyInfo.referenceApp,
     anonymitySetType: getPrivacyAnonymitySetType(project),
     ellipticCurveBreakNote:
       project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
-    hasApprovedList: project.privacyInfo.approvedList !== undefined,
+    approvedListExtractor: project.privacyInfo.approvedList?.extractor,
     hasTvl: project.tvsConfig !== undefined,
     detailedDescription:
       project.privacyInfo.detailedDescription ??

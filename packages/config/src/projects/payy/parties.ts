@@ -122,7 +122,7 @@ export function payyParties(multisig: string) {
       },
       take: {
         sentiment: 'bad',
-        text: `The ${multisig} Payy multisig can upgrade the escrow immediately. Without the prover there is no forced exit.`,
+        text: `The ${multisig} Payy multisig can upgrade the escrow immediately. Without a proven update from Payy, you cannot withdraw on Ethereum.`,
         sources: [
           {
             contract: 'RollupV1',

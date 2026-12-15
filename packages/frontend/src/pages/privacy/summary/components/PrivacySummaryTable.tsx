@@ -9,6 +9,7 @@ import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
 import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
+import { PARTY_INTRO, PARTY_RATING } from '~/components/parties/partyDetails'
 import { BasicTable } from '~/components/table/BasicTable'
 import {
   ProjectNameCell,
@@ -119,8 +120,7 @@ function getColumns(anonymitySetTooltip: string | undefined) {
       sortingFn: (a, b) => compareSovereignty(a.original, b.original),
       meta: {
         align: 'center',
-        tooltip:
-          'Who can see private activity, stop you or take control? Each slice shows one party’s strongest power.',
+        tooltip: `${PARTY_INTRO} ${PARTY_RATING}`,
       },
     }),
     ...withChangeSort(

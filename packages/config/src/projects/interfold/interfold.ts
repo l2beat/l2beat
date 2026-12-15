@@ -190,8 +190,6 @@ export const interfold: BaseProject = {
       description:
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
-    recovery:
-      "Every ballot needs a signature from Interfold's CRISP server, whose address is fixed in CRISPProgram.",
     software:
       "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, since the binary embeds unpublished file paths from the builder's machine.",
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],

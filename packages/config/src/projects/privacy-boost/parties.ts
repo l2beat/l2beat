@@ -92,7 +92,7 @@ export function privacyBoostParties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'That enclave can refuse a transfer or stop settling. A forced withdrawal still leaves, in public.',
+        text: 'The enclave can refuse individual transfers. If it shuts down, deposits and private transfers stop. You can still force a public withdrawal.',
       },
       take: {
         sentiment: 'bad',
