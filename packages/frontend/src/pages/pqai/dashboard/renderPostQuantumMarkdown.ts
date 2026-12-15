@@ -29,6 +29,7 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { formatTimestamp } from '~/utils/dates'
+import { optionToDays } from '~/utils/range/range'
 import { formatPercent, formatShare } from './formatShare'
 import {
   POST_QUANTUM_ACTION_ORDER,
@@ -106,7 +107,10 @@ function renderTotals(
     ? [
         formatAggregateTvsLine(
           sumValues(newest.values),
-          oldest && sumValues(oldest.values),
+          oldest && {
+            usd: sumValues(oldest.values),
+            timestamp: oldest.timestamp,
+          },
           newest.timestamp,
           summary.affectedProjectsWithTvs,
           summary.affectedProjects,
@@ -151,20 +155,33 @@ function renderTotals(
 
 function formatAggregateTvsLine(
   latestUsd: number,
-  oldestUsd: number | undefined,
+  oldest: { usd: number; timestamp: number } | undefined,
   syncedUntil: number,
   coveredProjects: number,
   affectedProjects: number,
 ): string {
   const change =
-    oldestUsd !== undefined && oldestUsd > 0
-      ? `, ${formatSignedPercent(latestUsd / oldestUsd - 1)} / ${POST_QUANTUM_CHART_RANGE}`
+    oldest !== undefined && oldest.usd > 0
+      ? `, ${formatSignedPercent(latestUsd / oldest.usd - 1)} ${formatChangePeriod(oldest.timestamp, syncedUntil)}`
       : ''
   const scope =
     coveredProjects < affectedProjects
       ? `${coveredProjects} of ${affectedProjects} affected projects with tracked TVS`
       : 'affected projects'
   return `- Value secured (${scope}): ${formatUsd(latestUsd)} (L2/L3 canonical overlap counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
+}
+
+/**
+ * What a change between the chart's first and last point is over: the chart's
+ * range when the chart reaches back that far, else the day it starts. A chart
+ * with less history must not read as a change over the whole range.
+ */
+export function formatChangePeriod(oldest: number, newest: number): string {
+  // The last point can trail the range's end by a sync delay
+  const rangeDays = optionToDays(POST_QUANTUM_CHART_RANGE) - 2
+  return newest - oldest >= rangeDays * UnixTime.DAY
+    ? `/ ${POST_QUANTUM_CHART_RANGE}`
+    : `since ${formatTimestamp(oldest)}`
 }
 
 function renderCryptography(projects: PostQuantumProjects) {
@@ -304,7 +321,7 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
           ? `Replaced via ${via.parentName}.${via.field}`
           : `Upgraded via ${via.parentName}`
         return via.actors.length > 0
-          ? `${step} (${via.actors.slice(0, 2).join(', ')})`
+          ? `${step} (${listSome(via.actors, 2)})`
           : step
       })
       if (steps.length > 0) return listSome(steps, 3)
@@ -314,7 +331,7 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
     }
     case 'unknown':
       return contract.unknownReasons.length > 0
-        ? contract.unknownReasons.slice(0, 2).join(', ')
+        ? listSome(contract.unknownReasons, 2)
         : 'Unreviewed'
   }
 }
