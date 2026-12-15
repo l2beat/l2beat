@@ -183,7 +183,12 @@
     // VALIDATION_MANAGER_STORAGE_SLOT packs rootValidator (bytes21: 1-byte type
     // + 20-byte validator address) in the lower 21 bytes, so its bottom 20 bytes
     // are the active root validator contract (ECDSAValidator).
+    // Marked non-critical because upgrading this smart account only affects the
+    // operator wallet itself (it holds no user funds and cannot upgrade protocol
+    // contracts), so its EOA owner should not trigger the critical-upgrade red
+    // warning.
     "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "category": "non-critical",
       "description": "Upgradeable Kernel v0.3.1 ERC-4337 smart account. Its root ECDSA validator delegates arbitrary execution, module management, validator changes, and implementation upgrades to a single owner key.",
       "ignoreMethods": ["supportsModule"],
       "ignoreRelatives": ["entrypoint"],

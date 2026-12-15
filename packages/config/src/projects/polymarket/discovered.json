@@ -3210,7 +3210,8 @@
       "implementationNames": {
         "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "Kernel",
         "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": "Kernel"
-      }
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
     },
     {
       "name": "CtfCollateralAdapter",
@@ -20401,8 +20402,7 @@
           "from": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
           "role": ".rootValidatorOwner"
         }
-      ],
-      "eoaWithUpgradePermissions": true
+      ]
     },
     "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C": {
       "directlyReceivedPermissions": [

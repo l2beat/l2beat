@@ -1,8 +1,8 @@
-Generated with discovered.json: 0x453bc910a091ffab6095efa03329496a2d069f0e
+Generated with discovered.json: 0xb1467d0913662f9c906f0d01cf5477d2088d7088
 
-# Diff at Tue, 15 Dec 2026 15:42:55 GMT:
+# Diff at Tue, 15 Dec 2026 15:51:11 GMT:
 
-- id: cdf47152
+- id: 21d57ef4
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1785484385
 - current timestamp: 1785484385
@@ -34,6 +34,8 @@ discovery. Values are for block 1785484385 (main branch discovery), not current.
 +        "Upgradeable Kernel v0.3.1 ERC-4337 smart account. Its root ECDSA validator delegates arbitrary execution, module management, validator changes, and implementation upgrades to a single owner key."
       fieldMeta:
 +        {"rootValidator":{"severity":"HIGH"},"rootValidatorAddress":{"severity":"HIGH","description":"Active root validator module extracted from Kernel's VALIDATION_MANAGER_STORAGE_SLOT."},"rootValidatorOwner":{"severity":"HIGH","description":"Owner registered for this account in the root ECDSAValidator module."}}
+      category:
++        {"name":"Non-Critical","priority":0}
       directlyReceivedPermissions:
 +        [{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.","role":".admins"}]
     }
