@@ -1420,12 +1420,17 @@ export interface ProjectPrivacyApprovedList {
   registry: ChainSpecificAddress
   sinceTimestamp: UnixTime
   /**
-   * Names the registry's update event and the format of the list file:
+   * Names the registry's update event and the format of the list file. The
+   * CID names a JSON file with every level of a LeanIMT over Poseidon, leaves
+   * first, in both:
+   * - privacyPoolsRootUpdated: `RootUpdated(uint256 _root, string _ipfsCID,
+   *   uint256 _timestamp)`. A leaf is a deposit's label, which the deposit
+   *   event shows, so every entry can be matched to its deposit.
    * - privacyPoolsV2AspRootUpdated: `ASPRootUpdated(uint256 indexed _root,
-   *   bytes _ipfsCID)`. The CID names a JSON file with every level of a
-   *   LeanIMT over Poseidon, leaves first.
+   *   bytes _ipfsCID)`. A leaf is the hash of a label no deposit event shows,
+   *   so the list can hold decoys.
    */
-  extractor: 'privacyPoolsV2AspRootUpdated'
+  extractor: 'privacyPoolsRootUpdated' | 'privacyPoolsV2AspRootUpdated'
 }
 
 export type ProjectPrivacyRelayerTracking =

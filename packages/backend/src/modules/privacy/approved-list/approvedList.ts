@@ -63,6 +63,22 @@ export async function getLeanImtRoot(
   return level[0]
 }
 
+/**
+ * A root is a hash: a Poseidon node, or the single leaf of a one-entry list,
+ * which is a label or its hash. A hash falls below this bound once in 2^126
+ * tries, so a smaller root was typed in, not built from a list.
+ */
+const SMALLEST_HASH = 2n ** 128n
+
+/**
+ * True for a root that no entry can be proved against, which makes the list
+ * empty whatever file is posted with it. A registry that rejects a zero root
+ * is emptied by posting 1.
+ */
+export function isEmptyListRoot(root: bigint): boolean {
+  return root < SMALLEST_HASH
+}
+
 /** A leaf or root as stored: 32 bytes of hex. */
 export function toFieldHex(value: bigint): string {
   return `0x${value.toString(16).padStart(64, '0')}`

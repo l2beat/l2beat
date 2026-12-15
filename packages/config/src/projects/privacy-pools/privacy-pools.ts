@@ -257,6 +257,11 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
+    approvedList: {
+      registry: ENTRYPOINT.address,
+      sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
+      extractor: 'privacyPoolsRootUpdated',
+    },
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {

@@ -30,6 +30,9 @@ const EVENT = APPROVED_LIST_EVENTS.privacyPoolsV2AspRootUpdated
 const registryInterface = new utils.Interface([
   'event ASPRootUpdated(uint256 indexed _root, bytes _ipfsCID)',
 ])
+const entrypointInterface = new utils.Interface([
+  'event RootUpdated(uint256 _root, string _ipfsCID, uint256 _timestamp)',
+])
 
 // Days ago, so a list no gateway can find is past its time for retries.
 const FROM = UnixTime.toStartOf(UnixTime.now(), 'day') - 3 * UnixTime.DAY
@@ -78,6 +81,69 @@ describe(PrivacyApprovedListIndexer.name, () => {
         status: 'verified',
         entries: 4,
         added: [leaf(2)],
+        removed: [],
+        returned: [leaf(2)],
+      },
+    ])
+  })
+
+  it('reads the updates of a v1 Entrypoint, which posts the CID as a string', async () => {
+    const first = list(1, [1n, 2n])
+    const { indexer, upsertMany, fetch } = await setup({
+      logs: [await entrypointLog(first, { block: 100, hour: 1 })],
+      files: [first],
+    })
+    const v1 = configuration('privacyPoolsRootUpdated')
+
+    await (await indexer.multiUpdate(FROM, TO, [v1]))()
+
+    expect(fetch).toHaveBeenOnlyCalledWith(first.cid)
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
+      {
+        ...(await row(first, { block: 100, hour: 1 })),
+        status: 'verified',
+        entries: 2,
+        added: [leaf(1), leaf(2)],
+        removed: [],
+        returned: [],
+      },
+    ])
+  })
+
+  it('stores a root that is no hash as an empty list, without a fetch', async () => {
+    const first = list(1, [1n, 2n])
+    // The halt of v1 on 2026-03-11: root 1 with a string that is no CID.
+    const halt = { ...list(2, [1n]), cid: 'eEEeeeeEEEeeeEEEeeee' }
+    const haltLog = await updateLog(halt, { block: 101, hour: 2 })
+    const third = list(3, [2n, 3n])
+    const { indexer, upsertMany, fetch } = await setup({
+      logs: [
+        await updateLog(first, { block: 100, hour: 1 }),
+        haltLog,
+        await updateLog(third, { block: 102, hour: 3 }),
+      ],
+      files: [first, third],
+    })
+
+    await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
+
+    expect(fetch).toHaveBeenCalledTimes(2)
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
+      expect.subset({ blockNumber: 100, status: 'verified', entries: 2 }),
+      {
+        ...(await row(halt, { block: 101, hour: 2 })),
+        cid: haltLog.data.slice(0, 255),
+        status: 'verified',
+        entries: 0,
+        added: [],
+        removed: [leaf(1), leaf(2)],
+        returned: [],
+      },
+      {
+        ...(await row(third, { block: 102, hour: 3 })),
+        status: 'verified',
+        entries: 2,
+        added: [leaf(2), leaf(3)],
         removed: [],
         returned: [leaf(2)],
       },
@@ -143,7 +209,7 @@ describe(PrivacyApprovedListIndexer.name, () => {
   })
 
   it('replays the stored differences again after a failed update', async () => {
-    const first = list(1, [1n])
+    const first = list(1, [1n, 2n])
     const { indexer, getDiffsBefore, upsertMany } = await setup({
       logs: [await updateLog(first, { block: 100, hour: 1 })],
       files: [first],
@@ -159,8 +225,8 @@ describe(PrivacyApprovedListIndexer.name, () => {
       {
         ...(await row(first, { block: 100, hour: 1 })),
         status: 'verified',
-        entries: 1,
-        added: [leaf(1)],
+        entries: 2,
+        added: [leaf(1), leaf(2)],
         removed: [],
         returned: [],
       },
@@ -168,7 +234,7 @@ describe(PrivacyApprovedListIndexer.name, () => {
   })
 
   it('retries a recent list that no gateway has', async () => {
-    const missing = list(1, [1n])
+    const missing = list(1, [1n, 2n])
     // The range starts at the update, so it holds it at any time of day.
     const from = UnixTime.now() - UnixTime.HOUR
     const { indexer, upsertMany } = await setup({
@@ -183,7 +249,7 @@ describe(PrivacyApprovedListIndexer.name, () => {
   })
 
   it('stores an old list that no gateway has and compares the next with the last verified one', async () => {
-    const missing = list(2, [1n])
+    const missing = list(2, [1n, 4n])
     const next = list(3, [2n, 3n])
     const { indexer, upsertMany } = await setup({
       logs: [
@@ -281,7 +347,7 @@ describe(PrivacyApprovedListIndexer.name, () => {
   })
 
   it('stores what is not a CID at once, without a fetch', async () => {
-    const posted = { ...list(1, [1n]), cid: '../../etc/passwd' }
+    const posted = { ...list(1, [1n, 2n]), cid: '../../etc/passwd' }
     const log = await updateLog(posted, { block: 100, hour: 1 })
     const { indexer, upsertMany, fetch } = await setup({
       logs: [log],
@@ -435,6 +501,28 @@ async function updateLog(list: TestList, position: LogPosition): Promise<Log> {
   }
 }
 
+async function entrypointLog(
+  list: TestList,
+  position: LogPosition,
+): Promise<Log> {
+  const root = (await getLeanImtRoot(list.leaves)) as bigint
+  const encoded = entrypointInterface.encodeEventLog('RootUpdated', [
+    root,
+    list.cid,
+    timestampOf(position),
+  ])
+  return {
+    address: REGISTRY.toString(),
+    topics: encoded.topics,
+    data: encoded.data,
+    blockNumber: position.block,
+    blockHash: '0xblock',
+    transactionHash: `0xtx${position.block}`,
+    logIndex: 0,
+    blockTimestamp: timestampOf(position),
+  }
+}
+
 async function row(list: TestList | undefined, position: LogPosition) {
   if (!list) throw new Error('Missing list')
   return {
@@ -529,21 +617,25 @@ function match(
   }
 }
 
-function properties(): PrivacyApprovedListIndexerConfigProperties {
+function properties(
+  extractor: PrivacyApprovedListIndexerConfigProperties['extractor'] = 'privacyPoolsV2AspRootUpdated',
+): PrivacyApprovedListIndexerConfigProperties {
   return {
     projectId: 'privacy-pools-v2',
     chain: 'ethereum',
     address: REGISTRY,
     sinceTimestamp: UnixTime(0),
-    event: EVENT,
-    extractor: 'privacyPoolsV2AspRootUpdated',
+    event: APPROVED_LIST_EVENTS[extractor],
+    extractor,
   }
 }
 
-function configuration(): Configuration<PrivacyApprovedListIndexerConfig> {
+function configuration(
+  extractor?: PrivacyApprovedListIndexerConfigProperties['extractor'],
+): Configuration<PrivacyApprovedListIndexerConfig> {
   const config: PrivacyApprovedListIndexerConfig = {
     id: 'config-1',
-    ...properties(),
+    ...properties(extractor),
   }
 
   return {

@@ -23,6 +23,7 @@ import {
   diffApprovedList,
   emptyApprovedListState,
   getLeanImtRoot,
+  isEmptyListRoot,
   parseApprovedListFile,
   toFieldHex,
 } from '../approved-list/approvedList'
@@ -36,14 +37,17 @@ import {
   type PrivacyLogMatch,
 } from '../utils/privacyLogIndexerUtils'
 
+type Extractor = PrivacyApprovedListIndexerConfigProperties['extractor']
+
 const aspRegistryInterface = new utils.Interface([
   'event ASPRootUpdated(uint256 indexed _root, bytes _ipfsCID)',
 ])
+const entrypointInterface = new utils.Interface([
+  'event RootUpdated(uint256 _root, string _ipfsCID, uint256 _timestamp)',
+])
 
-export const APPROVED_LIST_EVENTS: Record<
-  PrivacyApprovedListIndexerConfigProperties['extractor'],
-  string
-> = {
+export const APPROVED_LIST_EVENTS: Record<Extractor, string> = {
+  privacyPoolsRootUpdated: entrypointInterface.getEventTopic('RootUpdated'),
   privacyPoolsV2AspRootUpdated:
     aspRegistryInterface.getEventTopic('ASPRootUpdated'),
 }
@@ -190,8 +194,8 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     { log, timestamp, configuration }: Match,
     state: ApprovedListState,
   ): Promise<PrivacyApprovedListUpdateRecord> {
-    const { projectId, chain } = configuration.properties
-    const { root, cid } = decodeUpdate(log)
+    const { projectId, chain, extractor } = configuration.properties
+    const { root, cid } = decodeUpdate(log, extractor)
     const base = {
       configurationId: configuration.id,
       projectId,
@@ -223,6 +227,24 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
       }
     }
 
+    const verified = (leaves: bigint[]) => {
+      const diff = diffApprovedList(state, leaves.map(toFieldHex))
+      if (diff.removed.length > 0) {
+        this.logger.warn('Privacy approved list update removed entries', {
+          ...context,
+          removed: diff.removed.length,
+        })
+      }
+      return {
+        ...base,
+        status: 'verified' as const,
+        entries: leaves.length,
+        ...diff,
+      }
+    }
+
+    // The root alone says that the list is empty, so no file is needed.
+    if (isEmptyListRoot(root)) return verified([])
     // What is not a CID names no file, now or later.
     if (cid === undefined) return unverified('unavailable')
     const file = await this.$.listProvider.fetch(cid)
@@ -242,14 +264,7 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
       return unverified('mismatch')
     }
 
-    const diff = diffApprovedList(state, leaves.map(toFieldHex))
-    if (diff.removed.length > 0) {
-      this.logger.warn('Privacy approved list update removed entries', {
-        ...context,
-        removed: diff.removed.length,
-      })
-    }
-    return { ...base, status: 'verified', entries: leaves.length, ...diff }
+    return verified(leaves)
   }
 
   static idToConfigurationId(
@@ -294,11 +309,22 @@ export function takeBatch(
   }
 }
 
-function decodeUpdate(log: Log): { root: bigint; cid: string | undefined } {
-  const { args } = aspRegistryInterface.parseLog(log)
+/** The root and the CID as text. Both registries post the same kind of file. */
+function decodeUpdate(
+  log: Log,
+  extractor: Extractor,
+): { root: bigint; cid: string | undefined } {
+  const { args } =
+    extractor === 'privacyPoolsRootUpdated'
+      ? entrypointInterface.parseLog(log)
+      : aspRegistryInterface.parseLog(log)
   let cid: string | undefined
   try {
-    cid = utils.toUtf8String(args._ipfsCID)
+    // Reading a string that is no UTF-8 throws, as decoding the bytes does.
+    cid =
+      extractor === 'privacyPoolsRootUpdated'
+        ? args._ipfsCID
+        : utils.toUtf8String(args._ipfsCID)
   } catch {
     cid = undefined
   }
