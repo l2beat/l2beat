@@ -279,7 +279,13 @@ function classifyEdges(
     }
 
     for (const [field, value] of Object.entries(entry.values ?? {})) {
-      if (field.startsWith('$') && field !== '$libraries') continue
+      if (
+        field.startsWith('$') &&
+        field !== '$libraries' &&
+        field !== '$safeGuard'
+      ) {
+        continue
+      }
 
       const dep = getFieldDep(perm, field)
       const isMutable = mutatedFields.has(field)
