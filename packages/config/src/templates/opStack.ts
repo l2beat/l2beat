@@ -320,6 +320,7 @@ function opStackCommon(
     | 'purposes'
     | 'stacks'
     | 'warning'
+    | 'tvsWarning'
   >
 } {
   const optimismPortalTokens = [
@@ -405,6 +406,13 @@ function opStackCommon(
     capability: templateVars.capability ?? 'universal',
     reviewStatus: templateVars.reviewStatus,
     display: {
+      tvsWarning: sharesEthLockbox(templateVars)
+        ? {
+            value:
+              'ETH is pooled in an ETHLockbox shared with other chains. The TVS counts the share that came in through this chain.',
+            sentiment: 'warning',
+          }
+        : undefined,
       purposes: templateVars.overridingPurposes ?? [
         'Universal',
         ...(templateVars.additionalPurposes ?? []),

@@ -121,7 +121,7 @@
       "name": "DelayedWETH",
       "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
       "type": "Contract",
-      "template": "opstack/DelayedWETH_opcm10",
+      "template": "opstack/DelayedWETH_settableDelay",
       "sourceHashes": [
         "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
         "0x2bfc1e9056d114bf9d43613effc7205002c6260e4e4d6d5c9164e7457f57d4c0"
@@ -1924,7 +1924,7 @@
       "name": "OptimismPortal2",
       "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
       "type": "Contract",
-      "template": "opstack/OptimismPortal2_opcm10",
+      "template": "opstack/OptimismPortal2_settableDelay",
       "sourceHashes": [
         "0x2cdcfef705094aaac53d507bad64d27b48ea5a9c11a7fadffacc192aab7a823f",
         "0x9c6e024e3b947966034a43fd51d3580f2d14e0801c6e5ab8b70892cc31958865"
@@ -2178,7 +2178,7 @@
       "name": "AnchorStateRegistry",
       "address": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
       "type": "Contract",
-      "template": "opstack/AnchorStateRegistry_opcm10",
+      "template": "opstack/AnchorStateRegistry_settableDelay",
       "sourceHashes": [
         "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
         "0x62af7dabbe2e3905210261fbe077496498658a5c1ce40e425cc8535a1a0bcf76"
@@ -5604,8 +5604,8 @@
     "lido/L1LidoTokensBridge": "0xfbf3e83ab86a74d691bbceaf7d057f48ce1eb84928da555a82dee64747e5facc",
     "maker/L1Escrow": "0x98107b0558e4626b48569fdbbad9fba978047c3875c34b905adaa25d98e63d2a",
     "opstack/AddressManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
-    "opstack/AnchorStateRegistry_opcm10": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
-    "opstack/DelayedWETH_opcm10": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
+    "opstack/AnchorStateRegistry_settableDelay": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
+    "opstack/DelayedWETH_settableDelay": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
     "opstack/DeputyPauseModule": "0xe46d6b875d0718adfa6f3783ee2f33a13279377fe7a4db0cc72891b0bce55e9a",
     "opstack/DisputeGameFactory_v2": "0xaa57a6d06b584640b5e7df1b1ca0605b79f694c4380d21737d81c645b3d617d1",
     "opstack/ETHLockbox": "0xbca5a6b0a56b06aa96214339bdd4b866d129669b545b4d36c8c86bc684f2fc8b",
@@ -5629,7 +5629,7 @@
     "opstack/Layer2/SequencerFeeVault_karst": "0x1e841246c5db643208c1cc742c0f02036672e48e3ef31425be11bd69b342355d",
     "opstack/MIPS": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "opstack/OptimismMintableERC20Factory": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "opstack/OptimismPortal2_opcm10": "0xc56acbd63f8305933cae46b2d38637f928bb0af87468daf98b3dbdd21389c2b5",
+    "opstack/OptimismPortal2_settableDelay": "0xc56acbd63f8305933cae46b2d38637f928bb0af87468daf98b3dbdd21389c2b5",
     "opstack/PreimageOracle": "0x6c435c8491ea31b14ac576d12c5ae3988f849f8c365b3989e522aba5f84ca1ec",
     "opstack/SuperchainConfig_expiry": "0x0b7f77df80d54ec62e70b2baa4cadfc7ac29a79be6ceaae3ce2d8a39017e71ec",
     "opstack/SuperFaultDisputeGame": "0xe700487053704fb924edde231c30f9f105c368a6cc367633f117d07672f2fd74",

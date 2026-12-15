@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x1060148b8ab5b0c2f1b5d32476bcb7bee4159f97
+Generated with discovered.json: 0xaaddaa1815e01b8ec9e89dd5c4dd3553c60743cc
 
-# Diff at Tue, 15 Dec 2026 15:52:39 GMT:
+# Diff at Tue, 15 Dec 2026 17:07:51 GMT:
 
 - id: c15d2b6e
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -47,11 +47,11 @@ Version changes and implementation diffs:
 ```
 
 ```diff
-    contract DelayedWETH (eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162) [opstack/DelayedWETH_opcm10] {
+    contract DelayedWETH (eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162) [opstack/DelayedWETH_settableDelay] {
     +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds. The ProxyAdmin owner can change the withdrawal delay within bounds fixed in the implementation, without an upgrade.
       template:
 -        "opstack/DelayedWETH"
-+        "opstack/DelayedWETH_opcm10"
++        "opstack/DelayedWETH_settableDelay"
       sourceHashes.1:
 -        "0x02609c2374653d3ec97ddd154d41a72c2eb2335ffc0405b036171512f6d7b187"
 +        "0x2bfc1e9056d114bf9d43613effc7205002c6260e4e4d6d5c9164e7457f57d4c0"
@@ -315,11 +315,11 @@ Version changes and implementation diffs:
 ```
 
 ```diff
-    contract OptimismPortal2 (eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed) [opstack/OptimismPortal2_opcm10] {
+    contract OptimismPortal2 (eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed) [opstack/OptimismPortal2_settableDelay] {
     +++ description: The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the SuperFaultDisputeGame. The ProxyAdmin owner can change the proof maturity delay within bounds fixed in the implementation, without an upgrade.
       template:
 -        "opstack/OptimismPortal2"
-+        "opstack/OptimismPortal2_opcm10"
++        "opstack/OptimismPortal2_settableDelay"
       sourceHashes.1:
 -        "0x9ee4540859351bc4af37b89f7fa89dc8e2155d3c50d5014479d4e2f1fb12e110"
 +        "0x9c6e024e3b947966034a43fd51d3580f2d14e0801c6e5ab8b70892cc31958865"
@@ -421,7 +421,7 @@ Version changes and implementation diffs:
 
 ```diff
 +   Status: CREATED
-    contract AnchorStateRegistry (eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E) [opstack/AnchorStateRegistry_opcm10]
+    contract AnchorStateRegistry (eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E) [opstack/AnchorStateRegistry_settableDelay]
     +++ description: Contains the latest confirmed state root that can be used as a starting point in a dispute game. It also stores the respected game type, the retirement timestamp and the dispute game finality delay. The ProxyAdmin owner can change the finality delay within bounds fixed in the implementation, without an upgrade.
 ```
 
