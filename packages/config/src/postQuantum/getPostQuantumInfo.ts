@@ -50,9 +50,10 @@ type Classification = ProjectPostQuantumContract extends infer C
  * each of them off it.
  *
  * The base list is every contract that calls an elliptic-curve or pairing
- * precompile, plus every EOA that holds a permission itself: its key is an
- * ECDSA key. The patch removes the ones a reviewer found not to matter and
- * adds the ones the bytecode scan cannot see.
+ * precompile, plus every Safe and EOA that holds a permission itself: a Safe
+ * acts on its owners' ECDSA signatures, and an EOA's key is an ECDSA key. The
+ * patch removes the ones a reviewer found not to matter and adds the ones the
+ * bytecode scan cannot see.
  *
  * @param entries every entry of the project, with permissions attached
  * @param mutability discovery's verdict for every contract of the project's
@@ -97,26 +98,32 @@ export function getPostQuantumInfo(
   const result: ProjectPostQuantumContract[] = []
   for (const [address, entry] of contracts) {
     if (patch.exclude.includes(address)) continue
+    const name = entry.name ?? ChainSpecificAddress.address(address)
+
+    if (entry.proxyType === 'gnosis safe') {
+      // A Safe matters to a project only through what it is allowed to do.
+      if (!holdsPermission(entry)) continue
+      result.push({
+        address,
+        name,
+        // A Safe acts on its owners' ECDSA signatures. That holds on every
+        // chain, so it does not wait for a bytecode scan to find the call.
+        primitives: sortPrimitives([
+          'ECDSA',
+          ...getScannedPrimitives(entry),
+          ...(included.get(address) ?? []),
+        ]),
+        kind: 'signerMigration',
+        actorType: 'safe',
+      })
+      continue
+    }
+
     const primitives = sortPrimitives([
       ...getScannedPrimitives(entry),
       ...(included.get(address) ?? []),
     ])
     if (primitives.length === 0) continue
-    const name = entry.name ?? ChainSpecificAddress.address(address)
-
-    if (entry.proxyType === 'gnosis safe') {
-      // A Safe matters to a project only through what it is allowed to do.
-      if (holdsPermission(entry)) {
-        result.push({
-          address,
-          name,
-          primitives,
-          kind: 'signerMigration',
-          actorType: 'safe',
-        })
-      }
-      continue
-    }
 
     // The analysis covers every contract of the cluster the entries come from.
     const verdict = mutability.get(address)

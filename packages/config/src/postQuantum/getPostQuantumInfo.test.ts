@@ -227,6 +227,44 @@ describe(getPostQuantumInfo.name, () => {
     ])
   })
 
+  it('lists a Safe holding a permission on a chain the bytecode scan does not cover', () => {
+    const l2Safe = ChainSpecificAddress(
+      'arb1:0x0000000000000000000000000000000000000003',
+    )
+    const unscanned: EntryParameters = {
+      type: 'Contract',
+      address: l2Safe,
+      name: 'L2 Multisig',
+      proxyType: 'gnosis safe',
+      values: {},
+    }
+    expect(
+      getPostQuantumInfo([unscanned], patch({}), verdicts()).contracts,
+    ).toEqual([])
+    const permissioned: EntryParameters = {
+      ...unscanned,
+      receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+    }
+    expect(
+      getPostQuantumInfo([permissioned], patch({}), verdicts()).contracts,
+    ).toEqual([
+      {
+        address: l2Safe,
+        name: 'L2 Multisig',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'safe',
+      },
+    ])
+    expect(
+      getPostQuantumInfo(
+        [permissioned],
+        patch({ exclude: [l2Safe.toString()] }),
+        verdicts(),
+      ).contracts,
+    ).toEqual([])
+  })
+
   it('says when the precompile scan of some contract was incomplete', () => {
     const result = getPostQuantumInfo(
       [
