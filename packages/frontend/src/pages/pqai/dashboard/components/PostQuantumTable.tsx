@@ -244,7 +244,8 @@ function TvsCell({
 function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
   const isBn254 = primitive === 'BN254'
   return (
-    <Tooltip>
+    // BN254's tooltip holds a link, so the pointer has to be able to enter it
+    <Tooltip disableHoverableContent={!isBn254}>
       <TooltipTrigger
         className={cn(
           isBn254
