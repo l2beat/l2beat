@@ -9,6 +9,7 @@ import type {
 } from '@l2beat/config'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { APPROVED_LIST_COPY } from '~/components/projects/sections/sectionCopy'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import type { PrivacyAsset } from '~/server/features/privacy/types'
@@ -304,6 +305,29 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
+  it('explains the approved list and points to its data', () => {
+    const markdown = renderPrivacyProjectMarkdown({
+      ...ENTRY,
+      sections: [
+        ...SECTIONS,
+        chartSection(
+          'PrivacyApprovedListSection',
+          'privacy-approved-list',
+          'Approved list',
+        ),
+      ],
+    })
+    const section = getSection(markdown, 'Approved list')
+
+    for (const paragraph of APPROVED_LIST_COPY.description) {
+      expect(section).toInclude(paragraph)
+    }
+    expect(section).toInclude(`### ${APPROVED_LIST_COPY.removalsTitle}`)
+    expect(section).toInclude(
+      'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
+    )
+  })
+
   describe('privacy section', () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')
@@ -596,8 +620,13 @@ function chartSection(
   type:
     | 'TvsValueSection'
     | 'PrivacyAnonymitySetSection'
+    | 'PrivacyApprovedListSection'
     | 'PrivacyFlowsSection',
-  id: 'privacy-tvl' | 'privacy-anonymity-set' | 'privacy-flows',
+  id:
+    | 'privacy-tvl'
+    | 'privacy-anonymity-set'
+    | 'privacy-approved-list'
+    | 'privacy-flows',
   title: string,
   props: object = {},
 ) {

@@ -220,6 +220,19 @@ export async function getPrivacyProjectEntry(
     })
   }
 
+  if (details.hasApprovedList) {
+    sections.push({
+      type: 'PrivacyApprovedListSection',
+      props: {
+        id: 'privacy-approved-list',
+        title: 'Approved list',
+        defaultRange: defaultChartRange,
+        project: chartProject,
+        milestones: details.milestones,
+      },
+    })
+  }
+
   if (hasTrackedAssets) {
     sections.push({
       type: 'PrivacyFlowsSection',
