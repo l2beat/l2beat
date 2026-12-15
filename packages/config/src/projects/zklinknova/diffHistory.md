@@ -1,3 +1,450 @@
+Generated with discovered.json: 0x380506887cd0bf9c7200326a535c57b3b4c931e5
+
+# Diff at Mon, 14 Dec 2026 17:53:28 GMT:
+
+- id: 8ca717ad
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1753687799
+- current timestamp: 1753687799
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1753687799 (main branch discovery), not current.
+
+```diff
+    contract ArbitrumL2Gateway (arb1:0x7bd79DEd935B542fb22c74305a4d2A293C18483a) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract ArbitrumOwner (arb1:0xa29fFe244898CBec19DFEaAfB5cE671389FfF60F) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ArbitrumL1ERC20Bridge (arb1:0xfB0Ad0B3C2605A7CA33d6badd0C685E11b8F5585) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract ArbitrumzkLink (arb1:0xFF73a1a1d27951A005eb23276dc99CB7F8d5420A) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract BaseL2Gateway (base:0x1054Ff8B3B7B9F68d2e55C4A42E8952332c69011) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract BaseL1ERC20Bridge (base:0x80d12A78EfE7604F00ed07aB2f16F643301674D5) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract BasezkLink (base:0xE473ce141b1416Fe526eb63Cf7433b7B8d7264Dd) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract BaseOwner (base:0xEf1c84A2fdCE663b75dB3F822cBe1cFddaaa162C) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract BlastzkLink (blastmainnet:0x29BA92Fe724beD5c5EBfd0099F2F64a6DC5078FD) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract BlastL2Gateway (blastmainnet:0x3f64e2e09732969813904a8473074CFADeE66AF1) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract BlastOwner (blastmainnet:0x730200f698cc8Ff16C00F4E8520Fd780B916D50E) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "blastmainnet:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract BlastL1ERC20Bridge (blastmainnet:0x8Df0c2bA3916bF4789c50dEc5A79b2fc719F500b) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Arbitrator (eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x496E76616c69642073656e64206d736720666565","eth:0x7a0Bb4805EcB7fD3C8DAbbE4AFa0E91cB1761E34"]
+    }
+```
+
+```diff
+    contract ArbitrumL1Gateway (eth:0x273D59aed2d793167c162E64b9162154B07583C0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f","eth:0xF69302b6fF21116F9266bFA2fbE4ee23f6292875"]
+    }
+```
+
+```diff
+    contract EthereumProxyAdmin (eth:0x315255c1bA35A1DdAc48CF054bc4e3a0929160b2) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BlastL1Gateway (eth:0x41FaF46Ca4Dfd912B65B66D29BdD432782BB1158) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x01334Df58feE28db184ae9D11467F38F7437FD80","eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0"]
+    }
+```
+
+```diff
+    contract BaseL1Gateway (eth:0x4eEA93966AA5cd658225E0D43b665A5a491d2b7E) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x0C25f3ACCB17a9D60408D1c79bD7218073DAd518","eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x866E82a600A1414e583f7F13623F1aC5d58b0Afa"]
+    }
+```
+
+```diff
+    contract EthereumzkLink (eth:0x5fD9F73286b7E8683Bab45019C94553b93e015Cf) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0xeaC8E6c1acBabC7135Fc8357FF2D718a36177Ab7"]
+    }
+```
+
+```diff
+    contract MantaL1Gateway (eth:0x649Dfa2c4d09D877419fA1eDC4005BfbEF7CD82D) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x635ba609680c55C3bDd0B3627b4c5dB21b13c310","eth:0x6d6Ce5A491cC2BE2f56AA02aa68AaE8acE927962"]
+    }
+```
+
+```diff
+    contract OptimismL1Gateway (eth:0x668e8F67adB8219e1816C2E5bBEa055A78AF3026) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1","eth:0x2e8AD1434663b209EE59eF1a6612114239F4a190"]
+    }
+```
+
+```diff
+    contract LineaL1Gateway (eth:0x803460416C2682Ac54FccF03eF77b10A12f2809b) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0xD2ED3FA35be899fe850075946Fc7320bB4c18C29","eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F"]
+    }
+```
+
+```diff
+    contract EthereumL1Gateway (eth:0x83Bc7394738A7A084081aF22EEC0051908c0055c) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x5fD9F73286b7E8683Bab45019C94553b93e015Cf","eth:0x65c7B3E1B877131986247B49474834b0347eF332"]
+    }
+```
+
+```diff
+    contract ScrollL1Gateway (eth:0x986c905087a663db3C81ad319b94c1E9dd388e92) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xdB97dBF9c0A20aA8B4787563B6bE04e83E7ECDFB"]
+    }
+```
+
+```diff
+    contract EthereumL1ERC20Bridge (eth:0xAd16eDCF7DEB7e90096A259c81269d811544B6B6) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5fD9F73286b7E8683Bab45019C94553b93e015Cf"]
+    }
+```
+
+```diff
+    contract EthereumOwner (eth:0xdb4D755E3b8735314147b9bB146327C269701E2D) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MantleL1Gateway (eth:0xdE1Ce751405Fe6D836349226EEdCDFFE1C3BE269) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x676A795fe6E43C17c668de16730c3F690FEB7120","eth:0xe98EDDAd1f49abc7586eE516d019D834FBDc2951"]
+    }
+```
+
+```diff
+    contract EraL1Gateway (eth:0xeCD189e0f390826E137496a4e4a23ACf76c942Ab) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002","eth:0x32400084C286CF3E17e7B677ea9583e60a000324","eth:0x59Ad3580c9e0992D474954327f5879AF5B3e4a22"]
+    }
+```
+
+```diff
+    contract LineaOwner (linea:0x0Bff4B38792a95314b3463E1Bf9831BDa1995391) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "linea:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LineaL1ERC20Bridge (linea:0x62cE247f34dc316f93D3830e4Bf10959FCe630f8) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract LineaL2Gateway (linea:0x7b5780d6df85A7dF96a3e1A019639a1dbDe937dB) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract MantaL1ERC20Bridge (manta:0x44a65dc12865A1e5249b45b4868f32b0E37168FF) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract MantaOwner (manta:0x6ed8745d9ad0EE1fEeB060d63c7cf78A7E4c2dE3) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "manta:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MantazkLink (manta:0xD784d7128B46B60Ca7d8BdC17dCEC94917455657) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract MantaL2Gateway (manta:0xe946aBB40928326ce5bFF303E7B8f0f253EA39D0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract MantleOwner (mantle:0x1aB4D3cfcCCB28DBc8993454f461f3565281BB60) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "mantle:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MantleL1ERC20Bridge (mantle:0x62351b47e060c61868Ab7E05920Cb42bD9A5f2B2) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract MantlezkLink (mantle:0xD784d7128B46B60Ca7d8BdC17dCEC94917455657) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract MantleL2Gateway (mantle:0xe946aBB40928326ce5bFF303E7B8f0f253EA39D0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract OptimismOwner (oeth:0x2c3FF918E3925CC3ba95f41307D1cfBEFDF93dB9) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract OptimismzkLink (oeth:0x46C8D02E93d5a03899dFa7Cf8A40A07589A3fA1b) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract OptimismL1ERC20Bridge (oeth:0x5Bd51296423A9079b931414C1De65e7057326EaA) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OptimismL2Gateway (oeth:0xaD5d729291C0d6A299E370814CA6Ce1c8C25b51c) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract ScrollzkLink (scr:0x119B9459D9119D07c23aD06778AeaBec804Fd1a2) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract ScrollL1ERC20Bridge (scr:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract ScrollL2Gateway (scr:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract ScrollOwner (scr:0xeCa8EB8B909A29C2F912d5b0cBB153a43c860c77) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EraOwner (zksync:0x3334552599C9aA1FE08CfF276A02033FF37646ca) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "zksync:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EraL1ERC20Bridge (zksync:0xaB3DDB86072a35d74beD49AA0f9210098ebf2D08) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract ErazkLink (zksync:0xaFe8C7Cf33eD0fee179DFF20ae174C660883273A) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract EraL2Gateway (zksync:0xC203a2DF4DDFF9eDE2200F1F02054fD721182535) [zklinknova/secondaryGateway] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
 Generated with discovered.json: 0x01f181f47126a43806e0df5ab3daf638fb98cb1b
 
 # Diff at Tue, 20 Oct 2026 11:00:16 GMT:

@@ -1,4 +1,4 @@
-import { MetricsAggregator } from '@l2beat/backend-tools'
+import { Logger, MetricsAggregator } from '@l2beat/backend-tools'
 import { assert, Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import type { ClientCoreDependencies } from '../clients/ClientCore'
 import type {
@@ -123,6 +123,7 @@ export class RpcClient implements IRpcClient {
     private ethRpcClient: EthRpcClient,
     readonly chain: string,
     public multicallClient?: MulticallV3Client,
+    private readonly logger = Logger.SILENT,
   ) {}
 
   static create(deps: Dependencies) {
@@ -147,7 +148,7 @@ export class RpcClient implements IRpcClient {
       { maxBatchSize: deps.maxBatchSize, logger },
       RetryHandler.create(deps.retryStrategy, logger.tag({ tag: deps.chain })),
     )
-    return new RpcClient(client, deps.chain, deps.multicallClient)
+    return new RpcClient(client, deps.chain, deps.multicallClient, logger)
   }
 
   async getLatestBlockNumber(): Promise<number> {
@@ -290,6 +291,11 @@ export class RpcClient implements IRpcClient {
     } catch (e) {
       if (from < to && isLimitAnswer(e)) {
         const midpoint = Math.floor((from + to) / 2)
+        this.logger.warn('Limit exceeded for logs. Splitting in half', {
+          from,
+          to,
+          midpoint,
+        })
         const results = await Promise.all([
           this.getLogs(from, midpoint, addresses, topics),
           this.getLogs(midpoint + 1, to, addresses, topics),

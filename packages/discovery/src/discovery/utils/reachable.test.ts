@@ -576,4 +576,19 @@ describe(getReachableEntries.name, () => {
     const result = getReachableEntries(entries, entrypoints, 3)
     expect(result).toEqual([entryA, entryB, entryC, entryD, entryE, entryF])
   })
+
+  it('does not follow $bytecodeAddresses when computing reachability', () => {
+    const entryA = createMockEntry(ADDRESSES.A, {
+      $bytecodeAddresses: [ADDRESSES.B],
+      ref: ADDRESSES.C,
+    })
+    const entryB = createMockEntry(ADDRESSES.B)
+    const entryC = createMockEntry(ADDRESSES.C)
+
+    const result = getReachableEntries(
+      [entryA, entryB, entryC],
+      [entryA.address],
+    )
+    expect(result).toEqual([entryA, entryC])
+  })
 })

@@ -54,6 +54,12 @@ export class CatchingUpState implements TimeloopState {
   ) {
     // Reset when new resync begins
     this.syncer.logRangeDivider = undefined
+    // Catch-up reads logs only, so derived txs landing in the caught-up range
+    // are found by the history check on the first followed block.
+    this.syncer.store.derivedTxStore.resetHistoryCheck(
+      this.syncer.chain,
+      this.syncer.cluster.plugins.map((p) => p.name),
+    )
   }
 
   async run(): Promise<SyncerState> {

@@ -2,6 +2,10 @@
   "schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "name": "PreimageOracle",
   "description": "Oracle for providing preimages.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "Open large-preimage proposals hold bonds until the challenge period completes."
+  },
   "fields": {},
   "ignoreMethods": ["zeroHashes"]
 }

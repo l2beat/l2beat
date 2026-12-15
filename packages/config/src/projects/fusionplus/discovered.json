@@ -17,6 +17,11 @@
       "sinceTimestamp": 1724925755,
       "sinceBlock": 20633516,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ],
         "$immutable": true,
         "charger": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",
         "constructorArgs": {
@@ -77,6 +82,10 @@
       "sinceTimestamp": 1724925755,
       "sinceBlock": 20633516,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ],
         "$immutable": true,
         "accessToken": "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
         "FACTORY": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",
@@ -119,6 +128,7 @@
       "sinceTimestamp": 1695632219,
       "sinceBlock": 18211750,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -128,6 +138,7 @@
           "eth:0x223c0EF36fEe905a40175d92704b1d3624218EE7"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x3fbc156f807056fefd55d7d205e03a2cccb9a8d6126d5d352c171d24ae26a182",
         "getChainId": 1,
@@ -155,6 +166,13 @@
       "sinceTimestamp": 1724925755,
       "sinceBlock": 20633516,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b",
+          "eth:0x111111125421cA6dc452d289314280a0f8842A65",
+          "eth:0x9c3e06659f1c34F930cE97fCbce6e04ae88e535B",
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xcD70bf33cFE59759851dB21c83ea47b6B83beF6A"
+        ],
         "$immutable": true,
         "accessToken": "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
         "constructorArgs": {
@@ -217,6 +235,7 @@
       "sinceTimestamp": 1724878103,
       "sinceBlock": 20629574,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "constructorArgs": {
@@ -334,6 +353,10 @@
       "sinceTimestamp": 1724925755,
       "sinceBlock": 20633516,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ],
         "$immutable": true,
         "accessToken": "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
         "FACTORY": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",

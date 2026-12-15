@@ -58,6 +58,7 @@
       "sinceBlock": 38692800,
       "values": {
         "$admin": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
+        "$adminProvenance": "ownerFallback",
         "$implementation": "base:0x9b937e776cb00cE79036e58ff1dE777df8Ebde48",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -337,6 +338,7 @@
       "sinceBlock": 38692795,
       "values": {
         "$admin": "base:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "base:0x8bb6C703e6928fc1A15132459C1eD3AdE9214b8a",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -450,6 +452,7 @@
       "sinceBlock": 38692789,
       "values": {
         "$admin": "base:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c",
         "$pastUpgrades": [],
         "$upgradeCount": 0,

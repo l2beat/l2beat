@@ -1049,6 +1049,8 @@ export interface ZkCatalogTag {
   type: ZkCatalogTagType
   name: string
   description: string
+  /** A known weakness of this component, in markdown. The ZK catalog marks the tag and states it. */
+  warning?: string
 }
 
 export interface TrustedSetup {
@@ -1239,6 +1241,12 @@ export interface ProjectPrivacyInfo {
    */
   relayerTracking?: ProjectPrivacyRelayerTracking
   /**
+   * The list of deposits an association set provider lets users spend
+   * privately. When set, every list it posts is fetched and compared with the
+   * one before, and the project page shows what was added and removed.
+   */
+  approvedList?: ProjectPrivacyApprovedList
+  /**
    * The most private released app found for the protocol, which the Sovereignty
    * ratings assume. The project page lists it above the other apps checked.
    */
@@ -1408,6 +1416,19 @@ export interface ProjectPrivacyCheckedApp {
   source: string
   /** Day the finding was checked, YYYY-MM-DD. Set when `source` is the app itself. */
   checked?: string
+}
+
+export interface ProjectPrivacyApprovedList {
+  /** Contract the provider posts each list's root and IPFS CID to. */
+  registry: ChainSpecificAddress
+  sinceTimestamp: UnixTime
+  /**
+   * Names the registry's update event and the format of the list file:
+   * - privacyPoolsV2AspRootUpdated: `ASPRootUpdated(uint256 indexed _root,
+   *   bytes _ipfsCID)`. The CID names a JSON file with every level of a
+   *   LeanIMT over Poseidon, leaves first.
+   */
+  extractor: 'privacyPoolsV2AspRootUpdated'
 }
 
 export type ProjectPrivacyRelayerTracking =
@@ -1624,6 +1645,7 @@ export type PartySource =
   | { contract: string; title?: string }
   | {
       section:
+        | 'privacy-approved-list'
         | 'permissions'
         | 'verifiers'
         | 'trusted-setups'

@@ -1,3 +1,150 @@
+Generated with discovered.json: 0xfc6a586596347c652219739e85056cddf58763bb
+
+# Diff at Mon, 14 Dec 2026 17:53:28 GMT:
+
+- id: 11b48368
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1791789247
+- current timestamp: 1791789247
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791789247 (main branch discovery), not current.
+
+```diff
+    contract ZKFairAdmin (eth:0x0110B1B231aA3b96a94c900eb3056297526AB725) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZKFairValidium (eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6dfAF52259d494C29596F5Eb16573B105693E78f","eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","eth:0x769E285d2120472c3400A09684B82A842012F46d","eth:0x997CfB0838544f68E59f877EDc905001456F125b","eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"]
+    }
+```
+
+```diff
+    contract Timelock (eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5"]
+    }
+```
+
+```diff
+    contract GlobalExitRoot (eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"]
+    }
+```
+
+```diff
+    contract FflonkVerifier (eth:0x769E285d2120472c3400A09684B82A842012F46d) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ZKFairOwner (eth:0x8933Fa0A97f39cd38f56b1887d5cc56cF04F3A88) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FeeHandlerRouter (eth:0x899b97352c91cC21384944350Ba8bf00fCAbCd53) [chainsafe/FeeHandlerRouter] {
+    +++ description: Routes bridge deposit fees to a configured fee handler for each token resource.
+      values.$bytecodeAddresses:
++        ["eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
+    }
+```
+
+```diff
+    contract AccessControlSegregator (eth:0x8E1b1B3Be901eF8efACe4767097a75976Ce7d512) [chainsafe/AccessControlSegregator] {
+    +++ description: Stores one authorized address per bridge function selector. The authority for grantAccess can replace any function's authority, including unrestricted escrow withdrawal and access-control replacement.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZKFairValidiumDAC (eth:0x997CfB0838544f68E59f877EDc905001456F125b) [N/A] {
+    +++ description: Committee attesting that data for a given dataRoot has been published. The DAC Owner can update the member set at any time.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OldBridge (eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Bridge (eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e) [chainsafe/ERC20Handler] {
+    +++ description: Escrow holding ERC20 tokens and ETH for the configured bridge. Only that bridge can execute releases, withdraw funds or configure token mappings. Its own admin can set deposit limits.
+      values.$bytecodeAddresses:
++        ["eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenBridge (eth:0xB66bbf236CE102A1De692f2A034b9dB245986671) [chainsafe/Bridge] {
+    +++ description: Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
+    }
+```
+
+```diff
+    contract BridgeAdminMultiSig (eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x170ab331cabf92f2f9667e44a3d02e142c5b6f04
 
 # Diff at Mon, 07 Dec 2026 10:12:30 GMT:

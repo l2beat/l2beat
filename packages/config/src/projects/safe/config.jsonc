@@ -90,29 +90,53 @@
     // values that template's model.lp reads, hence its `|orNil`.
     "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable Safe v1.4.1 singleton delegated to by user Safe proxies."
+      },
       "description": "Implementation of Safe v1.4.1 multisig accounts, which are proxies that delegatecall it. Accounts have M-of-N owners and optional modules, guard and fallback handler. Immutable and ownerless; it locks itself at deployment."
     },
     "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable SafeL2 v1.4.1 singleton delegated to by user Safe proxies."
+      },
       "description": "Same as the v1.4.1 implementation, but it also emits an event for every executed transaction, for indexing on chains without transaction tracing."
     },
     "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable Safe v1.5.0 singleton delegated to by user Safe proxies."
+      },
       "description": "Implementation of Safe v1.5.0 multisig accounts, which are proxies that delegatecall it. Accounts have M-of-N owners and optional modules, guards and fallback handler. Immutable and ownerless; it locks itself at deployment."
     },
     // Not among the shared GnosisSafe template's shapes, so its getters (which
     // revert on the locked implementation) are skipped here.
     "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable SafeL2 v1.5.0 singleton delegated to by user Safe proxies."
+      },
       "ignoreMethods": ["getOwners", "getThreshold"],
       "description": "Same as the v1.5.0 implementation, but it also emits an event for every executed transaction, for indexing on chains without transaction tracing."
     },
     "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable Safe v1.3.0 singleton delegated to by user Safe proxies."
+      },
       "description": "Implementation of Safe v1.3.0 multisig accounts, which are proxies that delegatecall it. Accounts have M-of-N owners and optional modules, guard and fallback handler. Immutable and ownerless; it locks itself at deployment."
     },
     "eth:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": {
       "critical": true,
+      "retirement": {
+        "kind": "user",
+        "reason": "Immutable SafeL2 v1.3.0 singleton delegated to by user Safe proxies."
+      },
       "description": "Same as the v1.3.0 implementation, but it also emits an event for every executed transaction, for indexing on chains without transaction tracing."
     }
   }

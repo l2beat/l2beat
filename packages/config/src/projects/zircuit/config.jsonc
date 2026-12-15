@@ -14,6 +14,11 @@
     "zircuit:0x4200000000000000000000000000000000000018": "L2ProxyAdmin"
   },
   "overrides": {
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x3EDa4dF28aC3Dc1CBB49796410052c3ca32b1E6b": {
+      "ignoreDiscovery": true
+    },
     // OPContractsManagerV2 (upgrade tooling). Ignored so discovery doesn't
     // follow it into bare implementations.
     "eth:0xbfb9219d933ec96Ac99C4f3D7231eFE43757811F": {

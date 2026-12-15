@@ -7,6 +7,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 
@@ -109,7 +110,7 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254, and the operator's signatures are checked only inside them, so anyone who can break the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
     redWarning: {
       text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
       detailAnchor: 'permissions',

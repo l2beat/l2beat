@@ -50,6 +50,7 @@ import {
   renderL2TvsSection,
   renderLivenessSection,
   renderPrivacyAnonymitySetSection,
+  renderPrivacyApprovedListSection,
   renderThroughputSection,
 } from './renderSectionCharts'
 import { renderGardenCropsSection } from './renderSectionCrops'
@@ -326,6 +327,7 @@ const SECTION_BODIES: { [T in SectionType]: SectionBody<SectionProps<T>> } = {
   L2TvsSection: renderL2TvsSection,
   LivenessSection: renderLivenessSection,
   PrivacyAnonymitySetSection: renderPrivacyAnonymitySetSection,
+  PrivacyApprovedListSection: renderPrivacyApprovedListSection,
   PrivacyAssetsBreakdownSection: renderPrivacyAssetsBreakdown,
   PrivacyFlowsSection: pointToHtmlPage('The interactive flows chart is shown'),
   PrivacyAdviceSection: renderPrivacyAdvice,

@@ -5,6 +5,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { Markdown } from '~/components/markdown/Markdown'
+import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { cn } from '~/utils/cn'
 
 export function TechStackTag({
@@ -18,26 +20,50 @@ export function TechStackTag({
   displayType?: 'name' | 'type' | 'typeAndName'
   className?: string
 }) {
+  // A button takes keyboard focus, which opens the tooltip with the warning.
+  const Tag = tag.warning && !withoutTooltip ? 'button' : 'div'
   return (
-    <Tooltip>
+    // A warning links to its source, so the pointer must be able to reach it.
+    <Tooltip disableHoverableContent={tag.warning ? false : undefined}>
       <TooltipTrigger asChild disabled={withoutTooltip}>
-        <div
+        <Tag
           className={cn(
             'select-none rounded-sm border px-1.5 py-1 font-medium text-[13px] leading-none',
+            tag.warning && 'flex items-center gap-1',
             getClassNames(tag),
             className,
           )}
         >
+          {tag.warning && (
+            <RoundedWarningIcon
+              sentiment="warning"
+              className="size-3 shrink-0"
+              aria-label="Warning"
+            />
+          )}
           {displayType === 'typeAndName'
             ? `${tag.type}: ${tag.name}`
             : tag[displayType]}
-        </div>
+        </Tag>
       </TooltipTrigger>
-      <TooltipContent>
+      {/* Closer than the 4px between rows of tags, or a tag in the row above
+          takes over the tooltip on the way to the link. */}
+      <TooltipContent sideOffset={3}>
         <span className="mb-1 block font-medium text-label-value-14">
           {tag.type}: {tag.name}
         </span>
         <p>{tag.description}</p>
+        {tag.warning && (
+          <div className="mt-2 flex gap-1.5">
+            <RoundedWarningIcon
+              sentiment="warning"
+              className="mt-0.5 size-4 shrink-0"
+            />
+            <Markdown inline ignoreGlossary>
+              {tag.warning}
+            </Markdown>
+          </div>
+        )}
       </TooltipContent>
     </Tooltip>
   )

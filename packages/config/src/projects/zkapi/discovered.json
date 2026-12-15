@@ -19,6 +19,10 @@
       "sinceTimestamp": 1790783879,
       "sinceBlock": 26091339,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1",
+          "eth:0xc6B55e86668d8c446B3D81273AAb9CBb20F28c7f"
+        ],
         "$immutable": true,
         "billingToken": "eth:0x0000000000000000000000000000000000000000",
         "challengePeriod": 86400,
@@ -106,6 +110,7 @@
       "sinceTimestamp": 1790782859,
       "sinceBlock": 26091254,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
       },
@@ -128,7 +133,7 @@
       "deployerAddress": "eth:0xc2768Bf1d837f38E99150D3892648AE1e9e280Cf",
       "sinceTimestamp": 1786505999,
       "sinceBlock": 25736293,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xc6B55e86668d8c446B3D81273AAb9CBb20F28c7f": "Bn254Poseidon"
       },

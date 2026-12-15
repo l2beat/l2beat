@@ -3,6 +3,10 @@
   "displayName": "KycNFT",
   "description": "Owner-controlled ERC721 access-token registry that permits at most one token per address. The owner can mint, burn or force-transfer any token and can sign authorizations for third parties to mint or transfer tokens. Token holders can burn their own token, but ordinary holder-initiated transfers are disabled unless authorized by an owner signature.",
   "category": "core",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable access-token NFT hardcoded into the immutable EscrowFactory."
+  },
   "ignoreMethods": ["getApproved", "nonces", "ownerOf", "tokenURI"],
   "ignoreRelatives": ["constructorArgs", "tokenOwners"],
   "fields": {

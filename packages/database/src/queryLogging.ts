@@ -1,4 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
+import type { Logger } from '@l2beat/backend-tools'
+import type { KyselyLogEvent } from './kysely'
+import { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
 export interface RequestContext {
   /** False for work no user waits on: polling, cache refreshes, health checks. */
@@ -15,7 +18,7 @@ interface Storages {
 
 // On globalThis because in dev this module is loaded twice, by Node and by
 // Vite's SSR runner, and both copies must share one context.
-const STORAGES_KEY = Symbol.for('@l2beat/frontend/requestContext')
+const STORAGES_KEY = Symbol.for('@l2beat/database/requestContext')
 const globalState = globalThis as typeof globalThis & {
   [STORAGES_KEY]?: Storages
 }
@@ -39,7 +42,7 @@ export function runInBackground<T>(fn: () => T): T {
   return storages.request.run({ userWaiting: false }, fn)
 }
 
-export function getQueryName(): string | undefined {
+function getQueryName(): string | undefined {
   return storages.queryName.getStore()
 }
 
@@ -85,4 +88,54 @@ function wrapRepository<T extends object>(
         )
     },
   })
+}
+
+export function createQueryLogger(
+  logger: Logger,
+  includeTemplateAndParameters: boolean,
+) {
+  return (event: KyselyLogEvent) => {
+    const requestContext = getRequestContext()
+    const userWaiting = requestContext?.userWaiting ?? false
+    const failed = event.level === 'error'
+    // Polling and cache refreshes would bury the queries users wait on.
+    if (!failed && !userWaiting) {
+      return
+    }
+
+    const fields = {
+      queryName: getQueryName(),
+      durationMs: event.queryDurationMillis,
+      userWaiting,
+      requestId: requestContext?.requestId,
+      requestPath: requestContext?.requestPath,
+      trpcPath: requestContext?.trpcPath,
+      ...formatQuery(event.query, includeTemplateAndParameters),
+    }
+    if (failed) {
+      logger.error('Query failed', { ...fields, error: event.error })
+    } else {
+      logger.info('Query executed', fields)
+    }
+  }
+}
+
+function formatQuery(
+  query: KyselyLogEvent['query'],
+  includeTemplateAndParameters: boolean,
+) {
+  try {
+    const sql = compiledToSqlQuery(query)
+    return includeTemplateAndParameters
+      ? {
+          sql,
+          sqlTemplate: query.sql,
+          queryParameters: JSON.stringify(query.parameters),
+        }
+      : { sql }
+  } catch {
+    // pg accepts values such as bigint that the debug formatter can't render.
+    // A logging failure must never replace a query result or its original error.
+    return { sql: query.sql, sqlTemplate: query.sql }
+  }
 }
