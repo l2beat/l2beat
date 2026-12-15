@@ -69,13 +69,16 @@ function TagWarning({
                   : {
                       type: 'set',
                       payload: {
-                        filters: { [tag.type]: { values: [tag.name] } },
+                        filters: {
+                          ...state,
+                          [tag.type]: { values: [tag.name] },
+                        },
                       },
                     },
               )
             }
           >
-            {isFiltered ? 'Show all' : `Show only ${tag.name}`}
+            {isFiltered ? `Clear ${tag.name} filter` : `Show only ${tag.name}`}
           </button>
         </div>
       }
