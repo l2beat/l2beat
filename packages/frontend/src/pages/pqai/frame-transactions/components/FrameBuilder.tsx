@@ -182,12 +182,16 @@ function FrameRow({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2 md:flex-nowrap md:items-start',
-        failed ? 'border-negative' : 'border-transparent',
+        'flex flex-wrap items-center gap-2 rounded-lg p-2 md:flex-nowrap md:items-start',
         frameTint(inPrefix),
       )}
     >
-      <span className="flex h-8 w-6 items-center justify-center font-medium text-label-value-14 tabular-nums">
+      <span
+        className={cn(
+          'flex h-8 w-6 items-center justify-center font-medium text-label-value-14 tabular-nums',
+          failed && 'font-bold text-negative',
+        )}
+      >
         {index}
       </span>
       {/* On phones the mode sits beside the number and buttons, the fields
