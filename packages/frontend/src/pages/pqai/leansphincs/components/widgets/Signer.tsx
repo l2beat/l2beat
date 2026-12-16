@@ -67,7 +67,7 @@ export function Signer() {
   return (
     <WidgetFrame
       title="Make a key and sign"
-      hint="Runs the standard profile (b = 10) in your browser on this page’s implementation of formal/Scheme/Spec.lean. Nothing is sent anywhere."
+      hint="Runs the standard profile (b = 10) in your browser on this page’s implementation of formal/Scheme/Spec.lean. The signer sends nothing anywhere, but treat the key as a throwaway: it is a demo, not a wallet."
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
