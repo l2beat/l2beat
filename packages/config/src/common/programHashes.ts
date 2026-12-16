@@ -3076,6 +3076,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       {
         version: 'v1.4.2',
         commitHash: '5034ef80bc90261ff6c4841fdf4baed34283abad',
+        sp1Tag: 'v6.4.0',
       },
     ),
   },
@@ -3095,7 +3096,15 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Aggregates range proofs of correct execution for several consecutive sub-ranges of Base L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.7',
+        commitHash: 'bb58b6532bac7e149ea160e80f47f4f65a7615af',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0x44f625fa2a41367670d74a7b0d9899412dc1ca406f90df7a5bd9f8ae581ee47f': {
     title: 'Range program of Base AggregateVerifier',
@@ -3150,6 +3159,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       {
         version: 'v1.4.2',
         commitHash: '5034ef80bc90261ff6c4841fdf4baed34283abad',
+        sp1Tag: 'v6.4.0',
       },
     ),
   },
@@ -3169,7 +3179,15 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Proves correct state transition function of the Base rollup over a sub-range of L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.7',
+        commitHash: 'bb58b6532bac7e149ea160e80f47f4f65a7615af',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0xc9536fb5b1387f30d16f6b95a5a26de352f8056866482bca632f7219896ea74c': {
     title: 'TEE enclave image hash of Base client',
