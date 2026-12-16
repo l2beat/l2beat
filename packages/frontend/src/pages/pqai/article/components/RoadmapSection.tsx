@@ -96,7 +96,6 @@ function Proposals({ title, items }: { title: string; items: TrackerItem[] }) {
           return (
             <ExpandableRow
               key={item.title}
-              value={item.title}
               columns={ROW_COLUMNS}
               summary={
                 <>

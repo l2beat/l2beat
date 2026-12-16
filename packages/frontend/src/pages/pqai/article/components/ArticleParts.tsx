@@ -1,12 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '~/components/core/Accordion'
 import { CustomLink } from '~/components/link/CustomLink'
 import { Markdown } from '~/components/markdown/Markdown'
+import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import type { Source } from '../content/sources'
@@ -81,7 +76,10 @@ export function SourceLinks({ sources }: { sources: Source[] }) {
 
 /**
  * Rows that open to their details, under column headers that phones leave
- * out. `columns` is the rows' grid, shared with the headers.
+ * out. `columns` is the rows' grid, shared with the headers. The rows are
+ * <details>, not the site's Accordion: Radix's accordion is otherwise loaded
+ * only by project pages, and sharing it with this page splits it into a
+ * chunk of its own that every project page would load too (e2e/nav-perf).
  */
 export function ExpandableList({
   columns,
@@ -103,27 +101,24 @@ export function ExpandableList({
         {/* Room for the rows' chevrons. */}
         <span className="w-4 shrink-0" />
       </div>
-      <Accordion type="multiple">{children}</Accordion>
+      {children}
     </div>
   )
 }
 
 export function ExpandableRow({
-  value,
   columns,
   summary,
   children,
 }: {
-  /** Unique in its list. */
-  value: string
   columns: string
   /** Plain text only: the whole summary is the row's toggle. */
   summary: ReactNode
   children: ReactNode
 }) {
   return (
-    <AccordionItem value={value}>
-      <AccordionTrigger className="cursor-pointer items-start gap-3 py-3 text-left font-normal text-primary text-sm md:items-center">
+    <details className="group border-divider border-b last:border-none">
+      <summary className="flex cursor-pointer list-none items-start gap-3 py-3 text-left text-primary text-sm marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand md:items-center [&::-webkit-details-marker]:hidden">
         <span
           className={cn(
             'grid min-w-0 flex-1 items-start gap-x-4 gap-y-1 md:items-center',
@@ -132,11 +127,10 @@ export function ExpandableRow({
         >
           {summary}
         </span>
-      </AccordionTrigger>
-      <AccordionContent className="space-y-2 text-paragraph-15">
-        {children}
-      </AccordionContent>
-    </AccordionItem>
+        <ChevronIcon className="group-open:-rotate-180 size-4 shrink-0 fill-secondary transition-transform duration-200" />
+      </summary>
+      <div className="space-y-2 pb-4 text-paragraph-15">{children}</div>
+    </details>
   )
 }
 

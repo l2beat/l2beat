@@ -40,7 +40,6 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
         {ACCOUNT_GUIDANCE.map((account) => (
           <ExpandableRow
             key={account.account}
-            value={account.account}
             columns={ACCOUNT_COLUMNS}
             summary={
               <>
@@ -74,7 +73,6 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
         {APP_PATTERNS.map((pattern) => (
           <ExpandableRow
             key={pattern.title}
-            value={pattern.title}
             columns={APP_COLUMNS}
             summary={
               <>
@@ -101,7 +99,6 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
           </ExpandableRow>
         ))}
         <ExpandableRow
-          value={IMMUTABLE_TITLE}
           columns={APP_COLUMNS}
           summary={
             <>
