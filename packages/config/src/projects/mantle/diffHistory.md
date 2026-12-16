@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x124b7eba88d9b73bf7e5df5e3e16a4d17f38122e
+Generated with discovered.json: 0x46b225ce16909cbe74d49daafd545e3e2b260a81
 
-# Diff at Tue, 15 Dec 2026 16:48:17 GMT:
+# Diff at Wed, 16 Dec 2026 11:57:59 GMT:
 
 - id: f4955bf4
 - author: vincfurc (<vincfurc@users.noreply.github.com>)
@@ -9,14 +9,13 @@ Generated with discovered.json: 0x124b7eba88d9b73bf7e5df5e3e16a4d17f38122e
 
 ## Description
 
-Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the initial one removed, so the template drops the hardcoded initial proposer and gives the proposer permission to `additionalProposers`.
+Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the original one was removed on-chain, so the permission to post state roots moves from `initialProposer` to `additionalProposers`.
 
 ## Watched changes
 
 ```diff
     contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
     +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
-+++ severity: MEDIUM
       values.additionalProposers.0:
 +        "eth:0xbc6ff929C644E4293F87df0Da8387670cDDc0834"
 +++ description: Verification key of the SP1 aggregation program: defines which validity proofs are accepted to finalize proposed state roots.
@@ -49,12 +48,10 @@ or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1794829337 (main branch discovery), not current.
 
 ```diff
-    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
-    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
-      values.initialProposer:
--        "eth:0x6667961f5e9c98a76a48767522150889703ed77d"
-      fieldMeta.additionalProposers:
-+        {"severity":"MEDIUM"}
+    EOA (eth:0x6667961f5e9C98A76a48767522150889703Ed77D) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","description":"Allowed to post new state roots of the current layer to the host chain.","role":".initialProposer"}]
     }
 ```
 

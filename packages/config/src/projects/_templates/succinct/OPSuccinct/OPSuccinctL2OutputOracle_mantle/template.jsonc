@@ -19,10 +19,15 @@
     "SUBMISSION_INTERVAL": {
       "severity": "MEDIUM"
     },
-    // The proposer approved at initialization emits no ProposerUpdated, so
-    // this set holds only proposers added later. The initial one was removed.
+    // Approved by initialize, which emits no ProposerUpdated. No permission:
+    // removeProposer revoked it, so additionalProposers holds the approved set.
+    "initialProposer": {
+      "handler": {
+        "type": "hardcoded", // constructor param
+        "value": "eth:0x6667961f5e9c98a76a48767522150889703ed77d"
+      }
+    },
     "additionalProposers": {
-      "severity": "MEDIUM",
       "permissions": [
         {
           "type": "interact",

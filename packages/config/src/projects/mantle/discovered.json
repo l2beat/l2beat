@@ -133,6 +133,7 @@
         "FINALIZATION_PERIOD_SECONDS": 43200,
         "finalizationPeriodSeconds": 43200,
         "initializerVersion": 3,
+        "initialProposer": "eth:0x6667961f5e9c98a76a48767522150889703ed77d",
         "L2_BLOCK_TIME": 2,
         "l2BlockTime": 2,
         "latestBlockNumber": 104602346,
@@ -157,7 +158,6 @@
         "FINALIZATION_PERIOD_SECONDS": { "severity": "HIGH" },
         "submissionInterval": { "severity": "MEDIUM" },
         "SUBMISSION_INTERVAL": { "severity": "MEDIUM" },
-        "additionalProposers": { "severity": "MEDIUM" },
         "owner": { "severity": "MEDIUM" },
         "challenger": { "severity": "MEDIUM" },
         "aggregationVkey": {
@@ -484,6 +484,11 @@
       "implementationNames": {
         "eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F": "TimelockController"
       }
+    },
+    {
+      "address": "eth:0x6667961f5e9C98A76a48767522150889703Ed77D",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "L1CrossDomainMessenger",
@@ -1920,10 +1925,10 @@
     "opstack/Layer2/SequencerFeeVault_mantle": "0x202d3f46072850cd9eba65d9cd3994a4f45d21bf566f834fcdfaf139342f87e8",
     "opstack/OptimismPortal": "0x9965c29a37e54bf5eb2175e2aee7d367fb11669af9b1e358af2c30fd8c9e47b8",
     "opstack/SystemConfig_v1_4_0_mantle": "0x499f136cde0c11e214b4e9ef6ee1149701d33e15d10cb3284d703257956f96d3",
-    "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x70c4d4d69ac1577e1383f8fc964fccbdabde0bd374827f15e6c291b0d27c6285"
+    "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
   "usedBlockNumbers": { "ethereum": 26635844, "mantle": 104604545 },
-  "permissionsConfigHash": "0xa1d05fdc43d4c035473f8a8b26e0382ee22672b88a048e74d2e85e038b9b5993",
+  "permissionsConfigHash": "0x650d28cf2ab0fc9b0db27eeedd7a1ca44f563a59ecaa7b6ddb871bc689aa25ef",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
