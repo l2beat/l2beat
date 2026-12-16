@@ -556,7 +556,8 @@ export const taiko: ScalingProject = {
         usersHave7DaysToExit: false,
         usersCanExitWithoutCooperation: false,
         securityCouncilProperlySetUp: false,
-        noRedTrustedSetups: true,
+        // both live RISC0 routes (v3.1.0, v3.2.0) use Groth16 setups with a single phase 2 contribution
+        noRedTrustedSetups: false,
         programHashesReproducible: false,
         proverSourcePublished: true,
         verifierContractsReproducible: null,

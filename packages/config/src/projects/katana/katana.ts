@@ -219,7 +219,7 @@ export const katana: ScalingProject = {
       usersCanExitWithoutCooperation: false,
       securityCouncilProperlySetUp: false,
       noRedTrustedSetups: true,
-      programHashesReproducible: false,
+      programHashesReproducible: true,
       proverSourcePublished: true,
       verifierContractsReproducible: true,
     },
