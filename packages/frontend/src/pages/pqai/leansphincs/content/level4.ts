@@ -25,7 +25,7 @@ export const LEVEL_4: Level = {
     'The few-time signature beneath every bottom leaf, why pruning gives standard keys 8 free defense bits, and the 340K / 32.6M limits.',
   blocks: [
     { kind: 'architecture', focus: 'fors' },
-    { kind: 'heading', text: 'A forest of random subsets' },
+    { kind: 'heading', text: 'Forest of random subsets' },
     {
       kind: 'prose',
       text: 'Directly beneath each of the $2^{28}$ bottom leaves sits a **FORS** instance (“Forest of Random Subsets”), a few-time signature scheme designed to survive signing multiple distinct messages safely.',
@@ -43,14 +43,14 @@ export const LEVEL_4: Level = {
       text: 'To verify, the verifier hashes each revealed secret into its leaf, climbs all 16 Merkle trees to their roots, and hashes those 16 roots together into a single 18-byte **FORS public key**. That FORS public key is the fixed value signed by the bottom one-time key from Level 3.',
     },
     { kind: 'widget', widget: 'forsAnatomy' },
-    { kind: 'heading', text: 'The cover attack' },
+    { kind: 'heading', text: 'Cover attack' },
     {
       kind: 'prose',
-      text: 'Every signature from a FORS instance exposes 16 of its 16,384 secrets. A forger can sign a new message using that instance whenever they find a digest whose 16 chosen leaves have *all* been revealed by earlier signatures, because the forger already possesses every secret and sibling needed to assemble a valid opening. Searching for such a digest is called the **cover attack**.',
+      text: 'Every signature from a FORS instance exposes 16 of its 16,384 secrets. A forger who collects past signatures into a table of revealed leaves can sign a new message whenever a digest lands on an instance whose 16 picked leaves are *all* already in that table. Hunting for such a digest is the **cover attack**.',
     },
     {
       kind: 'prose',
-      text: 'After a single signature, only 1 of 1,024 leaves is exposed in each tree, so the probability that a random digest hits revealed leaves in all 16 trees is $(1 / 1{,}024)^{16} = 1$ in $2^{160}$. Each additional signature on the same FORS instance exposes more leaves and steadily raises that probability. Try signing a few messages and attempting forgeries on the miniature FORS instance below:',
+      text: 'After one signature on an instance, only 1 of 1,024 leaves is exposed per tree, so a random digest hits only revealed leaves with probability $(1 / 1{,}024)^{16} = 1$ in $2^{160}$. Each extra signature on the same instance exposes more leaves and raises that chance. Try it on the miniature FORS instance below:',
     },
     { kind: 'widget', widget: 'forsCover' },
     {
@@ -65,16 +65,15 @@ export const LEVEL_4: Level = {
       ]),
       numericFrom: 1,
     },
-    { kind: 'heading', text: 'Why the randomizer R lets a forger grind' },
     {
       kind: 'prose',
-      text: 'To compute the message digest, the signer hashes the message, a fixed parameter tag (explained in Level 6), and the public key together with an 18-byte **randomizer** `R`, and includes `R` inside the signature. Because the verifier has no way to check how `R` was generated, a forger is free to try as many `(R, message)` pairs as they have compute to burn. Each attempt costs just **one** Keccak-256 call (132 bytes, 1 permutation) and lands on a random FORS instance out of all $2^{28}$ with 16 random leaf picks.',
+      text: 'To block precomputed hash collisions and let standard keys steer digests into their pruned subtree, the signer hashes the message with a secret-derived 18-byte **randomizer** `R` and includes `R` in the signature. Because the verifier accepts any `R`, a forger can fix one target message and loop over `R` offline at **one** Keccak-256 call per try, landing on a random FORS instance out of all $2^{28}$ with 16 fresh leaf picks each time. Even without `R`, tweaking message fields like calldata or gas limit allows the same offline grinding.',
     },
     {
       kind: 'prose',
-      text: 'Here is a neat bonus of **hypertree pruning** for standard keys. A standard key only ever signs inside its $2^{20}$ kept FORS instances, leaving the other $2^{28} - 2^{20}$ instances completely untouched behind pseudorandom surrogates. When a forger tries a random `(R, message)` pair, **255 out of 256 tries miss the kept slice altogether** and land on an instance that has never revealed a single leaf. That miss factor hands standard keys **8 extra bits** of defense against the cover attack, which is why keeping 1/256th of the top tree still preserves 1/96th of the automated signature budget (340,000 vs 32,610,000) rather than 1/256th.',
+      text: 'For standard keys, **hypertree pruning** turns that into an extra defense. A standard key only signs inside its $2^{20}$ kept instances, so **255 out of 256** random guesses miss the kept slice altogether and land on an untouched instance. That miss factor adds **8 bits** of security, which is why keeping 1/256th of the top tree still preserves 1/96th of the automated budget (340,000 vs 32,610,000) rather than 1/256th.',
     },
-    { kind: 'heading', text: 'Security bits and the two signature ceilings' },
+    { kind: 'heading', text: 'Signature limits' },
     {
       kind: 'prose',
       text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. At their [proved limits in Lean 4](${STATEMENTS_SECURITY.href}), cover-attack security stands at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** for a standard key (${formatNumberWithCommas(PROVED_LIMITS.standard)} signatures) and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** for an automated key (${formatNumberWithCommas(PROVED_LIMITS.automated)} signatures). Combined with every other attack path in the random-permutation model, both profiles prove **143 bits** of single-user strong unforgeability.`,
@@ -102,7 +101,7 @@ export const LEVEL_4: Level = {
       kind: 'prose',
       text: 'For an individual user signing 10 transactions a day, a standard key lasts over 93 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once in a few seconds on a modern server for 32.6 million signatures and rotate before reaching the cap.',
     },
-    { kind: 'heading', text: 'Why 16 trees of height 10' },
+    { kind: 'heading', text: '16 trees of height 10' },
     {
       kind: 'prose',
       text: `Every FORS tree adds 198 bytes to the signature, from one 18-byte secret plus ten 18-byte siblings, and 11 permutations to verification. Sixteen is the fewest height-10 trees that keep both profiles above 143 bits: dropping to 15 trees would cut the automated cover-attack lifetime from ${formatLarge(coverLifetime('automated', 16))} down to ${formatLarge(coverLifetime('automated', 15))} signatures, and standard from ${formatLarge(coverLifetime('standard', 16))} down to ${formatLarge(coverLifetime('standard', 15))}.`,

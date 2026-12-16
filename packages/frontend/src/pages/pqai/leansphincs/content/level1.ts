@@ -18,10 +18,7 @@ export const LEVEL_1: Level = {
   summary:
     'Why Ethereum needs a hash-based signature, the core idea behind it, and its headline numbers.',
   blocks: [
-    {
-      kind: 'heading',
-      text: 'Why today’s accounts are moving off elliptic curves',
-    },
+    { kind: 'heading', text: 'The quantum threat' },
     {
       kind: 'prose',
       text: 'Today, every Ethereum EOA is controlled by a `secp256k1` elliptic-curve key pair. Your Ethereum address is the last 20 bytes of the Keccak-256 hash of your public key, so an address by itself keeps the public key hidden.',
@@ -34,7 +31,7 @@ export const LEVEL_1: Level = {
       kind: 'prose',
       text: `Elliptic curves and pairings are compact because they rely on rich algebraic structure, and that structure is also an attack surface. Any breakthrough against the elliptic-curve discrete logarithm problem, whether from classical and AI-accelerated cryptanalysis or from a large quantum computer running Shor’s algorithm, would let an attacker compute the private key from an exposed public key and sign arbitrary transactions. The [December 6, 2026 Ethereum Foundation advisory](${BN254_ADVISORY_POST.href}) declaring the BN254 pairing curve insecure even classically underlined that algebraic margins can erode well before large quantum hardware arrives.`,
     },
-    { kind: 'heading', text: 'Shrinking assumptions down to a hash' },
+    { kind: 'heading', text: 'Hash-only assumptions' },
     {
       kind: 'prose',
       text: `leanSPHINCS drops elliptic curves and algebraic hardness assumptions altogether. It is a tailored variant of SPHINCS+, the stateless hash-based signature scheme NIST standardized as SLH-DSA in [FIPS 205](${FIPS_205.href}). It is built exclusively on the \`Keccak-f[1600]\` permutation: Keccak-256 for public hashing and verification, and SHAKE256 for deriving secrets from the seed.`,
@@ -43,7 +40,7 @@ export const LEVEL_1: Level = {
       kind: 'prose',
       text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 18-byte (144-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a hash function, the best known quantum attack is Grover’s algorithm, which offers only a square-root speedup rather than an exponential break. leanSPHINCS achieves 143 bits of formally proved single-user classical security and is expected to retain a comfortable post-quantum margin, though quantum security is outside the current classical proof. The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
     },
-    { kind: 'heading', text: 'The core idea: hashing only goes forward' },
+    { kind: 'heading', text: 'One-way hashing' },
     {
       kind: 'prose',
       text: 'Every piece of leanSPHINCS grows out of a single asymmetry: hashing forward with Keccak is fast, while running Keccak backward from output to input is infeasible.',
@@ -96,7 +93,7 @@ export const LEVEL_1: Level = {
       kind: 'prose',
       text: `Verification gas is only part of the bill. Carrying 5,646 bytes of signature data onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas in total, of which ${formatNumberWithCommas(PQ_PROOF_FRAME_GAS)} gas pays for the proof frame at the calldata floor. See the [cost breakdown](/pqai/frame-transactions#gas) for the full math.`,
     },
-    { kind: 'heading', text: 'Where it fits in Ethereum' },
+    { kind: 'heading', text: 'Role in Ethereum' },
     {
       kind: 'prose',
       text: 'In a [frame transaction](/pqai/frame-transactions) under [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141), an account places its leanSPHINCS signature in a dedicated proof frame. The Ethereum client pads the 32-byte signature hash with 4 zero bytes to form the 36-byte message and verifies the signature natively against the 36-byte public key named in the frame. The account’s smart-contract code then checks via `HASCLAIM` that the trusted verifier proved a claim binding the transaction’s signature hash to its stored public key.',
@@ -109,7 +106,7 @@ export const LEVEL_1: Level = {
       kind: 'prose',
       text: `On December 11, 2026, [PR #12912](https://github.com/ethereum/EIPs/pull/12912) merged into EIP-8141 to freeze \`LEANSPHINCS_VERIFIER\` on [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5). That repo is currently undergoing a formal audit and ships a [pure EVM assembly verifier](${EVM_VERIFIER.href}) alongside the [Lean specification](${SPEC_FILE.href}), proving an exact worst-case execution cost of 82,952 warm gas even without a precompile. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for [Hegotá](/pqai/frame-transactions#timeline), whose final execution-layer scope core developers plan to ratify on December 17, 2026.`,
     },
-    { kind: 'heading', text: 'What is formally proved' },
+    { kind: 'heading', text: 'Formal proofs' },
     {
       kind: 'prose',
       text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), the [Lean 4 specification](${SPEC_FILE.href}) itself is authoritative, paired with machine-checked proofs in the random-permutation model, which models \`Keccak-f[1600]\` directly rather than as a black-box random oracle. Those proofs establish 143-bit single-user strong unforgeability (SUF-CMA) for up to 340,000 signatures under the standard profile and 32,610,000 signatures under the automated profile, plus \`143 − k\`-bit multi-user security for up to $2^k$ users, honest-signature correctness, and exact worst-case cost bounds. Level 7 unpacks every theorem, assumption, and open audit question in detail.`,

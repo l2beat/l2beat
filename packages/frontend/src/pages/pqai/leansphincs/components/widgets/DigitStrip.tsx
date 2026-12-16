@@ -9,22 +9,51 @@ function shade(d: number) {
 }
 
 /** The 36 base-16 digits (0..15) of a WOTS+C encoding, darker for higher digits. */
-export function DigitStrip({ digits }: { digits: number[] }) {
+export function DigitStrip({
+  digits,
+  selected,
+  onSelect,
+}: {
+  digits: number[]
+  selected?: number
+  onSelect?: (index: number) => void
+}) {
   return (
     <span className="flex flex-col gap-1">
       <span className="grid grid-cols-[repeat(12,minmax(0,1fr))] gap-0.5 sm:grid-cols-[repeat(18,minmax(0,1fr))] md:grid-cols-[repeat(36,minmax(0,1fr))]">
-        {digits.map((d, i) => (
-          <span
-            key={i}
-            title={`Chain ${i}: digit ${d}`}
-            className={cn(
-              'flex h-5 items-center justify-center rounded-[2px] font-mono text-[10px] tabular-nums leading-none',
-              shade(d),
-            )}
-          >
-            {d}
-          </span>
-        ))}
+        {digits.map((d, i) => {
+          const isSelected = selected === i
+          const cellClass = cn(
+            'flex h-5 items-center justify-center rounded-[2px] font-mono text-[10px] tabular-nums leading-none',
+            isSelected
+              ? 'bg-primary font-semibold text-primary-invert'
+              : shade(d),
+            onSelect && 'cursor-pointer transition-opacity hover:opacity-85',
+          )
+          if (onSelect) {
+            return (
+              <button
+                key={i}
+                type="button"
+                aria-pressed={isSelected}
+                title={`Chain ${i}: digit ${d}`}
+                onClick={() => onSelect(i)}
+                className={cellClass}
+              >
+                {d}
+              </button>
+            )
+          }
+          return (
+            <span
+              key={i}
+              title={`Chain ${i}: digit ${d}`}
+              className={cellClass}
+            >
+              {d}
+            </span>
+          )
+        })}
       </span>
     </span>
   )

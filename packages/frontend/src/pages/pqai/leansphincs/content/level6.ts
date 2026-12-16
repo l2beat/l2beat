@@ -8,7 +8,7 @@ export const LEVEL_6: Level = {
   summary:
     'Keccak-256 vs SHAKE256, 22-byte compressed addresses, seed expansion, digest bits, WOTS+C encoding, and the exact 829 permutations.',
   blocks: [
-    { kind: 'heading', text: 'Two sponges over one permutation' },
+    { kind: 'heading', text: 'Keccak-256 and SHAKE256' },
     {
       kind: 'prose',
       text: 'Every call in leanSPHINCS runs the same `Keccak-f[1600]` permutation (rate 136 bytes, capacity 64 bytes) in two strictly separated sponge modes:',
@@ -16,15 +16,15 @@ export const LEVEL_6: Level = {
     {
       kind: 'prose',
       text: [
-        '- **Keccak-256 (domain byte `0x01`):** used for every public hash, including verification, message digests, WOTS+C encodings, chains, and Merkle trees.',
-        '- **SHAKE256 (domain byte `0x1f`):** used exclusively by the signer to expand `SK.seed` into keys, WOTS+C chain starts, FORS leaf secrets, and top-tree surrogates.',
+        '- **Keccak-256 (domain byte `0x01`):** fixed 32-byte output, used for every public hash during signing and verification. Onchain verification uses only this mode because Ethereum already has a native `KECCAK256` opcode.',
+        '- **SHAKE256 (domain byte `0x1f`):** extendable-output mode, used only offchain by the signer to expand `SK.seed` into keys, WOTS+C chain starts, FORS leaf secrets, and top-tree surrogates.',
       ].join('\n'),
     },
     {
       kind: 'prose',
-      text: 'That split buys two things at once. First, `SK.seed` **never enters Keccak-256**, which cleanly isolates secret derivation from public hashes in the formal proof. Second, a single SHAKE256 call can squeeze out an entire 36-chain WOTS+C key (648 bytes in 5 permutations) or an entire 1,024-leaf FORS tree (18,432 bytes in 136 permutations) without hashing the seed separately for every secret.',
+      text: 'Using SHAKE256 for secret generation buys two things at once. First, it cuts signing and keygen work by about 7.5x on secret derivation: Keccak-256 outputs at most 32 bytes per call, so generating 36 WOTS+C secrets or 1,024 FORS secrets would require 36 or 1,024 separate calls. SHAKE256 absorbs `SK.seed` once and squeezes 136 bytes per permutation, producing a 648-byte WOTS+C key in **5 permutations** instead of 36 and an 18,432-byte FORS tree in **136 permutations** instead of 1,024. Second, because `0x1f` and `0x01` padding never collide, `SK.seed` never enters Keccak-256, letting the Lean 4 proof separate secret derivation from every public hash in one check.',
     },
-    { kind: 'heading', text: 'The tweakable hash' },
+    { kind: 'heading', text: 'Tweakable hash' },
     {
       kind: 'prose',
       text: 'Aside from the initial randomizer and the message digest, every public Keccak-256 call passes through one domain-separated wrapper called the **tweakable hash**:',
@@ -37,7 +37,7 @@ export const LEVEL_6: Level = {
       kind: 'prose',
       text: 'Each prefix field serves a distinct security purpose. **`P`** (also called `PK.seed`) is an 18-byte public salt unique to each key, turning every key’s hashes into an independent function. **`ADRS`** is a 22-byte compressed address pinpointing the exact location of the call inside the key, down to the layer, tree, one-time key, chain, and step, so a hash computed for one spot cannot be reused anywhere else. Truncating outputs to **18 bytes** (144 bits) provides 143-bit single-user security.',
     },
-    { kind: 'heading', text: '22-byte compressed addresses (ADRSc)' },
+    { kind: 'heading', text: 'Compressed addresses (ADRSc)' },
     {
       kind: 'prose',
       text: `Instead of [FIPS 205](${FIPS_205.href})’s 32-byte address, leanSPHINCS adopts FIPS 205’s **22-byte compressed address** (\`ADRSc\`, Section 11.2) and extends the 7 standard types (\`0\` through \`6\`) with three scheme-specific types (\`7\`, \`8\`, and \`9\`):`,
@@ -53,7 +53,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'In the FORS rows below, `c` is the FORS tree (`0` to `15`), `j` is a node’s index at height `z`, and every FORS address uses layer `0`, the bottom tree index, and the bottom leaf as its key pair.',
+      text: 'In the FORS rows below, `t` is the FORS tree (`0` to `15`), `j` is a node’s index at height `z`, and every FORS address uses layer `0`, the bottom tree index, and the bottom leaf as its key pair.',
     },
     {
       kind: 'table',
@@ -96,7 +96,7 @@ export const LEVEL_6: Level = {
           'A FORS leaf or internal node (Keccak-256)',
           'Bottom leaf',
           'Height $z$',
-          '$c \\cdot 2^{10 - z} + j$',
+          '$t \\cdot 2^{10 - z} + j$',
         ],
         [
           '4',
@@ -117,10 +117,10 @@ export const LEVEL_6: Level = {
         [
           '6',
           'FORS_PRF',
-          'All 1,024 secrets of FORS tree `c` (SHAKE256, 18,432 B)',
+          'All 1,024 secrets of FORS tree `t` (SHAKE256, 18,432 B)',
           'Bottom leaf',
           '0',
-          '$c \\cdot 2^{10}$',
+          '$t \\cdot 2^{10}$',
         ],
         [
           '7',
@@ -150,22 +150,19 @@ export const LEVEL_6: Level = {
       minWidth: 'min-w-[640px]',
     },
     { kind: 'widget', widget: 'addresses' },
-    { kind: 'heading', text: 'Deriving everything from one 32-byte seed' },
+    { kind: 'heading', text: 'Key derivation' },
     {
       kind: 'prose',
-      text: 'The entire secret key starts from one 32-byte random seed `S` plus the pruning profile byte `b` (`10` standard or `18` automated):',
+      text: 'The entire secret key starts from one 32-byte random seed `SK.seed` plus the pruning profile byte `b` (`10` standard or `18` automated):',
     },
     {
       kind: 'prose',
       text: [
-        '- **Key expansion (`KEYS`):** one SHAKE256 call over `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | S` (72 bytes in, 50 bytes out) yields the 18-byte public salt **`P`** and the 32-byte secret PRF (pseudorandom function) key **`SK.prf`**, used only to derive each message’s starting randomizer `R0`. Because `b` sits in `P`’s slot, the standard and automated profiles produce completely separate keys from the same seed.',
-        '- **Secrets (`secrets(P, S, count, ADRS)`):** `SHAKE256(P | ADRS | S, 18 × count)` (72 bytes in) sliced into 18-byte chunks generates all 36 WOTS+C chain starts (`WOTS_PRF`), all 1,024 leaf secrets of a FORS tree (`FORS_PRF`), or the `18 − b` top-tree surrogates (`SURROGATE`).',
+        '- **Key expansion (`KEYS`):** one SHAKE256 call over `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | SK.seed` (72 bytes in, 50 bytes out) yields the 18-byte public salt **`P`** and the 32-byte secret PRF key **`SK.prf`**, used only to derive each message’s starting randomizer `R0`. Because `b` enters this initial hash, the standard and automated profiles produce completely separate keys from the same seed.',
+        '- **Secrets (`secrets(P, SK.seed, count, ADRS)`):** `SHAKE256(P | ADRS | SK.seed, 18 × count)` (72 bytes in) sliced into 18-byte chunks generates all 36 WOTS+C chain starts (`WOTS_PRF`), all 1,024 leaf secrets of a FORS tree (`FORS_PRF`), or the `18 − b` top-tree surrogates (`SURROGATE`).',
       ].join('\n'),
     },
-    {
-      kind: 'heading',
-      text: 'Message framing, randomizer grinding, and digest',
-    },
+    { kind: 'heading', text: 'Framing and digest' },
     {
       kind: 'prose',
       text: 'Every message `m` (36 bytes) is framed with the 40-byte parameter-set context string `CONTEXT = "leanSPHINCS:n18:h5.5.18:k16a10w16v36T340"` using FIPS 205’s framing `FRAME = 0x00 | 0x28 | CONTEXT` (42 bytes).',
@@ -176,19 +173,19 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Both signer and verifier compute the **message digest** in a **single** Keccak-256 call: `d = Keccak-256(R | P | root | FRAME | m)` (132 bytes in, 1 permutation). Only the first 24 bytes of `d` are read: **bytes 0–19** (160 bits) give the 16 FORS leaf indices (10 bits each, MSB first), **bytes 20–22** modulo $2^{23}$ give the 23-bit bottom tree index (1 top bit unread), and **byte 23** modulo $2^5$ gives the 5-bit bottom leaf index (3 top bits unread), so `idx = tree × 32 + leaf`. Bytes 24–31 are ignored.',
+      text: 'Both signer and verifier compute the **message digest** in a **single** Keccak-256 call: `d = Keccak-256(R | P | root | FRAME | m)` (132 bytes in, 1 permutation). Only the first 24 bytes of `d` are read: **bytes 0–19** (160 bits) give the 16 FORS leaf indices (10 bits each, MSB first), the low 23 bits of **bytes 20–22** give the bottom tree index (1 top bit unread), and the low 5 bits of **byte 23** give the bottom leaf index (3 top bits unread), so `idx = tree × 32 + leaf`. Bytes 24–31 are ignored.',
     },
     { kind: 'widget', widget: 'digestBits' },
-    { kind: 'heading', text: 'The WOTS+C encoding and chain walks' },
+    { kind: 'heading', text: 'WOTS+C encoding' },
     {
       kind: 'prose',
       text: 'To sign an 18-byte value $M$ with 4-byte big-endian counter $c$, the one-time key computes `h = Keccak-256(P | adrs(l, tau, ENCODING, e) | M | c)` (62 bytes in, 1 permutation) and reads its first 36 nibbles (18 bytes, most significant nibble first) as base-16 digits `0` to `15`. If those 36 digits sum to **340**, it is a valid codeword. The signer tests `c = 0, 1, 2, ...` (stopping after $2^{32}$ attempts) and takes the first codeword.',
     },
     {
       kind: 'prose',
-      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15`, always taking **200 steps total** per layer since $36 \\times 15 - 340 = 200$, and hashes all 36 chain ends (688 bytes, 6 permutations) under `WOTS_PK` to recover the leaf.',
+      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15`, always taking **200 steps total** per layer since $36 \\times 15 - 340 = 200$, and hashes all 36 chain ends (648 bytes, or 688 bytes with `P` and `ADRS`, 6 permutations) under `WOTS_PK` to recover the leaf.',
     },
-    { kind: 'heading', text: 'Every input and the exact 829 permutations' },
+    { kind: 'heading', text: 'The 829 permutations' },
     {
       kind: 'prose',
       text: 'Keccak-256 absorbs 136 bytes per `Keccak-f[1600]` permutation and appends at least one byte of padding, so an input of `k` bytes costs `⌊k / 136⌋ + 1` permutations. SHAKE256 adds one permutation per extra 136-byte output block past the first. Because every input has a fixed length, verification cost is completely constant:',
@@ -205,28 +202,28 @@ export const LEVEL_6: Level = {
       rows: [
         [
           'Key expansion (`KEYS`)',
-          'SHAKE256: tag | 0^6 | b | ADRS | S',
+          'SHAKE256: tag | 0^6 | b | ADRS | SK.seed',
           '72 / 50',
           '1',
           '0',
         ],
         [
           'WOTS+C secrets (`WOTS_PRF`)',
-          'SHAKE256: P | ADRS | S',
+          'SHAKE256: P | ADRS | SK.seed',
           '72 / 648',
           '5',
           '0',
         ],
         [
           'FORS tree secrets (`FORS_PRF`)',
-          'SHAKE256: P | ADRS | S',
+          'SHAKE256: P | ADRS | SK.seed',
           '72 / 18,432',
           '136',
           '0',
         ],
         [
           'Top surrogates (`SURROGATE`, standard)',
-          'SHAKE256: P | ADRS | S',
+          'SHAKE256: P | ADRS | SK.seed',
           '72 / 144',
           '2',
           '0',
@@ -288,9 +285,9 @@ export const LEVEL_6: Level = {
     { kind: 'widget', widget: 'permutations' },
     {
       kind: 'prose',
-      text: `Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 \`Keccak-f[1600]\` permutations** inside leanSPHINCS itself. Invalid signatures whose digits fail to sum to 340 abort earlier, while corrupting the top layer’s chain values or Merkle path runs all 829 permutations before failing at \`PK.root\`. EIP-8141’s \`LEANSPHINCS_VERIFIER\` adds 1 permutation to hash the 36-byte public key (\`keccak256(pk)\`), totaling **830 permutations**. Pricing each permutation at 25.5 gas to match the \`KECCAK256\` opcode’s rate of 6 gas per 32-byte word gives \`830 × 25.5 = 21,165\`, which EIP-8141 rounds up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier [\`LeanSphincs.sol\`](${EVM_VERIFIER.href}) without a precompile costs at most **82,952 warm gas** across any input, plus 2,500 cold.`,
+      text: `Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 \`Keccak-f[1600]\` permutations** inside leanSPHINCS itself. Invalid signatures whose digits fail to sum to 340 abort earlier, while corrupting the top layer’s chain values or Merkle path runs all 829 permutations before failing at \`PK.root\`. Decoding is completely rigid: the verifier only accepts 36-byte public keys, 36-byte messages, and 5,646-byte signatures, every 5,646-byte string decodes unambiguously, and verification returns a bare boolean. EIP-8141’s \`LEANSPHINCS_VERIFIER\` adds 1 permutation to hash the 36-byte public key (\`keccak256(pk)\`), totaling **830 permutations**. Pricing each permutation at 25.5 gas to match the \`KECCAK256\` opcode’s rate of 6 gas per 32-byte word gives \`830 × 25.5 = 21,165\`, which EIP-8141 rounds up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier [\`LeanSphincs.sol\`](${EVM_VERIFIER.href}) without a precompile costs at most **82,952 warm gas** across any input, plus 2,500 cold.`,
     },
-    { kind: 'heading', text: 'Where leanSPHINCS departs from FIPS 205' },
+    { kind: 'heading', text: 'Changes from FIPS 205' },
     {
       kind: 'table',
       headers: ['', 'FIPS 205 (SLH-DSA)', 'leanSPHINCS'],
@@ -332,10 +329,6 @@ export const LEVEL_6: Level = {
         ],
       ],
       minWidth: 'min-w-[640px]',
-    },
-    {
-      kind: 'prose',
-      text: 'Finally, decoding is completely rigid: the verifier only accepts 36-byte public keys, 36-byte messages, and 5,646-byte signatures. Every 5,646-byte string decodes unambiguously to one signature, and verification returns a bare boolean.',
     },
     {
       kind: 'sources',

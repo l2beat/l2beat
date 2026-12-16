@@ -8,7 +8,7 @@ export const LEVEL_2: Level = {
     'How revealing hash preimages signs a single message: Lamport keys, Winternitz chains, and WOTS+C.',
   blocks: [
     { kind: 'architecture', focus: 'wots' },
-    { kind: 'heading', text: 'Starting simple: Lamport signatures' },
+    { kind: 'heading', text: 'Lamport signatures' },
     {
       kind: 'prose',
       text: 'The simplest hash-based signature dates back to Leslie Lamport in 1979. For every single bit of a message, the signer generates two random secrets (one for `0` and one for `1`) and publishes both of their hashes as the public key. To sign, the signer reveals one secret per bit, choosing the first if the bit is `0` or the second if it is `1`. The verifier hashes each revealed secret and checks that it matches the corresponding hash in the public key.',
@@ -18,7 +18,7 @@ export const LEVEL_2: Level = {
       kind: 'prose',
       text: 'To forge a different message, an attacker would need the unrevealed secret for at least one bit where the two messages differ. The catch is size and lifetime: Lamport keys need two hashes per bit (288 hashes for a 144-bit value), and each key can safely sign only **once**. Signing a second message exposes both secrets on every bit where the two messages disagree, letting a forger mix and match secrets to sign new messages.',
     },
-    { kind: 'heading', text: 'Compressing with hash chains' },
+    { kind: 'heading', text: 'Hash chains' },
     {
       kind: 'prose',
       text: 'Winternitz’s improvement shrinks signatures by signing multiple bits per chain. Instead of hashing a secret once, each chain in leanSPHINCS hashes a secret value **15 times in a row**, creating **16 positions**: `0` (the raw secret), `1` through `14`, and `15` (the public end of the chain). Only position `15` goes into the public key.',
@@ -41,7 +41,7 @@ export const LEVEL_2: Level = {
       kind: 'prose',
       text: 'No two distinct codewords can ever be reached from one another by hashing forward alone: wherever one codeword is higher, it must be lower somewhere else. As a result, an attacker holding one valid signature can only reproduce that exact same signature.',
     },
-    { kind: 'heading', text: 'Finding a codeword with a counter' },
+    { kind: 'heading', text: 'Counter search' },
     {
       kind: 'prose',
       text: 'Of course, an arbitrary 18-byte value’s digits almost never happen to sum to 340. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 36 base-16 digits of the first 18 bytes of that hash. Random 4-bit digits average `7.5`, so 36 of them average a sum of **270**, and only about **1 in 1,719** hashes sums to exactly **340**. The signer keeps incrementing `c` until it hits a sum of 340, signs those 36 digits, and includes the winning 4-byte counter `c` in the signature, bringing each one-time signature to `648 + 4 = 652` bytes. Across all $2^{32}$ values of a 4-byte counter, roughly 2.5 million hit 340 on average, so running out of counters has probability about $2^{-3{,}605{,}284}$, like picking the same atom in the observable universe 13,500 times in a row.',
@@ -55,7 +55,7 @@ export const LEVEL_2: Level = {
       kind: 'prose',
       text: 'Why choose a target sum of **340** instead of the much more common average of **270**? Because a higher sum shifts hashing work from verifiers onto the signer. On a chain with digit `x`, the verifier walks the remaining `15 − x` steps to reach position `15`, which totals `36 × 15 − (digit sum) = 540 − (digit sum)` steps across all 36 chains. At a sum of 340, every verifier walks **exactly 200 chain steps** instead of 270 on average. The signer pays the counter search once, and every Ethereum node verifying the block saves 70 hashes per layer.',
     },
-    { kind: 'heading', text: 'Still strictly one-time' },
+    { kind: 'heading', text: 'One-time limit' },
     {
       kind: 'prose',
       text: 'Even with the sum rule, a WOTS+C key must never sign two different values. If it does, a forger sees two positions on every chain and can always start from the *lower* of the two. Those lower positions add up to less than 340, giving the forger free headroom to hash chains forward into brand-new valid codewords. You can test this with the “Key signs a second value” toggle in the toy key above. Level 3 shows how leanSPHINCS combines millions of these one-time keys under a single public key.',
