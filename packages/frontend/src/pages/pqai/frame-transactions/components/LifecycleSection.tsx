@@ -137,32 +137,23 @@ function Panel({
   )
 }
 
-/** The usual order of frames, with the validation prefix bracketed. */
+/**
+ * The usual order of frames, with the validation prefix bracketed. Phones
+ * stack the prefix over execution, so neither part sits off-screen.
+ */
 function FrameOrder() {
+  const prefix = FRAME_ORDER.filter((group) => group.inPrefix)
+  const execution = FRAME_ORDER.filter((group) => !group.inPrefix)
   return (
     <figure className="flex flex-col gap-2">
-      <div className="overflow-x-auto">
-        <div className="grid min-w-[560px] grid-cols-3 gap-2">
-          <Bracket
-            label="Validation prefix: unpaid until approved"
-            className="col-span-2"
-            inPrefix
-          />
-          <Bracket label="Execution: paid for" />
-          {FRAME_ORDER.map((group) => (
-            <div
-              key={group.label}
-              className={cn('rounded-lg p-3', frameTint(group.inPrefix))}
-            >
-              <span className="block font-semibold text-label-value-13 uppercase tracking-wide">
-                {group.modes.join(' / ')}
-              </span>
-              <span className="mt-1 block text-label-value-14">
-                {group.label}
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="grid gap-x-2 gap-y-4 sm:grid-cols-3">
+        <FrameGroup
+          label="Validation prefix: unpaid until approved"
+          groups={prefix}
+          className="sm:col-span-2"
+          inPrefix
+        />
+        <FrameGroup label="Execution: paid for" groups={execution} />
       </div>
       <figcaption className="text-paragraph-13 text-secondary">
         {FRAME_ORDER_NOTE}
@@ -171,17 +162,43 @@ function FrameOrder() {
   )
 }
 
-function Bracket({
+/** A part of the transaction: its bracket over its frames, side by side. */
+function FrameGroup({
   label,
+  groups,
   inPrefix,
   className,
 }: {
   label: string
+  groups: typeof FRAME_ORDER
   inPrefix?: boolean
   className?: string
 }) {
   return (
-    <div className={className}>
+    <div className={cn('flex flex-col gap-2', className)}>
+      <Bracket label={label} inPrefix={inPrefix} />
+      <div className="grid flex-1 auto-cols-fr grid-flow-col gap-2">
+        {groups.map((group) => (
+          <div
+            key={group.label}
+            className={cn('rounded-lg p-3', frameTint(group.inPrefix))}
+          >
+            <span className="block font-semibold text-label-value-13 uppercase tracking-wide">
+              {group.modes.join(' / ')}
+            </span>
+            <span className="mt-1 block text-label-value-14">
+              {group.label}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Bracket({ label, inPrefix }: { label: string; inPrefix?: boolean }) {
+  return (
+    <div>
       <span className="block font-semibold text-label-value-12 uppercase">
         {label}
       </span>

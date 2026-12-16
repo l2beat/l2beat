@@ -45,23 +45,27 @@ export function WalkthroughSections() {
           <Paragraphs>{EXAMPLES_INTRO}</Paragraphs>
           <div className="flex flex-col gap-3 rounded-lg bg-surface-secondary p-3 md:p-4">
             {EXAMPLE_GROUPS.map((group) => (
+              // Phones put the category over its examples, wider screens
+              // beside them, where wrapped examples stay in their column.
               <div
                 key={group.label}
-                className="flex flex-wrap items-center gap-1.5"
+                className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline"
               >
-                <span className="w-28 shrink-0 font-semibold text-label-value-12 uppercase">
+                <span className="shrink-0 font-semibold text-label-value-12 uppercase sm:w-28">
                   {group.label}
                 </span>
-                {group.examples.map((example) => (
-                  <ChoiceButton
-                    key={example.id}
-                    selected={example === shown}
-                    onClick={() => setShown(example)}
-                    className="bg-surface-primary"
-                  >
-                    {example.short}
-                  </ChoiceButton>
-                ))}
+                <div className="flex min-w-0 flex-wrap gap-1.5">
+                  {group.examples.map((example) => (
+                    <ChoiceButton
+                      key={example.id}
+                      selected={example === shown}
+                      onClick={() => setShown(example)}
+                      className="bg-surface-primary"
+                    >
+                      {example.short}
+                    </ChoiceButton>
+                  ))}
+                </div>
               </div>
             ))}
           </div>

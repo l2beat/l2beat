@@ -4,6 +4,7 @@ import { Markdown } from '~/components/markdown/Markdown'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { HYPHENATED_IDENTIFIER } from '~/utils/markdown/identifierBreaksPlugin'
 import type { Source } from '../content/sources'
 import type { DatedEvent } from '../content/tracker'
 import { formatGuideDate } from '../formatGuideDate'
@@ -104,6 +105,24 @@ export function plainText(markdown: string) {
     .replaceAll(/\*\*([^*]+)\*\*/g, '$1')
 }
 
+/** Plain text with its identifiers ("EIP-8141", "RISC-V") each kept on one
+ *  line, as Markdown keeps them: a line never ends at their hyphen. */
+export function withUnbrokenIdentifiers(text: string): ReactNode[] {
+  const parts: ReactNode[] = []
+  let end = 0
+  for (const match of text.matchAll(HYPHENATED_IDENTIFIER)) {
+    parts.push(
+      text.slice(end, match.index),
+      <span key={match.index} className="whitespace-nowrap">
+        {match[0]}
+      </span>,
+    )
+    end = match.index + match[0].length
+  }
+  parts.push(text.slice(end))
+  return parts
+}
+
 export function SourceLinks({ sources }: { sources: Source[] }) {
   if (sources.length === 0) {
     return null
@@ -113,7 +132,9 @@ export function SourceLinks({ sources }: { sources: Source[] }) {
       {sources.map((source, i) => (
         <Fragment key={source.href}>
           {i > 0 && DOT_SEPARATOR}
-          <CustomLink href={source.href}>{source.label}</CustomLink>
+          <CustomLink href={source.href}>
+            {withUnbrokenIdentifiers(source.label)}
+          </CustomLink>
         </Fragment>
       ))}
     </p>

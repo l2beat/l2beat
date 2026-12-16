@@ -10,6 +10,7 @@ import {
   GuideTable,
   Prose,
   SourceLinks,
+  withUnbrokenIdentifiers,
 } from '../../article/components/ArticleParts'
 import {
   PQ_TRANSFER_EXPLAINER,
@@ -68,7 +69,7 @@ export function ProtocolSections() {
               {formatNumberWithCommas(PQ_TRANSFER_GAS)} gas
             </h4>
             <p className="mt-1 text-paragraph-14 text-secondary">
-              {PQ_TRANSFER_EXPLAINER}
+              {withUnbrokenIdentifiers(PQ_TRANSFER_EXPLAINER)}
             </p>
             <GuideTable {...PQ_TRANSFER_TABLE} numericFrom={1} />
           </div>
