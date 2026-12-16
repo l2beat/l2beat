@@ -353,7 +353,8 @@
                         },
                         "includeEmptyRoles": { "type": "boolean" },
                         "pickRoleMembers": { "type": "string" },
-                        "ignoreRelative": { "type": "boolean" }
+                        "ignoreRelative": { "type": "boolean" },
+                        "address": { "type": "string" }
                       },
                       "additionalProperties": false,
                       "required": ["type"]
@@ -718,7 +719,8 @@
                       "mutates": {
                         "type": "array",
                         "items": { "type": "string" }
-                      }
+                      },
+                      "retires": { "type": "boolean" }
                     },
                     "additionalProperties": false,
                     "required": ["type"]

@@ -4,7 +4,8 @@ import { BaseRepository } from '../BaseRepository'
 import type { PrivacyApprovedListUpdate } from '../kysely/generated/types'
 
 /**
- * - verified: the file the CID names rebuilds the root posted with it
+ * - verified: the file the CID names rebuilds the root posted with it, or
+ *   the root is no hash, which makes the list empty without a file
  * - unavailable: no gateway had the file, or it was too large to read
  * - mismatch: the CID names no list, or one that rebuilds another root
  */

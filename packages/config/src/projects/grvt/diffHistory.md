@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x5a59d99565a11cb4ea6777057496381fa3621285
+
+# Diff at Tue, 15 Dec 2026 10:03:24 GMT:
+
+- id: 7ab08e7d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1795691813
+- current timestamp: 1795691813
+
+## Description
+
+Regenerate permissions after modeling ChainTypeManager executeUpgrade authority on ZK Stack Diamond contracts.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795691813 (main branch discovery), not current.
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      directlyReceivedPermissions.16:
++        {"permission":"upgrade","from":"eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner"}
+    }
+```
+
+```diff
+    contract Diamond (eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.chainTypeManagerOwner:
++        "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      receivedPermissions.28:
++        {"permission":"upgrade","from":"eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
 Generated with discovered.json: 0x9e785d0c043fc0855a958ef7beb19db803565fe2
 
 # Diff at Mon, 14 Dec 2026 17:52:56 GMT:

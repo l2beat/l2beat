@@ -1,0 +1,23 @@
+import { expect } from 'earl'
+import { LEVELS } from './content'
+import { renderLeanSphincsMarkdown } from './renderLeanSphincsMarkdown'
+
+describe(renderLeanSphincsMarkdown.name, () => {
+  const markdown = renderLeanSphincsMarkdown(
+    'https://ethbeat.org/pqai/leansphincs',
+  )
+
+  it('points site links at the site', () => {
+    expect(markdown).toInclude('](https://ethbeat.org/pqai/frame-transactions)')
+    expect(markdown).not.toInclude('](/')
+  })
+
+  it('has every level, and every quiz with its answers', () => {
+    LEVELS.forEach((level, i) => {
+      expect(markdown).toInclude(`## Level ${i + 1}: ${level.title}\n`)
+      if (level.quiz) {
+        expect(markdown).toInclude(`### Quiz ${i + 1}\n`)
+      }
+    })
+  })
+})

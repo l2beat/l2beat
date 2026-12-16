@@ -43,6 +43,12 @@ export interface PrivacyApprovedListStats {
          * no deposit: every deposit is assumed to be on it.
          */
         decoyShare: number | undefined
+        /**
+         * Deposits that no list approved so far: those made, less the entries
+         * on the list and the removed ones still off it. Every entry is
+         * assumed to stand for a deposit, so a list with decoys hides them.
+         */
+        notApproved: number
         /** Share of updates posted after exactly one deposit. */
         singleDepositShare: number
         /**
@@ -154,6 +160,9 @@ function compareWithDeposits(
       .filter((deposit) => deposit.timestamp < latest.timestamp)
       .map((deposit) => deposit.count),
   )
+  const stillOff = sum(
+    getApprovedListRemovals(compared).map((removal) => removal.stillOff),
+  )
   return {
     entries: latest.entries,
     deposits: depositsBefore,
@@ -161,6 +170,7 @@ function compareWithDeposits(
       latest.entries > 0
         ? Math.max(0, 1 - depositsBefore / latest.entries)
         : undefined,
+    notApproved: Math.max(0, depositsBefore - latest.entries - stillOff),
     singleDepositShare:
       countDepositsPerUpdate(compared, deposits).filter((count) => count === 1)
         .length / compared.length,

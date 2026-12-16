@@ -146,6 +146,7 @@ describe(getApprovedListStats.name, () => {
         // The deposit in the block of the latest verified list is not on it.
         deposits: 4,
         decoyShare: 1 - 4 / 29,
+        notApproved: 0,
         // The first and second update follow one deposit each, and the last.
         singleDepositShare: 3 / 6,
         // The deposits wait 1, 0.5, 1, 1 and 1 hours for the next update.
@@ -168,6 +169,7 @@ describe(getApprovedListStats.name, () => {
       entries: 18,
       deposits: 4,
       decoyShare: 1 - 4 / 18,
+      notApproved: 0,
       singleDepositShare: 2 / 3,
       medianDepositToUpdateSeconds: HOUR,
     })
@@ -204,6 +206,20 @@ describe(getApprovedListStats.name, () => {
     )
 
     expect(stats?.compared?.decoyShare).toEqual(0)
+  })
+
+  it('counts the deposits that no list approved, leaving out removed entries', () => {
+    const stats = getApprovedListStats(
+      [
+        update(HOUR, 3),
+        // One of the three is removed: its deposit was approved once.
+        update(2 * HOUR, 2, { removed: ['0x01'] }),
+      ],
+      [deposit(0, 5)],
+      UNTIL,
+    )
+
+    expect(stats?.compared?.notApproved).toEqual(2)
   })
 
   it('takes the mean of the two middle waits', () => {

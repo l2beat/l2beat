@@ -1212,3 +1212,22 @@ model GasFeesTipPayersDaily {
   nonOrdinaryTxCount Int?
   nonOrdinaryTipEth  Float?
 }
+
+/// Transactions on Ethereum in one UTC day, and how many of them verified
+/// elliptic-curve or RSA cryptography in a precompile.
+model CurveVerifyingTxsDaily {
+  /// Start of the day.
+  timestamp                  DateTime @id @db.Timestamp(6)
+  /// complete: Dune had every block of the day and all of each block's transactions and traces.
+  /// missing: it never did; every column below is null.
+  status                     String   @db.VarChar(16)
+  /// All transactions of the day.
+  transactions               Int?
+  /// Of transactions, those with at least one call from inside the EVM, that did not
+  /// itself fail, to ecrecover, BN254, BLS12-381, KZG point evaluation, P-256, or
+  /// modexp on a curve-field or RSA-size modulus.
+  curveVerifyingTransactions Int?
+  /// The day's first and last block numbers.
+  firstBlock                 Int?
+  lastBlock                  Int?
+}

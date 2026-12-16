@@ -488,17 +488,47 @@ describe(getContractMutability.name, () => {
     expect(res2.get(ROOT)?.verdict).toEqual('unknown')
   })
 
-  it('marks a standalone protocol-retirement contract replaceable only when authorityFresh is true', () => {
+  it('marks a standalone protocol-retirement contract replaceable only with active retirement authority and propagates it downstream', () => {
     const entries: EntryParameters[] = [
       {
         type: 'Contract',
         address: ROOT,
         name: 'StandaloneBridge',
         proxyType: 'immutable',
-        values: { $bytecodeAddresses: [] },
+        values: {
+          owner: EOA.toString(),
+          verifier: LEAF.toString(),
+          $bytecodeAddresses: [LEAF.toString()],
+        },
+      },
+      {
+        type: 'Contract',
+        address: LEAF,
+        name: 'ChildVerifier',
+        proxyType: 'immutable',
+        values: { $stateless: true, $bytecodeAddresses: [] },
+      },
+      {
+        type: 'EOA',
+        address: EOA,
+        receivedPermissions: [
+          { permission: 'interact', from: ROOT, role: '.owner' },
+        ],
       },
     ]
-    const perms = permMap([])
+    const perms = permMap([
+      [
+        ROOT,
+        {
+          dependencies: { verifier: 'fixed' },
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', retires: true }],
+            },
+          },
+        },
+      ],
+    ])
     const colors = colorMap([
       [
         ROOT,
@@ -518,7 +548,19 @@ describe(getContractMutability.name, () => {
       permissionsByAddress: perms,
       colorByAddress: colors,
     })
-    expect(fresh.get(ROOT)).toEqual({ verdict: 'replaceable' })
+    const expectedStep = {
+      via: ROOT,
+      operation: 'retire' as const,
+      actors: [EOA],
+    }
+    expect(fresh.get(ROOT)).toEqual({
+      verdict: 'replaceable',
+      replacedVia: [expectedStep],
+    })
+    expect(fresh.get(LEAF)).toEqual({
+      verdict: 'replaceable',
+      replacedVia: [expectedStep],
+    })
 
     const stale = getContractMutability(entries, {
       authority,
@@ -528,6 +570,50 @@ describe(getContractMutability.name, () => {
     })
     expect(stale.get(ROOT)?.verdict).toEqual('unknown')
     expect(stale.get(ROOT)?.reasons ?? []).toInclude('authority needs remodel')
+    expect(stale.get(ROOT)?.reasons ?? []).toInclude(
+      'unverified retirement authority',
+    )
+
+    // Without a retires permission, standalone stays unknown
+    const unmodeledPerms = permMap([
+      [ROOT, { dependencies: { verifier: 'fixed' } }],
+    ])
+    const unmodeledAuthority = deriveContractAuthority(entries, unmodeledPerms)
+    const unmodeled = getContractMutability(entries, {
+      authority: unmodeledAuthority,
+      authorityFresh: true,
+      permissionsByAddress: unmodeledPerms,
+      colorByAddress: colors,
+    })
+    expect(unmodeled.get(ROOT)?.verdict).toEqual('unknown')
+    expect(unmodeled.get(ROOT)?.reasons ?? []).toInclude(
+      'no modeled retirement authority',
+    )
+
+    // Burned owner on standalone contract fails closed to unknown
+    const burnedEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: ROOT,
+        name: 'StandaloneBridge',
+        proxyType: 'immutable',
+        values: {
+          owner: ZERO.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+    ]
+    const burnedAuthority = deriveContractAuthority(burnedEntries, perms)
+    const burned = getContractMutability(burnedEntries, {
+      authority: burnedAuthority,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colors,
+    })
+    expect(burned.get(ROOT)?.verdict).toEqual('unknown')
+    expect(burned.get(ROOT)?.reasons ?? []).toInclude(
+      'no active retirement authority',
+    )
   })
 
   it('requires $stateless: true or explicit retirement scope for replaceable verdicts', () => {
@@ -879,5 +965,72 @@ describe(getContractMutability.name, () => {
       verdict: 'immutable',
       blockedBy: [PROXY],
     })
+  })
+
+  it('tracks $safeGuard as a $self-mutable edge that resolves only when the guard is verified non-blocking', () => {
+    const SAFE = ChainSpecificAddress(
+      'eth:0x3333333333333333333333333333333333333333',
+    )
+    const GUARD = ChainSpecificAddress(
+      'eth:0x4444444444444444444444444444444444444444',
+    )
+    const SIGNER = ChainSpecificAddress(
+      'eth:0x5555555555555555555555555555555555555555',
+    )
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: SAFE,
+        name: 'Safe',
+        proxyType: 'gnosis safe',
+        values: {
+          $members: [SIGNER.toString()],
+          $threshold: 1,
+          $safeGuard: GUARD.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+      {
+        type: 'Contract',
+        address: GUARD,
+        name: 'Guard',
+        proxyType: 'immutable',
+        values: {
+          $immutable: true,
+          safeAddress: SAFE.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+      { type: 'EOA', address: SIGNER },
+    ]
+    const colors = colorMap([
+      [GUARD, { retirement: { kind: 'protocol', reason: 'Safe guard' } }],
+    ])
+
+    // Without nonBlockingSafeGuardFor, the guarded Safe is not live -> fails closed.
+    const unverifiedPerms = permMap([
+      [SAFE, { dependencies: { $safeGuard: '$self' } }],
+    ])
+    const unverifiedResult = getContractMutability(entries, {
+      authority: deriveContractAuthority(entries, unverifiedPerms),
+      authorityFresh: true,
+      permissionsByAddress: unverifiedPerms,
+      colorByAddress: colors,
+    })
+    expect(unverifiedResult.get(GUARD)?.verdict).toEqual('unknown')
+
+    // With nonBlockingSafeGuardFor pointing back to the Safe, the Safe is live
+    // and can cut $safeGuard itself.
+    const verifiedPerms = permMap([
+      [SAFE, { dependencies: { $safeGuard: '$self' } }],
+      [GUARD, { nonBlockingSafeGuardFor: 'safeAddress' }],
+    ])
+    const verifiedResult = getContractMutability(entries, {
+      authority: deriveContractAuthority(entries, verifiedPerms),
+      authorityFresh: true,
+      permissionsByAddress: verifiedPerms,
+      colorByAddress: colors,
+    })
+    expect(verifiedResult.get(GUARD)?.verdict).toEqual('replaceable')
   })
 })

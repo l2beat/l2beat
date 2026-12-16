@@ -279,7 +279,13 @@ function classifyEdges(
     }
 
     for (const [field, value] of Object.entries(entry.values ?? {})) {
-      if (field.startsWith('$') && field !== '$libraries') continue
+      if (
+        field.startsWith('$') &&
+        field !== '$libraries' &&
+        field !== '$safeGuard'
+      ) {
+        continue
+      }
 
       const dep = getFieldDep(perm, field)
       const isMutable = mutatedFields.has(field)
@@ -498,7 +504,7 @@ function solvePass2Replaceable(
   const tryAdmit = (key: string): boolean => {
     if (replaceable.has(key) || blockedBy.has(key)) return false
     const entry = contracts.get(key)
-    if (entry?.unverified === true) return false
+    if (!entry || entry.unverified === true) return false
     const chainReasons = coverageReasonsByChain.get(chainOf(key)) ?? []
     if (chainReasons.length > 0) return false
     const ret = retirementByKey.get(key)
@@ -506,10 +512,22 @@ function solvePass2Replaceable(
       return false
     }
     const incoming = inEdges.get(key) ?? []
-    const allowStandalone = ret.standalone === true && ctx.authorityFresh
-    if (incoming.length === 0 && !allowStandalone) return false
+    const selfRetAuth =
+      ret.standalone === true && ctx.authorityFresh
+        ? ctx.authorityByLower.get(key)?.retirement
+        : undefined
+    const hasActiveStandalone =
+      selfRetAuth?.status === 'active' && (selfRetAuth.actors?.length ?? 0) > 0
+    if (incoming.length === 0 && !hasActiveStandalone) return false
 
     const steps: ReplacementStep[] = []
+    if (incoming.length === 0 && hasActiveStandalone) {
+      steps.push({
+        via: entry.address,
+        operation: 'retire',
+        actors: selfRetAuth.actors,
+      })
+    }
 
     for (const edge of incoming) {
       if (edge.kind === 'uncertain_edge') return false
@@ -576,7 +594,7 @@ function dedupeSteps(steps: ReplacementStep[]): ReplacementStep[] {
   const seen = new Set<string>()
   const result: ReplacementStep[] = []
   for (const step of steps) {
-    const id = `${step.via}|${step.field}|${step.operation}`
+    const id = `${step.via}|${step.field ?? ''}|${step.operation}`
     if (seen.has(id)) continue
     seen.add(id)
     result.push(step)
@@ -665,7 +683,19 @@ export function getContractMutability(
 
     const incoming = inEdges.get(key) ?? []
     if (incoming.length === 0) {
-      reasons.push('no modeled caller path')
+      const ret = ctx.retirementByKey.get(key)
+      if (ret?.kind === 'protocol' && ret.standalone === true) {
+        const selfRet = ctx.authorityByLower.get(key)?.retirement
+        if (selfRet === undefined) {
+          reasons.push('no modeled retirement authority')
+        } else if (!ctx.authorityFresh || selfRet.status === 'unverified') {
+          reasons.push('unverified retirement authority')
+        } else if (selfRet.status === 'none') {
+          reasons.push('no active retirement authority')
+        }
+      } else {
+        reasons.push('no modeled caller path')
+      }
     } else {
       for (const edge of incoming) {
         if (edge.kind === 'uncertain_edge' && edge.reason) {

@@ -420,6 +420,7 @@
         "baseTokenGasPriceMultiplierDenominator": 1,
         "baseTokenGasPriceMultiplierNominator": 25000,
         "baseTokenSupportsTotalSupply": true,
+        "chainTypeManagerOwner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
         "depositsPaused": false,
         "facetAddresses": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -1336,12 +1337,12 @@
   },
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
-    "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
+    "shared-zk-stack/Diamond": "0xcbef20c0ca38bf944aa9a3567ac28ff348daec5e306b1945884d2d80b7bbc65f",
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f",
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26556145 },
-  "permissionsConfigHash": "0x582cfb6d39ceba731e55b9254663f3b6175e2c95a0a61b4943d6222b9c1d9b70",
+  "permissionsConfigHash": "0xbf0302d94888fb4abf6b9d03c885b01ad671880518b1dd5c6849e9f36c6d8a0d",
   "modelledAgainst": {
     "shared-zk-stack": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4"
   },
@@ -1581,6 +1582,15 @@
           "role": "admin",
           "via": [
             { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x7b2DA4e77BAE0e0d23c53C3BE6650497d0576CFc",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner",
+          "via": [
             { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
           ]
         },
@@ -1982,6 +1992,12 @@
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x7b2DA4e77BAE0e0d23c53C3BE6650497d0576CFc",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner"
         }
       ]
     },

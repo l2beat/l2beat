@@ -96,6 +96,7 @@
     },
     "eth:0x2Cf3CFb17774Ce0CFa34bB3f3761904e7fc3FaDB": {
       "description": "Governance and proxy-admin contract for the legacy MainchainGateway bridge. Holds the operator/governor set, tallies stake-weighted votes for bridge proposals (operator rotations, threshold changes, withdrawals).",
+      "canActIndependently": true,
       "ignoreMethods": ["checkThreshold", "globalProposalRelayed", "round"],
       // Validates the operator signatures of MainchainGateway withdrawals.
       // minimumVoteWeight and getTotalWeight move with the operator set.

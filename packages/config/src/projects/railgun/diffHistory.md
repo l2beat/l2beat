@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x1e277027d3a4eb0a1c378fcddc869fcd5202d405
+
+# Diff at Tue, 15 Dec 2026 09:23:03 GMT:
+
+- id: a6bbaa91
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796886492
+- current timestamp: 1796886492
+
+## Description
+
+Record $adminProvenance on Railgun proxy entries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886492 (main branch discovery), not current.
+
+```diff
+    contract GovernorRewards (eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f) [railgun/GovernorRewards] {
+    +++ description: Reward distributor that pulls assets from the Railgun treasury and allocates them to stakers via token voting.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract LegacySweeper (eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686) [railgun/SweeperLegacy] {
+    +++ description: Older Railgun sweeper generation that still holds Treasury transfer rights. It is upgradeable and forwards balances to an immutable receiver.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Treasury (eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40) [railgun/Treasury] {
+    +++ description: Collects Railgun fees. Managed through access control roles.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0x13c52b57e3bf39e97a728f36a943c7b4f3ecea1a
 
 # Diff at Mon, 14 Dec 2026 17:53:13 GMT:

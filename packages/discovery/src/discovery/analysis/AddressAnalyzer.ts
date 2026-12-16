@@ -1,6 +1,7 @@
 import {
   type Bytes,
   ChainSpecificAddress,
+  EthereumAddress,
   type Hash256,
   type UnixTime,
   unique,
@@ -21,6 +22,7 @@ import type {
 } from '../source/SourceCodeService'
 import {
   get$Beacons,
+  get$Factories,
   get$Implementations,
   get$PastUpgrades,
 } from '../utils/extractors'
@@ -132,6 +134,7 @@ export class AddressAnalyzer {
     )
     const implementations = get$Implementations(proxy.values)
     const beacons = get$Beacons(proxy.values)
+    const factories = get$Factories(proxy.values)
     const pastUpgrades = get$PastUpgrades(proxy.values)
 
     const sources = await this.sourceCodeService.getSources(
@@ -171,7 +174,11 @@ export class AddressAnalyzer {
       await this.handlerExecutor.execute(provider, address, sources.abi, config)
 
     const proxyResults = Object.entries(proxy.values).map(
-      ([field, value]): HandlerResult => ({ field, value }),
+      ([field, value]): HandlerResult => ({
+        field,
+        value,
+        ...(isZeroSafeGuard(field, value) ? { ignoreRelative: true } : {}),
+      }),
     )
 
     const libraryResults: HandlerResult[] =
@@ -184,6 +191,7 @@ export class AddressAnalyzer {
     const ignoredAddresses = [
       ...implementations,
       ...beacons,
+      ...factories,
       ...pastUpgrades.flatMap((e) => e[2]),
     ]
     const parameters = handlerResults
@@ -319,4 +327,18 @@ export function getBytecodeAnalysisValues(
   }
   result.$bytecodeAddresses = format([...implAddresses].sort())
   return result
+}
+
+function isZeroSafeGuard(
+  field: string,
+  value: ContractValue | undefined,
+): boolean {
+  if (field !== '$safeGuard' || typeof value !== 'string') {
+    return false
+  }
+  const address = ChainSpecificAddress.tryParse(value)
+  return (
+    address !== undefined &&
+    ChainSpecificAddress.address(address) === EthereumAddress.ZERO
+  )
 }

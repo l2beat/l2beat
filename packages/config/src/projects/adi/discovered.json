@@ -1,7 +1,7 @@
 {
   "name": "adi",
   "timestamp": 1796919120,
-  "configHash": "0x3774f1aa17c556f9511bb2239aa6e141319a80aec82d83040aa19f57d1b04a1c",
+  "configHash": "0x793aea89c39f5ffb3c4419cd983bed8f7516ff4a80ed6ddda8396046bc7ddcb3",
   "entries": [
     {
       "name": "L1GenesisUpgrade",
@@ -226,6 +226,7 @@
         "baseTokenGasPriceMultiplierDenominator": 1,
         "baseTokenGasPriceMultiplierNominator": 1,
         "baseTokenSupportsTotalSupply": true,
+        "chainTypeManagerOwner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "depositsPaused": false,
         "facetAddresses": [
           "eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8",
@@ -3494,7 +3495,7 @@
     "shared-zk-stack/ChainRegistrationSender": "0x9c034c60d17f05c6ce5bf60a17e402d2233b77439d6c74ff0a8151e8a6e982a3",
     "shared-zk-stack/ChainTypeManager_v31": "0xeb707c1765ac33e7605fed599bfb01e601f8f7c6f233f50f97ddcc240cb69781",
     "shared-zk-stack/CTMDeploymentTracker": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
-    "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
+    "shared-zk-stack/Diamond": "0xcbef20c0ca38bf944aa9a3567ac28ff348daec5e306b1945884d2d80b7bbc65f",
     "shared-zk-stack/L1AssetRouter": "0xc1bb5a7fd2afe6899ca1e9385569467241167cd21964c21604e55e2864b76ab9",
     "shared-zk-stack/L1AssetTracker": "0x2b472b10384f8534765dab6c641085e02a0a0bdcf732d5739e2220694e28077f",
     "shared-zk-stack/L1GenesisUpgrade": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
@@ -3509,7 +3510,7 @@
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
   "usedBlockNumbers": { "ethereum": 26600915 },
-  "permissionsConfigHash": "0xddbba5a3995ef188c1c7b8219d20440c032f22a799d69d6860e049acf67ea024",
+  "permissionsConfigHash": "0xa839630decb485058c0455e1a1daf1559a87071ca07536a342014a71cf43b974",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [
@@ -3721,6 +3722,12 @@
           "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
           "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
           "role": ".owner"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner"
         }
       ]
     },
@@ -3855,6 +3862,18 @@
           "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
           "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
           "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner",
           "via": [
             {
               "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",

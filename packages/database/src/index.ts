@@ -59,6 +59,7 @@ export type {
 } from './repositories/ChainRepository'
 export type { CropAttestationRecord } from './repositories/CropAttestationRepository'
 export type { CurrentPriceRecord } from './repositories/CurrentPriceRepository'
+export type { CurveVerifyingTxsDailyRecord } from './repositories/CurveVerifyingTxsDailyRepository'
 export type {
   BucketedDataAvailabilityRecord,
   DataAvailabilityRecord,

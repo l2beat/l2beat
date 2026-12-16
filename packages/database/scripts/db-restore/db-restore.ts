@@ -53,6 +53,11 @@ const FEATURES: Record<string, string[]> = {
     'GasFeesTierWait',
     'GasFeesTipPayersDaily',
   ],
+  'post-quantum': [
+    'IndexerState',
+    'IndexerConfiguration',
+    'CurveVerifyingTxsDaily',
+  ],
   activity: [
     'IndexerState',
     'IndexerConfiguration',

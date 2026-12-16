@@ -19,7 +19,10 @@ export type AddressData = {
 
 // Ik its ugly but it works and is type safe
 export type FormulaWithMeta =
-  | (Extract<Formula, { type: 'balanceOfEscrow' | 'starknetBalanceOf' }> & {
+  | (Extract<
+      Formula,
+      { type: 'balanceOfEscrow' | 'starknetBalanceOf' | 'ethLockboxShare' }
+    > & {
       addressMeta: AddressData
       escrowAddressMeta: AddressData
     })
@@ -50,7 +53,8 @@ export function withExplorerUrl(
 ): FormulaWithMeta {
   switch (formula.type) {
     case 'balanceOfEscrow':
-    case 'starknetBalanceOf': {
+    case 'starknetBalanceOf':
+    case 'ethLockboxShare': {
       return {
         ...formula,
         escrowAddressMeta: processAddress(

@@ -27,6 +27,11 @@
     "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f": {
       "ignoreDiscovery": true
     },
+    // OPContractsManager 10.0.0: Ignored so discovery doesn't follow it into
+    // bare implementations; authority is the SuperchainProxyAdminOwner.
+    "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56": {
+      "ignoreDiscovery": true
+    },
     "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0": {
       "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"]
     },
