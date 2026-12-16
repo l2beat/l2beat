@@ -113,7 +113,9 @@ export function PostQuantumContractsBreakdownCell({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-y-0.5">
+    // The padding keeps a wrapped cell's last dotted underline off the row's
+    // divider. One line is shorter than the row, so it changes nothing there.
+    <div className="flex flex-wrap items-center gap-y-0.5 py-1.5">
       {buckets.map((bucket, index) => (
         // One flex item for a bucket and its separator: the cell wraps
         // between buckets, so no line starts with the separator.

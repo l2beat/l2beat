@@ -20,6 +20,8 @@ import {
 } from './PostQuantumTvsChart'
 
 const CARD_CLASS_NAME = 'max-md:border-divider max-md:border-t md:mt-4'
+/** Rows for the charts' `lg:contents` parts: title, figure, chart. */
+const SIDE_BY_SIDE_CARD_CLASS_NAME = 'row-span-3 grid grid-rows-subgrid gap-y-3'
 
 /**
  * What relies on quantum-vulnerable cryptography today, structured like the
@@ -56,9 +58,15 @@ export function PostQuantumDashboard({
 
   return (
     <>
+      {/* Each card's title, figure and chart rows are shared with the
+          other's, so the figures and the plots start level. */}
       <div className="grid grid-cols-2 gap-4 max-lg:hidden">
-        <PrimaryCard>{tvsChart}</PrimaryCard>
-        <PrimaryCard>{activityChart}</PrimaryCard>
+        <PrimaryCard className={SIDE_BY_SIDE_CARD_CLASS_NAME}>
+          {tvsChart}
+        </PrimaryCard>
+        <PrimaryCard className={SIDE_BY_SIDE_CARD_CLASS_NAME}>
+          {activityChart}
+        </PrimaryCard>
       </div>
       <ChartTabs
         className="lg:hidden"

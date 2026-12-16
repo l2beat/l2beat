@@ -96,29 +96,14 @@ export function PostQuantumTvsChart({
   } L2/L3 canonical overlap is counted once.`
 
   return (
-    <div className="flex h-full flex-col gap-3">
+    // Side by side, the header and the chart fill the card's shared rows.
+    <div className="flex h-full flex-col gap-3 lg:contents">
       <ChartCardHeader
+        className="lg:contents"
         title="Value secured"
-        // The switch already names the type shown.
-        subtitle={
-          <span className="inline-flex items-center gap-1">
-            {subtitleText}
-            <Tooltip>
-              <TooltipTrigger
-                aria-label="About this chart"
-                className="inline-flex"
-              >
-                <InfoIcon className="size-3.5 fill-link" />
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[300px] whitespace-normal">
-                {infoText}
-              </TooltipContent>
-            </Tooltip>
-          </span>
-        }
-        // Opposite the figure, not the title: the subtitle changes with the
-        // view, and beside it the switch would move between rows.
-        valueAccessory={
+        // Opposite the title, which stays the same in every view, so the
+        // switch keeps its place when the view changes.
+        accessory={
           categories.length > 1 && (
             <RadioGroup
               name="postQuantumTvsScope"
@@ -142,6 +127,22 @@ export function PostQuantumTvsChart({
             </RadioGroup>
           )
         }
+        meta={
+          <span className="inline-flex items-center gap-1 text-label-value-13 text-secondary">
+            {subtitleText}
+            <Tooltip>
+              <TooltipTrigger
+                aria-label="About this chart"
+                className="inline-flex"
+              >
+                <InfoIcon className="size-3.5 fill-link" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[300px] whitespace-normal">
+                {infoText}
+              </TooltipContent>
+            </Tooltip>
+          </span>
+        }
         value={stats && formatCurrency(stats.usd, 'usd')}
         change={stats?.change?.ratio}
         rangeLabel={stats?.change?.rangeLabel}
@@ -150,7 +151,7 @@ export function PostQuantumTvsChart({
       />
       {/* At the card's foot, so its axis is level with the chart beside it
           whatever the two headers' heights. */}
-      <div className="mt-auto">
+      <div className="mt-auto lg:row-start-3">
         {scope === 'all' ? (
           <TotalChart
             data={data}
@@ -173,6 +174,8 @@ export function PostQuantumTvsChart({
             ariaLabel={`Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
             // The total's height, legend included, so the card keeps its size.
             className={POST_QUANTUM_CHART_CLASS_NAME}
+            // Its hint's row would make the plot shorter than the one beside it.
+            disableLegendOnboarding
           />
         )}
       </div>
@@ -216,6 +219,9 @@ function TotalChart({
       isLoading={isLoading}
       milestones={MILESTONES}
       className={POST_QUANTUM_CHART_CLASS_NAME}
+      // As tall as the breakdowns' legends, so every view's plot is the
+      // same height.
+      legend
     >
       <TimeSeriesChart
         data={chartData}

@@ -216,11 +216,14 @@ export function PostQuantumHeadline({
       <HorizontalSeparator />
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <div className="flex items-baseline gap-2">
+        {/* One line of text, so on a phone "migration path" and the count
+            wrap together, the count on the label's last line. */}
+        <div className="leading-4">
           <span className={LABEL}>
-            Affected contracts &amp; signers by migration path
+            Affected contracts &amp; signers by migration&nbsp;path
           </span>
-          <span className="font-bold text-label-value-14 tabular-nums">
+          {/* No space before it: a margin keeps it on the label's line. */}
+          <span className="ml-2 font-bold text-label-value-14 tabular-nums">
             {totalContracts}
           </span>
         </div>

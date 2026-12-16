@@ -39,16 +39,16 @@ export function TableFilter({ filter, possibleValues }: Props) {
       // The chips after a removed one close the gap (nameChips).
       data-filter-chip={filter.id}
       className={cn(
-        'flex h-8 w-max select-none items-center rounded-lg bg-surface-primary primary-card:bg-surface-secondary font-medium text-xs leading-none md:text-sm',
+        'flex min-h-8 w-max max-w-full select-none items-stretch rounded-lg bg-surface-primary primary-card:bg-surface-secondary font-medium text-xs leading-none md:text-sm',
         'fade-in-0 zoom-in-95 slide-in-from-left-2 animate-in',
       )}
     >
-      <div className="flex h-full items-center justify-center pr-2 pl-2.5">
+      <div className="flex shrink-0 items-center justify-center pr-2 pl-2.5">
         {filterIdToLabel[filter.id]}
       </div>
-      <VerticalSeparator className="h-[30px]" />
+      <VerticalSeparator className="my-px h-auto" />
       <button
-        className="flex h-full items-center justify-center text-nowrap rounded-none px-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+        className="flex shrink-0 items-center justify-center text-nowrap rounded-none px-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
         onClick={() => {
           dispatch({
             type: 'setInversed',
@@ -58,13 +58,13 @@ export function TableFilter({ filter, possibleValues }: Props) {
       >
         {operatorLabel(filter)}
       </button>
-      <VerticalSeparator className="h-[30px]" />
+      <VerticalSeparator className="my-px h-auto" />
       <TableFilterInternalContextProvider>
         <TableFilterValuePart filter={filter} possibleValues={possibleValues} />
       </TableFilterInternalContextProvider>
-      <VerticalSeparator className="h-[30px]" />
+      <VerticalSeparator className="my-px h-auto" />
       <button
-        className="h-full rounded-r-lg pr-2.5 pl-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+        className="shrink-0 rounded-r-lg pr-2.5 pl-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
         onClick={(event) => {
           const remove = () =>
             dispatch({ type: 'remove', payload: { id: filter.id } })
@@ -89,8 +89,9 @@ function TableFilterValuePart({ filter, possibleValues }: Props) {
   if (isDesktop) {
     return (
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverAnchor className="h-full" />
-        <PopoverTrigger className="flex h-full items-center justify-center rounded-none px-2 font-medium">
+        {/* Stretched to the chip's height, so the menu opens below it. */}
+        <PopoverAnchor />
+        <PopoverTrigger className="flex min-w-0 items-center justify-center whitespace-normal rounded-none px-2 text-left font-medium">
           <TableFilterValue values={filter.values} filterId={filter.id} />
         </PopoverTrigger>
         <PopoverContent
@@ -109,7 +110,12 @@ function TableFilterValuePart({ filter, possibleValues }: Props) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className={cn(popoverTriggerClasses, 'h-8')}
+        // A long value wraps and the chip grows taller, so on a narrow phone
+        // the chip keeps its × in view.
+        className={cn(
+          popoverTriggerClasses,
+          'h-auto min-h-8 min-w-0 whitespace-normal py-1.5 text-left leading-tight',
+        )}
       >
         <TableFilterValue values={filter.values} filterId={filter.id} />
       </button>

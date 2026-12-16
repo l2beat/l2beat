@@ -81,16 +81,19 @@ export function PostQuantumActivityChart({
     .join(' ')
 
   return (
-    <div className="flex h-full flex-col gap-3">
+    // Side by side, the header and the chart fill the card's shared rows.
+    <div className="flex h-full flex-col gap-3 lg:contents">
       <ChartCardHeader
+        className="lg:contents"
         title="Cryptographic precompiles"
-        // The icon follows the subtitle, as on the value card: opposite the
-        // title it wrapped to a line of its own on narrower cards.
-        subtitle={
-          <span className="inline-flex items-center gap-1">
+        // Under the figure, as on the value card.
+        meta={
+          <span className="inline-flex items-center gap-1 text-label-value-13 text-secondary">
             {total
               ? formatActivityPeriod(total.completeDays)
-              : 'Daily share of transactions'}
+              : activity === undefined
+                ? 'The daily counts could not be read. Try again later.'
+                : 'Daily share of transactions'}
             <Tooltip>
               <TooltipTrigger
                 aria-label="About this chart"
@@ -114,22 +117,17 @@ export function PostQuantumActivityChart({
             ? `through ${formatTimestamp(total.lastCompleteDay)}`
             : undefined
         }
-        meta={
-          activity === undefined && (
-            <span className="text-label-value-13 text-secondary">
-              The daily counts could not be read. Try again later.
-            </span>
-          )
-        }
       />
       {/* At the card's foot, level with the value chart's axis. */}
-      <div className="mt-auto">
+      <div className="mt-auto lg:row-start-3">
         <ChartContainer
           data={rows}
           meta={chartMeta}
           isPlaceholderData={false}
           milestones={MILESTONES}
           className={POST_QUANTUM_CHART_CLASS_NAME}
+          // As tall as the value chart's legend, so the plots are level.
+          legend
         >
           <TimeSeriesChart
             data={rows}
