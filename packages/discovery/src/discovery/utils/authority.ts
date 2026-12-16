@@ -16,6 +16,7 @@ import type {
 } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
+import { interpolateString } from './interpolateString'
 
 interface IndexedReceivedPermission {
   receiver: ChainSpecificAddress
@@ -103,12 +104,20 @@ export function deriveContractAuthority(
     condition: string,
   ): boolean => {
     const cfg = permissionsByAddress.get(fromKey)
-    if (!cfg) return false
+    const fromEntry = byLower.get(fromKey)
+    if (!cfg || !fromEntry) return false
     let matched = false
     for (const [actorField, fieldCfg] of Object.entries(cfg.fields ?? {})) {
       for (const p of fieldCfg?.permissions ?? []) {
         if (p.type !== permType) continue
-        if (p.condition !== condition) continue
+        if (p.condition === undefined) continue
+        let expanded: string | undefined
+        try {
+          expanded = interpolateString(p.condition, fromEntry)
+        } catch {
+          return false
+        }
+        if (expanded !== condition) continue
         if (role !== undefined && (p.role ?? '.' + actorField) !== role) {
           continue
         }

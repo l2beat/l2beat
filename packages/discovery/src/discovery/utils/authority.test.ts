@@ -1156,6 +1156,55 @@ describe(deriveContractAuthority.name, () => {
         ?.verifier,
     ).toEqual({ status: 'active', actors: [EOA1] })
 
+    // Placeholders in condition text are expanded before matching.
+    const placeholderTimelock: EntryParameters = {
+      type: 'Contract',
+      address: timelockAddr,
+      proxyType: 'immutable',
+      values: { admin: EOA1.toString(), targetName: 'Agglayer' },
+    }
+    const placeholderEntries: EntryParameters[] = [
+      proxy(TARGET, timelockAddr),
+      placeholderTimelock,
+      eoa(EOA1, [
+        {
+          permission: 'upgrade',
+          from: TARGET,
+          role: 'admin',
+          via: [
+            {
+              address: timelockAddr,
+              delay: 86400,
+              condition: 'no delay if Agglayer is in emergency state',
+            },
+          ],
+        },
+      ]),
+    ]
+    const placeholderCfg = permsMap([
+      [
+        timelockAddr,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'act',
+                  delay: 86400,
+                  condition: 'no delay if {{targetName}} is in emergency state',
+                  conditionAffectsDelayOnly: true,
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(placeholderEntries, placeholderCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'active', actors: [EOA1] })
+
     // Schema check rejects conditionAffectsDelayOnly when condition is omitted.
     expect(() =>
       RawPermissionConfiguration.parse({
