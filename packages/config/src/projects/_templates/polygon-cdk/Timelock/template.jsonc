@@ -29,7 +29,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles."
         },
         {
           "type": "act",

@@ -7079,7 +7079,7 @@
   "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
   "permissionsConfigHash": "0x2e230e1f17489204dec932631bcdcfbb5348120825f98faa402055d9b1ee4d1f",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x67e3cfb95d75db93348b690eeba788251e25c1942a1d30b34cca7ff63a26d7ea"
+    "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -7297,7 +7297,7 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
           "via": [
             {
@@ -7309,7 +7309,7 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
           "via": [
             {
@@ -7321,7 +7321,7 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC"
         },
         {
@@ -7663,7 +7663,7 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC"
         }
       ]

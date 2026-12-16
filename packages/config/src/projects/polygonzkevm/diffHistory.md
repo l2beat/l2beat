@@ -1,8 +1,8 @@
-Generated with discovered.json: 0xfe853cfde7bba772f78ac042fecfe8ce89e2c23b
+Generated with discovered.json: 0x1b62791112b020337e109bf89296d16165bc0c78
 
-# Diff at Wed, 16 Dec 2026 11:30:15 GMT:
+# Diff at Wed, 16 Dec 2026 11:45:20 GMT:
 
-- id: 24cdc75e
+- id: 5e2a936c
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796303887
 - current timestamp: 1796303887
@@ -33,11 +33,11 @@ discovery. Values are for block 1796303887 (main branch discovery), not current.
       receivedPermissions.6.via.0.condition:
 -        "(no delay if in emergency state)"
       receivedPermissions.14:
-+        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
       receivedPermissions.15:
-+        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
       receivedPermissions.16:
-+        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.","role":".timelockAdminAC"}
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC"}
       receivedPermissions.17:
 +        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
       receivedPermissions.18:
@@ -126,6 +126,9 @@ discovery. Values are for block 1796303887 (main branch discovery), not current.
 -        259200
       directlyReceivedPermissions.5.condition:
 -        "(no delay if in emergency state)"
+      directlyReceivedPermissions.5.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
       directlyReceivedPermissions.5.delay:
 -        259200
     }
