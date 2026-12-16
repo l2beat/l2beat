@@ -7,6 +7,7 @@ import { BN254_FLOWS_PATH } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import type { CurveVerifyingTxs } from '~/server/features/post-quantum/getCurveVerifyingTxs'
 import { cn } from '~/utils/cn'
 import { formatActivityPeriod, formatShare } from '../../dashboard/formatShare'
+import { POST_QUANTUM_ACTIVITY_CHART_ID } from '../../dashboard/postQuantumConstants'
 import { SIGNATURE_SIZE } from '../content/costs'
 import {
   ARTICLE_SECTIONS,
@@ -67,6 +68,7 @@ export function ArticleIntro({
             )}
             label="of Ethereum transactions use a selected elliptic-curve or RSA precompile"
             detail={formatActivityPeriod(total.completeDays)}
+            href={`#${POST_QUANTUM_ACTIVITY_CHART_ID}`}
           />
         )}
         <Figure
@@ -87,7 +89,7 @@ export function ArticleIntro({
   )
 }
 
-/** A headline figure, linking to the section it comes from. */
+/** A headline figure, linking to the section or chart it comes from. */
 function Figure({
   value,
   label,

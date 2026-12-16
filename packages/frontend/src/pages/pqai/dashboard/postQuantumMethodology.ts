@@ -25,7 +25,7 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
     ].join('\n\n'),
   },
   {
-    title: 'Value secured',
+    title: 'Value affected',
     body: 'The value chart adds up the value secured (TVS) of every affected project whose TVS we track, as if its contracts had always been what they are now, and stops counting a project on the day it migrated. Projects without tracked TVS are left out of the sum, and value counted by both an L2 and an L3 on top of it is counted once. Not all of a project’s value necessarily depends on its affected contracts.',
   },
   {

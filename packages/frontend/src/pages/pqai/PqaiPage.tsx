@@ -10,6 +10,7 @@ import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn25
 import type { ChartRange } from '~/utils/range/range'
 import { PostQuantumArticle } from './article/components/PostQuantumArticle'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
+import { PostQuantumMethodology } from './dashboard/components/PostQuantumMethodology'
 import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
 
 interface Props extends AppLayoutProps {
@@ -51,6 +52,9 @@ export function PqaiPage({
                 summary={dashboard.summary}
                 activity={activity}
               />
+            </PrimaryCard>
+            <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
+              <PostQuantumMethodology />
             </PrimaryCard>
           </main>
         </SideNavLayout>
