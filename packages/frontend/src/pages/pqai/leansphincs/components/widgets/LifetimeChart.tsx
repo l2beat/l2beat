@@ -44,6 +44,11 @@ const HEIGHT = 240
 const LEFT = 34
 const BOTTOM = 26
 const TOP = 8
+/** Width of one character of the 11px annotations, rounded up. */
+const CHAR = 5.4
+const LABEL_GAP = 6
+const provedLabel = (profile: Profile) =>
+  `Proved: ${TARGET_BITS} bits up to ${formatLarge(PROFILE_META[profile].limit)}`
 
 /** Bits of security against the cover attack as the signature count grows. */
 export function LifetimeChart() {
@@ -75,6 +80,15 @@ export function LifetimeChart() {
     .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.exp)},${y(p.bits)}`)
     .join(' ')
   const yTicks = [0, 40, 80, 120, 160]
+
+  // The proved label sits under its line, where the curve and the marker never
+  // go. It has to end before the limit, so on a plot too narrow for that in
+  // either profile it becomes a legend under the chart.
+  const labelInPlot = (['standard', 'automated'] as const).every((p) => {
+    const { from, to, limitExp } = PROFILE_META[p]
+    const lineWidth = ((limitExp - from) / (to - from)) * plotWidth
+    return provedLabel(p).length * CHAR + 2 * LABEL_GAP <= lineWidth
+  })
 
   function switchProfile(next: Profile) {
     setProfile(next)
@@ -143,13 +157,15 @@ export function LifetimeChart() {
             strokeDasharray="4 3"
             className="stroke-primary"
           />
-          <text
-            x={LEFT + 6}
-            y={y(TARGET_BITS) - 6}
-            className="fill-primary font-medium text-[11px]"
-          >
-            Proved: {TARGET_BITS} bits up to {formatLarge(meta.limit)}
-          </text>
+          {labelInPlot && (
+            <text
+              x={LEFT + LABEL_GAP}
+              y={y(TARGET_BITS) + 14}
+              className="fill-primary font-medium text-[11px]"
+            >
+              {provedLabel(profile)}
+            </text>
+          )}
           <line
             x1={x(meta.limitExp)}
             x2={x(meta.limitExp)}
@@ -181,6 +197,20 @@ export function LifetimeChart() {
         <p className="text-center text-label-value-12 text-primary">
           Signatures from one key
         </p>
+        {!labelInPlot && (
+          <p className="mt-2 flex items-center justify-center gap-1.5 font-medium text-[11px] text-primary leading-4">
+            <svg width={20} height={2} aria-hidden className="shrink-0">
+              <line
+                x2={20}
+                y1={1}
+                y2={1}
+                strokeDasharray="4 3"
+                className="stroke-primary"
+              />
+            </svg>
+            {provedLabel(profile)}
+          </p>
+        )}
       </div>
       <label className="flex flex-col gap-1">
         <span className="font-semibold text-label-value-12 uppercase">

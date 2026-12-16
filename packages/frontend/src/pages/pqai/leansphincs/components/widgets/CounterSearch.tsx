@@ -188,8 +188,9 @@ export function CounterSearch() {
 
 function Readout({ label, children }: { label: string; children: string }) {
   return (
-    <div className="rounded-md bg-surface-primary p-2">
-      <Field label={label}>
+    <div className="flex rounded-md bg-surface-primary p-2">
+      {/* The value sits on the bottom edge, level with its neighbour's when one label wraps. */}
+      <Field label={label} className="flex-1 justify-between">
         <span className="font-semibold text-label-value-16 tabular-nums">
           {children}
         </span>
@@ -200,6 +201,9 @@ function Readout({ label, children }: { label: string; children: string }) {
 
 const HEIGHT = 140
 const AXIS = 22
+/** Width of one character of the 11px marker labels, rounded up. */
+const CHAR = 5.8
+const LABEL_GAP = 4
 
 function Histogram({ histogram }: { histogram: number[] }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -211,6 +215,17 @@ function Histogram({ histogram }: { histogram: number[] }) {
   const x = (sum: number) => (sum - MIN_SUM + 0.5) * slot
   const plot = HEIGHT - AXIS
   const ticks = [200, 235, 270, 305, 340]
+  const averageLabel = `Average ${AVERAGE}`
+  const targetLabel = `Target ${TARGET_SUM}`
+  // The average's label reads right of its line and the target's left of its
+  // own. Where they would meet, the average's moves to the left of its line.
+  const averageFits =
+    x(AVERAGE) + LABEL_GAP + averageLabel.length * CHAR + LABEL_GAP <=
+    x(TARGET_SUM) - LABEL_GAP - targetLabel.length * CHAR
+  const markers = [
+    { sum: AVERAGE, label: averageLabel, before: !averageFits },
+    { sum: TARGET_SUM, label: targetLabel, before: true },
+  ]
   return (
     <div ref={ref} className="min-w-0">
       <svg
@@ -241,7 +256,7 @@ function Histogram({ histogram }: { histogram: number[] }) {
           y2={plot}
           className="stroke-divider"
         />
-        {[AVERAGE, TARGET_SUM].map((sum) => (
+        {markers.map(({ sum, label, before }) => (
           <g key={sum}>
             <line
               x1={x(sum)}
@@ -252,12 +267,12 @@ function Histogram({ histogram }: { histogram: number[] }) {
               className="stroke-secondary"
             />
             <text
-              x={x(sum) + (sum === TARGET_SUM ? -4 : 4)}
+              x={x(sum) + (before ? -LABEL_GAP : LABEL_GAP)}
               y={10}
-              textAnchor={sum === TARGET_SUM ? 'end' : 'start'}
+              textAnchor={before ? 'end' : 'start'}
               className="fill-primary font-medium text-[11px]"
             >
-              {sum === AVERAGE ? `Average ${AVERAGE}` : `Target ${TARGET_SUM}`}
+              {label}
             </text>
           </g>
         ))}

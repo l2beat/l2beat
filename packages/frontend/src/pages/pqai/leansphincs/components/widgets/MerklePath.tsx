@@ -9,6 +9,8 @@ const HEIGHT = 4
 const LEAVES = 2 ** HEIGHT
 const ROW = 46
 const RADIUS = 11
+/** Free space kept between two neighbouring leaves. */
+const LEAF_GAP = 2
 
 type Role = 'path' | 'sibling' | 'other'
 
@@ -19,6 +21,9 @@ export function MerklePath() {
   // Zero while the level is hidden, and unknown before the first layout.
   const width = useResizeObserver({ ref }).width || 640
   const spacing = width / LEAVES
+  // On a phone the leaves sit closer than two full circles, so nodes shrink.
+  const radius = Math.min(RADIUS, (spacing - LEAF_GAP) / 2)
+  const fontSize = Math.min(10, radius * 1.2)
   const x = (z: number, j: number) => (j + 0.5) * 2 ** z * spacing
   const y = (z: number) => RADIUS + 4 + (HEIGHT - z) * ROW
   const role = (z: number, j: number): Role => {
@@ -82,15 +87,25 @@ export function MerklePath() {
                   className: 'group/leaf cursor-pointer focus:outline-none',
                 })}
               >
+                {isLeaf && (
+                  // Keeps the whole slot clickable when the circle is small.
+                  <rect
+                    x={x(z, j) - spacing / 2}
+                    y={y(z) - RADIUS - 4}
+                    width={spacing}
+                    height={2 * RADIUS + 8}
+                    fill="transparent"
+                  />
+                )}
                 <circle
                   cx={x(z, j)}
                   cy={y(z)}
-                  r={RADIUS}
+                  r={radius}
                   className={cn(
                     r === 'path' && 'fill-brand',
                     r === 'sibling' && 'fill-primary',
                     r === 'other' && 'fill-surface-tertiary',
-                    isLeaf && r === 'other' && 'hover:fill-divider',
+                    isLeaf && r === 'other' && 'group-hover/leaf:fill-divider',
                     isLeaf &&
                       'group-focus-visible/leaf:stroke-2 group-focus-visible/leaf:stroke-primary',
                   )}
@@ -100,8 +115,9 @@ export function MerklePath() {
                   y={y(z)}
                   dy="0.35em"
                   textAnchor="middle"
+                  fontSize={fontSize}
                   className={cn(
-                    'pointer-events-none select-none font-medium text-[10px]',
+                    'pointer-events-none select-none font-medium',
                     r === 'path' && 'fill-white',
                     r === 'sibling' && 'fill-primary-invert',
                     r === 'other' && 'fill-primary',

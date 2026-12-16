@@ -24,7 +24,7 @@ export function PermutationBars() {
               style={{ width: `${share * 100}%` }}
             >
               {share >= LABELLED_SHARE && (
-                <span className="truncate px-1.5">{row.label}</span>
+                <span className="truncate px-1">{row.label}</span>
               )}
             </span>
           )
