@@ -18,16 +18,6 @@ import {
 
 type NonSignerKind = Exclude<PostQuantumActionKind, 'signerMigration'>
 
-function formatInlineLabel(kind: NonSignerKind, displayCount: number): string {
-  if (kind === 'userMigration') {
-    return `${displayCount} ${displayCount === 1 ? 'user migration' : 'user migrations'}`
-  }
-  if (kind === 'unknown') {
-    return `${displayCount} unreviewed`
-  }
-  return `${displayCount} ${displayCount === 1 ? 'protocol upgrade' : 'protocol upgrades'}`
-}
-
 function ContractBucketTrigger({
   group,
   kind,
@@ -55,7 +45,7 @@ function ContractBucketTrigger({
         />
         <span className="underline decoration-divider decoration-dotted underline-offset-4">
           {inline && kind !== 'signerMigration'
-            ? formatInlineLabel(kind, group.count)
+            ? `${label} (${group.count})`
             : group.count}
         </span>
         {!inline && <span className="sr-only"> {label}</span>}
