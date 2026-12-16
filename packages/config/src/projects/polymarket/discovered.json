@@ -1,7 +1,7 @@
 {
   "name": "polymarket",
   "timestamp": 1785484385,
-  "configHash": "0xc17d4b803f3dbabeac69d9c104ef050e6850a5b4f689d3604bb9a205a36998d1",
+  "configHash": "0x480617c4caeb6112599fc17aab3f5331352699edbad7dbd0bc87eb8404c3ee0d",
   "entries": [
     {
       "address": "matic:0x0000000000000000000000000000000000000000",
@@ -1974,6 +1974,11 @@
       }
     },
     {
+      "address": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "matic:0x3F8a831e515E460f5502056a1408d46b6609fD9f",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3164,6 +3169,7 @@
         "0x106e4ed89bb73a61965e8c8f4a7f15316123a26f4023737e7e22dd95a7e40acb"
       ],
       "proxyType": "EIP1967 proxy",
+      "description": "Upgradeable Kernel v0.3.1 ERC-4337 smart account. Its root ECDSA validator delegates arbitrary execution, module management, validator changes, and implementation upgrades to a single owner key.",
       "deployerAddress": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
       "sinceTimestamp": 1775594059,
       "sinceBlock": 85237011,
@@ -3186,12 +3192,26 @@
         },
         "entrypoint": "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
         "rootValidator": "0x01845adb2c711129d4f3966735ed98a9f09fc4ce57",
+        "rootValidatorAddress": "matic:0x845ADb2C711129d4f3966735eD98a9F09fC4cE57",
+        "rootValidatorOwner": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
         "validNonceFrom": 0
+      },
+      "fieldMeta": {
+        "rootValidator": { "severity": "HIGH" },
+        "rootValidatorAddress": {
+          "severity": "HIGH",
+          "description": "Active root validator module extracted from Kernel's VALIDATION_MANAGER_STORAGE_SLOT."
+        },
+        "rootValidatorOwner": {
+          "severity": "HIGH",
+          "description": "Owner registered for this account in the root ECDSAValidator module."
+        }
       },
       "implementationNames": {
         "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "Kernel",
         "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": "Kernel"
-      }
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
     },
     {
       "name": "CtfCollateralAdapter",
@@ -20031,7 +20051,7 @@
     "uma/OptimisticOracleV2": "0xdb25a0cd206ef5646439b0ddbabcb9a6834c1c3c0f395b01803b7e38944859dc"
   },
   "usedBlockNumbers": { "polygonpos": 91186243 },
-  "permissionsConfigHash": "0x13c3cf9e675dfe20a02f7a7f1153d4a6bcf1796c7813eda8a2da273bace059c9",
+  "permissionsConfigHash": "0xeac2d00e99a7199587929172c9f1449393d2a0431c3dfd745d1e85465f4014a2",
   "permissions": {
     "matic:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -20358,6 +20378,32 @@
         }
       ]
     },
+    "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93",
+          "description": "prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.",
+          "role": ".admins",
+          "via": [
+            { "address": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "description": "can execute arbitrary calls from the account, install or uninstall modules, change the root validator, and upgrade the Kernel implementation.",
+          "role": ".rootValidatorOwner"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "role": ".rootValidatorOwner"
+        }
+      ]
+    },
     "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C": {
       "directlyReceivedPermissions": [
         {
@@ -20531,7 +20577,7 @@
       ]
     },
     "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93",
