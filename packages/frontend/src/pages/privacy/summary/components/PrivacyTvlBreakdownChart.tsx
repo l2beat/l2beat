@@ -35,6 +35,12 @@ interface Props {
   isPlaceholderData: boolean
   resolution: ChartResolution
   milestones?: Milestone[]
+  /** What the stacked series are, for screen readers. */
+  ariaLabel?: string
+  /** The chart's height, legend included, when not the default. */
+  className?: string
+  /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
+  disableLegendOnboarding?: boolean
 }
 
 export function PrivacyTvlBreakdownChart({
@@ -45,6 +51,9 @@ export function PrivacyTvlBreakdownChart({
   isPlaceholderData,
   resolution,
   milestones,
+  ariaLabel = 'Value secured by project',
+  className,
+  disableLegendOnboarding,
 }: Props) {
   const chartMeta = useMemo<ChartMeta>(() => {
     const colors = generateAccessibleColors(projects.length)
@@ -82,9 +91,11 @@ export function PrivacyTvlBreakdownChart({
       meta={chartMeta}
       isLoading={isLoading}
       milestones={milestones}
+      className={className}
       interactiveLegend={{
         dataKeys,
         onItemClick: toggleDataKey,
+        disableOnboarding: disableLegendOnboarding,
       }}
       legend
       legendLeading={
@@ -96,7 +107,7 @@ export function PrivacyTvlBreakdownChart({
     >
       <TimeSeriesChart
         data={chartData}
-        ariaLabel="Value secured by project"
+        ariaLabel={ariaLabel}
         series={projects.map((project) => ({
           key: project.id,
           stack: true,

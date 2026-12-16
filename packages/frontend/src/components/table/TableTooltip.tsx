@@ -18,7 +18,7 @@ export function TableTooltip({ children }: Props) {
         className={cn('mb-px', hitAreaClassName)}
         aria-label="More info"
       >
-        <InfoIcon className="size-3 fill-current" />
+        <InfoIcon className="size-3 fill-link" />
       </TooltipTrigger>
       <TooltipPortal>
         <TooltipContent className="z-1000">{children}</TooltipContent>

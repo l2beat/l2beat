@@ -292,6 +292,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
           ]
         : []),
       {
+        name: 'PQAI',
+        path: '/pqai.md',
+        description:
+          'Dashboard of the projects and contracts relying on quantum-vulnerable cryptography: value secured, migration paths, contract addresses, daily curve-verifying transactions.',
+      },
+      {
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
         description:

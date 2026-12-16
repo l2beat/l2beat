@@ -1,0 +1,107 @@
+import { formatNumberWithCommas } from '@l2beat/shared-pure'
+import { EIP_8141_SPEC, eip, type Source } from './sources'
+
+/**
+ * What a post-quantum signature costs without aggregation, as research
+ * measured it on 12 Dec 2026 against EIP-8141 as hegota-devnet-0 froze it.
+ * The inputs are below; the totals are worked out from them, so each figure
+ * can be checked by hand.
+ */
+const MEASURED_AT_BLOCK = 26613440
+
+/** EIP-7976's calldata floor under Glamsterdam, per byte. */
+const FLOOR_GAS_PER_BYTE = 64
+/** The gas target Sepolia runs with under Glamsterdam. */
+const GAS_TARGET = 100_000_000
+/** A plain ETH transfer today, the most common gas use in the measured block. */
+const PLAIN_TRANSFER_GAS = 21_000
+
+const SIGNATURE_BYTES = { secp256k1: 65, leanSphincs: 5_646 }
+
+/** A plain ETH transfer from a minimal leanSPHINCS account: the transaction
+ *  pays its frame-byte floor, which is more than its standard gas. */
+const PQ_TRANSFER = {
+  baseGas: 12_000,
+  /** The proof frame, the signature included, RLP-encoded. */
+  proofFrameBytes: 5_781,
+  verifyAndSenderFrameBytes: 49,
+  verificationGas: 21_200,
+  /** What it would pay without the floor, verification included. */
+  standardGas: 135_412,
+  /** The floor with the account's check at the public mempool's cap, as a
+   *  higher execution limit lengthens the verify frame's encoding. */
+  maxInMempool: 385_248,
+}
+
+export const COSTS_NOTE =
+  'Based on EIP-8141 as frozen for hegota-devnet-0 (PR #12912, 11 Dec 2026). Figures remain subject to final Hegotá ratification and audit.'
+
+export interface CostTerm {
+  label: string
+  gas: number
+}
+
+export const PQ_TRANSFER_TERMS: CostTerm[] = [
+  { label: 'Frame transaction base cost', gas: PQ_TRANSFER.baseGas },
+  {
+    label: `Proof frame, ${formatNumberWithCommas(PQ_TRANSFER.proofFrameBytes)} RLP bytes at the floor`,
+    gas: PQ_TRANSFER.proofFrameBytes * FLOOR_GAS_PER_BYTE,
+  },
+  {
+    label: `Verify and sender frames, ${PQ_TRANSFER.verifyAndSenderFrameBytes} RLP bytes at the floor`,
+    gas: PQ_TRANSFER.verifyAndSenderFrameBytes * FLOOR_GAS_PER_BYTE,
+  },
+]
+
+export const PQ_TRANSFER_GAS = PQ_TRANSFER_TERMS.reduce(
+  (sum, term) => sum + term.gas,
+  0,
+)
+
+export interface CostFigure {
+  label: string
+  today: number
+  withPq: number
+  unit?: string
+  note?: string
+  sources: Source[]
+}
+
+const MEASURED_BLOCK: Source = {
+  label: `Block ${MEASURED_AT_BLOCK}`,
+  href: `https://etherscan.io/block/${MEASURED_AT_BLOCK}`,
+}
+
+const SEPOLIA_CONFIG: Source = {
+  label: 'Sepolia config',
+  href: 'https://github.com/eth-clients/sepolia/blob/237ad0dcfa4b93921fbfb178b2317b52d3c3e767/metadata/config.yaml#L223-L225',
+}
+
+export const SIGNATURE_SIZE: CostFigure = {
+  label: 'Signature size',
+  today: SIGNATURE_BYTES.secp256k1,
+  withPq: SIGNATURE_BYTES.leanSphincs,
+  unit: 'B',
+  sources: [EIP_8141_SPEC],
+}
+
+export const COST_FIGURES: CostFigure[] = [
+  SIGNATURE_SIZE,
+  {
+    label: 'Gas for a plain ETH transfer',
+    today: PLAIN_TRANSFER_GAS,
+    withPq: PQ_TRANSFER_GAS,
+    note: `From a minimal smart account. Carrying ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)} bytes of signature triggers the frame-byte gas floor, so verifying it adds no gas on top (up to ${formatNumberWithCommas(PQ_TRANSFER.maxInMempool)} gas at the public mempool’s cap on validation).`,
+    sources: [EIP_8141_SPEC, eip(7976), MEASURED_BLOCK],
+  },
+  {
+    label: 'Plain transfers per block',
+    today: Math.floor(GAS_TARGET / PLAIN_TRANSFER_GAS),
+    withPq: Math.floor(GAS_TARGET / PQ_TRANSFER_GAS),
+    note: `At the ${formatNumberWithCommas(GAS_TARGET)} gas target Sepolia uses under Glamsterdam.`,
+    sources: [SEPOLIA_CONFIG, eip(1559)],
+  },
+]
+
+/** The transfer's breakdown, for the markdown page. */
+export const PQ_TRANSFER_EXPLAINER = `A plain ETH transfer from a minimal leanSPHINCS account uses three frames: a proof frame, a verify frame and a sender frame. A transaction pays the larger of its standard gas and its frame-byte floor (${FLOOR_GAS_PER_BYTE} gas a byte, EIP-7976). Its standard gas, the ${formatNumberWithCommas(PQ_TRANSFER.verificationGas)} gas leanSPHINCS check included, comes to ${formatNumberWithCommas(PQ_TRANSFER.standardGas)}, so the floor sets the cost. Assumes a public key with no zero bytes and a recipient that exists but was not yet touched.`

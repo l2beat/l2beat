@@ -175,6 +175,24 @@ export const searchBarPages = withIndex([
         },
       ]
     : []),
+  ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+    ? [
+        {
+          category: 'other' as const,
+          name: 'PQAI',
+          href: '/pqai',
+          tags: [
+            'pages',
+            'pq',
+            'pqai',
+            'quantum',
+            'post-quantum',
+            'cryptography',
+            'security',
+          ],
+        },
+      ]
+    : []),
   {
     category: 'other',
     name: 'Donate',
