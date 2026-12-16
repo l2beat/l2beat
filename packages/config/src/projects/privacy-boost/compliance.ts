@@ -7,29 +7,26 @@ const PROTOCOL =
 export function privacyBoostCompliance(auditorCount: number) {
   return definePrivacyCompliance({
     description: `Sunnyside Labs screens with TRM Labs at registration, at deposit and on every transfer and withdrawal. A blocked deposit is never credited, and the depositor reclaims it after a delay. Auditors appointed by the admin multisig can query the TEE's Audit API for the balance and history of any address, without the user's consent. The AuditGateway lists ${auditorCount} auditors. The TEE is meant to record each access on that contract, but with its code unpublished this is unverifiable. The operator's TEE can stop serving a user, whose [forced withdrawal](${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591) then publishes their account and notes.`,
-    entryScreening: true,
-    powers: [
+    privacy: [
       {
-        ladder: 'privacy',
         rung: 3,
         holders: [{ role: 'auditor role' }],
         text: "Auditors appointed by the admin multisig can query any address's balance and history, and the access log is unverifiable.",
-        sources: [{ contract: 'AuditGateway' }],
+        source: { contract: 'AuditGateway' },
       },
+    ],
+    funds: [
       {
-        ladder: 'funds',
         rung: 2,
         holders: [
           { role: 'TEE', entity: 'Sunnyside Labs' },
           { role: 'relay', entity: 'Sunnyside Labs' },
         ],
         text: "The operator's TEE and relay can refuse a private exit, but anyone can execute a forced withdrawal after a fixed delay.",
-        sources: [
-          {
-            contract: 'PrivacyBoost',
-            title: 'requestForcedWithdrawal and executeForcedWithdrawal',
-          },
-        ],
+        source: {
+          contract: 'PrivacyBoost',
+          title: 'requestForcedWithdrawal and executeForcedWithdrawal',
+        },
       },
     ],
   })

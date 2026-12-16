@@ -811,7 +811,7 @@ describe('getProjects', () => {
     })
 
     // Each power shows its text and its link in one line, so each stays short and checkable.
-    it('every shown compliance power is one short sentence with checkable sources', () => {
+    it('every shown compliance power is one short sentence with a checkable source', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
         const compliance = privacyInfo.compliance
@@ -823,37 +823,34 @@ describe('getProjects', () => {
         )
         const shown = [
           ...compliance.ladders.flatMap((ladder) =>
-            ladder.items.flatMap((item) =>
-              item.powers.map((power) => ({ id: ladder.id, ...power })),
+            ladder.layers.flatMap((layer) =>
+              layer.rungs.flatMap((rung) =>
+                rung.powers.map((power) => ({ id: ladder.label, ...power })),
+              ),
             ),
           ),
           ...(compliance.disclosure
             ? [{ id: 'disclosure', ...compliance.disclosure }]
             : []),
         ]
-        for (const { id, text, sources } of shown) {
+        for (const { id, text, source } of shown) {
           if (!text.endsWith('.') || /[.!?]\s/.test(text)) {
             problems.push(`${project.id} ${id}: not one sentence: ${text}`)
           }
           if (text.split(/\s+/).length > 25) {
             problems.push(`${project.id} ${id}: too long: ${text}`)
           }
-          if (sources.length === 0) {
-            problems.push(`${project.id} ${id}: no sources`)
+          if ('contract' in source && !contractNames.has(source.contract)) {
+            problems.push(
+              `${project.id} ${id}: unknown contract ${source.contract}`,
+            )
           }
-          for (const source of sources) {
-            if ('contract' in source && !contractNames.has(source.contract)) {
-              problems.push(
-                `${project.id} ${id}: unknown contract ${source.contract}`,
-              )
-            }
-            if (
-              'url' in source &&
-              source.checked !== undefined &&
-              !isDay(source.checked)
-            ) {
-              problems.push(`${project.id} ${id}: ${source.checked}`)
-            }
+          if (
+            'url' in source &&
+            source.checked !== undefined &&
+            !isDay(source.checked)
+          ) {
+            problems.push(`${project.id} ${id}: ${source.checked}`)
           }
         }
       }

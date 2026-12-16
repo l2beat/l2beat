@@ -32,6 +32,7 @@ import {
 import {
   COMPLIANCE,
   getComplianceLayerLabel,
+  getDisclosureChecks,
 } from '~/pages/privacy/complianceUi'
 import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
@@ -206,42 +207,33 @@ export function renderPrivacyCompliance({
   compliance,
   referenceAppLabel,
 }: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
-  const { disclosure, disclosureLevels } = compliance
-  const level =
-    disclosure &&
-    disclosureLevels.find((info) => info.level === disclosure.level)
+  const { disclosure } = compliance
   return joinBlocks([
     compliance.description,
     ...compliance.ladders.flatMap((ladder) =>
-      ladder.items.map((item) => {
-        const label = item.layer
-          ? `${ladder.label}, ${getComplianceLayerLabel(item.layer, referenceAppLabel)}`
+      ladder.layers.flatMap((layer) => {
+        const label = layer.id
+          ? `${ladder.label}, ${getComplianceLayerLabel(layer.id, referenceAppLabel)}`
           : ladder.label
-        return joinBlocks([
-          `**${label}:** ${item.label}. ${item.description}`,
-          bulletList(
-            item.powers.map((power) => {
-              const source = power.sources.find((s) => 'url' in s)
-              return source
-                ? `${power.text} ${link(source.title, source.url)}`
-                : power.text
-            }),
-          ),
-        ])
+        return layer.rungs.map((rung) =>
+          joinBlocks([
+            `**${label}:** ${rung.label}. ${rung.description}`,
+            bulletList(
+              rung.powers.map(({ text, source }) =>
+                'url' in source
+                  ? `${text} ${link(source.title, source.url)}`
+                  : text,
+              ),
+            ),
+          ]),
+        )
       }),
     ),
-    level && disclosure
+    disclosure
       ? joinBlocks([
-          `**${COMPLIANCE.disclosureLabel}:** ${level.label}. ${level.description} ${disclosure.text} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
-          bulletList([
-            disclosure.verifiableWithoutOperator
-              ? COMPLIANCE.verifiableWithoutOperator
-              : COMPLIANCE.notVerifiableWithoutOperator,
-            disclosure.singleVerifier
-              ? COMPLIANCE.singleVerifier
-              : COMPLIANCE.notSingleVerifier,
-          ]),
-          renderSources(disclosure.sources),
+          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${disclosure.text} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
+          bulletList(getDisclosureChecks(disclosure)),
+          renderSources([disclosure.source]),
         ])
       : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
   ])

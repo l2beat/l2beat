@@ -9,33 +9,29 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
     text: 'Cake Wallet shows a transaction key that proves one payment to one address on any Monero explorer.',
     verifiableWithoutOperator: true,
     singleVerifier: true,
-    sources: [
-      {
-        title: 'Prove a Monero payment',
-        url: 'https://docs.cakewallet.com/tutorials/prove-a-monero-payment',
-        checked: '2026-11-27',
-      },
-    ],
+    source: {
+      title: 'Prove a Monero payment',
+      url: 'https://docs.cakewallet.com/tutorials/prove-a-monero-payment',
+      checked: '2026-11-27',
+    },
   },
-  powers: [
+  privacy: [
     {
-      ladder: 'privacy',
       rung: 1,
       text: "Monero has no operator, and Cake holds no keys or lists, so neither can refuse or view a user's XMR.",
-      sources: [{ section: 'upgrades-and-governance' }],
+      source: { section: 'upgrades-and-governance' },
     },
+  ],
+  funds: [
     {
-      ladder: 'funds',
       rung: 3,
       holders: [{ role: 'swap services', entity: 'ChangeNOW and others' }],
       text: "A swap service on Cake's path, such as ChangeNOW, can hold the funds in a swap, never XMR in the wallet.",
-      sources: [
-        {
-          title: 'ChangeNOW: automated AML holds, KYC through SumSub',
-          url: 'https://changenow.io/faq/kyc-aml',
-          checked: '2026-11-27',
-        },
-      ],
+      source: {
+        title: 'ChangeNOW: automated AML holds, KYC through SumSub',
+        url: 'https://changenow.io/faq/kyc-aml',
+        checked: '2026-11-27',
+      },
     },
   ],
 })

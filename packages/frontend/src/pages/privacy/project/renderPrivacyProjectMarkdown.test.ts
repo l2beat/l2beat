@@ -761,30 +761,29 @@ const SECTIONS: ProjectDetailsSection[] = [
       title: 'Compliance',
       compliance: definePrivacyCompliance({
         description: 'Nothing screens deposits.',
-        powers: [
+        privacy: [],
+        funds: [
           {
-            ladder: 'funds',
             rung: 1,
             text: 'The pool screens no one.',
-            sources: [{ title: 'Pool', url: 'https://example.com/pool' }],
+            source: { title: 'Pool', url: 'https://example.com/pool' },
           },
           {
-            ladder: 'funds',
-            layer: 'app',
             rung: 2,
+            layer: 'app',
             holders: [{ role: 'relayers', entity: 'Acme' }],
             text: 'The app hides listed payments.',
-            sources: [{ title: 'Scanner', url: 'https://example.com/scanner' }],
+            source: { title: 'Scanner', url: 'https://example.com/scanner' },
           },
           {
-            ladder: 'funds',
-            layer: 'app',
             rung: 2,
+            layer: 'app',
             holders: [{ role: 'relayers', entity: 'Acme' }],
             text: 'Relayers can refuse a withdrawal.',
-            sources: [
-              { title: 'Relayer docs', url: 'https://example.com/relayers' },
-            ],
+            source: {
+              title: 'Relayer docs',
+              url: 'https://example.com/relayers',
+            },
           },
         ],
         disclosure: {
@@ -793,7 +792,7 @@ const SECTIONS: ProjectDetailsSection[] = [
           text: 'The app reports one withdrawal with its deposit.',
           verifiableWithoutOperator: true,
           singleVerifier: true,
-          sources: [],
+          source: { title: 'Report', url: 'https://example.com/report' },
         },
       }),
     },

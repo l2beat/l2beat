@@ -12,47 +12,38 @@ export const zamaCwCompliance = definePrivacyCompliance({
     text: "Zama's open SDK lets a user delegate decryption of one token's balances, revocably and with an expiry.",
     verifiableWithoutOperator: false,
     singleVerifier: true,
-    sources: [
-      {
-        title: 'SDK delegation',
-        url: 'https://github.com/zama-ai/sdk/blob/main/docs/gitbook/src/reference/sdk/delegation.md',
-        checked: '2026-11-27',
-      },
-    ],
+    source: {
+      title: 'SDK delegation',
+      url: 'https://github.com/zama-ai/sdk/blob/main/docs/gitbook/src/reference/sdk/delegation.md',
+      checked: '2026-11-27',
+    },
   },
-  entryScreening: true,
-  locationBlocking: true,
-  powers: [
+  privacy: [
     {
-      ladder: 'privacy',
       rung: 3,
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
       text: "Each token's owner, controlled by the governance multisigs, can appoint observers that decrypt all its balances and amounts.",
-      sources: [
-        {
-          title: 'addObserver: only the owner',
-          url: `${WRAPPER}#L306`,
-        },
-      ],
+      source: {
+        title: 'addObserver: only the owner',
+        url: `${WRAPPER}#L306`,
+      },
     },
+  ],
+  funds: [
     {
-      ladder: 'funds',
       rung: 3,
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
       text: "Each token's owner, controlled by the governance multisigs, can block users, which freezes their balances.",
-      sources: [
-        {
-          title: 'blockUser: only the owner',
-          url: `${WRAPPER}#L228-L231`,
-        },
-      ],
+      source: {
+        title: 'blockUser: only the owner',
+        url: `${WRAPPER}#L228-L231`,
+      },
     },
     {
-      ladder: 'funds',
       rung: 3,
       holders: [{ role: 'USDC blacklist', entity: 'Circle' }],
       text: "cUSDC also blocks every address on USDC's blacklist, which Circle controls, and so freezes its balance.",
-      sources: [{ contract: 'ConfidentialUSDCWrapper' }],
+      source: { contract: 'ConfidentialUSDCWrapper' },
     },
   ],
 })

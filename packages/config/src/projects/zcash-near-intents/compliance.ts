@@ -22,29 +22,25 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
     text: "Vizor exports a viewing key that reveals the account's whole past and future activity and cannot be revoked.",
     verifiableWithoutOperator: true,
     singleVerifier: true,
-    sources: [
-      {
-        title: 'Vizor v0.0.61 release notes',
-        url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.66/release_notes/v0.0.61.md',
-        checked: '2026-11-27',
-      },
-    ],
+    source: {
+      title: 'Vizor v0.0.61 release notes',
+      url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.66/release_notes/v0.0.61.md',
+      checked: '2026-11-27',
+    },
   },
-  entryScreening: true,
-  powers: [
+  privacy: [],
+  funds: [
     {
-      ladder: 'funds',
       rung: 4,
       holders: [{ role: 'multisig', entity: 'NEAR Intents' }],
       text: "The NEAR Intents multisig can move the funds in a swap to any account without the user's signature, never shielded ZEC in the wallet.",
-      sources: [FORCE_WITHDRAW],
+      source: FORCE_WITHDRAW,
     },
     {
-      ladder: 'funds',
       rung: 2,
       holders: [{ role: 'quote service', entity: 'Intents Technology Ltd.' }],
       text: 'Intents Technology screens every quote and can refuse a swap before the funds enter it.',
-      sources: [TERMS],
+      source: TERMS,
     },
   ],
 })

@@ -66,21 +66,23 @@ export function resolveComplianceSources(
   sections: ProjectDetailsSection[],
 ): ProjectPrivacyCompliance {
   const resolve = getSourceResolver(sections)
+  // A source that resolves to nothing is kept as it is, which shows no link.
+  const withLink = <T extends { source: PrivacySource }>(item: T): T => ({
+    ...item,
+    source: resolve(item.source)[0] ?? item.source,
+  })
   return {
     ...compliance,
     ladders: compliance.ladders.map((ladder) => ({
       ...ladder,
-      items: ladder.items.map((item) => ({
-        ...item,
-        powers: item.powers.map((power) => ({
-          ...power,
-          sources: power.sources.flatMap(resolve),
+      layers: ladder.layers.map((layer) => ({
+        ...layer,
+        rungs: layer.rungs.map((rung) => ({
+          ...rung,
+          powers: rung.powers.map(withLink),
         })),
       })),
     })),
-    disclosure: compliance.disclosure && {
-      ...compliance.disclosure,
-      sources: compliance.disclosure.sources.flatMap(resolve),
-    },
+    disclosure: compliance.disclosure && withLink(compliance.disclosure),
   }
 }
