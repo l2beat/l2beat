@@ -356,7 +356,8 @@ export const ethereum: BaseProject = {
         ],
       },
       {
-        // Operator unidentified; chainId 9134 from SystemConfig.l2ChainId. Two deployments share the
+        // Operator unconfirmed: ethereum-lists/chains registers chainId 9134 (SystemConfig.l2ChainId)
+        // to GIWA, but no owner or role onchain links these deployments to it. The two share the
         // inbox derived from the chain ID, so the batcher filter matters.
         projectId: ProjectId('opstack-9134'),
         name: 'OP Stack chain 9134',

@@ -1,10 +1,10 @@
-Generated with discovered.json: 0x46b225ce16909cbe74d49daafd545e3e2b260a81
+Generated with discovered.json: 0xc3063683611e1d96b397ed90fce343ca0c449a34
 
-# Diff at Wed, 16 Dec 2026 11:57:59 GMT:
+# Diff at Wed, 16 Dec 2026 15:27:42 GMT:
 
 - id: f4955bf4
-- author: vincfurc (<vincfurc@users.noreply.github.com>)
-- comparing to: main@aa8b901b0b183008ed2ce1b56201733ff9edd960 block: 1794829337
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@1df8d08a9bb92c13e2fde6b77f3e6a3ce40cc883 block: 1794829337
 - current timestamp: 1797339476
 
 ## Description

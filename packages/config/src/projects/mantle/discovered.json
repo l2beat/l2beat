@@ -817,11 +817,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "mantle:0x0000000000000000000000000000000000000000",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "GnosisSafeL2",
       "address": "mantle:0x09734bB3980906Bb217305EA6Bd34256feEAB105",
       "type": "Contract",
@@ -1927,8 +1922,8 @@
     "opstack/SystemConfig_v1_4_0_mantle": "0x499f136cde0c11e214b4e9ef6ee1149701d33e15d10cb3284d703257956f96d3",
     "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
-  "usedBlockNumbers": { "ethereum": 26635844, "mantle": 104604545 },
-  "permissionsConfigHash": "0x650d28cf2ab0fc9b0db27eeedd7a1ca44f563a59ecaa7b6ddb871bc689aa25ef",
+  "usedBlockNumbers": { "ethereum": 26635851, "mantle": 104604582 },
+  "permissionsConfigHash": "0x198786e60a2df84e6e1f8dd99ad7aff7800b9c2686f43a01e23b99dfcba54f4d",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
