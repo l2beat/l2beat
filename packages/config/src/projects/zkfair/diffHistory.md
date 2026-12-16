@@ -1,3 +1,45 @@
+Generated with discovered.json: 0x3c6cd9de624a0ae7c0c0508e99a2b2dd1349df24
+
+# Diff at Wed, 16 Dec 2026 10:39:54 GMT:
+
+- id: 0e9275f4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb0b4ef8d3d8c13238280fd046959509bdcce484 block: 1791789247
+- current timestamp: 1791789247
+
+## Description
+
+Model TokenBridge withdrawAccount retirement authority and mark ERC20Handler and FeeHandlerRouter _bridgeAddress as non-dependencies.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791789247 (main branch discovery), not current.
+
+```diff
+    contract TokenBridge (eth:0xB66bbf236CE102A1De692f2A034b9dB245986671) [chainsafe/Bridge] {
+    +++ description: Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.
++++ severity: MEDIUM
+      values.withdrawAccount:
++        "eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F"
+      fieldMeta.withdrawAccount:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract BridgeAdminMultiSig (eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.3.description:
+-        "withdraw all escrow funds through the bridge's adminWithdraw function."
++        "withdraw all escrow funds through adminWithdraw."
+      receivedPermissions.3.from:
+-        "eth:0x8E1b1B3Be901eF8efACe4767097a75976Ce7d512"
++        "eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"
+    }
+```
+
 Generated with discovered.json: 0xfbcabf26621e755903f84117ebe098ec74d72672
 
 # Diff at Tue, 15 Dec 2026 15:39:49 GMT:

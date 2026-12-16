@@ -1,6 +1,9 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { ContractPermission } from '../config/PermissionConfig'
+import {
+  ContractPermission,
+  RawPermissionConfiguration,
+} from '../config/PermissionConfig'
 import type { EntryParameters } from '../output/types'
 import { deriveContractAuthority } from './authority'
 
@@ -1015,5 +1018,150 @@ describe(deriveContractAuthority.name, () => {
       deriveContractAuthority(unverifiedAdminEntries, adminRetireCfg)[TARGET]
         ?.retirement,
     ).toEqual({ status: 'unverified' })
+  })
+
+  it('treats conditionAffectsDelayOnly permissions as non-gating while failing closed on collisions and real conditions', () => {
+    const delayNote = '(no delay if in emergency state)'
+    const timelockAddr = ChainSpecificAddress(
+      'eth:0x0000000000000000000000000000000000000302',
+    )
+    const timelock: EntryParameters = {
+      type: 'Contract',
+      address: timelockAddr,
+      proxyType: 'immutable',
+      values: { admin: EOA1.toString() },
+    }
+    const entries: EntryParameters[] = [
+      proxy(TARGET, timelockAddr),
+      timelock,
+      eoa(EOA1, [
+        {
+          permission: 'upgrade',
+          from: TARGET,
+          role: 'admin',
+          via: [{ address: timelockAddr, delay: 86400, condition: delayNote }],
+        },
+      ]),
+    ]
+
+    // Without conditionAffectsDelayOnly, the via-hop condition fails closed.
+    const gatingCfg = permsMap([
+      [
+        timelockAddr,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                { type: 'act', delay: 86400, condition: delayNote },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, gatingCfg)[TARGET]?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    // With conditionAffectsDelayOnly, the via-hop condition is non-gating.
+    const delayOnlyCfg = permsMap([
+      [
+        timelockAddr,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'act',
+                  delay: 86400,
+                  condition: delayNote,
+                  conditionAffectsDelayOnly: true,
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, delayOnlyCfg)[TARGET]?.generalUpgrade,
+    ).toEqual({ status: 'active', actors: [EOA1] })
+
+    // If another act permission on the same contract shares the condition string
+    // without conditionAffectsDelayOnly, fail closed to unverified.
+    const collidingCfg = permsMap([
+      [
+        timelockAddr,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'act',
+                  delay: 86400,
+                  condition: delayNote,
+                  conditionAffectsDelayOnly: true,
+                },
+              ],
+            },
+            emergency: {
+              permissions: [{ type: 'act', delay: 0, condition: delayNote }],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, collidingCfg)[TARGET]?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    // Direct interact permission with conditionAffectsDelayOnly works for mutates.
+    const mutatingEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [
+        {
+          permission: 'interact',
+          from: TARGET,
+          role: '.owner',
+          condition: delayNote,
+        },
+      ]),
+    ]
+    const mutatingCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                {
+                  type: 'interact',
+                  condition: delayNote,
+                  conditionAffectsDelayOnly: true,
+                  mutates: ['verifier'],
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(mutatingEntries, mutatingCfg)[TARGET]?.fields
+        ?.verifier,
+    ).toEqual({ status: 'active', actors: [EOA1] })
+
+    // Schema check rejects conditionAffectsDelayOnly when condition is omitted.
+    expect(() =>
+      RawPermissionConfiguration.parse({
+        type: 'act',
+        conditionAffectsDelayOnly: true,
+      }),
+    ).toThrow('conditionAffectsDelayOnly requires condition to be set')
   })
 })

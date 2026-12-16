@@ -2,5 +2,8 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "FeeHandlerRouter",
   "description": "Routes bridge deposit fees to a configured fee handler for each token resource.",
+  "dependencies": {
+    "_bridgeAddress": false
+  },
   "fields": { "accessControl": { "handler": { "type": "accessControl" } } }
 }

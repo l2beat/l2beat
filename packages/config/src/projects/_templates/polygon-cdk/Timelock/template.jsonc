@@ -31,12 +31,14 @@
           "type": "interact",
           "delay": "{{getMinDelay}}",
           "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "condition": "(no delay if in emergency state)"
+          "condition": "(no delay if in emergency state)",
+          "conditionAffectsDelayOnly": true
         },
         {
           "type": "act",
           "delay": "{{getMinDelay}}",
-          "condition": "(no delay if in emergency state)"
+          "condition": "(no delay if in emergency state)",
+          "conditionAffectsDelayOnly": true
         }
       ]
     },

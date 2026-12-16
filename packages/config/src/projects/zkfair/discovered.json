@@ -629,7 +629,8 @@
         "$precompilesIncomplete": true,
         "ethHandler": "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e",
         "paused": false,
-        "usdcHandler": "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e"
+        "usdcHandler": "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e",
+        "withdrawAccount": "eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F"
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -640,6 +641,7 @@
           "severity": "HIGH",
           "description": "Contract defining authority for each administrative function, including unrestricted escrow withdrawals."
         },
+        "withdrawAccount": { "severity": "MEDIUM" },
         "_feeHandler": {
           "description": "Configurable contract collecting deposit fees."
         },
@@ -1214,14 +1216,14 @@
   },
   "usedTemplates": {
     "chainsafe/AccessControlSegregator": "0x1b4fa7f409cd7a49c6238a3e3b0b93bca2b3ebb08e5f71c831b0c02a0f327087",
-    "chainsafe/Bridge": "0x65183f2d3adfc79f3cab281ecefb8ad9f5842a66aa0a723042b446571f55cb32",
+    "chainsafe/Bridge": "0x49c9005e6db13a0f13612410b01544676ce9a8b3cf6891662d7ba27f9591ec66",
     "chainsafe/ERC20Handler": "0xf984bec8082a98fcf395ff8c9cc8e19b4a9670f9769a07b82ce275b3297ad724",
     "chainsafe/FeeHandlerRouter": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384",
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0x063ef4a7f9f42641072fb68204e5d16d997ca43735853d7f87388ae8bdb921e1",
+  "permissionsConfigHash": "0xb804503e3d8193fc7ad55d2179c0c63debf132fbc1db1ea2c73914ebcf3950cb",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [
@@ -1530,8 +1532,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x8E1b1B3Be901eF8efACe4767097a75976Ce7d512",
-          "description": "withdraw all escrow funds through the bridge's adminWithdraw function.",
+          "from": "eth:0xB66bbf236CE102A1De692f2A034b9dB245986671",
+          "description": "withdraw all escrow funds through adminWithdraw.",
           "role": ".withdrawAccount"
         }
       ]

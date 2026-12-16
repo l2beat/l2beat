@@ -22,15 +22,21 @@ export const FieldDependency = v.union([
 export type RawPermissionConfiguration = v.infer<
   typeof RawPermissionConfiguration
 >
-export const RawPermissionConfiguration = v.strictObject({
-  type: Permission,
-  delay: v.union([v.number(), v.string()]).default(0),
-  description: v.string().optional(),
-  condition: v.string().optional(),
-  role: v.string().optional(),
-  mutates: v.array(v.string()).optional(),
-  retires: v.boolean().optional(),
-})
+export const RawPermissionConfiguration = v
+  .strictObject({
+    type: Permission,
+    delay: v.union([v.number(), v.string()]).default(0),
+    description: v.string().optional(),
+    condition: v.string().optional(),
+    conditionAffectsDelayOnly: v.boolean().optional(),
+    role: v.string().optional(),
+    mutates: v.array(v.string()).optional(),
+    retires: v.boolean().optional(),
+  })
+  .check(
+    (p) => !(p.conditionAffectsDelayOnly === true && p.condition === undefined),
+    'conditionAffectsDelayOnly requires condition to be set',
+  )
 
 export type ContractPermissionField = v.infer<typeof ContractPermissionField>
 export const _ContractPermissionField = {

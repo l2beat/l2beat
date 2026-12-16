@@ -110,7 +110,8 @@
             {
               "type": "act",
               "delay": "{{ getMinDelay }}",
-              "condition": "(no delay if in emergency state)"
+              "condition": "(no delay if in emergency state)",
+              "conditionAffectsDelayOnly": true
             }
           ]
         },
@@ -141,7 +142,8 @@
             {
               "type": "act",
               "delay": "{{ getMinDelay }}",
-              "condition": "(no delay if in emergency state)"
+              "condition": "(no delay if in emergency state)",
+              "conditionAffectsDelayOnly": true
             }
           ]
         },

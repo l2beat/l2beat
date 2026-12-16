@@ -24,13 +24,7 @@
         "type": "call",
         "method": "function functionAccess(bytes4) view returns (address)",
         "args": ["0xbd2a1820"]
-      },
-      "permissions": [
-        {
-          "type": "interact",
-          "description": "withdraw all escrow funds through the bridge's adminWithdraw function."
-        }
-      ]
+      }
     },
     "accessControlAccount": {
       "severity": "MEDIUM",
