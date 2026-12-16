@@ -89,10 +89,15 @@ function describe(contract: ProjectPostQuantumContract): string[] {
     case 'userMigration':
       return [`blocked by ${contract.blockedBy.join(', ')}`]
     case 'protocolUpgrade':
-      return contract.replacedVia.map(
-        (path) =>
-          `${path.field === undefined ? 'upgrade' : `set ${path.field} in`} ${path.parentName} (${path.parentAddress}) by ${path.actors.join(', ')}`,
-      )
+      return contract.replacedVia.map((path) => {
+        const action =
+          path.field !== undefined
+            ? `set ${path.field} in`
+            : path.operation === 'retire'
+              ? 'retire'
+              : 'upgrade'
+        return `${action} ${path.parentName} (${path.parentAddress}) by ${path.actors.join(', ')}`
+      })
     case 'signerMigration':
       return [contract.actorType]
     case 'unknown':

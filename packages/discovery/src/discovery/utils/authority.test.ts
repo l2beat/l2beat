@@ -839,4 +839,181 @@ describe(deriveContractAuthority.name, () => {
         ?.generalUpgrade,
     ).toEqual({ status: 'unverified' })
   })
+
+  it('derives standalone retirement authority from retires permissions with fail-closed checks', () => {
+    const retireCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', retires: true }],
+            },
+          },
+        },
+      ],
+    ])
+
+    const activeEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.owner' }]),
+    ]
+    expect(
+      deriveContractAuthority(activeEntries, retireCfg)[TARGET]?.retirement,
+    ).toEqual({
+      status: 'active',
+      actors: [EOA1],
+    })
+
+    const burnedEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: ZERO.toString() },
+      },
+    ]
+    expect(
+      deriveContractAuthority(burnedEntries, retireCfg)[TARGET]?.retirement,
+    ).toEqual({
+      status: 'none',
+    })
+
+    const conditionalCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                {
+                  type: 'interact',
+                  retires: true,
+                  condition: 'only in emergency',
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(activeEntries, conditionalCfg)[TARGET]
+        ?.retirement,
+    ).toEqual({ status: 'unverified' })
+
+    const collidingCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                { type: 'interact', role: 'shared', retires: true },
+              ],
+            },
+            other: {
+              permissions: [{ type: 'interact', role: 'shared' }],
+            },
+          },
+        },
+      ],
+    ])
+    const collidingEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: ZERO.toString(), other: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: 'shared' }]),
+    ]
+    expect(
+      deriveContractAuthority(collidingEntries, collidingCfg)[TARGET]
+        ?.retirement,
+    ).toEqual({ status: 'unverified' })
+
+    // An errored actor field must never establish active authority even when a
+    // value and receivedPermission exist, while an independent valid field stays eligible.
+    const erroredEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+        errors: { owner: 'execution reverted' },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.owner' }]),
+    ]
+    expect(
+      deriveContractAuthority(erroredEntries, retireCfg)[TARGET]?.retirement,
+    ).toEqual({ status: 'unverified' })
+
+    const fallbackRetireCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', retires: true }],
+            },
+            guardian: {
+              permissions: [{ type: 'interact', retires: true }],
+            },
+          },
+        },
+      ],
+    ])
+    const erroredWithValidSibling: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString(), guardian: EOA2.toString() },
+        errors: { owner: 'execution reverted' },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.owner' }]),
+      eoa(EOA2, [{ permission: 'interact', from: TARGET, role: '.guardian' }]),
+    ]
+    expect(
+      deriveContractAuthority(erroredWithValidSibling, fallbackRetireCfg)[
+        TARGET
+      ]?.retirement,
+    ).toEqual({ status: 'active', actors: [EOA2] })
+
+    // Unverified $admin proxy provenance cannot credit upgrade-based retirement authority.
+    const adminRetireCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            $admin: {
+              permissions: [{ type: 'upgrade', role: 'admin', retires: true }],
+            },
+          },
+        },
+      ],
+    ])
+    const unverifiedAdminEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'EIP1967 proxy',
+        values: {
+          $admin: EOA1.toString(),
+          $adminProvenance: 'ownerFallback',
+        },
+      },
+      eoa(EOA1, [{ permission: 'upgrade', from: TARGET, role: 'admin' }]),
+    ]
+    expect(
+      deriveContractAuthority(unverifiedAdminEntries, adminRetireCfg)[TARGET]
+        ?.retirement,
+    ).toEqual({ status: 'unverified' })
+  })
 })

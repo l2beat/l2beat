@@ -21,6 +21,7 @@
       "permissions": [
         {
           "type": "interact",
+          "retires": true,
           "description": "replace the allocator of the RelayDepository at any time and without delay, taking control of all funds escrowed in it."
         }
       ]

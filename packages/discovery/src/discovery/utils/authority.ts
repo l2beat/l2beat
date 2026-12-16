@@ -308,14 +308,20 @@ export function deriveContractAuthority(
     )
 
     // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
+    // and standalone retirement authority (from `permissions[].retires`).
     // Track distinct actor fields per `(type, role)` so a colliding permission
-    // on another field can never be credited with mutating a dependency, while
-    // multiple permissions on the same actor field (sharing the same holder) still work.
+    // on another field can never be credited with mutating a dependency or
+    // retiring the contract, while multiple permissions on the same actor field
+    // (sharing the same holder) still work.
     const roleFields = new Map<string, Set<string>>()
     const mutatorsByField = new Map<
       string,
       { actorField: string; perm: RawPermissionConfiguration }[]
     >()
+    const retireMutators: {
+      actorField: string
+      perm: RawPermissionConfiguration
+    }[] = []
     for (const [actorField, fieldCfg] of Object.entries(
       permConfig?.fields ?? {},
     )) {
@@ -335,32 +341,45 @@ export function deriveContractAuthority(
           }
           list.push({ actorField, perm: p })
         }
+        if (p.retires === true) {
+          retireMutators.push({ actorField, perm: p })
+        }
       }
     }
 
-    const fieldAuthorities: Record<string, AuthoritySummary> = {}
-    for (const [targetField, mutators] of mutatorsByField) {
-      let fieldUnresolved = entry.unverified === true
-      const rawFieldHolders: ChainSpecificAddress[] = []
+    const summarizeMutators = (
+      mutators: { actorField: string; perm: RawPermissionConfiguration }[],
+    ): AuthoritySummary => {
+      let unresolved = entry.unverified === true
+      const rawHolders: ChainSpecificAddress[] = []
       const matched: IndexedReceivedPermission[] = []
 
       for (const { actorField, perm } of mutators) {
         if (entry.errors?.[actorField] !== undefined) {
-          fieldUnresolved = true
+          unresolved = true
+          continue
         }
-        rawFieldHolders.push(...toAddressArray(entry.values?.[actorField]))
+        if (
+          actorField === '$admin' &&
+          perm.type === 'upgrade' &&
+          proxyAuth.kind !== 'verified'
+        ) {
+          unresolved = true
+          continue
+        }
+        rawHolders.push(...toAddressArray(entry.values?.[actorField]))
 
         const expectedRole = perm.role ?? '.' + actorField
         if ((roleFields.get(`${perm.type}|${expectedRole}`)?.size ?? 0) > 1) {
           // Two different actor fields share the same `(type, role)`:
           // published permissions cannot distinguish which field fired,
           // so fail closed to `unverified` instead of crediting another field.
-          fieldUnresolved = true
+          unresolved = true
           continue
         }
 
-        // A conditional mutating permission can never become unconditionally
-        // active, and must not match an unconditional sibling on the same field.
+        // A conditional permission can never become unconditionally active,
+        // and must not match an unconditional sibling on the same field.
         if (perm.condition !== undefined) {
           continue
         }
@@ -388,12 +407,15 @@ export function deriveContractAuthority(
         }
       }
 
-      fieldAuthorities[targetField] = summarizeAuthority(
-        matched,
-        rawFieldHolders,
-        fieldUnresolved,
-      )
+      return summarizeAuthority(matched, rawHolders, unresolved)
     }
+
+    const fieldAuthorities: Record<string, AuthoritySummary> = {}
+    for (const [targetField, mutators] of mutatorsByField) {
+      fieldAuthorities[targetField] = summarizeMutators(mutators)
+    }
+    const retirementAuthority =
+      retireMutators.length > 0 ? summarizeMutators(retireMutators) : undefined
 
     for (const [targetField, dep] of Object.entries(
       permConfig?.dependencies ?? {},
@@ -418,6 +440,9 @@ export function deriveContractAuthority(
       generalUpgrade,
       ...(Object.keys(fieldAuthorities).length > 0
         ? { fields: fieldAuthorities }
+        : {}),
+      ...(retirementAuthority !== undefined
+        ? { retirement: retirementAuthority }
         : {}),
     }
   }
