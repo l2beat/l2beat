@@ -104,6 +104,38 @@ describe(LowLevelProvider.name, () => {
     ).toBeRejectedWith(errorMessage)
   })
 
+  it('keeps asking for logs until an index that steps every 11 minutes catches up', async () => {
+    let waitedMs = 0
+    time.setTimeout = (callback, ms, ...args) => {
+      waitedMs += Number(ms)
+      callback(...args)
+      return 0
+    }
+    const ethersProvider = mockObject<providers.JsonRpcProvider>({
+      getLogs: async () => {
+        if (waitedMs < 11 * 60 * 1000) {
+          throw makeEthersError(
+            'requested block 12 is above indexed height 10',
+            {
+              code: SERVER_ERROR,
+            },
+          )
+        }
+        return []
+      },
+    })
+    const provider = new LowLevelProvider(
+      ethersProvider,
+      ethersProvider,
+      ETHERSCAN_PROVIDER,
+      COINGECKO_CLIENT,
+    )
+
+    const logs = await provider.getLogs(EthereumAddress.random(), [], 0, 12)
+
+    expect(logs).toEqual([])
+  })
+
   describe(LowLevelProvider.prototype.getHeldTokens.name, () => {
     const HOLDER = EthereumAddress.random()
     const OTHER_HOLDER = EthereumAddress.random()

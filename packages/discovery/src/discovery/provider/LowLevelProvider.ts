@@ -32,10 +32,13 @@ export interface RawContractDeployment {
   timestamp: UnixTime
 }
 
+// Why the waits sum to 767s: our RPC indexes some chains (Mantle, Linea, Scroll)
+// only every 10 to 11 minutes and refuses getLogs above its index until then.
+// The sum has to stay below the update monitor's 20 minute task timeout.
 const shouldRetry = Retries.exponentialBackOff({
-  stepMs: 500, // 0.5, 1s, 2s, 4s, 8s, 16s, 32s, 64s, 128s, 256s
-  maxAttempts: 10,
-  maxDistanceMs: Number.POSITIVE_INFINITY,
+  stepMs: 500, // 1s, 2s, 4s, 8s, 16s, 32s, 64s, then 128s five times
+  maxAttempts: 13,
+  maxDistanceMs: 128_000,
   notifyAfterAttempts: Number.POSITIVE_INFINITY,
 })
 
