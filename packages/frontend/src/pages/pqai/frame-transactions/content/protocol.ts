@@ -328,7 +328,7 @@ export const TIMELINE: DatedEvent[] = [
 
 export interface Devnet {
   name: string
-  /** ISO date, missing while planned. */
+  /** ISO date, missing for a devnet that hasn't launched. */
   launched?: string
   status: string
   /** What it adds for frame transactions. */

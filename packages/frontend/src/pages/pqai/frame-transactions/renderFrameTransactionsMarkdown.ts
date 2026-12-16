@@ -230,7 +230,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
         ['Devnet', 'Launched', 'Status', 'Adds', 'Sources'],
         DEVNETS.map((d) => [
           d.name,
-          d.launched ? formatGuideDate(d.launched) : 'Planned',
+          d.launched ? formatGuideDate(d.launched) : 'Not launched',
           d.status,
           d.adds,
           linkList([...(d.spec ? [d.spec] : []), ...d.sources]),

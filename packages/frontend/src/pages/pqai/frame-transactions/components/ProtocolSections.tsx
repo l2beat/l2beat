@@ -117,7 +117,9 @@ export function ProtocolSections() {
                 devnet.spec
                   ? `[${devnet.name}](${devnet.spec.href})`
                   : devnet.name,
-                devnet.launched ? formatGuideDate(devnet.launched) : 'Planned',
+                devnet.launched
+                  ? formatGuideDate(devnet.launched)
+                  : 'Not launched',
                 devnet.status,
                 devnet.adds,
               ])}

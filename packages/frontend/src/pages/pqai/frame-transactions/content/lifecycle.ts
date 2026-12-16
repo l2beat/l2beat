@@ -84,7 +84,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
   },
   {
     title: 'Execution',
-    body: 'Remaining frames run in sequence. A reverted frame fails on its own without undoing earlier frames, unless linked with the atomic-batch flag.',
+    body: 'Remaining frames run in sequence. A reverted `SENDER` or `DEFAULT` frame fails on its own without undoing earlier frames, unless linked with the atomic-batch flag. A `VERIFY` frame that fails still makes the whole transaction invalid.',
   },
   {
     title: 'Settlement',
@@ -124,7 +124,7 @@ export const FRAME_STEPS: { tag: string; text: string; inPrefix: boolean }[] = [
   },
   {
     tag: 'SENDER / DEFAULT',
-    text: 'Run multiple calls, batch atomically, or deploy first',
+    text: 'Run multiple calls, or batch them atomically',
     inPrefix: false,
   },
 ]
