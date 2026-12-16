@@ -1,3 +1,84 @@
+Generated with discovered.json: 0x4e462bb7ff3c9f293fe70748caae160d1945d585
+
+# Diff at Wed, 16 Dec 2026 11:49:47 GMT:
+
+- id: 879828cb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1761895563
+- current timestamp: 1797420182
+
+## Description
+
+The single aggchainSigner, whose signature replaces state validation, is a new EOA. Its listed URL moves from the Gateway.fm prism sequencer to Lumia's RPC. The aggchainManager and admin roles moved from an EOA to the new Lumia Multisig (3/5). The aggchainManager can replace the signers and the threshold, and the admin sets the trusted sequencer.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x258862dec9a77db57b398c441390783293E2a7A1) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"replace the aggchainSigners and the signature threshold (which sign the state transitions of this aggchain), switch to the default signers of the AgglayerGateway, upgrade the aggchain to a newer rollup type of the same aggchain type registered in the AgglayerManager, set the aggchain metadata manager and transfer the aggchainManager role.","role":".aggchainManager"}
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"set the trusted sequencer address.","role":".admin"}
+    }
+```
+
+```diff
+    EOA (eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"sign state transitions (replaces state validation for this aggchain).","role":".aggchainSigners"}]
+    }
+```
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the prism Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.admin:
+-        "eth:0x258862dec9a77db57b398c441390783293E2a7A1"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
+      values.aggchainManager:
+-        "eth:0x258862dec9a77db57b398c441390783293E2a7A1"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
++++ severity: HIGH
+      values.aggchainMultisigHash:
+-        "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b"
++        "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5"
+      values.aggchainSigners.0:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.getAggchainMultisigHash:
+-        "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b"
++        "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5"
+      values.getAggchainSignerInfos.0.url:
+-        "https://prism-sequencer.eu-north-2.gateway.fm/"
++        "https://mainnet-rpc.lumia.org"
+      values.getAggchainSignerInfos.0.addr:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.getAggchainSigners.0:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.pendingAdmin:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Lumia Multisig (eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb) [GnosisSafe]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../projects/lumia/.flat/Lumia Multisig/Safe.sol   | 1797 ++++++++++++++++++++
+ .../lumia/.flat/Lumia Multisig/SafeProxy.p.sol     |   42 +
+ 2 files changed, 1839 insertions(+)
+```
+
 Generated with discovered.json: 0x4c5beaed6a9a0a7ae91a3339095a551edc6cce1c
 
 # Diff at Mon, 14 Dec 2026 17:53:04 GMT:

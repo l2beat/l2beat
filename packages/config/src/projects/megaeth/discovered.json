@@ -988,6 +988,7 @@
         "owner": "eth:0x0A383fF8387CF07315f476D1686E95b1a97adc97",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "verifier_242f9d5b": "eth:0x0000000000000000000000000000000000000000",
+        "verifier_2f34b762": "eth:0x0000000000000000000000000000000000000000",
         "verifier_310fe598": "eth:0x0000000000000000000000000000000000000000",
         "verifier_73c457ba": "eth:0x0000000000000000000000000000000000000001",
         "verifier_8b38038c": "eth:0x0000000000000000000000000000000000000000",
@@ -1005,7 +1006,8 @@
         "verifier_73c457ba": { "severity": "MEDIUM" },
         "verifier_242f9d5b": { "severity": "MEDIUM" },
         "verifier_8b38038c": { "severity": "MEDIUM" },
-        "verifier_e71e6620": { "severity": "MEDIUM" }
+        "verifier_e71e6620": { "severity": "MEDIUM" },
+        "verifier_2f34b762": { "severity": "MEDIUM" }
       },
       "implementationNames": {
         "eth:0x910b159F79288DD706789ec7768E979d4D88C057": "RiscZeroVerifierRouter"
@@ -2589,7 +2591,7 @@
     "opstack/SuperchainConfigFake": "0x159f809db0f23240c435b95879e5d69a807ac5f4bedb61ce4bdb57dcd4a92ccc",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7",
     "risc0/KailuaGame": "0x249c17fd26bbb0f5400d386b4cfbe2edc478f66aeca6ba5fe90e477d646ae9dd",
-    "risc0/RiscZeroVerifierRouter": "0xa11b86378f3fef09bf67f9307006c3858772d15e0c7661160a2425428ac75c3b"
+    "risc0/RiscZeroVerifierRouter": "0x4161b1170951cd6db3b8cdf69baac05c304f265cc4f5778d55b9faedb6de8506"
   },
   "usedBlockNumbers": { "ethereum": 26492655 },
   "permissionsConfigHash": "0x25227143c182fc1df3b46f606bdbab899b558b963d11a916a170ed175546bd64",

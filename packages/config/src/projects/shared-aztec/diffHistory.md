@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xb8b3d49234730abbcdcf9c84c02982e941953f8e
+
+# Diff at Wed, 16 Dec 2026 11:50:00 GMT:
+
+- id: b6a23c25
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1794568266
+- current timestamp: 1797419775
+
+## Description
+
+AztecTokenPositionRegistry_ProtocolTreasury: registered staker implementation version 1, ATPWithdrawableStakerV2, which lets ATP positions stake through the new StakingRegistry of delegation providers. The revoker of ATP positions changed to another contract.
+
+## Watched changes
+
+```diff
+    contract AztecTokenPositionRegistry_ProtocolTreasury (eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80) [aztecnetwork/AztecTokenPositionRegistry] {
+    +++ description: AZTEC token-position Registry referenced by the ProtocolTreasury for its activation cutoff and by other ecosystem vesting contracts.
+      values.getNextStakerVersion:
+-        1
++        2
++++ description: Address used by ATP positions as the revocation authority.
+      values.getRevoker:
+-        "eth:0x30F17c3360Dc00B9315b0E8e1253Bc408644a725"
++        "eth:0x5137203b4877fd86be2881086A6185F15C30cAE9"
++++ description: Registered upgradeable staker implementations by version. Implementations only need to expose the required UUPS compatibility identifier.
+      values.getStakerImplementation.1:
++        "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract StakingRegistry (eth:0x042dF8f42790d6943F41C25C2132400fd727f452) [aztecnetwork/StakingRegistry]
+    +++ description: Manages staking providers for delegation.
+```
+
+```diff
++   Status: CREATED
+    contract ATPWithdrawableStakerV2 (eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E) [aztecnetwork/ATPWithdrawableAndClaimableStaker]
+    +++ description: Standard escrow implementation used to simplify and manage staking with locked AZTEC tokens.
+```
+
+## Source code changes
+
+```diff
+.../shared-aztec/.flat/ATPWithdrawableStakerV2.sol | 7202 ++++++++++++++++++++
+ .../shared-aztec/.flat/StakingRegistry.sol         | 5597 +++++++++++++++
+ 2 files changed, 12799 insertions(+)
+```
+
 Generated with discovered.json: 0x5d1c9172f1fceebb33f8b6f547874e90b1effd5b
 
 # Diff at Mon, 14 Dec 2026 17:53:16 GMT:

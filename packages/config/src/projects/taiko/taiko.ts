@@ -114,7 +114,8 @@ assert(
     discovery.isEOA(risc0TimelockProposers[0]),
   'RISC Zero timelock proposer changed, update the governance research.',
 )
-// GHSA-mm6c-35cm-g4x2: RISC Zero estopped every Groth16 route except v3.1.0 (0xe71e6620).
+// GHSA-q269-jqj2-29mg: v3.1.0 (0xe71e6620) accepts forged receipts until RISC Zero stops it,
+// v3.2.0 (0x2f34b762) is the fixed route. Every earlier Groth16 route is estopped.
 const risc0Router = discovery.getContract('RiscZeroVerifierRouter')
 const liveRisc0Routes = Object.entries(risc0Router.values ?? {})
   .filter(([key]) => key.startsWith('verifier_'))
@@ -124,7 +125,7 @@ const liveRisc0Routes = Object.entries(risc0Router.values ?? {})
   )
   .map(([key]) => key)
 assert(
-  liveRisc0Routes.join() === 'verifier_e71e6620',
+  liveRisc0Routes.sort().join() === 'verifier_2f34b762,verifier_e71e6620',
   'Live RISC0 routes changed, update the state validation research.',
 )
 assert(
@@ -133,6 +134,13 @@ assert(
     'verifier_e71e6620',
   ) === 'eth:0x5144A37e65fd032F628663Cb21E16490378a8630',
   'RISC0 route 0xe71e6620 changed, update the state validation research.',
+)
+assert(
+  discovery.getContractValue<ChainSpecificAddress>(
+    'RiscZeroVerifierRouter',
+    'verifier_2f34b762',
+  ) === 'eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069',
+  'RISC0 route 0x2f34b762 changed, update the state validation research.',
 )
 const risc0TimelockDelay = formatSeconds(
   discovery.getContractValue<number>(
@@ -232,6 +240,8 @@ export const taiko: ScalingProject = {
   display: {
     name: 'Taiko Alethia',
     slug: 'taiko',
+    headerWarning:
+      "RISC Zero's [advisory](https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg) states that its v3.1.0 verifier, still routed for Taiko's RISC0 proofs, accepts forged receipts. Until RISC Zero stops it, one SGX or SP1 proof from a whitelisted prover can finalize a range.",
     stacks: ['Taiko'],
     description:
       'Taiko Alethia is an Ethereum-equivalent rollup on the Ethereum network. Taiko combines a preconfirmation-based sequencing mechanism with a multi-proof system using SP1, RISC0 and TEEs.',
@@ -596,8 +606,8 @@ export const taiko: ScalingProject = {
           },
           {
             title:
-              'GHSA-mm6c-35cm-g4x2 - RISC Zero advisory, stopped Groth16 verifiers',
-            url: 'https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-mm6c-35cm-g4x2',
+              'GHSA-q269-jqj2-29mg - RISC Zero advisory, routed Groth16 verifiers',
+            url: 'https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg',
           },
         ],
         risks: [],

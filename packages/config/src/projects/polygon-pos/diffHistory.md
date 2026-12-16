@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xca420a93f8930886c79f2f29f184a2127cb58b91
+
+# Diff at Wed, 16 Dec 2026 11:49:53 GMT:
+
+- id: d8b4cfc7
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796304023
+- current timestamp: 1797419451
+
+## Description
+
+StakeManager: the active validator set shrinks from 100 to 99 validators.
+
+## Watched changes
+
+```diff
+    contract StakeManager (eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908) [polygon-pos/StakeManager] {
+    +++ description: Manages the validator set, stakes and rewards. The RootChain uses it to check that each checkpoint is signed by more than 2/3 of the stake.
+      values.currentValidatorSetSize:
+-        100
++        99
+    }
+```
+
 Generated with discovered.json: 0xdb81dafc1683009000a621ce83becfd9d2ab8a6f
 
 # Diff at Mon, 14 Dec 2026 23:36:44 GMT:
