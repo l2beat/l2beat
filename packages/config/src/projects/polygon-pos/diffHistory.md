@@ -9,7 +9,7 @@ Generated with discovered.json: 0xca420a93f8930886c79f2f29f184a2127cb58b91
 
 ## Description
 
-StakeManager: the active validator set shrinks from 100 to 99 validators.
+Active validator set 100 → 99.
 
 ## Watched changes
 

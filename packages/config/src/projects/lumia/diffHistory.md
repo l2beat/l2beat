@@ -9,7 +9,7 @@ Generated with discovered.json: 0x4e462bb7ff3c9f293fe70748caae160d1945d585
 
 ## Description
 
-The single aggchainSigner, whose signature replaces state validation, is a new EOA. Its listed URL moves from the Gateway.fm prism sequencer to Lumia's RPC. The aggchainManager and admin roles moved from an EOA to the new Lumia Multisig (3/5). The aggchainManager can replace the signers and the threshold, and the admin sets the trusted sequencer.
+The only aggchainSigner, whose signature replaces state validation, is a new EOA. The aggchainManager and admin roles moved from an EOA to a 3/5 Safe.
 
 ## Watched changes
 

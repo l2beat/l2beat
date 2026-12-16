@@ -9,22 +9,10 @@ Generated with discovered.json: 0xedf6b8edbf3472c6a0593a3580df786c8f633833
 
 ## Description
 
-RISC Zero verifier timelock: executed adding RISC Zero's Groth16 verifier 3.2.0 as route 0x2f34b762 on the RiscZeroVerifierRouter, behind a new emergency stop owned by the same EOA. It is built for fixed circuits and a new trusted setup (2026-12-01.1), whose published phase 2 holds one placeholder contribution and a beacon. RISC Zero's advisory GHSA-q269-jqj2-29mg states that the still-routed v3.1.0 verifier (0xe71e6620) accepts forged receipts until it is stopped. Until then, a whitelisted prover needs only one SGX or SP1 proof plus a forged RISC0 proof to finalize a proposal range.
-DAO: three new optimistic proposals, none vetoed so far:
-- Upgrade the L1 TaikoToken and the L1 and L2 ERC20, ERC721 and ERC1155 vaults, and clear the bridged token implementations in the L1 and L2 resolvers. Executable from 2026-12-21 06:23 UTC.
-- Rotate the trusted RISC0 image IDs, SP1 program vkeys and SGX enclave measurements to Raiko2 v0.10.0 and delete SGX instance 3 on both SGX verifiers. Executable from 2026-12-24 18:20 UTC.
-- Upgrade the MainnetInbox to the SgxAndZkVerifier: every range then needs one SGX proof plus one RISC0 or SP1 proof, and RISC0 + SP1 pairs are rejected. Executable from 2026-12-26 22:40 UTC.
-Security Council multisig: one new standard proposal.
-Taiko Foundation Treasury Multisig and Taiko Labs: Safe singleton 1.4.1 → 1.5.0.
-Version changes and implementation diffs:
-- RiscZeroGroth16Verifier 3.1.0 -> 3.2.0 (new route, 3.1.0 still routed): https://disco.l2beat.com/diff/eth:0x8c915b5071206C6E328BC18529586c513408aB3b/eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3
-- Safe 1.4.1 -> 1.5.0: https://disco.l2beat.com/diff/eth:0x41675C099F32341bf84BFc5382aF534df5C7461a/eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b
-Pending upgrades:
-- TaikoToken: https://disco.l2beat.com/diff/eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106/eth:0xb67664a773389e84b86686357f3556e2ebe2af6f
-- ERC20Vault: https://disco.l2beat.com/diff/eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92/eth:0x035d3ae28fe53e064775f1bbb46be716b8d09c8d
-- ERC721Vault: https://disco.l2beat.com/diff/eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802/eth:0xf166beec87503e997c88b090605f25f31f65a628
-- ERC1155Vault: https://disco.l2beat.com/diff/eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E/eth:0xd1164bf04da699fac42188d8a5d0561611850ee8
-- MainnetInbox: https://disco.l2beat.com/diff/eth:0xA18431d42C8dF9778905fBEa912aCF1881b49D2e/eth:0x568cd772d8d8e0893105C45F4946a032C0A34406
+New RISC Zero route for Groth16 verifier 3.2.0. Per RISC Zero's advisory GHSA-q269-jqj2-29mg, the still-routed 3.1.0 verifier accepts forged receipts until it is stopped. Until then one SGX or SP1 proof from a whitelisted prover can finalize a range.
+Pending DAO proposals: token and vault upgrades (executable 2026-12-21), Raiko2 v0.10.0 proof identities (2026-12-24), inbox requiring one SGX plus one ZK proof (2026-12-26).
+- RiscZeroGroth16Verifier: https://disco.l2beat.com/diff/eth:0x8c915b5071206C6E328BC18529586c513408aB3b/eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3
+- Safe singleton (Taiko Labs, Foundation Treasury): https://disco.l2beat.com/diff/eth:0x41675C099F32341bf84BFc5382aF534df5C7461a/eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b
 
 ## Watched changes
 

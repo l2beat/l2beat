@@ -9,7 +9,7 @@ Generated with discovered.json: 0xb8b3d49234730abbcdcf9c84c02982e941953f8e
 
 ## Description
 
-AztecTokenPositionRegistry_ProtocolTreasury: registered staker implementation version 1, ATPWithdrawableStakerV2, which lets ATP positions stake through the new StakingRegistry of delegation providers. The revoker of ATP positions changed to another contract.
+New ATP staker implementation registered in the treasury's token-position registry, and its revoker changed.
 
 ## Watched changes
 

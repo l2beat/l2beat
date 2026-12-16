@@ -9,7 +9,7 @@ Generated with discovered.json: 0x00149de5e397124cb47968ac581bd5445f95cd36
 
 ## Description
 
-Cartesi Multisig: member swapped, threshold unchanged.
+Cartesi Multisig member swapped.
 
 ## Watched changes
 

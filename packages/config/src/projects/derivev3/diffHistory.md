@@ -9,10 +9,7 @@ Generated with discovered.json: 0x6e088e4d75ba66add108b22a5071903566ee0f24
 
 ## Description
 
-DeriveTimelock minimum delay 4h → 1d. Owner actions through the Derive Bypass Multisig (6/8) still take effect immediately.
-The Derive Owner Multisig, Derive Multisig and Derive Guardian Multisig carry a Phylax CredibleSafeGuard. Their owner transactions execute only in blocks that a builder whitelisted in the Phylax CredibleRegistry marked as credible. The guard lets every transaction through when no block was marked within the last 600 blocks or the registry cannot be read. It also blocks enabling new modules. Each Safe has a RemoveGuardModule, through which the Derive Bypass Multisig can remove the guard 7d after queuing the removal. The guard itself only checks the mark. Which assertions the builders enforce is decided offchain, and nothing onchain ties the registry to a Phylax StateOracle.
-Derive Guardian Multisig: six members replaced, threshold 2/7 unchanged.
-WithdrawalOutbox: three EOA recipients get their own withdrawal rate-limit buckets ($2M capacity, $1M/h refill) instead of the shared global bucket. The static prices that charge the rate limits drop (WBTC $83,800 → $52,700, WETH $2,690 → $1,600), so more tokens fit into each limit. One pauser EOA added.
+Timelock delay 4h → 1d, the bypass multisig still acts immediately. The owner, proposer and guardian Safes now execute only in blocks a Phylax builder marked, unless none was marked within 600 blocks. The bypass multisig can remove this guard after 7d. Three EOAs get their own withdrawal limits.
 
 ## Watched changes
 

@@ -9,9 +9,7 @@ Generated with discovered.json: 0xd9ae7dbe34ed25e7f34cd0cc348eaaa64f262862
 
 ## Description
 
-StateOracle (production): five adopters registered with managers, among them the Derive Guardian Multisig, managed by a new 2/3 Safe that includes the Derive Bypass Multisig and has no assertions yet. The other new adopters are two Safes and two unverified contracts with one or two assertions each, and an existing adopter got its first assertion. Four accounts joined the registration allowlist.
-AdminVerifierWhitelist: managers assigned to seven adopters, the five above, a BebopSettlement contract and another Safe.
-The manager Safe 0x3A24d388 moved from 1/3 to 2/4.
+Five new adopters in the StateOracle, among them the Derive Guardian Multisig without assertions. Manager Safe 0x3A24 now 2/4.
 
 ## Watched changes
 

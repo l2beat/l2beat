@@ -9,17 +9,14 @@ Generated with discovered.json: 0xc55a211bee904be4b7f147eb62db68780c554033
 
 ## Description
 
-Upgrade 21 (op-contracts/v9.0.0) through OPContractsManagerV2 9.0.3. Pause and guardian checks go through a new ETHLockbox instead of the SystemConfig. The agglayer fork of OptimismPortal2 still rejects ETH deposits, so the lockbox holds none. It now also rejects L1CrossDomainMessenger messages to the L2 token bridges, closing the L1 deposit path of the OP-stack token bridges. Messenger withdrawals can no longer get stuck when relaying them on L1 runs out of gas: the L1CrossDomainMessenger keeps back 135,000 gas (was 40,000) to record a failed message, and OptimismPortal2 reverts the finalization if it still cannot. Anyone can delete a withdrawal proof whose dispute game lost or was blacklisted. The DisputeGameFactory has still created no games. Katana's SuperchainConfig fork moves to 2.5.0, which only adds an `isLocalOrGlobalPaused` view.
-Katana L2: Polygon Multisig 2 upgraded the L2ToL1MessagePasser predeploy to an unverified implementation ("1.2.0-agglayer") whose bytecode reverts every withdrawal with "Withdrawals are disabled". The OP-stack bridge is closed in both directions, and assets move only through the Agglayer bridge.
-vbToken yield recipient Safe: one of two owner Safes removed, now 1/1 owned by the Katana yieldRecipient Multisig. Katana Steakhouse Financial / Morpho Multisig: member removed, 3/9 → 3/8. Katana yieldRecipient Multisig: member swapped.
-Version changes and implementation diffs:
-- OptimismPortal2 5.6.1-agglayer -> 6.1.0-agglayer: https://disco.l2beat.com/diff/eth:0x3160738db14B27EAe2D0d1b622259010308f4C38/eth:0x24557a6F11d346A7c69d45215ce5445F256d604C
-- SystemConfig 3.14.2 -> 4.3.0: https://disco.l2beat.com/diff/eth:0x42Ad0173051225Ac784100e9acD43349707F4db9/eth:0xADe27248542c0F3E89b49e4eB76155e267F14377
-- AnchorStateRegistry 3.9.0 -> 4.0.0: https://disco.l2beat.com/diff/eth:0x8F40Cc98D694AB986F026C5383A181FCc9B6B281/eth:0x2b27299C577d4720100e2735b652444DcEa652D0
-- DelayedWETH 1.5.1 -> 2.0.0: https://disco.l2beat.com/diff/eth:0xE440CC08A71694C8229323803F59024E3144630e/eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15
-- L1CrossDomainMessenger 2.11.1 -> 2.13.0: https://disco.l2beat.com/diff/eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0/eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448
-- SuperchainConfig 2.4.2 -> 2.5.0: https://disco.l2beat.com/diff/eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550/eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7
-- L2ToL1MessagePasser 1.2.0 -> 1.2.0-agglayer (unverified): https://disco.l2beat.com/diff/katana:0x27E51B2254433A3284D9ba73Ea551C397DB2a124/katana:0xA9e21d372Ec3fAdD2033aCDE5eb52770094c95d0
+Upgrade 21 through OPCM 9.0.3: pause and guardian checks move to a new ETHLockbox, and failed messenger relays can no longer get stuck. The agglayer portal now also rejects messenger deposits to the L2 token bridges. On L2 the L2ToL1MessagePasser runs unverified code that reverts every withdrawal, so the OP-stack bridge is closed both ways.
+- OptimismPortal2: https://disco.l2beat.com/diff/eth:0x3160738db14B27EAe2D0d1b622259010308f4C38/eth:0x24557a6F11d346A7c69d45215ce5445F256d604C
+- SystemConfig: https://disco.l2beat.com/diff/eth:0x42Ad0173051225Ac784100e9acD43349707F4db9/eth:0xADe27248542c0F3E89b49e4eB76155e267F14377
+- AnchorStateRegistry: https://disco.l2beat.com/diff/eth:0x8F40Cc98D694AB986F026C5383A181FCc9B6B281/eth:0x2b27299C577d4720100e2735b652444DcEa652D0
+- DelayedWETH: https://disco.l2beat.com/diff/eth:0xE440CC08A71694C8229323803F59024E3144630e/eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15
+- L1CrossDomainMessenger: https://disco.l2beat.com/diff/eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0/eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448
+- SuperchainConfig: https://disco.l2beat.com/diff/eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550/eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7
+- L2ToL1MessagePasser: https://disco.l2beat.com/diff/katana:0x27E51B2254433A3284D9ba73Ea551C397DB2a124/katana:0xA9e21d372Ec3fAdD2033aCDE5eb52770094c95d0
 
 ## Watched changes
 
