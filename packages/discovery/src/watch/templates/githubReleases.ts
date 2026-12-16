@@ -6,7 +6,8 @@ import { fetchGithubJson, isRepository } from './github'
 
 // Releases are listed by creation, not publication, so one published late can
 // sit below newer ones; the window is wide to still catch it. Once more are
-// published, the oldest one leaves the window and reads as removed.
+// published, the oldest one leaves the window and reads as removed. Skipped
+// drafts and prereleases still take up places in it.
 const RELEASES_PER_PAGE = 100
 
 const Params = v.strictObject({
