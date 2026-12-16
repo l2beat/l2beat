@@ -38,4 +38,13 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
       `The [code](${COUNTING_CODE_URL}) is public.`,
     ].join('\n\n'),
   },
+  {
+    title: 'What the figures miss',
+    body: [
+      '- Projects we do not track, and tracked projects whose contracts have not been reviewed yet.',
+      '- Signatures verified entirely offchain, such as oracle or bridge committee signatures aggregated before they reach Ethereum.',
+      '- Most EOAs: every EOA that has signed a transaction has its secp256k1 public key onchain, and the dashboard lists only those that hold a permission in a project.',
+      '- Whether whoever can upgrade a contract can be trusted to: the dashboard says only that someone can.',
+    ].join('\n'),
+  },
 ]

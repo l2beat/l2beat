@@ -1,10 +1,14 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
+import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
   type CurveVerifyingTxs,
   getCurveVerifyingTxs,
 } from '~/server/features/post-quantum/getCurveVerifyingTxs'
-import { getPostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import {
+  getPostQuantumPageData,
+  getPostQuantumSummary,
+} from '~/server/features/post-quantum/getPostQuantumPageData'
 import { getCachedPostQuantumProjects } from '~/server/features/post-quantum/getPostQuantumProjects'
 import { getPostQuantumTvsChart } from '~/server/features/post-quantum/getPostQuantumTvsChart'
 import {
@@ -18,6 +22,7 @@ import { getSsrHelpers } from '~/trpc/server'
 import type { Manifest } from '~/utils/Manifest'
 import { optionToRange } from '~/utils/range/range'
 import { getAdvisoryWindowRange } from '../privacy/bn254-flows/getBn254FlowsData'
+import { renderPostQuantumArticleMarkdown } from './article/renderPostQuantumArticleMarkdown'
 import {
   POST_QUANTUM_CHART_RANGE,
   POST_QUANTUM_DESCRIPTION,
@@ -65,12 +70,17 @@ export async function getPqaiMarkdown(cache: InMemoryCache) {
     getCachedActivity(cache),
     readOptional('BN254 tracker', getBn254Tracker),
   ])
-  return renderPostQuantumMarkdown({
+  const dashboard = renderPostQuantumMarkdown({
     projects,
     tvsChart,
     activity,
     bn254Tracker,
   })
+  const article = renderPostQuantumArticleMarkdown(
+    getPostQuantumSummary(projects),
+    `${PRODUCTION_ORIGIN}${PQAI_PATH}`,
+  )
+  return `${dashboard}\n${article}\n`
 }
 
 async function getDashboard() {

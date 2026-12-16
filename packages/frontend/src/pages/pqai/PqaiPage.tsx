@@ -1,12 +1,14 @@
 import type { DehydratedState } from '@tanstack/react-query'
 import { HydrationBoundary } from '@tanstack/react-query'
 import { MainPageHeader } from '~/components/MainPageHeader'
+import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { CurveVerifyingTxs } from '~/server/features/post-quantum/getCurveVerifyingTxs'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
+import { PostQuantumArticle } from './article/components/PostQuantumArticle'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
 import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
 
@@ -44,6 +46,12 @@ export function PqaiPage({
               bn254Tracker={bn254Tracker}
               bn254Range={bn254Range}
             />
+            <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
+              <PostQuantumArticle
+                summary={dashboard.summary}
+                activity={activity}
+              />
+            </PrimaryCard>
           </main>
         </SideNavLayout>
       </HydrationBoundary>
