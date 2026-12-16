@@ -11,7 +11,7 @@ const SCREENING_LISTS = {
 
 export const umbraCompliance = definePrivacyCompliance({
   description:
-    "Screening runs in the app only. It refuses wallets, recipients and withdrawal addresses on its blocklist or Chainalysis's sanctions oracle, and hides payments from or to listed addresses. Token withdrawals go only through ScopeLift's closed relayer. A refused user can copy the stealth key in advanced mode and withdraw with another wallet.",
+    "Screening runs in the app only. It refuses wallets, recipients and withdrawal addresses on its blocklist or Chainalysis's sanctions oracle, and hides payments from or to listed addresses. Token withdrawals go only through ScopeLift's closed relayer. A user whose withdrawal is refused can copy the stealth key in advanced mode and withdraw with another wallet. A hidden payment never shows in the app, so its recipient needs another tool to find it and derive its key.",
   privacy: [],
   funds: [
     {
@@ -36,7 +36,7 @@ export const umbraCompliance = definePrivacyCompliance({
       rung: 2,
       layer: 'app',
       holders: [{ role: 'app', entity: 'ScopeLift' }],
-      text: "ScopeLift's app hides payments from or to listed addresses, which the stealth key still withdraws from another wallet.",
+      text: "ScopeLift's app hides payments from or to listed addresses, so finding and withdrawing one takes another tool.",
       source: {
         title: 'Scanning drops payments from or to listed addresses',
         url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L419-L430',
