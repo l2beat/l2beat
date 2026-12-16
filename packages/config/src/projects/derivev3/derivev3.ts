@@ -51,6 +51,59 @@ const programVKey = discovery.getContractValue<string>(
   'VerifiableApp',
   'programVKey',
 )
+const credibleLayerText = getCredibleLayerText()
+
+// Safes guarded by Phylax's CredibleSafeGuard execute owner-signed
+// transactions only in blocks the Credible Layer builders mark as credible.
+// A RemoveGuardModule lets its recoverer lift the guard after a delay.
+function getCredibleLayerText(): string {
+  const guardOf = (address: unknown) =>
+    typeof address === 'string'
+      ? discovery.getContractByAddress(ChainSpecificAddress(address))
+      : undefined
+  const guarded = discovery
+    .getContracts()
+    .filter(
+      (c) =>
+        guardOf(c.values?.['$safeGuard'])?.template ===
+        'phylax/CredibleSafeGuard',
+    )
+  const first = guarded[0]
+  if (first === undefined) {
+    return ''
+  }
+  const threshold = guardOf(first.values?.['$safeGuard'])?.values?.[
+    'failOpenBlockThreshold'
+  ]
+  const names = guarded.map((c) => c.name).join(' and the ')
+  let text = ` Transactions signed by the owners of the ${names} execute only in blocks that builders whitelisted in Phylax's CredibleRegistry mark as credible, unless no block has been marked for ${threshold} blocks, so those builders can delay them.`
+  const removers = discovery
+    .getContracts()
+    .filter(
+      (c) =>
+        c.template === 'phylax/RemoveGuardModule' &&
+        guarded.some((s) => s.address === c.values?.['safe']),
+    )
+  const recoverers = [
+    ...new Set(removers.map((r) => String(r.values?.['recoverer']))),
+  ]
+  const delays = [...new Set(removers.map((r) => Number(r.values?.['DELAY'])))]
+  const recoverer = recoverers[0]
+  const delay = delays[0]
+  if (
+    recoverers.length === 1 &&
+    delays.length === 1 &&
+    recoverer !== undefined &&
+    delay !== undefined
+  ) {
+    const recovererEntry = discovery.getContract(recoverer)
+    const uncovered =
+      guardOf(recovererEntry.values?.['$safeGuard'])?.template !==
+      'phylax/CredibleSafeGuard'
+    text += ` The ${recovererEntry.name}${uncovered ? ', which this check does not cover,' : ''} can remove the check ${formatSeconds(delay)} after queueing the removal.`
+  }
+  return text
+}
 
 export const derivev3: ScalingProject = {
   type: 'layer2',
@@ -282,7 +335,7 @@ export const derivev3: ScalingProject = {
     ],
   },
   upgradesAndGovernance: {
-    content: `The core contracts are upgradeable. Upgrades and other owner actions take effect either through a timelock with a ${formatSeconds(timelockDelay)} delay or immediately through a path that bypasses it. The owner can replace the state root, the program verification key, the verifier and the trusted Celestia anchor, set the batch submitter and the stall timeout, register or re-point asset vaults, and move funds held in forwarded-withdrawal escrows. A guardian can refill the withdrawal rate limits and, like a set of individual pausers, pause withdrawals.`,
+    content: `The core contracts are upgradeable. Upgrades and other owner actions take effect either through a timelock with a ${formatSeconds(timelockDelay)} delay or immediately through a path that bypasses it. The owner can replace the state root, the program verification key, the verifier and the trusted Celestia anchor, set the batch submitter and the stall timeout, register or re-point asset vaults, and move funds held in forwarded-withdrawal escrows. A guardian can refill the withdrawal rate limits and, like a set of individual pausers, pause withdrawals.${credibleLayerText}`,
   },
   contracts: {
     addresses: generateDiscoveryDrivenContracts([discovery]),
