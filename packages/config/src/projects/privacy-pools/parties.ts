@@ -75,7 +75,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'You can switch between Fast Relay and Cloaked Relay. If 0xbow stops hosting the app, you need a local build. Without either relayer, submit directly from an unlinked address with gas.',
+        text: 'You can switch between Fast Relay and Cloaked Relay. If 0xbow stops hosting the app, you need a local build. Without relayers, submit from a wallet funded independently of your deposit.',
         sources: [
           {
             title: "0xbow's v2 app lists Fast Relay as its own relayer",

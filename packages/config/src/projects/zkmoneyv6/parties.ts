@@ -93,7 +93,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'Direct submission bypasses Predicate’s screening. If Aztec Labs disappears, you also need your own nodes and a modified wallet to pay fees and load contract lists.',
+      text: 'Submitting a withdrawal yourself bypasses screening. Pay gas from a wallet unlinked to your deposit. If Aztec Labs disappears, you also need your own nodes and a modified wallet to pay fees and load contract lists.',
     },
     take: {
       sentiment: 'warning',

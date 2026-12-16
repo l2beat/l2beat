@@ -82,7 +82,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       stop: {
         sentiment: 'good',
-        text: 'You can switch relayers in settings. The app can reuse the previous choice for a minute. If all relayers disappear, you can submit from an unlinked address with gas.',
+        text: 'You can switch relayers in settings. The switch can take a minute. If all disappear, any wallet can submit, but paying gas from your deposit wallet links it to the withdrawal.',
         sources: [
           {
             title: 'Choosing a registered or custom relayer',
