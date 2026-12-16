@@ -20,6 +20,7 @@ import { cn } from '~/utils/cn'
 import { formatCompanyName, formatEthStaked } from '../../liquidStakingMetrics'
 import {
   COMPANY_COLOR,
+  getCompanyNote,
   StakingCompaniesCredit,
   StakingCompanyDetails,
 } from '../StakingCompanies'
@@ -195,16 +196,14 @@ export function LiquidStakingTvlRail({
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
-            {companySegments.length > 0 && (
+            {companies.length > 0 && (
               <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
                 {otherLayers.map(renderRow)}
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
                   aria-label="Largest staking companies"
                 >
-                  {/* Their parts among the other stakers, as in the bar, so
-                      they and Rest add up to Other stakers. */}
-                  {companySegments.map((company) => (
+                  {companies.map((company) => (
                     <ShareRow
                       key={company.id}
                       active={othersOn}
@@ -212,13 +211,16 @@ export function LiquidStakingTvlRail({
                         <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
                       }
                       label={<CompanyLabel company={company} />}
+                      // The ETH its tooltip shows, from the dataset.
                       value={
-                        inChosenUnit?.staked != null
-                          ? company.barShare * inChosenUnit.staked
-                          : null
+                        unit === 'eth'
+                          ? company.eth
+                          : latest?.ethPrice != null
+                            ? company.eth * latest.ethPrice
+                            : null
                       }
                       unit={unit}
-                      share={formatPercent(company.barShare)}
+                      share={formatPercent(company.stakedEthShare)}
                     />
                   ))}
                   <ShareRow
@@ -239,7 +241,7 @@ export function LiquidStakingTvlRail({
               </div>
             )}
           </div>
-          {companySegments.length === 0 && (
+          {companies.length === 0 && (
             <div
               className={cn(
                 ROW_GROUP,
@@ -416,12 +418,9 @@ function fitCompanies(
   return fitted
 }
 
-/**
- * The name, "excl. cbETH" when its token is listed with the protocols, and
- * its whole stake in a tooltip.
- */
-function CompanyLabel({ company }: { company: CompanySegment }) {
-  const note = company.token && `excl. ${company.token.name}`
+/** The name, with what it is and its stake in a tooltip. */
+function CompanyLabel({ company }: { company: StakingCompanyShare }) {
+  const note = getCompanyNote(company)
   return (
     <Tooltip>
       <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
@@ -429,7 +428,7 @@ function CompanyLabel({ company }: { company: CompanySegment }) {
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
-        <StakingCompanyDetails company={company} barShare={company.barShare} />
+        <StakingCompanyDetails company={company} />
       </TooltipContent>
     </Tooltip>
   )
