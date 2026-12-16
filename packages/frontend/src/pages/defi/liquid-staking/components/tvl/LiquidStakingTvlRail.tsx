@@ -211,10 +211,13 @@ export function LiquidStakingTvlRail({
                         <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
                       }
                       label={<CompanyLabel company={company} />}
+                      // The ETH its tooltip shows, from the dataset.
                       value={
-                        inChosenUnit?.staked != null
-                          ? company.stakedEthShare * inChosenUnit.staked
-                          : null
+                        unit === 'eth'
+                          ? company.eth
+                          : latest?.ethPrice != null
+                            ? company.eth * latest.ethPrice
+                            : null
                       }
                       unit={unit}
                       share={formatPercent(company.stakedEthShare)}
