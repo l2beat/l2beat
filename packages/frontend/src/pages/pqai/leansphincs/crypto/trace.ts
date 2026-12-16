@@ -271,7 +271,7 @@ export function verifyTrace(
       trace.failedAt = layer
       return trace
     }
-    // `otsLeaf`, step 2: walk chain `i` from position `x_i` to position 3.
+    // `otsLeaf`, step 2: walk chain `i` from position `x_i` to position 15.
     const ends = measure('chainSteps', (H) =>
       layerSig.chainValues.map((value, i) =>
         chain(

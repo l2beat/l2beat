@@ -23,12 +23,22 @@ import { coverBits, instanceBits } from './cover'
 import { decodeAdrs } from './crypto/address'
 import { toHex } from './crypto/bytes'
 import {
+  AUTOMATED_KEPT_HEIGHT,
   FORS_TREES,
   HEIGHT,
   LOWER_HEIGHT,
+  N,
+  STANDARD_KEPT_HEIGHT,
   TARGET_SUM,
 } from './crypto/constants'
-import { EXPECTED_TRIALS } from './crypto/cost'
+import {
+  AUTOMATED_KEYGEN_PERMUTATIONS,
+  EXPECTED_TRIALS,
+  FLAT_TREE_KEYGEN_PERMUTATIONS,
+  KEYGEN_PERMUTATIONS,
+  LOWER_TREES_SIGN_PERMUTATIONS,
+  secretKeyStateBytes,
+} from './crypto/cost'
 import { type VerifyTrace, verifyTrace } from './crypto/trace'
 import { otsKeyOfIndex } from './crypto/types'
 import {
@@ -95,7 +105,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
     case 'architecture':
       return block.focus === 'all'
         ? onPage(
-            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the single-call 32-byte Keccak-256 digest (over 132 bytes: 18-byte randomizer R, 36-byte public key, and 78-byte framed message) picks a FORS instance (16 trees of 1,024 leaves, 3,168 bytes), which is signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths (heights 5, 5, and 18, totaling 504 bytes) climbing up to the 18-byte PK.root.',
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top. A single Keccak-256 call hashes 132 bytes (18-byte randomizer R, 36-byte public key, and 78-byte framed message) into a 32-byte digest. That digest picks a FORS instance of 16 trees of 1,024 leaves (3,168 bytes), signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths of heights 5, 5, and 18 (504 bytes) climbing up to the 18-byte PK.root.',
           )
         : ''
     case 'widget':
@@ -149,10 +159,11 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
         `a Merkle tree of 16 leaves. For leaf ${leaf}, the signature carries the siblings ${list(pathSiblings(leaf, 4))} from the bottom up (numbering nodes from 0 left to right at each level).`,
       )
     }
-    case 'hypertreePruning':
+    case 'hypertreePruning': {
+      const flatBytes = (2 ** (HEIGHT + 1) - 1) * N
       return joinBlocks([
         onPage(
-          'an interactive comparison of a flat height-28 Merkle tree, the automated 3-layer hypertree (b = 18), and the pruned standard hypertree (b = 10), showing what is built at key generation versus on demand at signing.',
+          `an interactive comparison of a flat height-${HEIGHT} Merkle tree, the automated 3-layer hypertree (b = ${AUTOMATED_KEPT_HEIGHT}), and the pruned standard hypertree (b = ${STANDARD_KEPT_HEIGHT}), showing what is built at key generation versus on demand at signing.`,
         ),
         table(
           [
@@ -163,31 +174,32 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
           ],
           [
             [
-              'Standard (b = 10)',
-              '565,258 perms (tens of ms on a laptop, under a minute on a hardware wallet)',
-              '36,990 B',
-              '35,326 perms (2 lower trees on the fly)',
+              `Standard (b = ${STANDARD_KEPT_HEIGHT})`,
+              `${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} perms`,
+              `${formatNumberWithCommas(secretKeyStateBytes('standard'))} B`,
+              `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms (2 lower trees)`,
             ],
             [
-              'Automated (b = 18)',
-              '144.7M perms (a few seconds on a laptop, hours on a hardware wallet)',
-              '9.4 MB',
-              '35,326 perms (2 lower trees on the fly)',
+              `Automated (b = ${AUTOMATED_KEPT_HEIGHT})`,
+              `${(AUTOMATED_KEYGEN_PERMUTATIONS / 1e6).toFixed(1)}M perms`,
+              `${(secretKeyStateBytes('automated') / 1e6).toFixed(1)} MB`,
+              `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms (2 lower trees)`,
             ],
             [
               'Flat tree (no layers)',
-              '~148B perms (hours on a laptop, months on a hardware wallet)',
-              '~9.7 GB',
+              `~${(FLAT_TREE_KEYGEN_PERMUTATIONS / 1e9).toFixed(0)}B perms`,
+              `~${(flatBytes / 1e9).toFixed(1)} GB`,
               '0 lower trees',
             ],
           ],
         ),
       ])
+    }
     case 'hypertreeIndex': {
       const idx = trace.fields?.idx ?? 0
       return joinBlocks([
         onPage(
-          `a live randomizer R search on real Keccak-256 for any message you type, comparing Standard (b = 10, grinding R from secret-derived R0 until the first 8 bits of idx are 00000000) with Automated (b = 18, accepting R0 on the first try), and splitting the 28-bit index into one key per layer. For the Spec.lean known answer, idx = ${formatNumberWithCommas(idx)} (${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits):`,
+          `a live randomizer R search on real Keccak-256 for any message you type. It compares Standard (b = 10), which grinds R from secret-derived R0 until the first 8 bits of idx are 00000000, against Automated (b = 18), which accepts R0 on the first try using a stand-in root, and splits the 28-bit index into one key per layer. For the Spec.lean known answer, idx = ${formatNumberWithCommas(idx)} (${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits):`,
         ),
         table(
           ['Layer', 'Tree', 'Leaf', 'Its key signs'],
@@ -207,7 +219,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     }
     case 'forsAnatomy':
       return onPage(
-        'an interactive diagram of one FORS instance: the 32-byte Keccak-256 message digest supplies 16 10-bit leaf indices (bytes 0–19) across 16 height-10 Merkle trees (each opening carries one 18-byte secret and 10 siblings, 198 bytes per tree or 3,168 bytes total) whose 16 roots hash into one 18-byte FORS public key.',
+        'an interactive diagram of one FORS instance using a demo Keccak-256 digest with bytes 20–23 held fixed on a single instance (idx 42). Bytes 0–19 vary 16 10-bit leaf indices across 16 height-10 Merkle trees. Each tree opening carries one 18-byte secret and 10 siblings, totaling 198 bytes per tree or 3,168 bytes across all 16, whose roots hash under FORS_ROOTS into that instance’s 18-byte FORS public key.',
       )
     case 'forsCover': {
       const { trees, leaves, height } = FORS_TOY
@@ -225,18 +237,23 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       ])
     }
     case 'lifetime':
-      return table(
-        [
-          'Signatures from one key',
-          'Standard bits (b = 10)',
-          'Automated bits (b = 18)',
-        ],
-        [16, 18, 20, 22, 24, 25, 26, 28].map((e) => [
-          pow2(e),
-          coverBits(2 ** e, 'standard').toFixed(1),
-          coverBits(2 ** e, 'automated').toFixed(1),
-        ]),
-      )
+      return joinBlocks([
+        onPage(
+          'Poisson cover-attack estimates across signature counts. The Lean 4 theorems prove 143 bits of single-user SUF-CMA up to 340,000 standard or 32,610,000 automated signatures.',
+        ),
+        table(
+          [
+            'Signatures from one key',
+            'Standard estimate (bits)',
+            'Automated estimate (bits)',
+          ],
+          [16, 18, 20, 22, 24, 25, 26, 28].map((e) => [
+            pow2(e),
+            coverBits(2 ** e, 'standard').toFixed(1),
+            coverBits(2 ** e, 'automated').toFixed(1),
+          ]),
+        ),
+      ])
     case 'signatureMap':
       return table(
         ['Part', 'Bytes', 'Offset', 'What it holds'],

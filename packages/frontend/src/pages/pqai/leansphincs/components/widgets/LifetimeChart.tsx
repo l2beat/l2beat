@@ -35,7 +35,7 @@ const PROFILE_META: Record<
     xTicks: [20, 22, 24, 26, 28, 30],
     limit: PROVED_LIMITS.automated,
     limitExp: Math.log2(PROVED_LIMITS.automated),
-    defaultExp: 25,
+    defaultExp: 24,
   },
 }
 
@@ -231,12 +231,13 @@ export function LifetimeChart() {
       <Verdict ok={count <= meta.limit && bits >= TARGET_BITS}>
         <span className="font-semibold">
           <InlineMarkdown>{pow2(clampedExp)}</InlineMarkdown> signatures,{' '}
-          {formatLarge(count)}: {bits.toFixed(1)} bits.
+          {formatLarge(count)}: {bits.toFixed(1)} bits (Poisson estimate).
         </span>{' '}
         A forger needs about{' '}
         <InlineMarkdown>{pow2(Math.round(bits))}</InlineMarkdown> tries.
-        {count > meta.limit &&
-          ` Past ${formatNumberWithCommas(meta.limit)} signatures no proof applies: this is an estimate for the cover attack.`}
+        {count <= meta.limit
+          ? ` Within the proved ${TARGET_BITS}-bit SUF-CMA limit of ${formatNumberWithCommas(meta.limit)} signatures.`
+          : ` Past ${formatNumberWithCommas(meta.limit)} signatures the Lean 4 proof no longer applies.`}
         {bits > 144 &&
           ' Above 144 bits, brute-forcing a single 18-byte hash costs less than the cover attack.'}
       </Verdict>

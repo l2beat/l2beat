@@ -98,7 +98,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
         />
         <polygon points="264,50 272,50 268,44" className="fill-primary" />
         <text x={280} y={58} className="fill-secondary font-mono text-[10px]">
-          Keccak-256(R₀ | R₁ | … | R₁₅)
+          th(P, FORS_ROOTS, R₀ | … | R₁₅)
         </text>
 
         {/* 4 shown Merkle trees (Trees 0, 1, 2, ..., 15) aligned directly over their 10-bit slices */}

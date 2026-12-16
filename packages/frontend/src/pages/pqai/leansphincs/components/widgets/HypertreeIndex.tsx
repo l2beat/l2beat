@@ -149,7 +149,7 @@ export function HypertreeIndex() {
   return (
     <WidgetFrame
       title="Live randomizer R search and 28-bit index split"
-      hint="Type any message to watch real Keccak-256 derive starting R0 from the signer’s secret key, grind R until the first 8 bits hit 00000000 (standard profile), and split the resulting 28-bit idx across all three layers."
+      hint="Type any message to watch real Keccak-256 derive starting R0 from the signer’s secret key, grind R until the first 8 bits hit 00000000 for the standard profile, and split the resulting 28-bit idx across all three layers. The automated demo uses a stand-in PK.root so the browser skips building 262,144 top leaves on load."
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">

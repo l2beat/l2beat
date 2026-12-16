@@ -10,7 +10,7 @@ import {
   permutations,
   TREE_OPENING_SIZE,
 } from '../../crypto/constants'
-import { digestLeaves } from '../../crypto/digest'
+import { digestIndex, digestLeaves } from '../../crypto/digest'
 import { keccak256 } from '../../crypto/keccak'
 import { ForsDigest } from './ForsDigest'
 import { ForsForest } from './ForsForest'
@@ -24,6 +24,9 @@ const MESSAGES = [
   'Bridge 2 ETH to Arbitrum',
 ]
 
+/** Fixed bytes 20–23 (tree 1, leaf 10 -> idx 42) so all demo messages land on the same FORS instance. */
+const DEMO_IDX_BYTES = new Uint8Array([0x00, 0x00, 0x01, 0x0a])
+
 const FORS_BYTES = FORS_TREES * TREE_OPENING_SIZE
 const FORS_ROOTS_PERMS = permutations(PREFIX_LEN + FORS_TREES * N)
 const FORS_VERIFY_PERMS = FORS_TREES * (1 + FORS_HEIGHT) + FORS_ROOTS_PERMS
@@ -33,14 +36,17 @@ export function ForsAnatomy() {
   const [messageIdx, setMessageIdx] = useState(0)
   const message = MESSAGES[messageIdx] ?? MESSAGES[0] ?? 'Send 1 ETH to Alice'
 
-  const { digest, leaves } = useMemo(() => {
-    const d = keccak256(
-      concatBytes(
-        new TextEncoder().encode('leanSPHINCS-fors-demo:'),
-        new TextEncoder().encode(message),
+  const { digest, leaves, idx } = useMemo(() => {
+    const d = new Uint8Array(
+      keccak256(
+        concatBytes(
+          new TextEncoder().encode('leanSPHINCS-fors-demo:'),
+          new TextEncoder().encode(message),
+        ),
       ),
     )
-    return { digest: d, leaves: digestLeaves(d) }
+    d.set(DEMO_IDX_BYTES, 20)
+    return { digest: d, leaves: digestLeaves(d), idx: digestIndex(d) }
   }, [message])
 
   const forsFirst5Hex = toHex(digest.subarray(0, 5))
@@ -51,7 +57,7 @@ export function ForsAnatomy() {
   return (
     <WidgetFrame
       title="How one FORS instance signs a 32-byte message digest"
-      hint="Click to hash a different message. Each tree reads its own 10-bit slice from bytes 0–19 of the 32-byte Keccak-256 digest to pick one leaf (0–1,023), and bytes 20–23 pick which FORS instance signs. Within an instance every tree climbs to a fixed root, so the 16 roots always hash into that instance’s 18-byte public key."
+      hint={`Uses a demo Keccak-256 digest with bytes 20–23 held fixed on one FORS instance (idx ${idx}) so only the 160 FORS leaf-selection bits in bytes 0–19 vary. Every message landing on this instance opens different leaves yet climbs to the same 16 tree roots and 18-byte FORS public key.`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Pill
@@ -67,8 +73,8 @@ export function ForsAnatomy() {
 
       <div className="flex flex-col gap-3 rounded-md bg-surface-primary p-3">
         <Field
-          label="32-byte Keccak-256 digest"
-          detail={`bytes 0–19 FORS leaves${DOT_SEPARATOR}bytes 20–23 which FORS (idx)${DOT_SEPARATOR}bytes 24–31 unused`}
+          label="32-byte Keccak-256 demo digest"
+          detail={`bytes 0–19 FORS leaves${DOT_SEPARATOR}bytes 20–23 fixed idx ${idx}${DOT_SEPARATOR}bytes 24–31 unused`}
         >
           <code className="break-all font-mono text-[0.8125rem] leading-5">
             <span className="rounded-sm bg-brand/15 px-0.5 font-semibold text-brand">
