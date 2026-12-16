@@ -928,14 +928,20 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     programUrl:
       'https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5/programs/aggregation',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8.md',
+    ),
   },
   '0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0': {
     ...OP_SUCCINCT_RANGE_BLOBS,
     programUrl:
       'https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5/programs/range/ethereum',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0.md',
+    ),
   },
   '0x007ed65c7e2e8c98e61b66811a86adc05a182e444cee082fda55242fe9b4a56e': {
     ...OP_SUCCINCT_AGG_BLOBS,

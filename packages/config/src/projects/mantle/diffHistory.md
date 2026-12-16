@@ -9,7 +9,7 @@ Generated with discovered.json: 0x124b7eba88d9b73bf7e5df5e3e16a4d17f38122e
 
 ## Description
 
-Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys not yet reproduced. A proposer was added and the initial one removed, so the template drops the hardcoded initial proposer and gives the proposer permission to `additionalProposers`.
+Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the initial one removed, so the template drops the hardcoded initial proposer and gives the proposer permission to `additionalProposers`.
 
 ## Watched changes
 
