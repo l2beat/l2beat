@@ -48,6 +48,32 @@ describe(githubOrgRepos.name, () => {
     ).toBeRejectedWith('GitHub owner has too many repositories')
   })
 
+  it('completes on exactly the limit and throws one past it', async () => {
+    const full = () => {
+      const fetch = mockFn()
+      for (let page = 0; page < 10; page++) {
+        fetch.resolvesToOnce(repos(100, page * 100))
+      }
+      return fetch
+    }
+
+    const exact = full().resolvesToOnce([])
+    const result = (await githubOrgRepos.fetch(
+      { owner: 'org' },
+      { http: mockObject<HttpClient>({ fetch: exact }) },
+    )) as Record<string, unknown>
+    expect(Object.keys(result).length).toEqual(1000)
+    expect(exact).toHaveBeenCalledTimes(11)
+
+    const over = full().resolvesToOnce(repos(1, 1000))
+    await expect(
+      githubOrgRepos.fetch(
+        { owner: 'org' },
+        { http: mockObject<HttpClient>({ fetch: over }) },
+      ),
+    ).toBeRejectedWith('GitHub owner has too many repositories')
+  })
+
   it('throws on a repository named __proto__', async () => {
     const fetch = mockFn().resolvesTo([{ ...repos(1)[0], name: '__proto__' }])
     await expect(

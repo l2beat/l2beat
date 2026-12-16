@@ -3,8 +3,10 @@ import type { WatchTemplate } from '../WatchTemplate'
 
 const NPM_TIMEOUT_MS = 30_000
 
-// npm's naming rules: lowercase, optionally scoped, URL-safe characters.
-const PACKAGE_NAME = /^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/
+// npm's naming rules: optionally scoped, URL-safe characters. Legacy packages
+// have uppercase letters, and the registry is case-sensitive.
+const PACKAGE_NAME =
+  /^(@[A-Za-z0-9-~][A-Za-z0-9-._~]*\/)?[A-Za-z0-9-~][A-Za-z0-9-._~]*$/
 
 const Params = v.strictObject({
   name: v

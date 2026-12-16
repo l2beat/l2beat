@@ -27,15 +27,17 @@ export const githubOrgRepos: WatchTemplate<typeof Params> = {
   async fetch(params, context) {
     const result: Record<string, json> = {}
     for (let page = 1; ; page++) {
-      if (page > MAX_PAGES) {
-        throw new Error('GitHub owner has too many repositories', {
-          cause: { owner: params.owner, max: PER_PAGE * MAX_PAGES },
-        })
-      }
       const url = `https://api.github.com/users/${encodeURIComponent(params.owner)}/repos?type=owner&sort=full_name&per_page=${PER_PAGE}&page=${page}`
       const repos = v
         .array(GithubRepo)
         .validate(await fetchGithubJson(context, url))
+      // One page past the limit is read: empty, it proves a full last page
+      // was the end.
+      if (page > MAX_PAGES && repos.length > 0) {
+        throw new Error('GitHub owner has too many repositories', {
+          cause: { owner: params.owner, max: PER_PAGE * MAX_PAGES },
+        })
+      }
       for (const repo of repos) {
         // Assigning it would set the object's prototype instead of a key.
         assert(repo.name !== '__proto__', 'Watched key named __proto__')

@@ -17,7 +17,10 @@ const Params = v
     // Named regular expressions over the body. Each keeps its first capture
     // group, or the whole match when it has none.
     extract: v
-      .record(v.string(), v.string().check(isRegex, 'Invalid regex'))
+      .record(
+        v.string().check(isOutputKey, 'Invalid extract name'),
+        v.string().check(isRegex, 'Invalid regex'),
+      )
       .optional(),
   })
   .check(
@@ -98,8 +101,17 @@ function isHttpsUrl(value: string): boolean {
   }
 }
 
+// Assigning __proto__ would set the object's prototype instead of a key.
+function isOutputKey(value: string): boolean {
+  return value !== '__proto__'
+}
+
+// An RFC 9110 token. Header names are kept lowercased.
 function isHeaderName(value: string): boolean {
-  return /^[A-Za-z0-9-]+$/.test(value)
+  return (
+    /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(value) &&
+    isOutputKey(value.toLowerCase())
+  )
 }
 
 function isRegex(value: string): boolean {

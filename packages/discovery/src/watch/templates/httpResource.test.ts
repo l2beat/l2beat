@@ -98,8 +98,19 @@ describe(httpResource.name, () => {
       { url: 'https://app.example.com' },
       { url: 'https://app.example.com', extract: { bad: '(' } },
       { url: 'https://app.example.com', headers: ['bad header'] },
+      { url: 'https://app.example.com', headers: ['__Proto__'] },
+      {
+        url: 'https://app.example.com',
+        extract: JSON.parse('{"__proto__":"a"}'),
+      },
     ]) {
       expect(httpResource.params.safeValidate(params).success).toEqual(false)
     }
+    expect(
+      httpResource.params.safeValidate({
+        url: 'https://app.example.com',
+        headers: ['x_build_id', 'x.version'],
+      }).success,
+    ).toEqual(true)
   })
 })

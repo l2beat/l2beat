@@ -22,8 +22,11 @@ describe(npmPackage.name, () => {
   })
 
   it('validates the package name', () => {
-    for (const name of ['Upper', '@scope/a/b', '../x', 'a?b']) {
+    for (const name of ['a b', '.hidden', '@scope/a/b', '../x', 'a?b']) {
       expect(npmPackage.params.safeValidate({ name }).success).toEqual(false)
+    }
+    for (const name of ['JSONStream', '@Scope/Pkg']) {
+      expect(npmPackage.params.safeValidate({ name }).success).toEqual(true)
     }
   })
 })
