@@ -7077,9 +7077,9 @@
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
   "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
-  "permissionsConfigHash": "0x0f20b45c88c92bbeb3334a67edffc162a7082ea35e427892ea1074b3fd97726b",
+  "permissionsConfigHash": "0x288421523648fb7b9b7c3754b8fd41412c1bfeebf6c9f36f63c1341fef12a455",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c"
+    "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -7200,8 +7200,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "description": "add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.",
+          "role": ".addPpRouteAC",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7231,8 +7242,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "description": "upgrade the implementation of wrapped tokens deployed by the bridge.",
+          "role": ".proxiedTokensManager",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7250,8 +7272,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "description": "manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7264,25 +7297,32 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)",
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
             }
           ]
         },
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         },
         {
           "permission": "upgrade",
@@ -7292,8 +7332,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7305,8 +7356,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7318,8 +7380,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -7331,8 +7404,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         }
@@ -7342,8 +7426,13 @@
           "permission": "act",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "delay": 259200,
+          "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         }
       ]
     },
@@ -7545,8 +7634,13 @@
           "permission": "act",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "delay": 259200,
+          "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         },
         {
           "permission": "interact",
@@ -7569,10 +7663,8 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         }
       ]
     },
@@ -7889,10 +7981,8 @@
         {
           "permission": "interact",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-          "delay": 43200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         },
         {
           "permission": "upgrade",
@@ -7902,8 +7992,7 @@
             { "address": "katana:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-              "delay": 43200,
-              "condition": "(no delay if in emergency state)"
+              "delay": 43200
             }
           ]
         },
@@ -7915,8 +8004,7 @@
             { "address": "katana:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-              "delay": 43200,
-              "condition": "(no delay if in emergency state)"
+              "delay": 43200
             }
           ]
         }
@@ -7926,8 +8014,7 @@
           "permission": "act",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
           "delay": 43200,
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "role": ".timelockAdminAC"
         }
       ]
     },
@@ -7991,10 +8078,8 @@
         {
           "permission": "interact",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-          "delay": 43200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         },
         {
           "permission": "upgrade",
@@ -8004,8 +8089,7 @@
             { "address": "katana:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-              "delay": 43200,
-              "condition": "(no delay if in emergency state)"
+              "delay": 43200
             }
           ]
         },
@@ -8153,8 +8237,7 @@
             { "address": "katana:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-              "delay": 43200,
-              "condition": "(no delay if in emergency state)"
+              "delay": 43200
             }
           ]
         }
@@ -8169,8 +8252,7 @@
           "permission": "act",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
           "delay": 43200,
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "role": ".timelockAdminAC"
         }
       ]
     }
