@@ -11,6 +11,7 @@ import type {
   ProjectGarden,
   ProjectPermissions,
   ProjectPrivacyAdversaries,
+  ProjectPrivacyApprovedList,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
   ProjectUpgradesAndGovernance,
@@ -40,6 +41,10 @@ import {
   getPrivacyAnonymitySetType,
   type PrivacyAnonymitySetType,
 } from './anonymity-set/getPrivacyAnonymitySetSeries'
+import {
+  getPrivacyAnonymitySetSummaries,
+  type PrivacyAnonymitySetSummary,
+} from './anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getPrivacyProject } from './getPrivacyProjects'
 import type {
   PrivacyAsset,
@@ -82,6 +87,9 @@ export interface PrivacyProjectDetails {
   referenceApp?: ProjectPrivacyReferenceApp
   reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
+  ellipticCurveBreakNote: string | undefined
+  /** Set when the project's approved list is followed, see `ProjectPrivacyApprovedList`. */
+  approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
   riskSummary?: PrivacyRiskGroup[]
@@ -104,6 +112,7 @@ export interface PrivacyProjectDetails {
       last7d: number
       last30d: number
     }
+    anonymitySet: PrivacyAnonymitySetSummary
     relayerStat?: PrivacyRelayerStat
   }
 }
@@ -125,12 +134,14 @@ export async function getPrivacyProjectDetails(
 
   const [
     { totals, daily30d, tokenValues, bucketTvls },
+    anonymitySets,
     relayerStat,
     trackedOn,
     scalingProjects,
     ossification,
   ] = await Promise.all([
     getPrivacyProjectFlowData(project, last30dCutoff, currentDay, now),
+    getPrivacyAnonymitySetSummaries([project], currentDay),
     getRelayerStat(project, UnixTime(now - 30 * UnixTime.DAY), now),
     getTrackedOn(project),
     getScalingProjects(project),
@@ -310,6 +321,9 @@ export async function getPrivacyProjectDetails(
     referenceApp: project.privacyInfo.referenceApp,
     reproducibility: project.privacyInfo.reproducibility,
     anonymitySetType: getPrivacyAnonymitySetType(project),
+    ellipticCurveBreakNote:
+      project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
+    approvedListExtractor: project.privacyInfo.approvedList?.extractor,
     hasTvl: project.tvsConfig !== undefined,
     detailedDescription:
       project.privacyInfo.detailedDescription ??
@@ -345,6 +359,7 @@ export async function getPrivacyProjectDetails(
         last7d: summaryValue7d,
         last30d: summaryValue30d,
       },
+      anonymitySet: anonymitySets.get(project.id) ?? { status: 'unavailable' },
       relayerStat,
     },
   }
@@ -443,10 +458,14 @@ async function getPrivacyProjectFlowData(
   }
 
   const db = getDb()
+  const tokenIds = (project.tvsConfig ?? []).map((token) => token.id)
   const [totals, daily30d, tokenValues] = await Promise.all([
     db.privacyFlowEvent.getBucketTotalsByProjectIds([projectId]),
     db.privacyFlowEvent.getBucketedByProjectIds([projectId], from, to, 'day'),
-    db.tvsTokenValue.getLastNonZeroValue(now, projectId),
+    db.tvsTokenValue.getAtOrBefore(
+      tokenIds.map((tokenId) => ({ projectId, tokenId, timestamp: now })),
+      { nonZeroOnly: true },
+    ),
   ])
   const escrowValues = await db.tvsEscrowValue
     .getByProjectAt(projectId, [

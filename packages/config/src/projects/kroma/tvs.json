@@ -67,7 +67,8 @@
         "decimals": 18,
         "sinceTimestamp": 1730246400,
         "address": "0x25500000d700bbE27104577CCcce8eAbCC96c8ad",
-        "chain": "kroma"
+        "chain": "kroma",
+        "untilTimestamp": 1752041971
       },
       "category": "other",
       "source": "native",
@@ -85,7 +86,8 @@
         "address": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
         "chain": "kroma",
         "decimals": 18,
-        "sinceTimestamp": 1719217453
+        "sinceTimestamp": 1719217453,
+        "untilTimestamp": 1752041971
       },
       "category": "other",
       "source": "external",
@@ -224,7 +226,8 @@
         "address": "0x3720b1Dc2c8dde3BD6cfCf0b593D0A2bBCAc856e",
         "chain": "kroma",
         "decimals": 18,
-        "sinceTimestamp": 1702444959
+        "sinceTimestamp": 1702444959,
+        "untilTimestamp": 1752041971
       },
       "category": "other",
       "source": "external",

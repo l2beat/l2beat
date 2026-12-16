@@ -2,6 +2,7 @@ import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { LIQUID_STAKING_DESCRIPTION } from '~/consts/summaryPageDescriptions'
 import { loadLiquidStakingEntries } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import { getLatestComplete } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import { getItemListStructuredData } from '~/ssr/head/structured-data/getItemListStructuredData'
 import type { RenderData } from '~/ssr/types'
@@ -14,7 +15,7 @@ export async function getLiquidStakingData(
   url: string,
   cache: InMemoryCache,
 ): Promise<RenderData> {
-  const { appLayoutProps, entries, defaultChartRange, queryState } =
+  const { appLayoutProps, entries, tvlLatest, defaultChartRange, queryState } =
     await cache.get(
       {
         key: ['defi', 'liquid-staking', 'data'],
@@ -50,6 +51,7 @@ export async function getLiquidStakingData(
       props: {
         ...appLayoutProps,
         entries,
+        tvlLatest,
         defaultChartRange,
         queryState,
       },
@@ -61,10 +63,15 @@ async function getCachedData() {
   const helpers = getSsrHelpers()
   const defaultChartRange = optionToRange('1y')
 
-  const [appLayoutProps, { entries }] = await Promise.all([
+  const [appLayoutProps, tvlChart, { entries }] = await Promise.all([
     getAppLayoutProps(),
     // The chart queries also fill the query cache, so the charts hydrate
     // without a request.
+    helpers.queryClient.fetchQuery(
+      helpers.trpc.defi.liquidStakingTvlChart.queryOptions({
+        range: defaultChartRange,
+      }),
+    ),
     loadLiquidStakingEntries(async () => {
       const [yieldChart, costOfExit] = await Promise.all([
         helpers.queryClient.fetchQuery(
@@ -85,6 +92,8 @@ async function getCachedData() {
   return {
     appLayoutProps,
     entries,
+    // Every range ends today, so the default one's latest day is the latest.
+    tvlLatest: getLatestComplete(tvlChart),
     defaultChartRange,
     queryState: helpers.dehydrate(),
   }

@@ -1,14 +1,14 @@
 import type { ProjectContract, ProjectPermissions } from '@l2beat/config'
 import { ProjectDiscovery } from '@l2beat/config/build/discovery/ProjectDiscovery'
-import type { ConfigReader } from '@l2beat/discovery'
-import type { ChainSpecificAddress } from '@l2beat/shared-pure'
-import { type ContractsMeta, getMeta } from './getMeta'
 import type {
   AddressFieldValue,
   ApiPreviewContract,
   ApiPreviewPermissions,
   ApiPreviewResponse,
-} from './types'
+} from '@l2beat/discoui/api-types'
+import type { ConfigReader } from '@l2beat/discovery'
+import type { ChainSpecificAddress } from '@l2beat/shared-pure'
+import { type ContractsMeta, getMeta } from './getMeta'
 
 export function getPreview(
   configReader: ConfigReader,

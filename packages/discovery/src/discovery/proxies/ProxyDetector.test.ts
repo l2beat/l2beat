@@ -124,4 +124,52 @@ describe(ProxyDetector.name, () => {
       addresses: [address, implementation],
     })
   })
+
+  it('starts the rare detectors with the common ones, which still win', async () => {
+    const started: string[] = []
+    const detector = new ProxyDetector(
+      [
+        async () => {
+          started.push('common')
+          await Promise.resolve()
+          return FIRST_DETAILS
+        },
+      ],
+      [
+        async () => {
+          started.push('rare')
+          return SECOND_DETAILS
+        },
+        async () => {
+          started.push('failing rare')
+          throw new Error('rare detector failed')
+        },
+      ],
+    )
+
+    const result = await detector.detectProxy(provider, address)
+
+    expect(started).toEqual(['common', 'rare', 'failing rare'])
+    expect(result).toEqual({
+      ...FIRST_DETAILS,
+      deployment: undefined,
+      addresses: [address, implementation],
+    })
+  })
+
+  it('fails when no common detector matches and a rare one fails', async () => {
+    const detector = new ProxyDetector(
+      [async () => undefined],
+      [
+        async () => SECOND_DETAILS,
+        async () => {
+          throw new Error('rare detector failed')
+        },
+      ],
+    )
+
+    await expect(detector.detectProxy(provider, address)).toBeRejectedWith(
+      'rare detector failed',
+    )
+  })
 })

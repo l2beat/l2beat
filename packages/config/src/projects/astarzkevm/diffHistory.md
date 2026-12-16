@@ -1,3 +1,108 @@
+Generated with discovered.json: 0x371ce941c41b0e1cf441e8c5b73f72b60b23d00a
+
+# Diff at Mon, 14 Dec 2026 17:52:41 GMT:
+
+- id: 94450cf9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1762264420
+- current timestamp: 1762264420
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264420 (main branch discovery), not current.
+
+```diff
+    contract Verifier (eth:0x0775e11309d75aA6b0967917fB0213C5673eDf81) [polygon-cdk/Verifier] {
+    +++ description: Verifies ZK proofs for state roots of this Layer 2 via the PolygonRollupManager.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x1963D7b78e75A5eDfF9e5376E7A07A935Fb3d50d) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Validium (eth:0x1E163594e13030244DCAf4cDfC2cd0ba3206DA80) [polygon-cdk/PolygonZkEVM] {
+    +++ description: The main system contract defining the Astar zkEVM Layer 2 logic. Entry point for sequencing batches.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb","eth:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x6c4876Ecb5de33f76700f44d547C593065806dAC) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PolygonDataCommittee (eth:0x9CCD205052c732Ac1Df2cf7bf8aACC0E371eE0B0) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AstarMultisig (eth:0xf98ee8c46baEa2B11e4f0450AD9D01861265F76E) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0x0dbadbb0a540ee233e80467bdcf4c0dc573676bb
+
+# Diff at Mon, 07 Dec 2026 08:28:04 GMT:
+
+- id: c9eb5ee4
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1762264420
+- current timestamp: 1762264420
+
+## Description
+
+Config: the data availability committee threshold is printed as required signatures out of members. The two numbers were reversed.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264420 (main branch discovery), not current.
+
+```diff
+    contract PolygonDataCommittee (eth:0x9CCD205052c732Ac1Df2cf7bf8aACC0E371eE0B0) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5).
+      description:
+-        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 5/3)."
++        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5)."
+    }
+```
+
 Generated with discovered.json: 0xe498538b322b078a411b4ca5abc45e64abc273b0
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

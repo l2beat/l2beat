@@ -7,11 +7,13 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -48,6 +50,7 @@ const RAGEQUIT_EVENT =
   '0x507455b25c1a4595720da5b6a8f6b76e4aa36db987a63b47266112d3cbf2e103'
 
 const POOL_VAULT = discovery.getContract('PoolVault')
+const ASP_REGISTRY = discovery.getContract('ASPRegistry')
 const SHARE_TOKENS = ['ppUSDC', 'ppUSDT', 'ppETH']
 
 const SINCE_TIMESTAMP = getSinceTimestamp(POOL_VAULT)
@@ -127,8 +130,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning:
-      'Privacy Pools v2 opened to the public on 2026-10-20 after a capped beta. We are still early, so the ratings rest on the design and ignore the small anonymity set.',
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Privacy Pools v2 opened to the public on 2026-10-20 after a capped beta. We are still early, so the ratings rest on the design and ignore the small anonymity set.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -144,7 +146,7 @@ export const privacyPoolsV2: BaseProject = {
     ),
     links: {
       websites: ['https://privacypools.com'],
-      documentation: ['https://privacy-pools-v2-docs.vercel.app'],
+      documentation: ['https://docs.privacypools.com'],
       repositories: [MONOREPO_REPOSITORY, REFERENCE_APP.source.repository],
     },
     badges: [],
@@ -248,20 +250,39 @@ export const privacyPoolsV2: BaseProject = {
       type: 'onchainEvents',
       sources: [relayerSource(POOL_VAULT, 'privacyPoolsV2Withdrawal')],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The upgrader role can replace the PoolVault that escrows deposits without delay, so a malicious upgrade takes the funds before anyone can leave. Ragequit works while the vault is paused, but the same role can stop it at once without an upgrade.',
+    approvedList: {
+      registry: ASP_REGISTRY.address,
+      sinceTimestamp: getSinceTimestamp(ASP_REGISTRY),
+      extractor: 'privacyPoolsV2AspRootUpdated',
+    },
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The release bundle loads by its hash and rebuilds from public source.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte. The ASP service is closed.",
+        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

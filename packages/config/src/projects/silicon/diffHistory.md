@@ -1,3 +1,32 @@
+Generated with discovered.json: 0x9a4754205682533b718af81ae8e777fd3bb8b3ec
+
+# Diff at Mon, 14 Dec 2026 17:53:18 GMT:
+
+- id: 1ee31c73
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1790850865
+- current timestamp: 1790850865
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850865 (main branch discovery), not current.
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x419dcD0f72ebAFd3524b65a97ac96699C7fBebdB) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the silicon-zk Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"]
+    }
+```
+
 Generated with discovered.json: 0xc7473b40198ab975182b97527ce0db918bf6a881
 
 # Diff at Thu, 01 Oct 2026 12:51:16 GMT:

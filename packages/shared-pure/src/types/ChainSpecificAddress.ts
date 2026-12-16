@@ -78,7 +78,14 @@ type ShortChainName = keyof typeof SHORT_TO_LONG_CHAIN_NAMES
 export type LongChainName =
   (typeof SHORT_TO_LONG_CHAIN_NAMES)[keyof typeof SHORT_TO_LONG_CHAIN_NAMES]
 
-const SHORT_CHAIN_NAMES = new Set(Object.keys(SHORT_TO_LONG_CHAIN_NAMES))
+const SHORT_CHAIN_NAME_KEYS = Object.keys(SHORT_TO_LONG_CHAIN_NAMES)
+const SHORT_CHAIN_NAMES = new Set(SHORT_CHAIN_NAME_KEYS)
+const MIN_CSA_LENGTH =
+  Math.min(...SHORT_CHAIN_NAME_KEYS.map((k) => k.length)) + 1 + 40
+const MAX_CSA_LENGTH =
+  Math.max(...SHORT_CHAIN_NAME_KEYS.map((k) => k.length)) + 1 + 42
+const VALIDATED_CSA_CACHE_LIMIT = 100_000
+const validatedCsaCache = new Map<string, ChainSpecificAddress>()
 
 export type ChainSpecificAddress = string & {
   _ChainSpecificAddressBrand: string
@@ -98,8 +105,23 @@ export function ChainSpecificAddress(value: string): ChainSpecificAddress {
 ChainSpecificAddress.tryParse = function tryParse(
   value: string,
 ): ChainSpecificAddress | undefined {
+  const len = value.length
+  if (len < MIN_CSA_LENGTH || len > MAX_CSA_LENGTH) {
+    return undefined
+  }
+
+  const cached = validatedCsaCache.get(value)
+  if (cached !== undefined) {
+    return cached
+  }
+
   const separatorIndex = value.indexOf(':')
   if (separatorIndex === -1) {
+    return undefined
+  }
+
+  const addressLength = len - separatorIndex - 1
+  if (addressLength !== 42 && addressLength !== 40) {
     return undefined
   }
 
@@ -109,12 +131,19 @@ ChainSpecificAddress.tryParse = function tryParse(
   }
 
   const address = value.slice(separatorIndex + 1)
-  const result = validateAddress(address)
-  if (!result.valid) {
+  const parsed = EthereumAddress.tryParse(address)
+  if (parsed === undefined) {
     return undefined
   }
 
-  return `${chain}:${result.address}` as unknown as ChainSpecificAddress
+  const result = (parsed === address
+    ? value
+    : `${chain}:${parsed}`) as unknown as ChainSpecificAddress
+  if (validatedCsaCache.size >= VALIDATED_CSA_CACHE_LIMIT) {
+    validatedCsaCache.clear()
+  }
+  validatedCsaCache.set(value, result)
+  return result
 }
 
 function parseFailure(value: string): TypeError {

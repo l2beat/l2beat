@@ -1,3 +1,134 @@
+Generated with discovered.json: 0x778176d29341a8e95a97ad321bc536c7d2d65966
+
+# Diff at Mon, 14 Dec 2026 23:36:43 GMT:
+
+- id: ce160201
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","description":"upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.","role":".governance"}]
+    }
+```
+
+Generated with discovered.json: 0x5cff60c395065cf8457a4f62deb966937b95515d
+
+# Diff at Mon, 14 Dec 2026 17:52:42 GMT:
+
+- id: d5645e3d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC","eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b"]
+    }
+```
+
+```diff
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Gateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960","eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0","eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"]
+    }
+```
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"]
+    }
+```
+
+```diff
+    contract AxelarGasServiceOperators (eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenDeployer (eth:0xb28478319B64f8D47e19A120209A211D902F8b8f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Multisig (eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0xe9c9d12f845b3af72f258e14383a764ec47a665b
+
+# Diff at Mon, 07 Dec 2026 10:10:13 GMT:
+
+- id: 36e2c3b1
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe228afcec719de4f294ef0e3ef1d5cab72c527fd
 
 # Diff at Fri, 13 Nov 2026 13:03:53 GMT:

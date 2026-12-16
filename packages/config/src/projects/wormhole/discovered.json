@@ -22,7 +22,9 @@
       "sinceTimestamp": 1663610147,
       "sinceBlock": 15569178,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "chainId": 1,
         "decimals": 8,
         "DOMAIN_SEPARATOR": "0x1c8e76e5f40d08a95d7af41535ef711c3020f4c03c197e1c5c46b8d4295e427e",
@@ -76,6 +78,11 @@
       "sinceBlock": 13217349,
       "values": {
         "$admin": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x34B73b30b634B2103a30B933B2BA1031B430b4b7",
+          "eth:0x746F55696E7431365F6f75744F66426f756e6473"
+        ],
         "$implementation": "eth:0x381752f5458282d317d12C30D2Bd4D6E1FD8841e",
         "$pastUpgrades": [
           [
@@ -253,6 +260,15 @@
       "sinceBlock": 12959638,
       "values": {
         "$admin": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x1593481cdA59DB985D1d5c99481a5b9D985B1a59",
+          "eth:0x1a5B9D985B1A590819dd585c991a585B881CD95D",
+          "eth:0x696e76616c6964205472616e7366657246656573",
+          "eth:0x746F55696E7431365F6f75744F66426f756e6473",
+          "eth:0x746F55696e7436345F6f75744f66426F756e6473",
+          "eth:0x746f55696e7433325f6F75744F66426f756E6473"
+        ],
         "$implementation": "eth:0x3c3d457f1522D3540AB3325Aa5f1864E34cBA9D0",
         "$members": [
           "eth:0x5893B5A76c3f739645648885bDCcC06cd70a3Cd3",
@@ -292,6 +308,7 @@
             ["eth:0x3c3d457f1522D3540AB3325Aa5f1864E34cBA9D0"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 13,
         "$upgradeCount": 3,
         "chainId": 2,
@@ -411,6 +428,7 @@
       "values": {
         "$admin": "eth:0x0000000000000000000000000000000000000000",
         "$beacon": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x0fD04a68d3c3A692d6Fa30384D1A87Ef93554eE6",
         "$pastUpgrades": [
           [
@@ -464,6 +482,7 @@
             ["eth:0x381752f5458282d317d12C30D2Bd4D6E1FD8841e"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 10,
         "chainId": 1,
         "decimals": 9,

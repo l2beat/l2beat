@@ -115,7 +115,7 @@ export const fuelv1: ScalingProject = {
       },
     },
     {
-      rollupNodeLink: 'https://github.com/cartesi/rollups/tree/v1.0.2/offchain',
+      rollupNodeLink: 'https://github.com/FuelLabs/fuel-js',
       additionalConsiderations: {
         short:
           'Fuel v1 provides the infrastructure to support token transfers and HTLC swaps. Arbitrary contracts are not supported.',

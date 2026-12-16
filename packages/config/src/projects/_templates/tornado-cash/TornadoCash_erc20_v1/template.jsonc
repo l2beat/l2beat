@@ -3,6 +3,10 @@
   "displayName": "TornadoCash_erc20",
   "critical": true,
   "category": "core",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable Tornado Cash pool escrowing user ERC20 deposits."
+  },
   "ignoreMethods": ["filledSubtrees", "roots", "zeros"],
   "fields": {
     "denomination": {
@@ -15,6 +19,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["verifier"],
           "description": "replace the withdrawal verifier."
         },
         { "type": "interact", "description": "transfer the operator role." }

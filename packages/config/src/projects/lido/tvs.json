@@ -13,7 +13,7 @@
         "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
         "chain": "ethereum",
         "decimals": 18,
-        "sinceTimestamp": 1608242396
+        "sinceTimestamp": 1608595200
       },
       "category": "ether",
       "source": "canonical",

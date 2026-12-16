@@ -148,7 +148,7 @@
       "isAssociated": false
     },
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "mode-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -173,6 +173,14 @@
             "escrowAddress": "0x735aDBbE72226BD52e818E7181953f42E3b0FF21",
             "decimals": 18,
             "sinceTimestamp": 1700167631
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x5e8eC123a07bfdFbfc1183Bc9721cAb4AFb9e939",
+            "decimals": 18,
+            "sinceTimestamp": 1796143247
           }
         ]
       },

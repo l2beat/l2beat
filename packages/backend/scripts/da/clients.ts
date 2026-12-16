@@ -5,7 +5,7 @@ import {
   type DaBlobProvider,
   EthereumDaProvider,
   type HttpClient,
-  RpcClientCompat,
+  RpcClient,
 } from '@l2beat/shared'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import type { DataAvailabilityTrackingConfig } from '../../src/config/Config'
@@ -48,7 +48,7 @@ export async function createPreviewClients(
     })
     assert(ethereum, 'Ethereum project not found')
     const rpcApi = ethereum.chainConfig.apis.find((a) => a.type === 'rpc')
-    const rpcClient = RpcClientCompat.create({
+    const rpcClient = RpcClient.create({
       url: env.string('ETHEREUM_RPC_URL', rpcApi?.url),
       chain: 'ethereum',
       callsPerMinute: env.integer(

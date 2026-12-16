@@ -30,6 +30,8 @@ import { Minters } from './Minters'
 import { ModelPermissions } from './ModelPermissions'
 import { OPConfigs } from './OPConfigs'
 import { Ossification } from './Ossification'
+import { PostQuantum } from './PostQuantum'
+import { Precompiles } from './Precompiles'
 import { DetectProxy } from './Proxy'
 import { RefreshDiscovery } from './RefreshDiscovery'
 import { RegenerateShapeHashes } from './RegenerateShapeHashes'
@@ -39,6 +41,7 @@ import { StarknetAccessControl } from './StarknetAccessControl'
 import { StarknetProgramHashes } from './StarknetProgramHashes'
 import { TVL } from './TVL'
 import { UI } from './UI'
+import { Watch } from './Watch'
 import { Why } from './Why'
 import { Xref } from './Xref'
 import { ZkGovProposal } from './ZkGovProposal'
@@ -78,6 +81,8 @@ export function getSubcommands() {
     Minters,
     ModelPermissions,
     Ossification,
+    PostQuantum,
+    Precompiles,
     OPConfigs,
     RefreshDiscovery,
     RegenerateShapeHashes,
@@ -87,6 +92,7 @@ export function getSubcommands() {
     StarknetProgramHashes,
     TVL,
     UI,
+    Watch,
     Why,
     Xref,
     ZkGovProposal,

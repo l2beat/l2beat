@@ -11,10 +11,13 @@ const discovery = new ProjectDiscovery('polygonzkevm')
 const bridge = discovery.getContract('AgglayerBridge')
 
 const chainId = 1101
+// Last L2 block 33391890: the sequencer stopped after Polygon's announced sunset
+const archivedAt = UnixTime(1783094144) // 2026-07-03T15:55:44Z
 
 export const polygonzkevm: ScalingProject = agglayer({
   capability: 'universal',
   addedAt: UnixTime(1679651674), // 2023-03-24T09:54:34Z
+  archivedAt,
   display: {
     name: 'Polygon zkEVM',
     slug: 'polygonzkevm',
@@ -123,6 +126,7 @@ export const polygonzkevm: ScalingProject = agglayer({
     explorerUrl: 'https://zkevm.polygonscan.com',
     coingeckoPlatform: 'polygon-zkevm',
     sinceTimestamp: UnixTime(1679679015),
+    untilTimestamp: archivedAt,
     multicallContracts: [
       {
         address: EthereumAddress('0xcA11bde05977b3631167028862bE2a173976CA11'),
@@ -142,6 +146,14 @@ export const polygonzkevm: ScalingProject = agglayer({
     ],
   },
   milestones: [
+    {
+      title: 'Polygon zkEVM sunsets',
+      url: 'https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856',
+      date: '2026-07-03T00:00:00Z',
+      description:
+        'The sequencer stops; wallet funds move to Ethereum, DeFi funds do not.',
+      type: 'general',
+    },
     {
       title: 'Migration to Pessimistic Proofs',
       url: 'https://etherscan.io/tx/0xd8eb9f7bf7594d047e0c8b254b3893eb05daf692b1688adaacd21af144efe2a5#eventlog',

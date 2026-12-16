@@ -214,6 +214,133 @@ describeDatabase(AggregatedL2CostRepository.name, (db) => {
     },
   )
 
+  describe(
+    AggregatedL2CostRepository.prototype.getSummedPerProjectInTimeRange.name,
+    () => {
+      it('sums cost columns and reports [firstTimestamp, lastTimestamp] per project in [from, to)', async () => {
+        await repository.upsertMany([
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW - 3 * UnixTime.HOUR,
+            overheadGas: 100,
+          }),
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW - 2 * UnixTime.HOUR,
+            overheadGas: 10,
+            blobsGas: 5,
+            blobsGasEth: 0.5,
+            blobsGasUsd: 50,
+          }),
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW - 1 * UnixTime.HOUR,
+            overheadGas: 20,
+            blobsGas: null,
+            blobsGasEth: null,
+            blobsGasUsd: null,
+          }),
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW,
+            overheadGas: 200,
+          }),
+          record({
+            projectId: ProjectId('b'),
+            timestamp: NOW - 1 * UnixTime.HOUR,
+            overheadGas: 30,
+            blobsGas: null,
+            blobsGasEth: null,
+            blobsGasUsd: null,
+          }),
+          record({
+            projectId: ProjectId('c'),
+            timestamp: NOW - 1 * UnixTime.HOUR,
+            overheadGas: 40,
+          }),
+        ])
+
+        const result = await repository.getSummedPerProjectInTimeRange(
+          [ProjectId('a'), ProjectId('b')],
+          [NOW - 2 * UnixTime.HOUR, NOW],
+        )
+
+        expect(result).toEqualUnsorted([
+          {
+            projectId: ProjectId('a'),
+            firstTimestamp: NOW - 2 * UnixTime.HOUR,
+            lastTimestamp: NOW - 1 * UnixTime.HOUR,
+            blobsGas: 5,
+            blobsGasEth: 0.5,
+            blobsGasUsd: 50,
+            calldataGas: 2,
+            calldataGasEth: 2,
+            calldataGasUsd: 2,
+            computeGas: 2,
+            computeGasEth: 2,
+            computeGasUsd: 2,
+            overheadGas: 30,
+            overheadGasEth: 2,
+            overheadGasUsd: 2,
+          },
+          {
+            projectId: ProjectId('b'),
+            firstTimestamp: NOW - 1 * UnixTime.HOUR,
+            lastTimestamp: NOW - 1 * UnixTime.HOUR,
+            blobsGas: null,
+            blobsGasEth: null,
+            blobsGasUsd: null,
+            calldataGas: 1,
+            calldataGasEth: 1,
+            calldataGasUsd: 1,
+            computeGas: 1,
+            computeGasEth: 1,
+            computeGasUsd: 1,
+            overheadGas: 30,
+            overheadGasEth: 1,
+            overheadGasUsd: 1,
+          },
+        ])
+      })
+
+      it('includes all history before to when from is null', async () => {
+        await repository.upsertMany([
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW - 10 * UnixTime.DAY,
+            overheadGas: 7,
+          }),
+          record({
+            projectId: ProjectId('a'),
+            timestamp: NOW - 1 * UnixTime.HOUR,
+            overheadGas: 3,
+          }),
+        ])
+
+        const result = await repository.getSummedPerProjectInTimeRange(
+          [ProjectId('a')],
+          [null, NOW],
+        )
+
+        expect(result).toHaveLength(1)
+        expect(result[0]?.firstTimestamp).toEqual(NOW - 10 * UnixTime.DAY)
+        expect(result[0]?.lastTimestamp).toEqual(NOW - 1 * UnixTime.HOUR)
+        expect(result[0]?.overheadGas).toEqual(10)
+      })
+
+      it('returns nothing for an empty project list', async () => {
+        await repository.upsertMany([record()])
+
+        const result = await repository.getSummedPerProjectInTimeRange(
+          [],
+          [null, NOW + UnixTime.DAY],
+        )
+
+        expect(result).toEqual([])
+      })
+    },
+  )
+
   describe(AggregatedL2CostRepository.prototype.checkIfExists.name, () => {
     it('is true when the project has any record', async () => {
       await repository.upsertMany([record({ projectId: ProjectId('a') })])

@@ -2,7 +2,7 @@ import { getDiscoveryPaths, readJsonc } from '@l2beat/discovery'
 import {
   ChainSpecificAddress,
   type EthereumAddress,
-  formatJson,
+  toPrettyJson,
   unique,
   withoutUndefinedKeys,
 } from '@l2beat/shared-pure'
@@ -40,7 +40,7 @@ export function initDiscovery(
     maxAddresses,
   )
 
-  const content = formatJson(config)
+  const content = toPrettyJson(config)
   writeFileSync(configPath, content)
 }
 

@@ -3,6 +3,13 @@
   "displayName": "OneStepProofEntry",
   "critical": true,
   "description": "One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "prover0": "fixed",
+    "proverMem": "fixed",
+    "proverMath": "fixed",
+    "proverHostIo": "fixed"
+  },
   "fields": {
     "proverMem": {
       "severity": "HIGH"

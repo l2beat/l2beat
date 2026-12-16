@@ -114,6 +114,7 @@ export class TokenValueRepository extends BaseRepository {
    */
   async getAtOrBefore(
     targets: { projectId: string; tokenId: string; timestamp: UnixTime }[],
+    options?: { nonZeroOnly?: boolean },
   ): Promise<TokenValueRecord[]> {
     if (targets.length === 0) {
       return []
@@ -127,16 +128,23 @@ export class TokenValueRepository extends BaseRepository {
         )`.as<'t'>(sql`t("projectId", "tokenId", "timestamp")`),
       )
       .innerJoinLateral(
-        (eb) =>
-          eb
+        (eb) => {
+          let subquery = eb
             .selectFrom('TokenValue')
             .selectAll('TokenValue')
             .whereRef('TokenValue.projectId', '=', 't.projectId')
             .whereRef('TokenValue.tokenId', '=', 't.tokenId')
             .whereRef('TokenValue.timestamp', '<=', 't.timestamp')
+
+          if (options?.nonZeroOnly) {
+            subquery = subquery.where('TokenValue.value', '>', 0)
+          }
+
+          return subquery
             .orderBy('TokenValue.timestamp', 'desc')
             .limit(1)
-            .as('v'),
+            .as('v')
+        },
         (join) => join.onTrue(),
       )
       .selectAll('v')
@@ -372,6 +380,8 @@ export class TokenValueRepository extends BaseRepository {
     toInclusive: UnixTime | null,
     opts: {
       forSummary: boolean
+      /** Limit sums to these chart points plus the last eligible timestamp. */
+      timestamps?: UnixTime[]
       excludeAssociatedTokens: boolean
       excludeRwaRestrictedTokens: boolean
     },
@@ -384,24 +394,7 @@ export class TokenValueRepository extends BaseRepository {
     let query = this.db
       .selectFrom('TokenValue')
       .innerJoin('TokenMetadata', 'TokenValue.tokenId', 'TokenMetadata.tokenId')
-      .select((eb) => [
-        'TokenValue.timestamp',
-        eb.cast(eb.fn.sum(valueField), 'double precision').as('value'),
-        // Source breakdown
-        sumBySource(eb, valueField, 'canonical'),
-        sumBySource(eb, valueField, 'custom-canonical', 'customCanonical'),
-        sumBySource(eb, valueField, 'external'),
-        sumBySource(eb, valueField, 'native'),
-        // Category breakdown
-        sumByCategory(eb, valueField, 'ether'),
-        sumByCategory(eb, valueField, 'stablecoin'),
-        sumByCategory(eb, valueField, 'btc'),
-        sumByCategory(eb, valueField, 'rwaRestricted'),
-        sumByCategory(eb, valueField, 'rwaPublic'),
-        sumByCategory(eb, valueField, 'other'),
-      ])
       .where('TokenValue.projectId', 'in', projectIds)
-      .groupBy('TokenValue.timestamp')
 
     if (fromInclusive) {
       query = query.where('timestamp', '>=', UnixTime.toDate(fromInclusive))
@@ -419,7 +412,45 @@ export class TokenValueRepository extends BaseRepository {
       query = query.where('TokenMetadata.category', '!=', 'rwaRestricted')
     }
 
-    const rows = await query.execute()
+    // A chart also shows the latest available point, even when syncing
+    // stopped between boundaries. Find it with the same token filters.
+    if (opts.timestamps) {
+      const latest = query
+        .select('TokenValue.timestamp')
+        .orderBy('TokenValue.timestamp', 'desc')
+        .limit(1)
+      const dates = opts.timestamps.map(UnixTime.toDate)
+      query = query.where((eb) =>
+        eb.or([
+          eb(
+            'TokenValue.timestamp',
+            '=',
+            sql<Date>`any(${dates}::timestamp[])`,
+          ),
+          eb('TokenValue.timestamp', '=', latest),
+        ]),
+      )
+    }
+
+    const rows = await query
+      .select((eb) => [
+        'TokenValue.timestamp',
+        sumAsDouble(eb, valueField).as('value'),
+        // Source breakdown
+        sumBySource(eb, valueField, 'canonical'),
+        sumBySource(eb, valueField, 'custom-canonical', 'customCanonical'),
+        sumBySource(eb, valueField, 'external'),
+        sumBySource(eb, valueField, 'native'),
+        // Category breakdown
+        sumByCategory(eb, valueField, 'ether'),
+        sumByCategory(eb, valueField, 'stablecoin'),
+        sumByCategory(eb, valueField, 'btc'),
+        sumByCategory(eb, valueField, 'rwaRestricted'),
+        sumByCategory(eb, valueField, 'rwaPublic'),
+        sumByCategory(eb, valueField, 'other'),
+      ])
+      .groupBy('TokenValue.timestamp')
+      .execute()
 
     return rows.map((row) => ({
       timestamp: UnixTime.fromDate(row.timestamp),
@@ -463,7 +494,7 @@ export class TokenValueRepository extends BaseRepository {
       .select((eb) => [
         'TokenValue.projectId',
         'TokenValue.timestamp',
-        eb.cast(eb.fn.sum(valueField), 'double precision').as('value'),
+        sumAsDouble(eb, valueField).as('value'),
         // Source breakdown
         sumBySource(eb, valueField, 'canonical'),
         sumBySource(eb, valueField, 'custom-canonical', 'customCanonical'),
@@ -564,7 +595,7 @@ export class TokenValueRepository extends BaseRepository {
       .select((eb) => [
         'TokenValue.projectId',
         'TokenValue.timestamp',
-        eb.cast(eb.fn.sum(valueField), 'double precision').as('value'),
+        sumAsDouble(eb, valueField).as('value'),
         // Source breakdown
         sumBySource(eb, valueField, 'canonical'),
         sumBySource(eb, valueField, 'custom-canonical', 'customCanonical'),
@@ -815,7 +846,7 @@ export class TokenValueRepository extends BaseRepository {
       .select((eb) => [
         'TokenValue.projectId',
         'TokenValue.timestamp',
-        eb.cast(eb.fn.sum('valueForProject'), 'double precision').as('value'),
+        sumAsDouble(eb, 'valueForProject').as('value'),
       ])
       .where('TokenValue.projectId', 'in', projectIds)
       .where('TokenValue.timestamp', '<=', UnixTime.toDate(to))
@@ -900,7 +931,7 @@ function selectBreakdownSums(
   return [
     'TokenValue.projectId' as const,
     'TokenValue.timestamp' as const,
-    eb.cast(eb.fn.sum(valueField), 'double precision').as('value'),
+    sumAsDouble(eb, valueField).as('value'),
     sumBySource(eb, valueField, 'canonical'),
     sumBySource(eb, valueField, 'custom-canonical', 'customCanonical'),
     sumBySource(eb, valueField, 'external'),
@@ -947,20 +978,25 @@ function toSummedByProjectRow(row: {
   }
 }
 
+/**
+ * The value columns are `real`, and Postgres sums `real` in `real`: a running
+ * total near $67bn moves in steps of $4,096 and ends up off by $100k. So
+ * each row is widened before it is added.
+ */
+function sumAsDouble(
+  eb: ExpressionBuilder<DB, 'TokenValue' | 'TokenMetadata'>,
+  valueField: 'valueForProject' | 'valueForSummary',
+) {
+  return eb.fn.sum<number>(eb.cast(eb.ref(valueField), 'double precision'))
+}
+
 function sumByCategory(
   eb: ExpressionBuilder<DB, 'TokenValue' | 'TokenMetadata'>,
   valueField: 'valueForProject' | 'valueForSummary',
   category: TokenCategory,
 ) {
-  return eb.fn
-    .sum(
-      eb
-        .case()
-        .when('TokenMetadata.category', '=', category)
-        .then(eb.ref(valueField))
-        .else(eb.cast(eb.val(0), 'double precision'))
-        .end(),
-    )
+  return sumAsDouble(eb, valueField)
+    .filterWhere('TokenMetadata.category', '=', category)
     .as(category)
 }
 
@@ -970,14 +1006,7 @@ function sumBySource(
   source: TokenSource,
   alias?: string,
 ) {
-  return eb.fn
-    .sum(
-      eb
-        .case()
-        .when('TokenMetadata.source', '=', source)
-        .then(eb.ref(valueField))
-        .else(eb.cast(eb.val(0), 'double precision'))
-        .end(),
-    )
+  return sumAsDouble(eb, valueField)
+    .filterWhere('TokenMetadata.source', '=', source)
     .as(alias ?? source)
 }

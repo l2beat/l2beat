@@ -12,7 +12,16 @@ import {
   trimTrailingDots,
 } from './utils'
 
+type IssuedPermission = ReceivedPermission & { to: ChainSpecificAddress }
+
 export class PermissionsFromDiscovery implements PermissionRegistry {
+  private ultimatelyIssuedByFrom:
+    | Map<ChainSpecificAddress, IssuedPermission[]>
+    | undefined
+  private issuedByFrom:
+    | Map<ChainSpecificAddress, IssuedPermission[]>
+    | undefined
+
   constructor(private readonly projectDiscovery: ProjectDiscovery) {}
 
   getPermissionedContracts(): ChainSpecificAddress[] {
@@ -173,35 +182,58 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
   }
 
   getUltimatelyIssuedPermissions(fromAddress: ChainSpecificAddress) {
-    return this.projectDiscovery
-      .getEntries()
-      .flatMap((c) =>
-        (c.receivedPermissions ?? []).map((p) => ({
-          to: c.address,
-          ...p,
-        })),
-      )
-      .filter((receivedPermission) => receivedPermission.from === fromAddress)
+    if (this.ultimatelyIssuedByFrom === undefined) {
+      const index = new Map<ChainSpecificAddress, IssuedPermission[]>()
+      for (const c of this.projectDiscovery.getEntries()) {
+        const received = c.receivedPermissions
+        if (received === undefined) continue
+        for (const p of received) {
+          let list = index.get(p.from)
+          if (list === undefined) {
+            list = []
+            index.set(p.from, list)
+          }
+          list.push({ to: c.address, ...p })
+        }
+      }
+      this.ultimatelyIssuedByFrom = index
+    }
+    return this.ultimatelyIssuedByFrom.get(fromAddress) ?? []
   }
 
   getIssuedPermissions(fromAddress: ChainSpecificAddress) {
-    return this.projectDiscovery
-      .getEntries()
-      .flatMap((c) => {
-        const allPermissions = [
-          ...(c.receivedPermissions ?? []),
-          ...(c.directlyReceivedPermissions ?? []),
-        ]
-        return allPermissions.map((p) => ({
-          to: c.address,
-          ...p,
-        }))
-      })
-      .filter(
-        (receivedPermission) =>
-          receivedPermission.from === fromAddress &&
-          this.projectDiscovery.isReachable(receivedPermission.from),
-      )
+    if (!this.projectDiscovery.isReachable(fromAddress)) {
+      return []
+    }
+    if (this.issuedByFrom === undefined) {
+      const index = new Map<ChainSpecificAddress, IssuedPermission[]>()
+      for (const c of this.projectDiscovery.getEntries()) {
+        const received = c.receivedPermissions
+        if (received !== undefined) {
+          for (const p of received) {
+            let list = index.get(p.from)
+            if (list === undefined) {
+              list = []
+              index.set(p.from, list)
+            }
+            list.push({ to: c.address, ...p })
+          }
+        }
+        const direct = c.directlyReceivedPermissions
+        if (direct !== undefined) {
+          for (const p of direct) {
+            let list = index.get(p.from)
+            if (list === undefined) {
+              list = []
+              index.set(p.from, list)
+            }
+            list.push({ to: c.address, ...p })
+          }
+        }
+      }
+      this.issuedByFrom = index
+    }
+    return this.issuedByFrom.get(fromAddress) ?? []
   }
 
   getUpgradableBy(contract: EntryParameters): ProjectUpgradeableActor[] {

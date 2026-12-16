@@ -7,6 +7,7 @@ import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import type { RenderFunction } from '../ssr/types'
 import type { Manifest } from '../utils/Manifest'
 import { createAboutUsRouter } from './about/AboutUsRouter'
+import { createApiMigrationRouter } from './api-migration/ApiMigrationRouter'
 import { createBlobsRouter } from './blobs/BlobsRouter'
 import { createBrandKitRouter } from './brand-kit/BrandKitRouter'
 import { createChainProjectRouter } from './chain/ChainProjectRouter'
@@ -17,6 +18,7 @@ import { createDonateRouter } from './donate/DonateRouter'
 import { createEthereumProjectRouter } from './ethereum/EthereumProjectRouter'
 import { createFaqRouter } from './faq/FaqRouter'
 import { createGardenRouter } from './garden/GardenRouter'
+import { createGasFeesRouter } from './gas-fees/GasFeesRouter'
 import { createGlossaryRouter } from './glossary/GlossaryRouter'
 import { createGovernanceRouter } from './governance/GovernanceRouter'
 import { createHomeRouter } from './home/HomeRouter'
@@ -28,6 +30,7 @@ import { createNativeRollupsRouter } from './native-rollups/NativeRollupsRouter'
 import { createNewNameRouter } from './new-name/NewNameRouter'
 import { NotFoundHandler } from './not-found/NotFoundHandler'
 import { createOssificationRouter } from './ossification/OssificationRouter'
+import { createPqaiRouter } from './pqai/PqaiRouter'
 import { createPrivacyRouter } from './privacy/PrivacyRouter'
 import { createPublicationsRouter } from './publications/PublicationsRouter'
 import { createStagesRouter } from './stages/StagesRouter'
@@ -65,9 +68,11 @@ export function createServerPageRouter(
     // After Ethereum's router: it owns /projects/ethereum.
     createChainProjectRouter,
     createBlobsRouter,
+    createGasFeesRouter,
     createZkCatalogRouter,
     createGovernanceRouter,
     createNativeRollupsRouter,
+    createPqaiRouter,
     createFaqRouter,
     createGardenRouter,
     createAboutUsRouter,
@@ -82,6 +87,7 @@ export function createServerPageRouter(
     createDefiRouter,
     createOssificationRouter,
     createTermsOfServiceRouter,
+    createApiMigrationRouter,
     createStagesRouter,
     createPublicationsRouter,
     createDevRouter,

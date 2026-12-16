@@ -21,11 +21,17 @@ import { tinted } from '~/components/core/chart/tint'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { formatRange } from '~/utils/dates'
 import type { ChartResolution } from '~/utils/range/range'
+import {
+  BLOB_FEE_META,
+  type BlobFeeLine,
+  formatBlobFee,
+  useBlobFeeLine,
+  withBlobFeeLegend,
+} from './blobFeeLine'
 import { getDaDataParams } from './getDaDataParams'
 
 export type ProjectChartDataWithConfiguredThroughput = [
   number,
-  number | null,
   number | null,
   number | null,
 ]
@@ -43,12 +49,14 @@ interface Props {
   hideProjectLogo?: boolean
   /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
   disableLegendOnboarding?: boolean
+  blobFee?: BlobFeeLine
 }
 
-const hiddenDataKeys = ['projectMax'] as const
-
-type SeriesKey = 'project' | 'projectTarget' | 'projectMax'
-type ChartRow = { timestamp: number } & Record<SeriesKey, number | null>
+type SeriesKey = 'project' | 'projectTarget' | 'blobFee'
+type ChartRow = { timestamp: number; blobFeeMax: number | null } & Record<
+  SeriesKey,
+  number | null
+>
 
 export function ProjectDaAbsoluteThroughputChart({
   dataWithConfiguredThroughputs,
@@ -60,16 +68,23 @@ export function ProjectDaAbsoluteThroughputChart({
   resolution,
   hideProjectLogo,
   disableLegendOnboarding,
+  blobFee,
 }: Props) {
+  const withBlobFee = blobFee !== undefined
   const projectChartMeta = useMemo(
     () => getProjectChartMeta(project.id),
     [project.id],
   )
-
-  const { dataKeys, toggleDataKey } = useChartDataKeys(
-    projectChartMeta,
-    hiddenDataKeys,
+  const chartMeta = useMemo(
+    () => ({
+      ...projectChartMeta,
+      ...(withBlobFee && { blobFee: BLOB_FEE_META }),
+    }),
+    [projectChartMeta, withBlobFee],
   )
+
+  const { dataKeys, toggleDataKey } = useChartDataKeys(projectChartMeta)
+  const fee = useBlobFeeLine(blobFee?.data)
   const max = useMemo(() => {
     return dataWithConfiguredThroughputs
       ? Math.max(
@@ -83,16 +98,18 @@ export function ProjectDaAbsoluteThroughputChart({
 
   const chartData = useMemo(() => {
     return dataWithConfiguredThroughputs?.map(
-      ([timestamp, value, target, max]) => {
+      ([timestamp, value, target]): ChartRow => {
+        const bucketFee = fee.byTimestamp.get(timestamp)
         return {
           timestamp,
           project: value !== null ? value / denominator : null,
           projectTarget: target !== null ? target / denominator : null,
-          projectMax: max !== null ? max / denominator : null,
+          blobFee: bucketFee?.avg ?? null,
+          blobFeeMax: bucketFee?.max ?? null,
         }
       },
     )
-  }, [dataWithConfiguredThroughputs, denominator])
+  }, [dataWithConfiguredThroughputs, denominator, fee.byTimestamp])
 
   const series: ChartSeries<SeriesKey, ChartRow>[] = [
     {
@@ -106,25 +123,27 @@ export function ProjectDaAbsoluteThroughputChart({
         projectChartMeta.projectTarget?.indicatorType.strokeDasharray,
       curve: 'stepAfter',
     },
-    {
-      key: 'projectMax',
-      stroke: projectChartMeta.projectMax?.color,
-      strokeDasharray:
-        projectChartMeta.projectMax?.indicatorType.strokeDasharray,
-      curve: 'stepAfter',
-    },
+    // a series without a legend item is always drawn, and would open an empty right axis
+    ...(withBlobFee
+      ? [
+          {
+            key: 'blobFee' as const,
+            stroke: BLOB_FEE_META.color,
+            axis: 'right' as const,
+          },
+        ]
+      : []),
   ]
 
   return (
     <ChartContainer
       isPlaceholderData={isPlaceholderData}
-      meta={projectChartMeta}
+      meta={chartMeta}
       data={chartData}
       project={hideProjectLogo ? undefined : project}
       isLoading={isLoading}
       interactiveLegend={{
-        dataKeys,
-        onItemClick: toggleDataKey,
+        ...withBlobFeeLegend(blobFee, dataKeys, toggleDataKey),
         disableOnboarding: disableLegendOnboarding,
       }}
       milestones={milestones}
@@ -136,6 +155,7 @@ export function ProjectDaAbsoluteThroughputChart({
         ariaLabel="Data throughput"
         syncedUntil={syncedUntil}
         yAxis={{ unit: ` ${unit}`, tickCount: 4 }}
+        rightAxis={fee.axis}
         renderTooltip={(row, keys) => (
           <ProjectDaThroughputCustomTooltip
             row={row}
@@ -178,13 +198,7 @@ function ProjectDaThroughputCustomTooltip({
               wrapLabel={false}
             >
               <span className="font-medium text-label-value-15 text-primary tabular-nums">
-                {entry.value !== null
-                  ? formatBytes(entry.value * denominator)
-                  : entry.name === 'project'
-                    ? 'No data'
-                    : entry.name === 'projectMax'
-                      ? 'No cap'
-                      : formatBytes(0)}
+                {formatEntry(entry.name, entry.value, row, denominator)}
               </span>
             </ChartTooltipRow>
           )
@@ -192,6 +206,22 @@ function ProjectDaThroughputCustomTooltip({
       </div>
     </ChartTooltipWrapper>
   )
+}
+
+function formatEntry(
+  key: SeriesKey,
+  value: number | null,
+  row: ChartRow,
+  denominator: number,
+) {
+  switch (key) {
+    case 'project':
+      return value === null ? 'No data' : formatBytes(value * denominator)
+    case 'projectTarget':
+      return formatBytes((value ?? 0) * denominator)
+    case 'blobFee':
+      return formatBlobFee(value, row.blobFeeMax)
+  }
 }
 
 export function getProjectChartMeta(projectId: ProjectId) {
@@ -207,11 +237,6 @@ export function getProjectChartMeta(projectId: ProjectId) {
           label: 'Target capacity',
           color: 'var(--chart-ethereum-secondary)',
           indicatorType: { shape: 'line', strokeDasharray: '9 3' },
-        },
-        projectMax: {
-          label: 'Max capacity',
-          color: 'var(--chart-ethereum)',
-          indicatorType: { shape: 'line', strokeDasharray: '3 3' },
         },
       } satisfies ChartMeta
     default:

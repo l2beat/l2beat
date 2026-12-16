@@ -7,7 +7,11 @@ import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import type { CropsAttestationsMeta } from '~/server/features/garden/getAttestationsMeta'
 import { ps } from '~/server/projects'
-import { CROPS_API_URL, type CropsApiEndpointKey } from './content'
+import {
+  CROPS_API_BASE_PATH,
+  CROPS_API_URL,
+  type CropsApiEndpointKey,
+} from './content'
 import {
   type ElisionKind,
   type ExampleObject,
@@ -83,7 +87,7 @@ export function buildIntegrateExamples(
   const address = ChainSpecificAddress.address(contract.address).toLowerCase()
   return {
     address: toExample(
-      `v1/address/${ETHEREUM_CHAIN_ID}/${address}.json`,
+      `address/${ETHEREUM_CHAIN_ID}/${address}.json`,
       {
         ...stamp,
         chainId: ETHEREUM_CHAIN_ID,
@@ -108,11 +112,11 @@ export function buildIntegrateExamples(
       ['attestations', 'commit'],
     ),
     project: toExample(
-      `v1/project/${sample.slug}.json`,
+      `project/${sample.slug}.json`,
       { ...stamp, ...project },
       ['attestations', 'commit'],
     ),
-    crops: toExample('v1/crops.json', { ...stamp, projects: [project] }, [
+    crops: toExample('projects.json', { ...stamp, projects: [project] }, [
       'projects',
       'commit',
     ]),
@@ -205,7 +209,7 @@ function toExample(
   elide: string[],
 ): IntegrateExample {
   return {
-    request: `${CROPS_API_URL}/${path}`,
+    request: `${CROPS_API_URL}${CROPS_API_BASE_PATH}/${path}`,
     response: abbreviateObject(body, new Set(elide)),
   }
 }

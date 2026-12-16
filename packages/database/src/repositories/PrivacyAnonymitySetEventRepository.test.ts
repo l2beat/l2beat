@@ -45,6 +45,7 @@ describeDatabase(PrivacyAnonymitySetEventRepository.name, (db) => {
         timestamp: START,
         sender: 'alice',
         maximumAmount: 10n,
+        depositCount: 2,
       },
       {
         projectId: 'project-a',
@@ -52,6 +53,7 @@ describeDatabase(PrivacyAnonymitySetEventRepository.name, (db) => {
         timestamp: START,
         sender: 'bob',
         maximumAmount: 9n,
+        depositCount: 1,
       },
     ])
   })

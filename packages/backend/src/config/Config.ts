@@ -7,12 +7,15 @@ import type {
   ConfigReader,
   DiscoveryChainConfig,
   DiscoveryPaths,
+  WatchReader,
 } from '@l2beat/discovery'
 import type { TrackedTxConfigEntry } from '@l2beat/shared'
 import type { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import type { createRemoteJWKSet } from 'jose'
 import type { DefiTvlConfig } from '../modules/defi-tvl/types'
+import type { GasFeesConfig } from '../modules/gas-fees/types'
 import type { LiquidStakingConfig } from '../modules/liquid-staking/types'
+import type { PostQuantumConfig } from '../modules/post-quantum/types'
 import type { PrivacyConfig } from '../modules/privacy/types'
 import type {
   AmountConfig,
@@ -40,9 +43,12 @@ export interface Config {
   readonly tvs: TvsConfig | false
   readonly defiTvl: DefiTvlConfig | false
   readonly liquidStaking: LiquidStakingConfig | false
+  readonly gasFees: GasFeesConfig | false
+  readonly postQuantum: PostQuantumConfig | false
   readonly trackedTxsConfig: TrackedTxsConfig | false
   readonly activity: ActivityConfig | false
   readonly updateMonitor: UpdateMonitorConfig | false
+  readonly watchMonitor: WatchMonitorConfig | false
   readonly implementationChangeReporterEnabled: boolean
   readonly flatSourceModuleEnabled: boolean
   readonly lzOAppsEnabled: boolean
@@ -61,7 +67,6 @@ export interface Config {
   readonly anomalies: AnomaliesConfig | false
   readonly interop: InteropFeatureConfig | false
   readonly privacy: PrivacyConfig | false
-  readonly newClientsEnabled: boolean
   /**
    * The share of its rate an RPC or Fuel client gives up when the provider
    * refuses calls for it, logging the rate it settles at. Unset, the rate
@@ -173,6 +178,21 @@ export interface UpdateMonitorConfig {
   readonly disabledChains: string[]
   readonly disabledProjects: string[]
   readonly updateMessagesRetentionPeriodDays: number
+  readonly workerPool: {
+    readonly workerCount: number
+    readonly timeoutPerTaskMs: number
+    readonly timeoutPerRunMs: number
+  }
+}
+
+export interface WatchMonitorConfig {
+  readonly paths: DiscoveryPaths
+  readonly watchReader: WatchReader
+  readonly runOnStart?: boolean
+  readonly disabledWatches: string[]
+  readonly githubToken?: string
+  readonly discordWebhookUrl?: string
+  readonly readToken?: string
   readonly workerPool: {
     readonly workerCount: number
     readonly timeoutPerTaskMs: number
@@ -314,6 +334,8 @@ export type BlockLayerDaTrackingConfig = {
   url: string
   callsPerMinute: number
   batchSize: number
+  /** Blocks whose fees are fetched at once, a thousand per call */
+  blobFeeBatchSize: number
   startingBlock: number
 }
 

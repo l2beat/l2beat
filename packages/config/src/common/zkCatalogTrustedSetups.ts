@@ -310,11 +310,45 @@ export const TRUSTED_SETUPS = {
         count: 176,
         unit: 'contributions',
         description:
-          'From 120 keys, 171 named "anonymous" and 5 operator test entries. One contribution is tied to a public account.',
+          'From 120 keys, 171 named "anonymous" and 5 operator test entries.',
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, and one is tied to a public account, so the number of independent participants is unknown. Proving system could be broken if either phase 1 or 2 is compromised.',
+      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
+  },
+  Hinkal: {
+    id: 'Hinkal',
+    name: 'Hinkal',
+    risk: 'red',
+    contributionCount: 1,
+    phases: {
+      phase1: { count: 54, unit: 'contributions' },
+      phase2: {
+        count: 1,
+        unit: 'contributions',
+        description: 'The only participant is not named.',
+      },
+    },
+    shortDescription:
+      'Circuit-specific trusted setup for the 15 Groth16 Hinkal circuits over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Each proving key holds a single phase 2 contribution, made without a public ceremony, so whoever made it could forge proofs.',
+    longDescription: readMarkdown('common/trustedSetups/Hinkal.md'),
+  },
+  LighterFilecoinKZG: {
+    id: 'LighterFilecoinKZG',
+    name: 'Lighter KZG setup over BLS12-381',
+    risk: 'red',
+    participantCount: 20,
+    phases: {
+      phase1: {
+        count: 20,
+        unit: 'participants',
+        description:
+          "19 participants of Filecoin's phase 1 powers of tau, followed by one contribution by Lighter.",
+      },
+    },
+    shortDescription:
+      "Universal KZG setup for Lighter's Plonk wrapper over BLS12-381. It extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter in December 2026, without a public call to participate. The setup is secure if at least one of these 20 participants discarded their secret.",
+    longDescription: readMarkdown('common/trustedSetups/LighterFilecoinKZG.md'),
   },
 } as const satisfies Record<string, TrustedSetup>

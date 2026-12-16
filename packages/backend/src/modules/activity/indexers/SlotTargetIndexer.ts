@@ -2,10 +2,11 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { SlotActivityConfig } from '@l2beat/config'
 import type { SlotTimestampProvider } from '@l2beat/shared'
 import { assert } from '@l2beat/shared-pure'
-import { Indexer, RootIndexer } from '@l2beat/uif'
 import type { ActivityConfigProject } from '../../../config/Config'
 import type { Clock } from '../../../tools/Clock'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
+import { RootIndexer } from '../../../tools/uif/indexers/RootIndexer'
 
 export class SlotTargetIndexer extends RootIndexer {
   constructor(

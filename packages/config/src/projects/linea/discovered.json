@@ -20,6 +20,8 @@
       "sinceBlock": 17834649,
       "values": {
         "$admin": "eth:0xF5058616517C068C7b8c7EbC69FF636Ade9066d6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xF0e003F0dE2d583Ae28FA8cBF66aa096CdAce3ff",
         "$pastUpgrades": [
           [
@@ -252,7 +254,10 @@
       "sinceTimestamp": 1793620871,
       "sinceBlock": 26326962,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -277,7 +282,10 @@
       "sinceTimestamp": 1791279407,
       "sinceBlock": 26132483,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -309,6 +317,9 @@
       "sinceTimestamp": 1733219987,
       "sinceBlock": 21321239,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F"
+        ],
         "$immutable": true,
         "target": "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F"
       },
@@ -332,7 +343,9 @@
       "sinceBlock": 17834645,
       "values": {
         "_decimals": 0,
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "bridge": "eth:0x0000000000000000000000000000000000000000",
         "decimals": 0,
         "DOMAIN_SEPARATOR": "0x3c2cd540b452637fdaef67438674b505a06d5b5a7d0d30cd3c8b7eb57d2f980f",
@@ -367,6 +380,7 @@
       "sinceTimestamp": 1691086259,
       "sinceBlock": 17836169,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3"
       },
@@ -395,6 +409,14 @@
       "sinceTimestamp": 1770742547,
       "sinceBlock": 24427705,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x02Ca7772FF14a9F6c1a08aF385aA96bb1b34175A",
+          "eth:0x1d201BE093d847f6446530Efb0E8Fb426d176709",
+          "eth:0x2309C45d44105928b483f608dD6140Fb65f3EBde",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
+          "eth:0xeb63cABDd78537b9b72A2AFB573F7caa91bd8D94"
+        ],
         "$immutable": true,
         "CONNECT_DEPOSIT": "1000000000000000000",
         "L1_MESSAGE_SERVICE": "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
@@ -427,6 +449,11 @@
       "sinceBlock": 17836170,
       "values": {
         "$admin": "eth:0x41fAD3Df1B07B647D120D055259E474fE8046eb5",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x0aC32323bFf4532Dd52f3d984Afe497bf03A3867",
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"
+        ],
         "$implementation": "eth:0x66CFD1562d6Aa4629e9e4142662c1A403528Df00",
         "$pastUpgrades": [
           [
@@ -476,6 +503,7 @@
       "sinceTimestamp": 1781777411,
       "sinceBlock": 25343761,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -543,6 +571,7 @@
       "type": "Contract",
       "template": "gnosisSafeModules/ZodiacDelay",
       "sourceHashes": [
+        "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190",
         "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190"
       ],
       "proxyType": "gnosis safe zodiac module",
@@ -552,7 +581,9 @@
       "sinceTimestamp": 1753454807,
       "sinceBlock": 22996844,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
+        "$implementation": "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6",
         "avatar": "eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051",
         "getGuard": "eth:0x0000000000000000000000000000000000000000",
         "guard": "eth:0x0000000000000000000000000000000000000000",
@@ -584,7 +615,8 @@
         "ZodiacModule_modules": { "severity": "HIGH" }
       },
       "implementationNames": {
-        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay"
+        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay",
+        "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": "Delay"
       }
     },
     {
@@ -607,6 +639,7 @@
       "sinceTimestamp": 1689149759,
       "sinceBlock": 17676233,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -620,6 +653,8 @@
           "eth:0x0F4df4939a6B126a088A40B4Bbf9F30337ACBFE4",
           "eth:0xB4dAebe4D01f467701F95f0196fc29033c54dBcb"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 5,
         "domainSeparator": "0xf720f1fd8bfacb497aa1c16a19a7f17ba6e7bfba9ae23c73812ce40727956e08",
         "getChainId": 1,
@@ -658,6 +693,7 @@
       "sinceTimestamp": 1691067839,
       "sinceBlock": 17834646,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "implementation": "eth:0x36f274C1C197F277EA3C57859729398FCc8a3763",
         "owner": "eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3"
@@ -705,6 +741,7 @@
       "sinceTimestamp": 1748512535,
       "sinceBlock": 22587649,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -714,6 +751,8 @@
           "eth:0xb275d362C8c1A226eb538FC2349ed9FA00C83AF8",
           "eth:0x0645A95411C3431BB2fc58Fa61BC837FFA2e12F2"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0xc00e33af56f8ccba4ad8898e0858c3b0d9b46e751023faec112ed32395a3dc89",
         "getChainId": 1,
@@ -769,6 +808,8 @@
       "sinceBlock": 17677070,
       "values": {
         "$admin": "eth:0xF5058616517C068C7b8c7EbC69FF636Ade9066d6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x052b73d934E9412045Bf731574463Fd026D74645",
         "$pastUpgrades": [
           [
@@ -837,6 +878,7 @@
             ["eth:0x052b73d934E9412045Bf731574463Fd026D74645"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 13,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1151,6 +1193,7 @@
       "sinceTimestamp": 1774950431,
       "sinceBlock": 24776789,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -1159,6 +1202,8 @@
           "eth:0xd7dE9aDf57C6817C90FF91D49fF1Ab7c2549a1eA",
           "eth:0xb6Ff69ac218C0a399e22660214273DB1A2cE140b"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x37ef58000726573eb5e22c593ebb5f82260effee5eb64dd8d5944c216ac3c920",
         "getChainId": 1,
@@ -1187,6 +1232,7 @@
       "sinceTimestamp": 1689150959,
       "sinceBlock": 17676332,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1264,6 +1310,10 @@
       "sinceBlock": 24427702,
       "values": {
         "$admin": "eth:0xF5058616517C068C7b8c7EbC69FF636Ade9066d6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F"
+        ],
         "$implementation": "eth:0x751236A1aFC11B7F1A7630fe87b0Bd96AC5203C4",
         "$pastUpgrades": [
           [
@@ -1505,6 +1555,7 @@
       "sinceTimestamp": 1689158711,
       "sinceBlock": 17676969,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xd6B95c960779c72B8C6752119849318E5d550574"
       },
@@ -1582,6 +1633,7 @@
       "sinceBlock": 116555,
       "values": {
         "$admin": "linea:0x1E1f6F22f97b4a7522D8B62e983953639239774E",
+        "$adminProvenance": "slot",
         "$implementation": "linea:0x4a496167F187A97379e763f693A499cE1182848b",
         "$pastUpgrades": [
           [
@@ -1821,6 +1873,7 @@
       "sinceBlock": 4,
       "values": {
         "$admin": "linea:0x1E1f6F22f97b4a7522D8B62e983953639239774E",
+        "$adminProvenance": "slot",
         "$implementation": "linea:0x9976fD7edDb78156a002DE74c9158E884702273d",
         "$pastUpgrades": [
           [
@@ -2064,6 +2117,7 @@
       "sinceBlock": 118064,
       "values": {
         "$admin": "linea:0xcB04d0AD0D3ceA5aEc1B480957Ddb20CA47EA30c",
+        "$adminProvenance": "slot",
         "$implementation": "linea:0x1998108fA7993EA67a8B1a99d392a3288C5a5521",
         "$pastUpgrades": [
           [
@@ -2130,6 +2184,7 @@
           "linea:0xb275d362C8c1A226eb538FC2349ed9FA00C83AF8",
           "linea:0x0645A95411C3431BB2fc58Fa61BC837FFA2e12F2"
         ],
+        "$safeGuard": "linea:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x56bb3e65360c7315ea96c2e694207d3a09c843d8d7778ff9c8cdc51f5079436a",
         "getChainId": 59144,
@@ -2367,6 +2422,7 @@
           "linea:0xC263178AC471C4411abAf5c22cD4D8D67033bc82",
           "linea:0x0F4df4939a6B126a088A40B4Bbf9F30337ACBFE4"
         ],
+        "$safeGuard": "linea:0x0000000000000000000000000000000000000000",
         "$threshold": 5,
         "domainSeparator": "0xe0f063329e41ab79d7613d3a597cf99f6ba127b9f3675d255beac070b585ca3f",
         "getChainId": 59144,
@@ -3012,6 +3068,48 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": [
+      "constructor(address _owner, address _avatar, address _target, uint256 _cooldown, uint256 _expiration)",
+      "event AvatarSet(address indexed previousAvatar, address indexed newAvatar)",
+      "event ChangedGuard(address guard)",
+      "event DelaySetup(address indexed initiator, address indexed owner, address indexed avatar, address target)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event TargetSet(address indexed previousTarget, address indexed newTarget)",
+      "event TransactionAdded(uint256 indexed queueNonce, bytes32 indexed txHash, address to, uint256 value, bytes data, uint8 operation)",
+      "function avatar() view returns (address)",
+      "function disableModule(address prevModule, address module)",
+      "function enableModule(address module)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function executeNextTx(address to, uint256 value, bytes data, uint8 operation)",
+      "function getGuard() view returns (address _guard)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation) pure returns (bytes32)",
+      "function getTxCreatedAt(uint256 _nonce) view returns (uint256)",
+      "function getTxHash(uint256 _nonce) view returns (bytes32)",
+      "function guard() view returns (address)",
+      "function isModuleEnabled(address _module) view returns (bool)",
+      "function owner() view returns (address)",
+      "function queueNonce() view returns (uint256)",
+      "function renounceOwnership()",
+      "function setAvatar(address _avatar)",
+      "function setGuard(address _guard)",
+      "function setTarget(address _target)",
+      "function setTxCooldown(uint256 cooldown)",
+      "function setTxExpiration(uint256 expiration)",
+      "function setTxNonce(uint256 _nonce)",
+      "function setUp(bytes initParams)",
+      "function skipExpired()",
+      "function target() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function txCooldown() view returns (uint256)",
+      "function txCreatedAt(uint256) view returns (uint256)",
+      "function txExpiration() view returns (uint256)",
+      "function txHash(uint256) view returns (bytes32)",
+      "function txNonce() view returns (uint256)"
     ],
     "eth:0xD6481cC92eD746EbC679788654723Ce49D45EbeA": [
       "constructor(address _singleton)"

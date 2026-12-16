@@ -258,7 +258,7 @@ describe(mergeTemplate.name, () => {
   })
 
   it('spreads an object written on one line before adding to it, changing only whitespace', () => {
-    // What `ensureTemplateExists` really writes, through `formatJson`.
+    // What `ensureTemplateExists` really writes, through `toPrettyJson`.
     const v1 = '{ "$schema": "../../schema.json" }\n'
     expect(
       merged({

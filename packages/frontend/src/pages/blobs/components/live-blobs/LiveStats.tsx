@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { NextBlock } from '~/components/chain-clock/NextBlock'
 import { Skeleton } from '~/components/core/Skeleton'
 import { LiveIndicator } from '~/components/LiveIndicator'
+import { RollingNumber } from '~/components/RollingNumber'
 import { useThemeTokens } from '~/hooks/useThemeTokens'
 import { ChevronIcon } from '~/icons/Chevron'
 import type { LiveBlobs } from '~/server/features/data-availability/live-blobs/LiveBlobsFeed'
@@ -17,9 +19,8 @@ import {
 } from './blocks/format'
 import { LIVE_POSTERS_ID } from './LivePosters'
 import { anyLanding, useLandedTotal } from './landings'
-import { type Arrival, Pop, RollingNumber } from './liveMotion'
+import { type Arrival, Pop } from './liveMotion'
 import { type BlockLimits, type PosterTotals, UNKNOWN_ID } from './model'
-import { NextBlock } from './NextBlock'
 import type { LiveStatus } from './useLiveBlobs'
 
 const STATUS_TEXT: Record<LiveStatus, string> = {

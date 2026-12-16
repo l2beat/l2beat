@@ -24,6 +24,12 @@ export const mainPages: MainPage[] = [
       'How long each project’s critical contracts have gone unchanged, and the value they secured meanwhile.',
   },
   {
+    path: 'pqai',
+    title: 'PQAI',
+    description:
+      'What relies on cryptography a quantum computer could break, and the value it secures.',
+  },
+  {
     path: 'layer2s/summary',
     title: 'Layer 2s',
     description:
@@ -93,6 +99,13 @@ export const mainPages: MainPage[] = [
   { path: 'layer2s/upcoming', label: 'Layer 2s', title: 'Upcoming' },
   { path: 'layer2s/archived', label: 'Layer 2s', title: 'Archived' },
   { path: 'privacy/archived', label: 'Privacy', title: 'Archived' },
+  {
+    path: 'privacy/bn254-flows',
+    label: 'Privacy',
+    title: 'BN254 flows',
+    description:
+      'Value held by privacy protocols that verify BN254 proofs, and what has moved in and out since the advisory.',
+  },
   {
     path: 'interop/summary',
     title: 'Interoperability',
@@ -174,6 +187,12 @@ export const mainPages: MainPage[] = [
     title: 'Blobs',
     description:
       'See how much data projects post to Ethereum blobs, against the blob target, and the value they secure.',
+  },
+  {
+    path: 'gas-fees',
+    title: 'Gas fees',
+    description:
+      'What it costs to get a transaction included on Ethereum and its Layer 2s, and what a tip buys on Ethereum.',
   },
   { path: RENAME_ANNOUNCEMENT_PATH.slice(1), title: 'L2BEAT is now ETHBEAT' },
   // The CROPS guide's pages (the-crops-guide, submit-your-protocol,

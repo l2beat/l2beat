@@ -1,7 +1,7 @@
+import type { ApiAddressType } from '@l2beat/discoui/api-types'
 import type { EntryParameters } from '@l2beat/discovery'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { getContractType } from './getContractType'
-import type { ApiAddressType } from './types'
 
 export type ContractsMeta = Record<
   string,

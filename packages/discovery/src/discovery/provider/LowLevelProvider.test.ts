@@ -3,14 +3,14 @@ import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import type { providers } from 'ethers'
-import type { IEtherscanClient } from '../../utils/IEtherscanClient'
+import type { CombiningEtherscanClient } from '../../utils/CombiningEtherscanClient'
 import { LowLevelProvider } from './LowLevelProvider'
 
 const SERVER_ERROR = 'SERVER_ERROR'
 const TIMEOUT = 'TIMEOUT'
 
 describe(LowLevelProvider.name, () => {
-  const ETHERSCAN_PROVIDER = mockObject<IEtherscanClient>()
+  const ETHERSCAN_PROVIDER = mockObject<CombiningEtherscanClient>()
   const COINGECKO_CLIENT = mockObject<CoingeckoClient>()
 
   let time: InstalledClock

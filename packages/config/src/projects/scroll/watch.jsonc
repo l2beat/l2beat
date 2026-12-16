@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/scroll-tech/scroll-audits/tree/main
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "scroll-tech/scroll-audits",
+        "branch": "main",
+        "path": "",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

@@ -1,16 +1,29 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import {
+  computeLiquidStakingCostOfExitChart,
+  computeLiquidStakingYieldChart,
+  getLiquidStakingChartDays,
+  getLiquidStakingCostOfExitChartReads,
+  getLiquidStakingYieldChartReads,
+  type LiquidStakingCostOfExitPoint,
+  type LiquidStakingYieldPoint,
+  type UnixTime,
+} from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
+import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getDb } from '~/server/database'
 import { ChartRange } from '~/utils/range/range'
-import { generateTimestamps } from '../../utils/generateTimestamps'
 import {
-  computeCostOfExitChart,
-  computeYieldChart,
-  getLastChartDay,
-  YIELD_WINDOW_DAYS,
-} from './computeLiquidStakingCharts'
-import { getLiquidStakingProjects } from './getLiquidStakingProjects'
+  getLiquidStakingProjects,
+  getSyncedProjectIds,
+} from './getLiquidStakingProjects'
+import { getTvlInEthAt, type TvlInEthProject } from './getTvlInEthAt'
+import {
+  computeTvlChart,
+  type TvlBreakdown,
+  toBreakdown,
+  trimLeadingIncomplete,
+} from './liquidStakingTvlBreakdown'
 
 export const LiquidStakingChartsParams = v.object({
   range: ChartRange,
@@ -22,38 +35,10 @@ export type LiquidStakingChartsParams = v.infer<
   typeof LiquidStakingChartsParams
 >
 
-/**
- * The indexers start at 2024-01-01, so this is the first day with a full
- * window behind it.
- */
-const FIRST_DAY =
-  UnixTime.fromDate(new Date('2024-01-01T00:00:00Z')) +
-  YIELD_WINDOW_DAYS * UnixTime.DAY
-
 /** Both charts, for the latest values a page shows next to them. */
 export interface LiquidStakingCharts {
   yield: LiquidStakingYieldPoint[]
   costOfExit: LiquidStakingCostOfExitPoint[]
-}
-
-export interface LiquidStakingChartPoint {
-  timestamp: number
-  /** By project id, null on days without data. */
-  projects: Record<string, number | null>
-}
-
-export interface LiquidStakingCostOfExitPoint extends LiquidStakingChartPoint {
-  /** Projects whose value counts requests still queued, at an estimated wait. */
-  estimated: string[]
-}
-
-export interface LiquidStakingYieldPoint extends LiquidStakingChartPoint {
-  /** Annualised return of all Ethereum validators, before protocol fees. */
-  network: number | null
-  /** ETH staked network-wide. */
-  ethStaked: number | null
-  /** The same, at that day's ETH price. */
-  ethStakedUsd: number | null
 }
 
 export async function getLiquidStakingCharts(
@@ -70,9 +55,9 @@ export async function getLiquidStakingCharts(
 export async function getLiquidStakingYieldChart(
   params: LiquidStakingChartsParams,
 ): Promise<LiquidStakingYieldPoint[]> {
-  const projectIds = await getProjectIds(params)
+  const projectIds = (await getProjects(params)).map((project) => project.id)
   if (env.MOCK) {
-    const days = getDays(params, 'started').days
+    const days = getLiquidStakingYieldChartReads(params.range).days
     const yields = projectIds.map(() => randomWalk(days.length, 0.03, 0.4))
     const network = randomWalk(days.length, 0.032, 0.2)
     const ethStaked = randomWalk(days.length, 34_000_000, 0.05)
@@ -85,18 +70,20 @@ export async function getLiquidStakingYieldChart(
       ethStakedUsd: (ethStaked[i] ?? 0) * (ethPrice[i] ?? 0),
     }))
   }
-  const { days, from, to, lookback } = getDays(params, 'started')
+  const { days, from, to, readFrom, readTo } = getLiquidStakingYieldChartReads(
+    params.range,
+  )
   const db = getDb()
   const [snapshots, network, ethPrices] = await Promise.all([
     db.liquidStakingSnapshot.getDayStartsByProjectsInRange(
       projectIds,
-      lookback,
-      to,
+      readFrom,
+      readTo,
     ),
-    db.ethereumStakingDaily.getInRange(lookback, to),
+    db.ethereumStakingDaily.getInRange(readFrom, readTo),
     db.tvsPrice.getPricesInRangeByPriceId('ethereum', from, to),
   ])
-  return computeYieldChart({
+  return computeLiquidStakingYieldChart({
     days,
     projectIds,
     snapshots,
@@ -105,54 +92,114 @@ export async function getLiquidStakingYieldChart(
   })
 }
 
+/**
+ * Each day split into the protocols' TVL in ETH at their own rates, the rest
+ * of the stake and the rest of the supply, each as the day started.
+ */
+export async function getLiquidStakingTvlChart(
+  params: LiquidStakingChartsParams,
+): Promise<TvlBreakdown[]> {
+  const projects = await getProjects(params)
+  const projectIds = projects.map((project) => project.id)
+  // A day's stake is indexed once the day ends.
+  const { days, from, to } = getLiquidStakingChartDays(params.range, 'ended')
+  if (env.MOCK) {
+    const tvl = projects.map((_, i) =>
+      randomWalk(days.length, 9_000_000 / 2 ** i, 0.15),
+    )
+    const ethStaked = randomWalk(days.length, 34_000_000, 0.05)
+    const ethPrice = randomWalk(days.length, 3_000, 0.3)
+    return days.map((timestamp, i) =>
+      toBreakdown({
+        timestamp,
+        projects: byProject(projectIds, tvl, i),
+        staked: ethStaked[i] ?? null,
+        supply: 120_000_000 + i * 1_000,
+        ethPrice: ethPrice[i] ?? null,
+      }),
+    )
+  }
+  const db = getDb()
+  const [network, ethSupplies, ethPrices, tvlByProject] = await Promise.all([
+    db.ethereumStakingDaily.getInRange(from, to),
+    db.ethereumSupplyDaily.getInRange(from, to),
+    db.tvsPrice.getPricesInRangeByPriceId('ethereum', from, to),
+    Promise.all(
+      projects.map(
+        async (project) =>
+          [project.id, await getTvlSince(project, days)] as const,
+      ),
+    ),
+  ])
+  const points = computeTvlChart({
+    days,
+    tvlByProject: new Map(tvlByProject),
+    network,
+    ethSupplies: new Map(ethSupplies.map((s) => [s.timestamp, s.supply])),
+    ethPrices: new Map(ethPrices.map((p) => [p.timestamp, p.priceUsd])),
+  })
+  // Only MAX reaches the days before every protocol has data; on a shorter
+  // range a leading gap is real and shows as such.
+  return params.range[0] === null ? trimLeadingIncomplete(points) : points
+}
+
+/**
+ * Zero where it has no value before the contracts the indexer reads were
+ * deployed, so a protocol that launched later doesn't leave the days before it
+ * without Others.
+ */
+async function getTvlSince(
+  project: TvlInEthProject,
+  days: UnixTime[],
+): Promise<(number | null)[]> {
+  const tvl = await getTvlInEthAt(project, days)
+  const since = project.liquidStaking.tracking?.sinceTimestamp
+  return since === undefined
+    ? tvl
+    : tvl.map((value, i) => ((days[i] ?? 0) < since ? (value ?? 0) : value))
+}
+
 /** In days of yield, by the cheapest route. */
 export async function getLiquidStakingCostOfExitChart(
   params: LiquidStakingChartsParams,
 ): Promise<LiquidStakingCostOfExitPoint[]> {
-  const projectIds = await getProjectIds(params)
+  const projects = await getProjects(params)
+  const projectIds = projects.map((project) => project.id)
   if (env.MOCK) {
-    const days = getDays(params, 'ended').days
-    const costOfExit = projectIds.map(() => randomWalk(days.length, 3, 1))
+    const days = getLiquidStakingCostOfExitChartReads(params.range).days
+    // As in real data, a protocol with no exit route read is never priced.
+    const priced = projects.map((project) =>
+      hasTrackedExit(project.liquidStaking.tracking),
+    )
+    const costOfExit = priced.map((isPriced) =>
+      isPriced ? randomWalk(days.length, 3, 1) : [],
+    )
+    const pricedIds = projectIds.filter((_, j) => priced[j])
     return days.map((timestamp, i) => ({
       timestamp,
       projects: byProject(projectIds, costOfExit, i),
-      estimated: i === days.length - 1 ? projectIds : [],
+      estimated: i === days.length - 1 ? pricedIds : [],
     }))
   }
-  const { days, lookback } = getDays(params, 'ended')
+  const { days, readFrom, readTo } = getLiquidStakingCostOfExitChartReads(
+    params.range,
+  )
   const snapshots = await getDb().liquidStakingSnapshot.getByProjectsInRange(
     projectIds,
-    lookback,
-    // Up to now, so requests made by the chart's end find when they were
-    // finalized, even when that came after the end, and the estimate for
-    // requests still queued starts from the latest counters.
-    UnixTime.now(),
+    readFrom,
+    readTo,
   )
-  return computeCostOfExitChart({ days, projectIds, snapshots })
+  return computeLiquidStakingCostOfExitChart({ days, projectIds, snapshots })
 }
 
-async function getProjectIds(
-  params: LiquidStakingChartsParams,
-): Promise<string[]> {
-  const projects = await getLiquidStakingProjects()
-  return projects
-    .filter((project) => project.liquidStaking.tracking !== undefined)
-    .map((project) => project.id)
-    .filter((id) => params.projectId === undefined || id === params.projectId)
-}
-
-/**
- * The chart's days, its last one, and how far back the first day's values
- * look: a yield window.
- */
-function getDays(
-  params: LiquidStakingChartsParams,
-  lastDay: 'started' | 'ended',
-) {
-  const to = getLastChartDay(params.range[1], lastDay)
-  const from = UnixTime(Math.max(params.range[0] ?? FIRST_DAY, FIRST_DAY))
-  const lookback = UnixTime(from - YIELD_WINDOW_DAYS * UnixTime.DAY)
-  return { days: generateTimestamps([from, to], 'day'), from, to, lookback }
+/** The synced ones, as only they have chart values. */
+async function getProjects(params: LiquidStakingChartsParams) {
+  const projects = (await getLiquidStakingProjects()).filter(
+    (project) =>
+      params.projectId === undefined || project.id === params.projectId,
+  )
+  const synced = await getSyncedProjectIds(projects)
+  return projects.filter((project) => synced.has(project.id))
 }
 
 function byProject(projectIds: string[], series: number[][], index: number) {

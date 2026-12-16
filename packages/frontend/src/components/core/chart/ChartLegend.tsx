@@ -13,15 +13,21 @@ import {
 /** The legend under a chart; items come from the chart meta, in order. */
 export function ChartLegend({
   leading,
+  secondary,
   align = 'center',
   className,
 }: {
   leading?: ReactNode
+  /** Second legend row rendered directly beneath the main items, above any onboarding hint. */
+  secondary?: ReactNode
   align?: 'center' | 'start'
   className?: string
 }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
+  // Whether keyboard focus set the highlight, so blur clears only that one
+  // and leaves a mouse hover alone
+  const focusHighlightRef = useRef(false)
   const { meta, interactiveLegend } = useChart()
   const { setHasFinishedOnboarding } = useChartLegendOnboarding()
   const { showsHint, keepsRoom } = useLegendHint(interactiveLegend)
@@ -81,10 +87,46 @@ export function ChartLegend({
                         }
                       : undefined
                   }
+                  onPointerEnter={
+                    interactiveLegend?.onItemHover
+                      ? (e) => {
+                          if (e.pointerType === 'mouse') {
+                            interactiveLegend.onItemHover?.(key)
+                          }
+                        }
+                      : undefined
+                  }
+                  onPointerLeave={
+                    interactiveLegend?.onItemHover
+                      ? (e) => {
+                          if (e.pointerType === 'mouse') {
+                            interactiveLegend.onItemHover?.(undefined)
+                          }
+                        }
+                      : undefined
+                  }
                   // Chrome leaves a partly visible item where it is on focus
                   onFocus={
                     interactiveLegend
-                      ? (e) => revealInStrip(stripRef.current, e.currentTarget)
+                      ? (e) => {
+                          revealInStrip(stripRef.current, e.currentTarget)
+                          // A tap or click focuses too, and would leave the item
+                          // highlighted after the pointer has gone
+                          if (e.currentTarget.matches(':focus-visible')) {
+                            focusHighlightRef.current = true
+                            interactiveLegend.onItemHover?.(key)
+                          }
+                        }
+                      : undefined
+                  }
+                  onBlur={
+                    interactiveLegend?.onItemHover
+                      ? () => {
+                          if (focusHighlightRef.current) {
+                            focusHighlightRef.current = false
+                            interactiveLegend.onItemHover?.(undefined)
+                          }
+                        }
                       : undefined
                   }
                 >
@@ -94,9 +136,12 @@ export function ChartLegend({
                   />
                   <span
                     className={cn(
-                      'text-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px] transition-opacity',
+                      // flex centres a label with an icon on the item's row, where an
+                      // inline box would sit on the text's baseline
+                      'flex items-center text-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px] transition-opacity',
                       !isHidden &&
                         interactiveLegend &&
+                        !interactiveLegend.onItemHover &&
                         'group-hover/legend-item:opacity-50',
                       isHidden && 'line-through',
                     )}
@@ -109,6 +154,11 @@ export function ChartLegend({
           </div>
         </OverflowWrapper>
       </div>
+      {secondary && (
+        <div className="chart-legend-secondary mt-1.5 flex flex-wrap items-center justify-center">
+          {secondary}
+        </div>
+      )}
       {showsHint && (
         <div
           className={cn(

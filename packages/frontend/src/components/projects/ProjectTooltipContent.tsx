@@ -23,17 +23,27 @@ export interface ProjectTooltipSectionData {
   icon: React.ReactNode
 }
 
+/** A fact about the project, not a warning: it always follows the description. */
+export interface ProjectTooltipNote {
+  id: string
+  text: string
+  icon: React.ReactNode
+}
+
 export function ProjectTooltipContent({
   projectName,
   description,
   sections = [],
+  notes = [],
   badges,
   sectionsFirst = false,
 }: {
   projectName: string
   description?: string
   sections?: ProjectTooltipSectionData[]
+  notes?: ProjectTooltipNote[]
   badges?: BadgeWithParams[]
+  /** Warnings lead, above the description. */
   sectionsFirst?: boolean
 }) {
   const sectionList = sections.map((section) => (
@@ -62,22 +72,17 @@ export function ProjectTooltipContent({
       </div>
     ) : null
 
-  if (sectionsFirst) {
-    return (
-      <>
-        <span className="text-heading-16">What is {projectName}?</span>
-        {sectionList}
-        {description && <p>{description}</p>}
-        {badgeList}
-      </>
-    )
-  }
-
   return (
     <>
       <span className="text-heading-16">What is {projectName}?</span>
+      {sectionsFirst && sectionList}
       {description && <p>{description}</p>}
-      {sectionList}
+      {!sectionsFirst && sectionList}
+      {notes.map((note) => (
+        <TooltipSection key={note.id} variant="muted" icon={note.icon}>
+          {note.text}
+        </TooltipSection>
+      ))}
       {badgeList}
     </>
   )

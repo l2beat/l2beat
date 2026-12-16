@@ -1,4 +1,8 @@
-export { DiscoverCommandArgs, discover } from './cli/discoverCommand'
+export {
+  createSharedProviders,
+  DiscoverCommandArgs,
+  discover,
+} from './cli/discoverCommand'
 export { modelPermissionsCommand } from './cli/modelPermissionsCommand'
 export {
   getChainConfig,
@@ -14,6 +18,12 @@ export type {
 } from './config/types'
 export { codeIsEOA } from './discovery/analysis/bytecode'
 export { getShapeFromOutputEntry } from './discovery/analysis/findShape'
+export {
+  findPrecompileCalls,
+  type PrecompileCall,
+  type PrecompileCalls,
+  type PrecompileName,
+} from './discovery/analysis/precompileCalls'
 export {
   type RefreshReason,
   TemplateService,
@@ -49,6 +59,10 @@ export {
 export { DiscoveryEngine } from './discovery/engine/DiscoveryEngine'
 export { getDiscoveryEngine } from './discovery/getDiscoveryEngine'
 export { UserHandlers } from './discovery/handlers/user'
+export {
+  isAlias,
+  isBurnAddress,
+} from './discovery/modelling/addressClassification'
 export { combinePermissionsIntoDiscovery } from './discovery/modelling/combinePermissionsIntoDiscovery'
 export {
   addReferencedDiscoveries,
@@ -90,6 +104,7 @@ export {
   toRawDiscoveryOutput,
 } from './discovery/output/toDiscoveryOutput'
 export type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -114,6 +129,7 @@ export { getMulticall3Config } from './discovery/provider/multicall/MulticallCon
 export type { MulticallConfig } from './discovery/provider/multicall/types'
 export { SQLiteCache } from './discovery/provider/SQLiteCache'
 export { ProxyDetector } from './discovery/proxies/ProxyDetector'
+export { getDiscoveryTimestamp } from './discovery/runDiscovery'
 export { generateEntrypointsCommand } from './discovery/shared-modules/generateEntrypoints'
 export { asStructured } from './discovery/type-casters/asStructured'
 export {
@@ -121,6 +137,7 @@ export {
   get$Implementations,
   toAddressArray,
 } from './discovery/utils/extractors'
+export { computeProjectMutability } from './discovery/utils/mutability'
 export { getReachableEntries } from './discovery/utils/reachable'
 export { readJsonc } from './discovery/utils/readJsonc'
 export { sortBySeverity } from './discovery/utils/sortDiffs'
@@ -153,3 +170,31 @@ export {
   getExplorerClient,
   type IEtherscanClient,
 } from './utils/IEtherscanClient'
+export {
+  diffWatched,
+  type WatchChange,
+  type WatchDiff,
+} from './watch/diffWatched'
+export { countPendingItems, stripPendingItems } from './watch/pendingItems'
+export { runWatch } from './watch/runWatch'
+export { WATCH_TEMPLATES } from './watch/templates'
+export {
+  hashWatchConfig,
+  MAX_WATCH_JUDGE_BYTES,
+  parseWatched,
+  readWatchedFile,
+  WATCH_CONFIG_FILE,
+  WATCH_JUDGE_FILE,
+  WATCHED_FILE,
+  type WatchConfig,
+  type WatchDefinition,
+  type Watched,
+  type WatchLocation,
+  WatchReader,
+} from './watch/WatchReader'
+export type { WatchContext, WatchTemplate } from './watch/WatchTemplate'
+export {
+  watchDiffToLines,
+  watchDiffToMarkdown,
+} from './watch/watchDiffToMarkdown'
+export { isPendingItem, sortDeep, visitObjects } from './watch/watchedValue'

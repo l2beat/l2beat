@@ -138,6 +138,20 @@ describe('getProjects', () => {
     expect(invalid).toEqual([])
   })
 
+  // Why: a stage is a positive claim. The website, the .md pages, the table
+  // filters and the public API all read scalingInfo.stage, and the website
+  // shows no stage for an "Other" project even when its config stores one.
+  it('scalingInfo.stage of an "Other" project is "Not applicable"', () => {
+    const withStage = projects
+      .filter(
+        (p) =>
+          p.scalingInfo?.type === 'Other' &&
+          p.scalingInfo.stage !== 'Not applicable',
+      )
+      .map((p) => p.id)
+    expect(withStage).toEqual([])
+  })
+
   describe('synchronization with scaling projects - layer2s and layer3s', () => {
     it('each scaling project should have a corresponding entry in the DA-BEAT', () => {
       const daLayers = projects.filter((x) => x.daLayer !== undefined)
@@ -381,6 +395,17 @@ describe('getProjects', () => {
     expect(mismatched).toEqual([])
   })
 
+  it("each liquid staking TVL token is the only token its project's TVS counts", () => {
+    const problems = projects.flatMap((p) => {
+      const token = p.liquidStaking?.tvlToken
+      // Untracked, or with TVL from DeFiLlama.
+      if (!token || !p.tvsConfig) return []
+      const ids = p.tvsConfig.map((t) => t.id.toString())
+      return ids.length === 1 && ids[0] === token.id ? [] : [p.id]
+    })
+    expect(problems).toEqual([])
+  })
+
   it('every liquid staking rate method is a view returning one uint256', () => {
     const problems = projects.flatMap((p) => {
       const contracts = p.liquidStaking?.tracking?.contracts
@@ -483,6 +508,24 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    it('every reproducible project and fixed app has a verified build', () => {
+      // Reproducible needs every artifact on the user's path, the reference
+      // app included, which reproduces only as a pinned, rebuilt release. A
+      // release that does not rebuild can hide any power, so its app channel
+      // is never green.
+      const problems = privacyProjects
+        .filter(({ privacyInfo }) => {
+          const delivery = privacyInfo.referenceApp?.delivery
+          return (
+            (privacyInfo.reproducibility.value === 'Reproducible' ||
+              privacyInfo.exitWindow.channels.app.sentiment === 'good') &&
+            !(delivery?.type === 'pinned' && delivery.rebuild)
+          )
+        })
+        .map(({ project }) => `${project.id}: no verified build`)
+      expect(problems).toEqual([])
+    })
+
     it('every project has at most one zk catalog trusted setup entry', () => {
       const invalid = privacyProjects
         .filter(({ project }) => {
@@ -548,6 +591,42 @@ describe('getProjects', () => {
           }
           if (anonymitySet.sinceTimestamp <= 0) {
             problems.push(`${project.id}: non-positive registry sinceTimestamp`)
+          }
+        }
+
+        const ellipticCurveBreak = privacyInfo.anonymitySetEllipticCurveBreak
+        if (ellipticCurveBreak !== undefined) {
+          const { passRate, note } = ellipticCurveBreak
+          if (configuredBuckets === 0) {
+            problems.push(
+              `${project.id}: anonymitySetEllipticCurveBreak without buckets`,
+            )
+          }
+          if (!(passRate > 0 && passRate < 1)) {
+            problems.push(
+              `${project.id}: invalid anonymitySetEllipticCurveBreak passRate ${passRate}`,
+            )
+          }
+          if (note.trim() === '') {
+            problems.push(
+              `${project.id}: empty anonymitySetEllipticCurveBreak note`,
+            )
+          }
+          for (const token of privacyInfo.tokens ?? []) {
+            for (const bucket of token.buckets) {
+              if (bucket.anonymitySet === undefined) continue
+              if (
+                bucket.type !== 'denomination' ||
+                bucket.deposit.extractor !== 'fixedAmount' ||
+                bucket.anonymitySet.minimumAmounts.length !== 1 ||
+                bucket.anonymitySet.minimumAmounts[0] !==
+                  bucket.deposit.params.amount
+              ) {
+                problems.push(
+                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreak requires fixed-amount single-denomination buckets`,
+                )
+              }
+            }
           }
         }
       }

@@ -1,3 +1,155 @@
+Generated with discovered.json: 0x9fb116045cd9730c07dacb49c6aeb12285423dd7
+
+# Diff at Mon, 14 Dec 2026 17:52:58 GMT:
+
+- id: 0fbea2d6
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1785844290
+- current timestamp: 1785844290
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785844290 (main branch discovery), not current.
+
+```diff
+    contract Hop Multisig (eth:0x1ec078551A5ac8F0f51fAc57Ffc48Ea7d9A86E9d) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MATIC Bridge (eth:0x22B1Cbb8D98a01a3B71D034BB899775A76Eb1cc2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0"]
+    }
+```
+
+```diff
+    contract Timelock (eth:0x22e3F828b3f47dAcFACd875D20bd5cc0879C96e7) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x616374696f6E3A2043616c6c206D75737420636F"]
+    }
+```
+
+```diff
+    contract USDC Bridge (eth:0x3666f603Cc164936C1b87e207F36BEBa4AC5f18a) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]
+    }
+```
+
+```diff
+    contract DAI Bridge (eth:0x3d4Cc8A61c7528Fd86C55cfe061a78dCBA48EDd1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F"]
+    }
+```
+
+```diff
+    contract USDT Bridge (eth:0x3E4a3a4796d16c0Cd582C382691998f7c06420B6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract SNX Bridge (eth:0x893246FACF345c99e4235E5A7bbEE7404c988b96) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"]
+    }
+```
+
+```diff
+    contract HOP Bridge (eth:0x914f986a44AcB623A277d6Bd17368171FCbe4273) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC"]
+    }
+```
+
+```diff
+    contract ETH Bridge (eth:0xb8901acB165ed027E32754E0FFe830802919727f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract WBTC Bridge (eth:0xb98454270065A31D71Bf635F6F7Ee6A518dFb849) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"]
+    }
+```
+
+```diff
+    contract Hop Governor (eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC","eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48"]
+    }
+```
+
+```diff
+    contract Timelock Controller (eth:0xeeA8422a08258e73c139Fc32a25e10410c14bd7a) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x6eb88a3216d8969949edd7f89e1263b65646faac
+
+# Diff at Mon, 07 Dec 2026 10:10:57 GMT:
+
+- id: 0b186d96
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1785844290
+- current timestamp: 1785844290
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785844290 (main branch discovery), not current.
+
+```diff
+    contract Hop Multisig (eth:0x1ec078551A5ac8F0f51fAc57Ffc48Ea7d9A86E9d) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Hop Governor (eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x44834f061eec95a8bb9e03c12fd451551b5febb4
 
 # Diff at Tue, 04 Aug 2026 13:19:35 GMT:

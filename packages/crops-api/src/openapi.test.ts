@@ -1,11 +1,15 @@
 import { expect } from 'earl'
 import { CROPS_API_ROUTES } from './api'
-import { buildOpenApiDocument, describeApi } from './openapi'
+import { buildOpenApiPaths, buildOpenApiSchemas, describeApi } from './openapi'
 import { ATTESTATIONS } from './test/fixtures'
 
-describe('OpenAPI document', () => {
-  const meta = ATTESTATIONS
-  const document = buildOpenApiDocument(meta)
+// The public API lists these in its own document, so they are checked here
+// as the parts they are: paths and component schemas.
+describe('OpenAPI paths and schemas', () => {
+  const document = {
+    paths: buildOpenApiPaths(),
+    components: { schemas: buildOpenApiSchemas() },
+  }
 
   it('lists every published route under paths, checked route by route', () => {
     expect(Object.keys(document.paths).sort()).toEqual(
@@ -24,7 +28,7 @@ describe('OpenAPI document', () => {
   })
 
   it('carries field descriptions into the component schemas, checked on a stamp field', () => {
-    const response = document.components.schemas.ProjectResponse as {
+    const response = document.components.schemas.CropsProjectResponse as {
       properties: Record<string, { description?: string }>
     }
     expect(response.properties.generatedAt?.description).toEqual(
@@ -40,11 +44,21 @@ describe('OpenAPI document', () => {
     }
   })
 
-  it('is OpenAPI 3.1', () => {
-    expect(document.openapi).toEqual('3.1.0')
+  it('puts every route under the one prefix the CDN route hands to the static files', () => {
+    for (const path of Object.keys(document.paths)) {
+      expect(path.startsWith('/v1/crops/')).toEqual(true)
+    }
+  })
+
+  it('names every operation, so a generated client gets a method per route', () => {
+    const ids = Object.values(document.paths).map((x) => x.get.operationId)
+
+    expect(new Set(ids).size).toEqual(CROPS_API_ROUTES.length)
   })
 
   it('names the attestation network', () => {
-    expect(describeApi(meta)).toInclude('lives on ethereum (chain id 1)')
+    expect(describeApi(ATTESTATIONS)).toInclude(
+      'lives on ethereum (chain id 1)',
+    )
   })
 })

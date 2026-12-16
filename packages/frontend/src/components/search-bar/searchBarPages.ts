@@ -124,6 +124,31 @@ export const searchBarPages = withIndex([
         },
       ]
     : []),
+  ...(env.CLIENT_SIDE_GAS_FEES_PAGE
+    ? [
+        {
+          category: 'other' as const,
+          name: 'Gas fees',
+          href: '/gas-fees',
+          tags: ['pages', 'gas', 'fees', 'costs', 'transaction', 'tips'],
+        },
+        {
+          category: 'other' as const,
+          name: 'How much did I overpay?',
+          href: '/gas-fees/overpay',
+          tags: [
+            'pages',
+            'gas',
+            'fees',
+            'tips',
+            'overpay',
+            'address',
+            'ens',
+            'gwei',
+          ],
+        },
+      ]
+    : []),
   {
     category: 'zkCatalog',
     name: 'ZK Catalog',
@@ -147,6 +172,24 @@ export const searchBarPages = withIndex([
           name: 'Ossification',
           href: '/ossification',
           tags: ['pages', 'ossification', 'upgrades', 'security'],
+        },
+      ]
+    : []),
+  ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+    ? [
+        {
+          category: 'other' as const,
+          name: 'PQAI',
+          href: '/pqai',
+          tags: [
+            'pages',
+            'pq',
+            'pqai',
+            'quantum',
+            'post-quantum',
+            'cryptography',
+            'security',
+          ],
         },
       ]
     : []),

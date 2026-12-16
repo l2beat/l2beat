@@ -1,5 +1,5 @@
+import type { ApiChatEvent } from '@l2beat/discoui/api-types'
 import { v as z } from '@l2beat/validate'
-import type { ApiChatEvent } from '../../types'
 import { readConfigOptions } from './config'
 
 // The chat keeps one transcript in memory, so every part of it is bounded:

@@ -13,9 +13,8 @@ import {
   type MulticallV3Client,
   type MulticallV3Response,
   type Receipt,
-  RpcClientCompat,
-  toRetryOptions,
-  withRetries,
+  RetryHandler,
+  RpcClient,
 } from '@l2beat/shared'
 import type { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import {
@@ -32,7 +31,7 @@ interface Dependencies extends Omit<ClientCoreDependencies, 'sourceName'> {
   inputs: ExampleInputs
 }
 
-export class RpcSnapshotClient extends RpcClientCompat {
+export class RpcSnapshotClient extends RpcClient {
   constructor(
     ethRpcClient: EthRpcClient,
     chain: string,
@@ -43,30 +42,27 @@ export class RpcSnapshotClient extends RpcClientCompat {
   }
 
   static override create(deps: Dependencies) {
-    const logger = deps.logger
-      .for(RpcClientCompat.name)
-      .tag({ source: deps.chain })
+    const logger = deps.logger.for(RpcClient.name).tag({ source: deps.chain })
     const http = new Http({
       logger,
       metricsEnabled: MetricsAggregator.metricsEnabled,
       maxCallsPerMinute: deps.callsPerMinute,
     })
-    const client = new EthRpcClient(http, deps.url, deps.generateId)
-    const retryOptions = toRetryOptions(deps.retryStrategy)
-    const compat = new RpcSnapshotClient(
+    const client = new EthRpcClient(
+      http,
+      deps.url,
+      deps.generateId,
+      undefined,
+      undefined,
+      undefined,
+      RetryHandler.create(deps.retryStrategy, logger),
+    )
+    return new RpcSnapshotClient(
       client,
       deps.chain,
       deps.inputs,
       deps.multicallClient,
     )
-    const wrapped = withRetries(compat, {
-      initialTimeoutMs: retryOptions.initialRetryDelayMs,
-      maxAttempts: retryOptions.maxRetries,
-      maxTimeoutMs: retryOptions.maxRetryDelayMs,
-      logger,
-    })
-
-    return wrapped
   }
 
   override async getLatestBlockNumber(): Promise<number> {
@@ -129,6 +125,23 @@ export class RpcSnapshotClient extends RpcClientCompat {
     )
     await this.exampleInputs.writeRpc(key, block)
     return block
+  }
+
+  // RpcReplay answers this from the recorded blocks
+  override async getBlockTimestamps(
+    blockNumbers: number[],
+  ): Promise<Map<number, number>> {
+    const result = new Map<number, number>()
+    for (const blockNumber of blockNumbers) {
+      const block = await this.getBlock(blockNumber, false)
+      if (block.number !== blockNumber) {
+        throw new Error('Unexpected block number', {
+          cause: { expected: blockNumber, got: block.number },
+        })
+      }
+      result.set(blockNumber, block.timestamp)
+    }
+    return result
   }
 
   override async getTransaction(txHash: string): Promise<EVMTransaction> {
@@ -205,6 +218,14 @@ export class RpcSnapshotClient extends RpcClientCompat {
     )
     await this.exampleInputs.writeRpc(key, feeHistory)
     return feeHistory
+  }
+
+  override async getMaxPriorityFeePerGas(): Promise<bigint> {
+    const key = this.buildSnapshotKey(['maxPriorityFeePerGas'])
+
+    const tip = await super.getMaxPriorityFeePerGas()
+    await this.exampleInputs.writeRpc(key, tip.toString())
+    return tip
   }
 
   override async call(

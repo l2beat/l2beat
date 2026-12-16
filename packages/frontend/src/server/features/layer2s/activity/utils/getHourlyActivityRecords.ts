@@ -30,7 +30,7 @@ export async function getHourlyActivityRecords(
   const waitedWindow =
     options?.waitFor &&
     getHourlyActivityWindow(range, syncMetadata, { waitForAll: true })
-  // Otherwise the window needs the rows first, so read a day early too: 1D
+  // Otherwise the window needs the rows first, so read a day early too: 24H
   // and 7D then keep their length while the sync is behind the day the range
   // ends on
   const records = await db.hourlyActivity.getByProjectsAndTimeRange(

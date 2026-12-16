@@ -30,7 +30,9 @@
       "sinceTimestamp": 1589850429,
       "sinceBlock": 10093341,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0x69c3ee28fa3d92cf21f81e15ae19cda0075ea3221c108e59a8e9d9ed4e34625e",
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
@@ -69,6 +71,10 @@
       "sinceTimestamp": 1765924727,
       "sinceBlock": 24028203,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "eth:0xf38521f130fcCF29dB1961597bc5d2B60F995f85"
+        ],
         "$immutable": true,
         "MAX_RELEASE_LENGTH": 20,
         "nonce": 1405,
@@ -106,6 +112,9 @@
       "sinceTimestamp": 1600107105,
       "sinceBlock": 10861678,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x616374696f6E3A2043616c6c206D75737420636F"
+        ],
         "$immutable": true,
         "admin": "eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
         "delay": 172800,
@@ -149,7 +158,9 @@
       "sinceTimestamp": 1600107086,
       "sinceBlock": 10861674,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DELEGATION_TYPEHASH": "0xe48329057bfd03d55e49b547132e39cffd9c1820ad7b9d4c5307691425d15adf",
         "DOMAIN_TYPEHASH": "0x8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a866",
@@ -184,7 +195,12 @@
       "sinceTimestamp": 1629421922,
       "sinceBlock": 13059157,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x081d9bdD195c88185B1C9958591E481D9BDd1959",
+          "eth:0x696E76616C696420766f74696e672064656C6179"
+        ],
         "$implementation": "eth:0x53a328F4086d7C0F1Fa19e594c9b842125263026",
+        "$precompiles": ["ecrecover"],
         "admin": "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
         "DOMAIN_TYPEHASH": "0x8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a866",
@@ -262,6 +278,9 @@
       "sinceTimestamp": 1588610042,
       "sinceBlock": 10000835,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7472696e672076657273696F6E2c75696E743235"
+        ],
         "$immutable": true,
         "allPairsLength": 524248,
         "feeTo": "eth:0xf38521f130fcCF29dB1961597bc5d2B60F995f85",
@@ -295,6 +314,10 @@
       "sinceTimestamp": 1591388241,
       "sinceBlock": 10207858,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
         "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
@@ -325,7 +348,9 @@
       "sinceTimestamp": 1588710145,
       "sinceBlock": 10008355,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xe8d93546d488d196c53f3e93ad73ba237e3fb527bddca6a240f54d03552dc70f",
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
@@ -363,6 +388,7 @@
       "sinceTimestamp": 1765924727,
       "sinceBlock": 24028203,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
         "releaser": "eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721"

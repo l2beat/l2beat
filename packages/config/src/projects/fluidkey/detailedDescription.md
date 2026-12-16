@@ -1,16 +1,16 @@
 Fluidkey is a wallet that gives the user a fresh receiving address for every payment and shows them all as one account. Payers use the user's name, like l2beat.fkey.eth, and each lookup returns a new address. Outsiders see separate payments, while Fluidkey sees all of them.
 
-The user trusts Fluidkey, which holds a key that sees all their addresses, runs the closed-source app and submits every send. If the user signs in with Google, Apple, email or Farcaster on the web, Privy also takes part in creating their keys. The user's funds sit in Safes that only they control, and an open recovery app withdraws them without Fluidkey.
+The user trusts Fluidkey, which holds a key that sees all their addresses, runs the closed-source app and submits every send. If the user signs in with Google, Apple, email or Farcaster on the web, Privy also takes part in creating their keys. Only the user's keys control their Safes, and the hosted app that holds those keys can change at any visit. An open recovery app withdraws without Fluidkey.
 
 ### Flow
 
 1. **Request an address.** The app, the API or a lookup of your name asks Fluidkey for a new address. For name lookups, Fluidkey's server signs the answer, so a payer has to trust that the address is yours.
 2. **Receive.** Each address is a new Safe controlled by a one-time key that only you can derive. It receives funds before it is deployed.
-3. **Send.** Fluidkey picks Safes with enough balance, your app signs the transfers, and Fluidkey submits them. While open, the app also signs any transfer Fluidkey's server marks as approved, without asking. Spending from several Safes at once links them onchain.
+3. **Send.** Fluidkey picks Safes with enough balance and builds the transfers. When you confirm with your PIN, your app signs what Fluidkey built, and Fluidkey submits it. Spending from several Safes at once links them onchain.
 
 ### Keys
 
-The user's keys come from a wallet signature and a four-digit PIN. On the web, that wallet is a Privy wallet behind a Google, Apple, email or Farcaster login, unless the user connects their own. Privy's code creates the signature, and Privy holds part of the wallet's key. The mobile apps create keys on the device instead. Fluidkey gets a viewing key that shows all the user's addresses, while only the user can spend.
+The user's keys come from a wallet signature and a four-digit PIN. On the web, that wallet is a Privy wallet behind a Google, Apple, email or Farcaster login, unless the user connects their own. Privy's code creates the signature, and Privy holds part of the wallet's key. The mobile apps create keys on the device instead. Fluidkey gets a viewing key that shows all the user's addresses, while only the user's keys can spend.
 
 ### App
 

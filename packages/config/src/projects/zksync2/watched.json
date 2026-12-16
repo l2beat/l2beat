@@ -1,0 +1,104 @@
+{
+  "timestamp": 1796299425,
+  "configHash": "0x4037f06871ddc770d4df5b1db317e89c862c7372cbf9d6a93271b5f525be1851",
+  "values": {
+    "audits": {
+      "matter-labs/era-contracts:audits/Chain-Specific Execution Delay-report.pdf": {
+        "sha": "2a224de73eb5a5f28cf17870d827fac1f6f9269e",
+        "size": 171287
+      },
+      "matter-labs/era-contracts:audits/Era v.34 Upgrade Audit (OpenZeppelin).pdf": {
+        "sha": "844fde773bc23542100d3d2d5f1634d43a779808",
+        "size": 257267
+      },
+      "matter-labs/era-contracts:audits/ZKChain Release Candidate Audit (OpenZeppelin).pdf": {
+        "sha": "9d5486b573c97649fde140b9c5e2238853de3b7c",
+        "size": 210561
+      },
+      "matter-labs/era-contracts:audits/ZKChain Release Candidate Audit (e3dd33c).pdf": {
+        "sha": "1b00b3c2574794052d32e7ec810d0f73d4b74488",
+        "size": 211594
+      },
+      "matter-labs/era-contracts:audits/ZKChain Upgrades and Libraries Diff Audit (OpenZeppelin).pdf": {
+        "sha": "8409dc84230c3ef3dad6bb9601691f4f036d7608",
+        "size": 212449
+      },
+      "matter-labs/era-contracts:audits/ZKsync Custom Asset Bridge Audit (OpenZeppelin).pdf": {
+        "sha": "5d596d0bbe8686ee3aff3bbdf42609f775f6c6bc",
+        "size": 317360
+      },
+      "matter-labs/era-contracts:audits/ZKsync EVM Emulator and Semi-abstracted Nonces Update Audit (OpenZeppelin).pdf": {
+        "sha": "826bb1e01e9435b5a54dece407c8dacc9c1fa13e",
+        "size": 243980
+      },
+      "matter-labs/era-contracts:audits/ZKsync EVM Equivalence Audit.pdf": {
+        "sha": "5bc1e78fd1a2a24ce41d34aff1e25e02b4395a86",
+        "size": 323284
+      },
+      "matter-labs/era-contracts:audits/ZKsync FFLONK Verifier Audit.pdf": {
+        "sha": "9a82d688e3716ba90f1b8feaaf0a8dd357ee6422",
+        "size": 618393
+      },
+      "matter-labs/era-contracts:audits/ZKsync FFLONK and EVM Equivalence Diff Audit.pdf": {
+        "sha": "b83b8e62bf274f0049c8674aca4d441601f773d5",
+        "size": 198419
+      },
+      "matter-labs/era-contracts:audits/ZKsync Gateway Audit (Audittens).pdf": {
+        "sha": "ca43c831023bc53e10e8bf6d5514123379af5858",
+        "size": 2993887
+      },
+      "matter-labs/era-contracts:audits/ZKsync Protocol Defense Audit - Final Report (Sept 2024).pdf": {
+        "sha": "63bc781ee9f8d8d3173ef1b484e97e595105866c",
+        "size": 252931
+      },
+      "matter-labs/era-contracts:audits/ZKsync Verifier Changes Diff Audit (OpenZeppelin).pdf": {
+        "sha": "e4da71bca5e88b6aafbeaa2041cea73451332fc5",
+        "size": 213212
+      },
+      "matter-labs/era-contracts:audits/ZKsync ZKChain and Gateway Upgrade Audit (OpenZeppelin).pdf": {
+        "sha": "e4cee2179fc1f3130762b8f50002326985e780b3",
+        "size": 301517
+      },
+      "matter-labs/era-contracts:audits/v.31 Interop Audit (OpenZeppelin).pdf": {
+        "sha": "4e9e9679f85bb44b2a4d3137c37a7430abcab9ec",
+        "size": 361404
+      },
+      "matter-labs/era-contracts:audits/v.31 Regenerated Calldata Verification (OpenZeppelin).pdf": {
+        "sha": "14517649d50fec67ac09577bd466dcd1360d7085",
+        "size": 183831
+      },
+      "matter-labs/era-contracts:audits/v.34 Multi-Proof Verification Audit (OpenZeppelin).pdf": {
+        "sha": "45cc58c67b6c5366e0edb99b9014c95dd38e73b8",
+        "size": 232315
+      },
+      "matter-labs/era-contracts:audits/v.35 Upgrades Mechanism Redesign Audit (OpenZeppelin).pdf": {
+        "sha": "53f72e9f1d3490726e01da85c1e379d7cc19f5fd",
+        "size": 435121
+      },
+      "matter-labs/era-contracts:audits/v28/ZKsync Crypto Precompile Audit.pdf": {
+        "sha": "70e8bf80cfdeb19b304d24a620834ca3556df0a6",
+        "size": 213745
+      },
+      "matter-labs/era-contracts:audits/v28/ZKsync Era-contracts Precompile Audit.pdf": {
+        "sha": "5d4e264fc3b9a083febd14148ec47f72e3ec4b6b",
+        "size": 174705
+      },
+      "matter-labs/era-contracts:audits/v28/ZKsync Protocol Precompiles Implementation Audit.pdf": {
+        "sha": "9bb92faff05334b73d58c8a6590e80483d336c0d",
+        "size": 212916
+      },
+      "matter-labs/era-contracts:audits/v28/pr-review.pdf": {
+        "sha": "c30fd8b5c07394ba7e6e7c846dfd6e1abc27d06f",
+        "size": 131656
+      },
+      "matter-labs/era-contracts:audits/v28/report-cantinacode-matter-labs-0321_final.pdf": {
+        "sha": "106b0cc28a63ec12ccbb0d1cf12b902ba65dc8c4",
+        "size": 216558
+      },
+      "matter-labs/era-contracts:audits/v33/v33 - report.pdf": {
+        "sha": "ba7710991043f52f03b91b9939325ca48c20c18e",
+        "size": 230945
+      }
+    }
+  }
+}

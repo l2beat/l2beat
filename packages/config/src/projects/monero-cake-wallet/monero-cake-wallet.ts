@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -80,7 +81,7 @@ export const moneroCakeWallet: BaseProject = {
             "Routes every swap through Unstoppable's own server, which records each leg's payout and refund addresses and deposit transaction hash.",
           fix: 'Request quotes and create orders with each swap service directly.',
           source:
-            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/d6661c8d0dc02d259767f58b7cd73cabb877da18/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
+            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
         },
         {
           name: 'Coin Wallet',
@@ -89,7 +90,7 @@ export const moneroCakeWallet: BaseProject = {
             "Creates every swap on Coin Wallet's server, signed by the wallet's device key, so Coin Wallet can link the deposit and exit addresses.",
           fix: 'Create swap orders with each service directly, without the device key.',
           source:
-            'https://github.com/CoinSpace/CoinSpace/blob/d2dff4227d37e33d22856b57e9e50bf8689d8f34/web/src/lib/exchanges/BaseExchange.js#L167-L181',
+            'https://github.com/CoinSpace/CoinSpace/blob/360dd36d5712e48af97a8dd7d758b567bf76bc18/web/src/lib/exchanges/BaseExchange.js#L168-L182',
         },
         {
           name: 'Stack Wallet',
@@ -127,20 +128,34 @@ export const moneroCakeWallet: BaseProject = {
       description:
         'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'Funds in transit sit with the swap service, which can steal them.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Cake builds the APK that holds the user's seed, and it does not rebuild from the source.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Deposit and payout both depend on the swap service. If it stops, funds in transit are lost or refunded at its discretion.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source. The swap services run closed systems.',
+        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,

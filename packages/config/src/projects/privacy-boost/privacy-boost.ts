@@ -6,9 +6,11 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -162,7 +164,7 @@ export const privacyBoost: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-08-18')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. The admin multisig can replace all five verifiers at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -373,24 +375,38 @@ export const privacyBoost: BaseProject = {
       url: 'https://app.privacyboost.io',
       since: '2026-10-13',
       delivery: { type: 'hosted' },
-      build: 'dpl_99HziB4oRm5HFZ9FZycdtNjRsbhT',
-      checked: '2026-11-18',
+      build: 'dpl_3gK61K28kwaEyHLzAiSGTwDxfM4v',
+      checked: '2026-12-10',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],
     // Pools the hosted wallet serves (docs.privacyboost.io contract addresses).
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The admin multisig upgrades the pool and both registries instantly through their ProxyAdmins.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Without the TEE operator, deposits and private transfers stop and only forced withdrawals remain.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

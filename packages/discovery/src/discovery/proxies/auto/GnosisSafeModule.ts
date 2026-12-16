@@ -6,6 +6,7 @@ import {
 import type { IProvider } from '../../provider/IProvider'
 import { getModules } from '../../utils/getSafeModules'
 import type { ProxyDetails } from '../types'
+import { detectEip1167Proxy } from './Eip1167Proxy'
 
 // TODO: (sz-piotr) Is this simply equivalent to 0x66 and 0x67?
 const AVATAR_SLOT = Bytes.fromHex(
@@ -50,11 +51,17 @@ export async function detectGnosisSafeZodiacModule(
     return
   }
 
-  const modules = await getModules(provider, address)
+  const [modules, clone] = await Promise.all([
+    getModules(provider, address),
+    detectEip1167Proxy(provider, address),
+  ])
 
   return {
     type: 'gnosis safe zodiac module',
     values: {
+      // Modules are usually deployed as EIP-1167 clones; without this the
+      // module's own code is never fetched.
+      ...clone?.values,
       // TODO: (sz-piotr) is this correct?
       $immutable: false,
       ZodiacModule_modules: (modules ?? []).map((m) => m.toString()),

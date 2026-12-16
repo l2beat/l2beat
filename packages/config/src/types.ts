@@ -18,6 +18,7 @@ import { type Parser, v } from '@l2beat/validate'
 import type { ZkCatalogAttester } from './common/zkCatalogAttesters'
 import type { ZkCatalogTagType } from './common/zkCatalogTags'
 import type { OsiLicense, OsiLicenseId } from './crops/osiLicenses'
+import type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 // #region shared types
 export type Sentiment = 'bad' | 'warning' | 'good' | 'neutral' | 'UnderReview'
@@ -31,6 +32,7 @@ export type ProjectDetailsSectionId =
   | 'program-hashes'
   | 'permissions'
   | 'liveness'
+  | 'trusted-setups'
 
 export interface ProjectRedWarning {
   text: string
@@ -268,6 +270,12 @@ export interface BaseProject {
   // feature configs
   tvsInfo?: ProjectTvsInfo
   tvsConfig?: TvsToken[]
+  /**
+   * Built from `tvsConfig` when config builds: the token contracts each
+   * token's amount is read from, by token id. A token that reads no contract
+   * (a native balance or a fixed amount) has no entry.
+   */
+  tvsTokenAddresses?: Record<string, TvsTokenAddress[]>
   activityConfig?: ProjectActivityConfig
   livenessInfo?: ProjectLivenessInfo
   livenessConfig?: ProjectLivenessConfig
@@ -287,6 +295,9 @@ export interface BaseProject {
    *  contract in their discovery config. */
   ossificationHistory?: OssificationHistory
   auditCoverage?: ProjectAuditCoverage
+  /** Contracts relying on cryptography that is not post-quantum secure, for
+   *  projects reviewed in a `pq.json`. */
+  postQuantum?: ProjectPostQuantum
 
   /** For projects that ship each version as new contracts, with its own
    *  page. Built from `projects/versions.ts` when config builds. */
@@ -411,6 +422,11 @@ interface IncidentMilestone extends BaseMilestone {
   type: 'incident'
 }
 
+/** A published warning or vulnerability report. Nothing has to be exploited. */
+interface DisclosureMilestone extends BaseMilestone {
+  type: 'disclosure'
+}
+
 interface ProjectIconMilestone extends BaseMilestone {
   project: { id: string; name: string; icon: string }
   type: 'project'
@@ -420,6 +436,7 @@ export type Milestone =
   | ProjectIconMilestone
   | GeneralMilestone
   | IncidentMilestone
+  | DisclosureMilestone
 
 export interface ChainConfig {
   /**
@@ -1033,6 +1050,8 @@ export interface ZkCatalogTag {
   type: ZkCatalogTagType
   name: string
   description: string
+  /** A known weakness of this component, in markdown. The ZK catalog marks the tag and states it. */
+  warning?: string
 }
 
 export interface TrustedSetup {
@@ -1108,6 +1127,18 @@ export interface ProjectLiquidStaking {
    * the liquid staking page.
    */
   risks?: ProjectLiquidStakingRisks
+  /**
+   * The token the TVL counts, derived from `tracking` when the projects are
+   * built. Not written in a project's config.
+   */
+  tvlToken?: ProjectLiquidStakingTvlToken
+}
+
+export interface ProjectLiquidStakingTvlToken {
+  /** The id of its TVS config. */
+  id: string
+  /** Stays at one ETH, so its rate is not read. */
+  rebasing: boolean
 }
 
 export interface ProjectLiquidStakingTracking {
@@ -1211,6 +1242,12 @@ export interface ProjectPrivacyInfo {
    */
   relayerTracking?: ProjectPrivacyRelayerTracking
   /**
+   * The list of deposits an association set provider lets users spend
+   * privately. When set, every list it posts is fetched and compared with the
+   * one before, and the project page shows what was added and removed.
+   */
+  approvedList?: ProjectPrivacyApprovedList
+  /**
    * The most private released app found for the protocol, which the adversary
    * ratings assume. The project page lists it above the other apps checked.
    */
@@ -1230,6 +1267,16 @@ export interface ProjectPrivacyInfo {
     /** Too few users to matter, so exact tracking is not set up. */
     | { type: 'too-small' }
     | ProjectPrivacyKeyRegistrationsAnonymitySet
+  /**
+   * When set, the anonymity set charts plot the expected remaining depositors
+   * if elliptic-curve cryptography breaks alongside the current set.
+   */
+  anonymitySetEllipticCurveBreak?: {
+    /** Probability that an unrelated deposit still passes the linkage test. */
+    passRate: number
+    /** Explains the scenario and its curve under the historic chart's title. */
+    note: string
+  }
   /**
    * Privacy-specific detailed description shown on the privacy project page.
    * Falls back to display.detailedDescription when not set.
@@ -1372,6 +1419,24 @@ export interface ProjectPrivacyCheckedApp {
   checked?: string
 }
 
+export interface ProjectPrivacyApprovedList {
+  /** Contract the provider posts each list's root and IPFS CID to. */
+  registry: ChainSpecificAddress
+  sinceTimestamp: UnixTime
+  /**
+   * Names the registry's update event and the format of the list file. The
+   * CID names a JSON file with every level of a LeanIMT over Poseidon, leaves
+   * first, in both:
+   * - privacyPoolsRootUpdated: `RootUpdated(uint256 _root, string _ipfsCID,
+   *   uint256 _timestamp)`. A leaf is a deposit's label, which the deposit
+   *   event shows, so every entry can be matched to its deposit.
+   * - privacyPoolsV2AspRootUpdated: `ASPRootUpdated(uint256 indexed _root,
+   *   bytes _ipfsCID)`. A leaf is the hash of a label no deposit event shows,
+   *   so the list can hold decoys.
+   */
+  extractor: 'privacyPoolsRootUpdated' | 'privacyPoolsV2AspRootUpdated'
+}
+
 export type ProjectPrivacyRelayerTracking =
   | {
       type: 'onchainEvents'
@@ -1399,6 +1464,10 @@ export type PrivacyRelayerExtractorConfig =
   | {
       extractor: 'zkMoneyWithdrawalRelayer'
       params: ZkMoneyWithdrawalRelayerParams
+    }
+  | {
+      extractor: 'zkMoneyStablecoinWithdrawalRelayer'
+      params: ZkMoneyStablecoinWithdrawalRelayerParams
     }
 
 /** Locates a portal deposit's funding transfer and authenticates its sender with the SIPA factory. */
@@ -1445,6 +1514,19 @@ export type ZkMoneyWithdrawalRelayerParams = {
   feeBeneficiary?: EthereumAddress
 }
 
+/** The venues the stablecoin executor's code fixes for its payout routes. */
+export type ZkMoneyStablecoinWithdrawalRelayerParams =
+  ZkMoneyWithdrawalRelayerParams & {
+    /** Sells DAI for the ETH the recipient can request for gas. */
+    gasPair: EthereumAddress
+    /** Sells USDC for DAI and pays it to the recipient from its pocket. */
+    usdcPsm: EthereumAddress
+    usdcAddress: EthereumAddress
+    /** Swaps DAI to USDT, which the executor forwards to the recipient. */
+    usdtPool: EthereumAddress
+    usdtAddress: EthereumAddress
+  }
+
 /** Relayers counted from daily observations of fee advertisements on the Railgun Waku network. */
 export type ProjectPrivacyRailgunWakuRelayerSource = {
   type: 'railgunWaku'
@@ -1454,8 +1536,12 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
 
 export interface PrivacyExitWindow extends ExitWindowRisk {
   description: string
+  /** Each channel's own window, which the project page lists. */
+  channels: Record<PrivacyExitChannelId, PrivacySummaryValue>
   walkawayTest: PrivacyWalkawayTest
 }
+
+export type PrivacyExitChannelId = 'onchain' | 'app' | 'servers'
 
 export type PrivacyWalkawayTest =
   | { passed: true }
@@ -2149,6 +2235,12 @@ export type ProjectLiquidStakingContracts =
       previousRedeemer: ChainSpecificAddress
     }
   | {
+      type: 'sweth'
+      swETH: ChainSpecificAddress
+      /** swEXIT. Its request counters give the queue wait. */
+      exitQueue: ChainSpecificAddress
+    }
+  | {
       /**
        * Any protocol, without a reader of its own: the rate is its only read,
        * so selling is the only exit counted. The token must not rebase.
@@ -2204,6 +2296,32 @@ export type ProjectLiquidStakingMarketQuote =
       pool: ChainSpecificAddress
       /** Whether the token sold is the pool's token0. */
       swap0to1: boolean
+    }
+  | {
+      /**
+       * Two steps, for a token whose only deep market pays another token:
+       * a Curve pool sells it for `token`, then `token` sells for WETH. The
+       * second step is quoted for one `token` and scaled to what the first
+       * step paid.
+       */
+      type: 'via'
+      /** The token the first step pays. */
+      token: ChainSpecificAddress
+      /** `j` is `token`'s index in the pool. */
+      first: {
+        type: 'curve' | 'curveCrypto'
+        pool: ChainSpecificAddress
+        i: number
+        j: number
+      }
+      /**
+       * Ways to sell `token` for WETH; the best one counts. Not Balancer: its
+       * `untilBlock` and quote version apply only to top-level quotes.
+       */
+      then: Extract<
+        ProjectLiquidStakingMarketQuote,
+        { type: 'curve' | 'curveCrypto' | 'uniswapV3' | 'pancakeV3' | 'fluid' }
+      >[]
     }
 
 export interface ProjectLivenessInfo {
@@ -2734,6 +2852,12 @@ export function isOnchainAmountFormula(
 
 // token deployed to single chain
 export type TvsToken = v.infer<typeof TvsTokenSchema>
+
+export interface TvsTokenAddress {
+  address: string
+  /** Name of the chain the contract is on, e.g. "arbitrum". */
+  chain: string
+}
 export const TvsTokenSchema = v.object({
   mode: v.enum(['auto', 'custom']),
   id: v.string().transform(TokenId),
@@ -2846,3 +2970,71 @@ export const ProjectTvsConfigSchema = v.object({
   projectId: v.string(),
   tokens: v.array(TvsTokenSchema),
 })
+
+// #region post-quantum data
+
+export type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
+
+export interface ProjectPostQuantum {
+  /** Empty once the project has migrated. */
+  contracts: ProjectPostQuantumContract[]
+  /** Set when the bytecode scan of some contract could not follow every jump
+   *  (`$precompilesIncomplete`), so a contract missing from the list is not
+   *  proof that it is safe. */
+  hasIncompletePrecompileScan?: true
+  /** When the project entered the dashboard, if later than the default. */
+  sinceTimestamp?: UnixTime
+  /** When the last affected contract was replaced. */
+  migratedAt?: UnixTime
+}
+
+/** Who has to act to move a contract off the vulnerable cryptography, as far
+ *  as discovery's mutability analysis can prove it. */
+export type ProjectPostQuantumContract = {
+  address: ChainSpecificAddress
+  name: string
+  primitives: PostQuantumPrimitive[]
+} & (
+  | {
+      /** Nobody can replace it, so users have to move to a new deployment. */
+      kind: 'userMigration'
+      mutability: 'immutable'
+      /** Names of the immutable contracts that pin it in place. */
+      blockedBy: string[]
+    }
+  | {
+      /** Some actor can upgrade it in place or swap it out in a contract that
+       *  points at it. */
+      kind: 'protocolUpgrade'
+      mutability: 'upgradeable' | 'replaceable'
+      replacedVia: PostQuantumMechanismRef[]
+    }
+  | {
+      /** A Safe or an EOA that holds a permission: its signers have to move
+       *  to new keys. */
+      kind: 'signerMigration'
+      actorType: 'safe' | 'eoa'
+    }
+  | {
+      /** Discovery can prove neither of the above. */
+      kind: 'unknown'
+      mutability: 'unknown'
+      unknownReasons: string[]
+    }
+)
+export type PostQuantumActionKind = ProjectPostQuantumContract['kind']
+
+/** One way to replace a contract: upgrading `parentAddress`, writing a new
+ *  address into its `field`, or retiring a standalone contract directly. */
+export interface PostQuantumMechanismRef {
+  parentAddress: ChainSpecificAddress
+  parentName: string
+  /** Missing when the step upgrades or retires the parent directly. */
+  field?: string
+  /** Set when the step retires a standalone parent rather than upgrading it or overwriting a field. */
+  operation?: 'retire'
+  /** Names of the actors who can take the step. */
+  actors: string[]
+}
+
+// #endregion

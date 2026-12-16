@@ -13,6 +13,7 @@ import type {
 import type { StructureConfig } from '../config/StructureConfig'
 import { makeEntryStructureConfig } from '../config/structureUtils'
 import type { AllProviders } from '../provider/AllProviders'
+import { AnalysisLookahead } from './AnalysisLookahead'
 import {
   type DiscoveryCounter,
   SimpleDiscoveryCounter,
@@ -50,6 +51,44 @@ export class DiscoveryEngine {
     timestamp: UnixTime,
     counter: DiscoveryCounter = new SimpleDiscoveryCounter(),
     betweenLevels?: BetweenLevels,
+  ): Promise<{ analyses: Analysis[]; stats: AddressStats }> {
+    // Templates written between levels change what an analysis made ahead
+    // would have been.
+    const lookahead =
+      betweenLevels === undefined
+        ? new AnalysisLookahead(config, (address, templates) =>
+            this.analyzeUnlogged(
+              allProviders,
+              config,
+              timestamp,
+              address,
+              templates,
+            ),
+          )
+        : undefined
+    try {
+      return await this.discoverLevels(
+        allProviders,
+        config,
+        timestamp,
+        counter,
+        betweenLevels,
+        lookahead,
+      )
+    } finally {
+      // An analysis made ahead that the engine never asked for must not
+      // outlive the discovery: the next one would share its requests.
+      await lookahead?.settled()
+    }
+  }
+
+  private async discoverLevels(
+    allProviders: AllProviders,
+    config: StructureConfig,
+    timestamp: UnixTime,
+    counter: DiscoveryCounter,
+    betweenLevels: BetweenLevels | undefined,
+    lookahead: AnalysisLookahead | undefined,
   ): Promise<{ analyses: Analysis[]; stats: AddressStats }> {
     const resolved: Record<string, Analysis> = {}
     // The templates each address was analyzed with, to analyze it again alike.
@@ -90,10 +129,9 @@ export class DiscoveryEngine {
       toAnalyze = {}
 
       const total = counter.getCount() + leftToAnalyze.length
-      // The addresses analyzed in this level, whose relatives are the next one.
-      const analyzed: ChainSpecificAddress[] = []
+      const analyzedNow = new Set<ChainSpecificAddress>()
 
-      await Promise.all(
+      await allOrFirstError(
         leftToAnalyze.map(async ({ address, templates }) => {
           if (config.entrypoints?.[address] !== undefined) {
             const entrypoint = config.entrypoints[address]
@@ -138,14 +176,23 @@ export class DiscoveryEngine {
             timestamp,
             address,
             templates,
+            lookahead,
           )
+          lookahead?.followAhead(analysis, depth + 1)
           resolved[address.toString()] = analysis
           suggested[address.toString()] = templates
-          analyzed.push(address)
+          analyzedNow.add(address)
           counter.increment()
           this.logObject(analysis, `↓${depth} ${counter.getCount()}/${total}`)
         }),
       )
+
+      // The addresses analyzed in this level, whose relatives are the next
+      // one. In the order of the level, not of the analyses finishing: the
+      // first template suggested for an address is the one it gets.
+      const analyzed = leftToAnalyze
+        .map(({ address }) => address)
+        .filter((address) => analyzedNow.has(address))
 
       // The relatives an address of an earlier level, analyzed again, had
       // already followed: following them again would only skip again what
@@ -216,20 +263,40 @@ export class DiscoveryEngine {
     timestamp: UnixTime,
     address: ChainSpecificAddress,
     templates: Set<string>,
+    lookahead?: AnalysisLookahead,
   ): Promise<Analysis> {
-    const chain = ChainSpecificAddress.longChain(address)
-    const provider = await allProviders.get(chain, timestamp)
     try {
-      return await this.addressAnalyzer.analyze(
-        provider,
+      if (lookahead !== undefined) {
+        return await lookahead.analysisOf(address, templates)
+      }
+      return await this.analyzeUnlogged(
+        allProviders,
+        config,
+        timestamp,
         address,
-        makeEntryStructureConfig(config, address),
         templates,
       )
     } catch (error) {
       this.logAnalysisError(address, error)
       throw error
     }
+  }
+
+  private async analyzeUnlogged(
+    allProviders: AllProviders,
+    config: StructureConfig,
+    timestamp: UnixTime,
+    address: ChainSpecificAddress,
+    templates: Set<string>,
+  ): Promise<Analysis> {
+    const chain = ChainSpecificAddress.longChain(address)
+    const provider = await allProviders.get(chain, timestamp)
+    return await this.addressAnalyzer.analyze(
+      provider,
+      address,
+      makeEntryStructureConfig(config, address),
+      templates,
+    )
   }
 
   /**
@@ -370,6 +437,25 @@ function pruneUnreachable(
     }
   }
   return reachable
+}
+
+/**
+ * Rejects with the first failure, like Promise.all, but only once every
+ * task finished: one still running after its level failed would go on to
+ * start analyses ahead after the discovery waited for them.
+ */
+async function allOrFirstError(tasks: Promise<void>[]): Promise<void> {
+  let failure: { error: unknown } | undefined
+  await Promise.all(
+    tasks.map((task) =>
+      task.catch((error: unknown) => {
+        failure ??= { error }
+      }),
+    ),
+  )
+  if (failure !== undefined) {
+    throw failure.error
+  }
 }
 
 function sameTemplates(

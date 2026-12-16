@@ -58,6 +58,7 @@ export const real: ScalingProject = orbitStackL2({
       },
     ],
     sinceTimestamp: UnixTime(1710580715),
+    untilTimestamp: UnixTime(1750747670), // archivedAt
     coingeckoPlatform: 're-al',
     apis: [
       {

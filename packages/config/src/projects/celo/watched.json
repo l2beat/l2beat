@@ -1,0 +1,12 @@
+{
+  "timestamp": 1796299415,
+  "configHash": "0x81356c0307773da9c1eb03784be319d49d0f1eb1c1d3856425468628e705d0d3",
+  "values": {
+    "audits": {
+      "celo-org/celo-monorepo:packages/protocol/security-reviews/2024_12-Cel2-TrailOfBits.pdf": {
+        "sha": "0a50f43961a687eea5f94a2b654052a9ce4a7cc4",
+        "size": 990866
+      }
+    }
+  }
+}

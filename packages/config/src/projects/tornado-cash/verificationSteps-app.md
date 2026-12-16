@@ -1,4 +1,4 @@
-These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeiayu2srl6owm6tdbik6uabcpjlji4u32dtph4yrwakreklcfprkou`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with two download fixes: Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
+These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with two download fixes: Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
 
 1. Install Docker with BuildKit, the default since Docker 23. Save this `Dockerfile` in an empty directory:
 
@@ -18,9 +18,9 @@ RUN wget -q https://github.com/ipfs/kubo/releases/download/v0.29.0/kubo_v0.29.0_
   && tar -xzf kubo_v0.29.0_linux-amd64.tar.gz && ./kubo/install.sh && rm -rf kubo kubo_v0.29.0_linux-amd64.tar.gz \
   && ipfs init
 
-# the commit that proposal 73 pinned
+# the commit that proposal 75 pinned
 ENV GIT_REPOSITORY=https://github.com/torndao777-eng/classic-ui.git
-ENV GIT_COMMIT_HASH=8af0abd14d7eeb734f943b968ce687cb5946eac6
+ENV GIT_COMMIT_HASH=4b1fbc421fbee5b9450e61f455c47686d70bb18a
 WORKDIR /app
 RUN git init && git remote add origin $GIT_REPOSITORY \
   && git fetch --depth 1 origin $GIT_COMMIT_HASH && git checkout $GIT_COMMIT_HASH

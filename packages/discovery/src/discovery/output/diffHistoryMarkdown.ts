@@ -1,4 +1,9 @@
-const DIFF_BLOCK_RE = /```diff\n([\s\S]*?)```/g
+const DIFF_BLOCK_OPEN = '```diff\n'
+const DIFF_BLOCK_CLOSE = '```'
+const HIGH_SEVERITY_RE = /^\+\+\+ severity: HIGH\b/im
+const IMPLEMENTATION_HINT_RE = /implementation/i
+const IMPLEMENTATION_FIELD_RE = /["']?\$?implementation["']?\s*:/i
+const CHANGE_LINE_RE = /^\s*[+-]\s/
 
 export interface DiffBlockSpan {
   content: string
@@ -8,47 +13,128 @@ export interface DiffBlockSpan {
 
 export function extractDiffBlockSpans(body: string): DiffBlockSpan[] {
   const spans: DiffBlockSpan[] = []
-  const re = new RegExp(DIFF_BLOCK_RE.source, 'g')
-  for (const match of body.matchAll(re)) {
+  let pos = 0
+  while (pos < body.length) {
+    const open = body.indexOf(DIFF_BLOCK_OPEN, pos)
+    if (open === -1) break
+    const contentStart = open + DIFF_BLOCK_OPEN.length
+    const close = body.indexOf(DIFF_BLOCK_CLOSE, contentStart)
+    if (close === -1) break
+    const contentEnd =
+      close > contentStart && body.charCodeAt(close - 1) === 10
+        ? close - 1
+        : close
+    const end = close + DIFF_BLOCK_CLOSE.length
     spans.push({
-      content: (match[1] ?? '').replace(/\n$/, ''),
-      start: match.index ?? 0,
-      end: (match.index ?? 0) + match[0].length,
+      content: body.slice(contentStart, contentEnd),
+      start: open,
+      end,
     })
+    pos = end
   }
   return spans
 }
 
 export function countDiffChanges(body: string): number {
-  return extractDiffBlockSpans(body)
-    .map(({ content }) => countChangesInDiff(content.split('\n')))
-    .reduce((sum, count) => sum + count, 0)
+  let count = 0
+  let pos = 0
+  while (pos < body.length) {
+    const open = body.indexOf(DIFF_BLOCK_OPEN, pos)
+    if (open === -1) break
+    const contentStart = open + DIFF_BLOCK_OPEN.length
+    const close = body.indexOf(DIFF_BLOCK_CLOSE, contentStart)
+    if (close === -1) break
+    const contentEnd =
+      close > contentStart && body.charCodeAt(close - 1) === 10
+        ? close - 1
+        : close
+    count += countChangesInRange(body, contentStart, contentEnd)
+    pos = close + DIFF_BLOCK_CLOSE.length
+  }
+  return count
 }
 
-function countChangesInDiff(lines: string[]): number {
+function countChangesInRange(body: string, start: number, end: number): number {
   let count = 0
   let previousWasChange = false
+  let lineStart = start
 
-  for (const line of lines) {
-    const isChange = isChangeLine(line)
+  while (lineStart <= end) {
+    let lineEnd = body.indexOf('\n', lineStart)
+    if (lineEnd === -1 || lineEnd > end) {
+      lineEnd = end
+    }
+    const isChange = isChangeLineInRange(body, lineStart, lineEnd)
     if (isChange && !previousWasChange) {
       count++
     }
     previousWasChange = isChange
+    if (lineEnd === end) {
+      break
+    }
+    lineStart = lineEnd + 1
   }
 
   return count
 }
 
-function isChangeLine(line: string): boolean {
-  if (line.startsWith('+++') || line.startsWith('---')) {
+function isChangeLineInRange(
+  body: string,
+  start: number,
+  end: number,
+): boolean {
+  if (start >= end) {
     return false
   }
-  return /^\s*[+-]\s/.test(line)
+  const c0 = body.charCodeAt(start)
+  if (
+    end - start >= 3 &&
+    ((c0 === 43 &&
+      body.charCodeAt(start + 1) === 43 &&
+      body.charCodeAt(start + 2) === 43) ||
+      (c0 === 45 &&
+        body.charCodeAt(start + 1) === 45 &&
+        body.charCodeAt(start + 2) === 45))
+  ) {
+    return false
+  }
+
+  let i = start
+  while (i < end) {
+    const c = body.charCodeAt(i)
+    if (isAsciiWhitespace(c)) {
+      i++
+      continue
+    }
+    if (c > 127) {
+      return CHANGE_LINE_RE.test(body.slice(start, end))
+    }
+    break
+  }
+
+  if (i + 1 >= end) {
+    return false
+  }
+  const sign = body.charCodeAt(i)
+  if (sign !== 43 && sign !== 45) {
+    return false
+  }
+  const after = body.charCodeAt(i + 1)
+  if (isAsciiWhitespace(after)) {
+    return true
+  }
+  if (after > 127) {
+    return CHANGE_LINE_RE.test(body.slice(start, end))
+  }
+  return false
+}
+
+function isAsciiWhitespace(code: number): boolean {
+  return code === 32 || (code >= 9 && code <= 13)
 }
 
 export function isHighSeverityDiffBody(body: string): boolean {
-  if (/^\+\+\+ severity: HIGH\b/im.test(body)) {
+  if (body.includes('+++') && HIGH_SEVERITY_RE.test(body)) {
     return true
   }
 
@@ -56,6 +142,10 @@ export function isHighSeverityDiffBody(body: string): boolean {
 }
 
 function containsImplementationChange(body: string): boolean {
+  if (!IMPLEMENTATION_HINT_RE.test(body)) {
+    return false
+  }
+
   const lines = body.split('\n')
 
   for (let i = 0; i < lines.length; i++) {
@@ -78,7 +168,7 @@ function containsImplementationChange(body: string): boolean {
 }
 
 function mentionsImplementationField(line: string): boolean {
-  return /["']?\$?implementation["']?\s*:/i.test(line)
+  return IMPLEMENTATION_FIELD_RE.test(line)
 }
 
 function isDiffValueLine(line: string): boolean {
@@ -86,5 +176,5 @@ function isDiffValueLine(line: string): boolean {
     return false
   }
 
-  return /^\s*[+-]\s+/.test(line)
+  return CHANGE_LINE_RE.test(line)
 }

@@ -1,3 +1,472 @@
+Generated with discovered.json: 0x11c8dc16aa394a8585a536314c2e284084b51171
+
+# Diff at Mon, 14 Dec 2026 17:52:41 GMT:
+
+- id: 7ac13468
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract Inbox (eth:0x010aDE5d8F9DC340531140802438798C189c36E0) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x74110Fb401469FEA31A10680e28c9C4c17aFdd36"]
+    }
+```
+
+```diff
+    contract Outbox (eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xf2078f19A9322E2e0Dfd02839C7D74215F2E7512"]
+    }
+```
+
+```diff
+    contract Bridge (eth:0x19df42E085e2c3fC4497172E412057F54D9f013E) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x480214c3B0707a1e083A3Ae97209FCb671471109"]
+    }
+```
+
+```diff
+    contract NitroEnclaveVerifier (eth:0x1b467761E7a125381c4f654e11B397023Fc53DD8) [espresso/Sequencing/NitroEnclaveVerifier] {
+    +++ description: ZK-backed verifier for AWS Nitro enclave attestations. Verifies ZK proofs (RiscZero, Succinct SP1 or Pico) that attest AWS Nitro cert chain validation was executed correctly off-chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0x269F6f6FC8177a5A8c475AE0e2487508634EC8Ed) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1c48b5526071EB2c89ccA3F8afC061b12944eED5"]
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x28293c7855797B0441000EF144119727f3cBCA9B) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.$bytecodeAddresses:
++        ["eth:0x0Aa9c8aB0A08a86A88A88be9c9E888ABe9082A69","eth:0x10D210525397D25117D393d517d0d2105391D151","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x24A72B20a624A22Fa2A9A1A927abAFa7ABA722A9","eth:0x24A72b20A624A22fa2A9a1A927ABAFa0a226A4A7","eth:0xD6DC5196b9E1c3fcA62CCDA876ebFFb3eDA384Ea","eth:0xa8Ae2ed62A978e2108a1C7CBfdb43a5CBfdd2aD0"]
+    }
+```
+
+```diff
+    contract Caldera Multisig 3 (eth:0x2bf43034b9559643e986A2fE3cE015a18247b904) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x47783CC0820d50324d03C8Dee07F8654ab24e573) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OneStepProofEntry (eth:0x5F8FE936F629AF71e7af6C7844692f98019d6163) [orbitstack/OneStepProofEntry] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Safe (eth:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0x7c4e8195FB560D1557C52f051dCdA4724a2894b3) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473) [orbitstack/SequencerInbox_Espresso_CAS] {
+    +++ description: Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x115615149057D1d054D7D393d517D55253950D8d","eth:0x346aA678208F56e4C126462a0B722653b1Ae44a4","eth:0x94F4a19a13C7B92b5bB71033245305946eF78452","eth:0x988d097EcB1d416ff9b0f2E4D8cEC4661F9E1871"]
+    }
+```
+
+```diff
+    contract EspressoTEEVerifier (eth:0x809375C1e76653De11AdDE7E7bB59885af89b896) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2] {
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0x8b2025e6a41CEA90F3D2aE47CBE9cAFE18eb1243) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ValidatorUtils (eth:0xA79305c7D5Ad6F8AF0292c863957a2488F13f0d1) [orbitstack/ValidatorUtils] {
+    +++ description: This contract implements view only utilities for validators.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0xB9B007aE55B81dd1498Bc500a54ad9Ae53234c9C) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xE97d5ae76694836D2e016D80469B45D7aFb2ebaB"]
+    }
+```
+
+```diff
+    contract EspressoNitroTEEVerifier (eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices] {
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0xd79fd59b73c814D9607aB93C4A1aDCea06F91692) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        ["eth:0x096B48EBeA0a49e9E8Cbeaea49E9c8ebe9082a69","eth:0x4241445f534551494e424F585f4d455353414745","eth:0x57524F4e475f434f5448524541445f454D505459"]
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0xD9d5C8456a168Dd25561064F47bF116111131B1D) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v6.1.0).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xF025D25aE360D0D33a275dF74863CCc6600E6f8E) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OneStepProverMemory (eth:0xf6a307A5868eB9c4a00F5efbD1EF8462AC63783f) [orbitstack/OneStepProverMemory] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract OneStepProverMath (eth:0xFe53F58bAd7B83B01C47CC86471507911263ac91) [orbitstack/OneStepProverMath] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract OneStepProver0 (eth:0xFe95b1f7cf7D7D14E9e38dEE0EFE1c9D3AaA3e69) [orbitstack/OneStepProver0] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+Generated with discovered.json: 0xdd06564060891f1875c83779e4be179ac8e82a54
+
+# Diff at Mon, 07 Dec 2026 10:10:11 GMT:
+
+- id: 3ddc78ad
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract RollupProxy (eth:0x28293c7855797B0441000EF144119727f3cBCA9B) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Caldera Multisig 3 (eth:0x2bf43034b9559643e986A2fE3cE015a18247b904) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EspressoTEEVerifier (eth:0x809375C1e76653De11AdDE7E7bB59885af89b896) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2] {
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0x8b2025e6a41CEA90F3D2aE47CBE9cAFE18eb1243) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0xd79fd59b73c814D9607aB93C4A1aDCea06F91692) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0xD9d5C8456a168Dd25561064F47bF116111131B1D) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v6.1.0).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+Generated with discovered.json: 0xccda1d9284156201af8cca176a92dd2c8f1fbea8
+
+# Diff at Tue, 01 Dec 2026 21:51:21 GMT:
+
+- id: 4b30a630
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795013056
+- current timestamp: 1796161680
+
+## Description
+
+EspressoNitroTEEVerifier: 1 signer added for the existing enclave hash.
+
+## Watched changes
+
+```diff
+    contract EspressoNitroTEEVerifier (eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices] {
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+      values.registeredSigners.1:
++        "eth:0x11d5D0f31A56381b7C6E0F25d6f798f3A8030756"
+    }
+```
+
+Generated with discovered.json: 0xd790ac3f62331a819e1be74b20e2d9a7f924c97a
+
+# Diff at Wed, 18 Nov 2026 14:45:22 GMT:
+
+- id: 737077f6
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@985ce2018d26fb4e764f5dc61e5e3d905efa7234 block: 1794868381
+- current timestamp: 1795013056
+
+## Description
+
+SequencerInbox upgraded: batches are now signed by Espresso's Chain Adjacent Service (CAS), a separate service running in a TEE that checks each batch against the blocks finalized on Espresso. Before, the batch poster itself had to run in a TEE and sign every batch. The signature goes in front of the batch data, posted through the standard Arbitrum batch functions, which reverted before. Empty batches now need no signature. Batch poster rotated. The first batch since the upgrade carries an AnyTrust DAC certificate (`sequencerVersion` 0x00 -> 0x88).
+
+New EspressoTEEVerifier and EspressoNitroTEEVerifier, with one registered enclave hash, the CAS image's. The verifier and its ProxyAdmin are owned by a 2/2 SafeL2 of Caldera Multisig 3 and the Safe that owned the previous verifier. The NitroEnclaveVerifier is unchanged.
+
+All 23 contracts are templatized.
+
+Implementation diffs:
+
+- SequencerInbox: https://disco.l2beat.com/diff/eth:0x2C381da225148f7d6390f0EE4A162F958ec40e7A/eth:0x346aA678208F56e4C126462a0B722653b1Ae44a4
+- EspressoTEEVerifier: https://disco.l2beat.com/diff/eth:0x51835Bbc68679Dd236cC7ed333d1F52a181975e0/eth:0x946fb276dFD92b50458170473711fd9C8cbf0FB2
+- EspressoNitroTEEVerifier: https://disco.l2beat.com/diff/eth:0x4e98A1a038831B7D756ea9214508C4b34f4e4D3a/eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract EspressoNitroTEEVerifier (eth:0x4e98A1a038831B7D756ea9214508C4b34f4e4D3a) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices]
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+```
+
+```diff
+-   Status: DELETED
+    contract ProxyAdmin (eth:0x546F30e936B1D01f8df1c356fa68833B9AFba99f) [global/ProxyAdmin]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract EspressoTEEVerifier (eth:0x5BE313094a4d35b1dB233D640176B4DD11F79b67) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro]
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+```
+
+```diff
+    contract Safe (eth:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x5BE313094a4d35b1dB233D640176B4DD11F79b67","description":"add, remove or disable supported enclave hashes.","role":".owner"},{"permission":"interact","from":"eth:0x5BE313094a4d35b1dB233D640176B4DD11F79b67","description":"change the TEE verifier contract.","role":".owner"}]
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473) [orbitstack/SequencerInbox_Espresso_CAS] {
+    +++ description: Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch.
+      template:
+-        "orbitstack/SequencerInbox_Espresso"
++        "orbitstack/SequencerInbox_Espresso_CAS"
+      sourceHashes.1:
+-        "0x02b5ed4b727632bc3bef07ea342e78a72508a1be7313d874dfd5ee7511a4e571"
++        "0x8ed81f5b8a4aad6e8e716e8dd885c13f5d8c82ea0bf065dbe075357d0c5c94d8"
+      description:
+-        "The Espresso TEE sequencer (registered in this contract) can submit transaction batches or commitments here."
++        "Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch."
+      values.$implementation:
+-        "eth:0x2C381da225148f7d6390f0EE4A162F958ec40e7A"
++        "eth:0x346aA678208F56e4C126462a0B722653b1Ae44a4"
+      values.$pastUpgrades.4:
++        ["2026-11-17T13:34:47.000Z","0xa62438aea4f65f183df95b97bdaf4fc6315122b69be8117ec2dff95dfebee455",["eth:0x346aA678208F56e4C126462a0B722653b1Ae44a4"]]
+      values.$upgradeCount:
+-        4
++        5
++++ severity: LOW
+      values.batchPosters.0:
+-        "eth:0xC5dD640885cE582464e2fCa7b169581417822e6C"
++        "eth:0xBa7F4cd9f6ad55d1e2452cdEb356CF778E242DD1"
+      values.espressoTEEVerifier:
+-        "eth:0x5BE313094a4d35b1dB233D640176B4DD11F79b67"
++        "eth:0x809375C1e76653De11AdDE7E7bB59885af89b896"
+      values.sequencerVersion:
+-        "0x00"
++        "0x88"
+      values.setIsBatchPosterCount:
+-        5
++        7
+      values.ESPRESSO_CERT_LEN:
++        137
+      implementationNames.eth:0x2C381da225148f7d6390f0EE4A162F958ec40e7A:
+-        "SequencerInbox"
+      implementationNames.eth:0x346aA678208F56e4C126462a0B722653b1Ae44a4:
++        "SequencerInbox"
+    }
+```
+
+```diff
+    EOA (eth:0xC5dD640885cE582464e2fCa7b169581417822e6C) {
+    +++ description: None
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473","description":"Can submit transaction batches or commitments to the SequencerInbox contract on the host chain.","role":".batchPosters"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract ProxyAdmin (eth:0x47783CC0820d50324d03C8Dee07F8654ab24e573) [global/ProxyAdmin]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract EspressoTEEVerifier (eth:0x809375C1e76653De11AdDE7E7bB59885af89b896) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2]
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+```
+
+```diff
++   Status: CREATED
+    contract SafeL2 (eth:0x8b2025e6a41CEA90F3D2aE47CBE9cAFE18eb1243) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract EspressoNitroTEEVerifier (eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices]
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+```
+
+## Source code changes
+
+```diff
+.../EspressoTEEVerifier.sol => /dev/null           | 7047 --------------------
+ ...0x47783CC0820d50324d03C8Dee07F8654ab24e573.sol} |    0
+ .../src/projects/appchain/.flat/SafeL2/SafeL2.sol  | 1286 ++++
+ .../projects/appchain/.flat/SafeL2/SafeProxy.p.sol |   42 +
+ .../SequencerInbox/SequencerInbox.sol              |  397 +-
+ 5 files changed, 1590 insertions(+), 7182 deletions(-)
+```
+
 Generated with discovered.json: 0xdd68704d3cdb20f53550527cc8f231cf6d8770d1
 
 # Diff at Mon, 16 Nov 2026 22:34:21 GMT:

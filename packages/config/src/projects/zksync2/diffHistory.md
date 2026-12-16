@@ -1,4 +1,203 @@
+Generated with discovered.json: 0xe5d75ffcca220150b156a896dd7112b5ac37edf9
+
+# Diff at Tue, 15 Dec 2026 10:03:37 GMT:
+
+- id: 490d54a1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796919141
+- current timestamp: 1796919141
+
+## Description
+
+Regenerate permissions after modeling ChainTypeManager executeUpgrade authority on ZK Stack Diamond contracts.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919141 (main branch discovery), not current.
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      values.chainTypeManagerOwner:
++        "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
+    }
+```
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      directlyReceivedPermissions.17:
++        {"permission":"upgrade","from":"eth:0x32400084C286CF3E17e7B677ea9583e60a000324","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner"}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      receivedPermissions.17:
++        {"permission":"upgrade","from":"eth:0x32400084C286CF3E17e7B677ea9583e60a000324","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
+Generated with discovered.json: 0x326e15b199b90d6e3d77e2d71bcd7ca93bbf3fcc
+
+# Diff at Mon, 14 Dec 2026 17:53:30 GMT:
+
+- id: ba16d9e2
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919141
+- current timestamp: 1796919141
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919141 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0x0D8d1be440f997bDB9CA44C0140fD12551f99BBB) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x1111111111111111111111111111111111111111","eth:0x4a9928907Fa80dd3c0cFBd2d30BF44160F092714","eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076","eth:0xc16161C7f704388285fE58db287F6216a350dAFA"]
+    }
+```
+
+```diff
+    contract L1ERC20Bridge_wstETH (eth:0x41527B2d03844dB6b0945f25702cB958b6d55989) [N/A] {
+    +++ description: Bridge for depositing wrapped stETH (Lido) to ZKsync Era. These deposits and withdrawals do not go through the shared Bridge.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111"]
+    }
+```
+
+```diff
+    contract L1ERC20Bridge (eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063) [N/A] {
+    +++ description: Legacy bridge for depositing ERC20 tokens to ZKsync Era. Forwards deposits and withdrawals to the BridgeHub.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x8829AD80E425C646DAB305381ff105169FeEcE56","eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB","eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6"]
+    }
+```
+
+```diff
+    contract EraMultisigValidator (eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d) [shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable] {
+    +++ description: A multisig wrapper around `ValidatorTimelock` that requires a threshold of approvals before batch execution can proceed, provides additional security through 2FA.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract L2SharedBridgeLegacy (zksync:0x11f943b2c77b743AB90f4A0Ae7d5A4e7FCA3E102) [N/A] {
+    +++ description: Legacy L2 bridge of ZKsync Era. Deploys the bridged tokens of legacy deposits as beacon proxies of the l2TokenBeacon.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+Generated with discovered.json: 0x3e168b7375dc80d62d3a681b9f32a1bfc22271d1
+
+# Diff at Thu, 10 Dec 2026 16:13:24 GMT:
+
+- id: 1a160f99
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1794319619
+- current timestamp: 1796919141
+
+## Description
+
+Validators got `UPGRADER_ROLE` permission for the main Diamond that allows them to execute a governance-approved and admin-scheduled upgrade. 
+
+## Watched changes
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.upgraderVTL.UPGRADER_ROLE:
++        {"adminRole":"DEFAULT_ADMIN_ROLE","members":["eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d"]}
+    }
+```
+
+```diff
+    contract EraMultisigValidator (eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d) [shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable] {
+    +++ description: A multisig wrapper around `ValidatorTimelock` that requires a threshold of approvals before batch execution can proceed, provides additional security through 2FA.
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776","description":"Permissioned to call `upgradeChainFromVersion()` through the ValidatorTimelock, executing the protocol upgrade (diamond cut) of the main Diamond contract that is pre-approved for its current protocol version in the ChainTypeManager.","role":".upgraderVTL"}
+    }
+```
+
 Generated with discovered.json: 0xb1f1986c223695fb8f0f8b186e5fae92053da8bf
+
+# Diff at Thu, 03 Dec 2026 12:03:46 GMT:
+
+- id: 29d17b86
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299425
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     matter-labs/era-contracts:audits/Chain-Specific Execution Delay-report.pdf: {"sha":"2a224de73eb5a5f28cf17870d827fac1f6f9269e","size":171287}
++     matter-labs/era-contracts:audits/Era v.34 Upgrade Audit (OpenZeppelin).pdf: {"sha":"844fde773bc23542100d3d2d5f1634d43a779808","size":257267}
++     matter-labs/era-contracts:audits/ZKChain Release Candidate Audit (OpenZeppelin).pdf: {"sha":"9d5486b573c97649fde140b9c5e2238853de3b7c","size":210561}
++     matter-labs/era-contracts:audits/ZKChain Release Candidate Audit (e3dd33c).pdf: {"sha":"1b00b3c2574794052d32e7ec810d0f73d4b74488","size":211594}
++     matter-labs/era-contracts:audits/ZKChain Upgrades and Libraries Diff Audit (OpenZeppelin).pdf: {"sha":"8409dc84230c3ef3dad6bb9601691f4f036d7608","size":212449}
++     matter-labs/era-contracts:audits/ZKsync Custom Asset Bridge Audit (OpenZeppelin).pdf: {"sha":"5d596d0bbe8686ee3aff3bbdf42609f775f6c6bc","size":317360}
++     matter-labs/era-contracts:audits/ZKsync EVM Emulator and Semi-abstracted Nonces Update Audit (OpenZeppelin).pdf: {"sha":"826bb1e01e9435b5a54dece407c8dacc9c1fa13e","size":243980}
++     matter-labs/era-contracts:audits/ZKsync EVM Equivalence Audit.pdf: {"sha":"5bc1e78fd1a2a24ce41d34aff1e25e02b4395a86","size":323284}
++     matter-labs/era-contracts:audits/ZKsync FFLONK Verifier Audit.pdf: {"sha":"9a82d688e3716ba90f1b8feaaf0a8dd357ee6422","size":618393}
++     matter-labs/era-contracts:audits/ZKsync FFLONK and EVM Equivalence Diff Audit.pdf: {"sha":"b83b8e62bf274f0049c8674aca4d441601f773d5","size":198419}
++     matter-labs/era-contracts:audits/ZKsync Gateway Audit (Audittens).pdf: {"sha":"ca43c831023bc53e10e8bf6d5514123379af5858","size":2993887}
++     matter-labs/era-contracts:audits/ZKsync Protocol Defense Audit - Final Report (Sept 2024).pdf: {"sha":"63bc781ee9f8d8d3173ef1b484e97e595105866c","size":252931}
++     matter-labs/era-contracts:audits/ZKsync Verifier Changes Diff Audit (OpenZeppelin).pdf: {"sha":"e4da71bca5e88b6aafbeaa2041cea73451332fc5","size":213212}
++     matter-labs/era-contracts:audits/ZKsync ZKChain and Gateway Upgrade Audit (OpenZeppelin).pdf: {"sha":"e4cee2179fc1f3130762b8f50002326985e780b3","size":301517}
++     matter-labs/era-contracts:audits/v.31 Interop Audit (OpenZeppelin).pdf: {"sha":"4e9e9679f85bb44b2a4d3137c37a7430abcab9ec","size":361404}
++     matter-labs/era-contracts:audits/v.31 Regenerated Calldata Verification (OpenZeppelin).pdf: {"sha":"14517649d50fec67ac09577bd466dcd1360d7085","size":183831}
++     matter-labs/era-contracts:audits/v.34 Multi-Proof Verification Audit (OpenZeppelin).pdf: {"sha":"45cc58c67b6c5366e0edb99b9014c95dd38e73b8","size":232315}
++     matter-labs/era-contracts:audits/v.35 Upgrades Mechanism Redesign Audit (OpenZeppelin).pdf: {"sha":"53f72e9f1d3490726e01da85c1e379d7cc19f5fd","size":435121}
++     matter-labs/era-contracts:audits/v28/ZKsync Crypto Precompile Audit.pdf: {"sha":"70e8bf80cfdeb19b304d24a620834ca3556df0a6","size":213745}
++     matter-labs/era-contracts:audits/v28/ZKsync Era-contracts Precompile Audit.pdf: {"sha":"5d4e264fc3b9a083febd14148ec47f72e3ec4b6b","size":174705}
++     matter-labs/era-contracts:audits/v28/ZKsync Protocol Precompiles Implementation Audit.pdf: {"sha":"9bb92faff05334b73d58c8a6590e80483d336c0d","size":212916}
++     matter-labs/era-contracts:audits/v28/pr-review.pdf: {"sha":"c30fd8b5c07394ba7e6e7c846dfd6e1abc27d06f","size":131656}
++     matter-labs/era-contracts:audits/v28/report-cantinacode-matter-labs-0321_final.pdf: {"sha":"106b0cc28a63ec12ccbb0d1cf12b902ba65dc8c4","size":216558}
++     matter-labs/era-contracts:audits/v33/v33 - report.pdf: {"sha":"ba7710991043f52f03b91b9939325ca48c20c18e","size":230945}
+    }
+```
 
 # Diff at Fri, 20 Nov 2026 13:08:53 GMT:
 

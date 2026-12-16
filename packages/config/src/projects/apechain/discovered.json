@@ -1,13 +1,8 @@
 {
   "name": "apechain",
-  "timestamp": 1793113693,
-  "configHash": "0xdc9b6ccd1ec4d8d8cbb3806d748898f87af902fc2a51bb92951184c5c81ca120",
+  "timestamp": 1797289455,
+  "configHash": "0x396c8fb98f3a810c7d7d98c4d873bc8610c61c65b5ce747b3df28db9209e7e58",
   "entries": [
-    {
-      "address": "arb1:0x12Ca394893d368ac9Eca0Daf9eFb3589B2088E0E",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
     {
       "name": "NitroEnclaveVerifier",
       "address": "arb1:0x1b467761E7a125381c4f654e11B397023Fc53DD8",
@@ -54,6 +49,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xFa76A234b41f932Fa769f92d85574e1BEEfE8218",
         "$pastUpgrades": [
           [
@@ -134,18 +130,25 @@
           "arb1:0x8765bb776b00A14198025283988c23F72D330E2a",
           "arb1:0x65c10dD3d50B10D0E1Bb459675b03367B1b52eD1"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x462284f2b1dc9ce80f6c014bf156a3296fe4271baefef7f11f4063a7c5fc06c2",
         "getChainId": 42161,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
-        "nonce": 13,
+        "nonce": 18,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
         "arb1:0x2B1FbeE3c7D278bFD9E179893FF304fE49FA7DDF": "SafeProxy",
         "arb1:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": "SafeL2"
       }
+    },
+    {
+      "name": "Caldera",
+      "address": "arb1:0x356000Cec4fC967f8FC372381D983426760A0391",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "RollupProxy",
@@ -186,7 +189,7 @@
         ],
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "arb1:0x0000000000000000000000000000000000000000",
-        "arbOsFromWmRoot": "0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996be3a2d2b19813e83",
+        "arbOsFromWmRoot": "0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473",
         "baseStake": "100000000000000000",
         "bridge": "arb1:0x6B71AFb4b7725227ab944c96FE018AB9dc0434b8",
         "chainId": 33139,
@@ -195,13 +198,13 @@
         "confirmPeriodBlocks": 45818,
         "currentRequiredStake": "100000000000000000",
         "extraChallengeTimeBlocks": 200,
-        "firstUnresolvedNode": 18439,
+        "firstUnresolvedNode": 19447,
         "inbox": "arb1:0x1B98e4ED82Ee1a91A65a38C690e2266364064D15",
         "isERC20Enabled": false,
         "isPostBoLD": false,
         "lastStakeBlock": 20628667,
-        "latestConfirmed": 18438,
-        "latestNodeCreated": 18590,
+        "latestConfirmed": 19446,
+        "latestNodeCreated": 19578,
         "loserStakeEscrow": "arb1:0x5737CDBb3a67001441C0DA8b86e6b1826705601c",
         "minimumAssertionPeriod": 75,
         "outbox": "arb1:0x4F405BA65291063d8A524c2bDf55d4e67405c2aF",
@@ -219,7 +222,7 @@
         "validatorUtils": "arb1:0xaB36aec5517C346D21b9C19429BAA5aa87D17fCa",
         "validatorWalletCreator": "arb1:0x5a6C98F6A60BDC02cE4d8AD43b4Fc88Fe5b38856",
         "validatorWhitelistDisabled": false,
-        "wasmModuleRoot": "0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996be3a2d2b19813e83",
+        "wasmModuleRoot": "0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473",
         "zombieAddress": [],
         "zombieCount": 0,
         "zombieLatestStakedNode": []
@@ -330,6 +333,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x4D92EE5cCA2A93b30549a6398C063861F18B6726",
         "$pastUpgrades": [
           [
@@ -391,6 +395,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "arb1:0x62ea938a30826c8794C8B8BbA775B91cAE3B849A",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "arb1:0x65c10dD3d50B10D0E1Bb459675b03367B1b52eD1",
       "type": "EOA",
       "proxyType": "EOA"
@@ -417,6 +426,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x20B3C55fe4ecd989beB56E13b2A726110f0c3619",
         "$pastUpgrades": [
           [
@@ -434,7 +444,7 @@
         "allowedOutboxList": [
           "arb1:0x4F405BA65291063d8A524c2bDf55d4e67405c2aF"
         ],
-        "delayedMessageCount": 1284,
+        "delayedMessageCount": 1311,
         "inboxHistory": [
           "arb1:0x1B98e4ED82Ee1a91A65a38C690e2266364064D15",
           "arb1:0xf383814AE1eD316ed7d6FeA28810C77E8a15A49F",
@@ -445,8 +455,8 @@
         "outboxHistory": ["arb1:0x4F405BA65291063d8A524c2bDf55d4e67405c2aF"],
         "rollup": "arb1:0x374de579AE15aD59eD0519aeAf1A23F348Df259c",
         "sequencerInbox": "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C",
-        "sequencerMessageCount": 102056,
-        "sequencerReportedSubMessageCount": 53163489
+        "sequencerMessageCount": 104585,
+        "sequencerReportedSubMessageCount": 57260837
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -502,18 +512,65 @@
           "arb1:0x5E768dd03BD821703ef825e057434De85913EEAC",
           "arb1:0xd16384742f34511ade0555bC6312A284Ab1339bA"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xe9d88a0c16a72a228eb14e40bc8da2e839d32257df5479740ffc147dcb6a414c",
         "getChainId": 42161,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 30,
+        "nonce": 32,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
         "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5": "SafeProxy",
         "arb1:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": "SafeL2"
       }
+    },
+    {
+      "name": "Caldera Multisig 1",
+      "address": "arb1:0x6FD149B3d41fd860B9Da1A6fE54e902eF41F68BF",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0x81a7349eebb98ac33b0bc6842e3cb258034a8f2a4ba004570bb8e2e25947f9ff",
+        "0xf88f29d444411e68fef376c8e035ef1f39314143a7b6aff952709203095663bd"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "arb1:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A",
+      "sinceTimestamp": 1709766231,
+      "sinceBlock": 187813903,
+      "values": {
+        "$immutable": false,
+        "$implementation": "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
+        "$members": [
+          "arb1:0x9ed35515aAF24a6d236ff2C95c67e29a335bE291",
+          "arb1:0xe5219fe14E2FD520Ff80be036790913053d1575d",
+          "arb1:0x62ea938a30826c8794C8B8BbA775B91cAE3B849A",
+          "arb1:0x9e14B1baFCEB80B67934aBE4fB00a7291aCfBcD0",
+          "arb1:0xe62a4A1e6D237d6fc40d88F819D5cE580a996A6b",
+          "arb1:0xFcB26a1DbFafF84b91f1b7D9026DA63007b88D3c",
+          "arb1:0xbf853295743511e8DC5F03809d209C33fC136d24",
+          "arb1:0x356000Cec4fC967f8FC372381D983426760A0391"
+        ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
+        "$threshold": 3,
+        "domainSeparator": "0xeb75286128f8b958bb9a8db0f4f446758af4c721059060ccbd44ff0cb027027e",
+        "getChainId": 42161,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "3 of 8 (38%)",
+        "nonce": 150,
+        "VERSION": "1.3.0"
+      },
+      "implementationNames": {
+        "arb1:0x6FD149B3d41fd860B9Da1A6fE54e902eF41F68BF": "GnosisSafeProxy",
+        "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": "GnosisSafeL2"
+      }
+    },
+    {
+      "address": "arb1:0x80E75C83039c876578Ef3E135583dD52a0Fe6129",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "arb1:0x8765bb776b00A14198025283988c23F72D330E2a",
@@ -540,74 +597,40 @@
       }
     },
     {
+      "address": "arb1:0x9e14B1baFCEB80B67934aBE4fB00a7291aCfBcD0",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "arb1:0x9ed35515aAF24a6d236ff2C95c67e29a335bE291",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "arb1:0x9FF10437A160d676ef4DdA530fE4a577E6bFA54B",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "ProxyAdmin",
-      "address": "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870",
+      "address": "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e",
       "type": "Contract",
       "template": "global/ProxyAdmin",
       "sourceHashes": [
         "0x8fd8f837bb320bd2a7463c103bea2ff207b0969b5795f320a6c868858aa92074"
       ],
       "proxyType": "immutable",
-      "deployerAddress": "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E",
-      "sinceTimestamp": 1781205668,
-      "sinceBlock": 472473381,
+      "deployerAddress": "arb1:0x02867114B27d686f3565E2060424e985a1E565f5",
+      "sinceTimestamp": 1796663729,
+      "sinceBlock": 531171060,
       "values": {
         "$immutable": true,
-        "owner": "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E",
+        "owner": "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
       "implementationNames": {
-        "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870": "ProxyAdmin"
-      }
-    },
-    {
-      "name": "EspressoTEEVerifier",
-      "address": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-      "type": "Contract",
-      "template": "espresso/Sequencing/EspressoTEEVerifier_onlyNitro",
-      "sourceHashes": [
-        "0x3dba0a8d6ee0f10809e376b272f6019a7f88eecc3080236beeb9bd3c61c21bbc",
-        "0x90209df739286de5ae565290370f3dd00b50f97e0ca14389aa20818ed3f3e3ca"
-      ],
-      "proxyType": "EIP1967 proxy",
-      "description": "TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.",
-      "deployerAddress": "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E",
-      "sinceTimestamp": 1781205668,
-      "sinceBlock": 472473381,
-      "values": {
-        "$admin": "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870",
-        "$implementation": "arb1:0xDc015036Da095a8453bd6bBf06D877377c6064B7",
-        "$pastUpgrades": [
-          [
-            "2026-06-11T19:21:08.000Z",
-            "0x847acae864306fba0c5033a66a3b784d567d5fbcfc46b6b50c3b8217b5641cb1",
-            ["arb1:0xDc015036Da095a8453bd6bBf06D877377c6064B7"]
-          ]
-        ],
-        "$upgradeCount": 1,
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "EspressoTEEVerifier",
-          "version": "1",
-          "chainId": 42161,
-          "verifyingContract": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "espressoNitroTEEVerifier": "arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35",
-        "getGuardians": [],
-        "guardianCount": 0,
-        "owner": "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5",
-        "pendingOwner": "arb1:0x0000000000000000000000000000000000000000"
-      },
-      "fieldMeta": {
-        "owner": { "severity": "HIGH" },
-        "espressoNitroTEEVerifier": { "severity": "HIGH" }
-      },
-      "implementationNames": {
-        "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb": "TransparentUpgradeableProxy",
-        "arb1:0xDc015036Da095a8453bd6bBf06D877377c6064B7": "EspressoTEEVerifier"
+        "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e": "ProxyAdmin"
       }
     },
     {
@@ -677,6 +700,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x6Feb471ce7D32ee16047F1A983ac4f592df96526",
         "$pastUpgrades": [
           [
@@ -732,46 +756,12 @@
       "proxyType": "EOA"
     },
     {
-      "name": "EspressoNitroTEEVerifier",
-      "address": "arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35",
-      "type": "Contract",
-      "template": "espresso/Sequencing/EspressoNitroTEEVerifier_WithServices",
-      "sourceHashes": [
-        "0xbe95b49a1d5f9339a3432f5409e7d977bb5eb3652e62dea46484ad626e0fd5c7"
-      ],
-      "proxyType": "immutable",
-      "description": "Verifies attestations of an AWS Nitro TEE. \nNote: currently only Succinct proofs are used.",
-      "deployerAddress": "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E",
-      "sinceTimestamp": 1781205669,
-      "sinceBlock": 472473387,
-      "values": {
-        "$immutable": true,
-        "nitroEnclaveVerifier": "arb1:0x1b467761E7a125381c4f654e11B397023Fc53DD8",
-        "registeredSigners": [
-          "arb1:0xbc04816b1AB46eFA64Ffce2E86CE428c25bc7CE7",
-          "arb1:0x12Ca394893d368ac9Eca0Daf9eFb3589B2088E0E"
-        ],
-        "teeVerifier": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-        "validEnclaveHashes": [
-          "0x025b20bb8cd6aebf15f787050c19291014ec2ef70cf045f756c3a90d2a672373",
-          "0x583e7aa038d9dbd6ac02ff85270ad47c76b68899886f63563c59e7e1589d2145"
-        ]
-      },
-      "fieldMeta": {
-        "teeVerifier": { "severity": "HIGH" },
-        "validEnclaveHashes": { "severity": "HIGH" }
-      },
-      "implementationNames": {
-        "arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35": "EspressoNitroTEEVerifier"
-      }
-    },
-    {
-      "address": "arb1:0xbc04816b1AB46eFA64Ffce2E86CE428c25bc7CE7",
+      "address": "arb1:0xbc1Cb7133f080eB61262dafB77788B95e208B77F",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
-      "address": "arb1:0xbc1Cb7133f080eB61262dafB77788B95e208B77F",
+      "address": "arb1:0xbf853295743511e8DC5F03809d209C33fC136d24",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -784,6 +774,41 @@
       "address": "arb1:0xd16384742f34511ade0555bC6312A284Ab1339bA",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "SafeL2",
+      "address": "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0x076f4dffc7979344d7d248e876b1a947d75ebdf18b5746e3e2305d62eab1ab05"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "arb1:0x02867114B27d686f3565E2060424e985a1E565f5",
+      "sinceTimestamp": 1796227077,
+      "sinceBlock": 529499249,
+      "values": {
+        "$immutable": false,
+        "$implementation": "arb1:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+        "$members": [
+          "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5",
+          "arb1:0x6FD149B3d41fd860B9Da1A6fE54e902eF41F68BF"
+        ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
+        "$threshold": 2,
+        "domainSeparator": "0x115ece08e6f8964cfffb377554ec80fcd4bdca8673d8a89184caea042ae20ad1",
+        "getChainId": 42161,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "2 of 2 (100%)",
+        "nonce": 2,
+        "VERSION": "1.4.1"
+      },
+      "implementationNames": {
+        "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744": "SafeProxy",
+        "arb1:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": "SafeL2"
+      }
     },
     {
       "name": "SP1Verifier",
@@ -825,6 +850,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xdbE68E9e47c4AC96Ab1300902b4B87A7E6470786",
         "$pastUpgrades": [
           [
@@ -865,7 +891,63 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "EspressoTEEVerifier",
+      "address": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+      "type": "Contract",
+      "template": "espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2",
+      "sourceHashes": [
+        "0x3dba0a8d6ee0f10809e376b272f6019a7f88eecc3080236beeb9bd3c61c21bbc",
+        "0x7181bd0e5b86d5745517ddd2c5e8c7e05a7c6eff3bd7961516d5c3500afdba9a"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.",
+      "deployerAddress": "arb1:0x02867114B27d686f3565E2060424e985a1E565f5",
+      "sinceTimestamp": 1796663729,
+      "sinceBlock": 531171060,
+      "values": {
+        "$admin": "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e",
+        "$adminProvenance": "slot",
+        "$implementation": "arb1:0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD",
+        "$pastUpgrades": [
+          [
+            "2026-12-07T17:15:29.000Z",
+            "0x107de217e098a24e875e4f85d49961848f176d648cf4ab9b48bd76c1039be1ce",
+            ["arb1:0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "espressoNitroTEEVerifier": "arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E",
+        "getGuardians": [],
+        "owner": "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744",
+        "pendingOwner": "arb1:0x0000000000000000000000000000000000000000"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "HIGH" },
+        "espressoNitroTEEVerifier": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475": "TransparentUpgradeableProxy",
+        "arb1:0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD": ""
+      },
+      "references": [
+        {
+          "text": "Source Code",
+          "href": "https://repo.sourcify.dev/42161/0xD7C4EfC464A6dFF9f8886d1cb826eFc521a078FD"
+        }
+      ]
+    },
+    {
       "address": "arb1:0xe2d8761a2a87b06413e39D08C31b683cDD4dF4a4",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "arb1:0xe5219fe14E2FD520Ff80be036790913053d1575d",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "arb1:0xe62a4A1e6D237d6fc40d88F819D5cE580a996A6b",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -873,13 +955,13 @@
       "name": "SequencerInbox",
       "address": "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C",
       "type": "Contract",
-      "template": "orbitstack/SequencerInbox_Espresso",
+      "template": "orbitstack/SequencerInbox_Espresso_CAS",
       "sourceHashes": [
         "0xa7e3f6c355703ed46fcb2156862c4f01792b87beb10a87a81ce3bd5beee79b67",
-        "0x02b5ed4b727632bc3bef07ea342e78a72508a1be7313d874dfd5ee7511a4e571"
+        "0x8ed81f5b8a4aad6e8e716e8dd885c13f5d8c82ea0bf065dbe075357d0c5c94d8"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "The Espresso TEE sequencer (registered in this contract) can submit transaction batches or commitments here.",
+      "description": "Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch.",
       "critical": true,
       "ignoreInWatchMode": [
         "batchCount",
@@ -891,7 +973,8 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
-        "$implementation": "arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575",
+        "$adminProvenance": "slot",
+        "$implementation": "arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527",
         "$pastUpgrades": [
           [
             "2024-08-28T16:45:22.000Z",
@@ -907,47 +990,49 @@
             "2025-10-14T19:31:30.000Z",
             "0xf2787805eb5c45529aacb68a446f51693fa2ffabbbe77585921d236a9b43d97a",
             ["arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575"]
+          ],
+          [
+            "2026-12-08T23:41:48.000Z",
+            "0x38f45c9198b10ae5901cc1b92571d5fe4c1b1a997637497d22109fdb9cdc0304",
+            ["arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527"]
           ]
         ],
-        "$upgradeCount": 3,
-        "batchCount": 102056,
+        "$upgradeCount": 4,
+        "batchCount": 104585,
         "batchPosterManager": "arb1:0x3918b6ecc471211a942B0A904fbFb36302348f6B",
-        "batchPosters": ["arb1:0x3918b6ecc471211a942B0A904fbFb36302348f6B"],
+        "batchPosters": ["arb1:0x9FF10437A160d676ef4DdA530fE4a577E6bFA54B"],
         "bridge": "arb1:0x6B71AFb4b7725227ab944c96FE018AB9dc0434b8",
         "BROTLI_MESSAGE_HEADER_FLAG": "0x00",
         "dacKeyset": {
-          "requiredSignatures": 5,
-          "membersCount": 7,
+          "requiredSignatures": 2,
+          "membersCount": 3,
           "blsSignatures": [
+            "YBYz7pq52RdV2sy0RXzbdAC5lxMj9jfJ5er3kIoCExnq5Y5sMcvjnSyhnbX4p+Tugg7UkX+1ZYZJmbdpynjLqmoFP2EBEFU1xS43apaOGLi3dzHefw9PqK2KTmiOL9hAlQQypV4qurFOqyZ3uT2QRADoFSHJgb91wRaqHiRfxlYa2hvUfjlkZGU7lGn9ARqI/hJsFG48feHCZVnbyu6tfR95qGnoIb7Ag0n/68vD8dhmfgdjbANHjj08+qPd4YW25AAadZDXUfESz4eMI1rfFjsz1FJspycxYS23KanYs22WMt0pp5p2EmNXP0RDtTUh4AkZOGNl3S5R9JS+FDFOdl5OrSgJEBgsUZ/gR/rzH9AGqG8phbynGBcy4DmtTfm/Lg==",
             "YBChLou/JmqGQ88As1DqIDZTVxhEGZql0T82tJ9cHDBT+QIH3soWDrJF2pBjoioXPgGupTlHO2ns/Kd/+b1evkMELRoinpNWiXm1n67h4j/G6d/uCdGUhhCZL3jyq9+YTw1caZ95z15Hn1/Nd/C6k5FseJBOWncao5WSe1+PSGHXW9FGLRkqUEen8V2CCgN6ZwXFLtDI/PFKZ7WP+VOVckUA+QMnoRCmw78WSmUkAfFhdjC/e2+P2KCIxkOhN5ibrxBO/fKJFeF2EKLkfBY8QU9+8I4yT0oeDzVLUMh8B3BE6ax6vfqnS4NKZgnt/TDwUgZzs5Uno9hR6zWlaMx/HoDhvCS08VbbAMN3wvH11+UGq4070oAEEhQqZ+qYDZGL5Q==",
-            "YAdccOhhdoR5ebeCBUcvB3zjr4PdODevdDf0apPH2L8OCWg43TM0guKRXrjBmpjLuBcESfCL46t/cOIHJKIxMWAoUuN/7iCFH0OlwNocn54eBd9h8+JY3G6f3o5oCneT1BIWORoXDL2QcjT6CBPT4ozcMx+zlE6JC8HwBo2YTte6XEuZ4ohTHgvbLCVay4GxcBLvO+W67sFglvcq93gXUN2jkWQLQf0PdxCAUv9N4tAZDdj1KCkDP3Q1hzrTe7s89xHT7fH1pHeJPvqfXlO5Tx0JdG1HxfXiDTFj+/yvUQtRzPqG0N1s8INJpAmPje2UXA+OYRgbE0YHcjZPshExGyji5I2JINMXZlF5EK/fMPtnl9+l2nJbL8HcNHkKHDcFRw==",
-            "YAXjOqC2gc4lRXpkO/FjZc/NnLS2XqqEkuKXQQEZo0XEODZ1VMJ9SqUUFagcKcaaiAKiAzPA0MtWhAv5qAs5o84USo/1s2ul5GJGzOVgX4zF9ugLBkP6QHApvh84yW1utwIv9iFHgE6Kzy/pzjVyJ2PUPlZrdu3lK4PZtyW6YAQjoLuzzfzO1ptc/iZieCOjTQ6UCCzS6Ag8YzkkLqSYCxOSPvJKUIBUlD8LxSnaPF+5l0VSTGw2Xlpwl7ZORurfTQe6rCaqRSn6bJqY48V1jHB1R1c0z8hIvNrDrd8bJzbg3Mw0vhYNxz6o3dgyNcDmixAG4cv5kmKiWnKLFmUcgq2Ay6dflAauELpfILtgYanZtVlndgEHaOnprzrFKoS9gQ==",
-            "YBMdsmrIuvbmaOrRKmRJFWi/+jDtQrEVHkfPZYyhCuc+6DH75M9LZz2mOq+4E1xFOxe8vmZiqXMFi2BQ4INK/ADW6wq6z6XijEbgyP6z1gkHCBNjRC97eJqix+GVdeV+OASNy+3mRPcWFABm0IXREhcQCBU2MNeMHBBw/UdQ6JX3LUHAsMBgIHBU72yT2DljgwDLuaZJu8C/WXiQvM8kTzb/4vMiSoPuuEzyhACu2JdBuxIXZrugr1WIejjpuZN1Zg/q3XtqoyucQQDddZVHnXxtEOMwNp6X9eWjFeBWnCXsz/DDjBTL986n/Kr43o7BdRXX9JZxTqVdVBrUY9an5Acg8P71088NESuILnJ6f4EZas52K2Sb5z6zOl8ntOTiDQ==",
-            "YBW9i8DrZvh+IE2YBRep19lmgDUy2CdHSgpC8/22ZqoThpA9IPUN+VspgsTMb4z60xLoUcArng8j3kcVagIY5nPsB9vefk/6HSWYlOMwsirVXIYt59+w6B90uq2ca+Npog/6coVFJvdvOVXDa4A0mqwAgLI0BX4RClX/aTIT5LzxkBFUcvk0/p0iu7FGqeedywbmZjTAfA8YUOD/uoFU1bFUFJ5SYj5w5Dxv6BSFAiKdpxrEMQ2XiHFCfXSQ4WYyVgn9fpDlFDFBhyRRZTzJjoJA8B9IyeG7gF18Gz7gNIAY3Fge8EzKv7StfW3kIh1B7wXCTnXWm9fLG8a8bSYX3iDScWVOPT1xid05ISKN3OLhVZE506Lgz0z9YOp348Q8xg==",
-            "YBKV+CcqQJhWeWALOUzGG4ipJ1Ml9KvS0ECrQKAC3t2TwZmKJEvNK7YBFRRGzwqWLwPdn+hBv7mdIokYmYu3Drow5M1aM3QfhWz4O0JS+BmU6nGc+YfVb1ke1fOZm+60YQcEGjtbRVVsM2b/fo3cRlUXCV5Y1RlcQiQ/whCn2XD6CHrs+w15JqzdjEeog3I0bAb95S75EAikb2exZyEUV1gt0JziWKKrM2FjLZEtDV5UM7xU+DvleRJS0SNxI6aorAB+cQ+YAHRgQFWVnyll5eq9yn7lryDiyCZ0JWilsyFp7009bjGNig4DKqEujTDwaBMSuQ5YmJUzflwSh5bAOEc73za02NTilUtKffLAIvh79wAcOw81/YVPX83yi72PQQ==",
-            "YBYz7pq52RdV2sy0RXzbdAC5lxMj9jfJ5er3kIoCExnq5Y5sMcvjnSyhnbX4p+Tugg7UkX+1ZYZJmbdpynjLqmoFP2EBEFU1xS43apaOGLi3dzHefw9PqK2KTmiOL9hAlQQypV4qurFOqyZ3uT2QRADoFSHJgb91wRaqHiRfxlYa2hvUfjlkZGU7lGn9ARqI/hJsFG48feHCZVnbyu6tfR95qGnoIb7Ag0n/68vD8dhmfgdjbANHjj08+qPd4YW25AAadZDXUfESz4eMI1rfFjsz1FJspycxYS23KanYs22WMt0pp5p2EmNXP0RDtTUh4AkZOGNl3S5R9JS+FDFOdl5OrSgJEBgsUZ/gR/rzH9AGqG8phbynGBcy4DmtTfm/Lg=="
+            "YBKV+CcqQJhWeWALOUzGG4ipJ1Ml9KvS0ECrQKAC3t2TwZmKJEvNK7YBFRRGzwqWLwPdn+hBv7mdIokYmYu3Drow5M1aM3QfhWz4O0JS+BmU6nGc+YfVb1ke1fOZm+60YQcEGjtbRVVsM2b/fo3cRlUXCV5Y1RlcQiQ/whCn2XD6CHrs+w15JqzdjEeog3I0bAb95S75EAikb2exZyEUV1gt0JziWKKrM2FjLZEtDV5UM7xU+DvleRJS0SNxI6aorAB+cQ+YAHRgQFWVnyll5eq9yn7lryDiyCZ0JWilsyFp7009bjGNig4DKqEujTDwaBMSuQ5YmJUzflwSh5bAOEc73za02NTilUtKffLAIvh79wAcOw81/YVPX83yi72PQQ=="
           ]
         },
         "DAS_MESSAGE_HEADER_FLAG": "0x80",
         "DATA_AUTHENTICATED_FLAG": "0x40",
         "DATA_BLOB_HEADER_FLAG": "0x50",
-        "espressoTEEVerifier": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
+        "ESPRESSO_CERT_LEN": 137,
+        "espressoTEEVerifier": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
         "HEADER_LENGTH": 40,
         "isUsingFeeToken": true,
-        "keySetUpdates": 1,
+        "keySetUpdates": 2,
         "maxDataSize": 104857,
         "maxTimeVariation": {
-          "delayBlocks": 21600,
+          "delayBlocks": 64800,
           "futureBlocks": 300,
-          "delaySeconds": 259200,
+          "delaySeconds": 777600,
           "futureSeconds": 3600
         },
         "postsBlobs": false,
         "reader4844": "arb1:0x0000000000000000000000000000000000000000",
         "rollup": "arb1:0x374de579AE15aD59eD0519aeAf1A23F348Df259c",
         "sequencerVersion": "0x88",
-        "setIsBatchPosterCount": 3,
-        "totalDelayedMessagesRead": 1284,
+        "setIsBatchPosterCount": 5,
+        "totalDelayedMessagesRead": 1311,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -960,7 +1045,7 @@
       },
       "implementationNames": {
         "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C": "TransparentUpgradeableProxy",
-        "arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575": "SequencerInbox"
+        "arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527": "SequencerInbox"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -981,6 +1066,7 @@
       "sinceBlock": 247653199,
       "values": {
         "$admin": "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xF088dccfD7d39b24Ce0D4c91a4fEC3F56e3DBC96",
         "$pastUpgrades": [
           [
@@ -1004,7 +1090,39 @@
       }
     },
     {
-      "address": "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E",
+      "name": "EspressoNitroTEEVerifier",
+      "address": "arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E",
+      "type": "Contract",
+      "template": "espresso/Sequencing/EspressoNitroTEEVerifier_WithServices",
+      "sourceHashes": [
+        "0xbe95b49a1d5f9339a3432f5409e7d977bb5eb3652e62dea46484ad626e0fd5c7"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies attestations of an AWS Nitro TEE. \nNote: currently only Succinct proofs are used.",
+      "deployerAddress": "arb1:0x02867114B27d686f3565E2060424e985a1E565f5",
+      "sinceTimestamp": 1796663731,
+      "sinceBlock": 531171068,
+      "values": {
+        "$immutable": true,
+        "nitroEnclaveVerifier": "arb1:0x1b467761E7a125381c4f654e11B397023Fc53DD8",
+        "registeredSigners": [
+          "arb1:0x80E75C83039c876578Ef3E135583dD52a0Fe6129"
+        ],
+        "teeVerifier": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+        "validEnclaveHashes": [
+          "0xf66d76d35b69f53cd033749daa7a538745adec7f3d6a8e3fafa9ccd4f0561a1f"
+        ]
+      },
+      "fieldMeta": {
+        "teeVerifier": { "severity": "HIGH" },
+        "validEnclaveHashes": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E": "EspressoNitroTEEVerifier"
+      }
+    },
+    {
+      "address": "arb1:0xFcB26a1DbFafF84b91f1b7D9026DA63007b88D3c",
       "type": "EOA",
       "proxyType": "EOA"
     }
@@ -1365,6 +1483,140 @@
       "event UpgradedSecondary(address indexed implementation)",
       "function initializeProxy(tuple(uint64 confirmPeriodBlocks, uint64 extraChallengeTimeBlocks, address stakeToken, uint256 baseStake, bytes32 wasmModuleRoot, address owner, address loserStakeEscrow, uint256 chainId, string chainConfig, uint64 genesisBlockNum, tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) sequencerInboxMaxTimeVariation) config, tuple(address bridge, address sequencerInbox, address inbox, address outbox, address rollupEventInbox, address challengeManager, address rollupAdminLogic, address rollupUserLogic, address validatorUtils, address validatorWalletCreator) connectedContracts)"
     ],
+    "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
+      "event AddedOwner(address owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address handler)",
+      "event ChangedGuard(address guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
+      "event RemovedOwner(address owner)",
+      "event SafeModuleTransaction(address module, address to, uint256 value, bytes data, uint8 operation)",
+      "event SafeMultiSigTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, bytes additionalInfo)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "arb1:0x3ec8672572fFcd965cdE23f91bc1EC99CBb43527": [
+      "constructor(uint256 _maxDataSize, address reader4844_, bool _isUsingFeeToken)",
+      "error AlreadyInit()",
+      "error AlreadyValidDASKeyset(bytes32)",
+      "error BadMaxTimeVariation()",
+      "error BadPostUpgradeInit()",
+      "error BadSequencerNumber(uint256 stored, uint256 received)",
+      "error DataBlobsNotSupported()",
+      "error DataTooLarge(uint256 dataLength, uint256 maxDataLength)",
+      "error DelayedBackwards()",
+      "error DelayedTooFar()",
+      "error Deprecated()",
+      "error ForceIncludeBlockTooSoon()",
+      "error ForceIncludeTimeTooSoon()",
+      "error HadZeroInit()",
+      "error IncorrectMessagePreimage()",
+      "error InitParamZero(string name)",
+      "error InvalidCasCertificate()",
+      "error InvalidHeaderFlag(bytes1)",
+      "error MissingDataHashes()",
+      "error NativeTokenMismatch()",
+      "error NoSuchKeyset(bytes32)",
+      "error NotBatchPoster()",
+      "error NotBatchPosterManager(address)",
+      "error NotCodelessOrigin()",
+      "error NotForked()",
+      "error NotOwner(address sender, address owner)",
+      "error RollupNotChanged()",
+      "error TEEVerificationFailed()",
+      "event EspressoCertificateVerified(uint256 hotshotBlock, uint256 delayedMessageRead, uint256 messageCount)",
+      "event EspressoTEEVerifierSet(address espressoTEEVerifier)",
+      "event InboxMessageDelivered(uint256 indexed messageNum, bytes data)",
+      "event InboxMessageDeliveredFromOrigin(uint256 indexed messageNum)",
+      "event InvalidateKeyset(bytes32 indexed keysetHash)",
+      "event OwnerFunctionCalled(uint256 indexed id)",
+      "event SequencerBatchData(uint256 indexed batchSequenceNumber, bytes data)",
+      "event SequencerBatchDelivered(uint256 indexed batchSequenceNumber, bytes32 indexed beforeAcc, bytes32 indexed afterAcc, bytes32 delayedAcc, uint256 afterDelayedMessagesRead, tuple(uint64 minTimestamp, uint64 maxTimestamp, uint64 minBlockNumber, uint64 maxBlockNumber) timeBounds, uint8 dataLocation)",
+      "event SetValidKeyset(bytes32 indexed keysetHash, bytes keysetBytes)",
+      "event TEESignatureVerified(uint256 indexed sequenceNumber, uint256 indexed hotshotHeight)",
+      "function BROTLI_MESSAGE_HEADER_FLAG() view returns (bytes1)",
+      "function DAS_MESSAGE_HEADER_FLAG() view returns (bytes1)",
+      "function DATA_AUTHENTICATED_FLAG() view returns (bytes1)",
+      "function DATA_BLOB_HEADER_FLAG() view returns (bytes1)",
+      "function ESPRESSO_CERT_LEN() view returns (uint256)",
+      "function HEADER_LENGTH() view returns (uint256)",
+      "function TREE_DAS_MESSAGE_HEADER_FLAG() view returns (bytes1)",
+      "function ZERO_HEAVY_MESSAGE_HEADER_FLAG() view returns (bytes1)",
+      "function addSequencerL2Batch(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
+      "function addSequencerL2Batch(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount)",
+      "function addSequencerL2BatchFromBlobs(uint256 sequenceNumber, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount)",
+      "function addSequencerL2BatchFromBlobs(uint256 sequenceNumber, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
+      "function addSequencerL2BatchFromOrigin(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
+      "function addSequencerL2BatchFromOrigin(uint256 sequencerNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder) pure",
+      "function addSequencerL2BatchFromOrigin(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount)",
+      "function batchCount() view returns (uint256)",
+      "function batchPosterManager() view returns (address)",
+      "function bridge() view returns (address)",
+      "function dasKeySetInfo(bytes32) view returns (bool isValidKeyset, uint64 creationBlock)",
+      "function espressoTEEVerifier() view returns (address)",
+      "function forceInclusion(uint256 _totalDelayedMessagesRead, uint8 kind, uint64[2] l1BlockAndTime, uint256 baseFeeL1, address sender, bytes32 messageDataHash)",
+      "function getKeysetCreationBlock(bytes32 ksHash) view returns (uint256)",
+      "function inboxAccs(uint256 index) view returns (bytes32)",
+      "function initialize(address bridge_, tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_)",
+      "function initialize(address bridge_, tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_, address _espressoTEEVerifier)",
+      "function invalidateKeysetHash(bytes32 ksHash)",
+      "function isBatchPoster(address) view returns (bool)",
+      "function isSequencer(address) view returns (bool)",
+      "function isUsingFeeToken() view returns (bool)",
+      "function isValidKeysetHash(bytes32 ksHash) view returns (bool)",
+      "function maxDataSize() view returns (uint256)",
+      "function maxTimeVariation() view returns (uint256, uint256, uint256, uint256)",
+      "function postUpgradeInit()",
+      "function reader4844() view returns (address)",
+      "function removeDelayAfterFork()",
+      "function rollup() view returns (address)",
+      "function setBatchPosterManager(address newBatchPosterManager)",
+      "function setEspressoTEEVerifier(address _espressoTEEVerifier)",
+      "function setIsBatchPoster(address addr, bool isBatchPoster_)",
+      "function setIsSequencer(address addr, bool isSequencer_)",
+      "function setMaxTimeVariation(tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_)",
+      "function setValidKeyset(bytes keysetBytes)",
+      "function totalDelayedMessagesRead() view returns (uint256)",
+      "function updateRollupAddress()"
+    ],
     "arb1:0x4aBF0E8C011142bAb19ff3C921880B71E68150Ca": [
       "function executeOneStep(tuple(uint256 maxInboxMessagesRead, address bridge) execCtx, tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) startMach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) startMod, tuple(uint16 opcode, uint256 argumentData) inst, bytes proof) view returns (tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) mach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) mod)"
     ],
@@ -1434,6 +1686,9 @@
     "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5": [
       "constructor(address _singleton)"
     ],
+    "arb1:0x6FD149B3d41fd860B9Da1A6fE54e902eF41F68BF": [
+      "constructor(address _singleton)"
+    ],
     "arb1:0x6Feb471ce7D32ee16047F1A983ac4f592df96526": [
       "error NotOwner(address sender, address owner)",
       "event Bisected(uint64 indexed challengeIndex, bytes32 indexed challengeRoot, uint256 challengedSegmentStart, uint256 challengedSegmentLength, bytes32[] chainHashes)",
@@ -1464,7 +1719,7 @@
     "arb1:0x8A4ed18B4d31bCeA908B0f96B4347a9F99e816b3": [
       "function executeOneStep(tuple(uint256 maxInboxMessagesRead, address bridge), tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) startMach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) startMod, tuple(uint16 opcode, uint256 argumentData) inst, bytes proof) pure returns (tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) mach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) mod)"
     ],
-    "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870": [
+    "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e": [
       "constructor(address initialOwner)",
       "error OwnableInvalidOwner(address owner)",
       "error OwnableUnauthorizedAccount(address account)",
@@ -1474,18 +1729,6 @@
       "function renounceOwnership()",
       "function transferOwnership(address newOwner)",
       "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
-    ],
-    "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb": [
-      "constructor(address _logic, address initialOwner, bytes _data) payable",
-      "error AddressEmptyCode(address target)",
-      "error ERC1967InvalidAdmin(address admin)",
-      "error ERC1967InvalidImplementation(address implementation)",
-      "error ERC1967NonPayable()",
-      "error ERC1967ProxyUninitialized()",
-      "error FailedCall()",
-      "error ProxyDeniedAdminAccess()",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)"
     ],
     "arb1:0xa301f8EdD4Cdf10553b6aB39d9724c56d7ab582F": [
       "function executeOneStep(tuple(uint256 maxInboxMessagesRead, address bridge), tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) startMach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) startMod, tuple(uint16 opcode, uint256 argumentData) inst, bytes proof) pure returns (tuple(uint8 status, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) valueStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) valueMultiStack, tuple(tuple(tuple(uint8 valueType, uint256 contents)[] inner) proved, bytes32 remainingHash) internalStack, tuple(tuple(tuple(uint8 valueType, uint256 contents) returnPc, bytes32 localsMerkleRoot, uint32 callerModule, uint32 callerModuleInternals)[] proved, bytes32 remainingHash) frameStack, tuple(bytes32 inactiveStackHash, bytes32 remainingHash) frameMultiStack, bytes32 globalStateHash, uint32 moduleIdx, uint32 functionIdx, uint32 functionPc, bytes32 recoveryPc, bytes32 modulesRoot) mach, tuple(bytes32 globalsMerkleRoot, tuple(uint64 size, uint64 maxSize, bytes32 merkleRoot) moduleMemory, bytes32 tablesMerkleRoot, bytes32 functionsMerkleRoot, bytes32 extraHash, uint32 internalsOffset) mod)"
@@ -1524,105 +1767,8 @@
       "function stakedNodes(address rollup, address staker) view returns (uint64[])",
       "function timedOutChallenges(address rollup, uint64 startIndex, uint64 max) view returns (uint64[], bool hasMore)"
     ],
-    "arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35": [
-      "constructor(address teeVerifier_, address nitroEnclaveVerifier_)",
-      "error InvalidEnclaveHash(bytes32 enclaveHash)",
-      "error InvalidNitroEnclaveVerifierAddress()",
-      "error InvalidTEEVerifierAddress()",
-      "error UnauthorizedTEEVerifier(address caller)",
-      "error VerificationFailed(uint8 result)",
-      "event DeletedEnclaveHash(bytes32 indexed enclaveHash)",
-      "event EnclaveHashSet(bytes32 indexed enclaveHash, bool indexed valid)",
-      "event NitroEnclaveVerifierSet(address nitroEnclaveVerifierAddress)",
-      "event ServiceRegistered(address indexed signer, bytes32 indexed enclaveHash)",
-      "event TeeVerifierSet(address indexed teeVerifier)",
-      "function deleteEnclaveHashes(bytes32[] enclaveHashes)",
-      "function isSignerValid(address signer) view returns (bool)",
-      "function nitroEnclaveVerifier() view returns (address)",
-      "function registerService(bytes output, bytes proofBytes)",
-      "function registeredEnclaveHash(bytes32 enclaveHash) view returns (bool)",
-      "function setEnclaveHash(bytes32 enclaveHash, bool valid)",
-      "function setNitroEnclaveVerifier(address nitroEnclaveVerifier_)",
-      "function teeVerifier() view returns (address)"
-    ],
-    "arb1:0xCfAfB803EF1FEc576138Cebc79Ad41Aa6760C575": [
-      "constructor(uint256 _maxDataSize, address reader4844_, bool _isUsingFeeToken)",
-      "error AlreadyInit()",
-      "error AlreadyValidDASKeyset(bytes32)",
-      "error BadMaxTimeVariation()",
-      "error BadPostUpgradeInit()",
-      "error BadSequencerNumber(uint256 stored, uint256 received)",
-      "error DataBlobsNotSupported()",
-      "error DataTooLarge(uint256 dataLength, uint256 maxDataLength)",
-      "error DelayedBackwards()",
-      "error DelayedTooFar()",
-      "error Deprecated()",
-      "error ForceIncludeBlockTooSoon()",
-      "error ForceIncludeTimeTooSoon()",
-      "error HadZeroInit()",
-      "error IncorrectMessagePreimage()",
-      "error InitParamZero(string name)",
-      "error InvalidHeaderFlag(bytes1)",
-      "error MissingDataHashes()",
-      "error NativeTokenMismatch()",
-      "error NoSuchKeyset(bytes32)",
-      "error NotBatchPoster()",
-      "error NotBatchPosterManager(address)",
-      "error NotCodelessOrigin()",
-      "error NotForked()",
-      "error NotOwner(address sender, address owner)",
-      "error RollupNotChanged()",
-      "event InboxMessageDelivered(uint256 indexed messageNum, bytes data)",
-      "event InboxMessageDeliveredFromOrigin(uint256 indexed messageNum)",
-      "event InvalidateKeyset(bytes32 indexed keysetHash)",
-      "event OwnerFunctionCalled(uint256 indexed id)",
-      "event SequencerBatchData(uint256 indexed batchSequenceNumber, bytes data)",
-      "event SequencerBatchDelivered(uint256 indexed batchSequenceNumber, bytes32 indexed beforeAcc, bytes32 indexed afterAcc, bytes32 delayedAcc, uint256 afterDelayedMessagesRead, tuple(uint64 minTimestamp, uint64 maxTimestamp, uint64 minBlockNumber, uint64 maxBlockNumber) timeBounds, uint8 dataLocation)",
-      "event SetValidKeyset(bytes32 indexed keysetHash, bytes keysetBytes)",
-      "event TEESignatureVerified(uint256 indexed sequenceNumber, uint256 indexed hotshotHeight)",
-      "function BROTLI_MESSAGE_HEADER_FLAG() view returns (bytes1)",
-      "function DAS_MESSAGE_HEADER_FLAG() view returns (bytes1)",
-      "function DATA_AUTHENTICATED_FLAG() view returns (bytes1)",
-      "function DATA_BLOB_HEADER_FLAG() view returns (bytes1)",
-      "function HEADER_LENGTH() view returns (uint256)",
-      "function TREE_DAS_MESSAGE_HEADER_FLAG() view returns (bytes1)",
-      "function ZERO_HEAVY_MESSAGE_HEADER_FLAG() view returns (bytes1)",
-      "function addSequencerL2Batch(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
-      "function addSequencerL2Batch(uint256, bytes, uint256, address gasRefunder, uint256, uint256)",
-      "function addSequencerL2BatchFromBlobs(uint256 sequenceNumber, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount)",
-      "function addSequencerL2BatchFromBlobs(uint256 sequenceNumber, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
-      "function addSequencerL2BatchFromOrigin(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount, bytes espressoMetadata)",
-      "function addSequencerL2BatchFromOrigin(uint256 sequencerNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder) pure",
-      "function addSequencerL2BatchFromOrigin(uint256 sequenceNumber, bytes data, uint256 afterDelayedMessagesRead, address gasRefunder, uint256 prevMessageCount, uint256 newMessageCount)",
-      "function batchCount() view returns (uint256)",
-      "function batchPosterManager() view returns (address)",
-      "function bridge() view returns (address)",
-      "function dasKeySetInfo(bytes32) view returns (bool isValidKeyset, uint64 creationBlock)",
-      "function espressoTEEVerifier() view returns (address)",
-      "function forceInclusion(uint256 _totalDelayedMessagesRead, uint8 kind, uint64[2] l1BlockAndTime, uint256 baseFeeL1, address sender, bytes32 messageDataHash)",
-      "function getKeysetCreationBlock(bytes32 ksHash) view returns (uint256)",
-      "function inboxAccs(uint256 index) view returns (bytes32)",
-      "function initialize(address bridge_, tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_)",
-      "function initialize(address bridge_, tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_, address _espressoTEEVerifier)",
-      "function invalidateKeysetHash(bytes32 ksHash)",
-      "function isBatchPoster(address) view returns (bool)",
-      "function isSequencer(address) view returns (bool)",
-      "function isUsingFeeToken() view returns (bool)",
-      "function isValidKeysetHash(bytes32 ksHash) view returns (bool)",
-      "function maxDataSize() view returns (uint256)",
-      "function maxTimeVariation() view returns (uint256, uint256, uint256, uint256)",
-      "function postUpgradeInit()",
-      "function reader4844() view returns (address)",
-      "function removeDelayAfterFork()",
-      "function rollup() view returns (address)",
-      "function setBatchPosterManager(address newBatchPosterManager)",
-      "function setEspressoTEEVerifier(address _espressoTEEVerifier)",
-      "function setIsBatchPoster(address addr, bool isBatchPoster_)",
-      "function setIsSequencer(address addr, bool isSequencer_)",
-      "function setMaxTimeVariation(tuple(uint256 delayBlocks, uint256 futureBlocks, uint256 delaySeconds, uint256 futureSeconds) maxTimeVariation_)",
-      "function setValidKeyset(bytes keysetBytes)",
-      "function totalDelayedMessagesRead() view returns (uint256)",
-      "function updateRollupAddress()"
+    "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744": [
+      "constructor(address _singleton)"
     ],
     "arb1:0xD9d5C8456a168Dd25561064F47bF116111131B1D": [
       "error InvalidExitCode()",
@@ -1661,51 +1807,6 @@
       "function revokeRole(bytes32 role, address account)",
       "function supportsInterface(bytes4 interfaceId) view returns (bool)"
     ],
-    "arb1:0xDc015036Da095a8453bd6bBf06D877377c6064B7": [
-      "constructor()",
-      "error ECDSAInvalidSignature()",
-      "error ECDSAInvalidSignatureLength(uint256 length)",
-      "error ECDSAInvalidSignatureS(bytes32 s)",
-      "error InvalidGuardianAddress()",
-      "error InvalidInitialization()",
-      "error InvalidSignature()",
-      "error InvalidVerifierAddress()",
-      "error NotGuardian(address caller)",
-      "error NotGuardianOrOwner(address caller)",
-      "error NotInitializing()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error OwnerCantBeGuardian()",
-      "error UnsupportedTeeType(uint8 teeType)",
-      "event EIP712DomainChanged()",
-      "event EspressoNitroTEEVerifierSet(address indexed oldVerifier, address indexed newVerifier)",
-      "event GuardianAdded(address indexed guardian)",
-      "event GuardianRemoved(address indexed guardian)",
-      "event Initialized(uint64 version)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function acceptOwnership()",
-      "function addGuardian(address guardian)",
-      "function deleteEnclaveHashes(bytes32[] enclaveHashes, uint8 teeType)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function espressoNitroTEEVerifier() view returns (address)",
-      "function getGuardians() view returns (address[])",
-      "function guardianCount() view returns (uint256)",
-      "function initialize(address _owner, address _espressoNitroTEEVerifier)",
-      "function isGuardian(address account) view returns (bool)",
-      "function isSignerValid(address signer, uint8 teeType) view returns (bool)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function registerService(bytes verificationData, bytes data, uint8 teeType)",
-      "function registeredEnclaveHashes(bytes32 enclaveHash, uint8 teeType) view returns (bool)",
-      "function removeGuardian(address guardian)",
-      "function renounceOwnership()",
-      "function setEnclaveHash(bytes32 enclaveHash, bool valid, uint8 teeType)",
-      "function setEspressoNitroTEEVerifier(address _espressoNitroTEEVerifier)",
-      "function setNitroEnclaveVerifier(address nitroVerifier)",
-      "function transferOwnership(address newOwner)",
-      "function verify(bytes signature, bytes32 userDataHash, uint8 teeType) view returns (bool)"
-    ],
     "arb1:0xe032d15909e90f9A36901abB08944653e9E87d72": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -1716,6 +1817,18 @@
       "function implementation() returns (address implementation_)",
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
+    ],
+    "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475": [
+      "constructor(address _logic, address initialOwner, bytes _data) payable",
+      "error AddressEmptyCode(address target)",
+      "error ERC1967InvalidAdmin(address admin)",
+      "error ERC1967InvalidImplementation(address implementation)",
+      "error ERC1967NonPayable()",
+      "error ERC1967ProxyUninitialized()",
+      "error FailedCall()",
+      "error ProxyDeniedAdminAccess()",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)"
     ],
     "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C": [
       "constructor(address _logic, address admin_, bytes _data) payable",
@@ -1752,6 +1865,27 @@
       "function implementation() returns (address implementation_)",
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
+    ],
+    "arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E": [
+      "constructor(address teeVerifier_, address nitroEnclaveVerifier_)",
+      "error InvalidEnclaveHash(bytes32 enclaveHash)",
+      "error InvalidNitroEnclaveVerifierAddress()",
+      "error InvalidTEEVerifierAddress()",
+      "error UnauthorizedTEEVerifier(address caller)",
+      "error VerificationFailed(uint8 result)",
+      "event DeletedEnclaveHash(bytes32 indexed enclaveHash)",
+      "event EnclaveHashSet(bytes32 indexed enclaveHash, bool indexed valid)",
+      "event NitroEnclaveVerifierSet(address nitroEnclaveVerifierAddress)",
+      "event ServiceRegistered(address indexed signer, bytes32 indexed enclaveHash)",
+      "event TeeVerifierSet(address indexed teeVerifier)",
+      "function deleteEnclaveHashes(bytes32[] enclaveHashes)",
+      "function isSignerValid(address signer) view returns (bool)",
+      "function nitroEnclaveVerifier() view returns (address)",
+      "function registerService(bytes output, bytes proofBytes)",
+      "function registeredEnclaveHash(bytes32 enclaveHash) view returns (bool)",
+      "function setEnclaveHash(bytes32 enclaveHash, bool valid)",
+      "function setNitroEnclaveVerifier(address nitroEnclaveVerifier_)",
+      "function teeVerifier() view returns (address)"
     ],
     "arb1:0xFa76A234b41f932Fa769f92d85574e1BEEfE8218": [
       "constructor(uint256 _maxDataSize)",
@@ -1795,7 +1929,7 @@
   },
   "usedTemplates": {
     "espresso/Sequencing/EspressoNitroTEEVerifier_WithServices": "0x2a48dad44007597042c770d7809f685adf01c97b27ab3c748c16fec8a4e4708a",
-    "espresso/Sequencing/EspressoTEEVerifier_onlyNitro": "0xa7462bba7d44a2b825082be8ddd162e2da5883f3e2690823bb53932d0773fffb",
+    "espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2": "0xfb9cbf9f82329865f48b6eb59754bd9daf97a03f4eda5f3c1a875ef82164fc44",
     "espresso/Sequencing/NitroEnclaveVerifier": "0xeec57567f567c5ffa38c4f80ac540496aa560068877ce088f6f5d9e48c216bca",
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
@@ -1810,13 +1944,13 @@
     "orbitstack/Outbox": "0xd86f8d49c3e4b3d566c849db6a9c98da4aa341ea5e037697ed99cd4f21837e7b",
     "orbitstack/RollupEventInbox": "0x4dc4c522a20e3a47a8ee3f421365820efc114453c7d3dbe378e7eecbae4782a7",
     "orbitstack/RollupProxy_fastConfirm": "0x44444b0ddf0730808af44c1a9ff9b9295a98d4ce2f5d1f6c550448dbd39a6c72",
-    "orbitstack/SequencerInbox_Espresso": "0x7652f5e8fb9924eee81c6f067f2c2447575233e52bff6752146c910af2b070e2",
+    "orbitstack/SequencerInbox_Espresso_CAS": "0xbd45edb6690ce4dfcb72c5c2833e58d82bf133d186fd30d9231377ee641af73f",
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301",
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "arbitrum": 518774809 },
-  "permissionsConfigHash": "0xd51c693ed221a121054a85670afe01b10a51eef316e464624329396e868a712a",
+  "usedBlockNumbers": { "arbitrum": 533366192 },
+  "permissionsConfigHash": "0x93549d7f4a9d0672254c09911ceb6b1d0856340037d0960c5154cf677333e136",
   "permissions": {
     "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507": {
       "directlyReceivedPermissions": [
@@ -1955,7 +2089,11 @@
           "from": "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C",
           "description": "Add/remove batchPosters (Sequencers).",
           "role": ".batchPosterManager"
-        },
+        }
+      ]
+    },
+    "arb1:0x9FF10437A160d676ef4DdA530fE4a577E6bFA54B": {
+      "receivedPermissions": [
         {
           "permission": "interact",
           "from": "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C",
@@ -1964,38 +2102,12 @@
         }
       ]
     },
-    "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-          "description": "add, remove or disable supported enclave hashes.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-          "description": "change the TEE verifier contract.",
-          "role": ".owner"
-        }
-      ]
-    },
-    "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870": {
+    "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e": {
       "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
-          "from": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
+          "from": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
           "role": "admin"
-        }
-      ]
-    },
-    "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "arb1:0xBA7E3C18A16FfD8062047422c63027459105BB35",
-          "description": "set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.",
-          "role": ".teeVerifier"
         }
       ]
     },
@@ -2009,32 +2121,49 @@
         }
       ]
     },
-    "arb1:0xFb259F30199B4f4AB9c9a26019f83b195837075E": {
-      "receivedPermissions": [
-        {
-          "permission": "upgrade",
-          "from": "arb1:0x9440e52851706A261965c128A6CB3b5C455177Fb",
-          "role": "admin",
-          "via": [
-            { "address": "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "arb1:0x927dCF5D08795eEFd7C2bEC89777CFCD67950870",
-          "role": ".owner"
-        }
-      ],
-      "eoaWithUpgradePermissions": true
-    },
     "arb1:0xba1E3EFfD2DD8CEb7054FEfb0cee8C4300D82C1a": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "arb1:0x1b467761E7a125381c4f654e11B397023Fc53DD8",
           "description": "set the root certificate, add/remove ZK verifier routes, update verifier and aggregator program IDs, and change the ZK coprocessor configuration.",
+          "role": ".owner"
+        }
+      ]
+    },
+    "arb1:0xd285bd0d728Fb0d360CB169D181801f1428A1744": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+          "description": "add or remove guardians.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+          "description": "add, remove or disable supported enclave hashes.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+          "description": "change the Nitro TEE verifier contract and the attestation verifier it uses.",
+          "role": ".owner"
+        },
+        {
+          "permission": "upgrade",
+          "from": "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475",
+          "role": "admin",
+          "via": [
+            { "address": "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "arb1:0xA28B3f010ceee06874Df24054F7342C18E54C23e",
           "role": ".owner"
         }
       ]
@@ -2056,6 +2185,16 @@
           "permission": "upgrade",
           "from": "arb1:0x374de579AE15aD59eD0519aeAf1A23F348Df259c",
           "role": "admin"
+        }
+      ]
+    },
+    "arb1:0xe20a8248419A3Cc4fC03e8c06bC9e812cbdC3475": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0xf4Fc4267dE33a03aBf417d425F528bBA7A8b673E",
+          "description": "set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.",
+          "role": ".teeVerifier"
         }
       ]
     }

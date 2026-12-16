@@ -1,4 +1,248 @@
+Generated with discovered.json: 0x010cf140670456ceef535eb81f192cc52db7ef99
+
+# Diff at Mon, 14 Dec 2026 17:53:12 GMT:
+
+- id: 3975e0de
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886485
+- current timestamp: 1796886485
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886485 (main branch discovery), not current.
+
+```diff
+    contract WithdrawalVerifier (eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d) [privacy-pools/WithdrawalVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify withdrawal proofs.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDS (eth:0x05e4DBD71B56861eeD2Aaa12d00A797F04B5D3c0) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolWstETH (eth:0x1A604E9DFa0EFDC7FFda378AF16Cb81243b61633) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolDAI (eth:0x1c31C03B8CB2EE674D0F11De77135536db828257) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolsEntrypoint (eth:0x6818809EefCe719E480a7526D76bD3e561526b46) [privacy-pools/Entrypoint] {
+    +++ description: Main hub for Privacy Pools. Entrypoint for deposits, relayed withdrawals, pool registry/configuration, ASP root updates, fee withdrawal, and wind-down management.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x15e355024de1CDc74ADdea7EBDf98418Ba5B1a2c","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract PrivacyPoolWOETH (eth:0x7d2959bCFb936a84531518e8391DdBa844e03ebE) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xDcEe70654261AF21C44c093C300eD3Bb97b78192","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract RagequitVerifier (eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6) [privacy-pools/CommitmentVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify ragequit proofs.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Privacy Pools Multisig (eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDC (eth:0xb419c2867aB3CBc78921660cB95150d95A94ce86) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolBOLD (eth:0xb4b5Fd38Fd4788071d7287e3cB52948e0d10b23E) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6440f144b7e50D6a8439336510312d2F54beB01D","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolSUSDS (eth:0xBBdA2173CDFEA1c3bD7F2908798F1265301d750c) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolUSD1 (eth:0xc0A8Bc0F4F982b4d4f1fFae8F4FCCb58c9B29c98) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolFrxUSD (eth:0xC6C769fac7AABEadd31a03fAe5Ca0Ec5B4C50f84) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolFxUSD (eth:0xD14F4B36E1D1D98c218db782c49149876042BC56) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x085780639CC2cACd35E474e71f4d000e2405d8f6","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDe (eth:0xe6D36B33b00A7C0cB0C2a8d39D07e7dB0c526Abc) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDT (eth:0xe859C0bD25f260BaEE534Fb52e307D3b64D24572) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolETH (eth:0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB) [privacy-pools/PrivacyPoolSimple] {
+    +++ description: Native-asset Privacy Pool that escrows ETH commitments for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+```diff
+    contract PrivacyPoolWBTC (eth:0xF973f4B180A568157Cd7A0E6006449139E6Bfc32) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.$bytecodeAddresses:
++        ["eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d","eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599","eth:0x6818809EefCe719E480a7526D76bD3e561526b46","eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5","eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6","eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"]
+    }
+```
+
+Generated with discovered.json: 0xa6b1b0707efb673413da9b533b10ba9874801338
+
+# Diff at Mon, 07 Dec 2026 10:11:27 GMT:
+
+- id: 567dd671
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1793703248
+- current timestamp: 1793703248
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703248 (main branch discovery), not current.
+
+```diff
+    contract WithdrawalVerifier (eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d) [privacy-pools/WithdrawalVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify withdrawal proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract PrivacyPoolsEntrypoint (eth:0x6818809EefCe719E480a7526D76bD3e561526b46) [privacy-pools/Entrypoint] {
+    +++ description: Main hub for Privacy Pools. Entrypoint for deposits, relayed withdrawals, pool registry/configuration, ASP root updates, fee withdrawal, and wind-down management.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract RagequitVerifier (eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6) [privacy-pools/CommitmentVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify ragequit proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Privacy Pools Multisig (eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x89f2b86ff7410174e0406260098653e4497c99c6
+
+# Diff at Thu, 03 Dec 2026 12:03:38 GMT:
+
+- id: 4d5039b7
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299418
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     0xbow-…core:audit/circuits_audit_oxorio.md: {"sha":"6aeca054627c981ca5feab8d818d7a48c171e44d","size":31805}
++     0xbow-…core:audit/contracts_audit_auditware.md: {"sha":"9c04af78a873d225e60ad0859803d8fca9d4d7b2","size":876437}
++     0xbow-…core:audit/contracts_audit_oxorio.md: {"sha":"0df476f14cf23fa32986ceab614f9ff0281c2a8f","size":39620}
++     0xbow-…core:audit/entrypoint_upgrade_audit_oxorio.md: {"sha":"49403a617792cd40d2b6f4bbea58aec1c699d1fb","size":23398}
+    }
+```
 
 # Diff at Tue, 03 Nov 2026 15:45:08 GMT:
 

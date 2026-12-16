@@ -1,8 +1,10 @@
-import { formatCurrency, formatNumber, UnixTime } from '@l2beat/shared-pure'
-import type {
-  LiquidStakingLatestValue,
-  LiquidStakingSummary,
-} from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import {
+  formatCurrency,
+  formatNumber,
+  type LiquidStakingLatestValue,
+  UnixTime,
+} from '@l2beat/shared-pure'
+import type { LiquidStakingSummary } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { formatRange, formatTimestamp } from '~/utils/dates'
 import {
@@ -13,6 +15,8 @@ import { formatDays, formatYield } from './formatLiquidStaking'
 
 /** Shown next to the metrics, in the table and on project pages. */
 export const TVL_TOOLTIP = 'Total USD value of assets locked in the protocol.'
+/** For the table, whose TVL column has the TVL in ETH in brackets. */
+export const TVL_WITH_ETH_TOOLTIP = `${TVL_TOOLTIP} In brackets, the ETH the protocol's tokens stand for at its own exchange rate.`
 
 export const STAKED_ETH_SHARE_TOOLTIP =
   "The ETH the protocol's tokens stand for at its own exchange rate, as a share of the balance of all active Ethereum validators. The protocol's ETH includes ETH not yet staked, or exited but not yet withdrawn, so the share can read slightly high."
@@ -85,6 +89,10 @@ export function getProjectMetrics(
 
 export const ETH_STAKED_TITLE = 'ETH staked'
 export const ETH_STAKED_TOOLTIP = 'Balance of all active Ethereum validators.'
+
+/** Where the ETH supply comes from, as a sentence. */
+export const SUPPLY_SOURCE =
+  'ETH in existence on 1 January 2024, plus the ETH issued to validators and less the ETH burned since.'
 
 export function formatEthStaked(value: number): string {
   return `${formatNumber(value)} ETH`

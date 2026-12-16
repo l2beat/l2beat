@@ -147,6 +147,22 @@ Verify:
 5. From the repo root run \`cargo run --release --bin config\` to print the Ethereum DA range verification key hash and aggregation verification key hash.
 `
 
+const CELO_OP_SUCCINCT_V220_STEPS = `
+Prepare:
+
+1. Install sp1 toolchain version \`v6.10.0\`: \`curl -L https://sp1up.succinct.xyz/ | bash\`, then \`sp1up -v v6.10.0\`.
+2. Install docker https://docs.docker.com/get-started/get-docker/.
+3. Install \`clang\` / \`libclang\`, \`make\` and Go, required by the host-side vkey printing command.
+
+Verify:
+
+1. Checkout the correct tag in [celo-org/op-succinct](https://github.com/celo-org/op-succinct) repo: \`git checkout celo/v2.2.0\`. Commit hash should be \`0da183b0d69207af19cfb2214554d53be1c9b5f2\`.
+2. Make sure docker is running: \`docker ps\`.
+3. Reproducibly rebuild the EigenDA range ELF from source: from \`programs/range/eigenda\` run \`cargo prove build --elf-name eigenda-range-elf-embedded --docker --tag v6.10.0 --output-directory ../../../elf\`. Its SHA-256 should be \`0fb3b74c2bbe4d5b2d2f9bb6062c1a05283d8d7a4bbfe648f406dc13ddfbadd6\`, the same as the ELF committed in the release.
+4. Reproducibly rebuild the aggregation ELF from source: from \`programs/aggregation\` run \`cargo prove build --elf-name aggregation-elf --docker --tag v6.10.0 --output-directory ../../elf\`. Its SHA-256 should be \`39c255f50f0e91f5199347c3549df4b292793d8d669f9c55c5b3b91a3b38a9fd\`, the same as the ELF committed in the release.
+5. From the repo root run \`cargo run --bin config --release --features eigenda\` to print the range verification key hash and the aggregation verification key hash.
+`
+
 const PESSIMISTIC_PROG = (version: string) => ({
   title: `Pessimistic program of agglayer ${version}`,
   description:
@@ -474,6 +490,20 @@ Verify:
 3. Reproducibly rebuild the program ELF from source: from \`programs/range/eigenda\` run \`cargo prove build --elf-name eigenda-range-elf-embedded --docker --tag v6.1.0 --output-directory ../../../elf\`. The rebuilt ELF is byte-identical to the one committed in the release.
 4. From the \`op-succinct\` dir run \`cargo run --bin config --release --features eigenda\` to print the verification key hashes.
     `,
+  },
+  '0x006e44fdc80f40316d3ac6d7b09a8675996a9f54c18fd1d290c5026d86544850': {
+    ...OP_SUCCINCT_FDP_AGG_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/aggregation',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
+  },
+  '0x543e17e82c4bf2064558a6c56d7e373e6fcb824900c9816d53272ca32b321746': {
+    ...OP_SUCCINCT_FDP_RANGE_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/range/eigenda',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
   },
   '0x0061b26157718f96a20ea50c52a485dea3b6967139328dc7e07fece56f557bda': {
     ...OP_SUCCINCT_FDP_AGG_EIGENDA('v3.4.1-rise.7'), // Rise
@@ -2192,6 +2222,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
         'common/programHashes/2571508110958925737463010241874806654058743535666147712534445437599630018294.md',
       ),
     },
+  '2154850070971689496993993857683666895385615703841223453237288966161254412130':
+    {
+      ...SHARP_AGG('stwo'),
+      verificationStatus: 'notVerified',
+    },
   '1701025211190912681772481128523426351562426117847395998223683709327746845867':
     {
       ...SHARP_AGG('stwo'),
@@ -2267,6 +2302,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       verificationSteps: readMarkdown(
         'common/programHashes/2733003247060056328192560178934419513655729851806095615814023997114795707702.md',
       ),
+    },
+  '1126902664320542508177912213368247992055704214727318109842834788788517774212':
+    {
+      ...STARKNET_OS,
+      verificationStatus: 'notVerified',
     },
   '918745833886511857768061986591752808672496300091957204265383861063635175685':
     {
@@ -2634,6 +2674,12 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     verificationSteps:
       'The sources for this program are located in a private repository, shared with ETHBEAT to independently regenerate the wasm module root. This value is not reproducible by members of public, but we attest that it can be obtained from sources.',
   },
+  '0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473': {
+    ...WASM_MODULE_ROOT('Apechain'),
+    verificationStatus: 'unsuccessful',
+    verificationSteps:
+      'The sources for this program are located in a private repository. This value is not reproducible by members of the public.',
+  },
   '0x2c9a9d645ae56304c483709fc710a58a0935ed43893179fe4b275e1400503ea7': {
     ...WASM_MODULE_ROOT('Syndicate'),
     verificationStatus: 'notVerified',
@@ -2809,8 +2855,16 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     title: 'Appchain TEE Enclave hash',
     verificationStatus: 'notVerified',
   },
+  '0xd43fd2303ff1b4f3a5089cab49482b6ace29c16b5830943828f531d533b5844e': {
+    title: 'Appchain CAS TEE Enclave hash',
+    verificationStatus: 'notVerified',
+  },
   '0x583e7aa038d9dbd6ac02ff85270ad47c76b68899886f63563c59e7e1589d2145': {
     title: 'Apechain TEE Enclave hash',
+    verificationStatus: 'notVerified',
+  },
+  '0xf66d76d35b69f53cd033749daa7a538745adec7f3d6a8e3fafa9ccd4f0561a1f': {
+    title: 'Apechain CAS TEE Enclave hash',
     verificationStatus: 'notVerified',
   },
   '0x5731b637d9e3b693fc0d74e570bac76ca6c0defe3e4c119b1cea981a9bd307d6': {

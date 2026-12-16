@@ -32,6 +32,36 @@ describe(renderZkCatalogProjectMarkdown.name, () => {
     )
   })
 
+  it('states a tag warning once under each tech stack that carries the tag', () => {
+    const bn254 = {
+      ...tag('curve', 'BN254'),
+      warning: 'BN254 is advised to be insecure.',
+    }
+    const summary = getSection(
+      renderZkCatalogProjectMarkdown({
+        ...ENTRY,
+        header: {
+          ...ENTRY.header,
+          techStack: {
+            zkVM: [tag('STARK', 'Plonky3')],
+            snark: [bn254],
+            finalWrap: [GROTH16, bn254],
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      [
+        '- Main prover: Plonky3 (STARK), BN254 (curve)',
+        '  - **Warning:** BN254 is advised to be insecure.',
+        '- Final wrap: Gnark (Groth16), BN254 (curve)',
+        '  - **Warning:** BN254 is advised to be insecure.',
+      ].join('\n'),
+    )
+  })
+
   it('summarizes each proof system with its setup risk, users and verifiers', () => {
     const summary = getSection(renderZkCatalogProjectMarkdown(ENTRY), 'Summary')
 
@@ -144,6 +174,27 @@ describe(renderZkCatalogProjectMarkdown.name, () => {
 
     expect(summary).toMatchRegex(
       /^\n\*\*Warning:\*\* [^\n]*archived[^\n]*\n\n\*\*Warning:\*\* [^\n]*under review[^\n]*\n\n\*\*Warning:\*\* The verifier is unverified\./,
+    )
+  })
+
+  // The HTML header shows these as red banners; a reader of the .md page
+  // must not miss a warning the HTML reader sees. Rendered with a red warning
+  // and the facts around them to pin the order.
+  it('lists single-participant trusted setup warnings after the red warning', () => {
+    const summary = getSection(
+      renderZkCatalogProjectMarkdown({
+        ...ENTRY,
+        header: {
+          ...ENTRY.header,
+          redWarning: { text: 'The verifier is unverified.' },
+          trustedSetupWarnings: ['Setup A had a single participant.'],
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toMatchRegex(
+      /^\n\*\*Warning:\*\* The verifier is unverified\.\n\n\*\*Warning:\*\* Setup A had a single participant\.\n\n- Creator:/,
     )
   })
 
@@ -292,6 +343,7 @@ const SECTIONS: ProjectDetailsSection[] = [
           description:
             'Run among 7 contributors.\n\n## Artifacts\n\nDownload the transcript.',
           proofSystems: [GROTH16],
+          risks: [],
         },
       ],
     },
@@ -375,6 +427,7 @@ const ENTRY: ProjectZkCatalogEntry = {
   header: {
     description: 'SP1 Turbo is a zkVM for RISC-V programs.',
     links: [],
+    trustedSetupWarnings: [],
     techStack: {
       zkVM: [tag('STARK', 'Plonky3'), tag('ISA', 'RISC-V')],
       finalWrap: [GROTH16],

@@ -2,6 +2,7 @@ import { Logger } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import { DiscordClient, HttpClient } from '@l2beat/shared'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import { WatchMonitorController } from '../watch-monitor/api/WatchMonitorController'
 import { UpdateMonitorController } from './api/UpdateMonitorController'
 import { createUpdateMonitorRouter } from './api/UpdateMonitorRouter'
 import { createDiscoveryRunner } from './createDiscoveryRunner'
@@ -100,6 +101,14 @@ export function createUpdateMonitorModule({
       commitSha: config.health.commitSha || undefined,
       startedAt: config.health.startedAt,
     },
+    config.watchMonitor
+      ? new WatchMonitorController(
+          db,
+          config.watchMonitor.watchReader,
+          config.watchMonitor.disabledWatches,
+        )
+      : undefined,
+    logger.for('UpdateMonitorController'),
   )
   const updateMonitorRouter = createUpdateMonitorRouter(updateMonitorController)
 

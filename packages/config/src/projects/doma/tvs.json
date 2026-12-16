@@ -23,7 +23,7 @@
       "isAssociated": false
     },
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "doma-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -48,6 +48,14 @@
             "escrowAddress": "0xbaedB5B6Da67F96b4125F17dD92F618696494bd3",
             "decimals": 18,
             "sinceTimestamp": 1757968751
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x25652862217d243D6F4418845D884399F73374cF",
+            "decimals": 18,
+            "sinceTimestamp": 1796142503
           }
         ]
       },

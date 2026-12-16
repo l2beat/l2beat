@@ -27,7 +27,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 18,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },
@@ -60,7 +61,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 18,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },
@@ -93,7 +95,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 6,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },
@@ -126,7 +129,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 6,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },
@@ -159,7 +163,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 8,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },
@@ -211,7 +216,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
             "decimals": 18,
-            "sinceTimestamp": 1702879283
+            "sinceTimestamp": 1702879283,
+            "untilTimestamp": 1744292087
           }
         ]
       },

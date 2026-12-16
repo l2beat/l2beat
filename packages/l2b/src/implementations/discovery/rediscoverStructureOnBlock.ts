@@ -1,5 +1,6 @@
 import { Logger } from '@l2beat/backend-tools'
 import {
+  type AllProviders,
   ConfigReader,
   type DiscoveryOutput,
   discover,
@@ -19,6 +20,7 @@ export async function rediscoverStructureOnBlock(
   saveSources: boolean,
   overwriteCache: boolean,
   logger: Logger,
+  sharedProviders?: AllProviders,
 ): Promise<DiscoveryOutput> {
   const timePoint =
     timing.blockNumber !== undefined ? timing.blockNumber : timing.timestamp
@@ -47,6 +49,7 @@ export async function rediscoverStructureOnBlock(
     },
     getChainConfigs(),
     Logger.SILENT,
+    sharedProviders,
   )
   const prevDiscoveryFile = readFileSync(
     `${discoveryFolder}/discovered@${timePoint}.json`,

@@ -1,23 +1,29 @@
+import { randomUUID } from 'node:crypto'
 import type { Logger } from '@l2beat/backend-tools'
+import { runWithRequestContext } from '@l2beat/database'
 import type { NextFunction, Request, Response } from 'express'
-import { getContext } from '../context/context'
+import { getRequestHops, getRequestIp } from '../utils/getRequestIp'
 
-export function loggerMiddleware(logger: Logger) {
+export function loggerMiddleware(logger: Logger, logQueries: boolean) {
   logger = logger.for('Http')
   return (req: Request, res: Response, next: NextFunction) => {
     if (req.headers['user-agent']?.includes('Cloudflare-Healthchecks')) {
       return next()
     }
 
-    const context = getContext()
+    const requestId = logQueries ? randomUUID() : undefined
+    const ip = getRequestIp(req)
+    const hops = getRequestHops(req)
     const { queryParams, url } = getParamsWithoutApiKey(req.originalUrl)
     logger.info('Processing request', {
+      requestId,
       method: req.method,
       url,
       queryParams,
       referer: req.headers.referer ?? 'unknown',
       userAgent: req.headers['user-agent'] ?? 'unknown',
-      user: context.user,
+      ip,
+      ...hops,
     })
 
     const start = process.hrtime.bigint()
@@ -27,6 +33,7 @@ export function loggerMiddleware(logger: Logger) {
       const contentLength = res.getHeader('Content-Length')
       const { queryParams, url } = getParamsWithoutApiKey(req.originalUrl)
       logger.info('Request processed', {
+        requestId,
         method: req.method,
         url,
         queryParams,
@@ -35,15 +42,27 @@ export function loggerMiddleware(logger: Logger) {
         size: contentLength ? Number(contentLength) : undefined,
         referer: req.headers.referer ?? 'unknown',
         userAgent: req.headers['user-agent'] ?? 'unknown',
-        user: context.user,
+        ip,
+        ...hops,
       })
     })
 
+    if (requestId) {
+      return runWithRequestContext(
+        { userWaiting: true, requestId, requestPath: url },
+        next,
+      )
+    }
     next()
   }
 }
 
 const dummyUrl = 'https://api.l2beat.com'
+
+/**
+ * Keys are no longer checked, but partners who were given one may still send
+ * it, and a secret must not end up in the logs.
+ */
 export function getParamsWithoutApiKey(url: string) {
   const urlObj = new URL(`${dummyUrl}${url}`)
   urlObj.searchParams.delete('apiKey')

@@ -130,8 +130,9 @@ export const privacyBoostAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography decrypts every note, since each one also wraps its key to the enclave's long-lived public key.",
-      exposureContinued: 'That one key opens the entire history.',
+        "An elliptic-curve break recovers the enclave's long-lived key, which unwraps the key of every transfer and direct-deposit note.",
+      exposureContinued:
+        "Those notes name sender and recipient accounts, token and amount, while spends publish only nullifiers and portal deposits carry no ciphertext. Each registration by an EOA publishes its wallet's signature, and the recovered wallet key signs in to the operator, which serves the account's history and backup.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -143,6 +144,15 @@ export const privacyBoostAdversaries = definePrivacyAdversaries({
         {
           title: 'Every output and deposit ciphertext carries an enclave key',
           url: `${PROTOCOL}interfaces/IStructs.sol#L36-L125`,
+        },
+        {
+          title: "Registration carries the owner's wallet signature",
+          url: `${PROTOCOL}interfaces/IAuthRegistry.sol#L300-L313`,
+        },
+        {
+          title: 'One wallet signature signs in and reads the account',
+          url: 'https://unpkg.com/@sunnyside-io/privacy-boost@1.2.5/dist/resources/Auth.js',
+          checked: '2026-12-04',
         },
       ],
     },

@@ -10,7 +10,6 @@ import {
 import { PlainLink } from '~/components/PlainLink'
 import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
-import { externalLinks } from '~/consts/externalLinks'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { CustomLinkIcon } from '~/icons/Outlink'
 import { formatPublicationDate } from '~/utils/dates'
@@ -20,10 +19,8 @@ import { getPublicationTagLabel } from './PublicationTag'
 
 export function PublicationsList({
   publications,
-  newsletterBgUrl,
 }: {
   publications: PublicationEntry[]
-  newsletterBgUrl: string
 }) {
   const filterPublications = useFilterEntries()
 
@@ -51,16 +48,10 @@ export function PublicationsList({
           </DirectoryTabsTrigger>
         </DirectoryTabsList>
         <DirectoryTabsContent value="research" className="md:p-8">
-          <PublicationsGrid
-            publications={research}
-            newsletterBgUrl={newsletterBgUrl}
-          />
+          <PublicationsGrid publications={research} />
         </DirectoryTabsContent>
         <DirectoryTabsContent value="updates" className="md:p-8">
-          <PublicationsGrid
-            publications={updates}
-            newsletterBgUrl={newsletterBgUrl}
-          />
+          <PublicationsGrid publications={updates} />
         </DirectoryTabsContent>
       </DirectoryTabs>
     </>
@@ -69,36 +60,11 @@ export function PublicationsList({
 
 function PublicationsGrid({
   publications,
-  newsletterBgUrl,
 }: {
   publications: PublicationEntry[]
-  newsletterBgUrl: string
 }) {
   return (
     <div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-      <div
-        className="col-span-full row-start-2 flex w-full items-center justify-between gap-6 rounded-lg bg-black bg-center bg-cover px-6 py-5 text-pure-white max-md:flex-col max-md:items-start"
-        style={{ backgroundImage: `url(${newsletterBgUrl})` }}
-      >
-        <div className="space-y-2">
-          <div className="text-balance font-semibold text-heading-20 leading-6 tracking-[-0.01em]">
-            Want to get notified about new publications?
-          </div>
-          <div className="text-label-value-15 leading-5.5">
-            Get the latest insights - covering Ethereum Layer 2 ecosystem
-            updates, in-depth research and transparency reports, governance
-            proposals, and more.
-          </div>
-        </div>
-        <a
-          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-pure-white px-4 py-2.5 font-semibold text-label-value-14 text-neutral-900 leading-4 transition-colors hover:bg-pure-white/90"
-          href={externalLinks.substackSubscribe}
-          target="_blank"
-        >
-          Subscribe to our newsletter
-          <CustomLinkIcon className="size-3 fill-current" />
-        </a>
-      </div>
       {publications.map((publication) => (
         <PublicationCard publication={publication} key={publication.id} />
       ))}

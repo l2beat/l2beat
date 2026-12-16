@@ -1,11 +1,15 @@
-import type { ChainConfig, Formula, ProjectContract } from '@l2beat/config'
+import type {
+  ChainConfig,
+  Formula,
+  ProjectContract,
+  TvsTokenAddress,
+} from '@l2beat/config'
 import {
   assertUnreachable,
   ChainSpecificAddress,
   type UnixTime,
 } from '@l2beat/shared-pure'
 import { formatTimestamp } from '~/utils/dates'
-import type { Address } from './extractAddressesFromTokenConfig'
 
 export type AddressData = {
   address: string
@@ -117,7 +121,7 @@ export function withExplorerUrl(
 }
 
 export function processAddresses(
-  addresses: Address[],
+  addresses: TvsTokenAddress[],
   chains: ChainConfig[],
   projectContracts: Record<string, ProjectContract[]> | undefined,
 ): AddressData | 'multiple' | undefined {
@@ -132,7 +136,7 @@ export function processAddresses(
 }
 
 function processAddress(
-  address: Address,
+  address: TvsTokenAddress,
   chains: ChainConfig[],
   projectContracts: Record<string, ProjectContract[]> | undefined,
 ): AddressData {

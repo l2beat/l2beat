@@ -7,9 +7,11 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -102,9 +104,9 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254, and the operator's signatures are checked only inside them, so anyone who can break the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
     redWarning: {
-      text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury. The proofs rely on a single-party trusted setup.',
+      text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
       detailAnchor: 'permissions',
     },
     emergencyWarning: discovery.getContractValue<boolean>(
@@ -181,11 +183,11 @@ export const zkapi: BaseProject = {
       url: 'https://chat.openanonymity.ai',
       since: '2026-10-12',
       delivery: { type: 'hosted' },
-      // build.json of the served build SZD7DK34 names oa-chat a20f2e04. The
+      // build.json of the served build DNZ27ZG3 names oa-chat 601fa9a5. The
       // landing and sign-in pages and the Fathom loader come from a private
-      // repository, so the app counts as closed. Sources pin a20f2e04.
-      build: 'SZD7DK34',
-      checked: '2026-11-18',
+      // repository, so the app counts as closed. Sources pin 601fa9a5.
+      build: 'DNZ27ZG3',
+      checked: '2026-12-10',
       checkedApps: [
         {
           name: 'openzk.app',
@@ -243,15 +245,30 @@ export const zkapi: BaseProject = {
         ],
       },
     ],
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description: `The owner can immediately pause cooperative closes and the start of escapes. An already pending escape can be finalized after ${values.challengePeriod}, including during a pause. An active note becomes sweepable after its deposit expiry.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The app signs only the one vault call each button authorizes.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Starting an escape needs an unpaused vault and the user's latest signed balance. The operator can cancel it with any request proof it holds for that balance, and only a new operator signature restores normal use.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

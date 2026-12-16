@@ -37,7 +37,7 @@ export function ChartContainer<T extends { timestamp: number }>({
   interactiveLegend,
   legend = false,
   legendLeading,
-  legendAlign,
+  legendSecondary,
   project,
   loaderClassName,
   logoClassName,
@@ -51,8 +51,8 @@ export function ChartContainer<T extends { timestamp: number }>({
   legend?: boolean
   /** Rendered before the legend items, e.g. a show/hide-all toggle. */
   legendLeading?: React.ReactNode
-  /** `start` when the chart sits under a left-aligned section title. */
-  legendAlign?: 'center' | 'start'
+  /** Second legend row rendered under the main items, above any onboarding hint. */
+  legendSecondary?: React.ReactNode
   project?: ChartProject
   loaderClassName?: string
   logoClassName?: string
@@ -122,7 +122,10 @@ export function ChartContainer<T extends { timestamp: number }>({
             {legend &&
               shouldMountChart &&
               (hasData || isLoading || noDataSourcesSelected) && (
-                <ChartLegend leading={legendLeading} align={legendAlign} />
+                <ChartLegend
+                  leading={legendLeading}
+                  secondary={legendSecondary}
+                />
               )}
           </div>
         </ChartSettledSize>
@@ -150,8 +153,8 @@ export function ChartContainer<T extends { timestamp: number }>({
             className={cn(
               'pointer-events-none absolute right-3 bottom-12 h-8 w-20 opacity-50 group-has-[.chart-legend]:bottom-14',
               keepsHintRoom
-                ? 'bottom-[60px] group-has-[.chart-legend]:bottom-[68px]'
-                : 'bottom-12 group-has-[.chart-legend]:bottom-14',
+                ? 'bottom-[60px] group-has-[.chart-legend-secondary]:bottom-[86px] group-has-[.chart-legend]:bottom-[68px]'
+                : 'bottom-12 group-has-[.chart-legend-secondary]:bottom-[74px] group-has-[.chart-legend]:bottom-14',
               logoClassName,
             )}
           />
@@ -162,8 +165,8 @@ export function ChartContainer<T extends { timestamp: number }>({
             className={cn(
               'pointer-events-none absolute left-3 opacity-50',
               keepsHintRoom
-                ? 'bottom-[68px] group-has-[.chart-legend]:bottom-[76px]'
-                : 'bottom-14 group-has-[.chart-legend]:bottom-16',
+                ? 'bottom-[68px] group-has-[.chart-legend-secondary]:bottom-[94px] group-has-[.chart-legend]:bottom-[76px]'
+                : 'bottom-14 group-has-[.chart-legend-secondary]:bottom-[82px] group-has-[.chart-legend]:bottom-16',
             )}
           />
         )}

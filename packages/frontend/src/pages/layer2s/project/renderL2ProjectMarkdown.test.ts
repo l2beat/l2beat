@@ -459,11 +459,11 @@ describe(renderL2ProjectMarkdown.name, () => {
     const markdown = renderL2ProjectMarkdown(ENTRY)
 
     expect(getSection(markdown, 'Value Secured')).toInclude(
-      '- [TVS chart (JSON)](https://ethbeat.org/api/scaling/tvs/arbitrum)',
-      '- [TVS breakdown by token (JSON)](https://ethbeat.org/api/scaling/tvs/arbitrum/breakdown)',
+      '- [TVS chart (JSON)](https://api.ethbeat.org/v1/tvs/arbitrum?excludeRwaRestrictedTokens=true)',
+      '- [TVS breakdown by token (JSON)](https://api.ethbeat.org/v1/project/arbitrum/tokens)',
     )
     expect(getSection(markdown, 'Activity')).toInclude(
-      '- [Activity chart (JSON)](https://ethbeat.org/api/scaling/activity/arbitrum)',
+      '- [Activity chart (JSON)](https://api.ethbeat.org/v1/activity/arbitrum)',
     )
   })
 
@@ -663,6 +663,7 @@ describe(renderL2ProjectMarkdown.name, () => {
       const markdown = render()
       expect(getSection(markdown, 'Milestones & Incidents')).toInclude(
         '- 2023-03-23: [Mainnet launch](https://arbitrum.io/launch). Arbitrum One opened to everyone.',
+        '- 2022-01-10 (disclosure): [Prover advisory](https://arbitrum.io/advisory).',
       )
     })
   })
@@ -997,6 +998,12 @@ const TEXT_SECTIONS: ProjectDetailsSection[] = [
           url: 'https://arbitrum.io/launch',
           date: '2023-03-23T00:00:00Z',
           description: 'Arbitrum One opened to everyone.',
+        },
+        {
+          type: 'disclosure',
+          title: 'Prover advisory',
+          url: 'https://arbitrum.io/advisory',
+          date: '2022-01-10T00:00:00Z',
         },
       ],
     },

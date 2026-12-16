@@ -4,6 +4,7 @@ import { env } from '~/env'
 import { BlobsIcon } from '~/icons/pages/Blobs'
 import { BridgesIcon } from '~/icons/pages/Bridges'
 import { CropsIcon } from '~/icons/pages/Crops'
+import { GasFeesIcon } from '~/icons/pages/GasFees'
 import { HomeIcon } from '~/icons/pages/Home'
 import { L2Icon } from '~/icons/pages/L2'
 import { LiquidStakingIcon } from '~/icons/pages/LiquidStaking'
@@ -50,6 +51,11 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
         {
           title: 'Summary',
           href: '/privacy/summary',
+        },
+        {
+          title: 'BN254 flows',
+          href: '/privacy/bn254-flows',
+          launchedOn: '2026-12-06',
         },
       ],
       [
@@ -135,6 +141,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     title: 'Liquid staking',
     match: 'defi',
     href: '/defi/liquid-staking',
+    launchedOn: '2026-12-01',
     // Shown while the page is off, so the domain is visible, but not a link.
     disabled: !env.CLIENT_SIDE_DEFI_ENABLED,
     icon: (
@@ -160,6 +167,16 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           title: 'ZK Catalog',
           href: '/zk-catalog',
         },
+        // Behind a flag, and not listed until it is on.
+        ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+          ? [
+              {
+                title: 'PQAI',
+                href: '/pqai',
+                launchedOn: '2026-12-16' as const,
+              },
+            ]
+          : []),
         // Behind a flag: listed, but not a link.
         {
           title: 'Ossification',
@@ -216,5 +233,24 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     icon: (
       <BlobsIcon className="transition-colors duration-300 group-data-[active=true]:fill-nav-active" />
     ),
+  },
+  env.CLIENT_SIDE_GAS_FEES_PAGE && {
+    type: 'single',
+    section: 'more',
+    title: 'Gas fees',
+    match: 'gas-fees',
+    href: '/gas-fees',
+    icon: (
+      <GasFeesIcon className="transition-colors duration-300 group-data-[active=true]:fill-nav-active" />
+    ),
+  },
+  {
+    type: 'single',
+    section: 'more',
+    title: 'Publications',
+    match: 'publications',
+    href: '/publications',
+    // "And more" rows draw no icon.
+    icon: null,
   },
 ])

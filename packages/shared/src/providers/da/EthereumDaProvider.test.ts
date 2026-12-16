@@ -1,6 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type { BeaconChainClient, RpcClient } from '../../clients'
+import type { BeaconChainClient } from '../../clients'
+import type { IRpcClient } from '../../clients2'
 import { EthereumDaProvider } from './EthereumDaProvider'
 import type { EthereumBlob } from './types'
 
@@ -14,7 +15,7 @@ describe(EthereumDaProvider.name, () => {
 
       const txHash = '0xtx1'
 
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlock: mockFn().resolvesTo({
           timestamp: UnixTime.fromDate(mockDate),
           number: 1,
@@ -78,7 +79,7 @@ describe(EthereumDaProvider.name, () => {
 
   describe(EthereumDaProvider.prototype.getBlocksWithBlobBatches.name, () => {
     it('returns every block with its blob transactions as batches', async () => {
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlock: mockFn()
           .given(1, true as unknown as false)
           .resolvesToOnce({
@@ -165,7 +166,7 @@ describe(EthereumDaProvider.name, () => {
       // the other, the two calls add up
       let logsAnswered = false
       let blockAskedEarly = false
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlock: mockFn(async () => {
           blockAskedEarly = !logsAnswered
           return {
@@ -176,7 +177,7 @@ describe(EthereumDaProvider.name, () => {
             logsBloom: '0x',
             transactions: [],
           }
-        }) as unknown as RpcClient['getBlock'],
+        }) as unknown as IRpcClient['getBlock'],
         getLogs: mockFn(async () => {
           await new Promise((resolve) => setTimeout(resolve, 0))
           logsAnswered = true
@@ -238,7 +239,7 @@ describe(EthereumDaProvider.name, () => {
     EthereumDaProvider.prototype.getBlocksWithBlobBatchesFromReceipts.name,
     () => {
       it('takes the topics from the receipts of the blob transactions alone', async () => {
-        const mockRpcClient = mockObject<RpcClient>({
+        const mockRpcClient = mockObject<IRpcClient>({
           getBlock: mockFn()
             .given(1, true as unknown as false)
             .resolvesToOnce({
@@ -322,7 +323,7 @@ describe(EthereumDaProvider.name, () => {
       it('refuses a receipt from another chain than the block', async () => {
         const provider = new EthereumDaProvider(
           mockObject<BeaconChainClient>(),
-          mockObject<RpcClient>({
+          mockObject<IRpcClient>({
             getBlock: mockFn().resolvesTo({
               number: 1,
               hash: '0xhash1',
@@ -359,7 +360,7 @@ describe(EthereumDaProvider.name, () => {
     EthereumDaProvider.prototype.getBlobsByVersionedHashesAndBlockNumber.name,
     () => {
       it('asks the beacon block after the given block for the hashes', async () => {
-        const mockRpcClient = mockObject<RpcClient>({
+        const mockRpcClient = mockObject<IRpcClient>({
           getBlockParentBeaconRoot: mockFn().resolvesTo('blockId'),
         })
         const mockBeaconChainClient = mockObject<BeaconChainClient>({
@@ -390,7 +391,7 @@ describe(EthereumDaProvider.name, () => {
 
   describe(EthereumDaProvider.prototype.getBlockTimestamp.name, () => {
     it('returns the timestamp of the block', async () => {
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlock: mockFn().resolvesTo({ timestamp: UnixTime(1_700_000_000) }),
       })
       const provider = new EthereumDaProvider(
@@ -412,7 +413,7 @@ describe(EthereumDaProvider.name, () => {
 
   describe(EthereumDaProvider.prototype.getRelevantBlobs.name, () => {
     it('should return empty blobs for type 2 transaction', async () => {
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: mockFn().resolvesTo('blockId'),
         getTransaction: mockFn().returns({
           type: '0x2',
@@ -433,7 +434,7 @@ describe(EthereumDaProvider.name, () => {
     })
 
     it('should return blobs for type 3 transaction', async () => {
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: mockFn().resolvesTo('blockId'),
         getTransaction: mockFn().returns({
           type: '0x3',
@@ -461,7 +462,7 @@ describe(EthereumDaProvider.name, () => {
     })
 
     it('should throw on missing blobVersionedHashes', async () => {
-      const mockRpcClient = mockObject<RpcClient>({
+      const mockRpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: mockFn().resolvesTo('blockId'),
         getTransaction: mockFn().returns({
           type: '0x3',
@@ -488,7 +489,7 @@ function providerAnswering(answers: {
   block: { number: number; hash: string; logsBloom: string }
   logs: { blockNumber: number; blockHash: string }[]
 }) {
-  const rpc = mockObject<RpcClient>({
+  const rpc = mockObject<IRpcClient>({
     getBlock: mockFn().resolvesTo({
       ...answers.block,
       parentHash: '0xhash0',
@@ -509,3 +510,139 @@ function providerAnswering(answers: {
     'ethereum',
   )
 }
+
+describe(`${EthereumDaProvider.name} fees`, () => {
+  // Slot 100 is block 1000. Block 1004 is in slot 105: one slot missed
+  const SLOT_100 = 1606824023 + 100 * 12
+  const history = (blockCount: number, newestBlock: number) => {
+    const oldest = newestBlock - blockCount + 1
+    const fees = Array.from({ length: blockCount + 1 }, (_, i) => oldest + i)
+    return {
+      oldestBlock: oldest,
+      baseFeePerGas: fees.map((n) => BigInt(n) * 16n),
+      baseFeePerBlobGas: fees.map((n) => BigInt(n)),
+      gasUsedRatio: fees.slice(0, blockCount).map(() => 0.5),
+      blobGasUsedRatio: fees.slice(0, blockCount).map(() => 0.5),
+    }
+  }
+  const mockRpc = () =>
+    mockObject<IRpcClient>({
+      getFeeHistory: mockFn().executes(
+        async (blockCount: number, newestBlock: number) =>
+          history(blockCount, newestBlock),
+      ),
+      getBlock: mockFn().executes(async (blockNumber: number) => ({
+        timestamp:
+          blockNumber === 1004
+            ? SLOT_100 + 5 * 12
+            : SLOT_100 + (blockNumber - 1000) * 12,
+      })),
+    })
+
+  describe(EthereumDaProvider.prototype.getBlobBaseFees.name, () => {
+    it('maps every block of the range to its blob base fee', async () => {
+      const rpc = mockRpc()
+      const provider = new EthereumDaProvider(
+        mockObject<BeaconChainClient>(),
+        rpc,
+        'ethereum',
+      )
+
+      const fees = await provider.getBlobBaseFees(1000, 1004)
+
+      expect(rpc.getFeeHistory).toHaveBeenOnlyCalledWith(5, 1004, [])
+      expect(fees).toEqual(
+        new Map([
+          [1000, 1000n],
+          [1001, 1001n],
+          [1002, 1002n],
+          [1003, 1003n],
+          [1004, 1004n],
+        ]),
+      )
+    })
+
+    it('asks for the history in chunks of a thousand blocks', async () => {
+      const rpc = mockRpc()
+      const provider = new EthereumDaProvider(
+        mockObject<BeaconChainClient>(),
+        rpc,
+        'ethereum',
+      )
+
+      const fees = await provider.getBlobBaseFees(1000, 3100)
+
+      expect(rpc.getFeeHistory).toHaveBeenCalledTimes(3)
+      expect(rpc.getFeeHistory).toHaveBeenNthCalledWith(1, 1000, 1999, [])
+      expect(rpc.getFeeHistory).toHaveBeenNthCalledWith(2, 1000, 2999, [])
+      expect(rpc.getFeeHistory).toHaveBeenNthCalledWith(3, 101, 3100, [])
+      expect(fees.size).toEqual(2101)
+      expect(fees.get(3100)).toEqual(3100n)
+    })
+
+    it('throws when the history starts elsewhere', async () => {
+      const rpc = mockObject<IRpcClient>({
+        getFeeHistory: mockFn().resolvesTo(history(5, 1003)),
+      })
+      const provider = new EthereumDaProvider(
+        mockObject<BeaconChainClient>(),
+        rpc,
+        'ethereum',
+      )
+
+      await expect(provider.getBlobBaseFees(1000, 1004)).toBeRejectedWith(
+        'Fee history does not cover the range',
+      )
+    })
+  })
+
+  describe(EthereumDaProvider.prototype.getBlobFees.name, () => {
+    it('spreads the blocks over the slots between the two headers it fetches', async () => {
+      const rpc = mockRpc()
+      const provider = new EthereumDaProvider(
+        mockObject<BeaconChainClient>(),
+        rpc,
+        'ethereum',
+      )
+
+      const fees = await provider.getBlobFees(1000, 1004)
+
+      expect(rpc.getBlock.calls.map((c) => c.args[0])).toEqual([1000, 1004])
+      // Five blocks over five slots: the missed slot shifts the middle
+      // blocks by at most one slot
+      expect(fees.map((f) => f.timestamp)).toEqual([
+        SLOT_100,
+        SLOT_100 + 12,
+        SLOT_100 + 3 * 12,
+        SLOT_100 + 4 * 12,
+        SLOT_100 + 5 * 12,
+      ])
+      expect(fees[4]).toEqual({
+        blockNumber: 1004,
+        timestamp: SLOT_100 + 5 * 12,
+        blobBaseFee: 1004n,
+        baseFeePerGas: 1004n * 16n,
+      })
+    })
+
+    it('gives a lone block the timestamp of its header', async () => {
+      const rpc = mockRpc()
+      const provider = new EthereumDaProvider(
+        mockObject<BeaconChainClient>(),
+        rpc,
+        'ethereum',
+      )
+
+      const fees = await provider.getBlobFees(1002, 1002)
+
+      expect(fees).toEqual([
+        {
+          blockNumber: 1002,
+          timestamp: SLOT_100 + 2 * 12,
+          blobBaseFee: 1002n,
+          baseFeePerGas: 1002n * 16n,
+        },
+      ])
+    })
+  })
+})

@@ -1,8 +1,13 @@
-import { createTokenDatabase, type TokenDatabase } from '@l2beat/database'
+import {
+  createTokenDatabase,
+  type TokenDatabase,
+  wrapDatabaseWithQueryNames,
+} from '@l2beat/database'
 import { env } from '~/env'
 import {
   createConnectionTag,
   makeDbLogger,
+  makeIdleConnectionErrorLogger,
   pool,
   statementTimeout,
 } from './database'
@@ -12,19 +17,23 @@ let db: TokenDatabase | undefined
 export function getTokenDb() {
   if (!db) {
     db = !env.MOCK
-      ? createTokenDatabase({
-          application_name: createConnectionTag(),
-          connectionString: env.TOKENS_DATABASE_URL,
-          ssl:
-            env.NODE_ENV === 'production'
-              ? { rejectUnauthorized: false }
+      ? wrapDatabaseWithQueryNames(
+          createTokenDatabase({
+            application_name: createConnectionTag(),
+            connectionString: env.TOKENS_DATABASE_URL,
+            ssl:
+              env.NODE_ENV === 'production'
+                ? { rejectUnauthorized: false }
+                : undefined,
+            ...pool(),
+            ...statementTimeout(),
+            log: env.TOKENS_DATABASE_LOG_ENABLED
+              ? makeDbLogger('TokenDatabase')
               : undefined,
-          ...pool(),
-          ...statementTimeout(),
-          log: env.TOKENS_DATABASE_LOG_ENABLED
-            ? makeDbLogger('TokenDatabase')
-            : undefined,
-        })
+            onIdleConnectionError:
+              makeIdleConnectionErrorLogger('TokenDatabase'),
+          }),
+        )
       : createThrowingProxy()
   }
   return db

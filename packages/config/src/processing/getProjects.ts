@@ -25,6 +25,7 @@ import type {
   ProjectScalingRiskView,
   ScalingProject,
 } from '../internalTypes'
+import { loadPostQuantumInfo } from '../postQuantum/loadPostQuantumInfo'
 import { versionGroups } from '../projects/versions'
 import { asArray, emptyArrayToUndefined } from '../templates/utils'
 import {
@@ -32,6 +33,7 @@ import {
   type ProjectContracts,
   type ProjectCostsInfo,
   type ProjectDiscoveryInfo,
+  type ProjectLiquidStakingContracts,
   type ProjectLivenessInfo,
   type ProjectPermissions,
   type ProjectRiskView,
@@ -44,6 +46,7 @@ import {
   areContractsDiscoveryDriven,
   arePermissionsDiscoveryDriven,
 } from '../utils/discoveryDriven'
+import { getTvsTokenAddresses } from '../utils/extractAddressesFromTokenConfig'
 import { runConfigAdjustments } from './adjustments'
 import { ecosystems } from './ecosystems'
 import { getEoaUpgradeRedWarning } from './getEoaRedWarning'
@@ -73,13 +76,22 @@ function buildProjects(): BaseProject[] {
   runConfigAdjustments()
 
   return refactored
-    .map((p): BaseProject => ({ ...p, tvsConfig: getTvsConfig(p) }))
+    .map((p): BaseProject => {
+      const tvsConfig = getTvsConfig(p)
+      return {
+        ...p,
+        tvsConfig,
+        tvsTokenAddresses: getTvsTokenAddresses(tvsConfig),
+      }
+    })
     .concat(layer2s.map(layer2Or3ToProject))
     .concat(layer3s.map(layer2Or3ToProject))
     .concat(ecosystems)
     .map(withDiscoveryUpdates)
     .map(withAuditCoverage)
+    .map(withPostQuantum)
     .map(withGarden)
+    .map(withLiquidStakingTvlToken)
     .map(withVersions)
     .map(withPrivacyScalingProjects)
 }
@@ -94,6 +106,11 @@ function withAuditCoverage(project: BaseProject): BaseProject {
   return auditCoverage ? { ...project, auditCoverage } : project
 }
 
+function withPostQuantum(project: BaseProject): BaseProject {
+  const postQuantum = loadPostQuantumInfo(project.id)
+  return postQuantum ? { ...project, postQuantum } : project
+}
+
 function withGarden(project: BaseProject): BaseProject {
   return project.crops
     ? {
@@ -101,6 +118,40 @@ function withGarden(project: BaseProject): BaseProject {
         garden: resolveGarden({ ...project, crops: project.crops }),
       }
     : project
+}
+
+/**
+ * The token each protocol's TVL counts. stETH and eETH rebase to stay at one
+ * ETH, while Lido's and ether.fi's snapshots read the rate of wstETH and
+ * weETH. The others' snapshots read the rate of the token the TVL counts.
+ */
+const LIQUID_STAKING_TVL_TOKENS: Record<
+  Exclude<ProjectLiquidStakingContracts['type'], 'rate'>,
+  { symbol: string; rebasing: boolean }
+> = {
+  lido: { symbol: 'stETH', rebasing: true },
+  etherfi: { symbol: 'eETH', rebasing: true },
+  rocketpool: { symbol: 'rETH', rebasing: false },
+  cbeth: { symbol: 'cbETH', rebasing: false },
+  wbeth: { symbol: 'wBETH', rebasing: false },
+  stakewise: { symbol: 'osETH', rebasing: false },
+  sweth: { symbol: 'swETH', rebasing: false },
+}
+
+function withLiquidStakingTvlToken(project: BaseProject): BaseProject {
+  const contracts = project.liquidStaking?.tracking?.contracts
+  if (!project.liquidStaking || !contracts) return project
+  const { symbol, rebasing } =
+    contracts.type === 'rate'
+      ? { symbol: contracts.symbol, rebasing: false }
+      : LIQUID_STAKING_TVL_TOKENS[contracts.type]
+  return {
+    ...project,
+    liquidStaking: {
+      ...project.liquidStaking,
+      tvlToken: { id: `${project.id}-${symbol}`, rebasing },
+    },
+  }
 }
 
 function withVersions(
@@ -174,6 +225,7 @@ function layer2Or3ToProject(p: ScalingProject): BaseProject {
   }))
 
   const hostChain = layer2s.find((x) => x.id === p.hostChain)
+  const type = getType(p)
 
   return {
     id: p.id,
@@ -202,7 +254,7 @@ function layer2Or3ToProject(p: ScalingProject): BaseProject {
     discoveryInfo: adjustDiscoveryInfo(p),
     scalingInfo: {
       layer: p.type,
-      type: getType(p),
+      type,
       capability: p.capability,
       hostChain: getHostChain(p.hostChain ?? ProjectId.ETHEREUM),
       reasonsForBeingOther: p.reasonsForBeingOther,
@@ -213,7 +265,10 @@ function layer2Or3ToProject(p: ScalingProject): BaseProject {
       daLayer: emptyArrayToUndefined(
         asArray(p.dataAvailability).map((d) => d.layer.value),
       ),
-      stage: getStage(p.stage),
+      // Stages rate rollups, so an "Other" project shows none even when its
+      // config still carries one from before it was recategorized.
+      // `scalingStage` keeps it for the project page's Stage section.
+      stage: type === 'Other' ? 'Not applicable' : getStage(p.stage),
       purposes: p.display.purposes,
       scopeOfAssessment: p.scopeOfAssessment,
       proofSystem: p.proofSystem,
@@ -253,6 +308,7 @@ function layer2Or3ToProject(p: ScalingProject): BaseProject {
       warnings: [p.display.tvsWarning].filter((x) => x !== undefined),
     },
     tvsConfig,
+    tvsTokenAddresses: getTvsTokenAddresses(tvsConfig),
     activityConfig: p.config.activityConfig,
     livenessInfo: getLivenessInfo(p),
     livenessConfig: p.type === 'layer2' ? p.config.liveness : undefined,

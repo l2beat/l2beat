@@ -1,5 +1,17 @@
 export { createDatabase, type Database } from './database'
-export { type KyselyLogEvent, type Transaction } from './kysely'
+export {
+  type IdleConnectionError,
+  type KyselyLogEvent,
+  type Transaction,
+} from './kysely'
+export {
+  createQueryLogger,
+  getRequestContext,
+  type RequestContext,
+  runInBackground,
+  runWithRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './queryLogging'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
@@ -26,6 +38,7 @@ export type {
 } from './repositories/AggregatedInteropTransferRepository'
 export type {
   AggregatedL2CostRecord,
+  ProjectSummedL2CostRecord,
   SummedL2CostRecord,
 } from './repositories/AggregatedL2CostRepository'
 export type { AggregatedLivenessRecord } from './repositories/AggregatedLivenessRepository'
@@ -36,6 +49,8 @@ export {
   AppStatePair,
   type AppStateRecord,
 } from './repositories/AppStateRepository'
+export type { BlobFeeHourlyRecord } from './repositories/BlobFeeHourlyRepository'
+export type { BlobFeeRecord } from './repositories/BlobFeeRepository'
 export type { BlobRecord } from './repositories/BlobsRepository'
 export type {
   ChainApi,
@@ -44,6 +59,7 @@ export type {
 } from './repositories/ChainRepository'
 export type { CropAttestationRecord } from './repositories/CropAttestationRepository'
 export type { CurrentPriceRecord } from './repositories/CurrentPriceRepository'
+export type { CurveVerifyingTxsDailyRecord } from './repositories/CurveVerifyingTxsDailyRepository'
 export type {
   BucketedDataAvailabilityRecord,
   DataAvailabilityRecord,
@@ -66,6 +82,31 @@ export type {
   FlatSourcesJsonRecord,
   FlatSourcesRecord,
 } from './repositories/FlatSourcesRepository'
+export type { GasFeesDailyRecord } from './repositories/GasFeesDailyRepository'
+export type { GasFeesLiveTipsRecord } from './repositories/GasFeesLiveTipsRepository'
+export type {
+  GasFeesMempoolDayData,
+  GasFeesMempoolDayRecord,
+  GasFeesMempoolDayStatus,
+  GasFeesTierWaitRecord,
+  GasFeesTierWaitTotal,
+  GasFeesTipLevelWaitRecord,
+  GasFeesTipLevelWaitTotal,
+  GasFeesWaitBucket,
+} from './repositories/GasFeesMempoolRepository'
+export type {
+  GasFeesTipHourlyRecord,
+  GasFeesTipsReading,
+} from './repositories/GasFeesTipHourlyRepository'
+export type {
+  GasFeesTipGroup,
+  GasFeesTipPayersDailyRecord,
+  GasFeesTipPayersStats,
+} from './repositories/GasFeesTipPayersDailyRepository'
+export type {
+  GasFeesWallet,
+  GasFeesWalletTipRecord,
+} from './repositories/GasFeesWalletTipRepository'
 export type { HourlyActivityRecord } from './repositories/HourlyActivityRepository'
 export type { IndexerConfigurationRecord } from './repositories/IndexerConfigurationRepository'
 export type { IndexerStateRecord } from './repositories/IndexerStateRepository'
@@ -96,10 +137,12 @@ export type {
   InteropRecentPricesRecord,
 } from './repositories/InteropRecentPricesRepository'
 export {
+  getInteropTransferValueUsd,
   hasAnyInteropTransferFinancialsFilter,
   INTEROP_TRANSFER_RETENTION,
   type InteropSuspiciousTransferRecord,
   type InteropTokenRouteRecord,
+  type InteropTransferCursor,
   type InteropTransferDeployedTokenPairStats,
   type InteropTransferDeployedTokenPairStatsByToken,
   type InteropTransferFinancialsFilter,
@@ -111,6 +154,7 @@ export {
   type InteropTransfersStatsRecord,
   type InteropTransferTimeRange,
   type InteropTransferUpdate,
+  toInteropTransferCursor,
 } from './repositories/InteropTransferRepository'
 export type {
   InteropTransferTypeStats,
@@ -119,7 +163,12 @@ export type {
 export type { L2CostPriceRecord } from './repositories/L2CostPriceRepository'
 export type { L2CostRecord } from './repositories/L2CostRepository'
 export type { LiquidStakingSnapshotRecord } from './repositories/LiquidStakingSnapshotRepository'
-export type { LiveActivityBlockRecord } from './repositories/LiveActivityBlockRepository'
+export type {
+  LiveActivityBlockRecord,
+  LiveActivityBucketRecord,
+  LiveActivityHourRecord,
+} from './repositories/LiveActivityBlockRepository'
+export { LIVE_BUFFER_SECONDS } from './repositories/LiveActivityBlockRepository'
 export type {
   LiveBlobBatchRecord,
   LiveBucketRecord,
@@ -131,15 +180,21 @@ export type {
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
+export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,
   PrivacyAnonymitySetSenderDayRecord,
 } from './repositories/PrivacyAnonymitySetEventRepository'
 export type {
+  PrivacyApprovedListUpdateRecord,
+  PrivacyApprovedListUpdateSummaryRecord,
+} from './repositories/PrivacyApprovedListUpdateRepository'
+export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,
+  PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'
@@ -198,4 +253,9 @@ export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'
 export type { UpdateNotifierRecord } from './repositories/UpdateNotifierRepository'
 export { mergeTransferTypeStats } from './repositories/utils/mergeTransferTypeStats'
+export type {
+  WatchMonitorRecord,
+  WatchObservation,
+  WatchPendingNotification,
+} from './repositories/WatchMonitorRepository'
 export type { CleanableRepoName } from './utils/deleteArchivedRecords'

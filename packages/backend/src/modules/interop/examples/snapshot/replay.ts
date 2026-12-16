@@ -11,7 +11,8 @@ import {
   type MulticallV3Client,
   type MulticallV3Response,
   type Receipt,
-  RpcClientCompat,
+  RpcClient,
+  type RpcTransactionTrace,
 } from '@l2beat/shared'
 import { Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import {
@@ -27,16 +28,14 @@ interface Dependencies {
   logger: Logger
 }
 
-export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
+export class RpcReplay implements Omit<RpcClient, 'ethRpcClient'> {
   chain: string
   constructor(private readonly $: Dependencies) {
     this.chain = $.chain
   }
 
   static create(deps: Dependencies) {
-    const logger = deps.logger
-      .for(RpcClientCompat.name)
-      .tag({ source: deps.chain })
+    const logger = deps.logger.for(RpcClient.name).tag({ source: deps.chain })
 
     return new RpcReplay({
       chain: deps.chain,
@@ -165,6 +164,19 @@ export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
     throw new ReplayError(key)
   }
 
+  getBlockCallFrames(blockNumber: number): Promise<RpcTransactionTrace[]> {
+    const key = this.buildSnapshotKey([
+      'blockCallFrames',
+      blockNumber.toString(),
+    ])
+    const snapshot = this.$.inputs.readRpc<RpcTransactionTrace[]>(key)
+    if (snapshot) {
+      return Promise.resolve(snapshot)
+    }
+
+    throw new ReplayError(key)
+  }
+
   getBalance(
     holder: EthereumAddress,
     blockNumber: number | 'latest',
@@ -214,6 +226,16 @@ export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
     const snapshot = this.$.inputs.readRpc<EVMFeeHistory>(key)
     if (snapshot) {
       return Promise.resolve(snapshot)
+    }
+
+    throw new ReplayError(key)
+  }
+
+  getMaxPriorityFeePerGas(): Promise<bigint> {
+    const key = this.buildSnapshotKey(['maxPriorityFeePerGas'])
+    const snapshot = this.$.inputs.readRpc<string>(key)
+    if (snapshot) {
+      return Promise.resolve(BigInt(snapshot))
     }
 
     throw new ReplayError(key)

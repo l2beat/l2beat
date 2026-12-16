@@ -15,7 +15,7 @@ import {
   type IRpcClient,
   MulticallV3Client,
   PriceProvider,
-  RpcClientCompat,
+  RpcClient,
   StarknetBalanceProvider,
   StarknetClient,
   StarknetTotalSupplyProvider,
@@ -281,7 +281,7 @@ export class LocalExecutor {
       ? new MulticallV3Client(multicallV3.address, multicallV3.sinceBlock, 150)
       : undefined
 
-    return RpcClientCompat.create({
+    return RpcClient.create({
       url,
       http,
       logger: this.logger,

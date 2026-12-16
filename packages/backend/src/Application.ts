@@ -12,13 +12,16 @@ import { createDaBeatModule } from './modules/da-beat/DaBeatModule'
 import { initDataAvailabilityModule } from './modules/data-availability/DataAvailabilityModule'
 import { createDefiTvlModule } from './modules/defi-tvl/DefiTvlModule'
 import { createFlatSourcesModule } from './modules/flat-sources/createFlatSourcesModule'
+import { createGasFeesModule } from './modules/gas-fees/GasFeesModule'
 import { createInteropModule } from './modules/interop/engine/InteropModule'
 import { createLiquidStakingModule } from './modules/liquid-staking/LiquidStakingModule'
+import { createPostQuantumModule } from './modules/post-quantum/PostQuantumModule'
 import { createPrivacyModule } from './modules/privacy/PrivacyModule'
 import { createTrackedTxsModule } from './modules/tracked-txs/TrackedTxsModule'
 import { initTvsModule } from './modules/tvs/TvsModule'
 import type { ApplicationModule, ModuleDependencies } from './modules/types'
 import { createUpdateMonitorModule } from './modules/update-monitor/UpdateMonitorModule'
+import { createWatchMonitorModule } from './modules/watch-monitor/WatchMonitorModule'
 import { Providers } from './providers/Providers'
 import { Clock } from './tools/Clock'
 
@@ -77,11 +80,14 @@ export class Application {
       initActivityModule(deps),
       dataAvailabilityModule,
       createUpdateMonitorModule(deps),
+      createWatchMonitorModule(deps),
       createFlatSourcesModule(deps),
       trackedTxsModule,
       initTvsModule(deps),
       createDefiTvlModule(deps),
       createLiquidStakingModule(deps),
+      createGasFeesModule(deps),
+      createPostQuantumModule(deps),
       createPrivacyModule(deps),
       createDaBeatModule(deps),
       createCropAttestationsModule(deps),
@@ -124,6 +130,8 @@ export class Application {
       for (const module of modules) {
         await module?.start?.()
       }
+      // Kibana alerts on a Starting with no Started after it (a hung module start)
+      appLogger.info('Started')
     }
   }
 }

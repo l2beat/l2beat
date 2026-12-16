@@ -174,6 +174,7 @@
       "sinceBlock": 393715818,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x1d720642e63cB0f50be637e16E0f78B2D1b93f16",
         "$pastUpgrades": [
           [
@@ -247,6 +248,7 @@
       "sinceBlock": 393715818,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x9c84a387930853D963892D299153B0d5840dc1F5",
         "$pastUpgrades": [
           [
@@ -365,6 +367,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x81F6f682cA9bB29D759ce12d7067E1c6EF533096",
         "$pastUpgrades": [
           [
@@ -487,6 +490,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x4ca08847418DE7860a6da0De2e5536F1Cd78458A",
         "$pastUpgrades": [
           [
@@ -540,6 +544,7 @@
         "$immutable": false,
         "$implementation": "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
         "$members": ["arb1:0x4F12e3d982C3308039761298E4582a91Fd9C4209"],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x27eee482a1c1ea2bf192d7d238f236346fb93e3bbd14d2e1cae5cc365cf0e551",
         "getChainId": 42161,
@@ -570,6 +575,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x12B1389Fbf261E781bdc3094d28636Abfb03C5b3",
         "$pastUpgrades": [
           [
@@ -663,6 +669,7 @@
           "arb1:0xf8828200C86BC00aA05963804E44152c0e4FcB54",
           "arb1:0xF5540a7AE6B1bA11d9E724be02ca58427CF21919"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x3f2e2084d7c9c994dd7d24b04af5e325d5d460d9c4efcf6fe28d8c8bad3655c0",
         "getChainId": 42161,
@@ -693,6 +700,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xf4d69939895E5f1d1ddCa96E5f93A878c80368c3",
         "$pastUpgrades": [
           [
@@ -748,6 +756,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xfEB2537afD8519d16d0CcEa741A70f97f3D4288B",
         "$pastUpgrades": [
           [
@@ -847,6 +856,7 @@
       "sinceBlock": 393710880,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xDD262dfDf2FCe29696f54eC5bB82C6994Ec2F639",
         "$pastUpgrades": [
           [
@@ -903,6 +913,7 @@
       "sinceBlock": 510000614,
       "values": {
         "$admin": "arb1:0x8420251362dA42f5Be2285B2DEa2f20D16332fE6",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x1Ef281CD6BD48affD9C44Cb590858FCfF92DE821",
         "$pastUpgrades": [
           [
@@ -990,6 +1001,7 @@
       "proxyType": "EIP1967 proxy",
       "values": {
         "$admin": "edge:0x9bf1C25C42c8Dd3d8229053df037cF2871047443",
+        "$adminProvenance": "slot",
         "$implementation": "edge:0x658379d8f3B1f89886D26F429cc16190dC937857",
         "$pastUpgrades": [
           [
@@ -1047,6 +1059,7 @@
           "edge:0xf8828200C86BC00aA05963804E44152c0e4FcB54",
           "edge:0xF5540a7AE6B1bA11d9E724be02ca58427CF21919"
         ],
+        "$safeGuard": "edge:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)"

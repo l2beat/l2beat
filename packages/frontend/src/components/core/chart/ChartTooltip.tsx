@@ -148,6 +148,26 @@ export function ChartTooltipRow({
   )
 }
 
+/** What stands after a value in brackets, as its share. */
+export function ChartTooltipNote({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        'font-medium text-label-value-13 text-secondary sm:text-label-value-15',
+        className,
+      )}
+    >
+      {children}
+    </span>
+  )
+}
+
 /** A formatted value, or "No data". */
 export function ChartTooltipValue({
   value,
@@ -170,12 +190,17 @@ export function ChartTooltipValue({
   )
 }
 
-/** Scrolling the tooltip must not move the chart's hover beneath it. */
+/**
+ * Scrolling the tooltip must not move the chart's hover beneath it, nor
+ * close it: the browser cancels the pointer once a touch turns into a
+ * scroll, and the chart closes its tooltip on a cancelled pointer.
+ */
 const stopPropagation = (e: SyntheticEvent) => e.stopPropagation()
 const keepTouchesInTooltip = {
   onClick: stopPropagation,
   onPointerDown: stopPropagation,
   onPointerMove: stopPropagation,
+  onPointerCancel: stopPropagation,
   onTouchStart: stopPropagation,
   onTouchMove: stopPropagation,
   onTouchEnd: stopPropagation,

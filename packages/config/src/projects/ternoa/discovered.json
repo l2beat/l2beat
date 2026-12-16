@@ -51,6 +51,14 @@
       "sinceBlock": 21522690,
       "values": {
         "$admin": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
+          "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb",
+          "eth:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA"
+        ],
         "$implementation": "eth:0x427113ae6F319BfFb4459bfF96eb8B6BDe1A127F",
         "$pastUpgrades": [
           [
@@ -118,7 +126,11 @@
       "deployerAddress": "eth:0x082cCe3072A26a3871D3e5D40afB425fF5038Cf6",
       "sinceTimestamp": 1729157663,
       "sinceBlock": 20984421,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x9B9671dB83CfcB4508bF361942488C5cA2b1286D": "FflonkVerifier_12"
       },
@@ -145,6 +157,8 @@
       "sinceBlock": 21537112,
       "values": {
         "$admin": "eth:0xE390FB0dd0Ea7684F59210d791D63E7fc28BbF9b",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x0f32d8C0eB1cE4C5FFb1A6C4bb3b879D2184Ed11",
         "$pastUpgrades": [
           [
@@ -185,6 +199,7 @@
       "sinceTimestamp": 1735824839,
       "sinceBlock": 21537111,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x49015545B46B07082bd7faf2633643eae87710EC"
       },

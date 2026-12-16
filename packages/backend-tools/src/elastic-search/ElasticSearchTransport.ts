@@ -20,6 +20,7 @@ export const DEFAULT_BUFFER_ALERT_BYTES = 128 * 1024 * 1024 // 128 MiB
 
 export class ElasticSearchTransport implements LoggerTransport {
   private readonly buffer: string[]
+  private readonly flushesInFlight = new Set<Promise<void>>()
   private readonly bufferAlertBytes: number
 
   constructor(
@@ -44,8 +45,8 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   private start(): void {
-    const interval = setInterval(async () => {
-      await this.flushLogs()
+    const interval = setInterval(() => {
+      void this.flush()
     }, this.options.flushInterval ?? 10000)
 
     // object will not require the Node.js event loop to remain active
@@ -54,11 +55,19 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   /**
-   * Manually flush all buffered logs to Elastic Search.
-   * This should be called before the process exits to ensure all logs are sent.
+   * Resolves once everything buffered at the call has been sent, and every
+   * flush already running has finished, as one of those may hold the
+   * caller's lines. Its own batch is sent at once, so a crash line doesn't
+   * wait out a running flush's retries. Never rejects.
    */
-  public async flush(): Promise<void> {
-    await this.flushLogs()
+  public flush(): Promise<void> {
+    const running = [...this.flushesInFlight]
+    const own = this.flushLogs().catch((error: unknown) => {
+      console.log(error)
+    })
+    this.flushesInFlight.add(own)
+    void own.finally(() => this.flushesInFlight.delete(own))
+    return Promise.all([...running, own]).then(() => undefined)
   }
 
   private async flushLogs(): Promise<void> {
@@ -66,22 +75,23 @@ export class ElasticSearchTransport implements LoggerTransport {
       return
     }
 
-    const bufferedBytes = sumBufferUtf8Bytes(this.buffer)
-    if (bufferedBytes > this.bufferAlertBytes) {
-      await this.reportBufferOverflow(bufferedBytes, this.buffer.length)
+    // Taken before the first await: a flush started later could otherwise
+    // take these lines, and this one would resolve before they are sent
+    const batch = this.buffer.splice(0)
+
+    const batchBytes = sumBufferUtf8Bytes(batch)
+    if (batchBytes > this.bufferAlertBytes) {
+      await this.reportBufferOverflow(batchBytes, batch.length)
     }
 
-    /** In scope for `catch` so we can correlate flush failures with batched log strings. */
-    let batch: string[] = []
-
     try {
-      const index = await this.createIndex()
-
-      // copy buffer contents as it may change during async operations below
-      batch = [...this.buffer]
-
-      //clear buffer
-      this.buffer.splice(0)
+      let index: string
+      try {
+        index = await this.createIndex()
+      } catch (error) {
+        this.returnToBuffer(batch)
+        throw error
+      }
 
       const documents = batch.map((log) => ({
         id: this.uuidProvider(),
@@ -125,6 +135,18 @@ export class ElasticSearchTransport implements LoggerTransport {
           await this.createIndex(),
         )
       } catch {}
+    }
+  }
+
+  // Nothing was sent, so the next flush retries the batch. Pushed one by one,
+  // as spreading a large batch into one call overflows the stack.
+  private returnToBuffer(batch: string[]) {
+    const newer = this.buffer.splice(0)
+    for (const line of batch) {
+      this.buffer.push(line)
+    }
+    for (const line of newer) {
+      this.buffer.push(line)
     }
   }
 

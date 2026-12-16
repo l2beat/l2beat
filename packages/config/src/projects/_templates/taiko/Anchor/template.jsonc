@@ -5,6 +5,9 @@
   "critical": true,
   "description": "Stores L1 block details on L2 as a cross-layer oracle and manages EIP-1559 gas pricing for L2 operations.",
   "ignoreMethods": ["blockHashes", "proxiableUUID"],
+  // The private key of the anchor transaction sender is public, so anyone
+  // can transact from it or set an EIP-7702 delegation on it.
+  "ignoreRelatives": ["GOLDEN_TOUCH_ADDRESS"],
   "category": "core",
   "ignoreInWatchMode": ["getBlockState"],
   "fields": {

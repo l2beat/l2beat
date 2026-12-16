@@ -26,6 +26,14 @@ import { formatRange } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartResolution } from '~/utils/range/range'
+import {
+  BLOB_FEE_KEY,
+  BLOB_FEE_META,
+  type BlobFeeLine,
+  formatBlobFee,
+  useBlobFeeLine,
+  withBlobFeeLegend,
+} from './blobFeeLine'
 import { getDaDataParams } from './getDaDataParams'
 import {
   getProjectChartMeta,
@@ -39,9 +47,9 @@ interface Props {
   isLoading: boolean
   isPlaceholderData: boolean
   customColors: Record<string, string> | undefined
-  /** Target and max capacity lines, drawn over the stacked projects */
+  /** Target capacity line, drawn over the stacked projects */
   capacity?: {
-    /** Whose capacity, for its line colors and labels */
+    /** Whose capacity, for its line color and label */
     projectId: ProjectId
     data: ProjectChartDataWithConfiguredThroughput[] | undefined
   }
@@ -49,11 +57,13 @@ interface Props {
   resolution: ChartResolution
   /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
   disableLegendOnboarding?: boolean
+  blobFee?: BlobFeeLine
 }
 
 type ChartRow = { timestamp: number; [key: string]: number | null }
 
-const CAPACITY_KEYS = ['projectTarget', 'projectMax'] as const
+const CAPACITY_KEY = 'projectTarget'
+const BLOB_FEE_MAX_KEY = '__blobFeeMax'
 
 const colorsCache = new Map<string, string>()
 
@@ -77,13 +87,14 @@ export function DaThroughputByProjectChart({
   milestones,
   resolution,
   disableLegendOnboarding,
+  blobFee,
 }: Props) {
   const capacityProjectId = capacity?.projectId
   const capacityData = capacity?.data
   const capacityMeta = useMemo(() => {
     if (!capacityProjectId) return undefined
-    const { projectTarget, projectMax } = getProjectChartMeta(capacityProjectId)
-    return { projectTarget, projectMax } satisfies ChartMeta
+    const { projectTarget } = getProjectChartMeta(capacityProjectId)
+    return { projectTarget } satisfies ChartMeta
   }, [capacityProjectId])
   const allProjects = useMemo(() => {
     // We want to get latest top projects.
@@ -158,31 +169,43 @@ export function DaThroughputByProjectChart({
     } as ChartMeta
   }, [colors, customColors, allProjects, capacityMeta])
 
+  // Off projects are drawn inside Others
   const hiddenDataKeys = useMemo(
-    () => [
-      // Off projects are drawn inside Others
-      ...allProjects
+    () =>
+      allProjects
         .filter((project) => project !== UNKNOWN_KEY)
         .slice(SHOWN_PROJECTS),
-      // Max capacity starts hidden, as on the total chart
-      'projectMax',
-    ],
     [allProjects],
   )
 
   const capacityByTimestamp = useMemo(
     () =>
       new Map(
-        capacityData?.map(([timestamp, _, target, max]) => [
-          timestamp,
-          { projectTarget: target, projectMax: max },
-        ]),
+        capacityData?.map(([timestamp, _, target]) => [timestamp, target]),
       ),
     [capacityData],
   )
 
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(chartMeta, hiddenDataKeys)
+
+  // Like the projects, out of the legend until they load: the series and its
+  // legend item come together, as a series without one is always drawn
+  const withBlobFee = blobFee !== undefined && allProjects.length > 0
+  const fee = useBlobFeeLine(blobFee?.data)
+  // A line like capacity, so it follows it in the legend. Outside the
+  // projects' meta, so showing or hiding them all leaves it be
+  const legendMeta = useMemo(
+    () =>
+      withBlobFee
+        ? ({
+            ...capacityMeta,
+            [BLOB_FEE_KEY]: BLOB_FEE_META,
+            ...chartMeta,
+          } as ChartMeta)
+        : chartMeta,
+    [withBlobFee, capacityMeta, chartMeta],
+  )
 
   // The legend keeps its keys from the first data. A project that appears
   // later (another range, or non-L2 posters) gets the same default as on
@@ -217,12 +240,7 @@ export function DaThroughputByProjectChart({
               }),
             ),
           ),
-          ...[...capacityByTimestamp.values()].flatMap(
-            ({ projectTarget, projectMax }) => [
-              projectTarget ?? 0,
-              projectMax ?? 0,
-            ],
-          ),
+          ...[...capacityByTimestamp.values()].map((target) => target ?? 0),
         )
       : undefined
   }, [data, allProjects, capacityByTimestamp])
@@ -269,12 +287,13 @@ export function DaThroughputByProjectChart({
         result[OTHERS_KEY] = others
 
         if (capacityMeta) {
-          const capacity = capacityByTimestamp.get(timestamp)
-          for (const key of CAPACITY_KEYS) {
-            const value = capacity?.[key]
-            result[key] = value != null ? value / denominator : null
-          }
+          const target = capacityByTimestamp.get(timestamp)
+          result[CAPACITY_KEY] = target != null ? target / denominator : null
         }
+
+        const bucketFee = fee.byTimestamp.get(timestamp)
+        result[BLOB_FEE_KEY] = bucketFee?.avg ?? null
+        result[BLOB_FEE_MAX_KEY] = bucketFee?.max ?? null
 
         return result
       }) ?? []
@@ -286,6 +305,7 @@ export function DaThroughputByProjectChart({
     denominator,
     capacityMeta,
     capacityByTimestamp,
+    fee.byTimestamp,
   ])
 
   const series: ChartSeries<string, ChartRow>[] = [
@@ -299,16 +319,27 @@ export function DaThroughputByProjectChart({
         activeDot: false,
       }),
     ),
-    // After the projects, so the lines are drawn over the stack
+    // After the projects, so the line is drawn over the stack
     ...(capacityMeta
-      ? CAPACITY_KEYS.map(
-          (key): ChartSeries<string, ChartRow> => ({
-            key,
-            stroke: capacityMeta[key].color,
-            strokeDasharray: capacityMeta[key].indicatorType.strokeDasharray,
+      ? [
+          {
+            key: CAPACITY_KEY,
+            stroke: capacityMeta.projectTarget.color,
+            strokeDasharray:
+              capacityMeta.projectTarget.indicatorType.strokeDasharray,
             curve: 'stepAfter',
-          }),
-        )
+          } satisfies ChartSeries<string, ChartRow>,
+        ]
+      : []),
+    // a series without a legend item is always drawn, and would open an empty right axis
+    ...(withBlobFee
+      ? [
+          {
+            key: BLOB_FEE_KEY,
+            stroke: BLOB_FEE_META.color,
+            axis: 'right',
+          } satisfies ChartSeries<string, ChartRow>,
+        ]
       : []),
   ]
 
@@ -316,10 +347,9 @@ export function DaThroughputByProjectChart({
     <ChartContainer
       isPlaceholderData={isPlaceholderData}
       data={chartData}
-      meta={chartMeta}
+      meta={legendMeta}
       interactiveLegend={{
-        dataKeys,
-        onItemClick: toggleDataKey,
+        ...withBlobFeeLegend(blobFee, dataKeys, toggleDataKey),
         disableOnboarding: disableLegendOnboarding,
       }}
       isLoading={isLoading}
@@ -339,6 +369,7 @@ export function DaThroughputByProjectChart({
         ariaLabel="Data throughput by project"
         syncedUntil={syncedUntil}
         yAxis={{ unit: ` ${unit}`, tickCount: 4 }}
+        rightAxis={withBlobFee ? fee.axis : undefined}
         renderTooltip={(row, keys) => (
           <CustomTooltip
             row={row}
@@ -369,9 +400,11 @@ function CustomTooltip({
   const label = row.timestamp
   // Hidden series are not in `keys`.
   const entries = getTooltipEntries(row, keys)
-  const capacityPayload = entries.filter((entry) => isCapacityKey(entry.name))
+  const isLine = (name: string) =>
+    name === CAPACITY_KEY || name === BLOB_FEE_KEY
+  const linePayload = entries.filter((entry) => isLine(entry.name))
   const actualPayload = entries
-    .filter((entry) => !isCapacityKey(entry.name))
+    .filter((entry) => !isLine(entry.name))
     .sort((a, b) => {
       // Unknown, then Others, close the list
       for (const key of [OTHERS_KEY, UNKNOWN_KEY]) {
@@ -398,7 +431,7 @@ function CustomTooltip({
       </ChartTooltipTitle>
       <HorizontalSeparator className="my-2" />
       <div className="flex flex-col gap-2">
-        {capacityPayload.map((entry) => (
+        {linePayload.map((entry) => (
           <ChartTooltipRow
             key={entry.name}
             name={entry.name}
@@ -406,15 +439,13 @@ function CustomTooltip({
             wrapLabel={false}
           >
             <span className="font-medium text-label-value-15 text-primary tabular-nums">
-              {entry.value !== null
-                ? formatBytes(entry.value * mainDenominator)
-                : entry.name === 'projectMax'
-                  ? 'No cap'
-                  : formatBytes(0)}
+              {entry.name === BLOB_FEE_KEY
+                ? formatBlobFee(entry.value, row[BLOB_FEE_MAX_KEY] ?? null)
+                : formatBytes((entry.value ?? 0) * mainDenominator)}
             </span>
           </ChartTooltipRow>
         ))}
-        {capacityPayload.length > 0 && <HorizontalSeparator />}
+        {linePayload.length > 0 && <HorizontalSeparator />}
         {rows.map((entry, index) => {
           const value = entry.value ?? 0
           const valueInBytes = value * mainDenominator
@@ -448,8 +479,4 @@ function CustomTooltip({
       </div>
     </ChartTooltipWrapper>
   )
-}
-
-function isCapacityKey(key: string): key is (typeof CAPACITY_KEYS)[number] {
-  return (CAPACITY_KEYS as readonly string[]).includes(key)
 }

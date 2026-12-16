@@ -11,6 +11,7 @@ import {
 import { env } from '~/env'
 
 let logger: Logger | undefined
+let elasticSearchTransport: ElasticSearchTransport | undefined
 
 /**
  * Gets the singleton Logger instance. Creates a new instance on first call,
@@ -42,7 +43,8 @@ export function getLogger(): Logger {
       flushInterval: env.ES_FLUSH_INTERVAL,
     }
 
-    loggerTransports.push(new ElasticSearchTransport(options))
+    elasticSearchTransport = new ElasticSearchTransport(options)
+    loggerTransports.push(elasticSearchTransport)
   }
 
   const options: Partial<LoggerOptions> = {
@@ -52,4 +54,24 @@ export function getLogger(): Logger {
 
   logger = new Logger(options)
   return logger
+}
+
+/**
+ * `Logger.flush()` doesn't wait for Elastic Search, so a process that exits
+ * right after it loses its last lines. Waits at most `timeoutMs`, so a slow
+ * or unreachable Elastic Search can't hold up the exit.
+ */
+export async function flushLogs(timeoutMs: number): Promise<void> {
+  if (!elasticSearchTransport) {
+    return
+  }
+  let timer: NodeJS.Timeout | undefined
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, timeoutMs)
+  })
+  try {
+    await Promise.race([elasticSearchTransport.flush(), timeout])
+  } finally {
+    clearTimeout(timer)
+  }
 }

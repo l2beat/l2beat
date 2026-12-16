@@ -12,7 +12,7 @@ export const tacitPayRiskSummary = definePrivacyRisks({
   ],
   privacy: [
     {
-      text: 'few depositors use the pool, so timing and amounts can pair a withdrawal with its deposit.',
+      text: "few depositors use anon.wei, whose transactions look unlike other apps', so timing and amounts can pair a withdrawal with its deposit.",
       see: ['chainAnalyst'],
     },
     {
@@ -28,7 +28,7 @@ export const tacitPayRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which opens every note derived from a wallet that signed in and sent a transaction.',
+      text: 'elliptic-curve cryptography is broken, which opens every note of an account created from a wallet signature or with a published Tacit address.',
       see: ['futureAdversary'],
     },
   ],

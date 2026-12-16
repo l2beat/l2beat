@@ -1,3 +1,161 @@
+Generated with discovered.json: 0x920f50e949ba1efde860b0ae75061c21f1bd91ab
+
+# Diff at Mon, 14 Dec 2026 17:53:03 GMT:
+
+- id: 7517d635
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919975
+- current timestamp: 1796919975
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919975 (main branch discovery), not current.
+
+```diff
+    contract SafeL2 (robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (robinhood:0x8Caf9FF9392F39E87cBC65A130c026caaCD321ef) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0xb926f36bd0d4fb0ad2418d576f0df97b684d8dc6
+
+# Diff at Thu, 10 Dec 2026 16:27:18 GMT:
+
+- id: 36c49ce3
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796379572
+- current timestamp: 1796919975
+
+## Description
+
+Seven new Robinhood stock tokens registered: PEP, KO, MNST, SBUX, DPZ, CMG and DASH.
+
+## Watched changes
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      values.registeredAssets.30:
++        {"assetIndex":32,"tokenAddress":"robinhood:0x9B9C7ef9F0831DD4Af6dE6C525A04A792d577cC4"}
+      values.registeredAssets.31:
++        {"assetIndex":33,"tokenAddress":"robinhood:0xd938E7a9DFC827151815F0caA2Da82dca01De137"}
+      values.registeredAssets.32:
++        {"assetIndex":34,"tokenAddress":"robinhood:0x22D8e3B004288DA6Da60195A17031eba47d537E7"}
+      values.registeredAssets.33:
++        {"assetIndex":35,"tokenAddress":"robinhood:0x176CdE2a6ae48dC6aF7C3b6FFf52b3f15CDda6d2"}
+      values.registeredAssets.34:
++        {"assetIndex":36,"tokenAddress":"robinhood:0x999129F011665F03516186BbF1a61476BC531323"}
+      values.registeredAssets.35:
++        {"assetIndex":37,"tokenAddress":"robinhood:0x677406e6d47a78Dd9416Cad79D93f8551282e5f6"}
+      values.registeredAssets.36:
++        {"assetIndex":38,"tokenAddress":"robinhood:0x9cEEd531991D5C04c69A2497056c4b3e984Bca4d"}
+    }
+```
+
+Generated with discovered.json: 0x5d490fdad19e19c99919b7fb2b4904c8267ffbaa
+
+# Diff at Fri, 04 Dec 2026 10:41:10 GMT:
+
+- id: b8b10b70
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1795519632
+- current timestamp: 1796379572
+
+## Description
+
+New verifier deployed (no sources published yet). ZkLighter implementation upgraded to change the state root (because of the cicuit updates).
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.versionId:
+-        8
++        9
+    }
+```
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      sourceHashes.1:
+-        "0xa487039dbc3c481c5afc59f1bb3d5a3fb364cd58cc965f573d2a4d7bae0e4e88"
++        "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f"
+      values.$implementation.0:
+-        "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA"
++        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
+      values.$pastUpgrades.5:
++        ["2026-12-03T16:13:51.000Z","0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",["robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"]]
+      values.$upgradeCount:
+-        5
++        6
+      values.getTarget:
+-        "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA"
++        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
+      implementationNames.robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA:
+-        "ZkLighter"
+      implementationNames.robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70:
++        "ZkLighter"
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      sourceHashes.1:
+-        "0x020d69201a7fde88b16a01da83de6719640fb7ad4524c577b001f4f446f1dcb2"
++        "0x1d059fe557cbd3efc13150cb0fb82dde5038054e5dcef4b2aff9c30cd35d460c"
+      values.$implementation:
+-        "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"
++        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
+      values.$pastUpgrades.7:
++        ["2026-12-03T16:13:51.000Z","0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",["robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"]]
+      values.$upgradeCount:
+-        7
++        8
+      values.getTarget:
+-        "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"
++        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
+      implementationNames.robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4:
+-        "ZkLighterVerifier"
+      implementationNames.robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8:
++        "ZkLighterVerifier"
+    }
+```
+
+## Source code changes
+
+```diff
+.../{.flat@1795519632 => .flat}/Lighter/ZkLighter.1.sol           | 2 +-
+ .../ZkLighterVerifier/ZkLighterVerifier.sol                       | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
 Generated with discovered.json: 0x0e0edda6eea5a73b5dadc8c3d52a2cc3a3972687
 
 # Diff at Tue, 24 Nov 2026 11:28:22 GMT:
