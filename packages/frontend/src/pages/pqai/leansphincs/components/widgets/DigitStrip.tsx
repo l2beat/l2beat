@@ -27,7 +27,8 @@ export function DigitStrip({
             'flex h-5 items-center justify-center rounded-[2px] font-mono text-[10px] tabular-nums leading-none',
             isSelected ? 'bg-brand font-semibold text-white' : shade(d),
             onSelect &&
-              'cursor-pointer transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+              'cursor-pointer transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+            onSelect && !isSelected && 'hover:opacity-85',
           )
           if (onSelect) {
             return (

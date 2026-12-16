@@ -99,7 +99,7 @@ export function SignatureMap() {
                 aria-label={p.name}
                 onClick={() => setSelected(p.id)}
                 className={cn(
-                  'relative min-w-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                  'relative min-w-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset',
                   active ? 'bg-brand' : 'bg-surface-tertiary hover:bg-divider',
                 )}
                 style={{ flexGrow: p.size }}
@@ -137,7 +137,7 @@ export function SignatureMap() {
                 )}
               >
                 <span>{SHORT_NAMES[p.id]}</span>
-                <span className={active ? 'text-white/90' : 'text-primary'}>
+                <span className={active ? 'text-white' : 'text-primary'}>
                   {formatNumberWithCommas(p.size)} B
                 </span>
               </button>
@@ -378,7 +378,10 @@ function HypertreeTraceSvg({
           x={topApexX}
           y={22}
           textAnchor="middle"
-          className="fill-white font-mono font-semibold text-[11px]"
+          className={cn(
+            'font-mono font-semibold text-[11px]',
+            trace.valid ? 'fill-white dark:fill-black' : 'fill-white',
+          )}
         >
           PK.root {shortHex(trace.expectedRoot, 4)}{' '}
           {trace.valid ? '✓ MATCH' : '✗ MISMATCH'}
@@ -407,7 +410,7 @@ function HypertreeTraceSvg({
           height={106}
           rx={6}
           className={cn(
-            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
             selected === 'top'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -487,7 +490,7 @@ function HypertreeTraceSvg({
               x={336}
               y={74}
               textAnchor="end"
-              className="fill-brand font-medium text-[9.5px]"
+              className="fill-primary font-medium text-[9.5px]"
             >
               1,024 kept
             </text>
@@ -556,7 +559,7 @@ function HypertreeTraceSvg({
           height={96}
           rx={6}
           className={cn(
-            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
             selected === 'middle'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -631,7 +634,7 @@ function HypertreeTraceSvg({
           height={96}
           rx={6}
           className={cn(
-            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
             selected === 'bottom'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -708,7 +711,7 @@ function HypertreeTraceSvg({
             height={112}
             rx={6}
             className={cn(
-              'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+              'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
               selected === 'fors'
                 ? 'fill-brand/8 stroke-2 stroke-brand'
                 : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -758,7 +761,7 @@ function HypertreeTraceSvg({
               <polygon
                 points={`${cx},${forsYTop} ${cx - half},${forsYBase} ${cx + half},${forsYBase}`}
                 className={cn(
-                  'group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+                  'group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
                   isPicked
                     ? 'fill-brand/20 stroke-2 stroke-brand'
                     : 'stroke fill-surface-tertiary/80 stroke-divider hover:stroke-brand/60',
@@ -788,7 +791,7 @@ function HypertreeTraceSvg({
                 textAnchor="middle"
                 className={cn(
                   'font-mono text-[9.5px]',
-                  isPicked ? 'fill-brand font-bold' : 'fill-secondary',
+                  isPicked ? 'fill-primary font-bold' : 'fill-secondary',
                 )}
               >
                 T{t.tree}
@@ -838,7 +841,7 @@ function HypertreeTraceSvg({
           height={36}
           rx={6}
           className={cn(
-            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-primary',
             selected === 'randomizer'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -863,7 +866,7 @@ function HypertreeTraceSvg({
         </text>
         <text x={166} y={586} className="text-[10.5px]">
           <tspan className="fill-secondary">| P | PK.root | FRAME | m → </tspan>
-          <tspan className="fill-brand font-mono font-semibold">
+          <tspan className="fill-primary font-mono font-semibold">
             Digest {shortHex(trace.digest, 4)}
           </tspan>
         </text>
@@ -1059,7 +1062,7 @@ function WotsBridge({
         x={776}
         y={midY + 3.5}
         textAnchor="end"
-        className="fill-brand font-mono text-[10px]"
+        className="fill-primary font-medium font-mono text-[10px]"
       >
         ↑ {label}
       </text>
@@ -1089,97 +1092,124 @@ function MerkleClimbSvg({
   const midX = 435
 
   return (
-    <div className="overflow-x-auto rounded bg-surface-secondary p-2">
-      <svg
-        viewBox={`0 0 700 ${svgH}`}
-        className="h-auto w-full min-w-[480px] select-none"
-        role="img"
-        aria-label={`Height-${height} Merkle climb for leaf ${leafIndex}`}
-      >
-        {/* Root at top */}
-        <circle cx={midX} cy={padTop} r={4.5} className="fill-brand" />
-        <text
-          x={midX + 12}
-          y={padTop + 4}
-          className="fill-primary font-mono font-semibold text-[11px]"
+    <div className="flex flex-col gap-2">
+      <div className="overflow-x-auto rounded bg-surface-secondary p-2">
+        <svg
+          viewBox={`0 0 700 ${svgH}`}
+          className="h-auto w-full min-w-[480px] select-none"
+          role="img"
+          aria-label={`Height-${height} Merkle climb for leaf ${leafIndex}`}
         >
-          {rootLabel}
-        </text>
+          {siblings.map((sib, z) => {
+            // z=0 is bottom (leaf level), z=height-1 is just below root
+            const yCurr = padTop + (height - z) * rowH
+            const yParent = padTop + (height - z - 1) * rowH
+            const isRightChild = ((leafIndex >>> z) & 1) === 1
+            const curX = isRightChild ? midX + 34 : midX - 34
+            const sibX = isRightChild ? midX - 34 : midX + 34
+            const parentX =
+              z === height - 1
+                ? midX
+                : ((leafIndex >>> (z + 1)) & 1) === 1
+                  ? midX + 34
+                  : midX - 34
+            const isSurrogate =
+              prunedFromHeight !== undefined && z >= prunedFromHeight
 
-        {siblings.map((sib, z) => {
-          // z=0 is bottom (leaf level), z=height-1 is just below root
-          const yCurr = padTop + (height - z) * rowH
-          const yParent = padTop + (height - z - 1) * rowH
-          const isRightChild = ((leafIndex >>> z) & 1) === 1
-          const curX = isRightChild ? midX + 34 : midX - 34
-          const sibX = isRightChild ? midX - 34 : midX + 34
-          const parentX =
-            z === height - 1
-              ? midX
-              : ((leafIndex >>> (z + 1)) & 1) === 1
-                ? midX + 34
-                : midX - 34
-          const isSurrogate =
-            prunedFromHeight !== undefined && z >= prunedFromHeight
+            return (
+              <g key={z}>
+                {/* Active edge from current node up to parent */}
+                <line
+                  x1={curX}
+                  y1={yCurr}
+                  x2={parentX}
+                  y2={yParent}
+                  className="stroke-2 stroke-brand"
+                />
+                {/* Sibling edge from signature sibling up to parent */}
+                <line
+                  x1={sibX}
+                  y1={yCurr}
+                  x2={parentX}
+                  y2={yParent}
+                  className="stroke-[1.5] stroke-primary/65"
+                />
+                {/* Active node */}
+                <circle cx={curX} cy={yCurr} r={3.5} className="fill-brand" />
+                {/* Sibling node */}
+                <circle cx={sibX} cy={yCurr} r={3.5} className="fill-primary" />
 
-          return (
-            <g key={z}>
-              {/* Active edge from current node up to parent */}
-              <line
-                x1={curX}
-                y1={yCurr}
-                x2={parentX}
-                y2={yParent}
-                className="stroke-2 stroke-brand"
-              />
-              {/* Sibling edge from signature sibling up to parent */}
-              <line
-                x1={sibX}
-                y1={yCurr}
-                x2={parentX}
-                y2={yParent}
-                className="stroke-[1.5] stroke-primary/65"
-              />
-              {/* Active node */}
-              <circle cx={curX} cy={yCurr} r={3.5} className="fill-brand" />
-              {/* Sibling node */}
-              <circle cx={sibX} cy={yCurr} r={3.5} className="fill-primary" />
-
-              {/* Left/right level label */}
-              <text
-                x={14}
-                y={yCurr + 4}
-                className="fill-secondary font-mono text-[11px]"
-              >
-                h{z} ({isRightChild ? 'sib L' : 'sib R'})
-                {isSurrogate ? `${DOT_SEPARATOR}surrogate` : ''}
-              </text>
-
-              {/* Sibling hex next to its dot */}
-              <text
-                x={isRightChild ? sibX - 10 : sibX + 10}
-                y={yCurr + 4}
-                textAnchor={isRightChild ? 'end' : 'start'}
-                className="fill-primary font-mono text-[11px]"
-              >
-                {shortHex(sib, 4)}
-              </text>
-
-              {/* Leaf label on z=0 */}
-              {z === 0 && (
+                {/* Left/right level label */}
                 <text
-                  x={isRightChild ? curX + 10 : curX - 10}
+                  x={14}
                   y={yCurr + 4}
-                  textAnchor={isRightChild ? 'start' : 'end'}
-                  className="fill-brand font-mono font-semibold text-[11px]"
+                  className="fill-secondary font-mono text-[11px]"
                 >
-                  {leafLabel}
+                  h{z} ({isRightChild ? 'sib L' : 'sib R'})
+                  {isSurrogate ? `${DOT_SEPARATOR}surrogate` : ''}
                 </text>
-              )}
-            </g>
-          )
-        })}
-      </svg>
+
+                {/* Sibling hex next to its dot */}
+                <text
+                  x={isRightChild ? sibX - 10 : sibX + 10}
+                  y={yCurr + 4}
+                  textAnchor={isRightChild ? 'end' : 'start'}
+                  className="fill-primary font-mono text-[11px]"
+                >
+                  {shortHex(sib, 4)}
+                </text>
+
+                {/* Leaf label on z=0 */}
+                {z === 0 && (
+                  <text
+                    x={isRightChild ? curX + 10 : curX - 10}
+                    y={yCurr + 4}
+                    textAnchor={isRightChild ? 'start' : 'end'}
+                    className="fill-primary font-mono font-semibold text-[11px]"
+                  >
+                    {leafLabel}
+                  </text>
+                )}
+              </g>
+            )
+          })}
+
+          {/* Root dot painted last so edges terminate cleanly behind it */}
+          <circle cx={midX} cy={padTop} r={4.5} className="fill-brand" />
+          <text
+            x={midX + 12}
+            y={padTop + 4}
+            className="fill-primary font-mono font-semibold text-[11px]"
+          >
+            {rootLabel}
+          </text>
+        </svg>
+      </div>
+
+      <details className="rounded bg-surface-secondary px-2.5 py-2">
+        <summary className="cursor-pointer select-none font-medium text-label-value-12 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+          All {height} authentication siblings (full 18-byte hex)
+        </summary>
+        <ol className="mt-2 flex flex-col gap-1 font-mono text-label-value-12">
+          {siblings.map((sib, z) => {
+            const isRightChild = ((leafIndex >>> z) & 1) === 1
+            const isSurrogate =
+              prunedFromHeight !== undefined && z >= prunedFromHeight
+            return (
+              <li
+                key={z}
+                className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded bg-surface-primary px-2 py-1"
+              >
+                <span className="font-semibold text-primary">
+                  h{z} ({isRightChild ? 'sibling left' : 'sibling right'}
+                  {isSurrogate ? ', surrogate' : ''})
+                </span>
+                <Hex bytes={sib} />
+              </li>
+            )
+          })}
+        </ol>
+      </details>
     </div>
   )
 }
