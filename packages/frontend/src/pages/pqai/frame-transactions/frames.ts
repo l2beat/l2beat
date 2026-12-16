@@ -82,6 +82,8 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
  */
 const WARM_ACCESS = 100
 const COLD_ACCOUNT_ACCESS = 3_000
+/** EIP-8038's execution cost of creating an account: ACCOUNT_WRITE plus COLD_ACCOUNT_ACCESS. */
+const CREATE_ACCESS = 12_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
@@ -163,6 +165,19 @@ export function simulate(frames: FrameSpec[]): Verdict {
           frame: i,
           reason:
             'A canonical paymaster checks its owner’s secp256k1 claim, so it reverts without a secp256k1 PROOF frame before it and makes the transaction invalid.',
+        },
+      }
+    }
+    if (
+      frame.mode === 'VERIFY' &&
+      frame.target === 'canonicalPaymaster' &&
+      frame.scope !== 'payment'
+    ) {
+      return {
+        invalid: {
+          frame: i,
+          reason:
+            'A canonical paymaster always approves payment, so without the payment flag its approval reverts and makes the transaction invalid.',
         },
       }
     }
@@ -305,8 +320,9 @@ function checkMempool(
     }
   }
   // The cap covers the execution limits of the whole prefix: each proof
-  // frame's verifier and its access, and at least the target's access for
-  // every other frame. What VERIFY code runs on top isn't modelled.
+  // frame's verifier and its access, at least the target's access for
+  // every other frame, and the account a deploy frame creates. What the
+  // factory, initcode and VERIFY code run on top isn't modelled.
   const accessed = new Set<FrameTarget>(['sender'])
   const minimumGas = prefix.reduce((sum, f) => {
     if (f.mode === 'PROOF') {
@@ -314,12 +330,13 @@ function checkMempool(
     }
     const cold = !accessed.has(f.target)
     accessed.add(f.target)
-    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS)
+    const created = isDeploy(f) ? CREATE_ACCESS : 0
+    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS) + created
   }, 0)
   if (minimumGas > MAX_VERIFY_GAS) {
     return {
       relayed: false,
-      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs and for entering each frame, over the 100,000 the mempool allows.`,
+      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs, for entering each frame and for any account it creates, over the 100,000 the mempool allows.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {
@@ -340,9 +357,12 @@ function checkMempool(
           ? ' The sender pays in the paymaster’s place.'
           : ''
   const left = formatNumberWithCommas(MAX_VERIFY_GAS - minimumGas)
+  const code = shape.frames.includes(isDeploy)
+    ? 'its factory, initcode and VERIFY code fit'
+    : 'its VERIFY code fits'
   return {
     relayed: true,
-    reason: `Matches “${shape.name}”, provided its VERIFY code fits in the ${left} gas of validation its proofs and frame entries leave.${note}`,
+    reason: `Matches “${shape.name}”, provided ${code} in the ${left} gas of validation left.${note}`,
   }
 }
 

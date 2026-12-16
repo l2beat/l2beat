@@ -156,6 +156,25 @@ describe(simulate.name, () => {
     ).toEqual(true)
   })
 
+  it('rejects a canonical paymaster that does not approve payment', () => {
+    const canonical: FrameSpec = {
+      mode: 'VERIFY',
+      target: 'canonicalPaymaster',
+    }
+    const verdict = simulate([PROOF, SELF_VERIFY, canonical])
+    expect(verdict.invalid?.frame).toEqual(2)
+  })
+
+  it('counts the account a deploy frame creates toward the cap', () => {
+    const relayed = (proofs: number) =>
+      simulate([...Array<FrameSpec>(proofs).fill(PROOF), DEPLOY, SELF_VERIFY])
+        .mempool?.relayed
+    // 3,100 per proof, 3,000 to enter the factory, 12,000 to create the
+    // account, then 100 for the sender.
+    expect(relayed(27)).toEqual(true)
+    expect(relayed(28)).toEqual(false)
+  })
+
   it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {
     const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
     const valid = simulate([...Array<FrameSpec>(45).fill(pq), SELF_VERIFY])
