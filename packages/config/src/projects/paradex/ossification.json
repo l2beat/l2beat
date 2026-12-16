@@ -7,6 +7,14 @@
       "transaction": "0xaa6158996d8ef9d84ec262c8cda920f71b51e91bd67d17cbac82c657e36a4300",
       "updateId": "2c23e76e",
       "reason": "Granted the SECURITY_AGENT role of the USDC Bridge to a third agent (eth:0x27aFEd9831209B58Cf24fa241E028dD1e80Fb17D) that can halt deposits and throttle withdrawals to 0%; executed by Paradex Multisig 2 as SECURITY_ADMIN."
+    },
+    {
+      "timestamp": 1796200715,
+      "type": "state",
+      "contract": "eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640",
+      "transaction": "0x59d495519cef47f10a988bb46e25925c197cb228588e4dee74fb0c929bca7e89",
+      "updateId": "4f535555",
+      "reason": "Paradex Multisig 2 replaced the Starknet OS program hash (0x060ad334 to 0x027dcde6) and the aggregator program hash (0x05af6c09 to 0x04c39a17) in one transaction (ProgramHashChanged, AggregatorProgramHashChanged)."
     }
   ]
 }

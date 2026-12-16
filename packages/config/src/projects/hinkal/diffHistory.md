@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x04904d9234162ab23e21658b19619c700a612bcd
+
+# Diff at Wed, 16 Dec 2026 10:27:27 GMT:
+
+- id: 541a5b9c
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@57bcd835e1e9069934a884bb94f9b8f33829628d block: 1796886461
+- current timestamp: 1796886461
+
+## Description
+
+Ossification review: the ReceiveVaultFactory is critical, since its upgrade can move the funds waiting at every deposit address.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886461 (main branch discovery), not current.
+
+```diff
+    contract ReceiveVaultFactory (eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd) [hinkal/ReceiveVaultFactory] {
+    +++ description: Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed.
+      critical:
++        true
+    }
+```
+
 Generated with discovered.json: 0x43c517f04b48c34998ecf6e248bcfbeef4eb3fef
 
 # Diff at Mon, 14 Dec 2026 17:52:57 GMT:
