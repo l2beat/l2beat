@@ -75,6 +75,9 @@ for (const name of [
   'OxidePortal',
   'OxidePortal_sUSDS',
   'OxidePortal_steakUSDC',
+  'OxidePortal_AZTEC',
+  'OxidePortal_WETH',
+  'OxidePortal_WBTC',
 ]) {
   assert(
     !discovery.getContractValue<boolean>(name, '_$frozen'),
@@ -550,7 +553,7 @@ export const zkmoneyv6: BaseProject = {
             "Runs whatever code Aztec Labs' server sends on each visit, so a changed build could read the user's viewing keys.",
           fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
           source: 'https://wallet.zk.money',
-          checked: '2026-11-18',
+          checked: '2026-12-16',
         },
       ],
     },

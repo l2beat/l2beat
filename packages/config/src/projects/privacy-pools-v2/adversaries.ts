@@ -91,7 +91,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
       sentiment: 'warning',
       exposureShort:
         "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
-      exposureContinued: `An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. ${S.walletFingerprint('relayer')}`,
+      exposureContinued: `The ASP posts an [approved list](#privacy-approved-list) update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. ${S.walletFingerprint('relayer')}`,
       interior: {
         sender: 'private',
         recipient: 'private',
