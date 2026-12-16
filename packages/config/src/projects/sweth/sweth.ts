@@ -143,8 +143,10 @@ export const sweth: BaseProject = {
     ],
   },
   liquidStaking: {
-    // Since the oracle-key compromise, Swell's multisig reports the rate by
-    // hand every one to three weeks, so the line moves in steps.
+    // After the oracle-key compromise, and until a new bot took over on
+    // 2026-12-11, Swell's multisig reported the rate by hand every 4 to 12
+    // days, so the line moves in steps. Remove from 2027-01-09, when the
+    // 30-day yield no longer covers those reports.
     hiddenInCharts: true,
     tracking: {
       contracts: {
