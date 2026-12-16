@@ -140,9 +140,11 @@ export async function* readCsv<T extends string>(
   columns: T[],
 ): AsyncGenerator<Record<T, string>> {
   let indices: number[] | undefined
+  let width = 0
   for await (const line of lines) {
     if (!indices) {
       const header = parseCsvLine(line)
+      width = header.length
       indices = columns.map((column) => header.indexOf(column))
       const missing = columns.filter((_, i) => indices?.[i] === -1)
       if (missing.length > 0) {
@@ -155,6 +157,10 @@ export async function* readCsv<T extends string>(
     }
     if (!line) continue
     const cells = parseCsvLine(line)
+    // A cut or misquoted row would read as an unattributed validator.
+    if (cells.length !== width) {
+      throw new StakalyticsDataError('Stakalytics row is malformed', { line })
+    }
     const row = {} as Record<T, string>
     columns.forEach((column, i) => {
       row[column] = cells[indices?.[i] ?? -1] ?? ''

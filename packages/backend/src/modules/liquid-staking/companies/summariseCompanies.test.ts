@@ -142,6 +142,14 @@ describe(readEntities.name, () => {
       kind: 'custody_staking',
     })
   })
+
+  it('throws on a cut or misquoted row', async () => {
+    for (const row of ['okx,OKX,exchange', 'okx,"OKX,exchange,,okx,']) {
+      await expect(readEntities(lines([...ENTITIES, row]))).toBeRejectedWith(
+        'Stakalytics row is malformed',
+      )
+    }
+  })
 })
 
 describe(parseCsvLine.name, () => {
