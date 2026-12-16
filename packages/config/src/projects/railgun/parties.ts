@@ -90,7 +90,14 @@ export function railgunParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: 'RailOxide only lets you return a rejected shield to its sender. Bypassing the PPoI list requires custom software that submits directly to the contracts.',
+        text: 'Bypassing the PPoI list requires custom software. If broadcasters refuse, a block builder can sponsor gas on Ethereum. Without either, you need gas from a wallet unlinked to your deposit.',
+        sources: [
+          {
+            title: 'Builder endpoints for sponsored submissions',
+            url:
+              RAILOXIDE + 'crates/wallet-ops/src/settings/effective.rs#L12-L15',
+          },
+        ],
       },
       take: {
         sentiment: 'warning',

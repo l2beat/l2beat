@@ -100,7 +100,7 @@ export const umbraParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'If ScopeLift refuses a token withdrawal, you can export the stealth key and submit directly. Funding the address links it to the gas payer.',
+      text: 'If ScopeLift refuses a token withdrawal, you can export the stealth key. Fund gas from an unrelated wallet or the payment can be traced back to you.',
     },
     take: {
       sentiment: 'warning',

@@ -125,7 +125,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'warning',
-        text: 'The app relies on 0xbow’s relayer. You can submit a proof through the SDK from an unlinked address.',
+        text: 'If 0xbow refuses, you can submit the proof yourself through the SDK. Pay gas from a wallet with no public link to your deposit.',
       },
       take: {
         sentiment: 'warning',
