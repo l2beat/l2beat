@@ -100,14 +100,14 @@ export function PostQuantumTvsChart({
     <div className="flex h-full flex-col gap-3 lg:contents">
       <ChartCardHeader
         className="lg:contents"
-        title="Value secured"
+        title="Value affected"
         // Opposite the title, which stays the same in every view, so the
         // switch keeps its place when the view changes.
         accessory={
           categories.length > 1 && (
             <RadioGroup
               name="postQuantumTvsScope"
-              aria-label="Break value secured down by"
+              aria-label="Break value affected down by"
               className="max-md:gap-0.5"
               value={scope}
               onValueChange={(value) => setScope(value as Scope)}
@@ -171,7 +171,7 @@ export function PostQuantumTvsChart({
             isPlaceholderData={isPlaceholderData}
             resolution={rangeToResolution(range)}
             milestones={MILESTONES}
-            ariaLabel={`Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
+            ariaLabel={`Value of affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
             // The total's height, legend included, so the card keeps its size.
             className={POST_QUANTUM_CHART_CLASS_NAME}
             // Its hint's row would make the plot shorter than the one beside it.
@@ -185,7 +185,7 @@ export function PostQuantumTvsChart({
 
 const totalMeta = {
   value: {
-    label: 'Value secured',
+    label: 'Value affected',
     color: 'var(--chart-pink)',
     indicatorType: { shape: 'line' },
   },
@@ -225,7 +225,7 @@ function TotalChart({
     >
       <TimeSeriesChart
         data={chartData}
-        ariaLabel="Value secured by affected projects"
+        ariaLabel="Value of affected projects"
         series={[{ key: 'value', ...tinted(totalMeta.value.color) }]}
         yAxis={{
           domain: 'autoIfSingle',

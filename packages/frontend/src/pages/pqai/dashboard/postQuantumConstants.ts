@@ -36,6 +36,10 @@ export const POST_QUANTUM_CHART_RANGE =
 export const POST_QUANTUM_CHART_CLASS_NAME =
   'h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]'
 
+/** The charts' anchor: the guide's precompile figure links to it, and on
+ *  phones it switches the tabs to the activity chart. */
+export const POST_QUANTUM_ACTIVITY_CHART_ID = 'precompile-activity'
+
 export const POST_QUANTUM_ACTIVITY_TITLE =
   'Transactions using selected cryptographic precompiles'
 

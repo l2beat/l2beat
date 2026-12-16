@@ -752,8 +752,8 @@ importers:
         specifier: workspace:*
         version: link:../validate
       '@mradomski/fast-solidity-parser':
-        specifier: 0.1.6
-        version: 0.1.6
+        specifier: 0.2.0
+        version: 0.2.0
       bignumber.js:
         specifier: ^9.1.2
         version: 9.1.2
@@ -1036,8 +1036,8 @@ importers:
         specifier: workspace:*
         version: link:../validate
       '@mradomski/fast-solidity-parser':
-        specifier: 0.1.6
-        version: 0.1.6
+        specifier: 0.2.0
+        version: 0.2.0
       chalk:
         specifier: ^4.1.2
         version: 4.1.2
@@ -1947,8 +1947,8 @@ packages:
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
-  '@mradomski/fast-solidity-parser@0.1.6':
-    resolution: {integrity: sha512-m/MbQxbhaIEYshZVkrQnqugHIAumwQQ3keMQ1SxFk7ytRqoB4TSJvI2bKLQ3wMXMNIyRnm+HR+CiDTTuEmqsSw==}
+  '@mradomski/fast-solidity-parser@0.2.0':
+    resolution: {integrity: sha512-z3INH9wp8DL/HF4LD82sJLA9HeKAVNFhQNAA1kplQFni9+SA1p+Ri/jlRfdk2EDJd+mEwWUEoJleL4afQQ+Kig==}
 
   '@mradomski/tinyerc55@0.1.4':
     resolution: {integrity: sha512-GcG5yZHAvdNAuzAMvOkpfddi1OSZwQblcMk/OELKUsc3gTXuNad3sJpmht0qkTKbbDS+s/0xR1Vw1Ybanv2dQg==}
@@ -7258,7 +7258,7 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@mradomski/fast-solidity-parser@0.1.6': {}
+  '@mradomski/fast-solidity-parser@0.2.0': {}
 
   '@mradomski/tinyerc55@0.1.4': {}
 

@@ -487,6 +487,7 @@ function toBackendTrackedTxParams(
         selector: config.query.selector,
         signature: config.query.functionSignature,
         topics: config.query.topics,
+        sharedWith: config.query.sharedWith,
       }
     case 'transfer':
       return {

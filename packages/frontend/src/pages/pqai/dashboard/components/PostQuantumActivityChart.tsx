@@ -30,7 +30,7 @@ import {
 
 const chartMeta = {
   inEvm: {
-    label: 'Using selected precompiles',
+    label: 'Txs using selected elliptic-curve or RSA-related precompiles',
     color: 'var(--chart-ethereum)',
     indicatorType: { shape: 'line' },
   },
@@ -85,7 +85,7 @@ export function PostQuantumActivityChart({
     <div className="flex h-full flex-col gap-3 lg:contents">
       <ChartCardHeader
         className="lg:contents"
-        title="Cryptographic precompiles"
+        title="Txs using cryptographic precompiles"
         // Under the figure, as on the value card.
         meta={
           <span className="inline-flex items-center gap-1 text-label-value-13 text-secondary">

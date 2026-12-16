@@ -16,6 +16,10 @@ import chalk from 'chalk'
 import { expect } from 'earl'
 import { utils } from 'ethers'
 import { existsSync } from 'fs'
+import groupBy from 'lodash/groupBy'
+import isEqual from 'lodash/isEqual'
+import sortBy from 'lodash/sortBy'
+import sumBy from 'lodash/sumBy'
 import uniq from 'lodash/uniq'
 import {
   ADVICE_SNIPPETS,
@@ -1199,27 +1203,67 @@ describe('getProjects', () => {
       })
     })
     describe('function calls', () => {
-      it('every configuration points to unique function call params', () => {
-        const functionCalls = new Set<string>()
-        for (const project of projects) {
-          const functionCallConfigs = project.trackedTxsConfig?.filter(
-            (
-              e,
-            ): e is TrackedTxConfigEntry & {
-              params: TrackedTxFunctionCallConfig
-            } => e.params.formula === 'functionCall',
+      type FunctionCallEntry = TrackedTxConfigEntry & {
+        params: TrackedTxFunctionCallConfig
+      }
+      const functionCalls = projects.flatMap((project) =>
+        (project.trackedTxsConfig ?? [])
+          .filter(
+            (e): e is FunctionCallEntry => e.params.formula === 'functionCall',
           )
-          for (const config of functionCallConfigs ?? []) {
-            const key = `${config.params.address.toString()}-${
-              config.params.selector
-            }-${config.untilTimestamp?.toString()}-${config.type}-${config.subtype}`
+          .map((config) => ({ projectId: project.id, config })),
+      )
+      const callKey = (c: FunctionCallEntry) =>
+        `${c.params.address.toString()}-${c.params.selector}`
+      const configKey = (c: FunctionCallEntry) =>
+        `${callKey(c)}-${c.untilTimestamp?.toString()}-${c.type}-${c.subtype}`
+
+      it('every configuration points to unique function call params, unless the projects declare the call shared', () => {
+        const byConfig = groupBy(functionCalls, (e) => configKey(e.config))
+        for (const entries of Object.values(byConfig)) {
+          if (entries.length === 1) continue
+          const projectIds = entries.map((e) => e.projectId)
+          assert(
+            new Set(projectIds).size === projectIds.length,
+            `Duplicate function call config in ${projectIds[0]}`,
+          )
+          for (const { projectId, config } of entries) {
+            const others = projectIds.filter((id) => id !== projectId)
             assert(
-              !functionCalls.has(key),
-              `Duplicate function call config in ${project.id}`,
+              isEqual(sortBy(config.params.sharedWith ?? []), sortBy(others)),
+              `Duplicate function call config in ${projectId}: list ${others.join(', ')} in sharedWith if the call is shared on purpose`,
             )
-            functionCalls.add(key)
           }
         }
+      })
+
+      it('the cost of a shared function call is split, never counted more than once', () => {
+        const costs = functionCalls.filter((e) => e.config.type === 'l2costs')
+        const byConfig = groupBy(costs, (e) => configKey(e.config))
+        const overcounted = Object.values(byConfig)
+          .filter((entries) => entries.length > 1)
+          .filter(
+            (entries) =>
+              sumBy(entries, (e) =>
+                e.config.type === 'l2costs'
+                  ? (e.config.costMultiplier ?? 1)
+                  : 0,
+              ) > 1,
+          )
+          .map((entries) => entries.map((e) => e.projectId).join(', '))
+        expect(overcounted).toEqual([])
+      })
+
+      it('every project named in sharedWith tracks the same function call', () => {
+        const trackers = new Set(
+          functionCalls.map((e) => `${e.projectId}-${callKey(e.config)}`),
+        )
+        const missing = functionCalls.flatMap(({ projectId, config }) =>
+          (config.params.sharedWith ?? [])
+            .filter((other) => !trackers.has(`${other}-${callKey(config)}`))
+            .map((other) => `${projectId} -> ${other}`),
+        )
+        expect(missing).toEqual([])
       })
     })
   })
