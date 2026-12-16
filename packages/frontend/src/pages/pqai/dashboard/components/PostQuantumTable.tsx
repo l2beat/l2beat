@@ -3,6 +3,7 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
   getCoreRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
   type OnChangeFn,
   type SortingState,
@@ -159,19 +160,30 @@ export function PostQuantumTable({
   entries,
   sorting,
   onSortingChange,
+  maxRows,
 }: {
   entries: PostQuantumEntry[]
   sorting: SortingState
   onSortingChange: OnChangeFn<SortingState>
+  /** Shows only the first rows, or every row when left out. The sort still
+   *  reaches every project: the rows are cut after it. */
+  maxRows?: number
 }) {
   const table = useTable('PostQuantumTable', {
     data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    // Always paged, as the table keeps a row model once it has made one:
+    // showing every row is one page of them all.
+    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange,
     state: {
       sorting,
+      pagination: {
+        pageIndex: 0,
+        pageSize: maxRows ?? Math.max(entries.length, 1),
+      },
       columnPinning: {
         left: ['#', 'logo'],
       },
