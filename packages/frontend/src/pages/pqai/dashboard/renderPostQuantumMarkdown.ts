@@ -166,7 +166,7 @@ function formatAggregateTvsLine(
     coveredProjects < affectedProjects
       ? `${coveredProjects} of ${affectedProjects} affected projects with tracked TVS`
       : 'affected projects'
-  return `- Value secured (${scope}): ${formatUsd(usd)} (L2/L3 canonical overlap counted once${changeText}, synced ${formatTimestamp(timestamp, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
+  return `- Value affected (${scope}): ${formatUsd(usd)} (L2/L3 canonical overlap counted once${changeText}, synced ${formatTimestamp(timestamp, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
 }
 
 function renderCryptography(projects: PostQuantumProjects) {
