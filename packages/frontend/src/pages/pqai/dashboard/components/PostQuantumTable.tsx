@@ -21,7 +21,10 @@ import { NoDataBanner } from '~/components/NoDataBanner'
 import { PercentageChangeTooltipContent } from '~/components/PercentChange'
 import { SyncStatusWrapper } from '~/components/SyncStatusWrapper'
 import { BasicTable } from '~/components/table/BasicTable'
-import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
+import {
+  ProjectNameCell,
+  ProjectNameInfoTooltip,
+} from '~/components/table/cells/ProjectNameCell'
 import { ValueWithPercentageChange } from '~/components/table/cells/ValueWithPercentageChange'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { withChangeSort } from '~/components/table/sorting/changeSortColumn'
@@ -64,22 +67,26 @@ const columns = [
       cellClassName: 'pl-4',
       headClassName: 'pl-4',
     },
-    cell: (ctx) => (
-      <TableLink href={ctx.row.original.href}>
-        <ProjectNameCell
-          project={{
-            name: ctx.row.original.name,
-            nameSecondLine:
-              POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
-            slug: ctx.row.original.slug,
-            icon: ctx.row.original.icon,
-            detailsHref: ctx.row.original.href,
-            backgroundColor: ctx.row.original.backgroundColor,
-            statuses: ctx.row.original.statuses,
-          }}
-        />
-      </TableLink>
-    ),
+    cell: (ctx) => {
+      const project = {
+        name: ctx.row.original.name,
+        nameSecondLine: POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
+        slug: ctx.row.original.slug,
+        icon: ctx.row.original.icon,
+        detailsHref: ctx.row.original.href,
+        backgroundColor: ctx.row.original.backgroundColor,
+        statuses: ctx.row.original.statuses,
+      }
+      // As in the scaling and privacy tables: hovering the name explains its
+      // status icons, such as a red warning's shield.
+      return (
+        <ProjectNameInfoTooltip project={project}>
+          <TableLink href={ctx.row.original.href}>
+            <ProjectNameCell project={project} withInfoTooltip />
+          </TableLink>
+        </ProjectNameInfoTooltip>
+      )
+    },
   }),
   ...withChangeSort(
     columnHelper,
