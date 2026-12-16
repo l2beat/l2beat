@@ -73,7 +73,7 @@ export function PostQuantumBn254Flows({
                 aria-label="About these figures"
                 className="inline-flex"
               >
-                <InfoIcon variant="blue" className="size-3" />
+                <InfoIcon className="size-3 fill-link" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[300px]">
                 {getFreshnessNote(tracker)}
@@ -88,9 +88,9 @@ export function PostQuantumBn254Flows({
         {details('lg:hidden')}
       </div>
       <VerticalSeparator className="h-10 max-lg:hidden" />
-      {/* On phones the figures share one panel under the title, so they read
-          as its figures; from lg they sit in the strip's own row. */}
-      <div className="flex flex-col gap-4 max-lg:rounded-lg max-lg:bg-surface-secondary max-lg:p-3 lg:contents">
+      {/* On phones the figures stack under the title; from lg they sit in
+          the strip's own row. */}
+      <div className="flex flex-col gap-4 lg:contents">
         <div className="flex min-w-0 items-center gap-6 lg:flex-1">
           <Figure label="Value secured">
             {valueSecured !== undefined ? formatUsd(valueSecured) : undefined}
@@ -201,7 +201,7 @@ function Figure({
         {tooltip && (
           <Tooltip>
             <TooltipTrigger aria-label="More info" className="inline-flex">
-              <InfoIcon variant="blue" className="size-3" />
+              <InfoIcon className="size-3 fill-link" />
             </TooltipTrigger>
             <TooltipContent>{tooltip}</TooltipContent>
           </Tooltip>

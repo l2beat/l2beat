@@ -8,6 +8,7 @@ import { listSome } from '~/pages/pqai/dashboard/listSome'
 import {
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_CATEGORY_LABELS,
+  POST_QUANTUM_TIER_LABELS,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getTvsUsd, hasTrackedTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
 import {
@@ -220,6 +221,7 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     filterable: [
       { id: 'type', value: POST_QUANTUM_CATEGORY_LABELS[project.category] },
       ...primitives.map((value) => ({ id: 'cryptography' as const, value })),
+      { id: 'migrationPath', value: POST_QUANTUM_TIER_LABELS[tier] },
     ],
     userMigration: toUserMigrationGroup(project.contracts),
     protocolUpgrade: toProtocolUpgradeGroup(project.contracts),

@@ -81,24 +81,28 @@ export function PostQuantumActivityChart({
     .join(' ')
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex h-full flex-col gap-3">
       <ChartCardHeader
         title="Cryptographic precompiles"
+        // The icon follows the subtitle, as on the value card: opposite the
+        // title it wrapped to a line of its own on narrower cards.
         subtitle={
-          total
-            ? formatActivityPeriod(total.completeDays)
-            : 'Daily share of transactions'
-        }
-        subtitleBelowOnMobile
-        accessory={
-          <Tooltip>
-            <TooltipTrigger aria-label="About this chart">
-              <InfoIcon className="size-4 fill-link" />
-            </TooltipTrigger>
-            <TooltipContent className="max-w-[320px]">
-              {infoText}
-            </TooltipContent>
-          </Tooltip>
+          <span className="inline-flex items-center gap-1">
+            {total
+              ? formatActivityPeriod(total.completeDays)
+              : 'Daily share of transactions'}
+            <Tooltip>
+              <TooltipTrigger
+                aria-label="About this chart"
+                className="inline-flex"
+              >
+                <InfoIcon className="size-3.5 fill-link" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[320px]">
+                {infoText}
+              </TooltipContent>
+            </Tooltip>
+          </span>
         }
         value={
           total
@@ -118,45 +122,48 @@ export function PostQuantumActivityChart({
           )
         }
       />
-      <ChartContainer
-        data={rows}
-        meta={chartMeta}
-        isPlaceholderData={false}
-        milestones={MILESTONES}
-        className={POST_QUANTUM_CHART_CLASS_NAME}
-      >
-        <TimeSeriesChart
+      {/* At the card's foot, level with the value chart's axis. */}
+      <div className="mt-auto">
+        <ChartContainer
           data={rows}
-          ariaLabel={POST_QUANTUM_ACTIVITY_TITLE}
-          series={[
-            {
-              key: 'inEvm',
-              ...tinted(chartMeta.inEvm.color),
-              // A day between two gaps has no line to show it.
-              isolatedDots: {},
-            },
-          ]}
-          yAxis={{ domain: 'zero', format: (value) => `${value}%` }}
-          renderTooltip={(row) => (
-            <ChartTooltipWrapper>
-              <ChartTooltipTitle className="mb-2">
-                {formatSnapshotTimestamp(row.timestamp, 'day')}
-              </ChartTooltipTitle>
-              <ChartTooltipRow name="inEvm">
-                <ChartTooltipValue
-                  value={row.inEvm}
-                  format={(value) => `${value.toFixed(1)}%`}
-                />
-              </ChartTooltipRow>
-              {row.transactions !== null && (
-                <p className="mt-1 text-label-value-13 text-secondary">
-                  of {formatInteger(row.transactions)} transactions
-                </p>
-              )}
-            </ChartTooltipWrapper>
-          )}
-        />
-      </ChartContainer>
+          meta={chartMeta}
+          isPlaceholderData={false}
+          milestones={MILESTONES}
+          className={POST_QUANTUM_CHART_CLASS_NAME}
+        >
+          <TimeSeriesChart
+            data={rows}
+            ariaLabel={POST_QUANTUM_ACTIVITY_TITLE}
+            series={[
+              {
+                key: 'inEvm',
+                ...tinted(chartMeta.inEvm.color),
+                // A day between two gaps has no line to show it.
+                isolatedDots: {},
+              },
+            ]}
+            yAxis={{ domain: 'zero', format: (value) => `${value}%` }}
+            renderTooltip={(row) => (
+              <ChartTooltipWrapper>
+                <ChartTooltipTitle className="mb-2">
+                  {formatSnapshotTimestamp(row.timestamp, 'day')}
+                </ChartTooltipTitle>
+                <ChartTooltipRow name="inEvm">
+                  <ChartTooltipValue
+                    value={row.inEvm}
+                    format={(value) => `${value.toFixed(1)}%`}
+                  />
+                </ChartTooltipRow>
+                {row.transactions !== null && (
+                  <p className="mt-1 text-label-value-13 text-secondary">
+                    of {formatInteger(row.transactions)} transactions
+                  </p>
+                )}
+              </ChartTooltipWrapper>
+            )}
+          />
+        </ChartContainer>
+      </div>
     </div>
   )
 }

@@ -226,7 +226,7 @@ describe(toPageData.name, () => {
     expect(entry?.signers.items).toEqual(['Council (Safe)', 'Operator (EOA)'])
   })
 
-  it('exposes project type and cryptography as table filters', () => {
+  it('exposes project type, cryptography and migration path as table filters', () => {
     const data = toPageData(
       projects([
         {
@@ -240,6 +240,7 @@ describe(toPageData.name, () => {
       { id: 'type', value: 'Privacy' },
       { id: 'cryptography', value: 'BN254' },
       { id: 'cryptography', value: 'ECDSA' },
+      { id: 'migrationPath', value: 'User migration' },
     ])
   })
 

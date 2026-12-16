@@ -42,17 +42,21 @@ const MILESTONES = [POST_QUANTUM_MILESTONE, BN254_ADVISORY_MILESTONE]
 
 type Scope = 'all' | PostQuantumCategory
 
+/** Per view, the affected projects and how many of them have tracked TVS. */
+export type PostQuantumTvsCoverage = Record<
+  Scope,
+  { covered: number; affected: number }
+>
+
 export function PostQuantumTvsChart({
   range,
   categories,
-  coveredProjects,
-  affectedProjects,
+  coverage,
 }: {
   range: ChartRange
   /** The categories with value to show, each one a view of its projects. */
   categories: PostQuantumCategory[]
-  coveredProjects: number
-  affectedProjects: number
+  coverage: PostQuantumTvsCoverage
 }) {
   const trpc = useTRPC()
   const [scope, setScope] = useState<Scope>('all')
@@ -80,18 +84,19 @@ export function PostQuantumTvsChart({
     [data],
   )
   const stats = getPostQuantumTvsStats(data?.chart ?? [])
+  const { covered, affected } = coverage[scope]
   const subtitleText =
-    scope === 'all' && coveredProjects < affectedProjects
-      ? `${coveredProjects} of ${affectedProjects} affected projects`
-      : 'affected projects'
+    covered < affected
+      ? `${covered} of ${affected} affected projects`
+      : `${affected} affected projects`
   const infoText = `${POST_QUANTUM_TVS_DISCLAIMER}.${
-    coveredProjects < affectedProjects
-      ? ` Covers the ${coveredProjects} of ${affectedProjects} affected projects with tracked TVS.`
+    covered < affected
+      ? ` Covers the ${covered} of ${affected} affected projects with tracked TVS.`
       : ''
   } L2/L3 canonical overlap is counted once.`
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex h-full flex-col gap-3">
       <ChartCardHeader
         title="Value secured"
         // The switch already names the type shown.
@@ -143,30 +148,34 @@ export function PostQuantumTvsChart({
         isLoading={isLoading}
         isPlaceholderData={isPlaceholderData}
       />
-      {scope === 'all' ? (
-        <TotalChart
-          data={data}
-          isLoading={isLoading}
-          isPlaceholderData={isPlaceholderData}
-          resolution={rangeToResolution(range)}
-        />
-      ) : (
-        <PrivacyTvlBreakdownChart
-          // The legend keeps which series are shown, so a view with other
-          // series starts afresh with all of them.
-          key={series.map((s) => s.id).join()}
-          data={chartData}
-          projects={series}
-          syncedUntil={data?.syncedUntil}
-          isLoading={isLoading}
-          isPlaceholderData={isPlaceholderData}
-          resolution={rangeToResolution(range)}
-          milestones={MILESTONES}
-          ariaLabel={`Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
-          // The total's height, legend included, so the card keeps its size.
-          className={POST_QUANTUM_CHART_CLASS_NAME}
-        />
-      )}
+      {/* At the card's foot, so its axis is level with the chart beside it
+          whatever the two headers' heights. */}
+      <div className="mt-auto">
+        {scope === 'all' ? (
+          <TotalChart
+            data={data}
+            isLoading={isLoading}
+            isPlaceholderData={isPlaceholderData}
+            resolution={rangeToResolution(range)}
+          />
+        ) : (
+          <PrivacyTvlBreakdownChart
+            // The legend keeps which series are shown, so a view with other
+            // series starts afresh with all of them.
+            key={series.map((s) => s.id).join()}
+            data={chartData}
+            projects={series}
+            syncedUntil={data?.syncedUntil}
+            isLoading={isLoading}
+            isPlaceholderData={isPlaceholderData}
+            resolution={rangeToResolution(range)}
+            milestones={MILESTONES}
+            ariaLabel={`Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
+            // The total's height, legend included, so the card keeps its size.
+            className={POST_QUANTUM_CHART_CLASS_NAME}
+          />
+        )}
+      </div>
     </div>
   )
 }

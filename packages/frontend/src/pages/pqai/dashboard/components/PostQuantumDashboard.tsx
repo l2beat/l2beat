@@ -1,7 +1,10 @@
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { CurveVerifyingTxs } from '~/server/features/post-quantum/getCurveVerifyingTxs'
-import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import type {
+  PostQuantumEntry,
+  PostQuantumPageData,
+} from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
 import { POST_QUANTUM_CATEGORIES } from '../postQuantumConstants'
@@ -11,7 +14,10 @@ import { PostQuantumBn254Flows } from './PostQuantumBn254Flows'
 import { PostQuantumHeadline } from './PostQuantumHeadline'
 import { PostQuantumMethodology } from './PostQuantumMethodology'
 import { PostQuantumTables } from './PostQuantumTables'
-import { PostQuantumTvsChart } from './PostQuantumTvsChart'
+import {
+  PostQuantumTvsChart,
+  type PostQuantumTvsCoverage,
+} from './PostQuantumTvsChart'
 
 const CARD_CLASS_NAME = 'max-md:border-divider max-md:border-t md:mt-4'
 
@@ -43,8 +49,7 @@ export function PostQuantumDashboard({
     <PostQuantumTvsChart
       range={tvsChartRange}
       categories={tvsCategories}
-      coveredProjects={data.summary.affectedProjectsWithTvs}
-      affectedProjects={data.summary.affectedProjects}
+      coverage={getTvsCoverage(data.entries)}
     />
   )
   const activityChart = <PostQuantumActivityChart activity={activity} />
@@ -78,4 +83,21 @@ export function PostQuantumDashboard({
       </PrimaryCard>
     </>
   )
+}
+
+/** How many affected projects each value view covers: those with tracked TVS. */
+function getTvsCoverage(entries: PostQuantumEntry[]): PostQuantumTvsCoverage {
+  const count = (list: PostQuantumEntry[]) => ({
+    covered: list.filter(hasTrackedTvs).length,
+    affected: list.length,
+  })
+  return {
+    all: count(entries),
+    ...Object.fromEntries(
+      POST_QUANTUM_CATEGORIES.map((category) => [
+        category,
+        count(entries.filter((e) => e.category === category)),
+      ]),
+    ),
+  } as PostQuantumTvsCoverage
 }
