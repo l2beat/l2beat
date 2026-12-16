@@ -86,12 +86,8 @@ export function ArchitectureMap({ focus }: { focus: ArchitectureFocus }) {
             <li
               key={layer.id}
               className={cn(
-                'flex flex-col gap-1 rounded-md border-l-4 px-3 py-2.5 transition-colors',
-                highlighted
-                  ? 'border-brand bg-brand/10'
-                  : focus === 'all' && layer.id === 'pk'
-                    ? 'border-primary bg-surface-primary'
-                    : 'border-divider bg-surface-primary',
+                'flex flex-col gap-1 rounded-md px-3 py-2.5 transition-colors',
+                highlighted ? 'bg-brand/10' : 'bg-surface-primary',
                 muted && 'opacity-70',
               )}
             >
