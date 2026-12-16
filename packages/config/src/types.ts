@@ -2793,6 +2793,32 @@ export const StarknetBalanceOfAmountFormulaSchema = v.object({
   decimals: v.number(),
 })
 
+/**
+ * The share of one chain in an ETHLockbox that several OP Stack portals pool
+ * their ETH in. The lockbox keeps no balance per portal, so the share is
+ * summed from its events: liquidity migrated from the chain's old lockboxes,
+ * plus ETH locked by the chain's portal, minus ETH unlocked by it.
+ */
+export type EthLockboxShareAmountFormula = v.infer<
+  typeof EthLockboxShareAmountFormulaSchema
+>
+export const EthLockboxShareAmountFormulaSchema = v.object({
+  type: v.literal('ethLockboxShare'),
+  chain: v.string(),
+  sinceTimestamp: v.number(),
+  untilTimestamp: v.number().optional(),
+  address: v.literal('native'),
+  decimals: v.number(),
+  /** The shared ETHLockbox. */
+  escrowAddress: v.string().transform(EthereumAddress),
+  /** The chain's OptimismPortal2, authorized on the lockbox. */
+  portalAddress: v.string().transform(EthereumAddress),
+  /** The chain's earlier lockboxes that migrated their liquidity into this one. */
+  migratedLockboxes: v.array(v.string().transform(EthereumAddress)),
+  /** First block that can hold an event of this share. */
+  sinceBlock: v.number(),
+})
+
 export type CirculatingSupplyAmountFormula = v.infer<
   typeof CirculatingSupplyAmountFormulaSchema
 >
@@ -2824,6 +2850,7 @@ export const AmountFormulaSchema = v.union([
   ConstAmountFormulaSchema,
   StarknetTotalSupplyAmountFormulaSchema,
   StarknetBalanceOfAmountFormulaSchema,
+  EthLockboxShareAmountFormulaSchema,
 ])
 
 export type Formula = CalculationFormula | ValueFormula | AmountFormula
@@ -2837,6 +2864,7 @@ export type OnchainAmountFormula =
   | TotalSupplyAmountFormula
   | StarknetTotalSupplyAmountFormula
   | StarknetBalanceOfAmountFormula
+  | EthLockboxShareAmountFormula
 
 export function isOnchainAmountFormula(
   formula: Formula,
@@ -2846,7 +2874,8 @@ export function isOnchainAmountFormula(
     formula.type === 'balanceOfEscrow' ||
     formula.type === 'balanceOfEscrows' ||
     formula.type === 'starknetTotalSupply' ||
-    formula.type === 'starknetBalanceOf'
+    formula.type === 'starknetBalanceOf' ||
+    formula.type === 'ethLockboxShare'
   )
 }
 
