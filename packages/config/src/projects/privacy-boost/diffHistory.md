@@ -1,3 +1,68 @@
+Generated with discovered.json: 0x0fb6015aeeafe22148550aea4617967fcd95105e
+
+# Diff at Wed, 16 Dec 2026 09:51:53 GMT:
+
+- id: adcbc260
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796886478
+- current timestamp: 1797414617
+
+## Description
+
+PrivacyBoost runs a new implementation of the same source with a forced withdrawal delay of 3,024,000 blocks, 7 days at 200 ms blocks. The new gift claim verifier holds only the three-slot key (`g3`) of the round-three set, reusing its SSTORE2 contracts. Relay-settled gift epochs verify with it. `publicGiftExit` verifies with the single-gift key (`g1`), so public gift exits revert with `VerifyingKeyNotFound`.
+
+## Watched changes
+
+```diff
+    contract PrivacyBoost (base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) [privacy-boost/PrivacyBoost_v2] {
+    +++ description: Main contract of the PrivacyBoost pool. Escrows ERC-20 tokens and verifies relay-submitted private transfer, withdrawal, deposit, portal deposit and gift settlement proofs. Supports approved external gateway calls and permissionless exits through delayed forced withdrawals or public gift exits.
+      values.$implementation:
+-        "base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935"
++        "base:0x42337cb784D444AA16755a7b4b82b5480Fb77572"
+      values.$pastUpgrades.3:
++        ["2026-12-15T05:07:25.000Z","0xe617a7ab098927cf279992761e8272390991b8bde07a8a867761b1266732cd21",["base:0x42337cb784D444AA16755a7b4b82b5480Fb77572"]]
+      values.$upgradeCount:
+-        3
++        4
++++ description: Number of blocks between requesting and executing a forced withdrawal.
++++ severity: HIGH
+      values.forcedWithdrawalDelay:
+-        1296000
++        3024000
++++ description: Groth16 verifier for private gift settlement and public gift exit proofs.
++++ severity: HIGH
+      values.giftClaimVerifier:
+-        "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05"
++        "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3"
+      implementationNames.base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935:
+-        "PrivacyBoost"
+      implementationNames.base:0x42337cb784D444AA16755a7b4b82b5480Fb77572:
++        "PrivacyBoost"
+    }
+```
+
+```diff
+    contract AdminMultisig (base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3","description":"register and replace the Groth16 verification keys used to validate gift settlement and public gift exit proofs.","role":".owner"}
+      receivedPermissions.7:
+-        {"permission":"interact","from":"base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05","description":"register and replace the Groth16 verification keys used to validate gift settlement and public gift exit proofs.","role":".owner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract Groth16GiftClaimVerifier (base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05) [privacy-boost/Groth16GiftClaimVerifier]
+    +++ description: Groth16 verifier for PrivacyBoost gift settlement and public gift exit proofs. Verification keys are stored in SSTORE2 data contracts.
+```
+
+```diff
++   Status: CREATED
+    contract Groth16GiftClaimVerifier (base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3) [privacy-boost/Groth16GiftClaimVerifier]
+    +++ description: Groth16 verifier for PrivacyBoost gift settlement and public gift exit proofs. Verification keys are stored in SSTORE2 data contracts.
+```
+
 Generated with discovered.json: 0x85ccaf946f581b85927c9721d7e9a2e6c24f1732
 
 # Diff at Mon, 14 Dec 2026 17:53:12 GMT:
