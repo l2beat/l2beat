@@ -1,3 +1,158 @@
+Generated with discovered.json: 0xb1a6bdcef4005816eb3a4152abae11d3edcd98ec
+
+# Diff at Wed, 16 Dec 2026 12:13:24 GMT:
+
+- id: 50f91ac3
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1793883886
+- current timestamp: 1797289629
+
+## Description
+
+StakeWise DAO Multisig: all 7 members removed and replaced by the dead address `0x000000000000000000000000000000000000dEaD` at threshold 1, so no one can sign for it and the DAO now acts only through its StakeWise DAO RealityModule. The module executed [SWIP-43 "Tighten StakeWise DAO Governance Security"](https://app.stakewise.io/governance/0x5537699bc8baa8e2db1f37f8b14ee5b863f06b6a17a6480be38ebf63058eb7fa), voted on StakeWise's governance page (3,025,578 SWISE for, 0 against). The same proposal raised the RealityModule's minimum bond from 1,000,000 to 5,000,000 SWISE and its question timeout from 1d to 3d, set the cooldown to 0 and switched to question template 7.
+
+Safe (admin of two private vaults): AllowanceModule removed.
+
+## Watched changes
+
+```diff
+    contract StakeWise DAO Multisig (eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934) [GnosisSafe] {
+    +++ description: Its only owner is the burn address, so no one can sign for it and it acts only through its module.
+      values.$members.0:
+-        "eth:0xC46e791d4fB1207fAB8Cb0e44889127138539c69"
+      values.$members.1:
+-        "eth:0x9cC9c3de8e710781983a65b90B7efEaaD2D3D7D8"
+      values.$members.2:
+-        "eth:0x9Aa6Db877742aD8D8c7fE209F561fbd2bE19D5F4"
+      values.$members.3:
+-        "eth:0x7E36F1fF26cffD6906c11Cd7Eca5f6E993Ba6CE3"
+      values.$members.4:
+-        "eth:0x1C86117156Ba31b5d62f02eB56bE9aC5a06610d3"
+      values.$members.5:
+-        "eth:0xc0c9707B552C6970f66Ab91D563Bf9b6048E9da6"
+      values.$members.6:
+-        "eth:0x61B01a33Aea3e827B3941Ab097778bd3FA48a332"
++        "eth:0x000000000000000000000000000000000000dEaD"
+      values.$threshold:
+-        4
++        1
+      values.multisigThreshold:
+-        "4 of 7 (57%)"
++        "1 of 1 (100%)"
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","description":"set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions.","role":".owner"},{"permission":"interact","from":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","description":"set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer.","role":".owner"},{"permission":"interact","from":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","description":"replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity.","role":".owner"},{"permission":"interact","from":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","description":"approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault.","role":".owner"},{"permission":"interact","from":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","description":"add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration.","role":".owner"},{"permission":"interact","from":"eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C","description":"add and remove curators available to meta vaults.","role":".owner"},{"permission":"interact","from":"eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0","description":"invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module.","role":".owner"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","description":"set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions.","role":".owner"},{"permission":"interact","from":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","description":"set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer.","role":".owner"},{"permission":"interact","from":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","description":"replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity.","role":".owner"},{"permission":"interact","from":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","description":"approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault.","role":".owner"},{"permission":"interact","from":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","description":"add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration.","role":".owner"},{"permission":"interact","from":"eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C","description":"add and remove curators available to meta vaults.","role":".owner"},{"permission":"interact","from":"eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0","description":"invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module.","role":".owner"}]
+    }
+```
+
+```diff
+    contract Safe (eth:0x25854e2a49A6CDAeC7f0505b4179834509038549) [GnosisSafe] {
+    +++ description: None
+      values.GnosisSafe_modules.0:
+-        "eth:0xCFbFaC74C26F8647cBDb8c5caf80BB5b32E43134"
+    }
+```
+
+```diff
+    contract StakeWise DAO RealityModule (eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0) [gnosisSafeModules/RealityModule] {
+    +++ description: Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 5,000,000 of the oracle's bond token, stays open for 3d after the last answer, can execute after a further 0s and expires 7d later.
+      description:
+-        "Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 1,000,000 of the oracle's bond token, stays open for 1d after the last answer, can execute after a further 1d and expires 7d later."
++        "Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 5,000,000 of the oracle's bond token, stays open for 3d after the last answer, can execute after a further 0s and expires 7d later."
++++ severity: HIGH
+      values.minimumBond:
+-        "1000000000000000000000000"
++        "5000000000000000000000000"
++++ severity: HIGH
+      values.minimumBondFormatted:
+-        "1,000,000"
++        "5,000,000"
++++ severity: HIGH
+      values.questionCooldown:
+-        86400
++        0
++++ severity: HIGH
+      values.questionCooldownFormatted:
+-        "1d"
++        "0s"
++++ severity: HIGH
+      values.questionTimeout:
+-        86400
++        259200
++++ severity: HIGH
+      values.questionTimeoutFormatted:
+-        "1d"
++        "3d"
++++ severity: MEDIUM
+      values.template:
+-        5
++        7
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793883886 (main branch discovery), not current.
+
+```diff
+    contract StakeWise DAO Multisig (eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934) [GnosisSafe] {
+    +++ description: Its only owner is the burn address, so no one can sign for it and it acts only through its module.
+      receivedPermissions.0.description:
+-        "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions, with no delay."
++        "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions."
+      receivedPermissions.1.description:
+-        "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer, with no delay."
++        "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer."
+      receivedPermissions.2.description:
+-        "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity, with no delay."
++        "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity."
+      receivedPermissions.3.description:
+-        "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault, with no delay."
++        "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault."
+      receivedPermissions.4.description:
+-        "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration, with no delay."
++        "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration."
+      receivedPermissions.5.description:
+-        "add and remove curators available to meta vaults, with no delay."
++        "add and remove curators available to meta vaults."
+      receivedPermissions.6.description:
+-        "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module, with no delay."
++        "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module."
+      description:
++        "Its only owner is the burn address, so no one can sign for it and it acts only through its module."
+    }
+```
+
+```diff
+    contract StakeWise DAO RealityModule (eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0) [gnosisSafeModules/RealityModule] {
+    +++ description: Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 1,000,000 of the oracle's bond token, stays open for 1d after the last answer, can execute after a further 1d and expires 7d later.
+      receivedPermissions.0.description:
+-        "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions, with no delay."
++        "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions."
+      receivedPermissions.1.description:
+-        "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer, with no delay."
++        "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer."
+      receivedPermissions.2.description:
+-        "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity, with no delay."
++        "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity."
+      receivedPermissions.3.description:
+-        "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault, with no delay."
++        "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault."
+      receivedPermissions.4.description:
+-        "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration, with no delay."
++        "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration."
+      receivedPermissions.5.description:
+-        "add and remove curators available to meta vaults, with no delay."
++        "add and remove curators available to meta vaults."
+      receivedPermissions.6.description:
+-        "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module, with no delay."
++        "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module."
+    }
+```
+
 Generated with discovered.json: 0x67a896d756154d716a1382050f0b8a1de8c39ff4
 
 # Diff at Mon, 14 Dec 2026 17:53:20 GMT:

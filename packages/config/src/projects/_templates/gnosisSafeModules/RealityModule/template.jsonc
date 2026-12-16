@@ -47,7 +47,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module, with no delay."
+          "description": "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module."
         }
       ]
     },
