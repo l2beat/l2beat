@@ -298,6 +298,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
           'Dashboard of the projects and contracts relying on quantum-vulnerable cryptography: value secured, migration paths, contract addresses, daily curve-verifying transactions.',
       },
       {
+        name: 'Frame transactions',
+        path: '/pqai/frame-transactions.md',
+        description:
+          'Guide to EIP-8141 frame transactions, with worked examples.',
+      },
+      {
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
         description:

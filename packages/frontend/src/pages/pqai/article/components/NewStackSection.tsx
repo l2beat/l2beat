@@ -1,4 +1,5 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
+import { CustomLink } from '~/components/link/CustomLink'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { COST_FIGURES, COSTS_NOTE, type CostFigure } from '../content/costs'
@@ -56,7 +57,16 @@ export function NewStackSection() {
               </p>
               <p className="mt-2 text-paragraph-14">{piece.summary}</p>
             </div>
-            <div className="mt-auto">
+            <div className="mt-auto space-y-2">
+              {piece.guide && (
+                <CustomLink
+                  href={piece.guide.href}
+                  className="inline-flex items-center gap-1 font-semibold text-label-value-14"
+                >
+                  {piece.guide.label}
+                  <ArrowRightIcon className="size-3.5 fill-current" />
+                </CustomLink>
+              )}
               <SourceLinks sources={piece.sources} />
             </div>
           </div>

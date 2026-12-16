@@ -84,7 +84,7 @@ export async function getPages(): Promise<Page[]> {
     paths.push('/ossification')
   }
   if (env.CLIENT_SIDE_POST_QUANTUM_ENABLED) {
-    paths.push('/pqai')
+    paths.push('/pqai', '/pqai/frame-transactions')
   }
   paths.push('/mandate')
   if (env.CLIENT_SIDE_GARDEN_ENABLED) {

@@ -4,7 +4,54 @@ import { Markdown } from '~/components/markdown/Markdown'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { HYPHENATED_IDENTIFIER } from '~/utils/markdown/identifierBreaksPlugin'
 import type { Source } from '../content/sources'
+import type { DatedEvent } from '../content/tracker'
+import { formatGuideDate } from '../formatGuideDate'
+
+/** A guide's eyebrow, title and contents line. */
+export function GuideHeader({
+  id,
+  eyebrow,
+  title,
+  sections,
+  children,
+}: {
+  /** The title's id, which the article is labelled by. */
+  id: string
+  eyebrow: string
+  title: string
+  sections: { id: string; title: string }[]
+  /** Under the contents line. */
+  children?: ReactNode
+}) {
+  return (
+    <header>
+      <p className="text-brand-deep text-subtitle-12 uppercase">{eyebrow}</p>
+      <h2
+        id={id}
+        className="mt-2 text-balance font-bold text-heading-24 md:text-heading-28"
+      >
+        {title}
+      </h2>
+      <nav aria-label="In this guide" className="mt-3">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a
+                href={`#${section.id}`}
+                className="text-label-value-14 text-link hover:underline"
+              >
+                {section.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {children}
+    </header>
+  )
+}
 
 /** A section of the guide: its anchor, heading and lead paragraph. */
 export function ArticleSection({
@@ -58,6 +105,24 @@ export function plainText(markdown: string) {
     .replaceAll(/\*\*([^*]+)\*\*/g, '$1')
 }
 
+/** Plain text with its identifiers ("EIP-8141", "RISC-V") each kept on one
+ *  line, as Markdown keeps them: a line never ends at their hyphen. */
+export function withUnbrokenIdentifiers(text: string): ReactNode[] {
+  const parts: ReactNode[] = []
+  let end = 0
+  for (const match of text.matchAll(HYPHENATED_IDENTIFIER)) {
+    parts.push(
+      text.slice(end, match.index),
+      <span key={match.index} className="whitespace-nowrap">
+        {match[0]}
+      </span>,
+    )
+    end = match.index + match[0].length
+  }
+  parts.push(text.slice(end))
+  return parts
+}
+
 export function SourceLinks({ sources }: { sources: Source[] }) {
   if (sources.length === 0) {
     return null
@@ -67,7 +132,9 @@ export function SourceLinks({ sources }: { sources: Source[] }) {
       {sources.map((source, i) => (
         <Fragment key={source.href}>
           {i > 0 && DOT_SEPARATOR}
-          <CustomLink href={source.href}>{source.label}</CustomLink>
+          <CustomLink href={source.href}>
+            {withUnbrokenIdentifiers(source.label)}
+          </CustomLink>
         </Fragment>
       ))}
     </p>
@@ -152,5 +219,94 @@ export function PhoneLabel({ children }: { children: ReactNode }) {
     <span className="mr-1.5 font-semibold text-label-value-12 uppercase md:hidden">
       {children}
     </span>
+  )
+}
+
+/**
+ * A plain table: inline Markdown cells under all-caps headers. Below
+ * `minWidth` it scrolls sideways instead of squeezing.
+ */
+export function GuideTable({
+  headers,
+  rows,
+  minWidth,
+  numericFrom,
+  unbroken = [],
+}: {
+  headers: string[]
+  rows: (string | ReactNode)[][]
+  minWidth?: string
+  /** Columns from this index on hold numbers and align right. */
+  numericFrom?: number
+  /** Columns of names or dates, which never wrap. */
+  unbroken?: number[]
+}) {
+  const isNumeric = (i: number) => numericFrom !== undefined && i >= numericFrom
+  return (
+    <div className="overflow-x-auto">
+      <table className={cn('w-full text-left', minWidth)}>
+        <thead>
+          <tr className="border-divider border-b font-medium text-label-value-13 uppercase">
+            {headers.map((header, i) => (
+              <th
+                key={header}
+                className={cn(
+                  'py-2 pr-4 font-medium last:pr-0',
+                  isNumeric(i) && 'text-right',
+                )}
+              >
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr
+              key={r}
+              className="border-divider border-b text-label-value-14 last:border-b-0"
+            >
+              {row.map((cell, i) => (
+                <td
+                  key={i}
+                  className={cn(
+                    'py-2.5 pr-4 align-top last:pr-0 [&_code]:text-[0.875em]',
+                    isNumeric(i) && 'whitespace-nowrap text-right tabular-nums',
+                    unbroken.includes(i) && 'whitespace-nowrap',
+                  )}
+                >
+                  {typeof cell === 'string' ? <Prose>{cell}</Prose> : cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** Dated events in a two-column grid, each under its date. */
+export function DatedEvents({ events }: { events: DatedEvent[] }) {
+  return (
+    <ol className="grid gap-4 sm:grid-cols-2">
+      {events.map((event) => (
+        <li
+          key={event.title}
+          className="space-y-1 border-brand-deep border-l-2 pl-3"
+        >
+          <span className="block font-semibold text-brand-deep text-label-value-13 uppercase">
+            {formatGuideDate(event.date)}
+          </span>
+          <span className="block font-semibold text-label-value-15">
+            {event.title}
+          </span>
+          <div className="text-paragraph-13 text-secondary">
+            <Prose>{event.description}</Prose>
+          </div>
+          <SourceLinks sources={event.sources} />
+        </li>
+      ))}
+    </ol>
   )
 }

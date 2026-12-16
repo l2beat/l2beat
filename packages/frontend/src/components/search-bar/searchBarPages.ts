@@ -191,6 +191,19 @@ export const searchBarPages = withIndex([
             'security',
           ],
         },
+        {
+          category: 'other' as const,
+          name: 'Frame transactions',
+          href: '/pqai/frame-transactions',
+          tags: [
+            'pages',
+            'pqai',
+            'frame transactions',
+            'eip-8141',
+            'post-quantum',
+            'account abstraction',
+          ],
+        },
       ]
     : []),
   {
