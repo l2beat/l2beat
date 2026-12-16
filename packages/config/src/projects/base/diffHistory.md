@@ -1,3 +1,52 @@
+Generated with discovered.json: 0x98586e20ae32493572165b06153225a115df6a63
+
+# Diff at Tue, 15 Dec 2026 23:36:13 GMT:
+
+- id: a20cf5fd
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1793954518
+- current timestamp: 1797289629
+
+## Description
+
+DisputeGameFactory: game type 621 now uses a new AggregateVerifier with the same 0.3.0 code and new TEE image hash, SP1 range and aggregation vkeys, built from base/base v1.5.7. The Base Governance Multisig (Base Coordinator Multisig and Base Security Council) switched it. The TEE image hash is the keccak of the PCR0 Base published for that release.
+
+AggregateVerifier: https://disco.l2beat.com/diff/eth:0xc08b8fFAF04Abb1d7013B74a0E57Eccbd7fa5A70/eth:0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46
+
+## Watched changes
+
+```diff
+    contract TEEProverRegistry (eth:0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA) [base/TEEProverRegistry] {
+    +++ description: Registry of authorized TEE enclave signers and proposer addresses. Signer registration requires a valid AWS Nitro attestation document.
++++ description: TEE image hash (PCR0) of the AggregateVerifier registered in the DisputeGameFactory for gameType. Derived, not stored in this contract.
+      values.getExpectedImageHash:
+-        "0x73181275ec86503b629510176b5bedec00309060b3f4ff5d8e55d9e83dad5cbd"
++        "0x1d046f662cee9bcb549f0b2342cbea3c192c203ab1c16dfd15d110815a7e6c1c"
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e) [opstack/DisputeGameFactory_v2] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them. This variant exposes per-type reads only; the legacy array views (gameImpls[], initBonds[]) were removed in the new implementation.
++++ severity: HIGH
+      values.game621:
+-        "eth:0xc08b8fFAF04Abb1d7013B74a0E57Eccbd7fa5A70"
++        "eth:0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AggregateVerifier (eth:0xc08b8fFAF04Abb1d7013B74a0E57Eccbd7fa5A70) [opstack/AggregateVerifier]
+    +++ description: Game type implementation that combines a TEE attestation arm and a ZK proof arm. A single un-nullified proof of either type can resolve a game (PROOF_THRESHOLD = 1). When both arms commit, the finalization window collapses from SLOW_FINALIZATION_DELAY (5d) to FAST_FINALIZATION_DELAY (1d).
+```
+
+```diff
++   Status: CREATED
+    contract AggregateVerifier (eth:0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46) [opstack/AggregateVerifier]
+    +++ description: Game type implementation that combines a TEE attestation arm and a ZK proof arm. A single un-nullified proof of either type can resolve a game (PROOF_THRESHOLD = 1). When both arms commit, the finalization window collapses from SLOW_FINALIZATION_DELAY (5d) to FAST_FINALIZATION_DELAY (1d).
+```
+
 Generated with discovered.json: 0xc98a5eee1ede6ec26915354cb154bd739e072602
 
 # Diff at Mon, 14 Dec 2026 17:52:43 GMT:

@@ -1,6 +1,7 @@
 import { ProjectId, type UnixTime } from '@l2beat/shared-pure'
 import type {
   BaseProject,
+  Milestone,
   ProjectDefiTvlConfig,
   ProjectLiquidStakingTracking,
 } from '../types'
@@ -18,6 +19,8 @@ export interface LiquidStakingListing {
   tvl?: ProjectDefiTvlConfig
   /** Without it, the yield and the cost of exit show as no data. */
   tracking?: ProjectLiquidStakingTracking
+  /** Marked on the liquid staking page's charts while its line shows. */
+  milestones?: Milestone[]
 }
 
 /**
@@ -40,5 +43,6 @@ export function liquidStakingListing(
     liquidStaking: {
       ...(listing.tracking && { tracking: listing.tracking }),
     },
+    ...(listing.milestones && { milestones: listing.milestones }),
   }
 }

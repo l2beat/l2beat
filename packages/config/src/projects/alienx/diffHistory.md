@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xe4b1fffd42131334a4b06c51acffeec2807c50b4
+
+# Diff at Tue, 15 Dec 2026 23:35:18 GMT:
+
+- id: 2cd2428a
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1787668918
+- current timestamp: 1797289629
+
+## Description
+
+RollupProxy `currentRequiredStake` (computed: rises above `baseStake` while the first unresolved node is past its deadline) increased from `0.1 ETH` to `0.2 ETH`. Automatic on-chain reaction, `baseStake` unchanged.
+
+## Watched changes
+
+```diff
+    contract RollupProxy (eth:0x6fa8b24c85409A4fcb541c9964766862aA007f39) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.currentRequiredStake:
+-        "100000000000000000"
++        "200000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x5212bb39b46b99ba7cf63b150f6155a284beb8f0
 
 # Diff at Mon, 14 Dec 2026 17:52:40 GMT:

@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x43f685fd4cbc7d2f795804f7c76d57e0af24473d
+
+# Diff at Tue, 15 Dec 2026 23:35:46 GMT:
+
+- id: a49ac972
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1796161680
+- current timestamp: 1797289629
+
+## Description
+
+ArbFilteredTransactionsManager: filter list 6275 → 6277. Both new entries are transactions trying to re-delegate the frozen wallet holding most of the Green Bull (VLAD) memecoin supply with EIP-7702 authorizations signed by its key.
+
+## Watched changes
+
+```diff
+    contract ArbFilteredTransactionsManager (robinhood:0x0000000000000000000000000000000000000074) [N/A] {
+    +++ description: ArbOS 61 transaction-filtering precompile. An authorized filterer registers tx hashes here; the state transition function then forcibly fails those transactions, including force-included ones, without delay.
+      values.filteredTransactionsAdded:
+-        6275
++        6277
+    }
+```
+
 Generated with discovered.json: 0xe640462388eceb1ea21f75a47763bb47c6ca27d8
 
 # Diff at Mon, 14 Dec 2026 17:53:14 GMT:

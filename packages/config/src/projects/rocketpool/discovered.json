@@ -1,6 +1,6 @@
 {
   "name": "rocketpool",
-  "timestamp": 1795457619,
+  "timestamp": 1797289629,
   "configHash": "0xa6a9822ddd71880057980f9e2c341ca5e55c753ecf65ea6e21995f167d043aff",
   "entries": [
     {
@@ -20,8 +20,8 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "get_deposit_count": "0x7d91270000000000",
-        "get_deposit_root": "0x725203a80150280d09f6a42569f069060753cf1bfbf3363e0e133fdd094a466c"
+        "get_deposit_count": "0x48aa270000000000",
+        "get_deposit_root": "0x979d697132404b26af437e928903b08a5db2bafd2bfe1ab781cbef2b2c58b19e"
       },
       "implementationNames": {
         "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa": "DepositContract"
@@ -351,12 +351,12 @@
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getBalancesBlock": 26475898,
-        "getBalancesTimestamp": 1795414583,
-        "getETHUtilizationRate": "859682399081765471",
-        "getStakingETHBalance": "305764096935710728964185",
-        "getTotalETHBalance": "355670998106161205860488",
-        "getTotalRETHSupply": "302372327473799702490446",
+        "getBalancesBlock": 26626582,
+        "getBalancesTimestamp": 1797229223,
+        "getETHUtilizationRate": "995858822034492807",
+        "getStakingETHBalance": "352177294597784558836808",
+        "getTotalETHBalance": "353641788178672639981034",
+        "getTotalRETHSupply": "300269678922281647610727",
         "maxDelta": "2",
         "networkSettings": "eth:0x67Fd03a5095197D1aD1F932BC55E022C420b1153",
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
@@ -400,7 +400,7 @@
         "$bytecodeAddresses": [],
         "$immutable": true,
         "getState": [6, 6, 6, 6],
-        "getTotal": 34,
+        "getTotal": 35,
         "version": 2
       },
       "implementationNames": {
@@ -470,8 +470,8 @@
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getPricesBlock": 26475898,
-        "getRPLPrice": 657718408119851,
+        "getPricesBlock": 26626582,
+        "getRPLPrice": 786323243481822,
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
         "version": 4
       },
@@ -507,7 +507,7 @@
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
         "executeWindow": "28d",
-        "getTotal": 12,
+        "getTotal": 13,
         "proposalQuorum": "15",
         "proposalSettings": "eth:0xf6ad771dfB1cd10c66F688E251b5E5c21cbfDF81",
         "version": 2,
@@ -1506,13 +1506,13 @@
         },
         "decimals": 18,
         "getCollateralRate": 0,
-        "getExchangeRate": "1176268347959122636",
-        "getTotalCollateral": 17,
+        "getExchangeRate": "1177747248566530141",
+        "getTotalCollateral": 1,
         "name": "Rocket Pool ETH",
         "networkSettings": "eth:0x67Fd03a5095197D1aD1F932BC55E022C420b1153",
         "symbol": "rETH",
         "targetCollateralRate": "1",
-        "totalSupply": "302368565906805031473915",
+        "totalSupply": "300249204690337059075121",
         "transferDelayBlocks": 0,
         "version": 1
       },
@@ -1695,7 +1695,7 @@
         "0x0036cbc3f786192d7ffafe55ded82b12f008c9e2c73b469ef8d852f61d762179"
       ],
       "proxyType": "immutable",
-      "description": "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 8. Each seat carries one vote and a proposal passes once votes for it reach 4.08. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.",
+      "description": "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 9. Each seat carries one vote and a proposal passes once votes for it reach 4.59. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.",
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632980313,
       "sinceBlock": 13325269,
@@ -1708,7 +1708,7 @@
         "getBootstrapModeDisabled": true,
         "getMemberMinRequired": 3,
         "memberBond": "1,750",
-        "memberCount": 8,
+        "memberCount": 9,
         "members": [
           "eth:0xD7F94c53691AFB5A616C6af96e7075c1FFA1D8eE",
           "eth:0x9f56F3aEed0E79f0e7612119ACa0bab15477cEC6",
@@ -1717,10 +1717,11 @@
           "eth:0x751683968FD078341C48B90bC657d6bAbc2339F7",
           "eth:0x2354628919e1D53D2a69cF700Cc53C4093977B94",
           "eth:0x8fB569C14b372430f9aF8B235940187b449d0dec",
-          "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb"
+          "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb",
+          "eth:0xf84913ace82fF20558D588149d675981Cf540723"
         ],
         "memberSettings": "eth:0xdA1AB39e62E0A5297AF44C7064E501b0613f0D01",
-        "quorumVotes": "4.08",
+        "quorumVotes": "4.59",
         "version": 1
       },
       "fieldMeta": {
@@ -1972,10 +1973,10 @@
         "getClaimIntervalsPassed": 0,
         "getClaimIntervalTime": 2419200,
         "getClaimIntervalTimeStart": 1795066539,
-        "getEthBalance": "2481864931613412271",
-        "getPendingETHRewards": "3859056017112177091",
-        "getPendingRPLRewards": "15406643009363188213072",
-        "getPendingVoterShare": "2481864931613412271",
+        "getEthBalance": "11148773474401972855",
+        "getPendingETHRewards": "52041221786218545880",
+        "getPendingRPLRewards": "80227106462198372360168",
+        "getPendingVoterShare": "11148773474401972855",
         "getRewardIndex": 56,
         "getRPLBalance": "3080504884177031823597",
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
@@ -2028,16 +2029,16 @@
         },
         "depositFee": "0.05",
         "depositSettings": "eth:0x227BE8dD01DF8ad9BED0178e4F8cEC2996C5c365",
-        "getBalance": "4336320333442741935",
+        "getBalance": "28336320333442741935",
         "getExcessBalance": 0,
-        "getExpressQueueLength": 215,
-        "getMaximumDepositAmount": "6021435663679666557258065",
+        "getExpressQueueLength": 231,
+        "getMaximumDepositAmount": "6022243663679666557258065",
         "getMinipoolQueueLength": 0,
-        "getNodeBalance": "2680000000000000000000",
-        "getQueueIndex": 4005,
-        "getStandardQueueLength": 455,
-        "getTotalQueueLength": 670,
-        "getUserBalance": "-2675663679666557258065",
+        "getNodeBalance": "2784000000000000000000",
+        "getQueueIndex": 4011,
+        "getStandardQueueLength": 465,
+        "getTotalQueueLength": 696,
+        "getUserBalance": "-2755663679666557258065",
         "maximumPoolSize": "6,000,000",
         "minimumDeposit": "0.01",
         "version": 4
@@ -2076,7 +2077,7 @@
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getNodeCount": 4169,
+        "getNodeCount": 4177,
         "nodeSettings": "eth:0xb02B883303e658Ddcd58D3871Dc4Ca0C91f0fc9D",
         "registrationState": true,
         "version": 5
@@ -2154,17 +2155,17 @@
         "decimals": 18,
         "getInflationCalcTime": 1795066914,
         "getInflationIntervalRate": "1000133680617113500",
-        "getInflationIntervalsPassed": 4,
+        "getInflationIntervalsPassed": 25,
         "getInflationIntervalStartTime": 1633066914,
         "getInflationIntervalTime": 86400,
         "getInflationRewardsContractAddress": "eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD",
-        "inflationCalculate": "12326138125186156389475",
+        "inflationCalculate": "77146601578021340536571",
         "inflationInterval": "1d",
         "inflationRate": "1.0001336806171135",
         "name": "Rocket Pool Protocol",
         "symbol": "RPL",
         "totalSupply": "23046846689487920756648589",
-        "totalSwappedRPL": "17317537562553744786065615",
+        "totalSwappedRPL": "17319981627398797737974723",
         "version": 1
       },
       "implementationNames": {
@@ -2419,10 +2420,10 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "getActiveMinipoolCount": 11028,
-        "getFinalisedMinipoolCount": 31287,
+        "getActiveMinipoolCount": 10943,
+        "getFinalisedMinipoolCount": 31372,
         "getMinipoolCount": 42315,
-        "getStakingMinipoolCount": 11018,
+        "getStakingMinipoolCount": 10933,
         "getVacantMinipoolCount": 0,
         "version": 6
       },
@@ -2577,9 +2578,9 @@
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getTotalLegacyStakedRPL": "4632232366264807483546887",
-        "getTotalMegapoolStakedRPL": "3407740350535780535906102",
-        "getTotalStakedRPL": "8039972716800588019452989",
+        "getTotalLegacyStakedRPL": "4600195095048475088494453",
+        "getTotalMegapoolStakedRPL": "3667805611632501887656333",
+        "getTotalStakedRPL": "8268000706680976976150786",
         "nodeSettings": "eth:0xb02B883303e658Ddcd58D3871Dc4Ca0C91f0fc9D",
         "unstakingPeriod": "28d",
         "version": 7
@@ -2606,7 +2607,7 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "getValidatorCount": 5654,
+        "getValidatorCount": 5708,
         "version": 1
       },
       "implementationNames": {
@@ -2664,7 +2665,7 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "getNodeDemand": "4336320333442741935",
+        "getNodeDemand": "28336320333442741935",
         "getNodeFee": "50000000000000000",
         "version": 2
       },
@@ -2672,6 +2673,11 @@
         "eth:0xf824e2d69dc7e7c073162C2bdE87dA4746d27a0f": "RocketNetworkFees"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0xf84913ace82fF20558D588149d675981Cf540723",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "RocketClaimDAO",
@@ -4483,8 +4489,8 @@
     "rocketpool/RocketUpgradeOneDotTwo": "0x327a0ba9225fde0a0eb14e2dc57a9de8dbdc2609e8145ddd325d2cc5099d7be5",
     "rocketpool/RocketVault": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0xf2e9c5ac03a2d89d268b61f5d6bb4c0e7ebfddf2d7c158a6d26e643eff96d919",
+  "usedBlockNumbers": { "ethereum": 26631703 },
+  "permissionsConfigHash": "0xc96d774ff718f56ed9b3c3f6f081556f12766bbd4d2ecf27a0866eeeb3ff1a3d",
   "permissions": {
     "eth:0x0cCF14983364A7735d369879603930Afe10df21e": {
       "receivedPermissions": [
@@ -4766,6 +4772,16 @@
           "from": "eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa",
           "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
           "role": ".governanceProposals"
+        }
+      ]
+    },
+    "eth:0xf84913ace82fF20558D588149d675981Cf540723": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
+          "description": "one seat of the oracle set: reports the network balances that price the staking token, the collateral token price, and the periodic rewards tree, and votes on operator penalties, member kicks, and contract upgrades.",
+          "role": ".members"
         }
       ]
     }

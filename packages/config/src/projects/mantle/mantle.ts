@@ -94,6 +94,19 @@ export const mantle: ScalingProject = opStackL2({
       ],
       query: {
         formula: 'transfer',
+        from: EthereumAddress('0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749'),
+        to: EthereumAddress('0xFFEEDDCcBbAA0000000000000000000000000000'),
+        sinceTimestamp: UnixTime(1688314886),
+        untilTimestamp: UnixTime(1796872547), // batcherHash rotation
+      },
+    },
+    {
+      uses: [
+        { type: 'liveness', subtype: 'batchSubmissions' },
+        { type: 'l2costs', subtype: 'batchSubmissions' },
+      ],
+      query: {
+        formula: 'transfer',
         from: ChainSpecificAddress.address(
           ChainSpecificAddress(
             discovery.getContractValue('SystemConfig', 'batcherHash'),
@@ -104,7 +117,7 @@ export const mantle: ScalingProject = opStackL2({
             discovery.getContractValue('SystemConfig', 'sequencerInbox'),
           ),
         ),
-        sinceTimestamp: UnixTime(1688314886),
+        sinceTimestamp: UnixTime(1796872547), // batcherHash rotation
       },
     },
     {
@@ -140,7 +153,21 @@ export const mantle: ScalingProject = opStackL2({
       },
     },
   ],
-  daTracking: [getOpStackDaTracking(discovery, { sinceBlock: 19434945 })],
+  daTracking: [
+    {
+      type: 'ethereum',
+      daLayer: ProjectId('ethereum'),
+      sinceBlock: 19434945,
+      untilBlock: 26597044, // batcherHash rotation
+      inbox: EthereumAddress('0xFFEEDDCcBbAA0000000000000000000000000000'),
+      sequencers: [
+        EthereumAddress('0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749'),
+      ],
+    },
+    getOpStackDaTracking(discovery, {
+      sinceBlock: 26597044, // batcherHash rotation
+    }),
+  ],
   associatedTokens: ['MNT'],
   additionalBadges: [BADGES.Stack.OPSuccinct],
   milestones: [
