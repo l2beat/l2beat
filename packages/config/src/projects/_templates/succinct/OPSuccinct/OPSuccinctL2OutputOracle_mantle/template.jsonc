@@ -19,8 +19,6 @@
     "SUBMISSION_INTERVAL": {
       "severity": "MEDIUM"
     },
-    // Approved by initialize, which emits no ProposerUpdated. No permission:
-    // removeProposer revoked it, so additionalProposers holds the approved set.
     "initialProposer": {
       "handler": {
         "type": "hardcoded", // constructor param
