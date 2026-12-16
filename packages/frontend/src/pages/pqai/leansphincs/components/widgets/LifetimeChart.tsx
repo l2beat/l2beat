@@ -48,7 +48,7 @@ const TOP = 8
 const CHAR = 5.4
 const LABEL_GAP = 6
 const provedLabel = (profile: Profile) =>
-  `Proved: ${TARGET_BITS} bits up to ${formatLarge(PROFILE_META[profile].limit)}`
+  `Proved: ${TARGET_BITS} bits up to ${formatNumberWithCommas(PROFILE_META[profile].limit)}`
 
 /** Bits of security against the cover attack as the signature count grows. */
 export function LifetimeChart() {

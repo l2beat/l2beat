@@ -159,6 +159,12 @@ export function CounterSearch() {
           {formatNumberWithCommas(Math.round(EXPECTED_TRIALS))}
         </Readout>
       </div>
+      {/* Mounted from the start so screen readers announce the result once, not every histogram frame. */}
+      <p role="status" className="sr-only">
+        {search.found
+          ? `Found counter ${formatNumberWithCommas(search.found.counter)} after ${formatNumberWithCommas(tries)} tries.`
+          : ''}
+      </p>
       {search.found && (
         <div className="flex flex-col gap-2 rounded-md bg-surface-primary p-3">
           <p className="text-paragraph-14 md:text-paragraph-15">
