@@ -99,7 +99,7 @@ export function SignatureMap() {
                 aria-label={p.name}
                 onClick={() => setSelected(p.id)}
                 className={cn(
-                  'relative min-w-2 cursor-pointer transition-colors',
+                  'relative min-w-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   active ? 'bg-brand' : 'bg-surface-tertiary hover:bg-divider',
                 )}
                 style={{ flexGrow: p.size }}
@@ -130,14 +130,14 @@ export function SignatureMap() {
                 aria-pressed={active}
                 onClick={() => setSelected(p.id)}
                 className={cn(
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 font-medium text-label-value-12 tabular-nums transition-colors',
+                  'inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 font-medium text-label-value-12 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   active
                     ? 'bg-brand text-white'
                     : 'bg-surface-primary text-primary hover:bg-surface-tertiary',
                 )}
               >
                 <span>{SHORT_NAMES[p.id]}</span>
-                <span className={active ? 'text-white/85' : 'text-secondary'}>
+                <span className={active ? 'text-white/90' : 'text-primary'}>
                   {formatNumberWithCommas(p.size)} B
                 </span>
               </button>
@@ -210,6 +210,20 @@ export function SignatureMap() {
             onSelectChain={setChainIndex}
           />
         )}
+
+        <details className="rounded bg-surface-secondary px-2.5 py-2">
+          <summary className="cursor-pointer select-none font-medium text-label-value-12 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            Raw hex for this slice ({formatNumberWithCommas(part.size)} B)
+          </summary>
+          <div className="mt-2 max-h-44 overflow-y-auto rounded bg-surface-primary p-2">
+            <Hex
+              bytes={inspected.signature.subarray(
+                part.offset,
+                part.offset + part.size,
+              )}
+            />
+          </div>
+        </details>
       </div>
     </WidgetFrame>
   )
@@ -283,7 +297,7 @@ function HypertreeTraceSvg({
       8 +
       (topLeaf / (2 ** TOP_HEIGHT - 1)) * (topRight - topLeft - 16)
 
-  // Build 6-step visual climb inside the top triangle
+  // Build 6-step schematic climb inside the top triangle (representing 18 levels)
   const topClimbPoints: { x: number; y: number; sibX: number }[] = []
   const topSteps = 6
   for (let i = 0; i <= topSteps; i++) {
@@ -295,10 +309,13 @@ function HypertreeTraceSvg({
       topLeafX +
       t * (topApexX - topLeafX) +
       (i > 0 && i < topSteps ? (bit ? 7 : -7) * (1 - t) : 0)
-    const x = Math.max(
-      topApexX - halfSpan + 6,
-      Math.min(topApexX + halfSpan - 6, rawX),
-    )
+    const x =
+      i === topSteps
+        ? topApexX
+        : Math.max(
+            topApexX - halfSpan + 6,
+            Math.min(topApexX + halfSpan - 6, rawX),
+          )
     const sibOffset = (bit ? -1 : 1) * Math.max(10, 20 * (1 - t))
     topClimbPoints.push({ x, y, sibX: x + sibOffset })
   }
@@ -334,8 +351,8 @@ function HypertreeTraceSvg({
     <svg
       viewBox="0 0 800 606"
       className="h-auto w-full min-w-[580px] select-none"
-      role="img"
-      aria-label="Graphical trace of the leanSPHINCS signature through FORS and all three hypertree layers to PK.root"
+      role="group"
+      aria-label="Interactive graphical trace of the leanSPHINCS signature through FORS and all three hypertree layers to PK.root"
     >
       {/* ── APEX: PK.root ── */}
       <g>
@@ -372,6 +389,8 @@ function HypertreeTraceSvg({
       <g
         role="button"
         tabIndex={0}
+        aria-label={`Inspect Top tree, height 18, leaf ${formatNumberWithCommas(topLeaf)}, 976 bytes`}
+        aria-pressed={selected === 'top'}
         onClick={() => onSelectPart('top')}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -379,7 +398,7 @@ function HypertreeTraceSvg({
             onSelectPart('top')
           }
         }}
-        className="cursor-pointer focus:outline-none"
+        className="group cursor-pointer focus:outline-none"
       >
         <rect
           x={12}
@@ -388,7 +407,7 @@ function HypertreeTraceSvg({
           height={106}
           rx={6}
           className={cn(
-            'transition-colors',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
             selected === 'top'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -422,7 +441,7 @@ function HypertreeTraceSvg({
           x={776}
           y={60}
           textAnchor="end"
-          className="fill-secondary text-[10px] uppercase"
+          className="fill-primary font-semibold text-[10px] uppercase"
         >
           Computed root
         </text>
@@ -430,7 +449,7 @@ function HypertreeTraceSvg({
           x={776}
           y={76}
           textAnchor="end"
-          className="fill-primary font-mono text-[10px]"
+          className="fill-primary font-mono text-[10.5px]"
         >
           {shortHex(top?.root ?? null, 4)}
         </text>
@@ -442,34 +461,46 @@ function HypertreeTraceSvg({
         >
           {isPrunedHit ? '1,024 kept + 8 surrogates' : 'all 262,144 kept'}
         </text>
+        <text
+          x={776}
+          y={119}
+          textAnchor="end"
+          className="fill-secondary text-[9.5px]"
+        >
+          schematic (not to scale)
+        </text>
 
-        {/* Pruned top tree triangle */}
+        {/* Top tree triangle */}
         <polygon
           points={`${topApexX},${topApexY} ${topLeft},${topBaseY} ${topRight},${topBaseY}`}
           className="stroke fill-surface-tertiary/70 stroke-divider"
         />
-        {/* Kept left slice */}
-        <polygon
-          points={`${topApexX},${topApexY} ${topLeft},${topBaseY} ${keptEndX},${topBaseY}`}
-          className="stroke fill-brand/12 stroke-brand/35"
-        />
-        {/* Kept / pruned labels positioned cleanly outside the upper triangle slopes */}
-        <text
-          x={336}
-          y={74}
-          textAnchor="end"
-          className="fill-brand font-medium text-[9.5px]"
-        >
-          1,024 kept
-        </text>
-        <text
-          x={476}
-          y={74}
-          textAnchor="start"
-          className="fill-secondary text-[9.5px]"
-        >
-          pruned surrogates
-        </text>
+        {isPrunedHit && (
+          <>
+            {/* Kept left slice */}
+            <polygon
+              points={`${topApexX},${topApexY} ${topLeft},${topBaseY} ${keptEndX},${topBaseY}`}
+              className="stroke fill-brand/12 stroke-brand/35"
+            />
+            {/* Kept / pruned labels positioned cleanly outside the upper triangle slopes */}
+            <text
+              x={336}
+              y={74}
+              textAnchor="end"
+              className="fill-brand font-medium text-[9.5px]"
+            >
+              1,024 kept
+            </text>
+            <text
+              x={476}
+              y={74}
+              textAnchor="start"
+              className="fill-secondary text-[9.5px]"
+            >
+              pruned surrogates
+            </text>
+          </>
+        )}
 
         {/* Active climb path + sibling dots */}
         <polyline
@@ -503,24 +534,12 @@ function HypertreeTraceSvg({
         ))}
       </g>
 
-      {/* ── BRIDGE: Middle root --WOTS+C--> Top leaf ── */}
-      <WotsBridge
-        fromX={midApexX}
-        fromY={midApexY}
-        toX={topLeafX}
-        toY={topBaseY}
-        midY={162}
-        pillX={centerX}
-        label={`Middle root ${shortHex(middle?.root ?? null, 3)}`}
-        wotsNote={
-          top ? `WOTS+C (c=${formatNumberWithCommas(top.counter)})` : 'WOTS+C'
-        }
-      />
-
       {/* ── TIER 2: MIDDLE TREE (real 32-leaf binary tree, h=5) ── */}
       <g
         role="button"
         tabIndex={0}
+        aria-label={`Inspect Middle tree, height 5, leaf ${midLeaf}, 742 bytes`}
+        aria-pressed={selected === 'middle'}
         onClick={() => onSelectPart('middle')}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -528,7 +547,7 @@ function HypertreeTraceSvg({
             onSelectPart('middle')
           }
         }}
-        className="cursor-pointer focus:outline-none"
+        className="group cursor-pointer focus:outline-none"
       >
         <rect
           x={12}
@@ -537,7 +556,7 @@ function HypertreeTraceSvg({
           height={96}
           rx={6}
           className={cn(
-            'transition-colors',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
             selected === 'middle'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -569,7 +588,7 @@ function HypertreeTraceSvg({
           x={776}
           y={198}
           textAnchor="end"
-          className="fill-secondary text-[10px] uppercase"
+          className="fill-primary font-semibold text-[10px] uppercase"
         >
           Middle root
         </text>
@@ -577,7 +596,7 @@ function HypertreeTraceSvg({
           x={776}
           y={214}
           textAnchor="end"
-          className="fill-primary font-mono text-[10px]"
+          className="fill-primary font-mono text-[10.5px]"
         >
           {shortHex(middle?.root ?? null, 4)}
         </text>
@@ -590,26 +609,12 @@ function HypertreeTraceSvg({
         />
       </g>
 
-      {/* ── BRIDGE: Bottom root --WOTS+C--> Middle leaf ── */}
-      <WotsBridge
-        fromX={botApexX}
-        fromY={botApexY}
-        toX={midLeafX}
-        toY={midBaseY}
-        midY={292}
-        pillX={centerX}
-        label={`Bottom root ${shortHex(bottom?.root ?? null, 3)}`}
-        wotsNote={
-          middle
-            ? `WOTS+C (c=${formatNumberWithCommas(middle.counter)})`
-            : 'WOTS+C'
-        }
-      />
-
       {/* ── TIER 3: BOTTOM TREE (real 32-leaf binary tree, h=5) ── */}
       <g
         role="button"
         tabIndex={0}
+        aria-label={`Inspect Bottom tree, height 5, leaf ${botLeaf}, 742 bytes`}
+        aria-pressed={selected === 'bottom'}
         onClick={() => onSelectPart('bottom')}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -617,7 +622,7 @@ function HypertreeTraceSvg({
             onSelectPart('bottom')
           }
         }}
-        className="cursor-pointer focus:outline-none"
+        className="group cursor-pointer focus:outline-none"
       >
         <rect
           x={12}
@@ -626,7 +631,7 @@ function HypertreeTraceSvg({
           height={96}
           rx={6}
           className={cn(
-            'transition-colors',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
             selected === 'bottom'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -659,7 +664,7 @@ function HypertreeTraceSvg({
           x={776}
           y={330}
           textAnchor="end"
-          className="fill-secondary text-[10px] uppercase"
+          className="fill-primary font-semibold text-[10px] uppercase"
         >
           Bottom root
         </text>
@@ -667,7 +672,7 @@ function HypertreeTraceSvg({
           x={776}
           y={346}
           textAnchor="end"
-          className="fill-primary font-mono text-[10px]"
+          className="fill-primary font-mono text-[10.5px]"
         >
           {shortHex(bottom?.root ?? null, 4)}
         </text>
@@ -680,38 +685,36 @@ function HypertreeTraceSvg({
         />
       </g>
 
-      {/* ── BRIDGE: FORS PK --WOTS+C--> Bottom leaf ── */}
-      <WotsBridge
-        fromX={forsPkX}
-        fromY={forsPkY}
-        toX={botLeafX}
-        toY={botBaseY}
-        midY={424}
-        pillX={centerX}
-        label={`FORS PK ${shortHex(trace.forsPublicKey, 3)}`}
-        wotsNote={
-          bottom
-            ? `WOTS+C (c=${formatNumberWithCommas(bottom.counter)})`
-            : 'WOTS+C'
-        }
-      />
-
       {/* ── TIER 4: 16 FORS TREES (h=10 each) ── */}
       <g>
-        <rect
-          x={12}
-          y={442}
-          width={776}
-          height={112}
-          rx={6}
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label="Inspect 16 FORS trees, height 10 each, 3,168 bytes"
+          aria-pressed={selected === 'fors'}
           onClick={() => onSelectPart('fors')}
-          className={cn(
-            'cursor-pointer transition-colors',
-            selected === 'fors'
-              ? 'fill-brand/8 stroke-2 stroke-brand'
-              : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
-          )}
-        />
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              onSelectPart('fors')
+            }
+          }}
+          className="group cursor-pointer focus:outline-none"
+        >
+          <rect
+            x={12}
+            y={442}
+            width={776}
+            height={112}
+            rx={6}
+            className={cn(
+              'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+              selected === 'fors'
+                ? 'fill-brand/8 stroke-2 stroke-brand'
+                : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
+            )}
+          />
+        </g>
 
         {/* FORS PK hub dot at top edge, clear of all labels */}
         <circle cx={forsPkX} cy={forsPkY} r={4.5} className="fill-brand" />
@@ -727,7 +730,8 @@ function HypertreeTraceSvg({
               key={t.tree}
               role="button"
               tabIndex={0}
-              aria-label={`FORS tree ${t.tree}, leaf ${t.leafIndex}`}
+              aria-label={`Inspect FORS tree ${t.tree}, leaf ${t.leafIndex}`}
+              aria-pressed={isPicked}
               onClick={(e) => {
                 e.stopPropagation()
                 onSelectForsTree(t.tree)
@@ -738,7 +742,7 @@ function HypertreeTraceSvg({
                   onSelectForsTree(t.tree)
                 }
               }}
-              className="cursor-pointer focus:outline-none"
+              className="group cursor-pointer focus:outline-none"
             >
               {/* Fan line from tree root to FORS PK */}
               <line
@@ -754,6 +758,7 @@ function HypertreeTraceSvg({
               <polygon
                 points={`${cx},${forsYTop} ${cx - half},${forsYBase} ${cx + half},${forsYBase}`}
                 className={cn(
+                  'group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
                   isPicked
                     ? 'fill-brand/20 stroke-2 stroke-brand'
                     : 'stroke fill-surface-tertiary/80 stroke-divider hover:stroke-brand/60',
@@ -782,7 +787,7 @@ function HypertreeTraceSvg({
                 y={534}
                 textAnchor="middle"
                 className={cn(
-                  'font-mono text-[9px]',
+                  'font-mono text-[9.5px]',
                   isPicked ? 'fill-brand font-bold' : 'fill-secondary',
                 )}
               >
@@ -811,10 +816,12 @@ function HypertreeTraceSvg({
         </text>
       </g>
 
-      {/* ── BASE TIER: R + Message -> Digest ── */}
+      {/* ── BASE TIER: R | P | PK.root | FRAME | m → Digest ── */}
       <g
         role="button"
         tabIndex={0}
+        aria-label="Inspect randomizer R and message digest, 18 bytes"
+        aria-pressed={selected === 'randomizer'}
         onClick={() => onSelectPart('randomizer')}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -822,7 +829,7 @@ function HypertreeTraceSvg({
             onSelectPart('randomizer')
           }
         }}
-        className="cursor-pointer focus:outline-none"
+        className="group cursor-pointer focus:outline-none"
       >
         <rect
           x={12}
@@ -831,7 +838,7 @@ function HypertreeTraceSvg({
           height={36}
           rx={6}
           className={cn(
-            'transition-colors',
+            'transition-colors group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
             selected === 'randomizer'
               ? 'fill-brand/8 stroke-2 stroke-brand'
               : 'stroke fill-surface-secondary/55 stroke-divider hover:fill-surface-secondary',
@@ -854,15 +861,11 @@ function HypertreeTraceSvg({
         >
           R {shortHex(sig.randomizer, 3)}
         </text>
-        <text x={168} y={586} className="fill-secondary text-[11px]">
-          + Message + P + PK.root →
-        </text>
-        <text
-          x={312}
-          y={586}
-          className="fill-brand font-mono font-semibold text-[11px]"
-        >
-          Digest {shortHex(trace.digest, 4)}
+        <text x={166} y={586} className="text-[10.5px]">
+          <tspan className="fill-secondary">| P | PK.root | FRAME | m → </tspan>
+          <tspan className="fill-brand font-mono font-semibold">
+            Digest {shortHex(trace.digest, 4)}
+          </tspan>
         </text>
         <text
           x={776}
@@ -871,9 +874,51 @@ function HypertreeTraceSvg({
           className="fill-primary font-mono text-[10px]"
         >
           idx {formatNumberWithCommas(fields.idx)}
-          {DOT_SEPARATOR}16 FORS leaves{DOT_SEPARATOR}18 B
+          {DOT_SEPARATOR}16 FORS leaves{DOT_SEPARATOR}R: 18 B
         </text>
       </g>
+
+      {/* ── WOTS+C BRIDGES (painted after tiers so connectors sit cleanly on top) ── */}
+      <WotsBridge
+        fromX={midApexX}
+        fromY={midApexY}
+        toX={topLeafX}
+        toY={topBaseY}
+        midY={162}
+        pillX={centerX}
+        label={`Middle root ${shortHex(middle?.root ?? null, 3)}`}
+        wotsNote={
+          top ? `WOTS+C (c=${formatNumberWithCommas(top.counter)})` : 'WOTS+C'
+        }
+      />
+      <WotsBridge
+        fromX={botApexX}
+        fromY={botApexY}
+        toX={midLeafX}
+        toY={midBaseY}
+        midY={292}
+        pillX={centerX}
+        label={`Bottom root ${shortHex(bottom?.root ?? null, 3)}`}
+        wotsNote={
+          middle
+            ? `WOTS+C (c=${formatNumberWithCommas(middle.counter)})`
+            : 'WOTS+C'
+        }
+      />
+      <WotsBridge
+        fromX={forsPkX}
+        fromY={forsPkY}
+        toX={botLeafX}
+        toY={botBaseY}
+        midY={424}
+        pillX={centerX}
+        label={`FORS PK ${shortHex(trace.forsPublicKey, 3)}`}
+        wotsNote={
+          bottom
+            ? `WOTS+C (c=${formatNumberWithCommas(bottom.counter)})`
+            : 'WOTS+C'
+        }
+      />
     </svg>
   )
 }
@@ -1068,6 +1113,12 @@ function MerkleClimbSvg({
           const isRightChild = ((leafIndex >>> z) & 1) === 1
           const curX = isRightChild ? midX + 34 : midX - 34
           const sibX = isRightChild ? midX - 34 : midX + 34
+          const parentX =
+            z === height - 1
+              ? midX
+              : ((leafIndex >>> (z + 1)) & 1) === 1
+                ? midX + 34
+                : midX - 34
           const isSurrogate =
             prunedFromHeight !== undefined && z >= prunedFromHeight
 
@@ -1077,7 +1128,7 @@ function MerkleClimbSvg({
               <line
                 x1={curX}
                 y1={yCurr}
-                x2={midX}
+                x2={parentX}
                 y2={yParent}
                 className="stroke-2 stroke-brand"
               />
@@ -1085,7 +1136,7 @@ function MerkleClimbSvg({
               <line
                 x1={sibX}
                 y1={yCurr}
-                x2={midX}
+                x2={parentX}
                 y2={yParent}
                 className="stroke-[1.5] stroke-primary/65"
               />
@@ -1097,8 +1148,8 @@ function MerkleClimbSvg({
               {/* Left/right level label */}
               <text
                 x={14}
-                y={yCurr + 3.5}
-                className="fill-secondary font-mono text-[10px]"
+                y={yCurr + 4}
+                className="fill-secondary font-mono text-[11px]"
               >
                 h{z} ({isRightChild ? 'sib L' : 'sib R'})
                 {isSurrogate ? `${DOT_SEPARATOR}surrogate` : ''}
@@ -1107,9 +1158,9 @@ function MerkleClimbSvg({
               {/* Sibling hex next to its dot */}
               <text
                 x={isRightChild ? sibX - 10 : sibX + 10}
-                y={yCurr + 3.5}
+                y={yCurr + 4}
                 textAnchor={isRightChild ? 'end' : 'start'}
-                className="fill-primary font-mono text-[10px]"
+                className="fill-primary font-mono text-[11px]"
               >
                 {shortHex(sib, 4)}
               </text>
@@ -1118,9 +1169,9 @@ function MerkleClimbSvg({
               {z === 0 && (
                 <text
                   x={isRightChild ? curX + 10 : curX - 10}
-                  y={yCurr + 3.5}
+                  y={yCurr + 4}
                   textAnchor={isRightChild ? 'start' : 'end'}
-                  className="fill-brand font-mono font-semibold text-[10px]"
+                  className="fill-brand font-mono font-semibold text-[11px]"
                 >
                   {leafLabel}
                 </text>
@@ -1169,7 +1220,7 @@ function RandomizerDetail({
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
         <div className="rounded bg-surface-secondary p-2">
-          <Label label="Digest bytes 0–19" detail="160 bits -> 16 FORS picks" />
+          <Label label="Digest bytes 0–19" detail="160 bits → 16 FORS picks" />
           <div className="mt-1">
             <Hex bytes={digest.subarray(0, MD_BYTES)} head={10} />
           </div>
@@ -1246,7 +1297,7 @@ function ForsDetail({
                 aria-pressed={isSelected}
                 onClick={() => onSelectTree(t.tree)}
                 className={cn(
-                  'cursor-pointer rounded px-2 py-1 text-center font-mono text-label-value-12 tabular-nums transition-colors',
+                  'cursor-pointer rounded px-2 py-1 text-center font-mono text-label-value-12 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   isSelected
                     ? 'bg-brand font-semibold text-white'
                     : 'bg-surface-secondary text-primary hover:bg-surface-tertiary',
@@ -1266,7 +1317,7 @@ function ForsDetail({
         >
           <Hex bytes={active.secret} />
         </Field>
-        <Field label="Leaf hash" detail="F(secret), 1 perm">
+        <Field label="Leaf hash" detail="th (FORS_TREE), 1 perm">
           <Hex bytes={active.leafHash} />
         </Field>
         <Field
@@ -1334,14 +1385,14 @@ function LayerDetail({
       <div className="grid gap-1.5 sm:grid-cols-3">
         <div className="rounded bg-surface-secondary px-2.5 py-1.5">
           <Label label="Counter" detail="4 B" />
-          <p className="text-label-value-12 text-secondary tabular-nums">
+          <p className="text-label-value-12 text-primary tabular-nums">
             bytes {formatNumberWithCommas(offset)}–
             {formatNumberWithCommas(offset + COUNTER_LEN - 1)}
           </p>
         </div>
         <div className="rounded bg-surface-secondary px-2.5 py-1.5">
           <Label label="36 WOTS+C chains" detail="648 B" />
-          <p className="text-label-value-12 text-secondary tabular-nums">
+          <p className="text-label-value-12 text-primary tabular-nums">
             bytes {formatNumberWithCommas(chainsOffset)}–
             {formatNumberWithCommas(pathOffset - 1)}
           </p>
@@ -1351,7 +1402,7 @@ function LayerDetail({
             label="Merkle path"
             detail={`${height} × 18 B = ${pathSize} B`}
           />
-          <p className="text-label-value-12 text-secondary tabular-nums">
+          <p className="text-label-value-12 text-primary tabular-nums">
             bytes {formatNumberWithCommas(pathOffset)}–
             {formatNumberWithCommas(pathOffset + pathSize - 1)}
           </p>
@@ -1373,7 +1424,7 @@ function LayerDetail({
       <div className="flex flex-col gap-1.5">
         <Label
           label="36 codeword digits"
-          detail={`sum ${layer.digitSum} = ${TARGET_SUM}${DOT_SEPARATOR}click a digit to inspect its chain`}
+          detail={`${layer.digitSum === TARGET_SUM ? `sum ${layer.digitSum}, as required` : `sum ${layer.digitSum} (target ${TARGET_SUM})`}${DOT_SEPARATOR}click a digit to inspect its chain`}
         />
         <DigitStrip
           digits={layer.digits}

@@ -22,7 +22,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Using SHAKE256 for secret generation buys two things at once. First, it cuts signing and keygen work by about 7.5x on secret derivation: Keccak-256 outputs at most 32 bytes per call, so generating 36 WOTS+C secrets or 1,024 FORS secrets would require 36 or 1,024 separate calls. SHAKE256 absorbs `SK.seed` once and squeezes 136 bytes per permutation, producing a 648-byte WOTS+C key in **5 permutations** instead of 36 and an 18,432-byte FORS tree in **136 permutations** instead of 1,024. Second, because `0x1f` and `0x01` padding never collide, `SK.seed` never enters Keccak-256, letting the Lean 4 proof separate secret derivation from every public hash in one check.',
+      text: 'Using SHAKE256 for secret generation buys two things at once. First, it cuts signing and keygen work by about 7.5× on secret derivation: Keccak-256 outputs at most 32 bytes per call, so generating 36 WOTS+C secrets or 1,024 FORS secrets would require 36 or 1,024 separate calls. SHAKE256 absorbs `SK.seed` once and squeezes 136 bytes per permutation, producing a 648-byte WOTS+C key in **5 permutations** instead of 36 and an 18,432-byte FORS tree in **136 permutations** instead of 1,024. Second, because `0x1f` and `0x01` padding never collide, `SK.seed` never enters Keccak-256, letting the Lean 4 proof separate secret derivation from every public hash in one check.',
     },
     { kind: 'heading', text: 'Tweakable hash' },
     {
@@ -183,7 +183,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15`, always taking **200 steps total** per layer since $36 \\times 15 - 340 = 200$, and hashes all 36 chain ends (648 bytes, or 688 bytes with `P` and `ADRS`, 6 permutations) under `WOTS_PK` to recover the leaf.',
+      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15`, always taking **200 steps total** per layer since $36 \\times 15 - 340 = 200$, and hashes all 36 chain ends under `WOTS_PK` to recover the leaf. With `P` and `ADRS` prepended, those 648 bytes total 688 bytes and 6 permutations.',
     },
     { kind: 'heading', text: 'The 829 permutations' },
     {
@@ -382,7 +382,7 @@ export const LEVEL_6: Level = {
     },
     {
       prompt:
-        'Besides the 32-byte secret seed and choice of profile, what else must a leanSPHINCS wallet back up?',
+        'Besides the 32-byte secret seed and choice of profile, what other cryptographic key material must a leanSPHINCS wallet back up?',
       options: [
         {
           text: 'PK.root, which cannot be recomputed from the seed alone',

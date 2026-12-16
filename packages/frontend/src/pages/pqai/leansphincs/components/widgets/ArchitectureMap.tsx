@@ -23,7 +23,7 @@ const LAYERS: StackLayer[] = [
   {
     id: 'hypertree',
     tag: '3-LAYER HYPERTREE',
-    title: 'Top (height 18) -> Middle (height 5) -> Bottom (height 5)',
+    title: 'Top (height 18) → Middle (height 5) → Bottom (height 5)',
     detail:
       '$2^{28}$ bottom leaves. Standard keys prune the top tree to $2^{10}$ kept leaves plus 8 surrogates.',
     size: '3 Merkle paths (504 B)',
@@ -103,7 +103,7 @@ export function ArchitectureMap({ focus }: { focus: ArchitectureFocus }) {
                     </span>
                   )}
                 </span>
-                <span className="font-medium text-label-value-12 text-secondary tabular-nums">
+                <span className="font-medium text-label-value-12 text-primary tabular-nums">
                   {layer.size}
                 </span>
               </div>

@@ -1,11 +1,11 @@
 import { cn } from '~/utils/cn'
 
 function shade(d: number) {
-  if (d === 0) return 'bg-surface-tertiary'
-  if (d <= 4) return 'bg-brand/15'
-  if (d <= 8) return 'bg-brand/35'
-  if (d <= 11) return 'bg-brand/65 text-primary'
-  return 'bg-brand text-white'
+  if (d === 0) return 'bg-surface-tertiary text-primary'
+  if (d <= 4) return 'bg-brand/15 text-primary'
+  if (d <= 8) return 'bg-brand/30 text-primary'
+  if (d <= 11) return 'bg-brand/45 text-primary'
+  return 'bg-brand/60 font-semibold text-primary'
 }
 
 /** The 36 base-16 digits (0..15) of a WOTS+C encoding, darker for higher digits. */
@@ -25,10 +25,9 @@ export function DigitStrip({
           const isSelected = selected === i
           const cellClass = cn(
             'flex h-5 items-center justify-center rounded-[2px] font-mono text-[10px] tabular-nums leading-none',
-            isSelected
-              ? 'bg-primary font-semibold text-primary-invert'
-              : shade(d),
-            onSelect && 'cursor-pointer transition-opacity hover:opacity-85',
+            isSelected ? 'bg-brand font-semibold text-white' : shade(d),
+            onSelect &&
+              'cursor-pointer transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
           )
           if (onSelect) {
             return (
@@ -36,6 +35,7 @@ export function DigitStrip({
                 key={i}
                 type="button"
                 aria-pressed={isSelected}
+                aria-label={`Chain ${i}, digit ${d}`}
                 title={`Chain ${i}: digit ${d}`}
                 onClick={() => onSelect(i)}
                 className={cellClass}

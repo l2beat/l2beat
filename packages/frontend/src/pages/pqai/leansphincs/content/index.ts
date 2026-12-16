@@ -27,7 +27,7 @@ export const INTRO =
   'leanSPHINCS is a stateless hash-based signature scheme designed for post-quantum Ethereum accounts. Specified in Lean 4 inside [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) alongside machine-checked security, correctness, and cost proofs, it is the scheme [EIP-8141](/pqai/frame-transactions) proposes for native verification in every Ethereum client. This guide walks through the 144-bit, 5,646-byte spec currently pinned by EIP-8141 on [hegota-devnet-0](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) in seven progressive levels, starting from the core intuition and building down to every hash call. Upstream ethereum/lean-sphincs bumped to 160-bit, 6,772-byte parameters in [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) on December 14 ahead of [hegota-devnet-1](/pqai/frame-transactions#timeline).'
 
 export const HOW_IT_WORKS =
-  'Each level ends with a short check-in quiz that unlocks the next layer, letting you go as deep as you want once the layer above clicks. Every answer explains why it is right or wrong, you can retry freely, or you can unlock all seven levels right away.'
+  'Levels 1 through 6 each end with a short check-in quiz that unlocks the next layer, letting you go as deep as you want once the layer above clicks. Every answer explains why it is right or wrong, you can retry freely, or you can unlock all seven levels right away.'
 
 export const LEVELS: Level[] = [
   LEVEL_1,

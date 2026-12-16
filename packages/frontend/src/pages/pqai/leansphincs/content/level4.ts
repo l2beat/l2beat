@@ -76,7 +76,7 @@ export const LEVEL_4: Level = {
     { kind: 'heading', text: 'Signature limits' },
     {
       kind: 'prose',
-      text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. At their [proved limits in Lean 4](${STATEMENTS_SECURITY.href}), cover-attack security stands at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** for a standard key (${formatNumberWithCommas(PROVED_LIMITS.standard)} signatures) and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** for an automated key (${formatNumberWithCommas(PROVED_LIMITS.automated)} signatures). Combined with every other attack path in the random-permutation model, both profiles prove **143 bits** of single-user strong unforgeability.`,
+      text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. Under a Poisson average over random signatures, cover-attack resistance is estimated at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.standard)} standard signatures and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.automated)} automated signatures. In the [Lean 4 security theorems](${STATEMENTS_SECURITY.href}), combining the cover attack with every other path in the random-permutation model proves **143 bits** of single-user strong unforgeability up to those two caps.`,
     },
     { kind: 'widget', widget: 'lifetime' },
     {
@@ -101,10 +101,10 @@ export const LEVEL_4: Level = {
       kind: 'prose',
       text: 'For an individual user signing 10 transactions a day, a standard key lasts over 93 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once in a few seconds on a modern server for 32.6 million signatures and rotate before reaching the cap.',
     },
-    { kind: 'heading', text: '16 trees of height 10' },
+    { kind: 'heading', text: 'Sixteen FORS trees' },
     {
       kind: 'prose',
-      text: `Every FORS tree adds 198 bytes to the signature, from one 18-byte secret plus ten 18-byte siblings, and 11 permutations to verification. Sixteen is the fewest height-10 trees that keep both profiles above 143 bits: dropping to 15 trees would cut the automated cover-attack lifetime from ${formatLarge(coverLifetime('automated', 16))} down to ${formatLarge(coverLifetime('automated', 15))} signatures, and standard from ${formatLarge(coverLifetime('standard', 16))} down to ${formatLarge(coverLifetime('standard', 15))}.`,
+      text: `Every FORS tree adds 198 bytes to the signature, from one 18-byte secret plus ten 18-byte siblings, and 11 permutations to verification. Sixteen is the fewest height-10 trees that keep both profiles above 143 bits at their signature limits: dropping to 15 trees would cut the automated cover-attack lifetime from ${formatLarge(coverLifetime('automated', 16))} down to ${formatLarge(coverLifetime('automated', 15))} signatures, and standard from ${formatLarge(coverLifetime('standard', 16))} down to ${formatLarge(coverLifetime('standard', 15))}.`,
     },
     {
       kind: 'sources',

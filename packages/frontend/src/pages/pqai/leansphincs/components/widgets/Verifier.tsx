@@ -2,6 +2,7 @@ import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { type ReactNode, useMemo, useState } from 'react'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
+import { toHex } from '../../crypto/bytes'
 import {
   CHAIN_LENGTH,
   FORS_TREES,
@@ -35,12 +36,18 @@ export function Verifier() {
   const { inspected } = useInspected()
   const original = useInspectedTrace()
   const [tamperId, setTamperId] = useState('none')
+  const [prevInspected, setPrevInspected] = useState(inspected)
+  if (inspected !== prevInspected) {
+    setPrevInspected(inspected)
+    if (tamperId !== 'none') setTamperId('none')
+  }
   const tamper = TAMPERS.find((t) => t.id === tamperId)
   const trace = useMemo(() => {
     if (!tamper?.apply) return original
     const input = tamper.apply(inspected)
     return verifyTrace(input.publicKey, input.message, input.signature)
   }, [tamper, inspected, original])
+  const sigKey = toHex(inspected.signature.subarray(0, N))
 
   return (
     <WidgetFrame
@@ -64,7 +71,7 @@ export function Verifier() {
       <Verdict ok={trace.valid}>
         <VerdictText trace={trace} />
       </Verdict>
-      <Steps key={`${tamperId}-${inspected.label}`} trace={trace} />
+      <Steps key={`${tamperId}-${sigKey}`} trace={trace} />
     </WidgetFrame>
   )
 }
@@ -295,7 +302,7 @@ function Step({
         aria-expanded={expandable ? open : undefined}
         onClick={() => setOpen(!open)}
         className={cn(
-          'flex w-full items-start gap-3 p-3 text-left',
+          'flex w-full items-start gap-3 rounded-md p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
           expandable && 'cursor-pointer',
         )}
       >

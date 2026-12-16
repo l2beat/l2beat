@@ -104,9 +104,11 @@ function QuestionView({
             <li key={option.text}>
               <button
                 type="button"
-                disabled={picked}
+                aria-disabled={picked}
                 aria-pressed={picked}
-                onClick={() => onPick(o)}
+                onClick={() => {
+                  if (!picked) onPick(o)
+                }}
                 className={cn(
                   'flex w-full items-start gap-2.5 rounded-md px-3 py-2.5 text-left text-label-value-14 transition-colors md:text-label-value-15',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
@@ -121,22 +123,21 @@ function QuestionView({
                   <InlineMarkdown>{option.text}</InlineMarkdown>
                 </span>
               </button>
-              {picked && (
-                <p
-                  aria-live="polite"
-                  className="mt-1.5 mb-1 pl-9 text-paragraph-14 md:text-paragraph-15"
-                >
-                  <span
-                    className={cn(
-                      'mr-1 font-semibold',
-                      option.correct ? 'text-positive' : 'text-negative',
-                    )}
-                  >
-                    {option.correct ? 'Right.' : 'Not quite.'}
-                  </span>
-                  <InlineMarkdown>{option.why}</InlineMarkdown>
-                </p>
-              )}
+              <div aria-live="polite">
+                {picked && (
+                  <p className="mt-1.5 mb-1 pl-9 text-paragraph-14 md:text-paragraph-15">
+                    <span
+                      className={cn(
+                        'mr-1 font-semibold',
+                        option.correct ? 'text-positive' : 'text-negative',
+                      )}
+                    >
+                      {option.correct ? 'Right.' : 'Not quite.'}
+                    </span>
+                    <InlineMarkdown>{option.why}</InlineMarkdown>
+                  </p>
+                )}
+              </div>
             </li>
           )
         })}
