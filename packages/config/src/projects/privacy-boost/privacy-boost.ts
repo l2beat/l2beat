@@ -65,6 +65,16 @@ const giftKeys = discovery.getContractValue<number[]>(
 )
 assert(giftKeys.includes(3), 'Gift epochs must have their three-slot key')
 const publicGiftExitLive = giftKeys.includes(1)
+const round3VerificationSteps = readProjectMarkdown(
+  'privacy-boost',
+  'verificationSteps-round3-23.09.2026',
+  {
+    onchainKeys: publicGiftExitLive
+      ? 'The verifiers hold all 12.'
+      : 'The verifiers hold 11 of them, since the gift claim verifier holds only `g3`.',
+    giftParams: publicGiftExitLive ? '`1`, `3`' : '`3`',
+  },
+)
 
 function formatBasisPoints(value: number): string {
   return `${Number((value / 100).toFixed(4))}%`
@@ -255,7 +265,13 @@ export const privacyBoost: BaseProject = {
         ZK_CATALOG_TAGS.Other.CustomCircuits,
       ],
     },
-    proofSystemInfo: readProjectMarkdown('privacy-boost', 'proofSystemInfo'),
+    proofSystemInfo: readProjectMarkdown('privacy-boost', 'proofSystemInfo', {
+      giftFamily: publicGiftExitLive
+        ? 'private gift claims/refunds and public gift exits, with registered batch sizes 1 and 3.'
+        : 'private gift claims/refunds with registered batch size 3. Public gift exits need batch size 1, which is not registered, so they revert.',
+      keyCount: String(15 + giftKeys.length),
+      giftKeyCount: String(giftKeys.length),
+    }),
     trustedSetups: [
       {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Gnark,
@@ -286,10 +302,7 @@ export const privacyBoost: BaseProject = {
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
       {
         hash: 'Privacy Boost deposit verifier 09.09.2026',
@@ -328,10 +341,7 @@ export const privacyBoost: BaseProject = {
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
       {
         hash: 'Privacy Boost portal deposit verifier 09.09.2026',
@@ -373,10 +383,7 @@ export const privacyBoost: BaseProject = {
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
     ],
   },

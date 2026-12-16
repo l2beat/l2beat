@@ -142,7 +142,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Separate',
-      text: `Once the deposit shows as approved, load the [7.2.2 release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.2) unpacked in a new browser profile. Turn on max privacy and import only the private account's phrase. ${A.ipHidingRoute('Ambire')}`,
+      text: `Once the deposit shows as approved, check the [7.2.2 release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.2) against its hash and load it unpacked in a new browser profile. Turn on max privacy and import only the private account's phrase. ${A.ipHidingRoute('Ambire')}`,
       against: ['networkObserver', 'privilegedInsider'],
       outside: true,
     },

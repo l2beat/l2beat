@@ -24,7 +24,7 @@ export const privacyPoolsRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: 'both relayers Ambire lists refuse a withdrawal, so the user must withdraw with another app.',
+      text: 'both relayers Ambire lists refuse a withdrawal, which leaves its Kohaku paymaster route, marked onchain, or a public ragequit.',
       see: ['chainAnalyst'],
     },
     {
