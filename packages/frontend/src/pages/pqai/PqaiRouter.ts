@@ -12,7 +12,15 @@ import {
   getFrameTransactionsMarkdown,
 } from './frame-transactions/getFrameTransactionsData'
 import { getPqaiData, getPqaiMarkdown } from './getPqaiData'
-import { FRAME_TRANSACTIONS_PATH, PQAI_PATH } from './pqaiPaths'
+import {
+  getLeanSphincsData,
+  getLeanSphincsMarkdown,
+} from './leansphincs/getLeanSphincsData'
+import {
+  FRAME_TRANSACTIONS_PATH,
+  LEANSPHINCS_PATH,
+  PQAI_PATH,
+} from './pqaiPaths'
 
 export function createPqaiRouter(
   manifest: Manifest,
@@ -48,6 +56,18 @@ export function createPqaiRouter(
     serveMarkdownIfPreferred(getFrameTransactionsMarkdown),
     async (req, res) => {
       const data = await getFrameTransactionsData(manifest, req.originalUrl)
+      const html = await render(data, req.originalUrl)
+      res.status(200).send(html)
+    },
+  )
+
+  router.get(`${LEANSPHINCS_PATH}.md`, serveMarkdown(getLeanSphincsMarkdown))
+
+  router.get(
+    LEANSPHINCS_PATH,
+    serveMarkdownIfPreferred(getLeanSphincsMarkdown),
+    async (req, res) => {
+      const data = await getLeanSphincsData(manifest, req.originalUrl)
       const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     },
