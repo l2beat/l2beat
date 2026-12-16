@@ -16,7 +16,6 @@ import type {
 } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
-import { interpolateString } from './interpolateString'
 
 interface IndexedReceivedPermission {
   receiver: ChainSpecificAddress
@@ -97,39 +96,6 @@ export function deriveContractAuthority(
     )
   }
 
-  const isNonGatingCondition = (
-    fromKey: string,
-    permType: string,
-    role: string | undefined,
-    condition: string,
-  ): boolean => {
-    const cfg = permissionsByAddress.get(fromKey)
-    const fromEntry = byLower.get(fromKey)
-    if (!cfg || !fromEntry) return false
-    let matched = false
-    for (const [actorField, fieldCfg] of Object.entries(cfg.fields ?? {})) {
-      for (const p of fieldCfg?.permissions ?? []) {
-        if (p.type !== permType) continue
-        if (p.condition === undefined) continue
-        let expanded: string | undefined
-        try {
-          expanded = interpolateString(p.condition, fromEntry)
-        } catch {
-          return false
-        }
-        if (expanded !== condition) continue
-        if (role !== undefined && (p.role ?? '.' + actorField) !== role) {
-          continue
-        }
-        if (p.conditionAffectsDelayOnly !== true) {
-          return false
-        }
-        matched = true
-      }
-    }
-    return matched
-  }
-
   // Least fixpoint 1: proven-live actors and the final live origins that can
   // reach each contract via unconditional `act` chains.
   const live = new Set<string>()
@@ -196,12 +162,7 @@ export function deriveContractAuthority(
 
       for (const { receiver, perm } of directByFrom.get(key) ?? []) {
         if (perm.permission !== 'act') continue
-        if (
-          perm.condition !== undefined &&
-          !isNonGatingCondition(key, perm.permission, perm.role, perm.condition)
-        ) {
-          continue
-        }
+        if (perm.condition !== undefined) continue
         const origins = liveOrigins.get(receiver.toLowerCase())
         if (!origins) continue
         for (const origin of origins) {
@@ -223,29 +184,9 @@ export function deriveContractAuthority(
     item: IndexedReceivedPermission,
   ): boolean => {
     if (!live.has(item.receiver.toLowerCase())) return false
-    if (
-      item.perm.condition !== undefined &&
-      !isNonGatingCondition(
-        item.perm.from.toLowerCase(),
-        item.perm.permission,
-        item.perm.role,
-        item.perm.condition,
-      )
-    ) {
-      return false
-    }
+    if (item.perm.condition !== undefined) return false
     for (const hop of item.perm.via ?? []) {
-      if (
-        hop.condition !== undefined &&
-        !isNonGatingCondition(
-          hop.address.toLowerCase(),
-          'act',
-          undefined,
-          hop.condition,
-        )
-      ) {
-        return false
-      }
+      if (hop.condition !== undefined) return false
       const hopEntry = byLower.get(hop.address.toLowerCase())
       if (
         hopEntry?.proxyType === SAFE_PROXY_TYPE &&
@@ -438,31 +379,9 @@ export function deriveContractAuthority(
         }
 
         // A conditional permission can never become unconditionally active,
-        // unless its condition explicitly affects delay only with no unflagged
-        // collision on the same (type, role, condition).
-        let expectedCondition: string | undefined
+        // and must not match an unconditional sibling on the same field.
         if (perm.condition !== undefined) {
-          if (perm.conditionAffectsDelayOnly !== true) {
-            continue
-          }
-          try {
-            expectedCondition = interpolateString(perm.condition, entry)
-          } catch {
-            unresolved = true
-            continue
-          }
-          if (
-            expectedCondition === undefined ||
-            !isNonGatingCondition(
-              key,
-              perm.type,
-              expectedRole,
-              expectedCondition,
-            )
-          ) {
-            unresolved = true
-            continue
-          }
+          continue
         }
 
         const candidates =
@@ -470,21 +389,9 @@ export function deriveContractAuthority(
         for (const item of candidates) {
           if (item.perm.permission !== perm.type) continue
           if (item.perm.role !== expectedRole) continue
-          if (
-            expectedCondition !== undefined &&
-            item.perm.condition !== expectedCondition
-          ) {
-            continue
-          }
           if (perm.type === 'act') {
             const origins =
-              item.perm.condition === undefined ||
-              isNonGatingCondition(
-                key,
-                item.perm.permission,
-                item.perm.role,
-                item.perm.condition,
-              )
+              item.perm.condition === undefined
                 ? liveOrigins.get(item.receiver.toLowerCase())
                 : undefined
             if (origins && origins.size > 0) {

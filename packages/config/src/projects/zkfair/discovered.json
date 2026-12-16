@@ -1223,7 +1223,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0xb804503e3d8193fc7ad55d2179c0c63debf132fbc1db1ea2c73914ebcf3950cb",
+  "permissionsConfigHash": "0x1b703a3b358ea3ca0a6471e9cc8cba69cace33088452495547cb06fa96ca7b45",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [
@@ -1231,8 +1231,13 @@
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
+          "role": ".timelockAdmins"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "role": ".timelockAdmins",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         },
         {
           "permission": "act",
@@ -1269,8 +1274,19 @@
           "via": [
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins",
+          "via": [
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1294,8 +1310,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1307,8 +1334,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1320,8 +1358,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x997CfB0838544f68E59f877EDc905001456F125b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1333,8 +1382,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         }
@@ -1344,15 +1404,25 @@
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
-          "role": ".timelockAdmins",
-          "condition": "(no delay if in emergency state)"
+          "role": ".timelockAdmins"
         },
         {
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
+          "role": ".timelockExecutors"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "role": ".timelockAdmins",
+          "condition": "if in emergency state"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "role": ".timelockExecutors",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         }
       ],
       "eoaWithUpgradePermissions": true
@@ -1373,8 +1443,19 @@
           "via": [
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+          "description": "manage all access control roles.",
+          "role": ".timelockAdmins",
+          "via": [
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1392,8 +1473,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1405,8 +1497,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1418,8 +1521,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x997CfB0838544f68E59f877EDc905001456F125b",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         },
@@ -1431,8 +1545,19 @@
             { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
             {
               "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
-              "delay": 86400,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3" },
+            {
+              "address": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
+              "delay": 86400
             }
           ]
         }
@@ -1442,8 +1567,13 @@
           "permission": "act",
           "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "delay": 86400,
+          "role": ".timelockExecutors"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17",
           "role": ".timelockExecutors",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         }
       ],
       "eoaWithUpgradePermissions": true

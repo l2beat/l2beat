@@ -1,21 +1,137 @@
-Generated with discovered.json: 0x3c6cd9de624a0ae7c0c0508e99a2b2dd1349df24
+Generated with discovered.json: 0xc64ab8a2325b6b6836bc954d0d73afd1d1bf9a32
 
-# Diff at Wed, 16 Dec 2026 10:39:54 GMT:
+# Diff at Wed, 16 Dec 2026 11:30:18 GMT:
 
-- id: 0e9275f4
+- id: 27383ee3
 - author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@fb0b4ef8d3d8c13238280fd046959509bdcce484 block: 1791789247
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1791789247
 - current timestamp: 1791789247
 
 ## Description
 
-Model TokenBridge withdrawAccount retirement authority and mark ERC20Handler and FeeHandlerRouter _bridgeAddress as non-dependencies.
+Model Timelock normal/emergency paths and ChainSafe TokenBridge retirement
 
 ## Config/verification related changes
 
 Following changes come from updates made to the config file,
 or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1791789247 (main branch discovery), not current.
+
+```diff
+    contract Timelock (eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17) [N/A] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdmins"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        86400
+    }
+```
+
+```diff
+    EOA (eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527) {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","description":"manage all access control roles.","role":".timelockAdmins","via":[{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.2.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.6:
++        {"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.7:
++        {"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}
+      receivedPermissions.8:
++        {"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.9:
++        {"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}
+      receivedPermissions.5.via.1.delay:
+-        86400
+      receivedPermissions.5.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.5.from:
+-        "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5"
++        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
+      receivedPermissions.6.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.6.from:
+-        "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b"
++        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
+      receivedPermissions.7.via.1.delay:
+-        86400
+      receivedPermissions.7.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.7.from:
+-        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
++        "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"
+      receivedPermissions.8.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdmins"}
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockExecutors"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        86400
+      directlyReceivedPermissions.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.1.delay:
+-        86400
+    }
+```
+
+```diff
+    EOA (eth:0x9412eCbEE1e8dd25F347D6d8002f62eF540ddDAa) {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","description":"manage all access control roles.","role":".timelockAdmins","via":[{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.1.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}
+      receivedPermissions.6:
++        {"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","condition":"if in emergency state"}]}
+      receivedPermissions.7:
++        {"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}
+      receivedPermissions.3.via.1.delay:
+-        86400
+      receivedPermissions.3.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.3.from:
+-        "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5"
++        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
+      receivedPermissions.4.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.4.from:
+-        "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b"
++        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
+      receivedPermissions.5.via.1.delay:
+-        86400
+      receivedPermissions.5.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.5.from:
+-        "eth:0x997CfB0838544f68E59f877EDc905001456F125b"
++        "eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"
+      receivedPermissions.6.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockExecutors"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        86400
+    }
+```
 
 ```diff
     contract TokenBridge (eth:0xB66bbf236CE102A1De692f2A034b9dB245986671) [chainsafe/Bridge] {

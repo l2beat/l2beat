@@ -715,7 +715,6 @@
                       },
                       "description": { "type": "string" },
                       "condition": { "type": "string" },
-                      "conditionAffectsDelayOnly": { "type": "boolean" },
                       "role": { "type": "string" },
                       "mutates": {
                         "type": "array",
