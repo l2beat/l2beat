@@ -2,5 +2,9 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "WithdrawVerifier",
   "description": "Anonymity Mining - Verifier contract for Tornado anonymity-mining withdrawal proofs.",
-  "category": "bridge-external"
+  "category": "bridge-external",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "Stateless Tornado anonymity-mining withdraw verifier, replaced via Miner.setVerifiers."
+  }
 }
