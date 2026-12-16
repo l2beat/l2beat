@@ -6,7 +6,7 @@
   "retirement": {
     "kind": "protocol",
     "standalone": true,
-    "reason": "Immutable escrow router. The withdrawAccount authority can withdraw all escrowed ERC20 and ETH from ERC20Handler via adminWithdraw to a new bridge contract, and pauseAccount can pause deposits and releases."
+    "reason": "Immutable escrow router. The withdrawAccount authority can withdraw all escrowed ERC20 and ETH from ERC20Handler to any address via adminWithdraw, and pauseAccount can pause deposits and releases."
   },
   "ignoreMethods": ["isProposalExecuted"],
   "fields": {

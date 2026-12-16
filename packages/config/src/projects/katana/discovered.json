@@ -7077,7 +7077,7 @@
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
   "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
-  "permissionsConfigHash": "0x2e230e1f17489204dec932631bcdcfbb5348120825f98faa402055d9b1ee4d1f",
+  "permissionsConfigHash": "0x288421523648fb7b9b7c3754b8fd41412c1bfeebf6c9f36f63c1341fef12a455",
   "modelledAgainst": {
     "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f"
   },
@@ -7981,8 +7981,7 @@
         {
           "permission": "interact",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-          "delay": 43200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC"
         },
         {
@@ -8079,8 +8078,7 @@
         {
           "permission": "interact",
           "from": "katana:0xBBa0935Fa93Eb23de7990b47F0D96a8f75766d13",
-          "delay": 43200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC"
         },
         {

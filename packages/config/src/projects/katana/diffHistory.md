@@ -1,10 +1,10 @@
-Generated with discovered.json: 0x325d298c2885c8ae955f6b488aac8e42b3c245e1
+Generated with discovered.json: 0x4ced228813a50e36640a692cbfde4d55a137b941
 
-# Diff at Wed, 16 Dec 2026 11:45:18 GMT:
+# Diff at Wed, 16 Dec 2026 13:11:01 GMT:
 
 - id: 5f4471b1
-- author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796303891
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@433f553ade57cc7dff826e8315cb017eac32961b block: 1796303891
 - current timestamp: 1796303891
 
 ## Description
@@ -22,6 +22,11 @@ discovery. Values are for block 1796303891 (main branch discovery), not current.
     +++ description: None
       receivedPermissions.6.condition:
 -        "(no delay if in emergency state)"
+      receivedPermissions.6.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
+      receivedPermissions.6.delay:
+-        43200
       receivedPermissions.7.via.1.condition:
 -        "(no delay if in emergency state)"
       receivedPermissions.8.via.1.condition:
@@ -36,6 +41,11 @@ discovery. Values are for block 1796303891 (main branch discovery), not current.
     +++ description: None
       receivedPermissions.4.condition:
 -        "(no delay if in emergency state)"
+      receivedPermissions.4.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
+      receivedPermissions.4.delay:
+-        43200
       receivedPermissions.5.via.1.condition:
 -        "(no delay if in emergency state)"
       receivedPermissions.23.via.1.condition:
