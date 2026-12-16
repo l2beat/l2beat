@@ -93,7 +93,7 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        'anon.wei fills every unused output with a dummy note, which other apps leave empty, so its withdrawals hide only among its own deposits and sweeps of deposit addresses, from fewer than 1,000 wallets.',
+        "anon.wei and tacit.wei fill unused outputs that Tacit's wallet library leaves empty, so their withdrawals point to their own deposits, from about 50 wallets.",
       exposureContinued: `Any amount is allowed, so an unusual amount pairs the two ends. ${S.walletFingerprint('relay')}`,
       interior: {
         ...INTERIOR,
@@ -119,8 +119,8 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
         },
         {
           title:
-            'Two-output transactions: 139 of 581 withdrawals, and 109 of 653 deposits from 40 wallets. 22 sweeps of deposit addresses add 11 wallets',
-          checked: '2026-11-26',
+            'Two-output transactions: 168 of 1,003 withdrawals, and 114 of 1,067 deposits from 43 wallets. 27 sweeps of deposit addresses add 11 wallets',
+          checked: '2026-12-10',
           url: 'https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9',
         },
         {
@@ -197,13 +197,13 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'warning',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
+        'An elliptic-curve break recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
       exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record holds the public key of the signature-derived key, which opens the account the same way.`,
       interior: {
         sender: 'atRisk',
         recipient: {
           verdict: 'atRisk',
-          note: "Private only while the recipient's Tacit address stays unshared.",
+          note: "Private only while the recipient's Tacit address stays unshared and their sign-in wallet, if any, has sent no transaction.",
         },
         amount: 'atRisk',
         asset: 'exposed',

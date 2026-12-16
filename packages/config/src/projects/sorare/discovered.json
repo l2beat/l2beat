@@ -54,6 +54,7 @@
       "sinceTimestamp": 1630836435,
       "sinceBlock": 13165081,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": [
           [
@@ -107,6 +108,7 @@
       "sinceTimestamp": 1678702991,
       "sinceBlock": 16818452,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "gpsContract": "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60",
         "hasRegisteredFact": true,
@@ -164,6 +166,7 @@
       "sinceTimestamp": 1678893035,
       "sinceBlock": 16834095,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -171,6 +174,7 @@
           "eth:0xaDB26E60FA6e326B9Ee444D886B4B62EC7FA38fc",
           "eth:0x59232aC80E6d403b6381393e52f4665ECA328558"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x64888abcdd0f52553103448c88733d35152e1c39d91e8df2cc280809053bbf5f",
         "getChainId": 1,
@@ -215,6 +219,24 @@
         "$admin": [
           "eth:0x5918481F777dBe437De249492B90AffB4e655de4",
           "eth:0xCc928977e4a75d25099e7DA7B6Fd79Dac2f9fD2B"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x105111149154d4D7D393d517d0d3d395149050D5",
+          "eth:0x11115413d4D25517d113d154d39517D1561254D5",
+          "eth:0x11115413d4D25517d393D517D0D05390d1531151",
+          "eth:0x11115413d4d25517D25394D551919250D2515395",
+          "eth:0x115395149657D113D154d7D393d517D1561254d5",
+          "eth:0x13D491115497d493D3d517D25390d3D4949150d5",
+          "eth:0x24A72B20A624a22FA618Afa6a2a9A9A2A723A2a9",
+          "eth:0x24b7383abA1037bABa1037B3103137BAB7323997",
+          "eth:0x2e7075626C6963496E70757420646F6573206e6F",
+          "eth:0x454e5452595f414C52454144595f455849535453",
+          "eth:0x474f5645524E4f525f53454C465f52454d4f5645",
+          "eth:0x494e53554646494349454E545f42414C414e4345",
+          "eth:0x4e4F545f45524332305F41535345545f54595045",
+          "eth:0x616374696f6E2062617463682E496e76616c6964",
+          "eth:0x6d736748617368206f7574206F662072616E6765",
+          "eth:0xdF2f24751F7e84ccDCD39e7b49904FAB0Fb0f583"
         ],
         "$immutable": false,
         "$implementation": [

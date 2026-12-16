@@ -56,6 +56,7 @@
       "critical": { "sinceTimestamp": 1744292087 }
     },
     "eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5": {
+      "dependencies": { "rollupVerifier": "fixed" },
       "ignoreMethods": [
         "checkStateRootInsidePrime",
         "pendingStateTransitions",
@@ -93,7 +94,77 @@
         "PROPOSER_ROLE",
         "TIMELOCK_ADMIN_ROLE"
       ],
-      "fields": { "accessControl": { "handler": { "type": "accessControl" } } }
+      "fields": {
+        "accessControl": { "handler": { "type": "accessControl" } },
+        "timelockAdmins": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "TIMELOCK_ADMIN_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "manage all access control roles."
+            },
+            {
+              "type": "act",
+              "delay": "{{ getMinDelay }}",
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        "timelockProposers": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "PROPOSER_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "propose transactions."
+            }
+          ]
+        },
+        "timelockExecutors": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "EXECUTOR_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "execute transactions that are ready."
+            },
+            {
+              "type": "act",
+              "delay": "{{ getMinDelay }}",
+              "condition": "(no delay if in emergency state)"
+            }
+          ]
+        },
+        "timelockCancellers": {
+          "severity": "MEDIUM",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "CANCELLER_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "cancel queued transactions."
+            }
+          ]
+        }
+      }
+    },
+    "eth:0x769E285d2120472c3400A09684B82A842012F46d": {
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless ZKFair Fflonk verifier, can be replaced by upgrading ZKFairValidium, holds no state or user funds."
+      }
     },
     "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b": {
       "ignoreMethods": [

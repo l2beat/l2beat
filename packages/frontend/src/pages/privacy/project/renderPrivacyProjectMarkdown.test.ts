@@ -10,6 +10,7 @@ import type {
 import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { APPROVED_LIST_COPY } from '~/components/projects/sections/sectionCopy'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import type { PrivacyAsset } from '~/server/features/privacy/types'
@@ -305,6 +306,38 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       'If elliptic-curve cryptography breaks',
     )
   })
+
+  for (const extractor of [
+    'privacyPoolsRootUpdated',
+    'privacyPoolsV2AspRootUpdated',
+  ] as const) {
+    it(`explains the approved list of ${extractor} and points to its data`, () => {
+      const markdown = renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        sections: [
+          ...SECTIONS,
+          chartSection(
+            'PrivacyApprovedListSection',
+            'privacy-approved-list',
+            'Approved list',
+            { extractor },
+          ),
+        ],
+      })
+      const section = getSection(markdown, 'Approved list')
+      const copy = APPROVED_LIST_COPY[extractor]
+
+      for (const paragraph of copy.description) {
+        expect(section).toInclude(paragraph)
+      }
+      expect(section).toInclude(
+        `### ${copy.removalsTitle}\n\n${copy.removalsDescription}`,
+      )
+      expect(section).toInclude(
+        'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
+      )
+    })
+  }
 
   describe('privacy section', () => {
     const privacy = () =>
@@ -624,8 +657,13 @@ function chartSection(
   type:
     | 'TvsValueSection'
     | 'PrivacyAnonymitySetSection'
+    | 'PrivacyApprovedListSection'
     | 'PrivacyFlowsSection',
-  id: 'privacy-tvl' | 'privacy-anonymity-set' | 'privacy-flows',
+  id:
+    | 'privacy-tvl'
+    | 'privacy-anonymity-set'
+    | 'privacy-approved-list'
+    | 'privacy-flows',
   title: string,
   props: object = {},
 ) {

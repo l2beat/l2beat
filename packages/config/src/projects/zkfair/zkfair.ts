@@ -263,7 +263,7 @@ export const zkfair: ScalingProject = {
       references: [
         {
           title:
-            'ZKFairValidium.sol#L61 - Etherscan source code, onlyTrustedSequencer modifier',
+            'ZKFairValidium.sol#L461 - Etherscan source code, onlyTrustedSequencer modifier',
           url: 'https://etherscan.io/address/0x668965757127549f8755D2eEd10494B06420213b#code#F8#L461',
         },
       ],

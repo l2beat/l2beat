@@ -1,3 +1,88 @@
+Generated with discovered.json: 0x983e10adb81bd874c023c735e8659d4fbc3ebc00
+
+# Diff at Mon, 14 Dec 2026 17:53:25 GMT:
+
+- id: 07cec543
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1762264414
+- current timestamp: 1762264414
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264414 (main branch discovery), not current.
+
+```diff
+    contract Verifier (eth:0x0775e11309d75aA6b0967917fB0213C5673eDf81) [polygon-cdk/Verifier] {
+    +++ description: Verifies ZK proofs for state roots of this Layer 2 via the PolygonRollupManager.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Validium (eth:0x42Ac57F24EC4C3AAC843f6DBAcd9282DAaeE9238) [polygon-cdk/PolygonZkEVM] {
+    +++ description: The main system contract defining the witnesschain Layer 2 logic. Entry point for sequencing batches.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb","eth:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8cC10554B5C7D322E6a7F33CBb584c7C5fdBA039) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PolygonDataCommittee (eth:0xB0FD8Ba20B1C178b14Dd2a02f4e72c03fdA626f8) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 1/2).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x89cd213718d65be91a079068a93d9852808c81ea
+
+# Diff at Mon, 07 Dec 2026 08:28:53 GMT:
+
+- id: e8752766
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1762264414
+- current timestamp: 1762264414
+
+## Description
+
+Config: the data availability committee threshold is printed as required signatures out of members. The two numbers were reversed.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264414 (main branch discovery), not current.
+
+```diff
+    contract PolygonDataCommittee (eth:0xB0FD8Ba20B1C178b14Dd2a02f4e72c03fdA626f8) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 1/2).
+      description:
+-        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 2/1)."
++        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 1/2)."
+    }
+```
+
 Generated with discovered.json: 0x572f8ed293f60bbfabc401e5e9cf03798904b019
 
 # Diff at Fri, 16 Oct 2026 05:36:54 GMT:

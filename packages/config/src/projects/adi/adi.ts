@@ -61,8 +61,8 @@ const executionDelayS = discovery.getContractValue<number>(
   'executionDelayADI',
 )
 
-// the verifier the ADI diamond currently uses (the v31 verifier is registered
-// in the CTM but only written into the diamond when it applies the upgrade)
+// the verifier the ADI diamond currently uses (the CTM registers a verifier per
+// protocol version, the diamond only switches to it when it applies the upgrade)
 const currentDualVerifier = discovery.getContractValue<ChainSpecificAddress>(
   'Diamond',
   'getVerifier',
@@ -73,7 +73,7 @@ export const adi: ScalingProject = {
   id: ProjectId('adi'),
   addedAt: UnixTime(1766016000), // 2025-12-18T00:00:00Z
   capability: 'universal',
-  badges: [BADGES.Stack.ZKStack, BADGES.VM.EVM, BADGES.DA.EthereumCalldata],
+  badges: [BADGES.Stack.ZKStack, BADGES.VM.EVM, BADGES.DA.EthereumBlobs],
   display: {
     name: 'ADI Chain',
     purposes: ['Universal'],

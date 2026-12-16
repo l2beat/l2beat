@@ -1,3 +1,4 @@
+import { LIQUID_STAKING_RISKS } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
   getCoreRowModel,
@@ -17,7 +18,6 @@ import { ChevronIcon } from '~/icons/Chevron'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import { cn } from '~/utils/cn'
 import { LIQUID_STAKING_METRICS } from '../liquidStakingMetrics'
-import { LIQUID_STAKING_RISKS } from '../liquidStakingRisks'
 import {
   getLiquidStakingStatColumns,
   TVL_COLUMN_ID,

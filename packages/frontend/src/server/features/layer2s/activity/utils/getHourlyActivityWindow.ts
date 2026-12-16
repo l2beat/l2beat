@@ -22,7 +22,7 @@ export interface HourlyActivityWindow {
 
 /**
  * Hours, unlike days, need not stop at midnight: they end at the last hour
- * every project in the chart has finished. The 1D and 7D options then show
+ * every project in the chart has finished. The 24H and 7D options then show
  * the last 24 and 168 of them
  */
 export function getHourlyActivityWindow(
@@ -73,7 +73,7 @@ function getFullySyncedUntil(record: SyncMetadataRecord): UnixTime | undefined {
 }
 
 /**
- * The 1D and 7D options end on a recent hour and start whole days before its
+ * The 24H and 7D options end on a recent hour and start whole days before its
  * day. Other ranges, like those from the calendar, keep their start
  */
 function getRollingDays(from: UnixTime, to: UnixTime): number | undefined {

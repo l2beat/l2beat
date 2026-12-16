@@ -16,7 +16,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445519,
       "sinceBlock": 23741349,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9": "MiddleTournament"
       }
@@ -34,7 +40,11 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762263971,
       "sinceBlock": 23726342,
-      "values": { "$immutable": true, "getDeploymentBlockNumber": 23726342 },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "getDeploymentBlockNumber": 23726342
+      },
       "implementationNames": {
         "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac": "InputBox"
       },
@@ -53,7 +63,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445555,
       "sinceBlock": 23741352,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x31a7AE6095516f78a30a8991aee2881D429AfECF",
+          "eth:0x6288F737D7B18594b3092aEF13aB47071281A8b0"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6": "CartesiStateTransition"
       }
@@ -71,7 +87,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762446467,
       "sinceBlock": 23741427,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53": "TopTournament"
       },
@@ -90,6 +112,9 @@
       "sinceTimestamp": 1762445567,
       "sinceBlock": 23741353,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9"
@@ -120,6 +145,7 @@
       "sinceTimestamp": 1634112168,
       "sinceBlock": 13408863,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
         "$members": [
@@ -129,6 +155,8 @@
           "eth:0xA7Dd0A6AF60ae9Accc7533d016dc7B68Db3324b1",
           "eth:0xC826D6061b5C62237932c834B60a5eFf04D80F30"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x5da08fdea0dbcc8c2e5ff2167841877be4e4105aceec36114c391bed58448056",
         "GnosisSafe_modules": [],
@@ -154,6 +182,9 @@
       "sinceTimestamp": 1762445543,
       "sinceBlock": 23741351,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962"
@@ -178,6 +209,13 @@
       "sinceTimestamp": 1762446503,
       "sinceBlock": 23741430,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6",
+          "eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79",
+          "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6",
+          "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113",
+          "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_topFactory": "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF",
@@ -206,6 +244,10 @@
       "sinceTimestamp": 1762562699,
       "sinceBlock": 23751050,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
         "$implementation": "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53",
         "arbitrationResult": [
           true,
@@ -264,6 +306,9 @@
       "sinceTimestamp": 1762264055,
       "sinceBlock": 23726349,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac"
+        ],
         "$immutable": true,
         "getInputBox": "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac"
       },
@@ -290,7 +335,9 @@
       "sinceTimestamp": 1762446491,
       "sinceBlock": 23741429,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "minChallengePeriodBlocks": 50700,
         "topTournamentParameters": {
           "levels": 3,
@@ -327,7 +374,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445471,
       "sinceBlock": 23741346,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962": "BottomTournament"
       }
@@ -347,6 +400,12 @@
       "sinceTimestamp": 1762562699,
       "sinceBlock": 23751050,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac",
+          "eth:0x486569676874206f7574206F6620626f756E6473",
+          "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b",
+          "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998"
+        ],
         "$immutable": true,
         "canSettle": {
           "isFinished": false,
@@ -388,6 +447,7 @@
       "sinceTimestamp": 1762562699,
       "sinceBlock": 23751050,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getDataAvailability": "0xb12c9ede0000000000000000000000001b51e2992a2755ba4d6f7094032df91991a0cfac",
         "getDeploymentBlockNumber": 23751050,
@@ -415,6 +475,9 @@
       "sinceTimestamp": 1762446479,
       "sinceBlock": 23741428,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"

@@ -121,6 +121,67 @@ describe(EthRpcClient.name, () => {
     ])
   })
 
+  it('traces a block with the call tracer, one trace per transaction with its hash', async () => {
+    const http = new MockHttp()
+    const client = new EthRpcClient(http, 'https://rpc.url', () => 1)
+    const root = {
+      type: 'CALL',
+      from: '0x1111111111111111111111111111111111111111',
+      to: '0x2222222222222222222222222222222222222222',
+      input: '0x',
+      gas: '0x5208',
+      calls: [
+        {
+          type: 'STATICCALL',
+          from: '0x2222222222222222222222222222222222222222',
+          to: '0x0000000000000000000000000000000000000001',
+          input: '0x12',
+          error: 'out of gas',
+        },
+      ],
+    }
+    http.queueResponse(
+      200,
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        result: [{ txHash: HASH_A, result: root }],
+      }),
+    )
+
+    expect(await client.traceBlockByNumber(0x10n)).toEqual([
+      { txHash: HASH_A, result: root },
+    ])
+    expect(JSON.parse(http.lastFetch?.init.body as string)).toEqual({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'debug_traceBlockByNumber',
+      params: ['0x10', { tracer: 'callTracer' }],
+    })
+  })
+
+  it('refuses a trace with a malformed frame at any depth', async () => {
+    const http = new MockHttp()
+    const client = new EthRpcClient(http, 'https://rpc.url', () => 1)
+    const frame = (calls?: unknown[]) => ({
+      type: 'CALL',
+      from: '0x1111111111111111111111111111111111111111',
+      to: '0x2222222222222222222222222222222222222222',
+      input: '0x',
+      calls,
+    })
+    http.queueResponse(
+      200,
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        result: [{ result: frame([frame([{ ...frame(), input: null }])]) }],
+      }),
+    )
+
+    await expect(client.traceBlockByNumber(0x10n)).toBeRejected()
+  })
+
   it('refuses a batch with an error for any of its calls', async () => {
     const http = new MockHttp()
     let id = 0
@@ -328,7 +389,7 @@ describe(EthRpcClient.name, () => {
     })
   })
 
-  // A failed request is not a revert, whatever its body says, as in RpcClient
+  // A failed request is not a revert, whatever its body says, as in the old client
   it('eth_call refused with a revert in the body', async () => {
     const http = new MockHttp()
     const client = new EthRpcClient(http, 'https://rpc.url', () => 1337)
@@ -643,7 +704,7 @@ for (const url of URLS) {
 describe(`${EthRpcClient.name} with a retry handler`, () => {
   // Why: the retry is logged with the error's message, and a provider can
   // echo a key into its JSON-RPC error
-  it('retries a refusal under its status only, as RpcClient did', async () => {
+  it('retries a refusal under its status only, as the old client did', async () => {
     const http = new MockHttp()
     http.queueResponse(
       401,
@@ -716,7 +777,7 @@ describe(`${EthRpcClient.name} with a retry handler`, () => {
 })
 
 describe(`${EthRpcClient.name} retries`, () => {
-  // Why: the answer is matched to the calls as first sent, as in RpcClient
+  // Why: the answer is matched to the calls as first sent, as in the old client
   it('sends the same calls on a retry, though the caller changed them', async () => {
     const http = new MockHttp()
     http.queueResponse(503, 'Service Unavailable')
@@ -847,7 +908,7 @@ describe(`${EthRpcClient.name} rate limit`, () => {
     }
   })
 
-  // Why: a log-limit answer at 200 is served, and RpcClient's limiter took
+  // Why: a log-limit answer at 200 is served, and the old client's limiter took
   // it as an answer, which lets a later refusal step the rate down again
   it('takes a log-limit answer as an answer, so a later refusal counts', async () => {
     const clock = FakeTimers.install({ now: 10_000 })
@@ -881,7 +942,7 @@ describe(`${EthRpcClient.name} rate limit`, () => {
   })
 
   // Why: a refusal can carry a JSON-RPC error too, and must keep the headers
-  // and not count as an answer, as with RpcClient
+  // and not count as an answer, as with the old client
   for (const [name, body] of Object.entries({
     'an error': {
       jsonrpc: '2.0',

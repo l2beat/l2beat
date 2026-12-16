@@ -2674,6 +2674,12 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     verificationSteps:
       'The sources for this program are located in a private repository, shared with ETHBEAT to independently regenerate the wasm module root. This value is not reproducible by members of public, but we attest that it can be obtained from sources.',
   },
+  '0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473': {
+    ...WASM_MODULE_ROOT('Apechain'),
+    verificationStatus: 'unsuccessful',
+    verificationSteps:
+      'The sources for this program are located in a private repository. This value is not reproducible by members of the public.',
+  },
   '0x2c9a9d645ae56304c483709fc710a58a0935ed43893179fe4b275e1400503ea7': {
     ...WASM_MODULE_ROOT('Syndicate'),
     verificationStatus: 'notVerified',
@@ -2762,6 +2768,19 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     verificationStatus: 'successful',
     verificationSteps: readMarkdown(
       'common/programHashes/0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9.md',
+    ),
+  },
+  // SUPER_CANNON_KONA (game type 9) prestate set by OPCM 10.0.0.
+  // Reproduced via kona Docker build, tag kona-client/v1.10.0 (commit 66dffd81).
+  '0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d': {
+    title: 'OP Kona interop absolute prestate v1.10.0 (cannon64-kona-interop)',
+    description:
+      'A commitment to the initial state of the OP stack fault proof program of Kona client, in the interop variant run by the super fault dispute game (respected game type 9).',
+    programUrl:
+      'https://github.com/ethereum-optimism/optimism/tree/kona-client/v1.10.0/rust/kona',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d.md',
     ),
   },
   '0x0337ecb3604c0b40c352e0c7711beb17a212d583f4fe956fd8d66e29ad5f9025': {
@@ -2855,6 +2874,10 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   },
   '0x583e7aa038d9dbd6ac02ff85270ad47c76b68899886f63563c59e7e1589d2145': {
     title: 'Apechain TEE Enclave hash',
+    verificationStatus: 'notVerified',
+  },
+  '0xf66d76d35b69f53cd033749daa7a538745adec7f3d6a8e3fafa9ccd4f0561a1f': {
+    title: 'Apechain CAS TEE Enclave hash',
     verificationStatus: 'notVerified',
   },
   '0x5731b637d9e3b693fc0d74e570bac76ca6c0defe3e4c119b1cea981a9bd307d6': {

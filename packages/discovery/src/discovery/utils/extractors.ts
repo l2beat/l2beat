@@ -13,6 +13,12 @@ export function get$Beacons(
   return toAddressArray(values?.$beacon)
 }
 
+export function get$Factories(
+  values: Record<string, ContractValue | undefined> | undefined,
+): ChainSpecificAddress[] {
+  return toAddressArray(values?.$factory)
+}
+
 export function get$PastUpgrades(
   values: Record<string, ContractValue | undefined> | undefined,
 ): [string, Hash256, ChainSpecificAddress[]][] {

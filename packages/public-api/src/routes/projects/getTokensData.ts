@@ -13,9 +13,14 @@ export async function getTokensData(
   db: Database,
   project: TokensProject,
 ): Promise<Token[]> {
-  const tokenValues = await db.tvsTokenValue.getByProjectAtOrBefore(
-    project.id,
-    await getLatestTvsTimestamp(db),
+  assert(project.tvsConfig)
+  const timestamp = await getLatestTvsTimestamp(db)
+  const tokenValues = await db.tvsTokenValue.getAtOrBefore(
+    project.tvsConfig.map(({ id }) => ({
+      projectId: project.id,
+      tokenId: id,
+      timestamp,
+    })),
   )
   return toTokens(project, tokenValues)
 }

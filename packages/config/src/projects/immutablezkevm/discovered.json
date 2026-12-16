@@ -44,7 +44,7 @@
       "deployerAddress": "eth:0xA57ADCE1d2fE72949E4308867D894CD7E7DE0ef2",
       "sinceTimestamp": 1640210870,
       "sinceBlock": 13857570,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": "AxelarGatewayProxyMultisig"
       }
@@ -63,6 +63,11 @@
       "sinceBlock": 18817837,
       "values": {
         "$admin": "eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"
+        ],
         "$implementation": "eth:0xE2E91C1Ae2873720C3b975a8034e887A35323345",
         "$pastUpgrades": [
           [
@@ -123,7 +128,11 @@
       "sinceTimestamp": 1702962467,
       "sinceBlock": 18817824,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x616374696F6e2875696e74323536206e6F6e6365"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "bridge": "eth:0x9EA46f553de064ac0A2418ED5f50e85E087D8Fd7",
         "decimals": 18,
         "name": "TEMPLATE",
@@ -165,6 +174,12 @@
       "sinceBlock": 18817832,
       "values": {
         "$admin": "eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959",
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"
+        ],
         "$implementation": "eth:0x177EaFe0f1F3359375B1728dae0530a75C83E154",
         "$pastUpgrades": [
           [
@@ -229,6 +244,7 @@
       "sinceTimestamp": 1702945151,
       "sinceBlock": 18816399,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -239,6 +255,8 @@
           "eth:0x296A19A4e87F5824DBE8DEd53415A4704538bB30",
           "eth:0x94e97260182B9537822687Dd3c301225c6f87a5e"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x6d4cd80fab6b5f67389fb83fe46f5b27c2fbd48c5c3b58b6979e365d12da62f8",
         "getChainId": 1,
@@ -275,6 +293,7 @@
       "sinceTimestamp": 1702962527,
       "sinceBlock": 18817829,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xD2C37fC6fD89563187f3679304975655e448D192"
       },

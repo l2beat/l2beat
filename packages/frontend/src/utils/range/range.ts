@@ -1,5 +1,6 @@
 import {
   assertUnreachable,
+  getSyncedRange,
   UnixTime,
   type UnixTimePeriod,
 } from '@l2beat/shared-pure'
@@ -10,7 +11,9 @@ export type ChartResolution = Exclude<UnixTimePeriod, 'minute'>
 export type ChartRange = v.infer<typeof ChartRange>
 export const ChartRange = v.tuple([v.union([v.number(), v.null()]), v.number()])
 
+/** `24h` is the last 24 hours exactly. The others start at midnight, so `1d` is longer. */
 export type ChartRangePredefinedOption =
+  | '24h'
   | '1d'
   | '3d'
   | '7d'
@@ -29,17 +32,12 @@ export function rangeToResolution(range: ChartRange): ChartResolution {
   return 'day'
 }
 
-// Default offset is 75 minutes, cuz this is more or less how much time we need to wait for the data to be fully synced.
-const BACKEND_OFFSET = -1 * (UnixTime.HOUR + 15 * UnixTime.MINUTE)
+/** Up to the latest hour the backend has synced. */
 export function optionToRange(option: ChartRangePredefinedOption): ChartRange {
   const days = optionToDays(option)
-
-  const end = UnixTime.toStartOf(UnixTime.now() + BACKEND_OFFSET, 'hour')
-
-  return [
-    days === null ? null : UnixTime.toStartOf(end, 'day') - days * UnixTime.DAY,
-    end,
-  ]
+  const [from, end] = getSyncedRange(days ?? 0)
+  if (option === '24h') return [end - UnixTime.DAY, end]
+  return [days === null ? null : from, end]
 }
 
 /**
@@ -59,6 +57,7 @@ export function optionToDays(
   option: ChartRangePredefinedOption,
 ): number | null {
   switch (option) {
+    case '24h':
     case '1d':
       return 1
     case '3d':

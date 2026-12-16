@@ -1,0 +1,16 @@
+import { type RequestContext, runWithRequestContext } from '@l2beat/database'
+import type { NextFunction, Request, Response } from 'express'
+import { getRequestId } from './RequestIdMiddleware'
+
+export function RequestContextMiddleware() {
+  return (req: Request, _res: Response, next: NextFunction) => {
+    const isHealthCheck =
+      req.headers['user-agent']?.includes('Cloudflare-Healthchecks') ?? false
+    const context: RequestContext = {
+      userWaiting: !isHealthCheck,
+      requestId: getRequestId(req),
+      requestPath: req.path,
+    }
+    runWithRequestContext(context, next)
+  }
+}

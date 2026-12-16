@@ -1,4 +1,33 @@
-Generated with discovered.json: 0x3af4a4f788c24a170ca4f6cf9a6868a43e8e00f9
+Generated with discovered.json: 0x33fc1a541182c0355071d51ab5879119a8791914
+
+# Diff at Mon, 14 Dec 2026 17:52:57 GMT:
+
+- id: 1049bed7
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1762959021
+- current timestamp: 1762959021
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762959021 (main branch discovery), not current.
+
+```diff
+    contract AggchainECDSAMultisig (eth:0xaD83Cd3e5A725546daDC5A25088c5c098d320Ca8) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the Haust Network Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"]
+    }
+```
+
+Generated with discovered.json: 0xec1854d8fc8c4b312a126ee210d326640388bad2
 
 # Diff at Thu, 01 Oct 2026 12:51:23 GMT:
 

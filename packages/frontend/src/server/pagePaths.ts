@@ -46,6 +46,7 @@ export const STATIC_PAGE_PATHS = [
   '/interop/intent-bridges',
   '/privacy/summary',
   '/privacy/archived',
+  '/privacy/bn254-flows',
   '/projects/ethereum',
   '/zk-catalog',
   '/governance',
@@ -81,6 +82,9 @@ export async function getPages(): Promise<Page[]> {
   }
   if (env.CLIENT_SIDE_OSSIFICATION_ENABLED) {
     paths.push('/ossification')
+  }
+  if (env.CLIENT_SIDE_POST_QUANTUM_ENABLED) {
+    paths.push('/pqai')
   }
   paths.push('/mandate')
   if (env.CLIENT_SIDE_GARDEN_ENABLED) {

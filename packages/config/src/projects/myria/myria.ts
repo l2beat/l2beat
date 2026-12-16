@@ -78,7 +78,6 @@ export const myria: ScalingProject = {
     stacks: ['StarkEx'],
     links: {
       websites: ['https://myria.com/'],
-      bridges: ['https://hub.immutable.com/'],
       documentation: ['https://docs.starkware.co/starkex/index.html'],
       repositories: ['https://github.com/starkware-libs/starkex-contracts'],
       socialMedia: [

@@ -14,7 +14,7 @@ The app creates the user's keys in their browser, from a passkey, a wallet signa
 
 ### App
 
-The app reads balances through Cloaked's servers, and a linked ENS name through Alchemy under Cloaked's key. Reown, WalletConnect's maker, gets the IP and Cloaked's project id whenever a sign-in or approval opens. The payment page a shared link opens loads its font from Google, which learns the payee's Cloaked name and the payer's IP. The email login runs on Web3Auth's page, which loads hCaptcha, Google Analytics and Segment. The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) recreates the user's address keys offline.
+The app reads balances through Cloaked's servers. Alchemy, under Cloaked's key, gets the app's reads of a linked ENS name, the tokens and contracts it reviews, and addresses it recovers from Privacy Pools. Reown, WalletConnect's maker, gets the IP and Cloaked's project id whenever a sign-in or approval opens. The payment page a shared link opens loads its font from Google, which learns the payee's Cloaked name and the payer's IP. The email login runs on Web3Auth's page, which loads hCaptcha, Google Analytics and Segment. The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) recreates the user's address keys offline.
 
 ### Incognito
 

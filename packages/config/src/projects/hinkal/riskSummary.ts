@@ -38,7 +38,7 @@ export function hinkalRiskSummary({
         see: ['networkObserver'],
       },
       {
-        text: "elliptic-curve cryptography is broken, which decrypts every note through the enclave's public key.",
+        text: "elliptic-curve cryptography is broken, which decrypts every note through the enclave's public key and ties all transactions of each account together.",
         see: ['futureAdversary'],
       },
     ],

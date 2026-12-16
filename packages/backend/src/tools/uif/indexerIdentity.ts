@@ -15,6 +15,7 @@ export const INDEXER_NAMES = {
   GAS_FEES_TIPS: 'gas_fees_tip_indexer',
   GAS_FEES_MEMPOOL: 'gas_fees_mempool_indexer',
   GAS_FEES_TIP_PAYERS: 'gas_fees_tip_payers_indexer',
+  CURVE_VERIFYING_TXS: 'curve_verifying_txs_indexer',
   INTEROP_RELAY: 'relay_indexer',
   INTEROP_RECENT_PRICES: 'interop_recent_prices_indexer',
   // TVS
@@ -27,6 +28,7 @@ export const INDEXER_NAMES = {
   PRIVACY_BLOCK_TIMESTAMP: 'privacy_block_timestamp_indexer',
   PRIVACY_FLOW: 'privacy_flow_indexer',
   PRIVACY_ANONYMITY_SET: 'privacy_anonymity_set_indexer',
+  PRIVACY_APPROVED_LIST: 'privacy_approved_list_indexer',
   PRIVACY_STARKNET_FLOW: 'privacy_starknet_flow_indexer',
   PRIVACY_STARKNET_ANONYMITY_SET: 'privacy_starknet_anonymity_set_indexer',
   PRIVACY_PRICE: 'privacy_price_indexer',

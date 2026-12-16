@@ -367,8 +367,8 @@ export const morph: ScalingProject = {
       risks: [],
       references: [
         {
-          title: 'EnforcedTxGateway proxy - PAUSED - Etherscan source code',
-          url: 'https://etherscan.io/address//0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7#readProxyContract#F7',
+          title: 'EnforcedTxGateway proxy - Etherscan source code',
+          url: 'https://etherscan.io/address/0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7#readProxyContract#F7',
         },
         {
           title: 'EnforcedTxGateway.sol implementation - Etherscan source code',

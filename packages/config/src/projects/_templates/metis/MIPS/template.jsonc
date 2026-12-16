@@ -1,1 +1,7 @@
-{ "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json" }
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "oracle": "fixed"
+  }
+}

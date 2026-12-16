@@ -17,6 +17,19 @@
   "overrides": {
     "eth:0x5F683665ca87dbC3D1358913da80e3C71c328Fb0": {
       "ignoreMethods": ["exits"]
+    },
+    "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB": {
+      "fields": {
+        "governance": {
+          "permissions": [
+            {
+              "type": "interact",
+              "mutates": ["getSlashingManagerAddress"],
+              "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager)."
+            }
+          ]
+        }
+      }
     }
   }
 }

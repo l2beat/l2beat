@@ -320,6 +320,7 @@ function opStackCommon(
     | 'purposes'
     | 'stacks'
     | 'warning'
+    | 'tvsWarning'
   >
 } {
   const optimismPortalTokens = [
@@ -405,6 +406,13 @@ function opStackCommon(
     capability: templateVars.capability ?? 'universal',
     reviewStatus: templateVars.reviewStatus,
     display: {
+      tvsWarning: sharesEthLockbox(templateVars)
+        ? {
+            value:
+              'ETH is pooled in an ETHLockbox shared with other chains. The TVS counts the share that came in through this chain.',
+            sentiment: 'warning',
+          }
+        : undefined,
       purposes: templateVars.overridingPurposes ?? [
         'Universal',
         ...(templateVars.additionalPurposes ?? []),
@@ -523,7 +531,10 @@ function opStackCommon(
     customDa: templateVars.customDa,
     reasonsForBeingOther: templateVars.reasonsForBeingOther,
     stateDerivation: templateVars.stateDerivation,
-    stateValidation: getStateValidation(templateVars, explorerUrl),
+    stateValidation: withSharedLockboxRisk(
+      getStateValidation(templateVars, explorerUrl),
+      templateVars,
+    ),
     riskView: getRiskView(templateVars, daProvider),
     stage: templateVars.stage ?? computedStage(templateVars),
     dataAvailability: extractDA(daProvider),
@@ -2700,6 +2711,44 @@ function hasSuperchainConfig(templateVars: OpStackConfigCommon): boolean {
 
 function migratedToLockbox(templateVars: OpStackConfigCommon): boolean {
   return templateVars.discovery.hasContract('ETHLockbox')
+}
+
+// Every portal authorized on an ETHLockbox can unlock all of its ETH, so
+// chains whose portals share one lockbox pool the ETH of their bridges.
+function sharesEthLockbox(templateVars: OpStackConfigCommon): boolean {
+  if (!migratedToLockbox(templateVars)) return false
+  const portals = templateVars.discovery.getContractValueOrUndefined<string[]>(
+    'ETHLockbox',
+    'authorizedPortals',
+  )
+  return (portals?.length ?? 0) > 1
+}
+
+function withSharedLockboxRisk(
+  stateValidation: ProjectScalingStateValidation | undefined,
+  templateVars: OpStackConfigCommon,
+): ProjectScalingStateValidation | undefined {
+  if (stateValidation === undefined || !sharesEthLockbox(templateVars)) {
+    return stateValidation
+  }
+  const [first, ...rest] = stateValidation.categories
+  if (first === undefined) return stateValidation
+  return {
+    ...stateValidation,
+    categories: [
+      {
+        ...first,
+        risks: [
+          ...(first.risks ?? []),
+          {
+            category: 'Funds can be stolen if',
+            text: 'an invalid state root of another chain sharing the ETHLockbox is finalized. Every chain authorized on the lockbox can withdraw the pooled ETH.',
+          },
+        ],
+      },
+      ...rest,
+    ],
+  }
 }
 
 // U16 (Optimism upgrade, July 2025) moved blacklistDisputeGame() from

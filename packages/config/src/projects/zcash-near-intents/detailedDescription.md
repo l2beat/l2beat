@@ -12,7 +12,7 @@ Users trust the NEAR Intents operator, which holds the Ethereum funds in a custo
 
 ### App
 
-The ratings cover Vizor's Linux desktop release 0.0.66 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
+The ratings cover Vizor's Linux desktop release 0.0.67 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
 
 ### Network
 

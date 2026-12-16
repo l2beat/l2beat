@@ -69,7 +69,7 @@ describe(aggregateActivityRecords.name, () => {
     })
   })
 
-  // A quiet chain can have no hour at the start of a 1D or 7D window
+  // A quiet chain can have no hour at the start of a 24H or 7D window
   it('starts at the given timestamp even without a record there', () => {
     const records: ActivityRecord[] = [
       record(NOW, ProjectId.ETHEREUM, 1000, null),

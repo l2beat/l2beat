@@ -1,3 +1,641 @@
+Generated with discovered.json: 0xb2bdb34911f336851ad962f746cd186957a715d7
+
+# Diff at Tue, 15 Dec 2026 09:58:44 GMT:
+
+- id: c4db3f34
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796919120
+- current timestamp: 1796919120
+
+## Description
+
+Regenerate permissions after modeling ChainTypeManager executeUpgrade authority on ZK Stack Diamond contracts.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919120 (main branch discovery), not current.
+
+```diff
+    contract Diamond (eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.chainTypeManagerOwner:
++        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+    }
+```
+
+```diff
+    contract Governance (eth:0x8253F33026c49A430963FE3991441c02175bda95) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
+      directlyReceivedPermissions.10:
++        {"permission":"upgrade","from":"eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner"}
+    }
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.11:
++        {"permission":"upgrade","from":"eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B","description":"upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.","role":".chainTypeManagerOwner","via":[{"address":"eth:0x8253F33026c49A430963FE3991441c02175bda95","delay":259200}]}
+    }
+```
+
+Generated with discovered.json: 0xe3591f21235427e2b2e2c247ee580c777c42ab0b
+
+# Diff at Mon, 14 Dec 2026 17:54:03 GMT:
+
+- id: 8ee1b152
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919120
+- current timestamp: 1796919120
+
+## Description
+
+Started tracking the HypernativeGuard set as transaction guard on the Safe (the guard was deployed earlier and nothing changed on chain), along with backfilled Ethereum bytecode scan, EIP-1967 admin provenance, and Safe guard fields.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919120 (main branch discovery), not current.
+
+```diff
+    contract L1GenesisUpgrade (eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22) [shared-zk-stack/L1GenesisUpgrade] {
+    +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZKsyncOSDualVerifier (eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961) [shared-zk-stack/ZKsyncOSDualVerifier] {
+    +++ description: A router contract for verifiers of ZKsync OS chains. Routes verification requests to the PLONK verifier of the version selected in the proof, currently eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D (version 0). The owner can add and remove verifier versions without a chain upgrade.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Diamond (eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x1111111111111111111111111111111111111111","eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA","eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1","eth:0xFc8f137EcD3883F49Ae223aD35BF87e238a24ec3"]
+    }
+```
+
+```diff
+    contract ZKsyncOSChainTypeManager (eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,31,2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40","eth:0x31926DDa7084130eB9A3f06a8AdC74516F954e49","eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract L1NativeTokenVault (eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065) [shared-zk-stack/L1NativeTokenVault_v31] {
+    +++ description: Canonical central asset escrow for all ZK stack chains. Since v31 the per-chain balance accounting that caps what each chain can withdraw is enforced by the L1AssetTracker, which the vault calls on every deposit, withdrawal and failed deposit claim.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"]
+    }
+```
+
+```diff
+    contract ChainAdminOwnable (eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PermissionlessValidator (eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40) [shared-zk-stack/PermissionlessValidator] {
+    +++ description: The only address allowed to commit, prove and execute batches of a chain while its Priority Mode (escape hatch) is active. Anyone can call it to settle batches of such a chain in one transaction, bypassing the ValidatorTimelock delay. In Priority Mode each batch can contain only priority (L1 queue) transactions. Anyone can activate Priority Mode once the first unprocessed priority transaction is older than 4 days. This requires a permanent rollup whose admin has permanently allowed Priority Mode.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainAdminOwnable (eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0xB272B188855128c10a933Edb62CC64c22B1f3754 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1AssetTracker (eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c) [shared-zk-stack/L1AssetTracker] {
+    +++ description: Keeps the per-chain token balances of the L1NativeTokenVault escrow: every deposit increases and every withdrawal or failed deposit claim decreases the balance of the chain (or of its whitelisted settlement layer), and a withdrawal that exceeds it reverts. Also migrates balances between a chain and its settlement layer on chain migrations. Legacy balances are moved here from the vault token by token through the permissionless registerLegacyToken().
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065","eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea","eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37","eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainRegistrationSender (eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d) [shared-zk-stack/ChainRegistrationSender] {
+    +++ description: Service contract that registers one ZK stack chain on another for interop by sending an L1->L2 service transaction through the Bridgehub. Only chains settling on the same settlement layer can be registered with each other.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract RollupDAManager (eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA) [adi/RollupDAManager] {
+    +++ description: Simple registry for allowed DA validators for different data availability modes. Scheme 3 is used by default RollupL1DAValidator, the commitment includes EIP-4844 blobs data. Scheme 4 is used only for ZKsyncOS, it is keccak of blob versioned hashes filled with pubdata.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37","eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk (eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract L1MessageRoot (eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37) [shared-zk-stack/MessageRoot_v31] {
+    +++ description: Stores the batch roots of all ZK stack chains and verifies the L2->L1 message, log and L1->L2 transaction status proofs used for withdrawals and failed deposit claims. Batch roots are appended by each chain while it settles on Ethereum; proofs of chains settling on a whitelisted settlement layer are verified recursively through that layer's roots. Batches produced before a chain's v31 upgrade are still verified against the chain's own diamond.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb","eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1"]
+    }
+```
+
+```diff
+    contract BridgeHub (eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb) [shared-zk-stack/BridgeHub_v31] {
+    +++ description: [FORK] This contract is not the standard hub contract from the Elastic network but a local fork for ADI chain. The main registry (hub) for chain contracts (supports more than ADI chain) and central entrypoint for bridge transactions. Stores important mappings like from chainId to diamond address, from chainId to parent CTM, from chainId to base token etc. A clone of Bridgehub is also deployed on each L2 chain, but this clone is only used on settlement layers.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Governance (eth:0x8253F33026c49A430963FE3991441c02175bda95) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1ChainAssetHandler (eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1) [shared-zk-stack/ChainAssetHandler_v31] {
+    +++ description: Specialized asset handler for chains as assets, i.e. chain migrations between Ethereum and whitelisted settlement layers. It records the migration number and the batch intervals of each chain per settlement layer, which the MessageRoot uses to validate proofs, and gates migrations on the chain being upgraded to v31 with its base token registered in the L1AssetTracker.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x95f0c748f60624ddAd536d979993fA23FD86021a) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D"
+    }
+```
+
+```diff
+    contract CTMDeploymentTracker (eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f) [shared-zk-stack/CTMDeploymentTracker] {
+    +++ description: Asset deployment tracker where the 'asset' is a ChainTypeManager. The registering of asset IDs for ChainTypeManagers is necessary to be able to migrate them to a given settlement layer, for example the Gateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb","eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"]
+    }
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0xc880bf4D956e2c567744D9Dc874007190647099D) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MultisigCommitter (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"]
+    }
+```
+
+```diff
+    contract L1AssetRouter (eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A) [shared-zk-stack/L1AssetRouter] {
+    +++ description: Canonical central asset router for all ZK stack chains. Routes deposits and withdrawals to the respective asset handlers (like the L1NativeTokenVault); does not escrow funds itself.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea","eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1ERC20Bridge (eth:0xfA8B5EA9b8d36a72Eb0ba66Cc7aBc83d9deeC3B8) [N/A] {
+    +++ description: Legacy bridge for depositing ERC20 tokens to ADI Chain.
+      values.$bytecodeAddresses:
++        ["eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065","eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea","eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"]
+    }
+```
+
+```diff
+    contract BlobsL1DAValidatorZKsyncOS (eth:0xFB630a206E6D7485cB9DFa929859E1a977F0a211) [shared-zk-stack/BlobsL1DAValidatorZKsyncOS] {
+    +++ description: DA verifier specifically for zksync OS chains. It keeps track of blob versioned hashes and checks if blob with particular hash was published.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
++   Status: CREATED
+    contract HypernativeGuard (eth:0x7aB639ACD3270E11C919901beE259F9F3449550D) [N/A]
+    +++ description: None
+```
+
+Generated with discovered.json: 0x973ad7900bfe96029f3b3de0eebe97241970acb7
+
+# Diff at Thu, 10 Dec 2026 16:13:04 GMT:
+
+- id: c106a927
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796379533
+- current timestamp: 1796919120
+
+## Description
+
+Two of the three signers of ADI Multisig 1 (chain admin) and ADI Multisig 2 (shared infrastructure admin) were replaced.
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    EOA (eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE)
+    +++ description: None
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE"
++        "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f"
+      values.$members.2:
+-        "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
++        "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE"
++        "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f"
+      values.$members.2:
+-        "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
++        "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
+    }
+```
+
+Generated with discovered.json: 0x88469395157127c786ade0876d890b377266d041
+
+# Diff at Mon, 07 Dec 2026 10:10:08 GMT:
+
+- id: 7c6f5cf5
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796379533
+- current timestamp: 1796379533
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796379533 (main branch discovery), not current.
+
+```diff
+    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk (eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x95f0c748f60624ddAd536d979993fA23FD86021a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0xc880bf4D956e2c567744D9Dc874007190647099D) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract MultisigCommitter (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xb4009207645cccf1b1a96dccacdcb2a1ebf65d4b
+
+# Diff at Fri, 04 Dec 2026 10:20:03 GMT:
+
+- id: 6984caf1
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1796293613
+- current timestamp: 1796379533
+
+## Description
+
+The ADI Diamond applies the v31 upgrade registered in the CTM yesterday, 0.30.2 -> 0.31.2: https://etherscan.io/tx/0x5a4e3bde314cfb5329071af76000f783c048e78e69257fa12261936f53c4e096. The facets (now Admin, Getters, Mailbox, Executor, Migrator, Committer) have the same source as the v31 facets of Cronos zkEVM, completing the upgrade to 0.31.2 that started yesterday.
+
+Config: the v31.2 verifier is added to the Airbender ZK catalog, the v30.2 one is commented out.
+
+## Watched changes
+
+```diff
+    contract Diamond (eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      sourceHashes.1:
+-        "0x4ba900072b9330101be1be9dccd1924ed6040701dc3f1752011688e35a0217b6"
++        "0xc45d6e459ec289cf5e28239e8811fdb636e9948b65d9cc8e6df90783ddb8ba95"
+      values.$implementation.0:
++        "eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8"
+      values.$implementation.1:
++        "eth:0x69458aB7C35Efb475c0eEb12099B64fE3ec88F55"
+      values.$implementation.0:
+-        "eth:0xf9DD56364E3878056654C756cEBA692e577f8466"
++        "eth:0xAC91beeE1B98aA379f922ceF71B36c89f2667F1f"
+      values.$implementation.1:
+-        "eth:0xB0D33d94aD4048070f510eF0086F12d20595dd07"
++        "eth:0x4a9c94197830c744F220672668568407d9179339"
+      values.$implementation.2:
+-        "eth:0xFA565846c217Bc0bA0f75027D4eECccdD68a9708"
++        "eth:0x7488D23ae57581b6e79129CD66AF19bC92635fcC"
+      values.$implementation.3:
+-        "eth:0x56767eB2E3197A1dfa030faaD4A65cF38E807c81"
++        "eth:0xc0A54d061ee511450322409687Ed3d05B0025a30"
+      values.$pastUpgrades.8:
++        ["2026-12-03T15:43:23.000Z","0x5a4e3bde314cfb5329071af76000f783c048e78e69257fa12261936f53c4e096",["eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8","eth:0x69458aB7C35Efb475c0eEb12099B64fE3ec88F55","eth:0xAC91beeE1B98aA379f922ceF71B36c89f2667F1f","eth:0x4a9c94197830c744F220672668568407d9179339","eth:0x7488D23ae57581b6e79129CD66AF19bC92635fcC","eth:0xc0A54d061ee511450322409687Ed3d05B0025a30"]]
+      values.$upgradeCount:
+-        8
++        9
+      values.facetAddresses.0:
++        "eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8"
+      values.facetAddresses.1:
++        "eth:0x69458aB7C35Efb475c0eEb12099B64fE3ec88F55"
+      values.facetAddresses.0:
+-        "eth:0xf9DD56364E3878056654C756cEBA692e577f8466"
++        "eth:0xAC91beeE1B98aA379f922ceF71B36c89f2667F1f"
+      values.facetAddresses.1:
+-        "eth:0xB0D33d94aD4048070f510eF0086F12d20595dd07"
++        "eth:0x4a9c94197830c744F220672668568407d9179339"
+      values.facetAddresses.2:
+-        "eth:0xFA565846c217Bc0bA0f75027D4eECccdD68a9708"
++        "eth:0x7488D23ae57581b6e79129CD66AF19bC92635fcC"
+      values.facetAddresses.3:
+-        "eth:0x56767eB2E3197A1dfa030faaD4A65cF38E807c81"
++        "eth:0xc0A54d061ee511450322409687Ed3d05B0025a30"
+      values.facets.eth:0xf9DD56364E3878056654C756cEBA692e577f8466:
+-        ["acceptAdmin()","unfreezeDiamond()","upgradeChainFromVersion(uint256,((address,uint8,bool,bytes4[])[],address,bytes))","setPorterAvailability(bool)","setTransactionFilterer(address)","setTokenMultiplier(uint128,uint128)","setDAValidatorPair(address,uint8)","freezeDiamond()","genesisUpgrade(address,address,bytes,bytes[])","forwardedBridgeMint(bytes,bool)","prepareChainCommitment()","setValidator(address,bool)","setPendingAdmin(address)","allowEvmEmulation()","forwardedBridgeBurn(address,address,bytes)","changeFeeParams((uint8,uint32,uint32,uint32,uint32,uint64))","makePermanentRollup()","executeUpgrade(((address,uint8,bool,bytes4[])[],address,bytes))","getRollupDAManager()","forwardedBridgeRecoverFailedTransfer(uint256,bytes32,address,bytes)","setPriorityTxMaxGasLimit(uint256)","setPubdataPricingMode(uint8)"]
+      values.facets.eth:0xB0D33d94aD4048070f510eF0086F12d20595dd07:
+-        ["proveL1ToL2TransactionStatus(bytes32,uint256,uint256,uint16,bytes32[],uint8)","bridgehubRequestL2Transaction((address,address,uint256,uint256,bytes,uint256,uint256,bytes[],address))","requestL2Transaction(address,uint256,bytes,uint256,uint256,bytes[],address)","proveL2MessageInclusionShared(uint256,uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusion(uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])","finalizeEthWithdrawal(uint256,uint256,uint16,bytes,bytes32[])","proveL2LeafInclusionShared(uint256,uint256,uint256,bytes32,bytes32[])","proveL2LeafInclusion(uint256,uint256,bytes32,bytes32[])","l2TransactionBaseCost(uint256,uint256,uint256)","requestL2TransactionToGatewayMailbox(uint256,bytes32,uint64)","requestL2ServiceTransaction(address,bytes)","bridgehubRequestL2TransactionOnGateway(bytes32,uint64)","proveL2MessageInclusion(uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusionShared(uint256,uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])"]
+      values.facets.eth:0xFA565846c217Bc0bA0f75027D4eECccdD68a9708:
+-        ["getPubdataPricingMode()","getPriorityTxMaxGasLimit()","getTotalBlocksCommitted()","getVerifierParams()","baseTokenGasPriceMultiplierDenominator()","getTransactionFilterer()","isDiamondStorageFrozen()","getProtocolVersion()","getChainId()","getBridgehub()","getTotalBlocksExecuted()","getPriorityTreeRoot()","getVerifier()","facetAddresses()","getDAValidatorPair()","getPriorityQueueSize()","getSettlementLayer()","getAdmin()","storedBlockHash(uint256)","getFirstUnprocessedPriorityTx()","facets()","getL2SystemContractsUpgradeTxHash()","isPriorityQueueActive()","getChainTypeManager()","getBaseTokenAssetId()","getBaseToken()","l2LogsRootHash(uint256)","getL2SystemContractsUpgradeBlockNumber()","getTotalPriorityTxs()","facetFunctionSelectors(address)","getTotalBlocksVerified()","storedBatchHash(uint256)","getTotalBatchesExecuted()","isEthWithdrawalFinalized(uint256,uint256)","isFacetFreezable(address)","facetAddress(bytes4)","getPendingAdmin()","getL2BootloaderBytecodeHash()","getTotalBatchesCommitted()","getL2EvmEmulatorBytecodeHash()","getL2SystemContractsUpgradeBatchNumber()","isFunctionFreezable(bytes4)","baseTokenGasPriceMultiplierNominator()","getTotalBatchesVerified()","getPriorityTreeStartIndex()","getSemverProtocolVersion()","isValidator(address)","getL2DefaultAccountBytecodeHash()"]
+      values.facets.eth:0x56767eB2E3197A1dfa030faaD4A65cF38E807c81:
+-        ["precommitSharedBridge(address,uint256,bytes)","commitBatchesSharedBridge(address,uint256,uint256,bytes)","executeBatchesSharedBridge(address,uint256,uint256,bytes)","revertBatchesSharedBridge(address,uint256)","proveBatchesSharedBridge(address,uint256,uint256,bytes)"]
+      values.facets.eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8:
++        ["setZKsyncOSPreV31TotalSupply(uint256)","acceptAdmin()","unfreezeDiamond()","ROLLUP_DA_MANAGER()","permanentlyAllowPriorityMode()","setPorterAvailability(bool)","setTransactionFilterer(address)","setTokenMultiplier(uint128,uint128)","deactivatePriorityMode()","setDAValidatorPair(address,uint8)","freezeDiamond()","genesisUpgrade(address,address,bytes,bytes[])","upgradeChainFromVersion(address,uint256,((address,uint8,bool,bytes4[])[],address,bytes))","setValidator(address,bool)","setPendingAdmin(address)","allowEvmEmulation()","activatePriorityMode()","changeFeeParams((uint8,uint32,uint32,uint32,uint32,uint64))","makePermanentRollup()","executeUpgrade(((address,uint8,bool,bytes4[])[],address,bytes))","getRollupDAManager()","setPriorityTxMaxGasLimit(uint256)","setPriorityModeTransactionFilterer(address)","setPubdataPricingMode(uint8)"]
+      values.facets.eth:0x69458aB7C35Efb475c0eEb12099B64fE3ec88F55:
++        ["getPubdataPricingMode()","getPriorityTxMaxGasLimit()","getTotalBlocksCommitted()","getVerifierParams()","baseTokenGasPriceMultiplierDenominator()","getTransactionFilterer()","isDiamondStorageFrozen()","getProtocolVersion()","getChainId()","getBridgehub()","getTotalBlocksExecuted()","getPriorityTreeRoot()","baseTokenSupportsTotalSupply()","getVerifier()","facetAddresses()","getDAValidatorPair()","getPriorityQueueSize()","getSettlementLayer()","getAdmin()","storedBlockHash(uint256)","getFirstUnprocessedPriorityTx()","facets()","getL2SystemContractsUpgradeTxHash()","isPriorityQueueActive()","getChainTypeManager()","getBaseTokenAssetId()","getBaseToken()","l2LogsRootHash(uint256)","getL2SystemContractsUpgradeBlockNumber()","getTotalPriorityTxs()","facetFunctionSelectors(address)","getTotalBlocksVerified()","storedBatchHash(uint256)","getTotalBatchesExecuted()","isEthWithdrawalFinalized(uint256,uint256)","isFacetFreezable(address)","getZKsyncOS()","facetAddress(bytes4)","getPendingAdmin()","getL2BootloaderBytecodeHash()","getTotalBatchesCommitted()","getL2EvmEmulatorBytecodeHash()","getL2SystemContractsUpgradeBatchNumber()","isFunctionFreezable(bytes4)","baseTokenGasPriceMultiplierNominator()","getTotalBatchesVerified()","getPriorityTreeStartIndex()","getSemverProtocolVersion()","isValidator(address)","getL2DefaultAccountBytecodeHash()"]
+      values.facets.eth:0xAC91beeE1B98aA379f922ceF71B36c89f2667F1f:
++        ["proveL1ToL2TransactionStatus(bytes32,uint256,uint256,uint16,bytes32[],uint8)","requestL2TransactionToGatewayMailboxWithBalanceChange(uint256,bytes32,uint64,uint256,bool)","bridgehubRequestL2Transaction((address,address,uint256,uint256,bytes,uint256,uint256,bytes[],address))","requestL2Transaction(address,uint256,bytes,uint256,uint256,bytes[],address)","proveL2MessageInclusionShared(uint256,uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusion(uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])","proveL2LeafInclusionSharedRecursive(uint256,uint256,uint256,bytes32,bytes32[],uint256)","depositsPaused()","proveL1DepositParamsInclusion((uint256,uint256,uint256,address,uint16,bytes,bytes32[]))","finalizeEthWithdrawal(uint256,uint256,uint16,bytes,bytes32[])","proveL2LeafInclusionShared(uint256,uint256,uint256,bytes32,bytes32[])","proveL2LeafInclusion(uint256,uint256,bytes32,bytes32[])","l2TransactionBaseCost(uint256,uint256,uint256)","requestL2ServiceTransaction(address,bytes)","proveL1ToL2TransactionStatusShared(uint256,bytes32,uint256,uint256,uint16,bytes32[],uint8)","bridgehubRequestL2TransactionOnGateway(bytes32,uint64)","proveL2MessageInclusion(uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusionShared(uint256,uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])"]
+      values.facets.eth:0x4a9c94197830c744F220672668568407d9179339:
++        ["executeBatchesSharedBridge(address,uint256,uint256,bytes)","revertBatchesSharedBridge(address,uint256)","proveBatchesSharedBridge(address,uint256,uint256,bytes)"]
+      values.facets.eth:0x7488D23ae57581b6e79129CD66AF19bC92635fcC:
++        ["forwardedBridgeConfirmTransferResult(uint256,uint8,bytes32,address,bytes)","pauseDepositsOnGateway(uint256)","forwardedBridgeMint(bytes,bool)","prepareChainCommitment()","pauseDepositsBeforeInitiatingMigration()","unpauseDeposits()","forwardedBridgeBurn(address,address,bytes)"]
+      values.facets.eth:0xc0A54d061ee511450322409687Ed3d05B0025a30:
++        ["precommitSharedBridge(address,uint256,bytes)","commitBatchesSharedBridge(address,uint256,uint256,bytes)"]
++++ description: Protocol version, increments with each protocol upgrade.
++++ severity: MEDIUM
+      values.getProtocolVersion:
+-        128849018882
++        133143986178
+      values.getSemverProtocolVersion.1:
+-        30
++        31
++++ severity: HIGH
+      values.getVerifier:
+-        "eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39"
++        "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961"
++++ description: Raw Priority Mode storage: last byte canBeActivated, byte before it activated, then the PermissionlessValidator address.
++++ severity: MEDIUM
+      values.priorityModeInfo:
+-        "0x0000000000000000000000000000000000000000000000000000000000000000"
++        "0x000000000000000000002022b65f7ed0c2f670a25632719f24330339ca400000"
+      values.baseTokenSupportsTotalSupply:
++        true
+      values.depositsPaused:
++        false
+      values.getZKsyncOS:
++        true
+      values.ROLLUP_DA_MANAGER:
++        "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA"
+      implementationNames.eth:0xf9DD56364E3878056654C756cEBA692e577f8466:
+-        "AdminFacet"
+      implementationNames.eth:0xB0D33d94aD4048070f510eF0086F12d20595dd07:
+-        "MailboxFacet"
+      implementationNames.eth:0xFA565846c217Bc0bA0f75027D4eECccdD68a9708:
+-        "GettersFacet"
+      implementationNames.eth:0x56767eB2E3197A1dfa030faaD4A65cF38E807c81:
+-        "ExecutorFacet"
+      implementationNames.eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8:
++        "AdminFacet"
+      implementationNames.eth:0x69458aB7C35Efb475c0eEb12099B64fE3ec88F55:
++        "GettersFacet"
+      implementationNames.eth:0xAC91beeE1B98aA379f922ceF71B36c89f2667F1f:
++        "MailboxFacet"
+      implementationNames.eth:0x4a9c94197830c744F220672668568407d9179339:
++        "ExecutorFacet"
+      implementationNames.eth:0x7488D23ae57581b6e79129CD66AF19bC92635fcC:
++        "MigratorFacet"
+      implementationNames.eth:0xc0A54d061ee511450322409687Ed3d05B0025a30:
++        "CommitterFacet"
+    }
+```
+
+```diff
+    contract ChainAdminOwnable (eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9 act through it.
++++ description: Timestamps for new protocol version upgrades can be registered here (NOT enforced)
+      values.upgradeTimestamps.4:
++        {"_protocolVersion":133143986178,"_upgradeTimestamp":1796311500}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSVerifierPlonk (eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9) [N/A]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSDualVerifier (eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39) [adi/ZKsyncOSDualVerifier_post_v30]
+    +++ description: A router contract for verifiers. Routes verification requests to THE PLONK VERIFIER ONLY depending on the supplied proof version.
+```
+
+```diff
+    contract ServerNotifier (eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.1:
++        {"chainId":36900,"protocolVersion":128849018882,"upgradeTimestamp":1796311500}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSVerifierFflonk (eth:0xF6b3708BE4192CE4526c2F87D4c3eABA79230E6A) [shared-zk-stack/L1VerifierFflonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+```
+
+## Source code changes
+
+```diff
+.../Diamond/AdminFacet.1.sol                       |  2636 ++---
+ .../adi/.flat/Diamond/CommitterFacet.6.sol         |  6055 +++++++++++
+ .../Diamond/ExecutorFacet.4.sol                    |  7260 ++++++-------
+ .../Diamond/GettersFacet.2.sol}                    |  3586 ++++---
+ .../Diamond/MailboxFacet.3.sol}                    | 10151 ++++++++-----------
+ .../projects/adi/.flat/Diamond/MigratorFacet.5.sol |  5533 ++++++++++
+ .../dev/null                                       |   336 -
+ .../ZKsyncOSDualVerifier.sol}                      |     0
+ .../ZKsyncOSVerifierFflonk.sol => /dev/null        |  1632 ---
+ .../dev/null                                       |  1720 ----
+ .../ZKsyncOSVerifierPlonk.sol}                     |     0
+ 11 files changed, 22565 insertions(+), 16344 deletions(-)
+```
+
 Generated with discovered.json: 0x70d22e41a2279b24d8c2e0944d7e330a03006fbe
 
 # Diff at Thu, 03 Dec 2026 10:59:24 GMT:

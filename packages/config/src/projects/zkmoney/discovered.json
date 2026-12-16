@@ -1,6 +1,6 @@
 {
   "name": "zkmoney",
-  "timestamp": 1796203599,
+  "timestamp": 1796890997,
   "configHash": "0xecec7778b303e21fe15a35b3893d022506f3ecec150288e8b32e2b55644c5957",
   "entries": [
     {
@@ -18,7 +18,11 @@
       "sinceTimestamp": 1787140391,
       "sinceBlock": 25788980,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"
+        ],
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "ATTESTATION_DIGEST": "0x501a3a7a4e0cf54b03f2488098bdd59bc1c2e8d741a300d6b25926d531733fef",
         "ATTESTATION_TBS_PREFIX": "0x63ce814bd924c1ef12c43686e4cbf48ed1639a78387b0570c23ca921e8ce071c",
         "CABUNDLE_KEY": "0x8a8cb7aa1da17ada103546ae6b4e13ccc2fafa17adf5f93925e0a0a4e5681a6a",
@@ -50,7 +54,13 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1789423355,
       "sinceBlock": 25978552,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x02353dB283087CD51b13eE088A615Dad03949070"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x02353dB283087CD51b13eE088A615Dad03949070": "RelationsLib"
       },
@@ -70,6 +80,10 @@
       "sinceTimestamp": 1790455091,
       "sinceBlock": 26064065,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf"
+        ],
         "$immutable": true,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "IMPLEMENTATION": "eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf"
@@ -99,8 +113,12 @@
       "sinceTimestamp": 1790298599,
       "sinceBlock": 26051094,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x05ea6d9d0a0b1b837f081862dd77aae6bc047fb822b9cf7055ef68719b04198e"
       },
       "fieldMeta": {
@@ -133,6 +151,15 @@
       "sinceTimestamp": 1790298731,
       "sinceBlock": 26051105,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0934F010d59b552949DBe44AcBE5AFf0e32C8C34",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ],
         "$immutable": true,
         "DEPOSIT_FEE": "500000000000000000",
         "INTENT": 2,
@@ -159,7 +186,17 @@
       "sinceTimestamp": 1790298503,
       "sinceBlock": 26051086,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x10EB6fecD2DCE6DA55d25C355374c970D5D11E23",
+          "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc",
+          "eth:0xd8EE899c28B7FD3Cd47f39B7de82cF57116B910B"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
         "beneficiaries": [
           "eth:0x768001056E4d89fd45Bf74Df3d91809F9BEb1ee1",
@@ -214,6 +251,9 @@
       "sinceTimestamp": 1790298455,
       "sinceBlock": 26051082,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"
+        ],
         "$immutable": true,
         "implementation": "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"
       },
@@ -236,7 +276,13 @@
       "deployerAddress": "eth:0xa3533FD3dAC685D54df722B970772b54128a717C",
       "sinceTimestamp": 1791316571,
       "sinceBlock": 26135565,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1ab8c7439B47B474d72963076aB1C8C944750241"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x1ab8c7439B47B474d72963076aB1C8C944750241": "RelationsLib"
       },
@@ -257,8 +303,12 @@
       "sinceTimestamp": 1791316655,
       "sinceBlock": 26135572,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x871Af018DeD698d9753766D41Dbc80B777944263"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0x871Af018DeD698d9753766D41Dbc80B777944263"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x2290cfb58dea33c485e0ac33581c1c8d358ac3dd9f434470b6cf87da12b5fd43"
       },
       "fieldMeta": {
@@ -296,6 +346,18 @@
       "sinceTimestamp": 1790298551,
       "sinceBlock": 26051090,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x14170d3238C43166d83A33a945D3D619C6C0Dd69",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x6015551Cd911FF4685072e2793F56c841E3Ab661",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xaf73Dd51D1eb8a079BB097f39c832cDD00ac691c",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xd53006d1e3110fD319a79AEEc4c527a0d265E080"
+        ],
         "$immutable": true,
         "ETH_USD_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "FEE_ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
@@ -326,6 +388,10 @@
       "sinceTimestamp": 1791275795,
       "sinceBlock": 26132184,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95"
+        ],
         "$immutable": true,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "IMPLEMENTATION": "eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95"
@@ -349,10 +415,15 @@
       "sinceTimestamp": 1790688071,
       "sinceBlock": 26083386,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451",
+          "eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc"
+        ],
         "$immutable": true,
         "ensNode": "0xf605999a299a7229da9f2a3c65acf5cb829ae965cfe467f053e1b97c50b0eec2",
         "ensNodeOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "ensResolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
+        "ensResolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
         "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
         "SIPA_FACTORY": "eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc",
         "VERIFIER": "eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451"
@@ -387,7 +458,13 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1790298587,
       "sinceBlock": 26051093,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29": "RelationsLib"
       },
@@ -407,7 +484,13 @@
       "deployerAddress": "eth:0xa3533FD3dAC685D54df722B970772b54128a717C",
       "sinceTimestamp": 1791316571,
       "sinceBlock": 26135565,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x567771A39903323B81E18b388372897FdAd6338C"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x567771A39903323B81E18b388372897FdAd6338C": "RelationsLib"
       },
@@ -427,7 +510,19 @@
       "sinceTimestamp": 1791329267,
       "sinceBlock": 26136622,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+          "eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a",
+          "eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x9c4A7d65AFDC2b4eF1164264D9585ED64c869054",
+          "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_PORTAL": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
         "DAI_USDS": "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
@@ -463,8 +558,12 @@
       "sinceTimestamp": 1790298623,
       "sinceBlock": 26051096,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x080b44509f327b7b0ee935247a069be5def58e0edf1b52721d9c42f5918c390c"
       },
       "fieldMeta": {
@@ -502,6 +601,13 @@
       "sinceTimestamp": 1791316787,
       "sinceBlock": 26135583,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_USDS": "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
@@ -533,7 +639,13 @@
       "deployerAddress": "eth:0xa3533FD3dAC685D54df722B970772b54128a717C",
       "sinceTimestamp": 1791316571,
       "sinceBlock": 26135565,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x871Af018DeD698d9753766D41Dbc80B777944263"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x871Af018DeD698d9753766D41Dbc80B777944263": "RelationsLib"
       },
@@ -554,8 +666,12 @@
       "sinceTimestamp": 1791316655,
       "sinceBlock": 26135572,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x567771A39903323B81E18b388372897FdAd6338C"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0x567771A39903323B81E18b388372897FdAd6338C"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x080b44509f327b7b0ee935247a069be5def58e0edf1b52721d9c42f5918c390c"
       },
       "fieldMeta": {
@@ -592,6 +708,14 @@
       "sinceTimestamp": 1791329267,
       "sinceBlock": 26136622,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a",
+          "eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ],
         "$immutable": true,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_PORTAL": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
@@ -619,7 +743,13 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1790298611,
       "sinceBlock": 26051095,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7": "RelationsLib"
       },
@@ -640,8 +770,12 @@
       "sinceTimestamp": 1790298575,
       "sinceBlock": 26051092,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x2290cfb58dea33c485e0ac33581c1c8d358ac3dd9f434470b6cf87da12b5fd43"
       },
       "fieldMeta": {
@@ -673,7 +807,11 @@
       "sinceTimestamp": 1790298419,
       "sinceBlock": 26051079,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "accountMetadataRegistry": "eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9",
         "domainOwner": "eth:0x768001056E4d89fd45Bf74Df3d91809F9BEb1ee1",
         "eip712Domain": {
@@ -686,8 +824,8 @@
           "extensions": []
         },
         "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "registrationController": "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37",
-        "resolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
+        "registrationController": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+        "resolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -715,7 +853,13 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1790298563,
       "sinceBlock": 26051091,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b"
+        ],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b": "RelationsLib"
       },
@@ -735,11 +879,16 @@
       "sinceTimestamp": 1789423367,
       "sinceBlock": 25978553,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x02353dB283087CD51b13eE088A615Dad03949070",
+          "eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD"
+        ],
         "$immutable": true,
         "$libraries": [
           "eth:0x02353dB283087CD51b13eE088A615Dad03949070",
           "eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD"
         ],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x279d6dad93155d6c03ddd050359fb4675a66c08812b5306f6dfc9754e42827b7"
       },
       "fieldMeta": {
@@ -772,6 +921,10 @@
       "sinceTimestamp": 1790298707,
       "sinceBlock": 26051103,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "PORTAL": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
@@ -796,6 +949,7 @@
       "sinceTimestamp": 1790298491,
       "sinceBlock": 26051085,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "blessedImplementations": [
           {
@@ -837,7 +991,20 @@
       "sinceTimestamp": 1791275795,
       "sinceBlock": 26132184,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3B5D8c731364902eAFa46Be327AFB044C10c5952",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "BPS_DENOMINATOR": 10000,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_WETH_PAIR": "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
@@ -877,8 +1044,12 @@
       "sinceTimestamp": 1791316655,
       "sinceBlock": 26135572,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1ab8c7439B47B474d72963076aB1C8C944750241"
+        ],
         "$immutable": true,
         "$libraries": ["eth:0x1ab8c7439B47B474d72963076aB1C8C944750241"],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x05ea6d9d0a0b1b837f081862dd77aae6bc047fb822b9cf7055ef68719b04198e"
       },
       "fieldMeta": {
@@ -925,7 +1096,21 @@
         "_$initialized": true,
         "_$l2Portal": "0x2bb708cb67bbda3ec2c79b842ef5d3b3d55897663d29cac5b5518c2e9af7171b",
         "_$lastUpdatedTime": 1792512479,
+        "$bytecodeAddresses": [
+          "eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56",
+          "eth:0x2E0C30821b9fcCf1CDB47F4e3a3A993593344522",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb",
+          "eth:0x5B062aB5fD3A66BC7e73b04CeD38587673b6A2D7",
+          "eth:0x7d4Ef0676c2032bbCC09227501D34d86641ab8cA",
+          "eth:0x8ACcBa3958cEF8E30b255c70A4C16CD2D14fb787",
+          "eth:0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xd24a49321878AB82E46992ab853A11903882abf2",
+          "eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "approvedPcr0Hashes": [
           "0xbfdd552587f517a9f18ef6ed588e3bd57a21ac2070fda39ac4612558df3e72c8"
         ],
@@ -1000,7 +1185,12 @@
       "sinceTimestamp": 1790298455,
       "sinceBlock": 26051082,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover", "modexp", "p256Verify"],
         "authKeyCount": 0,
         "eip712Domain": {
           "fields": "0x0f",
@@ -1034,6 +1224,9 @@
       "sinceTimestamp": 1790298431,
       "sinceBlock": 26051080,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        ],
         "$immutable": true,
         "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
         "resolverOperators": {
@@ -1044,7 +1237,7 @@
             ],
             "0x1847cc9b9248ca3a57e3c90c91188c2c41262b860b6be229966d843956f00ae7",
             "https://rop-v6.zk.money/{sender}/{data}.json",
-            "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
+            "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
           ]
         }
       },
@@ -1088,7 +1281,21 @@
         "_$initialized": true,
         "_$l2Portal": "0x015ca4a43f83d08a038c36c06ca92527f120dc1f9176ea85d1ea347decaf444d",
         "_$lastUpdatedTime": 1792937099,
+        "$bytecodeAddresses": [
+          "eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56",
+          "eth:0x0694fF404DDA586C73EfCe21f34fe084541BB877",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb",
+          "eth:0x5B062aB5fD3A66BC7e73b04CeD38587673b6A2D7",
+          "eth:0x5C487AEb500BD0fE65fe52Be7e55a150c3220FA5",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x7d4Ef0676c2032bbCC09227501D34d86641ab8cA",
+          "eth:0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34",
+          "eth:0xa2fd594dCA2d598aF231d615E5D34903154C3cCe",
+          "eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "approvedPcr0Hashes": [
           "0x9c846102f8ac909695f7176cec0f60380ac770286bb9eec459d6152f6e676988"
         ],
@@ -1168,7 +1375,11 @@
       "sinceTimestamp": 1787140391,
       "sinceBlock": 25788980,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1A5b9d985b1A590818d95C9D08185b19DbC81A59"
+        ],
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "BASIC_CONSTRAINTS_OID": "0x6351d72a43cb42fb9a2531a28608c278c89629f8f025b5f5dc705f3fe45e950a",
         "CERT_ALGO_OID": "0x53ce037f0dfaa43ef13b095f04e68a6b5e3f1519a01a3203a1e6440ba915b87e",
         "EC_PUB_KEY_OID": "0xb60fee1fd85f867dd7c8d16884a49a20287ebe4c0fb49294e9825988aa8e42b4",
@@ -1198,7 +1409,7 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1790298695,
       "sinceBlock": 26051102,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xe883686d9EC4E0430f2233A6BF12B2D226a39e19": "OperationExecutor"
       },
@@ -1223,7 +1434,19 @@
       "sinceTimestamp": 1790455091,
       "sinceBlock": 26064065,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x03b21BBa8e75A1BD0354c5ECbEC078cF59C85343",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "BPS_DENOMINATOR": 10000,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "ETH_MAX_SLIPPAGE_BPS": 200,
@@ -1258,7 +1481,12 @@
       "deployerAddress": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
       "sinceTimestamp": 1789423331,
       "sinceBlock": 25978550,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD": "ZKTranscriptLib"
       },
@@ -1279,6 +1507,14 @@
       "sinceTimestamp": 1790298659,
       "sinceBlock": 26051099,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xF714D8Cf287F4A410b018514074A9371BC45461b",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ],
         "$immutable": true,
         "DEPOSIT_FEE": "250000000000000000",
         "INTENT": 1,
@@ -2258,8 +2494,8 @@
     "zkmoney/UnprocessedDepositRefundVerifier": "0x973590db53f201980888f82d4c8ccc44430edb76a016489d94d133c448daaf8d",
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
-  "usedBlockNumbers": { "ethereum": 26541527 },
-  "permissionsConfigHash": "0x60d7677d3e8ec52df80ea33848cb8348b3af7871c21ffa59f693ad708cb59bfb",
+  "usedBlockNumbers": { "ethereum": 26598575 },
+  "permissionsConfigHash": "0x992045bd69da4ac88c365f80a9bff74468d0648b4edde2b5f4195b4aaf8a50e5",
   "permissions": {
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
       "receivedPermissions": [
@@ -2312,7 +2548,7 @@
         {
           "permission": "interact",
           "from": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-          "description": "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to.",
+          "description": "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to.",
           "role": ".owner"
         },
         {

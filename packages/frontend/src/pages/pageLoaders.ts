@@ -72,6 +72,8 @@ export const pageLoaders = {
     (await import('./gas-fees/overpay/OverpayPage')).OverpayPage,
   PrivacySummaryPage: async () =>
     (await import('./privacy/summary/PrivacySummaryPage')).PrivacySummaryPage,
+  Bn254FlowsPage: async () =>
+    (await import('./privacy/bn254-flows/Bn254FlowsPage')).Bn254FlowsPage,
   PrivacyArchivedPage: async () =>
     (await import('./privacy/archived/PrivacyArchivedPage'))
       .PrivacyArchivedPage,
@@ -93,6 +95,7 @@ export const pageLoaders = {
     (await import('./governance/GovernancePage')).GovernancePage,
   NativeRollupsPage: async () =>
     (await import('./native-rollups/NativeRollupsPage')).NativeRollupsPage,
+  PqaiPage: async () => (await import('./pqai/PqaiPage')).PqaiPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,

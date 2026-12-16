@@ -344,6 +344,32 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
   )
 
   describe(
+    PrivacyFlowEventRepository.prototype.getDepositCountsByTimestamp.name,
+    () => {
+      it('counts the deposits of the project per timestamp, oldest first', async () => {
+        await repository.upsertMany([
+          flowEvent('proj-a', UnixTime(START + 2), 102, 'deposit', 1, 100n),
+          flowEvent('proj-a', START, 100, 'deposit', 1, 100n),
+          flowEvent('proj-a', START, 100, 'deposit', 2, 100n, 0, undefined, 1),
+          flowEvent('proj-a', UnixTime(START + 1), 101, 'withdrawal', 1, 100n),
+          flowEvent('proj-b', UnixTime(START + 1), 103, 'deposit', 1, 100n),
+        ])
+
+        expect(await repository.getDepositCountsByTimestamp('proj-a')).toEqual([
+          { timestamp: START, count: 3 },
+          { timestamp: UnixTime(START + 2), count: 1 },
+        ])
+      })
+
+      it('returns nothing without deposits', async () => {
+        expect(await repository.getDepositCountsByTimestamp('proj-a')).toEqual(
+          [],
+        )
+      })
+    },
+  )
+
+  describe(
     PrivacyFlowEventRepository.prototype.getLatestTimestampByProjectIds.name,
     () => {
       it('returns latest timestamp', async () => {
@@ -421,6 +447,71 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
       })
     },
   )
+
+  describe(PrivacyFlowEventRepository.prototype.getByTimeRange.name, () => {
+    it('reads the projects from the start to before the end, newest first', async () => {
+      await repository.upsertMany([
+        flowEvent('a', START - 1, 1, 'deposit', 1, 1n),
+        flowEvent('a', START, 2, 'deposit', 1, 1n),
+        flowEvent('b', START + 1, 3, 'withdrawal', 1, 1n),
+        flowEvent('c', START + 1, 4, 'deposit', 1, 1n),
+        flowEvent('a', START + 2, 5, 'deposit', 1, 1n),
+      ])
+
+      const result = await repository.getByTimeRange(
+        ['a', 'b'],
+        START,
+        START + 2,
+      )
+
+      expect(result.map((r) => r.blockNumber)).toEqual([3, 2])
+    })
+  })
+
+  describe(PrivacyFlowEventRepository.prototype.getPage.name, () => {
+    const read = (options: Partial<Parameters<typeof repository.getPage>[0]>) =>
+      repository.getPage({
+        projectIds: ['a', 'b'],
+        toExclusive: START + 1000,
+        limit: 2,
+        ...options,
+      })
+    const blocks = (records: PrivacyFlowEventRecord[]) =>
+      records.map((r) => r.blockNumber)
+
+    it('goes through every row once, newest first across projects', async () => {
+      await repository.upsertMany([
+        flowEvent('a', START, 1, 'deposit', 1, 1n),
+        flowEvent('b', START + 1, 2, 'deposit', 1, 1n),
+        // One block, so only the hash tells them apart
+        flowEvent('a', START + 2, 3, 'deposit', 1, 1n),
+        flowEvent('b', START + 2, 4, 'deposit', 1, 1n),
+        flowEvent('a', START + 2, 5, 'deposit', 1, 1n),
+        flowEvent('c', START + 3, 6, 'deposit', 1, 1n),
+      ])
+
+      const first = await read({})
+      const second = await read({ cursor: first.at(-1) })
+      const third = await read({ cursor: second.at(-1) })
+
+      expect([first, second, third].map(blocks)).toEqual([[5, 4], [3, 2], [1]])
+    })
+
+    it('reads one direction, up to a time', async () => {
+      await repository.upsertMany([
+        flowEvent('a', START, 1, 'withdrawal', 1, 1n),
+        flowEvent('a', START + 1, 2, 'deposit', 1, 1n),
+        flowEvent('a', START + 2, 3, 'withdrawal', 1, 1n),
+      ])
+
+      const result = await read({
+        direction: 'withdrawal',
+        toExclusive: START + 2,
+      })
+
+      expect(blocks(result)).toEqual([1])
+    })
+  })
 
   describe(PrivacyFlowEventRepository.prototype.deleteAll.name, () => {
     it('deletes all rows', async () => {

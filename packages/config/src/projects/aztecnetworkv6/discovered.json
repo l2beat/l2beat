@@ -18,6 +18,10 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+          "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480"
+        ],
         "$immutable": true,
         "GOVERNANCE": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
         "isSlashingEnabled": true,
@@ -64,7 +68,9 @@
       "sinceTimestamp": 1791612035,
       "sinceBlock": 26160100,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x1fd4eb1d14be45e05dc78c448eb4f29d7f63e4de95129c4a5e1058cd9837f8a6"
       },
       "fieldMeta": {
@@ -99,6 +105,9 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ],
         "$immutable": true,
         "getConfig": {
           "increment": 101400,
@@ -136,7 +145,13 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611939,
       "sinceBlock": 26160092,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"]
+      },
       "implementationNames": {
         "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E": "AttesterExitExtLib"
       },
@@ -156,7 +171,15 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611975,
       "sinceBlock": 26160095,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e",
+          "eth:0x656C656374696f6e2e7472616e7369656E742E70",
+          "eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"]
+      },
       "implementationNames": {
         "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e": "RollupOperationsExtLib"
       },
@@ -177,6 +200,11 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ],
         "$immutable": true,
         "INBOX": "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
         "L2_TOKEN_ADDRESS": "0x0000000000000000000000000000000000000000000000000000000000000003",
@@ -235,6 +263,10 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ],
         "$immutable": true,
         "BUCKET_RING_SIZE": 4096,
         "FEE_ASSET_PORTAL": "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
@@ -286,6 +318,10 @@
       "sinceTimestamp": 1791612071,
       "sinceBlock": 26160103,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ],
         "$immutable": true,
         "getActiveDuration": 2,
         "getBondSize": "332000000000000000000000000",
@@ -366,7 +402,13 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611987,
       "sinceBlock": 26160096,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1",
+          "eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1": "RewardExtLib"
       },
@@ -386,7 +428,15 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611951,
       "sinceBlock": 26160093,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656C656374696f6e2e7472616e7369656E742E70",
+          "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true
+      },
       "implementationNames": {
         "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69": "ValidatorOperationsExtLib"
       },
@@ -415,7 +465,15 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+          "eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295",
+          "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "COMMITTEE_SIZE": 48,
         "eip712Domain": {
           "fields": "0x0f",
@@ -523,6 +581,9 @@
       "sinceTimestamp": 1793630039,
       "sinceBlock": 26327721,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f"
+        ],
         "$immutable": true,
         "GSE": "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f",
         "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
@@ -561,7 +622,13 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791612023,
       "sinceBlock": 26160099,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover", "kzgPointEvaluation"]
+      },
       "implementationNames": {
         "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d": "EpochProofExtLib"
       },
@@ -580,7 +647,11 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
-      "values": { "$immutable": true, "getURI": "SlashPayload" },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "getURI": "SlashPayload"
+      },
       "implementationNames": {
         "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B": "SlashPayloadCloneable"
       },
@@ -619,6 +690,18 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db",
+          "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E",
+          "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e",
+          "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1",
+          "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"
+        ],
         "$immutable": true,
         "$libraries": [
           "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E",
@@ -628,6 +711,7 @@
           "eth:0xd8cc2cBc696Ce1950C8070571a5359642045ff22",
           "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"
         ],
+        "$precompilesIncomplete": true,
         "archive": "0x08d465822aa437d5f58487ab84c9297bea37c113484f71d1cdd46911da99d1c0",
         "checkBlob": true,
         "constructorArgs": {
@@ -899,6 +983,9 @@
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ],
         "$immutable": true,
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "VERSION": 2070860440

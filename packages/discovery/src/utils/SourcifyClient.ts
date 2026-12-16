@@ -8,7 +8,11 @@ import {
 import { v } from '@l2beat/validate'
 import { utils } from 'ethers'
 import { callWithBackoff, isPermanentHttpError } from './callWithBackoff'
-import type { ContractSource, IEtherscanClient } from './IEtherscanClient'
+import type {
+  ContractSource,
+  ContractSourceOptions,
+  IEtherscanClient,
+} from './IEtherscanClient'
 
 const DEFAULT_URL = 'https://sourcify.dev/server'
 
@@ -31,8 +35,14 @@ export class SourcifyClient implements IEtherscanClient {
     )
   }
 
-  async getContractSource(address: EthereumAddress): Promise<ContractSource> {
-    const response = await this.callWithRetries(address.toString())
+  async getContractSource(
+    address: EthereumAddress,
+    options?: ContractSourceOptions,
+  ): Promise<ContractSource> {
+    const response = await this.callWithRetries(
+      address.toString(),
+      options?.maxAttempts,
+    )
 
     if (!response) {
       return {
@@ -98,8 +108,12 @@ export class SourcifyClient implements IEtherscanClient {
     return Hash256(result.deployment.transactionHash)
   }
 
-  async callWithRetries(address: string): Promise<unknown> {
+  async callWithRetries(
+    address: string,
+    maxAttempts?: number,
+  ): Promise<unknown> {
     return await callWithBackoff(() => this.call(address), {
+      maxAttempts,
       random: Math.random,
       isPermanentError: isPermanentHttpError,
       retryCallback: (attempts, error) => {

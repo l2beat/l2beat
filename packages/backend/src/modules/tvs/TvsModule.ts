@@ -15,6 +15,7 @@ import { TvsCleaner } from './indexers/TvsCleaner'
 import { TvsPriceIndexer } from './indexers/TvsPriceIndexer'
 import { ValueService } from './services/ValueService'
 import { DBStorage } from './tools/DBStorage'
+import { EthLockboxShareProvider } from './tools/EthLockboxShareProvider'
 import { createAmountConfig } from './tools/extractPricesAndAmounts'
 import { getTokenSyncRange } from './tools/getTokenSyncRange'
 import { overwriteCorrectedHours } from './tools/overwriteCorrectedHours'
@@ -132,6 +133,9 @@ export function initTvsModule({
   }
 
   const onchainAmounts = config.tvs.amounts.filter(isOnchainAmountConfig)
+  const ethLockboxShareProvider = new EthLockboxShareProvider((chain) =>
+    providers.logs.getLogsProvider(chain),
+  )
 
   for (const chain of config.tvs.chains) {
     const blockTimestampIndexer = blockTimestampIndexers.get(chain)
@@ -147,6 +151,7 @@ export function initTvsModule({
         starknetTotalSupplyProvider: providers.starknetTotalSupply,
         starknetBalanceProvider: providers.starknetBalance,
         balanceProvider: providers.balance,
+        ethLockboxShareProvider,
         parents: [blockTimestampIndexer],
         indexerService,
         configurations: configurations.map((c) => ({
