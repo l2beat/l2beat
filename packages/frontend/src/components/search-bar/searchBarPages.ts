@@ -204,6 +204,19 @@ export const searchBarPages = withIndex([
             'account abstraction',
           ],
         },
+        {
+          category: 'other' as const,
+          name: 'leanSPHINCS',
+          href: '/pqai/leansphincs',
+          tags: [
+            'pages',
+            'pqai',
+            'leansphincs',
+            'sphincs',
+            'hash-based signatures',
+            'post-quantum',
+          ],
+        },
       ]
     : []),
   {

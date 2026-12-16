@@ -304,6 +304,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
           'Guide to EIP-8141 frame transactions, with worked examples.',
       },
       {
+        name: 'leanSPHINCS',
+        path: '/pqai/leansphincs.md',
+        description:
+          'Guide to the leanSPHINCS signature scheme, level by level.',
+      },
+      {
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
         description:

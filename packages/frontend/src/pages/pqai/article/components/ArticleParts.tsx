@@ -21,7 +21,8 @@ export function GuideHeader({
   id: string
   eyebrow: string
   title: string
-  sections: { id: string; title: string }[]
+  /** For the contents line. Leave out for a guide with contents of its own. */
+  sections?: { id: string; title: string }[]
   /** Under the contents line. */
   children?: ReactNode
 }) {
@@ -34,20 +35,22 @@ export function GuideHeader({
       >
         {title}
       </h2>
-      <nav aria-label="In this guide" className="mt-3">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {sections.map((section) => (
-            <li key={section.id}>
-              <a
-                href={`#${section.id}`}
-                className="text-label-value-14 text-link hover:underline"
-              >
-                {section.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {sections && (
+        <nav aria-label="In this guide" className="mt-3">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  className="text-label-value-14 text-link hover:underline"
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {children}
     </header>
   )

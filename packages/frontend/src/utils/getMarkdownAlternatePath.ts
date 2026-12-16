@@ -69,7 +69,7 @@ export const DOCUMENT_PAGES_WITH_MARKDOWN = [
   API_MIGRATION_GUIDE_PATH,
   '/privacy/bn254-flows',
   ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
-    ? (['/pqai', '/pqai/frame-transactions'] as const)
+    ? (['/pqai', '/pqai/frame-transactions', '/pqai/leansphincs'] as const)
     : []),
 ] as const
 

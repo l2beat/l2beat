@@ -2,7 +2,7 @@ import {
   BN254_ADVISORY,
   BN254_FLOWS_PATH,
 } from '~/pages/privacy/bn254-flows/bn254Advisory'
-import { FRAME_TRANSACTIONS_PATH } from '../../pqaiPaths'
+import { FRAME_TRANSACTIONS_PATH, LEANSPHINCS_PATH } from '../../pqaiPaths'
 import { EIP_8141_SPEC, LEAN_SPHINCS_REPO, pr, type Source } from './sources'
 
 /**
@@ -173,6 +173,10 @@ export const NEW_STACK: StackPiece[] = [
     summary:
       'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 21,200 gas, with 5,646-byte signatures until block-wide aggregation ships.',
     sources: [pr(12672, 8504), LEAN_SPHINCS_REPO],
+    guide: {
+      label: 'Explore leanSPHINCS level by level',
+      href: LEANSPHINCS_PATH,
+    },
   },
 ]
 

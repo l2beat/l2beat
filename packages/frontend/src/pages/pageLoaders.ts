@@ -99,6 +99,8 @@ export const pageLoaders = {
   FrameTransactionsPage: async () =>
     (await import('./pqai/frame-transactions/FrameTransactionsPage'))
       .FrameTransactionsPage,
+  LeanSphincsPage: async () =>
+    (await import('./pqai/leansphincs/LeanSphincsPage')).LeanSphincsPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,
