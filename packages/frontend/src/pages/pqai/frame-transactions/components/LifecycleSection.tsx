@@ -74,7 +74,7 @@ function BeforeAfter() {
         {TODAY_STEPS.map((step, i) => (
           <li
             key={step}
-            className="flex items-start gap-2 rounded-md bg-surface-primary px-2.5 py-2"
+            className="flex items-start gap-2 bg-surface-primary px-2.5 py-2 md:rounded-md"
           >
             <span className="mt-0.5 font-semibold text-label-value-12 text-secondary tabular-nums">
               {i + 1}
@@ -95,11 +95,11 @@ function BeforeAfter() {
           <li
             key={step.tag}
             className={cn(
-              'flex flex-col gap-0.5 rounded-md px-2.5 py-2',
+              'flex flex-col gap-0.5 px-2.5 py-2 md:rounded-md',
               step.inPrefix ? 'bg-brand/10' : 'bg-surface-primary',
             )}
           >
-            <span className="font-semibold text-brand-deep text-label-value-12 uppercase">
+            <span className="font-semibold text-label-value-12 uppercase">
               {step.tag}
             </span>
             <span className="text-label-value-13">{step.text}</span>
@@ -132,7 +132,10 @@ function Panel({
         {title}
       </span>
       <p className="text-paragraph-13 text-secondary">{description}</p>
-      <ol className="mt-1 flex flex-col gap-1.5">{children}</ol>
+      {/* On phones the steps join into one block split by dividers, with no grey gaps. */}
+      <ol className="mt-1 flex flex-col max-md:divide-y max-md:divide-divider max-md:overflow-hidden max-md:rounded-md md:gap-1.5">
+        {children}
+      </ol>
     </div>
   )
 }
