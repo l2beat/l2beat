@@ -37,6 +37,8 @@ interface Props {
   milestones?: Milestone[]
   /** What the stacked series are, for screen readers. */
   ariaLabel?: string
+  /** The chart's height, legend included, when not the default. */
+  className?: string
 }
 
 export function PrivacyTvlBreakdownChart({
@@ -48,6 +50,7 @@ export function PrivacyTvlBreakdownChart({
   resolution,
   milestones,
   ariaLabel = 'Value secured by project',
+  className,
 }: Props) {
   const chartMeta = useMemo<ChartMeta>(() => {
     const colors = generateAccessibleColors(projects.length)
@@ -85,6 +88,7 @@ export function PrivacyTvlBreakdownChart({
       meta={chartMeta}
       isLoading={isLoading}
       milestones={milestones}
+      className={className}
       interactiveLegend={{
         dataKeys,
         onItemClick: toggleDataKey,

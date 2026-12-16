@@ -111,15 +111,14 @@ export function PostQuantumTvsChart({
             </Tooltip>
           </span>
         }
-        subtitleBelowOnMobile
-        accessory={
+        // Opposite the figure, not the title: the subtitle changes with the
+        // view, and beside it the switch would move between rows.
+        valueAccessory={
           categories.length > 1 && (
             <RadioGroup
               name="postQuantumTvsScope"
               aria-label="Break value secured down by"
-              // As tall as the title, so the header matches the card beside it.
-              // Tighter on phones, to fit beside the title.
-              className="-my-1 max-md:gap-0.5"
+              className="max-md:gap-0.5"
               value={scope}
               onValueChange={(value) => setScope(value as Scope)}
             >
@@ -164,6 +163,8 @@ export function PostQuantumTvsChart({
           resolution={rangeToResolution(range)}
           milestones={MILESTONES}
           ariaLabel={`Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
+          // The total's height, legend included, so the card keeps its size.
+          className={POST_QUANTUM_CHART_CLASS_NAME}
         />
       )}
     </div>

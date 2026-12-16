@@ -1,14 +1,15 @@
 import type { PostQuantumActionKind } from '@l2beat/config'
 import type { SortingState } from '@tanstack/react-table'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { OverflowWrapper } from '~/components/core/OverflowWrapper'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { TableFilterContextProvider } from '~/components/table/filters/TableFilterContext'
 import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { ChevronIcon } from '~/icons/Chevron'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { cn } from '~/utils/cn'
 import { POST_QUANTUM_TIER_LABELS } from '../postQuantumConstants'
-import { PostQuantumProjectsDialog } from './PostQuantumProjectsDialog'
 import { PostQuantumTable } from './PostQuantumTable'
 
 const INITIAL_ROWS = 10
@@ -34,7 +35,7 @@ export function PostQuantumTables(props: Props) {
   )
 }
 
-export function PostQuantumTierTabs({
+function PostQuantumTierTabs({
   entries,
   value,
   onValueChange,
@@ -80,15 +81,12 @@ export function PostQuantumTierTabs({
 
 function FilteredTable({ entries }: Props) {
   const filterEntries = useFilterEntries()
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [showAll, setShowAll] = useState(false)
   const [activeTier, setActiveTier] = useState<PostQuantumTierFilter>('all')
-  // Shared with the dialog, so both list the projects in one order. `#` is
-  // the server's order, by value secured.
+  // `#` is the server's order, by value secured.
   const [sorting, setSorting] = useState<SortingState>([
     { id: '#', desc: false },
   ])
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  const fallbackFocusRef = useRef<HTMLDivElement>(null)
 
   const baseFiltered = useMemo(
     () => entries.filter(filterEntries),
@@ -104,7 +102,7 @@ function FilteredTable({ entries }: Props) {
   )
 
   return (
-    <div ref={fallbackFocusRef} tabIndex={-1} className="focus:outline-none">
+    <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <PostQuantumTierTabs
           entries={baseFiltered}
@@ -115,37 +113,26 @@ function FilteredTable({ entries }: Props) {
       </div>
       <PostQuantumTable
         entries={filtered}
-        maxRows={INITIAL_ROWS}
+        maxRows={showAll ? undefined : INITIAL_ROWS}
         sorting={sorting}
         onSortingChange={setSorting}
       />
       {filtered.length > INITIAL_ROWS && (
         <button
-          ref={buttonRef}
           type="button"
-          onClick={() => setIsDialogOpen(true)}
-          className="mt-3 h-9 w-full cursor-pointer rounded-md bg-surface-secondary font-medium text-label-value-14 text-primary transition-colors hover:bg-surface-tertiary"
+          aria-expanded={showAll}
+          onClick={() => setShowAll((show) => !show)}
+          className="mx-auto mt-3 flex cursor-pointer items-center gap-2.5 rounded-md border border-divider px-3 py-1.5 font-medium text-label-value-13 text-primary leading-4 transition-colors hover:bg-surface-secondary"
         >
-          View all {filtered.length} projects
+          {showAll ? 'Show fewer' : `Show all ${filtered.length} projects`}
+          <ChevronIcon
+            className={cn(
+              'size-3 fill-current transition-transform duration-300',
+              showAll && 'rotate-180',
+            )}
+          />
         </button>
       )}
-      <PostQuantumProjectsDialog
-        isOpen={isDialogOpen}
-        setIsOpen={setIsDialogOpen}
-        allEntries={entries}
-        baseFilteredEntries={baseFiltered}
-        filteredEntries={filtered}
-        activeTier={activeTier}
-        onActiveTierChange={setActiveTier}
-        sorting={sorting}
-        onSortingChange={setSorting}
-        onCloseAutoFocus={(event) => {
-          event.preventDefault()
-          ;(buttonRef.current ?? fallbackFocusRef.current)?.focus({
-            preventScroll: true,
-          })
-        }}
-      />
     </div>
   )
 }

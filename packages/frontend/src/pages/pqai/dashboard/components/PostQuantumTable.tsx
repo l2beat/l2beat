@@ -154,37 +154,36 @@ export function PostQuantumTable({
   sorting,
   onSortingChange,
   maxRows,
-  stickyHeader,
 }: {
   entries: PostQuantumEntry[]
   sorting: SortingState
   onSortingChange: OnChangeFn<SortingState>
-  /** Shows only the first rows. The sort still reaches every project: the
-   *  rows are cut after it. */
+  /** Shows only the first rows, or every row when left out. The sort still
+   *  reaches every project: the rows are cut after it. */
   maxRows?: number
-  stickyHeader?: boolean
 }) {
   const table = useTable('PostQuantumTable', {
     data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
-    ...(maxRows !== undefined && {
-      getPaginationRowModel: getPaginationRowModel(),
-    }),
+    // Always paged, as the table keeps a row model once it has made one:
+    // showing every row is one page of them all.
+    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange,
     state: {
       sorting,
-      ...(maxRows !== undefined && {
-        pagination: { pageIndex: 0, pageSize: maxRows },
-      }),
+      pagination: {
+        pageIndex: 0,
+        pageSize: maxRows ?? Math.max(entries.length, 1),
+      },
       columnPinning: {
         left: ['#', 'logo'],
       },
     },
   })
 
-  return <BasicTable table={table} stickyHeader={stickyHeader} />
+  return <BasicTable table={table} />
 }
 
 /** A project's value secured. Every value carries the caveat that not all of
