@@ -20,7 +20,6 @@ import { cn } from '~/utils/cn'
 import { formatCompanyName, formatEthStaked } from '../../liquidStakingMetrics'
 import {
   COMPANY_COLOR,
-  getCompanyNote,
   StakingCompaniesCredit,
   StakingCompanyDetails,
 } from '../StakingCompanies'
@@ -196,14 +195,16 @@ export function LiquidStakingTvlRail({
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
-            {companies.length > 0 && (
+            {companySegments.length > 0 && (
               <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
                 {otherLayers.map(renderRow)}
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
                   aria-label="Largest staking companies"
                 >
-                  {companies.map((company) => (
+                  {/* Their parts among the other stakers, as in the bar, so
+                      they and Rest add up to Other stakers. */}
+                  {companySegments.map((company) => (
                     <ShareRow
                       key={company.id}
                       active={othersOn}
@@ -213,11 +214,11 @@ export function LiquidStakingTvlRail({
                       label={<CompanyLabel company={company} />}
                       value={
                         inChosenUnit?.staked != null
-                          ? company.stakedEthShare * inChosenUnit.staked
+                          ? company.barShare * inChosenUnit.staked
                           : null
                       }
                       unit={unit}
-                      share={formatPercent(company.stakedEthShare)}
+                      share={formatPercent(company.barShare)}
                     />
                   ))}
                   <ShareRow
@@ -238,7 +239,7 @@ export function LiquidStakingTvlRail({
               </div>
             )}
           </div>
-          {companies.length === 0 && (
+          {companySegments.length === 0 && (
             <div
               className={cn(
                 ROW_GROUP,
@@ -415,9 +416,12 @@ function fitCompanies(
   return fitted
 }
 
-/** The name, with what it is and its stake in a tooltip. */
-function CompanyLabel({ company }: { company: StakingCompanyShare }) {
-  const note = getCompanyNote(company)
+/**
+ * The name, "excl. cbETH" when its token is listed with the protocols, and
+ * its whole stake in a tooltip.
+ */
+function CompanyLabel({ company }: { company: CompanySegment }) {
+  const note = company.token && `excl. ${company.token.name}`
   return (
     <Tooltip>
       <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
@@ -425,7 +429,7 @@ function CompanyLabel({ company }: { company: StakingCompanyShare }) {
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
-        <StakingCompanyDetails company={company} />
+        <StakingCompanyDetails company={company} barShare={company.barShare} />
       </TooltipContent>
     </Tooltip>
   )
