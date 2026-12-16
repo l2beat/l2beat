@@ -4,7 +4,7 @@ function shade(d: number) {
   if (d === 0) return 'bg-surface-tertiary'
   if (d <= 4) return 'bg-brand/15'
   if (d <= 8) return 'bg-brand/35'
-  if (d <= 11) return 'bg-brand/65 text-white'
+  if (d <= 11) return 'bg-brand/65 text-primary'
   return 'bg-brand text-white'
 }
 

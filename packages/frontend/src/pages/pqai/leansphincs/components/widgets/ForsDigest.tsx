@@ -40,7 +40,7 @@ export function ForsDigest({
               className={
                 even
                   ? 'bg-brand py-0.5 text-[10px] text-white first:rounded-l-[2px]'
-                  : 'bg-brand/55 py-0.5 text-[10px] text-white'
+                  : 'bg-brand/55 py-0.5 text-[10px] text-primary'
               }
             >
               {bit}

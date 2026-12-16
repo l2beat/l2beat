@@ -101,8 +101,8 @@ export function DigestBits() {
                 )
               })}
             </span>
-            <span className="text-label-value-12">
-              <span className="font-semibold">{g.label}</span>
+            <span className="text-label-value-12 text-primary">
+              <span className="font-semibold uppercase">{g.label}</span>
               {g.value !== undefined && ` ${formatNumberWithCommas(g.value)}`}
             </span>
           </li>

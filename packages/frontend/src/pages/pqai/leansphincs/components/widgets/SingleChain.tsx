@@ -66,7 +66,7 @@ export function SingleChain() {
               className={cn(
                 'flex cursor-pointer flex-col items-center justify-center rounded-md px-1 py-2 text-center transition-colors',
                 isSecret &&
-                  'bg-surface-tertiary text-secondary hover:bg-surface-tertiary/80',
+                  'bg-surface-tertiary text-primary hover:bg-surface-tertiary/80',
                 isRevealed && 'bg-brand text-white',
                 isVerifier && 'bg-brand/15 text-primary hover:bg-brand/25',
               )}

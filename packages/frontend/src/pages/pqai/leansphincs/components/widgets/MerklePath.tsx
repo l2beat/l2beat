@@ -104,7 +104,7 @@ export function MerklePath() {
                     'pointer-events-none select-none font-medium text-[10px]',
                     r === 'path' && 'fill-white',
                     r === 'sibling' && 'fill-primary-invert',
-                    r === 'other' && 'fill-secondary',
+                    r === 'other' && 'fill-primary',
                   )}
                 >
                   {isLeaf || r === 'sibling' ? j : z === HEIGHT ? 'R' : ''}

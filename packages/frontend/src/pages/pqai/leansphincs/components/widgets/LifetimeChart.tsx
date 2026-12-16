@@ -178,7 +178,7 @@ export function LifetimeChart() {
             className="fill-brand stroke-2 stroke-surface-secondary"
           />
         </svg>
-        <p className="text-center text-label-value-12 text-secondary">
+        <p className="text-center text-label-value-12 text-primary">
           Signatures from one key
         </p>
       </div>

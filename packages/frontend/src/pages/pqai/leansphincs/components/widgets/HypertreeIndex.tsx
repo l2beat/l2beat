@@ -49,7 +49,7 @@ const LAYERS: {
     name: 'Middle',
     height: LOWER_HEIGHT,
     trees: 2 ** TOP_HEIGHT,
-    tint: 'bg-brand/55 text-white',
+    tint: 'bg-brand/55 text-primary',
   },
   {
     layer: 'bottom',

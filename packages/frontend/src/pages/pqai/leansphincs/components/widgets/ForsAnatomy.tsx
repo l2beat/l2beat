@@ -51,7 +51,7 @@ export function ForsAnatomy() {
   return (
     <WidgetFrame
       title="How one FORS instance signs a 32-byte message digest"
-      hint="Click to hash a different message. Each tree reads its own 10-bit slice from bytes 0–19 of the 32-byte Keccak-256 digest to pick one leaf (0–1,023), yet every tree still climbs to its fixed root and hashes into the exact same 18-byte FORS public key."
+      hint="Click to hash a different message. Each tree reads its own 10-bit slice from bytes 0–19 of the 32-byte Keccak-256 digest to pick one leaf (0–1,023), and bytes 20–23 pick which FORS instance signs. Within an instance every tree climbs to a fixed root, so the 16 roots always hash into that instance’s 18-byte public key."
     >
       <div className="flex flex-wrap items-center gap-2">
         <Pill
