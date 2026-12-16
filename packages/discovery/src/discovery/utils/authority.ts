@@ -438,12 +438,31 @@ export function deriveContractAuthority(
         }
 
         // A conditional permission can never become unconditionally active,
-        // unless its condition explicitly affects delay only.
-        if (
-          perm.condition !== undefined &&
-          perm.conditionAffectsDelayOnly !== true
-        ) {
-          continue
+        // unless its condition explicitly affects delay only with no unflagged
+        // collision on the same (type, role, condition).
+        let expectedCondition: string | undefined
+        if (perm.condition !== undefined) {
+          if (perm.conditionAffectsDelayOnly !== true) {
+            continue
+          }
+          try {
+            expectedCondition = interpolateString(perm.condition, entry)
+          } catch {
+            unresolved = true
+            continue
+          }
+          if (
+            expectedCondition === undefined ||
+            !isNonGatingCondition(
+              key,
+              perm.type,
+              expectedRole,
+              expectedCondition,
+            )
+          ) {
+            unresolved = true
+            continue
+          }
         }
 
         const candidates =
@@ -451,6 +470,12 @@ export function deriveContractAuthority(
         for (const item of candidates) {
           if (item.perm.permission !== perm.type) continue
           if (item.perm.role !== expectedRole) continue
+          if (
+            expectedCondition !== undefined &&
+            item.perm.condition !== expectedCondition
+          ) {
+            continue
+          }
           if (perm.type === 'act') {
             const origins =
               item.perm.condition === undefined ||

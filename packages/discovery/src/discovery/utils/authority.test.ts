@@ -1156,6 +1156,67 @@ describe(deriveContractAuthority.name, () => {
         ?.verifier,
     ).toEqual({ status: 'active', actors: [EOA1] })
 
+    // If a flagged mutator collides with an unflagged permission sharing the
+    // same condition on the same field, an unrelated unconditional sibling
+    // must not satisfy it (for both mutates and retires).
+    const mutatorCollisionEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [
+        {
+          permission: 'interact',
+          from: TARGET,
+          role: '.owner',
+          condition: delayNote,
+        },
+        {
+          permission: 'interact',
+          from: TARGET,
+          role: '.owner',
+          description: 'withdraw fees',
+        },
+      ]),
+    ]
+    const mutatorCollisionCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                {
+                  type: 'interact',
+                  condition: delayNote,
+                  conditionAffectsDelayOnly: true,
+                  mutates: ['verifier'],
+                  retires: true,
+                },
+                {
+                  type: 'interact',
+                  condition: delayNote,
+                  description: 'gating sibling',
+                },
+                {
+                  type: 'interact',
+                  description: 'withdraw fees',
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    const collisionResult = deriveContractAuthority(
+      mutatorCollisionEntries,
+      mutatorCollisionCfg,
+    )[TARGET]
+    expect(collisionResult?.fields?.verifier).toEqual({ status: 'unverified' })
+    expect(collisionResult?.retirement).toEqual({ status: 'unverified' })
+
     // Placeholders in condition text are expanded before matching.
     const placeholderTimelock: EntryParameters = {
       type: 'Contract',
