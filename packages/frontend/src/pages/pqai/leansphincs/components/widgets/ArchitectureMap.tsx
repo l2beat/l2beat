@@ -78,7 +78,8 @@ export function ArchitectureMap({ focus }: { focus: ArchitectureFocus }) {
   const meta = TITLES[focus]
   return (
     <WidgetFrame title={meta.title} hint={meta.hint}>
-      <ol className="flex flex-col gap-1.5">
+      {/* On phones the layers join into one block split by dividers, with no grey gaps. */}
+      <ol className="flex flex-col max-md:divide-y max-md:divide-divider max-md:overflow-hidden max-md:rounded-md md:gap-1.5">
         {LAYERS.map((layer) => {
           const highlighted = focus === layer.id
           const muted = focus !== 'all' && !highlighted
@@ -86,19 +87,14 @@ export function ArchitectureMap({ focus }: { focus: ArchitectureFocus }) {
             <li
               key={layer.id}
               className={cn(
-                'flex flex-col gap-1 rounded-md px-3 py-2.5 transition-colors',
+                'flex flex-col gap-1 px-3 py-2.5 transition-colors md:rounded-md',
                 highlighted ? 'bg-brand/10' : 'bg-surface-primary',
                 muted && 'opacity-70',
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
                 <span className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'font-semibold text-label-value-12 uppercase',
-                      highlighted ? 'text-brand' : 'text-brand-deep',
-                    )}
-                  >
+                  <span className="font-semibold text-label-value-12 uppercase">
                     {layer.tag}
                   </span>
                   {highlighted && (
