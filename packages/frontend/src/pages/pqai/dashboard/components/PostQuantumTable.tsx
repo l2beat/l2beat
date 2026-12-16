@@ -138,7 +138,7 @@ const columns = [
     sortingFn: (a, b) => compareContractMigration(a.original, b.original),
     meta: {
       tooltip:
-        'Migration action required across affected non-signer contracts (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade paths.',
+        'Count of affected non-signer contracts by migration path (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade paths.',
     },
     cell: (ctx) => (
       <PostQuantumContractsBreakdownCell entry={ctx.row.original} />
