@@ -156,6 +156,11 @@ describe(getPostQuantumInfo.name, () => {
           receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
         },
         {
+          ...contract(PROXY, 'NxvMultisig', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
+        },
+        {
           type: 'Contract',
           address: MULTISIG,
           name: 'SecurityCouncil',
@@ -208,6 +213,13 @@ describe(getPostQuantumInfo.name, () => {
       {
         address: SAFE,
         name: 'Multisig',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'safe',
+      },
+      {
+        address: PROXY,
+        name: 'NxvMultisig',
         primitives: ['ECDSA'],
         kind: 'signerMigration',
         actorType: 'safe',

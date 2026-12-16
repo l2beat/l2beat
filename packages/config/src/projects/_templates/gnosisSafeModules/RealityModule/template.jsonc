@@ -2,6 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "RealityModule",
   "category": "gov",
+  "canActIndependently": true,
   "description": "Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least {{minimumBondFormatted}} of the oracle's bond token, stays open for {{questionTimeoutFormatted}} after the last answer, can execute after a further {{questionCooldownFormatted}} and expires {{answerExpirationFormatted}} later.",
   "ignoreMethods": [
     "DOMAIN_SEPARATOR_TYPEHASH",

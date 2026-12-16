@@ -10,15 +10,13 @@
     "totalShares",
     "cumulativeFeePerShare"
   ],
-  "dependencies": {
-    "keeper": false
-  },
   "fields": {
     "owner": {
       "severity": "HIGH",
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["keeper"],
           "description": "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity."
         }
       ]

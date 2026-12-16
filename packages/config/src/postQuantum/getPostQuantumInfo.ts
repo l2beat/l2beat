@@ -103,8 +103,9 @@ export function getPostQuantumInfo(
     if (patch.exclude.includes(address)) continue
     const name = entry.name ?? ChainSpecificAddress.address(address)
 
-    if (entry.proxyType === 'gnosis safe') {
-      // A Safe matters to a project only through what it is allowed to do.
+    if (entry.proxyType === 'gnosis safe' || entry.proxyType === 'NXV proxy') {
+      // A Safe (or NXV Safe-fork multisig) matters to a project only through
+      // what it is allowed to do.
       if (!holdsPermission(entry)) continue
       result.push({
         address,

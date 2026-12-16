@@ -15,6 +15,26 @@
     "ejectingSubVaultShares"
   ],
   "fields": {
+    "metaVaultAdmin": {
+      "severity": "HIGH",
+      "description": "Admin of the parent meta vault.",
+      "handler": {
+        "type": "call",
+        "address": "{{metaVault}}",
+        "method": "function admin() view returns (address)",
+        "args": []
+      },
+      "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved by the DAO in VaultsRegistry."
+        },
+        {
+          "type": "interact",
+          "description": "add and eject sub-vaults and appoint the sub-vaults curator."
+        }
+      ]
+    },
     "getSubVaults": {
       "severity": "HIGH",
       "description": "Vaults this meta vault deposits into."

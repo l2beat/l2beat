@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "UpgradeGatekeeper",
+  "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+  "fields": {
+    "noticePeriod": {
+      "handler": {
+        "type": "call",
+        "address": "{{mainContract}}",
+        "method": "function getNoticePeriod() view returns (uint256)",
+        "args": []
+      },
+      "description": "Notice period in seconds read from mainContract."
+    },
+    "getMaster": {
+      "severity": "HIGH",
+      "permissions": [
+        {
+          "type": "act",
+          "delay": "{{noticePeriod}}"
+        }
+      ]
+    }
+  }
+}

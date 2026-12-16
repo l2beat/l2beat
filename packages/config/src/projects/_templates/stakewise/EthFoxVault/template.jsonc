@@ -34,8 +34,12 @@
       "severity": "HIGH",
       "permissions": [
         {
+          "type": "upgrade",
+          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry."
+        },
+        {
           "type": "interact",
-          "description": "appoint the keys manager, fee recipient and blocklist manager, and upgrade the vault to the next implementation approved by the vault registry, with no delay."
+          "description": "appoint the keys manager, fee recipient and blocklist manager, with no delay."
         }
       ]
     },
