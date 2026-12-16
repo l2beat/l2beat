@@ -6,23 +6,9 @@ export const privacyPoolsCompliance = definePrivacyCompliance({
   entryScreening: true,
   powers: [
     {
-      ladder: 'privacy',
-      rung: 2,
-      text: "0xbow's ASP can drop an approved deposit from its latest list, which every private withdrawal must prove against.",
-      sources: [
-        {
-          contract: 'PrivacyPoolsEntrypoint',
-          title: 'updateRoot: the postman sets a new root with no delay',
-        },
-        {
-          contract: 'PrivacyPoolETH',
-          title: 'validWithdrawal: only the latest ASP root is accepted',
-        },
-      ],
-    },
-    {
       ladder: 'funds',
       rung: 2,
+      holders: [{ role: 'ASP', entity: '0xbow' }],
       text: "0xbow's ASP can block a private withdrawal, but the depositing address can always ragequit from the immutable pool in public.",
       sources: [
         {

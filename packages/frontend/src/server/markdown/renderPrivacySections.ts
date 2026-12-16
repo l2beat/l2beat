@@ -29,7 +29,10 @@ import {
   getUncoveredAdversaries,
   getWaitInstruction,
 } from '~/pages/privacy/adviceUi'
-import { COMPLIANCE, getComplianceIntro } from '~/pages/privacy/complianceUi'
+import {
+  COMPLIANCE,
+  getComplianceLayerLabel,
+} from '~/pages/privacy/complianceUi'
 import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
   formatBucketLabel,
@@ -195,34 +198,41 @@ export function renderPrivacyAdvice({
 }
 
 /**
- * The ladders as the rung they reach, with every rung listed for context,
- * then what a user can prove and the requirements met, like the HTML.
+ * Where the project stands on privacy and on funds, for the protocol and the
+ * reference app apart when they differ, then what a user can prove, like the
+ * HTML.
  */
 export function renderPrivacyCompliance({
   compliance,
   referenceAppLabel,
 }: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
-  const { disclosure, disclosureLevels, requirements } = compliance
+  const { disclosure, disclosureLevels } = compliance
   const level =
     disclosure &&
     disclosureLevels.find((info) => info.level === disclosure.level)
-  const met = requirements.filter((requirement) => requirement.met)
-  const unmet = requirements.filter((requirement) => !requirement.met)
   return joinBlocks([
-    getComplianceIntro(referenceAppLabel),
     compliance.description,
-    ...compliance.ladders.map((ladder) => {
-      const rung = ladder.rungs.find((r) => r.rung === ladder.rung)
-      if (!rung) throw new Error(`No rung ${ladder.rung} on ${ladder.id}`)
-      return joinBlocks([
-        `**${ladder.label}:** ${withSentiment(`rung ${ladder.rung} of ${ladder.rungs.length}, ${rung.label}`, ladder.sentiment)}. ${rung.description}${ladder.power ? ` ${ladder.power.text}` : ''}`,
-        ladder.power ? renderSources(ladder.power.sources) : '',
-        `Rungs, best first: ${ladder.rungs.map((r) => r.label).join('; ')}.`,
-      ])
-    }),
+    ...compliance.ladders.flatMap((ladder) =>
+      ladder.items.map((item) => {
+        const label = item.layer
+          ? `${ladder.label}, ${getComplianceLayerLabel(item.layer, referenceAppLabel)}`
+          : ladder.label
+        return joinBlocks([
+          `**${label}:** ${item.label}. ${item.description}`,
+          bulletList(
+            item.powers.map((power) => {
+              const source = power.sources.find((s) => 'url' in s)
+              return source
+                ? `${power.text} ${link(source.title, source.url)}`
+                : power.text
+            }),
+          ),
+        ])
+      }),
+    ),
     level && disclosure
       ? joinBlocks([
-          `**${COMPLIANCE.disclosureLabel}:** ${withSentiment(`${level.label}, ${disclosure.level} of ${disclosureLevels.length}`, level.sentiment)}. ${level.description} ${disclosure.text}`,
+          `**${COMPLIANCE.disclosureLabel}:** ${level.label}. ${level.description} ${disclosure.text} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
           bulletList([
             disclosure.verifiableWithoutOperator
               ? COMPLIANCE.verifiableWithoutOperator
@@ -234,13 +244,6 @@ export function renderPrivacyCompliance({
           renderSources(disclosure.sources),
         ])
       : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
-    joinBlocks([
-      `**${COMPLIANCE.requirementsLabel}**`,
-      bulletList([
-        ...met.map((r) => `Yes: ${r.label}`),
-        ...unmet.map((r) => `No: ${r.label}`),
-      ]),
-    ]),
   ])
 }
 

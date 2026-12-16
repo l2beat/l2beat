@@ -11,7 +11,20 @@ export const hinkalCompliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'privacy',
-      rung: 4,
+      rung: 1,
+      text: "The contracts check no addresses and store each note's ciphertext unread, so a client can seal notes to the recipient alone.",
+      sources: [
+        {
+          contract: 'HinkalHelper',
+          title: 'Encrypted outputs only need to be present',
+        },
+      ],
+    },
+    {
+      ladder: 'privacy',
+      layer: 'app',
+      rung: 3,
+      holders: [{ role: 'enclave', entity: 'Hinkal' }],
       text: "Hinkal can decrypt every note with its enclave key and group each account's notes, with no record the user can check.",
       sources: [
         {
@@ -22,32 +35,23 @@ export const hinkalCompliance = definePrivacyCompliance({
       ],
     },
     {
-      ladder: 'privacy',
-      rung: 2,
-      text: "Hinkal's servers keep re-screening depositors, and a flagged depositor can then only withdraw publicly.",
-      sources: [
-        {
-          title: 'Compliance: flagged depositors lose private transfers',
-          url: 'https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance',
-          checked: '2026-11-27',
-        },
-      ],
-    },
-    {
       ladder: 'funds',
-      rung: 2,
-      text: "Hinkal's relayers can refuse a spend, but the contract accepts one the user submits in public with Hinkal's SDK.",
+      rung: 1,
+      text: 'The contracts check no addresses and accept a spend its signer submits directly, so no one can block one.',
       sources: [
         {
           contract: 'HinkalHelper',
           title: 'Accepts a spend sent by its own signer, without a relayer',
         },
-        {
-          title:
-            'Relay requests carry the commitments, amounts and nullifiers of the spent notes',
-          url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs`,
-          checked: '2026-11-24',
-        },
+      ],
+    },
+    {
+      ladder: 'funds',
+      layer: 'app',
+      rung: 2,
+      holders: [{ role: 'relayers', entity: 'Hinkal' }],
+      text: "Hinkal's relayers can refuse a spend, but the contract accepts one the user submits in public with Hinkal's SDK.",
+      sources: [
         {
           title: 'Hinkal Wallet 0.0.65 sends every transaction to a relayer',
           url: REFERENCE_APP.url,

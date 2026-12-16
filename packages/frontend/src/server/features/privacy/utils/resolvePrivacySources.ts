@@ -70,10 +70,13 @@ export function resolveComplianceSources(
     ...compliance,
     ladders: compliance.ladders.map((ladder) => ({
       ...ladder,
-      power: ladder.power && {
-        ...ladder.power,
-        sources: ladder.power.sources.flatMap(resolve),
-      },
+      items: ladder.items.map((item) => ({
+        ...item,
+        powers: item.powers.map((power) => ({
+          ...power,
+          sources: power.sources.flatMap(resolve),
+        })),
+      })),
     })),
     disclosure: compliance.disclosure && {
       ...compliance.disclosure,

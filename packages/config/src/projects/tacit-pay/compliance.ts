@@ -1,7 +1,4 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
-import { TACIT_COMMIT, TACIT_REPOSITORY } from './adversaries'
-
-const TACIT = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 
 export const tacitPayCompliance = definePrivacyCompliance({
   description:
@@ -13,20 +10,13 @@ export const tacitPayCompliance = definePrivacyCompliance({
       text: 'No one can refuse a deposit or view notes: nothing screens users, and only the user holds their viewing key.',
       sources: [
         { contract: 'TacitEvmPool', title: 'No owner, allowlist or admin' },
-        {
-          title: "Keys derive from the user's own wallet signature",
-          url: TACIT + 'dapp/identity-message.js',
-        },
       ],
     },
     {
       ladder: 'funds',
       rung: 1,
       text: 'No one can block a withdrawal: the pool is immutable and unpausable, and users can submit their own proofs.',
-      sources: [
-        { contract: 'TacitEvmPool' },
-        { section: 'upgrades-and-governance' },
-      ],
+      sources: [{ contract: 'TacitEvmPool' }],
     },
   ],
 })

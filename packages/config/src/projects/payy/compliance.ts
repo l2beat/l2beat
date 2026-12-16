@@ -10,7 +10,8 @@ export const payyCompliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'privacy',
-      rung: 4,
+      rung: 3,
+      holders: [{ role: 'backend', entity: 'Payy' }],
       text: "Payy's backend ties each wallet to its KYC record and the notes the app reports, with no record the user can check.",
       sources: [
         {
@@ -18,22 +19,18 @@ export const payyCompliance = definePrivacyCompliance({
             'Wallet table: deposit address, KYC, country, IP country, fraud block',
           url: PAYY + 'pkg/database/src/schema.rs#L464-L481',
         },
-        {
-          title: 'Session bound to a wallet address by signature',
-          url: PAYY + 'pkg/guild-interface/src/auth.rs#L1-L16',
-        },
       ],
     },
     {
       ladder: 'funds',
       rung: 3,
+      holders: [{ role: 'validator', entity: 'Payy' }],
       text: "Payy's only validator can refuse any user's transactions, and no exit works without it.",
       sources: [
         {
           contract: 'RollupV1',
           title: 'verifyRollup: only the prover, with validator signatures',
         },
-        { section: 'permissions' },
       ],
     },
   ],

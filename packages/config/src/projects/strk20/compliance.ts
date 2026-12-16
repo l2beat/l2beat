@@ -11,32 +11,25 @@ export const strk20Compliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'privacy',
-      rung: 4,
+      rung: 3,
+      holders: [{ role: 'auditor key' }],
       text: "The unknown holder of the auditor key can decrypt every user's viewing key, and governance can replace it at once.",
       sources: [
         {
           title: 'Viewing key escrowed to the auditor key onchain',
           url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
         },
-        {
-          title: 'set_auditor_public_key: only the security governor',
-          url: SNP + 'packages/privacy/src/interface.cairo#L790-L820',
-        },
-        { section: 'upgrades-and-governance' },
       ],
     },
     {
       ladder: 'funds',
       rung: 2,
+      holders: [{ role: 'screener key' }],
       text: 'The holder of the screener key must sign every deposit from a Starknet address, and nothing screens a withdrawal.',
       sources: [
         {
           title: 'Deposits require a screening attestation',
           url: SNP + 'packages/privacy/src/interface.cairo#L530-L545',
-        },
-        {
-          title: 'Transfers and withdrawals carry no screening attestation',
-          url: SNP + 'packages/privacy/src/interface.cairo#L444-L449',
         },
       ],
     },

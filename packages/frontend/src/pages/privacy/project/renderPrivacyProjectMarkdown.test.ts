@@ -398,27 +398,30 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     })
   })
 
-  it('gives each compliance ladder its rung, the power behind it and its sources', () => {
+  it('gives each compliance ladder its rung by name, with each power and its link', () => {
     const compliance = getSection(
       renderPrivacyProjectMarkdown(ENTRY),
       'Compliance',
     )
 
     expect(compliance).toInclude(
-      '**Privacy:** rung 1 of 4, Nobody can see or revoke (sentiment: good).',
+      "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
     )
     expect(compliance).toInclude(
-      '**Funds:** rung 2 of 4, Refused at entry, or public exit only (sentiment: warning).',
+      '**Funds, Protocol:** Nobody can stop exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
     )
     expect(compliance).toInclude(
-      'Relayers can refuse a withdrawal.\n\n**Sources**\n\n- [Relayer docs](https://example.com/relayers)',
+      '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
     )
     expect(compliance).toInclude(
-      '**What you can prove:** One payment, 1 of 4 (sentiment: good).',
+      '- The app hides listed payments. [Scanner](https://example.com/scanner)\n- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
     )
+    expect(compliance).toInclude('**User self-disclosure:** One payment.')
     expect(compliance).toInclude(
-      '**Compliance requirements it can meet**\n\n- Yes: Proofs made by the user\n- No: Screening at entry',
+      'Available in [The app](https://example.com/app).',
     )
+    expect(compliance).not.toInclude('sentiment')
+    expect(compliance).not.toInclude('rung')
   })
 
   it('lists the window of each exit channel with its sentence', () => {
@@ -761,7 +764,23 @@ const SECTIONS: ProjectDetailsSection[] = [
         powers: [
           {
             ladder: 'funds',
+            rung: 1,
+            text: 'The pool screens no one.',
+            sources: [{ title: 'Pool', url: 'https://example.com/pool' }],
+          },
+          {
+            ladder: 'funds',
+            layer: 'app',
             rung: 2,
+            holders: [{ role: 'relayers', entity: 'Acme' }],
+            text: 'The app hides listed payments.',
+            sources: [{ title: 'Scanner', url: 'https://example.com/scanner' }],
+          },
+          {
+            ladder: 'funds',
+            layer: 'app',
+            rung: 2,
+            holders: [{ role: 'relayers', entity: 'Acme' }],
             text: 'Relayers can refuse a withdrawal.',
             sources: [
               { title: 'Relayer docs', url: 'https://example.com/relayers' },
@@ -770,6 +789,7 @@ const SECTIONS: ProjectDetailsSection[] = [
         ],
         disclosure: {
           level: 1,
+          tool: { name: 'The app', url: 'https://example.com/app' },
           text: 'The app reports one withdrawal with its deposit.',
           verifiableWithoutOperator: true,
           singleVerifier: true,

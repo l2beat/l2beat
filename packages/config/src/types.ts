@@ -1670,7 +1670,7 @@ export type PrivacySource =
 
 export type PrivacyComplianceLadderId = 'privacy' | 'funds'
 
-/** 1 is the best rung. Both ladders have four rungs. */
+/** 1 is the best rung. Privacy has three rungs and funds four. */
 export type PrivacyComplianceRung = 1 | 2 | 3 | 4
 
 /**
@@ -1682,13 +1682,42 @@ export type PrivacyComplianceRung = 1 | 2 | 3 | 4
  * lets them route around belongs in the description.
  * Rung 1 states that the ladder has no power, with the evidence for that.
  */
+/** Who holds a power: the part of the system, and who runs it if known. */
+export interface PrivacyComplianceHolder {
+  /**
+   * What the system calls the holder, read from the contracts or the app:
+   * "ASP", "relayers", "screener key". Lower case unless it is a name.
+   */
+  role: string
+  /**
+   * The team or company that runs the role, e.g. "0xbow". Only when the
+   * project's contracts, terms, docs or code name it. Omitted otherwise, and
+   * the page then says the holder is not identified.
+   */
+  entity?: string
+}
+
 export interface PrivacyCompliancePower {
   ladder: PrivacyComplianceLadderId
   rung: PrivacyComplianceRung
-  /** One short sentence naming the power and its holder, shown on the rung. */
+  /**
+   * Who holds the power, named in place of "Someone" in the rung's sentence.
+   * At least one on rung 2 or worse, none on rung 1.
+   */
+  holders?: PrivacyComplianceHolder[]
+  /**
+   * 'app' when the protocol's contracts accept the action without this power,
+   * so an app that anyone could build avoids it. Such a power needs a protocol
+   * power beside it on its ladder, with the evidence for what the protocol
+   * allows. Omitted for a protocol power: one the contracts or the chain
+   * enforce, or one held by an app the project cannot be used without.
+   */
+  layer?: 'app'
+  /** One short sentence naming the power and its holder, shown under the rung. */
   text: string
   /** A logged lens that can read activity from before it was granted is red. */
   reachesPastHistory?: true
+  /** Exactly one: the source that proves the power, shown as its link. */
   sources: PrivacySource[]
 }
 
@@ -1701,6 +1730,8 @@ export type PrivacyDisclosureLevel = 1 | 2 | 3 | 4
  */
 export interface PrivacyDisclosureTool {
   level: PrivacyDisclosureLevel
+  /** The app or tool a user makes the disclosure with, linked from the page. */
+  tool: { name: string; url: string }
   /** One short sentence naming the tool. */
   text: string
   /** The verifier checks the proof itself, not an operator's word. */
@@ -1714,7 +1745,7 @@ export interface PrivacyDisclosureTool {
 export interface PrivacyComplianceConfig {
   /** What compliance machinery exists and who runs it, in a few sentences. Markdown. */
   description: string
-  /** Every power found; each ladder shows its worst one. */
+  /** Every power found. Each is shown, the worst of its layer first. */
   powers: PrivacyCompliancePower[]
   /** Omitted when no tool exists. */
   disclosure?: PrivacyDisclosureTool
@@ -1732,37 +1763,36 @@ export interface PrivacyComplianceConfig {
   locationBlocking?: true
 }
 
-export type PrivacyComplianceRequirementId =
-  | 'entryScreening'
-  | 'locationBlocking'
-  | 'exclusionAfterEntry'
-  | 'freeze'
-  | 'seizure'
-  | 'authorityView'
-  | 'userProof'
-  | 'identityAtEntry'
-
 export interface PrivacyComplianceRungInfo {
   rung: PrivacyComplianceRung
   label: string
   description: string
 }
 
+export type PrivacyComplianceLayer = 'protocol' | 'app'
+
+/**
+ * A rung one layer reaches, with the powers that put it there. Its
+ * description names the holders of those powers.
+ */
+export interface PrivacyComplianceLadderItem extends PrivacyComplianceRungInfo {
+  /** Set only when the reference app adds a power the protocol does not have. */
+  layer?: PrivacyComplianceLayer
+  /** Empty on rung 1 of a layer without powers. */
+  powers: PrivacyCompliancePower[]
+}
+
 export interface PrivacyComplianceLadder {
   id: PrivacyComplianceLadderId
   label: string
-  rungs: PrivacyComplianceRungInfo[]
   /** The worst rung among the ladder's powers, 1 without any. */
   rung: PrivacyComplianceRung
   sentiment: PrivacyAdversarySentiment
-  /** The power that sets the rung. */
-  power?: PrivacyCompliancePower
-}
-
-export interface PrivacyComplianceRequirement {
-  id: PrivacyComplianceRequirementId
-  label: string
-  met: boolean
+  /**
+   * One item for each rung a layer reaches, worst first. The protocol comes
+   * before the reference app when they differ.
+   */
+  items: PrivacyComplianceLadderItem[]
 }
 
 export interface PrivacyDisclosureLevelInfo {
@@ -1777,7 +1807,6 @@ export interface ProjectPrivacyCompliance {
   ladders: PrivacyComplianceLadder[]
   disclosureLevels: PrivacyDisclosureLevelInfo[]
   disclosure?: PrivacyDisclosureTool
-  requirements: PrivacyComplianceRequirement[]
 }
 
 /** What a project author writes. definePrivacyAdversaries derives the rest. */

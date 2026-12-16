@@ -3,9 +3,9 @@ import type {
   PrivacyComplianceConfig,
   PrivacyComplianceLadder,
   PrivacyComplianceLadderId,
+  PrivacyComplianceLadderItem,
+  PrivacyComplianceLayer,
   PrivacyCompliancePower,
-  PrivacyComplianceRequirementId,
-  PrivacyComplianceRung,
   PrivacyComplianceRungInfo,
   PrivacyDisclosureLevel,
   PrivacyDisclosureLevelInfo,
@@ -14,12 +14,18 @@ import type {
 
 /**
  * The compliance framework. A lens is worse than a gate: with a gate the
- * user knows and can go elsewhere, with a lens they don't. Each ladder's
+ * user knows and can go elsewhere, with a lens they don't. Privacy rates
+ * only who can see. Forcing funds already inside to leave in public is a
+ * gate, rated on the funds ladder. Each ladder's
  * headline is its worst rung; scope, reach and holder never move a rung.
  * A power sets a rung only if a user of the reference app cannot avoid it:
  * one the app lets them route around is described, not graded. It must also
  * be able to target a chosen user or chosen funds: pausing or rewriting
  * everything at once is a governance risk, which the risk summary covers.
+ * A power is the app's, not the protocol's, when the protocol's contracts
+ * accept the action without it, so an app that anyone could build avoids it.
+ * Its ladder then shows the protocol and the reference app apart. Where the
+ * project cannot be used without the app, the app's powers are the protocol's.
  */
 export const PRIVACY_COMPLIANCE_LADDERS: Record<
   PrivacyComplianceLadderId,
@@ -35,27 +41,19 @@ export const PRIVACY_COMPLIANCE_LADDERS: Record<
     rungs: [
       {
         rung: 1,
-        label: 'Nobody can see or revoke',
-        description:
-          "No one can take privacy away from funds inside or view them without the user's consent.",
+        label: 'Nobody can see',
+        description: "No one can view users' activity without their consent.",
         sentiment: 'good',
       },
       {
         rung: 2,
-        label: 'Revoked after entry, with notice',
-        description:
-          'Someone can take privacy away from funds already inside, in a way the user can see.',
-        sentiment: 'warning',
-      },
-      {
-        rung: 3,
         label: 'Logged lens',
         description:
           "Someone can view users' activity without their consent, and the code records each access. Red when it reaches activity from before access was granted.",
         sentiment: 'warning',
       },
       {
-        rung: 4,
+        rung: 3,
         label: 'Silent lens',
         description:
           "Someone can view users' activity without their consent and without a record the user can check.",
@@ -132,55 +130,24 @@ export const PRIVACY_DISCLOSURE_LEVELS: PrivacyDisclosureLevelInfo[] = [
   },
 ]
 
-/** Each label completes "Compliance requirements it can meet:". */
-export const PRIVACY_COMPLIANCE_REQUIREMENTS: Record<
-  PrivacyComplianceRequirementId,
-  string
-> = {
-  entryScreening: 'Screening at entry',
-  locationBlocking: 'Location blocking',
-  exclusionAfterEntry: 'Exclusion after entry',
-  freeze: 'Freezing funds',
-  seizure: 'Seizing funds',
-  authorityView: 'Viewing users without their consent',
-  userProof: 'Proofs made by the user',
-  identityAtEntry: 'Identity checks at entry',
-}
-
-const REQUIREMENT_ORDER: PrivacyComplianceRequirementId[] = [
-  'entryScreening',
-  'locationBlocking',
-  'exclusionAfterEntry',
-  'freeze',
-  'seizure',
-  'authorityView',
-  'userProof',
-  'identityAtEntry',
-]
-
 /**
- * Derives each ladder's rung from its worst power and the requirements the
- * powers meet, so the headline can't contradict the powers behind it.
+ * Derives each ladder's rung from its worst power, so the headline can't
+ * contradict the powers behind it. Every power is shown under its own rung,
+ * whose sentence names the holders of its powers.
+ * A ladder with an app power shows the protocol and the reference app apart.
  */
 export function definePrivacyCompliance(
   config: PrivacyComplianceConfig,
 ): ProjectPrivacyCompliance {
-  const hasPower = (
-    ladder: PrivacyComplianceLadderId,
-    test: (rung: PrivacyComplianceRung) => boolean,
-  ) => config.powers.some((p) => p.ladder === ladder && test(p.rung))
-
-  const met: Record<PrivacyComplianceRequirementId, boolean> = {
-    entryScreening: config.entryScreening === true,
-    locationBlocking: config.locationBlocking === true,
-    exclusionAfterEntry: hasPower('privacy', (rung) => rung === 2),
-    freeze: hasPower('funds', (rung) => rung >= 3),
-    seizure: hasPower('funds', (rung) => rung === 4),
-    authorityView: hasPower('privacy', (rung) => rung >= 3),
-    userProof: config.disclosure !== undefined,
-    identityAtEntry: config.identityAtEntry === true,
+  // One link a reader can check beats several they skip.
+  if (config.powers.some((power) => power.sources.length !== 1)) {
+    throw new Error('Each power takes exactly one source')
   }
-
+  for (const { rung, holders = [] } of config.powers) {
+    if ((rung === 1) !== (holders.length === 0)) {
+      throw new Error('A power names its holders, unless it is on rung 1')
+    }
+  }
   const ladders = PRIVACY_COMPLIANCE_LADDER_ORDER.map((id) =>
     getLadder(id, config.powers),
   )
@@ -197,11 +164,6 @@ export function definePrivacyCompliance(
     ladders,
     disclosureLevels: PRIVACY_DISCLOSURE_LEVELS,
     disclosure: config.disclosure,
-    requirements: REQUIREMENT_ORDER.map((id) => ({
-      id,
-      label: PRIVACY_COMPLIANCE_REQUIREMENTS[id],
-      met: met[id],
-    })),
   }
 }
 
@@ -211,27 +173,102 @@ function getLadder(
 ): PrivacyComplianceLadder {
   const { label, rungs } = PRIVACY_COMPLIANCE_LADDERS[id]
   const onLadder = powers.filter((p) => p.ladder === id)
-  if (onLadder.some((p) => p.rung === 1) && onLadder.length > 1) {
-    throw new Error(`A rung 1 ${id} power says there is no other power`)
+  for (const { rung } of onLadder) {
+    if (!rungs[rung - 1])
+      throw new Error(`The ${id} ladder has no rung ${rung}`)
   }
-  const power = onLadder.reduce<PrivacyCompliancePower | undefined>(
-    (worst, p) => (worst === undefined || p.rung > worst.rung ? p : worst),
-    undefined,
-  )
-  const rung = power?.rung ?? 1
-  const info = rungs[rung - 1]
-  if (!info) throw new Error(`The ${id} ladder has no rung ${rung}`)
+  const app = onLadder.filter((p) => p.layer === 'app')
+  const protocol = onLadder.filter((p) => p.layer !== 'app')
+  for (const layer of [protocol, app]) {
+    if (layer.some((p) => p.rung === 1) && layer.length > 1) {
+      throw new Error(`A rung 1 ${id} power says its layer has no other power`)
+    }
+  }
+  if (app.length > 0 && protocol.length === 0) {
+    throw new Error(`An app ${id} power needs a protocol power beside it`)
+  }
+
+  // One item for each rung the layer reaches, worst first.
+  const getItems = (
+    layerPowers: PrivacyCompliancePower[],
+    layer?: PrivacyComplianceLayer,
+  ): PrivacyComplianceLadderItem[] =>
+    rungs
+      .filter((info) =>
+        layerPowers.length === 0
+          ? info.rung === 1
+          : layerPowers.some((p) => p.rung === info.rung),
+      )
+      .map(({ sentiment: _, ...info }) => {
+        const onRung = layerPowers.filter((p) => p.rung === info.rung)
+        return {
+          ...info,
+          description: nameHolders(info.description, onRung),
+          layer,
+          powers: onRung,
+        }
+      })
+      .reverse()
+
+  const worst = getWorst(onLadder)
+  const rung = worst?.rung ?? 1
   return {
     id,
     label,
-    rungs: rungs.map(({ sentiment: _, ...rest }) => rest),
     rung,
     sentiment:
-      rung === 3 && id === 'privacy' && power?.reachesPastHistory
+      rung === 2 && id === 'privacy' && worst?.reachesPastHistory
         ? 'bad'
-        : info.sentiment,
-    power,
+        : rungs[rung - 1].sentiment,
+    items:
+      app.length > 0
+        ? [...getItems(protocol, 'protocol'), ...getItems(app, 'app')]
+        : getItems(protocol),
   }
+}
+
+const SOMEONE = 'Someone'
+
+/**
+ * Puts the holders of a rung's powers in place of "Someone": "0xbow (ASP)"
+ * where the entity is known, "The screener key, holder not identified," where
+ * it is not. An entity is named once, with all its roles.
+ */
+function nameHolders(description: string, powers: PrivacyCompliancePower[]) {
+  const holders = powers.flatMap((p) => p.holders ?? [])
+  if (holders.length === 0) return description
+  if (!description.startsWith(SOMEONE)) {
+    throw new Error(`No "${SOMEONE}" to name the holders in: ${description}`)
+  }
+  const names: string[] = []
+  const entities = uniq(holders.flatMap((h) => (h.entity ? [h.entity] : [])))
+  for (const entity of entities) {
+    const roles = holders.filter((h) => h.entity === entity).map((h) => h.role)
+    names.push(`${entity} (${uniq(roles).join(', ')})`)
+  }
+  const unnamed = holders.filter((h) => !h.entity).map((h) => h.role)
+  for (const role of uniq(unnamed)) {
+    names.push(`the ${role}, holder not identified,`)
+  }
+  const last = names.pop()
+  const subject = names.length > 0 ? `${names.join(', ')} and ${last}` : last
+  if (!subject) return description
+  return (
+    subject.charAt(0).toUpperCase() +
+    subject.slice(1) +
+    description.slice(SOMEONE.length)
+  )
+}
+
+function uniq(values: string[]) {
+  return [...new Set(values)]
+}
+
+function getWorst(powers: PrivacyCompliancePower[]) {
+  return powers.reduce<PrivacyCompliancePower | undefined>(
+    (worst, p) => (worst === undefined || p.rung > worst.rung ? p : worst),
+    undefined,
+  )
 }
 
 export function getPrivacyDisclosureLevel(

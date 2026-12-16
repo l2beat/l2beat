@@ -810,7 +810,7 @@ describe('getProjects', () => {
       expect(missing).toEqual([])
     })
 
-    // The rung shows the text and links in one line, so each stays short and checkable.
+    // Each power shows its text and its link in one line, so each stays short and checkable.
     it('every shown compliance power is one short sentence with checkable sources', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
@@ -823,7 +823,9 @@ describe('getProjects', () => {
         )
         const shown = [
           ...compliance.ladders.flatMap((ladder) =>
-            ladder.power ? [{ id: ladder.id, ...ladder.power }] : [],
+            ladder.items.flatMap((item) =>
+              item.powers.map((power) => ({ id: ladder.id, ...power })),
+            ),
           ),
           ...(compliance.disclosure
             ? [{ id: 'disclosure', ...compliance.disclosure }]

@@ -16,23 +16,33 @@ export const umbraCompliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'funds',
-      rung: 2,
-      text: "ScopeLift's app and relayer can refuse a withdrawal, but the stealth key withdraws from any other wallet.",
+      rung: 1,
+      text: 'The contract screens no one: a stealth address withdraws its tokens itself, or through any relayer it signs for.',
       sources: [
         {
           contract: 'Umbra',
-          title: 'withdrawToken: callable by the stealth address',
+          title: 'withdrawToken and withdrawTokenOnBehalf: no blocklist',
         },
-        SCREENING_LISTS,
-        {
-          title: 'Withdrawing checks the destination',
-          url: UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L788',
-        },
-        {
-          title: 'Token withdrawals go through the relayer',
-          url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L792-L822',
-        },
+      ],
+    },
+    {
+      ladder: 'funds',
+      layer: 'app',
+      rung: 2,
+      holders: [
+        { role: 'app', entity: 'ScopeLift' },
+        { role: 'relayer', entity: 'ScopeLift' },
+      ],
+      text: "ScopeLift's app and relayer can refuse a withdrawal, but the stealth key withdraws from any other wallet.",
+      sources: [SCREENING_LISTS],
+    },
+    {
+      ladder: 'funds',
+      layer: 'app',
+      rung: 2,
+      holders: [{ role: 'app', entity: 'ScopeLift' }],
+      text: "ScopeLift's app hides payments from or to listed addresses, which the stealth key still withdraws from another wallet.",
+      sources: [
         {
           title: 'Scanning drops payments from or to listed addresses',
           url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L419-L430',
