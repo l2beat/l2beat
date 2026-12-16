@@ -36,7 +36,7 @@ export function calculateCalldataGasUsed(tx: CalldataTx) {
 
   const compute = tx.gas_used - standardCalldata - 21_000
 
-  if (compute >= 1.5 * standardCalldata) {
+  if (compute > 1.5 * standardCalldata) {
     return standardCalldata
   }
 

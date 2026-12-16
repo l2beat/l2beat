@@ -24,6 +24,10 @@
       "sinceBlock": 20323396,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000014"
+        ],
         "$implementation": "eth:0x24574dbF51a36b8ffaAf07B3B44eC0a261731fB2",
         "$pastUpgrades": [
           [
@@ -62,6 +66,7 @@
       "sinceTimestamp": 1721184719,
       "sinceBlock": 20323376,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -70,6 +75,7 @@
           "eth:0xa8AC7D03BEb92Fa3E6030AEB21629D00Ffb66dD7",
           "eth:0x08A650c7ADF9c79a7d4157FCb8E670D9645e3A91"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x12ba84052660a9bcc144342502ff6b3004679dd27d48adf472efd1b7824c18eb",
         "getChainId": 1,
@@ -105,6 +111,8 @@
       "sinceBlock": 20323388,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x5206FAA5f1686697188FAe8e6347eAc5575Ed6e3",
         "$pastUpgrades": [
           [
@@ -160,6 +168,7 @@
       "sinceTimestamp": 1737905915,
       "sinceBlock": 21709637,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -168,6 +177,7 @@
           "eth:0xa8AC7D03BEb92Fa3E6030AEB21629D00Ffb66dD7",
           "eth:0x49eC5Bd8C9cC35Ce26b87E534d2E36980621dDD2"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x1978407b2bfcb61fd0bc2d6295bb57169df87b3c86da52e3e58ff08747bf1dc7",
         "getChainId": 1,
@@ -199,6 +209,10 @@
       "sinceBlock": 20323392,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0x2705B4628552F8F9E5f39DBb5a3Ec47B20cf6EA3",
         "$pastUpgrades": [
           [
@@ -295,6 +309,7 @@
       "sinceTimestamp": 1721184755,
       "sinceBlock": 20323379,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0xF1C911e0c1E6dd08c8a7C80c9890e2037e0504c6",
         "isUpgrading": false,
@@ -323,6 +338,10 @@
       "sinceBlock": 20323394,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000007",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": false,
         "$implementation": "eth:0xe691A05BE8323Ce70A30A7ef733962A0d3b238E2",
         "$pastUpgrades": [
@@ -386,6 +405,8 @@
       "sinceBlock": 20323395,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x06Be6cB1bDaFa97662F629383B32E75aD46b312A",
         "$pastUpgrades": [
           [
@@ -445,6 +466,13 @@
       "sinceBlock": 20323391,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x4200000000000000000000000000000000000015",
+          "eth:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0x387422038358EE160aC57Dcd7aF73F9CC9401749",
         "$pastUpgrades": [
           [
@@ -501,6 +529,8 @@
       "sinceBlock": 20323398,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xf31575705C047eC4D3Eb05F0917B9aA404179e3A",
         "$pastUpgrades": [
           [
@@ -580,6 +610,8 @@
       "sinceBlock": 20323382,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x8486fB8acCE33702EAd543D234e904eDfB35E220",
         "$pastUpgrades": [
           [
@@ -619,6 +651,11 @@
       "sinceBlock": 20323393,
       "values": {
         "$admin": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000010",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0x5Bf18b3c88b0B04BDC2C8F0c55362D14aCFB2168",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -654,6 +691,7 @@
       "sinceTimestamp": 1721184731,
       "sinceBlock": 20323377,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x7617f4a55d62b9EE49578D9C90593e58E607415F"
       },

@@ -20,6 +20,10 @@
       "sinceBlock": 23397515,
       "values": {
         "$admin": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"
+        ],
         "$implementation": "eth:0x26C45Df28dABb4DC43fC980913C0501cBC3D69F2",
         "$pastUpgrades": [
           [
@@ -111,6 +115,7 @@
       "sinceTimestamp": 1728943067,
       "sinceBlock": 20966635,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -120,6 +125,7 @@
           "eth:0x3Bc72A56F9036B94ad14BF082bF93731e0545255",
           "eth:0x953A9Df5Dc482A36fF3E0AB7D3C38f3fc40CB722"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x89a4b461d7d0ebc4cbf656eccda8c499236d20a7445adf4d25e2bbc6f9882190",
         "getChainId": 1,
@@ -165,6 +171,10 @@
       "sinceTimestamp": 1784751431,
       "sinceBlock": 25590598,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9f5C39a2790f38542065E7854b90407371923375",
+          "eth:0xd22cA89e8991FCE568456914c616d303e3142395"
+        ],
         "$immutable": true,
         "FFLONK_VERIFIER": "eth:0x9f5C39a2790f38542065E7854b90407371923375",
         "PLONK_VERIFIER": "eth:0xd22cA89e8991FCE568456914c616d303e3142395",
@@ -209,7 +219,9 @@
       "sinceTimestamp": 1784751431,
       "sinceBlock": 25590598,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "verificationKeyHash": "0x34e7f769253b128e4ac6fbf71b3f8471d507c4f93bc50dcf26509ed1bae25122"
       },
       "fieldMeta": {
@@ -256,6 +268,7 @@
       "sinceTimestamp": 1729084139,
       "sinceBlock": 20978324,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x2e5BE1479cF661eeD9F526b7926eA87F6A5dD6a9",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -296,6 +309,7 @@
       "sinceTimestamp": 1784751431,
       "sinceBlock": 25590598,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "verificationKeyHash": "0x18bdc7272350532ca7c3d4d613f0f22aa4100bcddd06722b2f8c6896ca5f5ad3"
       },
@@ -340,6 +354,11 @@
       "sinceTimestamp": 1729268915,
       "sinceBlock": 20993644,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x1111111111111111111111111111111111111111",
+          "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0x37CefD5b44c131FEf27e9Bc542e5B77A177A7253",
@@ -1158,7 +1177,7 @@
   "usedBlockNumbers": { "ethereum": 26334854 },
   "permissionsConfigHash": "0xaab4e7a8f4ab17c77c8064fa5cbf08b02fd816e2d756c1531f2b146e57236c8c",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {

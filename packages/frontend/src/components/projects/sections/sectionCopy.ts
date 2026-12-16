@@ -1,3 +1,4 @@
+import type { ProjectPrivacyApprovedList } from '@l2beat/config'
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import type { GardenListing } from '~/components/garden/crops'
 import type { PrivacyAnonymitySetCoverage } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetCoverage'
@@ -174,6 +175,113 @@ export function anonymitySetCoverageNote(
 
   const percentage = Math.round((100 * coverage.attributed) / coverage.total)
   return `Depositors were identified for ${formatNumberWithCommas(coverage.attributed)} of ${formatNumberWithCommas(coverage.total)} deposits (${percentage}%) during the last ${windowDays} complete UTC days. The remaining deposits are not counted.`
+}
+
+interface ApprovedListStatCopy {
+  label: string
+  tooltip: string
+}
+
+interface ApprovedListCopy {
+  indexingNote: string
+  chartTitle: string
+  removalsTitle: string
+  noRemovals: string
+  description: readonly string[]
+  chartDescription: string
+  removalsDescription: string
+  /** Only where an entry cannot be matched to its deposit. */
+  sourceNote?: string
+  stats: {
+    removed: ApprovedListStatCopy
+    /** Only where every entry stands for a deposit. */
+    notApproved?: ApprovedListStatCopy
+    /** Both only where the list can hold decoys. */
+    decoys?: ApprovedListStatCopy
+    singleDeposit?: ApprovedListStatCopy
+    depositToUpdate: ApprovedListStatCopy
+  }
+}
+
+const STILL_OFF_TOOLTIP =
+  '“Still off” counts entries missing from the latest verified list.'
+
+const DEPOSIT_TO_UPDATE_COPY = {
+  label: 'Median deposit to next update',
+  tooltip:
+    'The median time from a deposit to the next list update, whether or not it includes that deposit.',
+}
+
+const APPROVED_LIST_SHARED_COPY = {
+  indexingNote:
+    'The published lists are still being indexed. The section fills once the first one is read.',
+  chartTitle: 'List entries and deposits',
+  removalsTitle: 'Removals',
+  noRemovals: 'No removals detected in the verified lists.',
+}
+
+/**
+ * The approved list section of a privacy project, shared with its markdown.
+ * The kinds of list differ in whether an entry shows the deposit it stands for.
+ */
+export const APPROVED_LIST_COPY: Record<
+  ProjectPrivacyApprovedList['extractor'],
+  ApprovedListCopy
+> = {
+  privacyPoolsRootUpdated: {
+    ...APPROVED_LIST_SHARED_COPY,
+    description: [
+      'An association set provider (ASP) decides which deposits can be withdrawn privately.',
+      'Each deposit has a public label, and the list holds the labels of the approved deposits. Anyone can match an entry to its deposit. The ASP controls the root, a hash of the list. Every private withdrawal must prove its label is approved under the latest root.',
+    ],
+    chartDescription:
+      'The gap between the lines is the minimum number of deposits missing from the list.',
+    removalsDescription:
+      'Removing a label blocks private withdrawal of what is left of its deposit.',
+    stats: {
+      removed: {
+        label: 'Entries removed',
+        tooltip: `An update removes an entry to ban its deposit from private withdrawal. ${STILL_OFF_TOOLTIP}`,
+      },
+      notApproved: {
+        label: 'Not approved',
+        tooltip:
+          'Deposits (up to the latest list update) that were not approved. A future list may still approve the newest ones.',
+      },
+      depositToUpdate: DEPOSIT_TO_UPDATE_COPY,
+    },
+  },
+  privacyPoolsV2AspRootUpdated: {
+    ...APPROVED_LIST_SHARED_COPY,
+    description: [
+      'An association set provider (ASP) decides which deposits can be withdrawn or spent privately.',
+      "Every private transfer gives the recipient the original deposit's label. They can check past lists to see when its hash first appeared. Often only one deposit falls between updates, making it the likely source.",
+      'Each deposit includes encrypted data that lets the ASP derive its label. The ASP controls the root, a hash of the approved list. Every private spend must prove its label is approved under the latest root. By listing just one real label among decoys, the ASP could link every successful withdrawal to that deposit, for example.',
+    ],
+    chartDescription:
+      'Where list entries outnumber deposits, the gap shows the minimum number of decoys.',
+    removalsDescription:
+      'Removing a label blocks private withdrawal of all funds carrying it, even after they change hands.',
+    sourceNote:
+      'Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
+    stats: {
+      removed: {
+        label: 'Entries removed',
+        tooltip: `An update usually removes an entry to ban a deposit and its descendants from the anonymous pool. ${STILL_OFF_TOOLTIP}`,
+      },
+      decoys: {
+        label: 'Minimum decoys',
+        tooltip:
+          'Decoys are entries that belong to no deposit. They are added to make it harder to publicly link labels to their deposit. Each deposit has one label, so any entries beyond the number of deposits must be decoys.',
+      },
+      singleDeposit: {
+        label: 'Updates after one deposit',
+        tooltip:
+          'The share of list updates with exactly one deposit since the previous update. The ASP may approve that deposit later.',
+      },
+      depositToUpdate: DEPOSIT_TO_UPDATE_COPY,
+    },
+  },
 }
 
 export function gardenVerdictText(listing: GardenListing) {

@@ -30,6 +30,8 @@ import { Minters } from './Minters'
 import { ModelPermissions } from './ModelPermissions'
 import { OPConfigs } from './OPConfigs'
 import { Ossification } from './Ossification'
+import { PostQuantum } from './PostQuantum'
+import { Precompiles } from './Precompiles'
 import { DetectProxy } from './Proxy'
 import { RefreshDiscovery } from './RefreshDiscovery'
 import { RegenerateShapeHashes } from './RegenerateShapeHashes'
@@ -79,6 +81,8 @@ export function getSubcommands() {
     Minters,
     ModelPermissions,
     Ossification,
+    PostQuantum,
+    Precompiles,
     OPConfigs,
     RefreshDiscovery,
     RegenerateShapeHashes,

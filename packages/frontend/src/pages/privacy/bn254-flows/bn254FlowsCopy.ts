@@ -13,10 +13,6 @@ export const BN254_FLOWS_SCOPE =
 export const BN254_FLOWS_SUBJECT =
   'It follows what the protocols hold and what moved in or out since the advisory.'
 
-/** Only for the page: its markdown has no charts. */
-export const BN254_FLOWS_TABLE_NOTE =
-  'The flow columns count from the advisory, whatever the chart range.'
-
 export const BN254_FLOWS_DATA_NOTES = {
   heading: 'How to read the figures',
   paragraphs: [
@@ -35,6 +31,10 @@ export const BN254_FLOWS_LIVE_NOTE =
 /** Only for the page: its markdown has no charts. */
 export const BN254_FLOWS_CHARTS_NOTE =
   'The 24H and 7D charts are live while the figures are. Their newest hours of deposits and withdrawals leave out protocols marked “Hourly data” until those hours are indexed. Longer ranges show indexed data only. A chart that is not live says whether its data is hourly, 6-hour or daily.'
+
+/** Only for the page: its markdown has no single flows. */
+export const BN254_RECENT_FLOWS_NOTE =
+  'Recent deposits and withdrawals are read from Ethereum as blocks arrive, and leave out protocols marked “Hourly data”. Their chart shows 30 minutes at a time and goes back 24 hours. Each column is a minute, or two on a small screen, and each tile a flow, its area in proportion to its USD value. A column too small to see at that scale is a thin bar.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while

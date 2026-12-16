@@ -1,3 +1,404 @@
+Generated with discovered.json: 0xdb81dafc1683009000a621ce83becfd9d2ab8a6f
+
+# Diff at Mon, 14 Dec 2026 23:36:44 GMT:
+
+- id: 97fddfac
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1796304023
+- current timestamp: 1796304023
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304023 (main branch discovery), not current.
+
+```diff
+    contract Governance (eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48) [polygonposbridge/Governance] {
+    +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
+      directlyReceivedPermissions.0:
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).","role":".governance"}
+    }
+```
+
+```diff
+    contract PolygonMultisig (eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).","role":".governance","via":[{"address":"eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48"},{"address":"eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf"}]}
+    }
+```
+
+Generated with discovered.json: 0xbc8cfff5752808d42d121fc46843eb315ae7c73d
+
+# Diff at Mon, 14 Dec 2026 17:53:10 GMT:
+
+- id: 25283c80
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796304023
+- current timestamp: 1796304023
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304023 (main branch discovery), not current.
+
+```diff
+    contract ERC1155Predicate (eth:0x0B9020d4E32990D67559b1317c7BF0C15D6EB88f) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576"]
+    }
+```
+
+```diff
+    contract CustomPredicate (eth:0x10ebE6EC94922F1c213E4C363C3BB66D4A9E9d35) [polygonposbridge/CustomPredicate] {
+    +++ description: Predicate that forwards proven exit data to the root contract instead of moving tokens. It holds no tokens.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ERC20EscrowPredicate (eth:0x21ada4D8A799c4b0ADF100eB597a6f1321bCD3E4) [polygonposbridge/EscrowPredicateImmutable] {
+    +++ description: Immutable escrow (predicate) for one token type. Only the RootChainManager can lock deposits and release them on proven exits.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StateSender (eth:0x28e4F3a7f651294B9564800b2D01f35189A5bFbE) [polygonposbridge/StateSender] {
+    +++ description: Smart contract allowing whitelisted addresses to send messages to contracts on the child chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract WithdrawManager (eth:0x2A88696e0fFA76bAA1338F2C74497cC013495922) [polygonposbridge/WithdrawManager] {
+    +++ description: Contract handling users’ withdrawal finalization for tokens escrowed in DepositManager.
+      values.$bytecodeAddresses:
++        ["eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d","eth:0x494E56414C49445f524F4f545F544f5f4348494C"]
+    }
+```
+
+```diff
+    contract MintableERC1155Predicate (eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x732c616464726573732C616464726573732C7569","eth:0x7420626520616E2061646D696e20746F20726576","eth:0x756C74696E67206172726179206C656E6774684D"]
+    }
+```
+
+```diff
+    contract Registry (eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71) [polygonposbridge/Registry] {
+    +++ description: Maintains the addresses of the contracts used in the system, part of the old 'plasma bridge'.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ERC721PredicateBurnOnly (eth:0x36C2503d53C6948331144b85D1e74a3B96731d1b) [polygonposbridge/PredicateBurnOnly] {
+    +++ description: Legacy plasma exit predicate of the WithdrawManager. Users start withdrawals of burnt tokens here. Its exit challenge function is empty, so exits cannot be challenged.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DepositManager (eth:0x401F6c983eA34274ec46f84D70b31C151321188b) [polygonposbridge/DepositManager] {
+    +++ description: Contract to deposit and escrow ETH, ERC20 or ERC721 tokens.
+      values.$bytecodeAddresses:
++        ["eth:0x686F756C64206368616E67654f6E6C7920676F76"]
+    }
+```
+
+```diff
+    contract ERC20Predicate (eth:0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576","eth:0x756363656564416363657373436F6e74726F6c3A"]
+    }
+```
+
+```diff
+    contract PolygonMultisig2 (eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PolygonERC20MintBurnPredicate (eth:0x436f5Ba0DCf22f991475fC7A6DE75DAAE2f40cB5) [polygonposbridge/MintBurnPredicate] {
+    +++ description: Immutable predicate that burns deposited tokens and mints them again on proven exits. It holds no tokens. Only the RootChainManager can call it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakingNFT (eth:0x47Cbe25BbDB40a774cC37E1dA92d10C2C7Ec897F) [polygonposbridge/StakingNFT] {
+    +++ description: NFT that represents each validator slot. The holder controls the validator.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Katana Foundation Engineering/Security Multisig (eth:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ERC20PredicateBurnOnly (eth:0x4EeA1780c06709D7FA0BCaA6D0f1aB29673586c0) [polygonposbridge/PredicateBurnOnly] {
+    +++ description: Legacy plasma exit predicate of the WithdrawManager. Users start withdrawals of burnt tokens here. Its exit challenge function is empty, so exits cannot be challenged.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908) [polygon-pos/StakeManager] {
+    +++ description: Manages the validator set, stakes and rewards. The RootChain uses it to check that each checkpoint is signed by more than 2/3 of the stake.
+      values.$bytecodeAddresses:
++        ["eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d","eth:0x1d1c985b9CD9995C88199c9bdb4819985a5b1959"]
+    }
+```
+
+```diff
+    contract EventsHub (eth:0x6dF5CB08d3f0193C768C8A01f42ac4424DC5086b) [polygonposbridge/EventsHub] {
+    +++ description: Emits staking events on behalf of the StakeManager and the validator share contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Governance (eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48) [polygonposbridge/Governance] {
+    +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EtherPredicate (eth:0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RootChain (eth:0x86E4Dc95c7FBdBf52e33D563BbDB00823894C287) [polygonposbridge/RootChain] {
+    +++ description: Contract storing chain checkpoints. Note that validity of these checkpoints is not verified, it is assumed to be valid if signed by 2/3 of the validators.
+      values.$bytecodeAddresses:
++        ["eth:0x125B9D985B1a5908189BDc8818DA185A5B881A59"]
+    }
+```
+
+```diff
+    contract MintableERC721Predicate (eth:0x932532aA4c0174b8453839A6E44eE09Cc615F2b7) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576"]
+    }
+```
+
+```diff
+    contract ValidatorPass (eth:0x938529C189525e9a03c66C417D337BE9B5762bA4) [polygon-pos/ValidatorPass] {
+    +++ description: Validator entry gate registered in the Registry under `validatorPass`. The StakeManager only admits new validators approved here.
+      values.$bytecodeAddresses:
++        ["eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71"]
+    }
+```
+
+```diff
+    contract MintableERC20Predicate (eth:0x9923263fA127b3d1484cFD649df8f1831c2A74e4) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x756363656564416363657373436F6e74726F6c3A"]
+    }
+```
+
+```diff
+    contract Polygon Labs Engineering/Security Multisig (eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract RootChainManager (eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77) [polygonposbridge/RootChainManagerMigrator] {
+    +++ description: Main configuration contract to manage tokens, token types and the escrows (predicates) for each token type. It is the entry point for deposits and withdrawals and verifies exits against the checkpoints of the checkpoint manager.
+      values.$bytecodeAddresses:
++        ["eth:0x20766572696679696e67436f6E74726163742C62","eth:0x616374696F6e2875696e74323536206e6F6e6365","eth:0x616374696f6E3A20494E56414C49445F5349474E","eth:0x7420626520616E2061646D696e20746F20726576","eth:0x7472696e672076657273696f6e2c616464726573","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract MaticWETH (eth:0xa45b966996374E9e65ab991C6FE4Bfce3a56DDe8) [polygon-pos/MaticWETH] {
+    +++ description: Wrapped ETH of the legacy plasma bridge. The DepositManager wraps ETH deposits here, so this contract holds that ETH.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakingInfo (eth:0xa59C847Bd5aC0172Ff4FE912C5d29E5A71A7512B) [polygonposbridge/StakingInfo] {
+    +++ description: Contains logging and getter functions about staking.
+      values.$bytecodeAddresses:
++        ["eth:0x0C2E4Cee640d8cADcceE8d040DAD2E6dac2E8c6d"]
+    }
+```
+
+```diff
+    contract ValidatorShareFactory (eth:0xc4FA447A0e77Eff9717b09C057B40570813bb642) [polygonposbridge/ValidatorShareFactory] {
+    +++ description: Deploys the ValidatorShare proxy through which delegators stake with a validator.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Timelock (eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf) [polygon-pos/Timelock] {
+    +++ description: A standard timelock with access control. Proposers can also cancel queued transactions. The current minimum delay is 0s.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainExitERC1155Predicate (eth:0xDB2382413bCb9c2F1B6b62B52238558266361D68) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576","eth:0x756C74696e67206172726179206C656E67746843"]
+    }
+```
+
+```diff
+    contract ExitNFT (eth:0xDF74156420Bd57ab387B195ed81EcA36F9fABAca) [polygonposbridge/ExitNFT] {
+    +++ description: NFTs used to represent a withdrawal in the withdrawal PriorityQueue (Only used for tokens initially deposited via DepositManager).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ERC721Predicate (eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PolygonMultisig (eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0xda68fe07f97364a07a8f8f358e49641c462e9d16
+
+# Diff at Mon, 07 Dec 2026 10:11:25 GMT:
+
+- id: c7fd1969
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796304023
+- current timestamp: 1796304023
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304023 (main branch discovery), not current.
+
+```diff
+    contract PolygonMultisig2 (eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StakingNFT (eth:0x47Cbe25BbDB40a774cC37E1dA92d10C2C7Ec897F) [polygonposbridge/StakingNFT] {
+    +++ description: NFT that represents each validator slot. The holder controls the validator.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Katana Foundation Engineering/Security Multisig (eth:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908) [polygon-pos/StakeManager] {
+    +++ description: Manages the validator set, stakes and rewards. The RootChain uses it to check that each checkpoint is signed by more than 2/3 of the stake.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Polygon Labs Engineering/Security Multisig (eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RootChainManager (eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77) [polygonposbridge/RootChainManagerMigrator] {
+    +++ description: Main configuration contract to manage tokens, token types and the escrows (predicates) for each token type. It is the entry point for deposits and withdrawals and verifies exits against the checkpoints of the checkpoint manager.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PolygonMultisig (eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe314ba4b277a1b8097f19c319911a83df30c3f37
 
 # Diff at Thu, 03 Dec 2026 13:30:21 GMT:

@@ -1,10 +1,13 @@
+import { HttpClient } from '@l2beat/shared'
 import { assert, UnixTime } from '@l2beat/shared-pure'
 import { DailyIndexer } from '../../tools/DailyIndexer'
 import { HourlyIndexer } from '../../tools/HourlyIndexer'
 import type { Indexer } from '../../tools/uif/Indexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import { ApprovedListProvider } from './approved-list/ApprovedListProvider'
 import { PrivacyAnonymitySetIndexer } from './indexers/PrivacyAnonymitySetIndexer'
+import { PrivacyApprovedListIndexer } from './indexers/PrivacyApprovedListIndexer'
 import { PrivacyBlockTimestampIndexer } from './indexers/PrivacyBlockTimestampIndexer'
 import { PrivacyFlowIndexer } from './indexers/PrivacyFlowIndexer'
 import { PrivacyPriceIndexer } from './indexers/PrivacyPriceIndexer'
@@ -16,6 +19,7 @@ import { PrivacyRelayerSampler } from './PrivacyRelayerSampler'
 import { RailgunBroadcasterProvider } from './railgun/RailgunBroadcasterProvider'
 import type {
   PrivacyAnonymitySetIndexerConfig,
+  PrivacyApprovedListIndexerConfig,
   PrivacyFlowIndexerConfig,
   PrivacyRelayerActivityIndexerConfig,
   StarknetPrivacyAnonymitySetIndexerConfig,
@@ -125,6 +129,21 @@ export function createPrivacyModule({
     ])
   }
 
+  const approvedListConfigsByChain = new Map<
+    string,
+    PrivacyApprovedListIndexerConfig[]
+  >()
+  for (const approvedListConfig of config.privacy.approvedListConfigs) {
+    approvedListConfigsByChain.set(approvedListConfig.chain, [
+      ...(approvedListConfigsByChain.get(approvedListConfig.chain) ?? []),
+      approvedListConfig,
+    ])
+  }
+  const approvedListProvider = new ApprovedListProvider(
+    new HttpClient(),
+    logger,
+  )
+
   for (const blockTimestampConfig of config.privacy.blockTimestampConfigs) {
     const sinceTimestamp = UnixTime.toStartOf(
       blockTimestampConfig.sinceTimestamp,
@@ -139,6 +158,8 @@ export function createPrivacyModule({
       starknetFlowConfigsByChain.get(blockTimestampConfig.chain) ?? []
     const relayerConfigs =
       relayerConfigsByChain.get(blockTimestampConfig.chain) ?? []
+    const approvedListConfigs =
+      approvedListConfigsByChain.get(blockTimestampConfig.chain) ?? []
     const blockProvider = providers.block.getBlockProvider(
       blockTimestampConfig.chain,
     )
@@ -271,6 +292,31 @@ export function createPrivacyModule({
       )
     }
 
+    if (approvedListConfigs.length > 0) {
+      indexers.push(
+        new PrivacyApprovedListIndexer(
+          {
+            chain: blockTimestampConfig.chain,
+            parents: [blockTimestampIndexer],
+            indexerService,
+            blockProvider,
+            logsProvider: providers.logs.getLogsProvider(
+              blockTimestampConfig.chain,
+            ),
+            listProvider: approvedListProvider,
+            configurations: approvedListConfigs.map((approvedListConfig) => ({
+              id: approvedListConfig.id,
+              minHeight: approvedListConfig.sinceTimestamp,
+              maxHeight: null,
+              properties: approvedListConfig,
+            })),
+            db,
+          },
+          logger,
+        ),
+      )
+    }
+
     if (relayerConfigs.length > 0) {
       indexers.push(
         new PrivacyRelayerActivityIndexer(
@@ -324,6 +370,7 @@ export function createPrivacyModule({
       config.privacy.starknetAnonymitySetConfigs.length,
     starknetFlowConfigs: config.privacy.starknetFlowConfigs.length,
     relayerConfigs: config.privacy.relayerConfigs.length,
+    approvedListConfigs: config.privacy.approvedListConfigs.length,
     relayerSampleConfigs: config.privacy.relayerSampleConfigs.length,
     priceConfigs: config.privacy.priceConfigs.length,
     chains: config.privacy.chains.length,

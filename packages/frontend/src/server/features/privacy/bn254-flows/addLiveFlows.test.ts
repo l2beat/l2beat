@@ -23,6 +23,7 @@ describe(addLiveFlows.name, () => {
           tracker(['a'], { flowsHours, valueHours }),
           snapshot(),
           { a: ['ethereum'] },
+          {},
         )
 
         expect(result?.protocols[0]?.flows).toEqual({
@@ -50,6 +51,7 @@ describe(addLiveFlows.name, () => {
       hourly,
       { ...snapshot(), projectIds: ['a', 'notIndexed', 'noValue'] },
       { a: ['ethereum'] },
+      {},
     )
 
     expect(result?.hourlyProtocolIds).toEqual([
@@ -69,6 +71,7 @@ describe(addLiveFlows.name, () => {
         tracker(['a'], synced),
         { ...snapshot(), from: hourAt(1) },
         { a: ['ethereum'] },
+        {},
       )
 
       expect(result).toEqual(undefined)
@@ -87,6 +90,7 @@ describe(addLiveFlows.name, () => {
         ],
       },
       { a: ['ethereum'] },
+      {},
     )
 
     expect(result?.flowHours.map((h) => [h.hour, h.withdrawalsUsd])).toEqual([
@@ -98,9 +102,12 @@ describe(addLiveFlows.name, () => {
   })
 
   it('moves the value only by tokens it counts', () => {
-    const result = addLiveFlows(tracker(['a']), snapshot('not-in-value'), {
-      a: ['ethereum'],
-    })
+    const result = addLiveFlows(
+      tracker(['a']),
+      snapshot('not-in-value'),
+      { a: ['ethereum'] },
+      {},
+    )
 
     expect(result?.totals.flows?.withdrawalsUsd).toEqual(150)
     expect(result?.protocols[0]?.valueSecured).toEqual(VALUE_AT_BASE - 30)
@@ -111,7 +118,7 @@ describe(addLiveFlows.name, () => {
     assert(hourly.protocols[0])
     hourly.protocols[0].valueSecured = 100
 
-    const result = addLiveFlows(hourly, snapshot(), { a: ['ethereum'] })
+    const result = addLiveFlows(hourly, snapshot(), { a: ['ethereum'] }, {})
 
     expect(result?.protocols[0]?.valueSecured).toEqual(0)
   })

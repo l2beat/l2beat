@@ -27,4 +27,27 @@ export const LivePrivacyFlows = v.object({
       withdrawalsCount: v.number(),
     }),
   ),
+  /**
+   * Each project's newest deposits and newest withdrawals, newest first: all of
+   * the last hours, and some older ones. Missing in a snapshot from a backend
+   * that does not keep them yet.
+   */
+  recent: v
+    .array(
+      v.object({
+        projectId: v.string(),
+        /** Tells the token, which the project's config has */
+        bucketId: v.string(),
+        direction: v.enum(['deposit', 'withdrawal']),
+        timestamp: v.number(),
+        txHash: v.string(),
+        logIndex: v.number(),
+        /** In whole tokens */
+        amount: v.number(),
+        valueUsd: v.number(),
+      }),
+    )
+    .optional(),
+  /** `recent` has every flow from here on. Missing like `recent` */
+  recentFrom: v.number().optional(),
 })

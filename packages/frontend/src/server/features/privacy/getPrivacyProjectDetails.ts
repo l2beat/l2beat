@@ -11,6 +11,7 @@ import type {
   ProjectGarden,
   ProjectPermissions,
   ProjectPrivacyAdversaries,
+  ProjectPrivacyApprovedList,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
   ProjectUpgradesAndGovernance,
@@ -87,6 +88,8 @@ export interface PrivacyProjectDetails {
   reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
   ellipticCurveBreakNote: string | undefined
+  /** Set when the project's approved list is followed, see `ProjectPrivacyApprovedList`. */
+  approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
   riskSummary?: PrivacyRiskGroup[]
@@ -320,6 +323,7 @@ export async function getPrivacyProjectDetails(
     anonymitySetType: getPrivacyAnonymitySetType(project),
     ellipticCurveBreakNote:
       project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
+    approvedListExtractor: project.privacyInfo.approvedList?.extractor,
     hasTvl: project.tvsConfig !== undefined,
     detailedDescription:
       project.privacyInfo.detailedDescription ??
@@ -454,10 +458,14 @@ async function getPrivacyProjectFlowData(
   }
 
   const db = getDb()
+  const tokenIds = (project.tvsConfig ?? []).map((token) => token.id)
   const [totals, daily30d, tokenValues] = await Promise.all([
     db.privacyFlowEvent.getBucketTotalsByProjectIds([projectId]),
     db.privacyFlowEvent.getBucketedByProjectIds([projectId], from, to, 'day'),
-    db.tvsTokenValue.getLastNonZeroValue(now, projectId),
+    db.tvsTokenValue.getAtOrBefore(
+      tokenIds.map((tokenId) => ({ projectId, tokenId, timestamp: now })),
+      { nonZeroOnly: true },
+    ),
   ])
   const escrowValues = await db.tvsEscrowValue
     .getByProjectAt(projectId, [

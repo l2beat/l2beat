@@ -74,6 +74,7 @@ export const Why = command({
       const isProxyIgnored = proxyFilteredAddresses(entry).has(address)
 
       for (const [field, value] of Object.entries(entry.values)) {
+        if (field === '$bytecodeAddresses') continue
         if (!toAddressArray(value).includes(address)) continue
         const ignoreSource = isProxyIgnored
           ? 'proxy'
@@ -176,6 +177,7 @@ function findShortestRootPath(
     const proxyFiltered = proxyFilteredAddresses(entry)
     const out: Edge[] = []
     for (const [field, value] of Object.entries(entry.values)) {
+      if (field === '$bytecodeAddresses') continue
       if (
         isFieldIgnored(ignored.template, field) ||
         isFieldIgnored(ignored.override, field)

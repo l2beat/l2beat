@@ -113,6 +113,19 @@
     }
   }
 }
+/* Stacked, but not tall enough for the full-width graph plus a protocol list
+   underneath: hide the lists, show the single top protocol beside Top token,
+   and give the remaining height to the graph. Declared after `interop-stacked`
+   so its visibility overrides win. */
+@custom-variant interop-stacked-short {
+  @container home (width < 1560px) {
+    @container interop-body (aspect-ratio >= 3 / 5) and (
+      (aspect-ratio <= 4 / 5) or (width <= 500px)
+    ) {
+      @slot;
+    }
+  }
+}
 
 /* Interop's top tokens, stacked under its protocols (InteropTopList): too
    short for its header (15px + 8px) and two rows, it shows nothing. The

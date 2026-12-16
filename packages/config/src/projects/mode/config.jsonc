@@ -7,6 +7,11 @@
     "eth:0x2901dA832a4D0297FF0691100A8E496626cc626D"
   ],
   "overrides": {
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x3EDa4dF28aC3Dc1CBB49796410052c3ca32b1E6b": {
+      "ignoreDiscovery": true
+    },
     "eth:0x50eF494573f28Cad6B64C31b7a00Cdaa48306e15": {
       // AddressManager of this chain: its owner can repoint the ResolvedDelegateProxy implementations
       "critical": true

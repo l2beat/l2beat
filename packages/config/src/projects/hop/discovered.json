@@ -18,6 +18,11 @@
       "sinceTimestamp": 1625076853,
       "sinceBlock": 12736916,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656e74436F756c64206e6f742070617920676173",
+          "eth:0x686f6c64206e6565647320746F20626520677265",
+          "eth:0x746174696320706172744d6574686F642063616E"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": [
@@ -25,6 +30,8 @@
           "eth:0x404c2184a4027b0092C5877BC4599099cd63E62D",
           "eth:0xEb34e93f90fa76c865112F4596eAb65D6F0d2F62"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x62766f0ec4bb63fc0cf61622e436018804fdac93d59b3a03e6318b6bf34dd76c",
         "getModules": [],
@@ -51,6 +58,9 @@
       "sinceTimestamp": 1628225875,
       "sinceBlock": 12969385,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -77,6 +87,9 @@
       "sinceTimestamp": 1625550046,
       "sinceBlock": 12772100,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x616374696f6E3A2043616c6c206D75737420636F"
+        ],
         "$immutable": true,
         "admin": "eth:0x1ec078551A5ac8F0f51fAc57Ffc48Ea7d9A86E9d",
         "delay": 86400,
@@ -101,6 +114,9 @@
       "sinceTimestamp": 1623907245,
       "sinceBlock": 12650032,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -127,6 +143,9 @@
       "sinceTimestamp": 1631654328,
       "sinceBlock": 13226217,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -153,6 +172,9 @@
       "sinceTimestamp": 1626739308,
       "sinceBlock": 12860139,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -184,6 +206,9 @@
       "sinceTimestamp": 1664398079,
       "sinceBlock": 15634323,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -210,6 +235,9 @@
       "sinceTimestamp": 1663897247,
       "sinceBlock": 15592825,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -242,6 +270,7 @@
       "sinceTimestamp": 1633066189,
       "sinceBlock": 13331564,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -267,6 +296,9 @@
       "sinceTimestamp": 1635022634,
       "sinceBlock": 13476113,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+        ],
         "$immutable": true,
         "CHALLENGE_AMOUNT_DIVISOR": 10,
         "challengePeriod": 86400,
@@ -298,7 +330,12 @@
       "sinceTimestamp": 1654646429,
       "sinceBlock": 14923681,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC",
+          "eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
         "COUNTING_MODE": "support=bravo&quorum=for,abstain",
         "name": "HOP Governor",
@@ -328,6 +365,7 @@
       "sinceTimestamp": 1654646382,
       "sinceBlock": 14923676,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {

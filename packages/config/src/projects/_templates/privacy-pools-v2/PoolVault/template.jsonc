@@ -13,6 +13,53 @@
     "spentNullifiers"
   ],
   "fields": {
+    "upgraders": {
+      "severity": "HIGH",
+      "type": "PERMISSION",
+      "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.",
+      "handler": {
+        "type": "accessControl",
+        "address": "{{ ACCESS_ROUTER }}",
+        "roleNames": {
+          "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3": "UPGRADER_ROLE"
+        },
+        "pickRoleMembers": "UPGRADER_ROLE"
+      },
+      "permissions": [
+        {
+          "type": "upgrade",
+          "mutates": [
+            "depositVerifier",
+            "ragequitVerifier",
+            "transactVerifier1x1",
+            "transactVerifier1x2",
+            "transactVerifier1x3",
+            "transactVerifier1x4",
+            "transactVerifier1x5",
+            "transactVerifier2x1",
+            "transactVerifier2x2",
+            "transactVerifier2x3",
+            "transactVerifier2x4",
+            "transactVerifier2x5",
+            "transactVerifier3x1",
+            "transactVerifier3x2",
+            "transactVerifier3x3",
+            "transactVerifier3x4",
+            "transactVerifier3x5",
+            "transactVerifier4x1",
+            "transactVerifier4x2",
+            "transactVerifier4x3",
+            "transactVerifier4x4",
+            "transactVerifier4x5",
+            "transactVerifier5x1",
+            "transactVerifier5x2",
+            "transactVerifier5x3",
+            "transactVerifier5x4",
+            "transactVerifier5x5"
+          ]
+        }
+      ]
+    },
     "aspRegistry": {
       "description": "Registry whose latest root every transact proof must match.",
       "severity": "HIGH"

@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
-import { createDatabase } from '@l2beat/database'
+import {
+  createDatabase,
+  createQueryLogger,
+  runInBackground,
+  wrapDatabaseWithQueryNames,
+} from '@l2beat/database'
 import { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
 import { getConfig } from './config'
@@ -20,6 +25,7 @@ import {
   CROPS_TAG_DESCRIPTION,
   describeCropsApi,
 } from './routes/crops/routes'
+import { addDefiRoutes, DEFI_TAG_DESCRIPTION } from './routes/defi/routes'
 import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
@@ -28,8 +34,19 @@ import { createLogger } from './utils/logger/createLogger'
 function main() {
   const env = getEnv()
   const config = getConfig(env)
-  const db = createDatabase(config.database)
   const logger = createLogger(env)
+  const logQueries = env.boolean('DATABASE_LOG_ENABLED', false)
+  const db = logQueries
+    ? wrapDatabaseWithQueryNames(
+        createDatabase({
+          ...config.database,
+          log: createQueryLogger(
+            logger.for('Database'),
+            env.optionalString('DEPLOYMENT_ENV') === 'production',
+          ),
+        }),
+      )
+    : createDatabase(config.database)
 
   const ps = new ProjectService()
 
@@ -64,6 +81,7 @@ function main() {
           name: 'interop',
           description: 'Endpoints for retrieving interoperability data',
         },
+        { name: 'defi', description: DEFI_TAG_DESCRIPTION },
         { name: 'crops', description: CROPS_TAG_DESCRIPTION },
       ],
       externalDocs: {
@@ -81,6 +99,9 @@ function main() {
   const cache = new InMemoryCache({
     logger: logger.for('Cache'),
     enabled: config.cacheEnabled,
+    // Attribute queries when they start. A later request can join a refresh
+    // after the stale window closes, but its queries remain background work.
+    runInBackground: logQueries ? runInBackground : undefined,
   })
 
   app.get('/', (_, res) => {
@@ -113,12 +134,13 @@ function main() {
 
   // Registered after docs and health, so those are not logged
   app.use(corsMiddleware())
-  app.use(loggerMiddleware(logger))
+  app.use(loggerMiddleware(logger, logQueries))
 
   addProjectsRoutes(openapi, ps, db, cache)
   addTvsRoutes(openapi, ps, db, cache)
   addActivityRoutes(openapi, ps, db, cache)
   addInteropRoutes(openapi, ps, db, cache)
+  addDefiRoutes(openapi, ps, db, cache)
   addCropsRoutes(openapi, app)
 
   app.use(notFoundHandler())

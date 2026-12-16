@@ -4,6 +4,10 @@
   "critical": true,
   "category": "core",
   "description": "Registry of the TEE signers that the zk.money portals accept for withdrawals and refunds. Anyone can register a signer with an AWS Nitro attestation of the enclave image PCR0_HASH that is at most TEE_ATTESTATION_MAX_AGE seconds old. Registration also sends an L1->L2 message to L2_RECIPIENT, whose inclusion the zk.money contracts on Aztec prove to accept the signer there. Registrations are permanent, and the approved image cannot change.",
+  "dependencies": {
+    "TEE_NITRO_VALIDATOR": "fixed",
+    "TEE_CERT_MANAGER": "fixed"
+  },
   "ignoreRelatives": ["INBOX"],
   "fields": {
     "PCR0_HASH": {

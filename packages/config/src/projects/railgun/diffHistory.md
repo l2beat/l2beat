@@ -1,3 +1,276 @@
+Generated with discovered.json: 0xc9391282aaa102ee8614df5d19cbe1df5c2ac971
+
+# Diff at Tue, 15 Dec 2026 09:23:03 GMT:
+
+- id: a6bbaa91
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796886492
+- current timestamp: 1796886492
+
+## Description
+
+Record $adminProvenance on Railgun proxy entries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886492 (main branch discovery), not current.
+
+```diff
+    contract GovernorRewards (eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f) [railgun/GovernorRewards] {
+    +++ description: Reward distributor that pulls assets from the Railgun treasury and allocates them to stakers via token voting.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract LegacySweeper (eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686) [railgun/SweeperLegacy] {
+    +++ description: Older Railgun sweeper generation that still holds Treasury transfer rights. It is upgradeable and forwards balances to an immutable receiver.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Treasury (eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40) [railgun/Treasury] {
+    +++ description: Collects Railgun fees. Managed through access control roles.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+Generated with discovered.json: 0x13c52b57e3bf39e97a728f36a943c7b4f3ecea1a
+
+# Diff at Mon, 14 Dec 2026 17:53:13 GMT:
+
+- id: eaac0808
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886492
+- current timestamp: 1796886492
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886492 (main branch discovery), not current.
+
+```diff
+    contract RelayAdapt7702_05ae (eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$bytecodeAddresses:
++        ["eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9"]
+    }
+```
+
+```diff
+    contract RelayAdapt7702_1F74 (eth:0x1F74b4339990Db761bC0168F20D294A3a141497e) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$bytecodeAddresses:
++        ["eth:0x1F74b4339990Db761bC0168F20D294A3a141497e","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9"]
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","eth:0xaE8A17EB859E024cF6B541802B08932B2268dcEe"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8) [railgun/ProxyAdmin] {
+    +++ description: Admin interface for Railgun's pausable upgradeable proxies. It does not hold funds, but its controller can operate every proxy attached to it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract VerificationKeySetter_64DA (eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598) [railgun/VKeySetter] {
+    +++ description: Auxiliary verifier-key staging contract. Its owner stores replacement verification keys locally and, if Railgun governance switches the contract into COMMITTING state, can register the new keys in the Railgun smart wallet verifier.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x5a02474A3083Bc969f20F92E7a8bd3824EC607f0","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0x859E0C1790b8a721F4943742603cDB685A73BA5D) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","eth:0xaE8A17EB859E024cF6B541802B08932B2268dcEe"]
+    }
+```
+
+```diff
+    contract VerificationKeySetter_9086 (eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46) [railgun/VKeySetter] {
+    +++ description: Auxiliary verifier-key staging contract. Its owner stores replacement verification keys locally and, if Railgun governance switches the contract into COMMITTING state, can register the new keys in the Railgun smart wallet verifier.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GovernorRewards (eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f) [railgun/GovernorRewards] {
+    +++ description: Reward distributor that pulls assets from the Railgun treasury and allocates them to stakers via token voting.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LegacySweeper (eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686) [railgun/SweeperLegacy] {
+    +++ description: Older Railgun sweeper generation that still holds Treasury transfer rights. It is upgradeable and forwards balances to an immutable receiver.
+      values.$bytecodeAddresses:
++        ["eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xa863262Bf5E97e8CFeC47a71402aC360C0983060) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA4f2eA0a81179362558eBC1d2Bc817c9a0134ee3","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
+    }
+```
+
+```diff
+    contract RelayAdapt (eth:0xAc9f360Ae85469B27aEDdEaFC579Ef2d052aD405) [railgun/RelayAdapt] {
+    +++ description: Execution adapter contract for Railgun. To interact with public contracts from shielded pools, tokens are unshielded to RelayAdapter, which performs specified calls and shields tokens back to the same user.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Delegator (eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) [railgun/Delegator] {
+    +++ description: Permission router proxy owned by Railgun governance.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Voting (eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) [railgun/Voting] {
+    +++ description: Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.
+      values.$bytecodeAddresses:
++        ["eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B","eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20"]
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA4f2eA0a81179362558eBC1d2Bc817c9a0134ee3","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
+    }
+```
+
+```diff
+    contract Rail Token (eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D) [railgun/RailToken] {
+    +++ description: RAIL governance token contract with a capped (100,000,000 RAIL total supply) mint schedule and an early anti-bot transfer override.
+      values.$bytecodeAddresses:
++        ["eth:0x897BD7Ffae52BFB0F841Fab69ce97a50F6a74BbB"]
+    }
+```
+
+```diff
+    contract Treasury (eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40) [railgun/Treasury] {
+    +++ description: Collects Railgun fees. Managed through access control roles.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Staking (eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20) [railgun/Staking] {
+    +++ description: RAIL staking contract that tracks delegated voting power, enforces a 1mo unstake delay, and snapshots staking balances for governance every 1d. Its parameters define the governance voting system.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      values.$bytecodeAddresses:
++        ["eth:0x5a02474A3083Bc969f20F92E7a8bd3824EC607f0","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$bytecodeAddresses:
++        ["eth:0x02930B4b633baB729b6B0b93a2BB0b63632BA1d1","eth:0xCC29DBF69896278a0C6B886Ef8Cc30A56fA6164a","eth:0xF5fE83643dd42d408c19B938866fA441C6c52563","eth:0xafd3fC0396f793B35e433BBE0E1160329BF0ABD3"]
+    }
+```
+
+Generated with discovered.json: 0x873bd2944cf0c09265587cf407d31356dfe27e8c
+
+# Diff at Mon, 07 Dec 2026 10:11:28 GMT:
+
+- id: 2893f1cb
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796203534
+- current timestamp: 1796203534
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203534 (main branch discovery), not current.
+
+```diff
+    contract RelayAdapt7702_05ae (eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RelayAdapt7702_1F74 (eth:0x1F74b4339990Db761bC0168F20D294A3a141497e) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x5e9564ea9e869d2a38560309474acb74740d886e
 
 # Diff at Thu, 03 Dec 2026 12:03:40 GMT:

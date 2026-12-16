@@ -42,10 +42,12 @@ export class RoutescanClient
     module: string,
     action: string,
     params: Record<string, string>,
+    maxAttempts?: number,
   ): Promise<unknown> {
     return await callWithBackoff(
       () => this.callRoutescan(module, action, params),
       {
+        maxAttempts,
         random: Math.random,
         isPermanentError: isPermanentHttpError,
         retryCallback: (attempts, error) => {

@@ -1,3 +1,218 @@
+Generated with discovered.json: 0x3b259554a0aa5b7749fb0f405172c0e485828b59
+
+# Diff at Mon, 14 Dec 2026 17:53:01 GMT:
+
+- id: dd32817d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1752575723
+- current timestamp: 1752575723
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1752575723 (main branch discovery), not current.
+
+```diff
+    contract ZKProofVerifier (eth:0x005DDC466C804c79adB079c120347dDE48132105) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x339208824010425cBE73201ceD4372308ACD610B","eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e","eth:0x6deb6a630D7b486c1C08d4016AEe3835a2F52Fa7"]
+    }
+```
+
+```diff
+    contract L2OutputOracle (eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6) [N/A] {
+    +++ description: The L2OutputOracle contract contains a list of proposed state roots which Proposers assert to be a result of block execution. Anyone can participate as a Proposer by depositing in the ValidatorPool. A root can be proposed every 1800 blocks (2s block time).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363","eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a","eth:0xFdFF462845953D90719A78Fd12a2d103541d2103"]
+    }
+```
+
+```diff
+    contract Timelock (eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1) [global/Timelock] {
+    +++ description: A standard timelock with access control. The current minimum delay is 0s.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ValidatorManager (eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363) [N/A] {
+    +++ description: Manages the set of Proposers (Validators in Kroma) and selects the next proposer with the window to submit the output root within 30m, after which anyone can propose for them. It is also the entry point for other contracts, such as the L2OutputOracle and the Colosseum, which distribute output rewards and slash challenge losers. It makes successive calls to the AssetManager to apply changes to the proposers' assets.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","eth:0x3aa00bb915A8e78b0523E4c365e3E70A19d329e6","eth:0xa295310DE52b86F236A815AFb2f518F3C0F5A6D3"]
+    }
+```
+
+```diff
+    contract KromaPortal (eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de) [N/A] {
+    +++ description: This is a fork of the standard OP stack OptimismPortal contract, the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","eth:0x339208824010425cBE73201ceD4372308ACD610B","eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35","eth:0x3de211088dF516da72efe68D386b561BEE256Ec4","eth:0xFdFF462845953D90719A78Fd12a2d103541d2103"]
+    }
+```
+
+```diff
+    contract ZKMerkleTrie (eth:0x339208824010425cBE73201ceD4372308ACD610B) [N/A] {
+    +++ description: Merkle Trie contract used to prove withdrawals that were initiated in the legacy system, deprecated for new withdrawals and succeeded by a merkle tree library in the KromaPortal.
+      values.$bytecodeAddresses:
++        ["eth:0xFd234971881a7c72965175fA8E438c97B2Dcd273"]
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract KromaSecurityCouncil (eth:0x3de211088dF516da72efe68D386b561BEE256Ec4) [N/A] {
+    +++ description: Custom Multisig contract in which each signer is identified by a token. The threshold is 8 and the token contract is called SecurityCouncilToken.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a","eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"]
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de","eth:0x4200000000000000000000000000000000000004"]
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x46d07221dfC313afe1BF104F4bB1f185301D65B9) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x420000000000000000000000000000000000000A","eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkVerifier (eth:0x6deb6a630D7b486c1C08d4016AEe3835a2F52Fa7) [N/A] {
+    +++ description: ZK verifier used to verify the last step of a legacy zkEVM proof, which corresponds to a block.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xFFFf0848156216651767186C19711a761B7b1C80","eth:0xFFff4f3A523c533e0c405038068908081628172A"]
+    }
+```
+
+```diff
+    contract Colosseum (eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a) [N/A] {
+    +++ description: Contract used to challenge state roots and prove fraud. If successful, the wrong state root in the eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6 is replaced.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x005DDC466C804c79adB079c120347dDE48132105","eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","eth:0x3de211088dF516da72efe68D386b561BEE256Ec4"]
+    }
+```
+
+```diff
+    contract USDCBridge (eth:0x7e1Bdb9ee75B6ef1BCAAE3B1De1c616C7B11ef6e) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746","eth:0xFae3De0162dEBD7964dc71150B711ebf6A80aA02"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x827962404D7104202C5aaa6b929115C8211d9596) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000009","eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746"]
+    }
+```
+
+```diff
+    contract AssetManager (eth:0xa295310DE52b86F236A815AFb2f518F3C0F5A6D3) [N/A] {
+    +++ description: Manages the delegation and undelegation of KRO tokens and Kroma Guardian House (KGH) NFTs for Proposers (Kroma Validators) and distributes rewards.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363","eth:0x25500000d700bbE27104577CCcce8eAbCC96c8ad","eth:0x3de211088dF516da72efe68D386b561BEE256Ec4","eth:0xacA91C74748090f861E25D142B6fCB265c6171c8","eth:0xe57E217d8ed498992452791622711B866403E950"]
+    }
+```
+
+```diff
+    contract UpgradeGovernor (eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537) [N/A] {
+    +++ description: A governance proxy contract using token voting with eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c as identification of actors allowed to vote/sign a proposal which is passed to the eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1 afterwards.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SecurityCouncilTokenOwners (eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c) [N/A] {
+    +++ description: A soulbound token implementation to identify participants of the KromaSecurityCouncil. Owners of the token are members of the council. There are currently 10 members.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Kroma Multisig (eth:0xe57E217d8ed498992452791622711B866403E950) [GnosisSafe] {
+    +++ description: Escrows a pool of KRO used as validator rewards by the AssetManager.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ValidatorPool (eth:0xFdFF462845953D90719A78Fd12a2d103541d2103) [N/A] {
+    +++ description: Contract used to manage the Proposers. Anyone can submit a deposit and bond to a state root, or create a challenge. It also manages the Proposer rotation for each submittable block using a random selection. If the selected proposer fails to publish a root within 30m then the submission becomes open to everyone.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de","eth:0x3aa00bb915A8e78b0523E4c365e3E70A19d329e6","eth:0x3de211088dF516da72efe68D386b561BEE256Ec4","eth:0x4200000000000000000000000000000000000008"]
+    }
+```
+
 Generated with discovered.json: 0x31065d6a89b26e1e0ce9712ff6f2d5abd010bd69
 
 # Diff at Fri, 27 Nov 2026 15:22:21 GMT:

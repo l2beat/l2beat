@@ -4,7 +4,7 @@ export const zkMoneyV6RiskSummary = definePrivacyRisks({
   stolen: [
     "Aztec's private execution or refund proof is unsound and the enclave layer also fails.",
     'malicious wallet code obtains a harmful signature, or substituted unsigned contract lists redirect future deposits and payments.',
-    "Aztec Labs' deployer EOA blesses malicious code for future deposit addresses or redirects future payments to names (see [upgrades and governance](#upgrades-and-governance)).",
+    "Aztec Labs' deployer EOA swaps in malicious resolver, registration or previous-factory code, which redirects future payments (see [upgrades and governance](#upgrades-and-governance)).",
     'a malicious sUSDS token upgrade confiscates escrowed shares (see [upgrades and governance](#upgrades-and-governance)).',
   ],
   lost: [

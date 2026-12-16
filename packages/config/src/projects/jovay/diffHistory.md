@@ -1,3 +1,144 @@
+Generated with discovered.json: 0xfed02cd06b80c580ede47114c0cf9137b8ab3f3a
+
+# Diff at Mon, 14 Dec 2026 17:53:00 GMT:
+
+- id: c8619638
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1762443722
+- current timestamp: 1762443722
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762443722 (main branch discovery), not current.
+
+```diff
+    contract DcapAttestationRouter (eth:0x238f4DaFC22013a864f85a54E276aC99975566fA) [jovay/DcapAttestationRouter] {
+    +++ description: The DcapAttestationRouter contract is used for routing and verifying Intel SGX/TDX DCAP attestation proofs. The contract sends each quote to the corresponding verification path (cache verifier vs. Automata DCAP contract, and SGX vs. TDX measurement checks).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MeasurementDao (eth:0x359437E2763e9622DD4324D7904BbF7516332D4F) [jovay/MeasurementDao] {
+    +++ description: The MeasurementDao contract is an onchain registry that allowlists SGX MR_ENCLAVE<->MR_SIGNER pairs and TDX RTMR3/MRTD values, and verifies DCAP quotes by matching quote fields to the stored measurements.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TEEVerifierProxy (eth:0x371a8bda9a34d641B546883D6B5895d0A44AD46A) [jovay/TEEVerifierProxy] {
+    +++ description: The TEEVerifierProxy contract is used to verify L2 batches using TEE attestations. It delegates proof verification to the dcapAttestationRouter contract. 
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract  (eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xAe13b9f8A6016e243E63B6e8eE1178d6A717850B"]
+    }
+```
+
+```diff
+    contract DaimoP256Verifier (eth:0x783377992FCA09009eaD952D4fBa6519e25726b4) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TEEVerifierProxyOwner (eth:0x79241BbE3646d8405849Cbe8608e77b82c402892) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract  (eth:0x83088c8Dd196a83f43140ddBD7B4727bD1d43AD4) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1ETHBridge (eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1) [jovay/L1ETHBridge] {
+    +++ description: The L1ETHBridge contract is used to bridge ETH between the L1 and L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract TEECacheVerifier (eth:0x9734CcA9304A4c7a5a27bCFac9eDa23e09cBAaF2) [jovay/TEECacheVerifier] {
+    +++ description: A cache-enabled P-256 ECDSA verifier for Intel SGX/TDX DCAP quotes (v3/v4/v5) that authenticates local attestation data, extracts the 32-byte commitment, and lets the owner/authorized callers initialize, manage, and reuse cached attestation keys to skip repeat verifications.
+      values.$bytecodeAddresses:
++        ["eth:0x783377992FCA09009eaD952D4fBa6519e25726b4"]
+    }
+```
+
+```diff
+    contract L1Mailbox (eth:0x9869A90FDAc287519E48aff4cCE329907a995162) [jovay/L1Mailbox] {
+    +++ description: The L1Mailbox contract is used to send messages to the L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract AutomataDcapAttestationFee (eth:0xb3a96165caf30F8F7cE9BCfdaaAe99BA93C1A6F9) [jovay/AutomataDcapAttestationFee] {
+    +++ description: Contract used to charge a configurable basis-point fee to verify Intel DCAP quotes. Currently set to 0 basis points.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Rollup (eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1) [jovay/Rollup] {
+    +++ description: The Rollup contract is used to submit and verify L2 batches.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract  (eth:0xf2A2Bee383C2e4d75d9aE5953b3A6cFABb661a47) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xdd362e42bda31b240bf09c7cd958460a79870514
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

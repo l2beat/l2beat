@@ -1,3 +1,104 @@
+Generated with discovered.json: 0x22e3cf1b8ca12a3307e81872372a4426157ea894
+
+# Diff at Mon, 14 Dec 2026 17:53:04 GMT:
+
+- id: c2fad6fe
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1783679500
+- current timestamp: 1783679500
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783679500 (main branch discovery), not current.
+
+```diff
+    contract ExchangeV3 (eth:0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProtocolFeeVault (eth:0x4b89f8996892d137c3dE1312d1dD4E4F4fFcA171) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ForcedWithdrawalAgent (eth:0x52ea1971C05B0169c02a0bBeC05Fe8b5E3A24470) [N/A] {
+    +++ description: Auxiliary contract able to force withdrawals from L1 on behalf of users.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BlockVerifier (eth:0x6150343E0F43A17519c0327c41eDd9eBE88D01ef) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0x674bdf20A0F284D710BC40872100128e2d66Bd3f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LoopringCoin V2 Token (eth:0xBBbbCA6A901c926F240b89EacB641d8Aec7AEafD) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LoopringMultisig (eth:0xDd2A08a1c1A28c1A571E098914cA10F2877D9c97) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LoopringV3 (eth:0xe56D6ccab6551932C0356E4e8d5dAF0630920C71) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FastWithdrawalAgent (eth:0xec3Cc6Cf0252565b56FC7AC396017Df5b9B78a31) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract UserStakingPool (eth:0xF4662bB1C4831fD411a95b8050B3A5998d8A4A5b) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xc7c8975b8fc9c1e8b5a14fb93b7a75570423522c
 
 # Diff at Fri, 10 Jul 2026 10:32:50 GMT:

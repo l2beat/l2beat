@@ -1,4 +1,33 @@
-Generated with discovered.json: 0x6b6c2478a1247f28fba671dd362f6f69b9a5ebe8
+Generated with discovered.json: 0xfa35b3cb12acab5545a03d5cccb2a4ca18847328
+
+# Diff at Mon, 14 Dec 2026 17:53:09 GMT:
+
+- id: ebeafcf7
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1777962030
+- current timestamp: 1777962030
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1777962030 (main branch discovery), not current.
+
+```diff
+    contract AggchainECDSAMultisig (eth:0xb1714954bBc0162A36FB44934F3216aCE81C40d7) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the Pentagon Games Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"]
+    }
+```
+
+Generated with discovered.json: 0xd3eb25d545922fa3f281ec239a7d66efe141baf6
 
 # Diff at Thu, 01 Oct 2026 12:51:18 GMT:
 

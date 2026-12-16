@@ -16,6 +16,9 @@
       "sinceTimestamp": 1639581534,
       "sinceBlock": 13810512,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"
+        ],
         "$immutable": true,
         "delayPeriod": 21600,
         "epochLength": 21600,
@@ -65,6 +68,12 @@
       "sinceBlock": 14546010,
       "values": {
         "$admin": "eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x294f776e61626C653a2063616C6C657220697320",
+          "eth:0x2c75696E7436342c62797465732c616464726573",
+          "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"
+        ],
         "$implementation": "eth:0x479ec366ae4EC016cE25B918BdEa8f78d4fa5dd8",
         "$pastUpgrades": [
           [
@@ -112,6 +121,7 @@
       "sinceTimestamp": 1649432377,
       "sinceBlock": 14545993,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x0000000000000000000000000000000000000000"
       },
@@ -132,6 +142,9 @@
       "sinceTimestamp": 1650529338,
       "sinceBlock": 14627208,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"
+        ],
         "$immutable": true,
         "delayPeriod": 21600,
         "epochLength": 21600,
@@ -164,7 +177,9 @@
       "sinceTimestamp": 1638346811,
       "sinceBlock": 13719989,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "addseq": 6796,
         "delayPeriod": 21600,
         "epochLength": 21600,
@@ -206,6 +221,7 @@
       "sinceTimestamp": 1676671175,
       "sinceBlock": 16651238,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getVoters": [
           [
@@ -237,6 +253,9 @@
       "sinceTimestamp": 1651661389,
       "sinceBlock": 14710499,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"
+        ],
         "$immutable": true,
         "delayPeriod": 21600,
         "epochLength": 21600,
@@ -272,6 +291,7 @@
       "sinceTimestamp": 1690520231,
       "sinceBlock": 17789313,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575"
       },
@@ -297,6 +317,7 @@
       "sinceTimestamp": 1666193927,
       "sinceBlock": 15783099,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575"
       },
@@ -316,6 +337,9 @@
       "sinceTimestamp": 1639553135,
       "sinceBlock": 13808358,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"
+        ],
         "$immutable": true,
         "delayPeriod": 21600,
         "epochLength": 21600,
@@ -370,6 +394,8 @@
       "sinceBlock": 17860848,
       "values": {
         "$admin": "eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xaE41e6a597f4c65646e94E330D8BAd218Bec7896",
         "$pastUpgrades": [
           [
@@ -437,6 +463,7 @@
       "sinceTimestamp": 1656926298,
       "sinceBlock": 15075143,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getVoters": [
           [

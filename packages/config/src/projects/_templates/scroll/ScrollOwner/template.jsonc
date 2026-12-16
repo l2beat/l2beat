@@ -28,11 +28,25 @@
     //   "edit": ["get", "roles", "SECURITY_COUNCIL_NO_DELAY_ROLE", "members"],
     //   "permissions": [{ "type": "act" }]
     // },
+    "defaultAdmins": {
+      "severity": "MEDIUM",
+      "copy": "accessControl",
+      "edit": ["get", "roles", "DEFAULT_ADMIN_ROLE", "members"],
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules."
+        }
+      ]
+    },
     "scNoDelay": {
       "severity": "MEDIUM",
       "copy": "accessControl",
       "edit": ["get", "roles", "SECURITY_COUNCIL_NO_DELAY_ROLE", "members"],
       "permissions": [
+        {
+          "type": "act"
+        },
         {
           "type": "interact",
           "description": "upgrade all core contracts of the system."

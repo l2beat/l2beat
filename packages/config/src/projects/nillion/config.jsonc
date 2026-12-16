@@ -1,5 +1,6 @@
 {
   "$schema": "../../../../discovery/schemas/config.v2.schema.json",
+  "archived": true,
   "name": "nillion",
   "import": ["../globalConfig.jsonc"],
   "initialAddresses": ["eth:0x7b96e2c80696D5D2d673f0EA62b67352E18747C0"],

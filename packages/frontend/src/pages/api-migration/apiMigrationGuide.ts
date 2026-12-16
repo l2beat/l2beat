@@ -1,5 +1,3 @@
-import { UnixTime } from '@l2beat/shared-pure'
-import groupBy from 'lodash/groupBy'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
   API_MIGRATION_GUIDE_PATH,
@@ -9,11 +7,9 @@ import {
   PUBLIC_API_DOCS_URL,
   PUBLIC_API_URL,
 } from '~/consts/publicApi'
-import { env } from '~/env'
-import { getBrownoutWindows } from '~/server/routers/PublicApiRouter/brownouts'
 
 /**
- * The guide the old API's `Link` headers and 410 bodies point at: one set of
+ * The guide the old API's 410 answers point at: one set of
  * facts, laid out as a page by ApiMigrationPage and as markdown by
  * renderApiMigrationGuideMarkdown for the scripts and agents that call the
  * old API.
@@ -24,7 +20,7 @@ import { getBrownoutWindows } from '~/server/routers/PublicApiRouter/brownouts'
 export function getApiMigrationGuide(): ApiMigrationGuide {
   return {
     title: 'Upgrade to the ETHBEAT API',
-    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with interactive docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`.`,
+    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with interactive docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`, which were shut down on **${SUNSET_DATE}**.`,
     links: [
       { label: 'Open the API docs', url: PUBLIC_API_DOCS_URL },
       { label: 'OpenAPI schema', url: `${NEW}/openapi` },
@@ -62,9 +58,9 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
       title: 'You have to migrate',
       facts: [
         {
-          label: 'Old API stops',
+          label: 'Old API stopped',
           value: SUNSET_DATE,
-          detail: '00:00 UTC. After that it answers `410 Gone`',
+          detail: 'It now answers `410 Gone`',
         },
         {
           label: 'New API',
@@ -79,7 +75,6 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
       ],
       intro: [
         'The upgrade is not a drop-in replacement. The new API names projects by id where the old one used slugs, and its responses have a different shape, so a client has to be changed by hand. This page lists what to change for each endpoint.',
-        'Until the sunset, every old response carries three headers: `Deprecation` (when the API was deprecated), `Sunset` (when it stops) and `Link` (this page and the new API).',
       ],
     },
     agentPrompt: {
@@ -87,9 +82,6 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
       text: 'Paste this prompt into a coding agent, such as Claude Code, Codex or Cursor, opened in the code that calls the old API. It works from this guide, checks its changes against the live API and tells you where your numbers will change.',
       prompt: AGENT_PROMPT,
     },
-    // Left out when the outages are called off, so the guide never lists
-    // windows that will not happen
-    brownouts: env.OLD_PUBLIC_API_BROWNOUTS ? getBrownouts() : undefined,
     ids: {
       title: 'Project ids replace slugs',
       text: [
@@ -138,39 +130,6 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
   }
 }
 
-/** Generated from the schedule the API itself follows, so the two cannot drift. */
-function getBrownouts(): NonNullable<ApiMigrationGuide['brownouts']> {
-  const days = groupBy(getBrownoutWindows(OLD_PUBLIC_API_SUNSET_AT), (window) =>
-    UnixTime.toStartOf(window.start, 'day'),
-  )
-  return {
-    title: 'Scheduled test outages',
-    text: [
-      'In the week before the sunset the old API is switched off for short windows, twice a day, so that nobody learns about the sunset only when it happens. During a window every old endpoint answers `410 Gone` with a JSON body that says when the window ends. Outside the windows it works as usual.',
-      'The windows are 15 minutes long on the first three days and an hour long on the last four. They move from day to day, so a job that runs at a fixed hour is not always spared.',
-    ],
-    days: Object.entries(days).map(([day, windows]) => ({
-      day: formatDay(Number(day)),
-      windows: windows.map(
-        ({ start, end }) => `${formatTime(start)}–${formatTime(end)}`,
-      ),
-    })),
-  }
-}
-
-function formatDay(day: UnixTime): string {
-  return UnixTime.toDate(day).toLocaleDateString('en-GB', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  })
-}
-
-function formatTime(timestamp: UnixTime): string {
-  return UnixTime.toDate(timestamp).toISOString().slice(11, 16)
-}
-
 export interface ApiMigrationGuide {
   title: string
   lede: string
@@ -186,12 +145,6 @@ export interface ApiMigrationGuide {
     text: string
     /** Plain text, copied as it is. */
     prompt: string
-  }
-  brownouts?: {
-    title: string
-    text: string[]
-    /** Times are UTC. */
-    days: { day: string; windows: string[] }[]
   }
   ids: {
     title: string
@@ -236,16 +189,16 @@ const SAME = 'Same name, same value.'
  * Points the agent at the markdown guide rather than restating it, so the
  * guide stays the one place each difference is written down.
  */
-const AGENT_PROMPT = `Migrate this codebase off the old L2BEAT API (paths under \`${OLD_PUBLIC_API_PATH}/\` on l2beat.com or ethbeat.org) onto the ETHBEAT API at ${NEW}. The old API stops on ${SUNSET_DATE}.
+const AGENT_PROMPT = `Migrate this codebase off the old L2BEAT API (paths under \`${OLD_PUBLIC_API_PATH}/\` on l2beat.com or ethbeat.org) onto the ETHBEAT API at ${NEW}. The old API was shut down on ${SUNSET_DATE}.
 
 Read ${PRODUCTION_ORIGIN}${API_MIGRATION_GUIDE_PATH}.md in full before editing. It is the spec: it maps every old endpoint to its new one and lists every renamed, removed and added field and every difference in the numbers. Exact response types are in the OpenAPI schema at ${NEW}/openapi.
 
 1. Find every use of the old API: URLs and paths containing \`${OLD_PUBLIC_API_PATH}\`, and the code that reads their responses (types, parsers, tests, fixtures, docs).
 2. Rewrite each use as the guide says. Replace every project slug with its id from ${NEW}/v1/projects. Some ids differ from their slugs, so look each one up.
-3. Keep what the code outputs the same wherever the new API allows it: e.g. pass \`excludeRwaRestrictedTokens=true\` where the old default applied, and rebuild removed values (such as \`usdValue\`) and the \`type\` and \`projectIds\` filters the way the guide describes for each endpoint.
+3. Keep what the code outputs the same wherever the new API allows it: e.g. keep restricted RWA tokens excluded where the old default applied (the new TVS charts also exclude them by default), and rebuild removed values (such as \`usdValue\`) and the \`type\` and \`projectIds\` filters the way the guide describes for each endpoint.
 4. Call each new URL the code now uses and check that the code parses the real response. Run the project's build and tests.
 
-You are done when no use of \`${OLD_PUBLIC_API_PATH}\` is left and every changed call has been checked against a live response. Then report the files you changed and every place where the output now differs from before: the guide's differences in the numbers that apply here, and anything the new API cannot reproduce exactly, such as the 30-day \`chart\` of \`/summary\` or a TVS sum over some projects only.`
+You are done when no use of \`${OLD_PUBLIC_API_PATH}\` is left and every changed call has been checked against a live response. Compare TVS chart points at matching timestamps. Report the files you changed, any differences in the output, and any filters without a direct replacement, such as a TVS sum over a custom list of projects.`
 
 const SUMMARY: EndpointGuide = {
   id: 'summary',
@@ -273,7 +226,7 @@ const SUMMARY: EndpointGuide = {
       {
         before: '`category`',
         after: '`type`',
-        note: 'E.g. `"Optimistic Rollup"`. Watch out: the new API also has a `category` field, which means something else (the category of a bridge).',
+        note: 'E.g. `"Optimistic Rollup"`.',
       },
       { before: '`providers`', after: '`stacks`' },
       {
@@ -307,7 +260,7 @@ const SUMMARY: EndpointGuide = {
       },
       {
         before: '`chart`',
-        note: `The 30-day chart. It held 30 days of TVS summed over all layer 2s and layer 3s, and the new API has no chart of that sum. The nearest is [\`/v1/tvs?range=30d&excludeRwaRestrictedTokens=true\`](${NEW}/v1/tvs?range=30d&excludeRwaRestrictedTokens=true), but it sums every project with TVS data, so its numbers are different.`,
+        note: `Use [\`/v1/tvs?range=30d\`](${NEW}/v1/tvs?range=30d) for the 30-day chart over active layer 2s and layer 3s. Both charts exclude restricted RWA tokens by default. Compare \`totalTvs\` with the old sum at matching timestamps: range boundaries and missing points can differ.`,
       },
     ],
   },
@@ -333,8 +286,8 @@ const TVS_POINT_FIELDS: FieldChange[] = [
 
 const TVS_NUMBER_DIFFERENCES: GuideNote[] = [
   {
-    title: 'Restricted RWA tokens are counted by default',
-    text: 'In the old API `excludeRwaRestrictedTokens` defaulted to `true`. In the new one it defaults to `false`. Pass `excludeRwaRestrictedTokens=true` to leave them out, as the old API did by default.',
+    title: 'Restricted RWA tokens stay excluded by default',
+    text: 'Both APIs default `excludeRwaRestrictedTokens` to `true`. Pass `excludeRwaRestrictedTokens=false` to include them.',
   },
   {
     title: 'Parameters',
@@ -369,8 +322,8 @@ const TVS: EndpointGuide = {
   },
   differences: [
     {
-      title: 'It sums more projects',
-      text: 'The old endpoint summed active layer 2s and layer 3s by default. The new one sums every active project with TVS data, which includes projects ETHBEAT does not list under scaling. The total is higher and there is no parameter to narrow it.',
+      title: 'The default still sums active layer 2s and layer 3s',
+      text: 'The new aggregate excludes DeFi and privacy projects. `category=layer2s` is the default, and `category=scaling` is an alias for the same set. Use `/v1/tvs/{projectId}` for a non-scaling project with TVS data.',
     },
     {
       title: '`type` and `projectIds` are gone',

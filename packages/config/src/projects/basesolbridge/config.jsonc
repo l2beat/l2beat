@@ -27,9 +27,9 @@
       "fields": {
         "baseValidators": {
           // decoded from the initialize() calldata (tx 0xcd4041d7bfbdf3a32ceff0630b2bc0d23085df2dc8e3b96a26a558b6e8ec3579):
-          // there is no getter or event for the full set and no function to change it,
-          // so the hardcoded list cannot go stale (verified via isBaseValidator()).
-          "description": "Base validator set, fixed at initialization.",
+          // there is no getter or event for the full set and no setter in the current implementation
+          // (verified via isBaseValidator(), re-check if BridgeValidator is upgraded).
+          "description": "Base validator set, fixed in the current implementation (can only change via a BridgeValidator proxy upgrade).",
           "handler": {
             "type": "hardcoded",
             "value": [
@@ -53,6 +53,7 @@
           "permissions": [
             {
               "type": "interact",
+              "mutates": ["implementation"],
               "description": "change the implementation of the TwinBeacon and with it the code of every Twin account contract of the Base <> Solana bridge."
             }
           ]
@@ -66,6 +67,7 @@
           "permissions": [
             {
               "type": "interact",
+              "mutates": ["implementation"],
               "description": "change the implementation of the CrossChainERC20Beacon and with it the code of every bridged token (e.g. SOL, JitoSOL) of the Base <> Solana bridge."
             }
           ]

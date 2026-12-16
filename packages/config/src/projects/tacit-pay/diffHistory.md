@@ -1,3 +1,141 @@
+Generated with discovered.json: 0xc8f8692d310959364b20f39bb934c772601737b8
+
+# Diff at Mon, 14 Dec 2026 17:53:22 GMT:
+
+- id: 5b217d22
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886495
+- current timestamp: 1796886495
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886495 (main branch discovery), not current.
+
+```diff
+    contract TacitPay8244 (eth:0x0000000d42137547140b0812E1178F025e08bc49) [tacit-pay/TacitPay8244] {
+    +++ description: One version of the anon.wei web app stored as contract code (ERC-8244). html() returns the page from immutable chunk contracts and checks it against PAGE_HASH. The steward can append one successor version, which latest() follows.
+      values.$bytecodeAddresses:
++        ["eth:0x000000BC9db0D5091853bFBf6D062C1410Bc3745"]
+    }
+```
+
+```diff
+    contract zEndpoints (eth:0x00000051F365d898132f4ebF345Cd3968e02F288) [tacit-pay/zEndpoints] {
+    +++ description: Owner-curated registry of service URLs per key and chain, which apps read at load to find their RPC nodes, relays and file mirrors.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TacitEvmPoolRouter (eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5) [tacit-pay/TacitEvmPoolRouter] {
+    +++ description: Periphery of one pool. It derives deposit and receive boxes, addresses anyone can pay and anyone can sweep into the pool as notes the owner fixed in advance, and runs withdrawals that call other contracts in the same transaction.
+      values.$bytecodeAddresses:
++        ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9","eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea","eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767"]
+    }
+```
+
+```diff
+    contract TacitEvmPoolZap (eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c) [tacit-pay/TacitEvmPoolZap] {
+    +++ description: Swaps the caller's token for ETH through zRouter and deposits it into the pool with the caller's proof, in one transaction. It holds nothing between transactions.
+      values.$bytecodeAddresses:
++        ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
+    }
+```
+
+```diff
+    contract TransactVerifier (eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153) [tacit-pay/TransactVerifier] {
+    +++ description: Groth16 verifier for the transact circuit, with the verification key of its trusted setup hard-coded.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TacitEvmPool (eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9) [tacit-pay/TacitEvmPool] {
+    +++ description: Shielded pool for one asset. Each transaction carries one Groth16 proof that deposits, transfers inside the pool or withdraws, and inserts its new notes into a Poseidon tree the proof updates. It stores every root it has held and the spent nullifiers.
+      values.$bytecodeAddresses:
++        ["eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153"]
+    }
+```
+
+```diff
+    contract Shares (eth:0x00a6bA94BBb5474725515De88fE04F854f2dCb12) [majeur/Shares] {
+    +++ description: Voting token of a Majeur DAO with delegation and vote snapshots.
+      values.$bytecodeAddresses:
++        ["eth:0x71E9b38d301b5A58cb998C1295045FE276Acf600"]
+    }
+```
+
+```diff
+    contract TacitBox (eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea) [tacit-pay/TacitBox] {
+    +++ description: Implementation behind the router's boxes: clones at addresses fixed by each intent, which hold payments and release them only when the router instructs.
+      values.$bytecodeAddresses:
++        ["eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5"]
+    }
+```
+
+```diff
+    contract PoseidonT5 (eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767) [tacit-pay/PoseidonT5] {
+    +++ description: Four-input Poseidon hash from poseidon-solidity. The router computes the note of each receive box sweep with it.
+      values.$bytecodeAddresses:
++        ["eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Moloch (eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E) [majeur/Moloch] {
+    +++ description: DAO of the Majeur framework. Holders of its shares vote on arbitrary calls, which the contract executes after the timelock. A proposal passes as soon as the quorum has voted with more votes for than against. Members can burn shares or loot for a pro-rata part of the treasury while ragequit is on.
+      values.$bytecodeAddresses:
++        ["eth:0x643A45B599D81be3f3A68F37EB3De55fF10673C1"]
+    }
+```
+
+```diff
+    contract zRpcList (eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12) [tacit-pay/zRpcList] {
+    +++ description: Owner-curated list of Ethereum RPC URLs that apps read at load.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x731045c170899d8ad244f98a13cbd0978431620f
+
+# Diff at Mon, 07 Dec 2026 10:12:08 GMT:
+
+- id: ec11724e
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794558482
+- current timestamp: 1794558482
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794558482 (main branch discovery), not current.
+
+```diff
+    contract TransactVerifier (eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153) [tacit-pay/TransactVerifier] {
+    +++ description: Groth16 verifier for the transact circuit, with the verification key of its trusted setup hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x1e1940d4ad17c0792828ce6dbb57bc0d20096cd4
 
 # Diff at Fri, 13 Nov 2026 13:04:12 GMT:

@@ -1,3 +1,207 @@
+Generated with discovered.json: 0x9b79c6db21a037515fe8a0264e0e8f1e70ef604f
+
+# Diff at Mon, 14 Dec 2026 17:52:56 GMT:
+
+- id: ae351acb
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1789471900
+- current timestamp: 1789471900
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1789471900 (main branch discovery), not current.
+
+```diff
+    contract Gnosis Bridge Multisig (Ethereum) (eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract XDaiForeignBridge (eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016) [gnosis/XDaiForeignBridge] {
+    +++ description: Ethereum-side ERC20-to-native bridge used to lock DAI or USDS on Ethereum and authorize xDAI minting on Gnosis. Message execution is validated by a dedicated validator set and can additionally be gated by Hashi.
+      values.$bytecodeAddresses:
++        ["eth:0x125B9d195c995CDd081b9BdD08115B98589B1959","eth:0x2edB0ffE32efd33A6B9d24D46B16EB34A4D07cE2","eth:0x83F20F44975D03b1b09e64809B757c47f942BEeA","eth:0xDE56D1e6e4B714ba8Df5c48c6B6e11d97548Adc8","eth:0xe3EC169d2276ddAb16f1E407384fF215aff72F0A"]
+    }
+```
+
+```diff
+    contract Hashi Multisig (Ethereum) (eth:0x4b5F5231e2F08Ad49d79Ce5672A8339a63Cfbd43) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ForeignAMB (eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e) [gnosis/ForeignAMB] {
+    +++ description: Ethereum-side Arbitrary Message Bridge endpoint that verifies validator signatures before relaying cross-chain calls to Gnosis. Hashi can be enabled as an additional verification layer.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ForeignOmnibridge TokenFactory (eth:0x71d5ba4e37de72415F685490B684538Aae8f0424) [gnosis/TokenFactory] {
+    +++ description: Factory used by Omnibridge to deploy wrapped tokens representing assets native to the other chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ForeignOmnibridge (eth:0x88ad09518695c6c3712AC10a214bE5109a655671) [gnosis/ForeignOmnibridge] {
+    +++ description: Ethereum-side Omnibridge mediator used for arbitrary token transfers between Ethereum and Gnosis via the AMB bridge.
+      values.$bytecodeAddresses:
++        ["eth:0x0Ae055097C6d159879521C384F1D2123D1f195e6","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract BridgeRouter (eth:0x9a873656c19Efecbfb4f9FAb5B7acdeAb466a0B0) [gnosis/BridgeRouter] {
+    +++ description: Entry router for bridging between Ethereum and Gnosis. It routes DAI and USDS through the legacy xDAI bridge, ETH through the WETH Omnibridge router, and other ERC20 tokens through Omnibridge.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e","eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x6B175474e89094C44da98b954EEdeAC495271D0e","eth:0x88ad09518695c6c3712AC10a214bE5109a655671","eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a","eth:0xdC035D45D973E3eC169D2276dDAb16F1E407384e","eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"]
+    }
+```
+
+```diff
+    contract WETHOmnibridgeRouter (eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a) [gnosis/WETHOmnibridgeRouter] {
+    +++ description: Router that wraps native ETH into WETH before sending it through Omnibridge and unwraps it again on Gnosis when bridge messages are executed.
+      values.$bytecodeAddresses:
++        ["eth:0x88ad09518695c6c3712AC10a214bE5109a655671","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+    }
+```
+
+```diff
+    contract BridgeRouter ProxyAdmin (eth:0xD7e65A32bEd4ce8cc57Ec188F2bBb8016dc4b1cd) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract XDai Bridge Validators (eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E) [gnosis/BridgeValidators] {
+    +++ description: Validator set contract used by the bridge to require threshold signatures before cross-chain messages can be executed.
+      values.$bytecodeAddresses:
++        ["eth:0x491FC792e78CDadd7D31446Bb7bDDef876a69AD6","eth:0x4D1c96B9A49C4469A0b720a22b74b034EDdFe051","eth:0x9ad83402C19Af24F76afa1930a2B2EEC2F47A8C5","eth:0xc073C8E5ED9Aa11CF6776C69b3e13b259Ba9F506"]
+    }
+```
+
+```diff
+    contract AMB Validators (eth:0xed84a648b3c51432ad0fD1C2cD2C45677E9d4064) [gnosis/BridgeValidators] {
+    +++ description: Validator set contract used by the bridge to require threshold signatures before cross-chain messages can be executed.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SBCDepositContract (gno:0x0B98057eA310F4d31F2a452B414647007d1645d9) [gnosis/SBCDepositContract] {
+    +++ description: Gnosis Beacon Chain deposit contract escrowing all validator-staked GNO. Differs from the similar contract on Ethereum by being upgradable, allowing critical permissioned function access and using the non-gastoken GNO as its staking token.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Omnibridge Fee Distributor Safe (gno:0x77bcb57ba7037e39063f1567ce734452bbD7a5F0) [GnosisSafe] {
+    +++ description: Safe that currently receives Omnibridge fees distributed by the HomeOmnibridge fee manager.
+      values.$safeGuard:
++        "gno:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Gnosis Multisig (Gnosis) (gno:0x7a48Dac683DA91e4faa5aB13D91AB5fd170875bd) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "gno:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GNO token (gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb) [gnosis/PermittableToken] {
+    +++ description: Immutable GNO token smart contract contract, administered from the Ethereum side by the Gnosis Bridge contract.
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract Hashi Multisig (Gnosis) (gno:0xEF138856d0581641A57245Ee5CFfc9ceaA059623) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "gno:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0xf6cc35ba7c63ec4f388becac7faa791b7ceb8f1d
+
+# Diff at Mon, 07 Dec 2026 10:10:49 GMT:
+
+- id: d4f7908d
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1789471900
+- current timestamp: 1789471900
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1789471900 (main branch discovery), not current.
+
+```diff
+    contract Gnosis Bridge Multisig (Ethereum) (eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract XDaiForeignBridge (eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016) [gnosis/XDaiForeignBridge] {
+    +++ description: Ethereum-side ERC20-to-native bridge used to lock DAI or USDS on Ethereum and authorize xDAI minting on Gnosis. Message execution is validated by a dedicated validator set and can additionally be gated by Hashi.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Hashi Multisig (Ethereum) (eth:0x4b5F5231e2F08Ad49d79Ce5672A8339a63Cfbd43) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ForeignAMB (eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e) [gnosis/ForeignAMB] {
+    +++ description: Ethereum-side Arbitrary Message Bridge endpoint that verifies validator signatures before relaying cross-chain calls to Gnosis. Hashi can be enabled as an additional verification layer.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe46cdb3861968ca689d66dea67b35d277093717a
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

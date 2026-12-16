@@ -18,6 +18,10 @@
       "sinceTimestamp": 1747646939,
       "sinceBlock": 22516124,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0xe8119fC02953B27a1b48D2573855738485A17329",
         "getFirst": "13963744520933734177287605718315452687790726313361924446838819938297472509288",
@@ -46,7 +50,14 @@
       "sinceTimestamp": 1747646399,
       "sinceBlock": 22516079,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x9B36C3B16299D68c79F174df7e728E35b6AF4A12",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "addressesRegistry": "eth:0x20F7C9ad66983F6523a0881d0f82406541417526",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "collToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
@@ -79,6 +90,7 @@
       "sinceTimestamp": 1747597091,
       "sinceBlock": 22512007,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activePool": "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
         "BCR": "10",
@@ -144,6 +156,11 @@
       "sinceTimestamp": 1747646807,
       "sinceBlock": 22516113,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e"
+        ],
         "$immutable": true,
         "assetReader": "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e"
       },
@@ -166,7 +183,9 @@
       "sinceTimestamp": 1747646819,
       "sinceBlock": 22516114,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "borrowerOperations": "eth:0xe8119fC02953B27a1b48D2573855738485A17329",
         "constructorArgs": {
           "_ethUsdOracleAddress": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
@@ -219,6 +238,11 @@
       "sinceTimestamp": 1747646579,
       "sinceBlock": 22516094,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237"
+        ],
         "$immutable": true,
         "assetReader": "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237"
       },
@@ -241,6 +265,11 @@
       "sinceTimestamp": 1747646699,
       "sinceBlock": 22516104,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3",
         "collToken": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
@@ -267,6 +296,10 @@
       "sinceTimestamp": 1747646375,
       "sinceBlock": 22516077,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
         "addressesRegistry": "eth:0x20F7C9ad66983F6523a0881d0f82406541417526",
@@ -281,7 +314,7 @@
         "defaultPool": "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0",
         "gasPoolAddress": "eth:0x7b9ab3DE4036caE51F1fa4ec0a2C2fd606bCF921",
         "getEntireBranchColl": "10643470906322695640436",
-        "getEntireBranchDebt": "12886364303981204636724749",
+        "getEntireBranchDebt": "12886364477490690749233690",
         "hasBeenShutDown": false,
         "MCR": "110",
         "priceFeed": "eth:0xCC5F8102eb670c89a4a3c567C13851260303c24F",
@@ -321,7 +354,7 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646915,
       "sinceBlock": 22516122,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x45c81dcE308389e1Bee63ae30A04Fb1e148dad41": "GasPool"
       }
@@ -353,6 +386,15 @@
       "sinceTimestamp": 1747646663,
       "sinceBlock": 22516101,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ],
         "$immutable": true,
         "aggBatchManagementFees": "277123892255116470701",
         "aggRecordedDebt": "21461521637374864322109645",
@@ -360,12 +402,12 @@
         "aggWeightedDebtSum": "535214662307471531135668562142273193187352",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "borrowerOperationsAddress": "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3",
-        "calcPendingAggBatchManagementFee": "91701099132742622288",
-        "calcPendingAggInterest": "63745125305265825436",
-        "calcPendingSPYield": "47808843978949369077",
+        "calcPendingAggBatchManagementFee": "91710460208603457590",
+        "calcPendingAggInterest": "63948783852566994208",
+        "calcPendingSPYield": "47961587889425245656",
         "collToken": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
         "defaultPoolAddress": "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
-        "getBoldDebt": "21461954207491557447028070",
+        "getBoldDebt": "21461954420511180609032144",
         "getCollBalance": "17826556818174576260305",
         "hasBeenShutDown": false,
         "interestRouter": "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
@@ -416,6 +458,11 @@
       "sinceTimestamp": 1747646411,
       "sinceBlock": 22516080,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
         "addressesRegistry": "eth:0x20F7C9ad66983F6523a0881d0f82406541417526",
@@ -428,7 +475,7 @@
         "defaultPool": "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0",
         "getCollBalance": "18450374850531201934",
         "getEntireBranchColl": "10643470906322695640436",
-        "getEntireBranchDebt": "12886364303981204636724749",
+        "getEntireBranchDebt": "12886364477490690749233690",
         "getTotalBoldDeposits": "8398114144175115337090814",
         "getYieldGainsOwed": "23398298659011352320440",
         "getYieldGainsPending": 0,
@@ -459,6 +506,11 @@
       "sinceTimestamp": 1747646903,
       "sinceBlock": 22516121,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ],
         "$immutable": true,
         "activePoolAddress": "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
         "collToken": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
@@ -483,7 +535,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646315,
       "sinceBlock": 22516072,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0": ""
       },
@@ -515,6 +605,7 @@
       "sinceTimestamp": 1747597115,
       "sinceBlock": 22512009,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activePool": "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
         "BCR": "10",
@@ -581,7 +672,11 @@
       "sinceTimestamp": 1747245587,
       "sinceBlock": 22483043,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "activePoolAddresses": [
           "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
           "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
@@ -656,6 +751,12 @@
       "sinceTimestamp": 1747647047,
       "sinceBlock": 22516133,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
+          "eth:0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
+          "eth:0x6DEA81C8171D0bA574754EF6F8b412F2Ed88c54D",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1"
+        ],
         "$immutable": true,
         "lqty": "eth:0x6DEA81C8171D0bA574754EF6F8b412F2Ed88c54D",
         "lusd": "eth:0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
@@ -681,7 +782,14 @@
       "sinceTimestamp": 1747646867,
       "sinceBlock": 22516118,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3400874305E1547020fb8e80eAF1308B757171Af",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "addressesRegistry": "eth:0x6106046F031a22713697e04C08B330dDaf3e8789",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "collToken": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
@@ -713,7 +821,7 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646447,
       "sinceBlock": 22516083,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x7b9ab3DE4036caE51F1fa4ec0a2C2fd606bCF921": "GasPool"
       }
@@ -737,6 +845,10 @@
       "sinceTimestamp": 1747646387,
       "sinceBlock": 22516078,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
         "addressesRegistry": "eth:0x20F7C9ad66983F6523a0881d0f82406541417526",
@@ -751,7 +863,7 @@
         "defaultPool": "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0",
         "gasPoolAddress": "eth:0x7b9ab3DE4036caE51F1fa4ec0a2C2fd606bCF921",
         "getEntireBranchColl": "10643470906322695640436",
-        "getEntireBranchDebt": "12886364303981204636724749",
+        "getEntireBranchDebt": "12886364477490690749233690",
         "getTroveIdsCount": 106,
         "lastZombieTroveId": 0,
         "liquidationPenaltyRedistribution": "10",
@@ -810,6 +922,14 @@
       "sinceTimestamp": 1747647047,
       "sinceBlock": 22516133,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x135D5Cdd0818994818481dDa5d1A191c985DD85B",
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x65f9A98009Aecaa3fc8A3A83FEF44e2b6931A7b2",
+          "eth:0x6DEA81C8171D0bA574754EF6F8b412F2Ed88c54D"
+        ],
         "$immutable": true,
         "bold": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "boldAccrued": "9661195142847027942068",
@@ -841,7 +961,7 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "REGISTRATION_FEE": "100",
         "REGISTRATION_THRESHOLD_FACTOR": 100000000000000,
-        "secondsWithinEpoch": 572147,
+        "secondsWithinEpoch": 572159,
         "stakingV1": "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
         "UNREGISTRATION_AFTER_EPOCHS": 4,
         "UNREGISTRATION_THRESHOLD_FACTOR": "1000000000000000001",
@@ -879,6 +999,9 @@
       "sinceTimestamp": 1747646327,
       "sinceBlock": 22516073,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0"
+        ],
         "$immutable": true,
         "pointer": "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0"
       },
@@ -901,6 +1024,10 @@
       "sinceTimestamp": 1747646711,
       "sinceBlock": 22516105,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3",
         "getFirst": "69406497372752790287095306925191155570756713621942550424621261184562556006609",
@@ -929,7 +1056,14 @@
       "sinceTimestamp": 1747646639,
       "sinceBlock": 22516099,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x362f822dF79790C8077e61110484Fffa48F682A1",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "addressesRegistry": "eth:0x8d733F7ea7c23Cbea7C613B6eBd845d46d3aAc54",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "collToken": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
@@ -960,7 +1094,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646783,
       "sinceBlock": 22516111,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42": ""
       },
@@ -984,7 +1156,7 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646687,
       "sinceBlock": 22516103,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x8C44FBa379D8A8608C0e29B2729DeB75a981Db1f": "GasPool"
       }
@@ -1003,6 +1175,7 @@
       "sinceTimestamp": 1747597103,
       "sinceBlock": 22512008,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activePool": "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
         "BCR": "10",
@@ -1081,6 +1254,15 @@
       "sinceTimestamp": 1747646891,
       "sinceBlock": 22516120,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ],
         "$immutable": true,
         "aggBatchManagementFees": "77020741535889202072",
         "aggRecordedDebt": "4053905244939365305494258",
@@ -1088,12 +1270,12 @@
         "aggWeightedDebtSum": "326591337645441226071561774031370322847322",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "borrowerOperationsAddress": "eth:0xe8119fC02953B27a1b48D2573855738485A17329",
-        "calcPendingAggBatchManagementFee": "43754124663425225839",
-        "calcPendingAggInterest": "893279503422919152589",
-        "calcPendingSPYield": "669959627567189364441",
+        "calcPendingAggBatchManagementFee": "43758434140886412210",
+        "calcPendingAggInterest": "893403777143484388976",
+        "calcPendingSPYield": "670052832857613291732",
         "collToken": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
         "defaultPoolAddress": "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
-        "getBoldDebt": "4054919299308987539074758",
+        "getBoldDebt": "4054919427892185565497516",
         "getCollBalance": "5599829530306667967982",
         "hasBeenShutDown": false,
         "interestRouter": "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
@@ -1137,6 +1319,11 @@
       "sinceTimestamp": 1747646651,
       "sinceBlock": 22516100,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ],
         "$immutable": true,
         "activePool": "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
         "addressesRegistry": "eth:0x8d733F7ea7c23Cbea7C613B6eBd845d46d3aAc54",
@@ -1149,7 +1336,7 @@
         "defaultPool": "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
         "getCollBalance": "26744377110456454174",
         "getEntireBranchColl": "17826556818174576260305",
-        "getEntireBranchDebt": "21461954207491557447028070",
+        "getEntireBranchDebt": "21461954420511180609032144",
         "getTotalBoldDeposits": "9545353753691479182372236",
         "getYieldGainsOwed": "54107360504102321824138",
         "getYieldGainsPending": 0,
@@ -1180,6 +1367,11 @@
       "sinceTimestamp": 1747646339,
       "sinceBlock": 22516074,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258"
+        ],
         "$immutable": true,
         "assetReader": "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258"
       },
@@ -1202,6 +1394,10 @@
       "sinceTimestamp": 1747646471,
       "sinceBlock": 22516085,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
         "getFirst": "74007270734926273709010780486366836232938148259736298852473917175447122308238",
@@ -1235,6 +1431,10 @@
       "sinceTimestamp": 1747646627,
       "sinceBlock": 22516098,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
         "addressesRegistry": "eth:0x8d733F7ea7c23Cbea7C613B6eBd845d46d3aAc54",
@@ -1249,7 +1449,7 @@
         "defaultPool": "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
         "gasPoolAddress": "eth:0x8C44FBa379D8A8608C0e29B2729DeB75a981Db1f",
         "getEntireBranchColl": "17826556818174576260305",
-        "getEntireBranchDebt": "21461954207491557447028070",
+        "getEntireBranchDebt": "21461954420511180609032144",
         "getTroveIdsCount": 78,
         "lastZombieTroveId": 0,
         "liquidationPenaltyRedistribution": "20",
@@ -1293,6 +1493,9 @@
       "sinceTimestamp": 1747646567,
       "sinceBlock": 22516093,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4"
+        ],
         "$immutable": true,
         "pointer": "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4"
       },
@@ -1315,6 +1518,11 @@
       "sinceTimestamp": 1747646615,
       "sinceBlock": 22516097,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
         "addressesRegistry": "eth:0x8d733F7ea7c23Cbea7C613B6eBd845d46d3aAc54",
@@ -1329,7 +1537,7 @@
         "defaultPool": "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
         "gasPoolAddress": "eth:0x8C44FBa379D8A8608C0e29B2729DeB75a981Db1f",
         "getEntireBranchColl": "17826556818174576260305",
-        "getEntireBranchDebt": "21461954207491557447028070",
+        "getEntireBranchDebt": "21461954420511180609032144",
         "hasBeenShutDown": false,
         "MCR": "120",
         "priceFeed": "eth:0xe7Aa2Ba9E086A379d3beb224098bC634a46e314E",
@@ -1375,6 +1583,10 @@
       "sinceTimestamp": 1747646855,
       "sinceBlock": 22516117,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "activePool": "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
         "addressesRegistry": "eth:0x6106046F031a22713697e04C08B330dDaf3e8789",
@@ -1389,7 +1601,7 @@
         "defaultPool": "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
         "gasPoolAddress": "eth:0x45c81dcE308389e1Bee63ae30A04Fb1e148dad41",
         "getEntireBranchColl": "5599829530306667967982",
-        "getEntireBranchDebt": "4054919299308987539074758",
+        "getEntireBranchDebt": "4054919427892185565497516",
         "getTroveIdsCount": 19,
         "lastZombieTroveId": 0,
         "liquidationPenaltyRedistribution": "20",
@@ -1434,6 +1646,11 @@
       "sinceTimestamp": 1747646927,
       "sinceBlock": 22516123,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0xe8119fC02953B27a1b48D2573855738485A17329",
         "collToken": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
@@ -1460,7 +1677,9 @@
       "sinceTimestamp": 1747646351,
       "sinceBlock": 22516075,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "borrowerOperations": "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
         "constructorArgs": {
           "_ethUsdOracleAddress": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
@@ -1499,6 +1718,9 @@
       "sinceTimestamp": 1747646795,
       "sinceBlock": 22516112,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42"
+        ],
         "$immutable": true,
         "pointer": "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42"
       },
@@ -1536,6 +1758,11 @@
       "sinceTimestamp": 1747646879,
       "sinceBlock": 22516119,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ],
         "$immutable": true,
         "activePool": "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
         "addressesRegistry": "eth:0x6106046F031a22713697e04C08B330dDaf3e8789",
@@ -1548,7 +1775,7 @@
         "defaultPool": "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
         "getCollBalance": "124631695469970161",
         "getEntireBranchColl": "5599829530306667967982",
-        "getEntireBranchDebt": "4054919299308987539074758",
+        "getEntireBranchDebt": "4054919427892185565497516",
         "getTotalBoldDeposits": "4591620196336680980613804",
         "getYieldGainsOwed": "8058115644313999348791",
         "getYieldGainsPending": 0,
@@ -1579,6 +1806,11 @@
       "sinceTimestamp": 1747646435,
       "sinceBlock": 22516082,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE"
+        ],
         "$immutable": true,
         "activePoolAddress": "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE",
         "collToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
@@ -1605,6 +1837,11 @@
       "sinceTimestamp": 1747646675,
       "sinceBlock": 22516102,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ],
         "$immutable": true,
         "activePoolAddress": "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
         "collToken": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
@@ -1632,7 +1869,9 @@
       "sinceTimestamp": 1747646591,
       "sinceBlock": 22516095,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "borrowerOperations": "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3",
         "constructorArgs": {
           "_ethUsdOracleAddress": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
@@ -1682,6 +1921,11 @@
       "sinceTimestamp": 1747646843,
       "sinceBlock": 22516116,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393"
+        ],
         "$immutable": true,
         "activePool": "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
         "addressesRegistry": "eth:0x6106046F031a22713697e04C08B330dDaf3e8789",
@@ -1696,7 +1940,7 @@
         "defaultPool": "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
         "gasPoolAddress": "eth:0x45c81dcE308389e1Bee63ae30A04Fb1e148dad41",
         "getEntireBranchColl": "5599829530306667967982",
-        "getEntireBranchDebt": "4054919299308987539074758",
+        "getEntireBranchDebt": "4054919427892185565497516",
         "hasBeenShutDown": false,
         "MCR": "120",
         "priceFeed": "eth:0x34F1E9c7dcc279ec70d3c4488EB2D80FBa8B7b2B",
@@ -1750,6 +1994,15 @@
       "sinceTimestamp": 1747646423,
       "sinceBlock": 22516081,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0"
+        ],
         "$immutable": true,
         "aggBatchManagementFees": "64873993605826496589",
         "aggRecordedDebt": "12886226117443479626655028",
@@ -1757,12 +2010,12 @@
         "aggWeightedDebtSum": "445543048507873275993764851455231424025147",
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "borrowerOperationsAddress": "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
-        "calcPendingAggBatchManagementFee": "6514994228733774524",
-        "calcPendingAggInterest": "66797549890449798608",
-        "calcPendingSPYield": "50098162417837348956",
+        "calcPendingAggBatchManagementFee": "6518966786190319509",
+        "calcPendingAggInterest": "66967086819105762564",
+        "calcPendingSPYield": "50225315114329321923",
         "collToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "defaultPoolAddress": "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0",
-        "getBoldDebt": "12886364303981204636724749",
+        "getBoldDebt": "12886364477490690749233690",
         "getCollBalance": "10643470906322695640436",
         "hasBeenShutDown": false,
         "interestRouter": "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
@@ -1798,6 +2051,11 @@
       "sinceTimestamp": 1747646459,
       "sinceBlock": 22516084,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$immutable": true,
         "borrowerOperationsAddress": "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
         "collToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
@@ -1823,6 +2081,9 @@
       "sinceTimestamp": 1747646291,
       "sinceBlock": 22516070,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"
+        ],
         "$immutable": true,
         "collateralRegistry": "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684",
         "NAME": "HintHelpers"
@@ -1843,7 +2104,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646555,
       "sinceBlock": 22516092,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4": ""
       },
@@ -1874,11 +2173,21 @@
       "sinceTimestamp": 1747646279,
       "sinceBlock": 22516069,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x62652067726561746572207468616e207a65726F",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ],
         "$immutable": true,
         "baseRate": 2270647669664564,
         "boldToken": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "getRedemptionRate": 7270647669664564,
-        "getRedemptionRateWithDecay": 6954009115605338,
+        "getRedemptionRateWithDecay": 6950250468817736,
         "getToken": [
           "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
           "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
@@ -1916,6 +2225,9 @@
       "sinceTimestamp": 1747646303,
       "sinceBlock": 22516071,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"
+        ],
         "$immutable": true,
         "collateralRegistry": "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"
       },
@@ -3366,7 +3678,7 @@
     "liquityv2/WETHPriceFeed": "0x15092bf4a13123253b42179a97c30062625d986fd35c1a03afb86be9a9284b3c",
     "liquityv2/WSTETHPriceFeed": "0x2950a7e278e191e5814c929bfcb2492613a84ec4d4a443f43e2803988e695dcd"
   },
-  "usedBlockNumbers": { "ethereum": 26291965 },
+  "usedBlockNumbers": { "ethereum": 26291966 },
   "permissionsConfigHash": "0x340f9759fc7e2f14ba010b35bbf0fe5c13945eecfc14e29bb1899b8d49e37f31",
   "modelledAgainst": {
     "chainlink": "0x620d5c59e86a365f7f8c6b74a86fd6a58980b1a9a8a6964247a1cf5d6adb278a"

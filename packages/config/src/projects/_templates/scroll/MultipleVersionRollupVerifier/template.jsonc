@@ -4,8 +4,20 @@
   "critical": true,
   "category": "core",
   "ignoreMethods": ["getVerifier"],
+  "dependencies": {
+    "legacyVerifiersLength": false
+  },
   "fields": {
-    "owner": { "severity": "MEDIUM" },
+    "owner": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "mutates": ["latestVerifier"],
+          "description": "set or replace the verifier of any version."
+        }
+      ]
+    },
     "verifierVersions": {
       "handler": {
         "type": "event",

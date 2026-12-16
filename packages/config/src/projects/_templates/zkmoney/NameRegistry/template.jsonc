@@ -3,6 +3,10 @@
   "displayName": "NameRegistry",
   "category": "core",
   "description": "Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable zk.money name registry holding user name ownership."
+  },
   "ignoreMethods": ["usedDomainOwnerNonces"],
   "fields": {
     "owner": {
@@ -10,7 +14,12 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to."
+          "mutates": [
+            "registrationController",
+            "accountMetadataRegistry",
+            "resolver"
+          ],
+          "description": "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to."
         }
       ]
     },

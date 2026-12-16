@@ -190,6 +190,7 @@ export function analyzeOutgoing(
 
   if (entry.values) {
     for (const [field, value] of Object.entries(entry.values)) {
+      if (field === '$bytecodeAddresses') continue
       const allAddrs = toAddressArray(value)
       if (allAddrs.length === 0) continue
       const addrs = allAddrs.filter((a) => !proxyFiltered.has(a))

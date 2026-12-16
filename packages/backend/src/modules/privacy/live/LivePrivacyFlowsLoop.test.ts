@@ -14,6 +14,7 @@ const HOUR = UnixTime.toStartOf(UnixTime(1796572800), 'hour')
 const NOW = HOUR + 1800
 const FROM = HOUR - 12 * UnixTime.HOUR
 const FROM_BLOCK = 500
+const OLD = HOUR - 5 * UnixTime.HOUR
 const POOL = EthereumAddress.random()
 const VAULT = EthereumAddress.random()
 const ASSET = EthereumAddress.random()
@@ -52,7 +53,8 @@ describe(LivePrivacyFlowsLoop.name, () => {
       1000,
     ])
     const hour = { projectId: 'project', priceId: 'ethereum' }
-    expect(read()).toEqual({
+    const { recent: _, recentFrom: __, ...snapshot } = read()
+    expect(snapshot).toEqual({
       from: FROM,
       head: { number: 1000, timestamp: NOW - 12 },
       projectIds: ['project'],
@@ -76,6 +78,75 @@ describe(LivePrivacyFlowsLoop.name, () => {
         },
       ],
     })
+  })
+
+  it('keeps the newest flows one by one, with their amount and value', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: WITHDRAWAL, timestamp: FROM - 1 }),
+        log({ topic: DEPOSIT, timestamp: HOUR - 10 }),
+        log({ topic: WITHDRAWAL, timestamp: HOUR + 10 }),
+      ],
+    })
+
+    await loop.run()
+
+    expect(read().recent).toEqual([
+      {
+        projectId: 'project',
+        bucketId: 'bucket',
+        direction: 'withdrawal',
+        timestamp: HOUR + 10,
+        txHash: `0x${HOUR + 10}`,
+        logIndex: expect.a(Number),
+        amount: 1,
+        valueUsd: 2000,
+      },
+      {
+        projectId: 'project',
+        bucketId: 'bucket',
+        direction: 'deposit',
+        timestamp: HOUR - 10,
+        txHash: `0x${HOUR - 10}`,
+        logIndex: expect.a(Number),
+        amount: 1,
+        valueUsd: 2000,
+      },
+    ])
+  })
+
+  it('keeps an older deposit however many withdrawals follow it', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: DEPOSIT, timestamp: OLD }),
+        ...Array.from({ length: 150 }, (_, i) =>
+          log({ topic: WITHDRAWAL, timestamp: OLD + 1 + i }),
+        ),
+      ],
+    })
+
+    await loop.run()
+
+    const recent = read().recent ?? []
+    expect(recent.length).toEqual(51)
+    expect(recent[0]?.timestamp).toEqual(OLD + 150)
+    expect(recent.at(-1)?.direction).toEqual('deposit')
+  })
+
+  it('keeps every flow of the hours the hourly data may not have yet', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: WITHDRAWAL, timestamp: HOUR - 2 * UnixTime.HOUR - 1 }),
+        ...Array.from({ length: 150 }, (_, i) =>
+          log({ topic: WITHDRAWAL, timestamp: HOUR - 2 * UnixTime.HOUR + i }),
+        ),
+      ],
+    })
+
+    await loop.run()
+
+    expect(read().recent?.length).toEqual(150)
+    expect(read().recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
   })
 
   it('drops the flows of a replaced block and reads again only what it has not seen', async () => {
@@ -140,6 +211,7 @@ function createLoop({ logs }: { logs: Log[] }) {
         }),
         privacyPrice: mockObject<Database['privacyPrice']>({
           getPricesByPriceIdsInRange: mockFn().resolvesTo([
+            price(FROM, 500),
             price(HOUR - 2 * UnixTime.HOUR, 1000),
             price(HOUR - UnixTime.HOUR, 2000),
           ]),

@@ -1,3 +1,229 @@
+Generated with discovered.json: 0xd91c288cc62ed55aaff7b3b261df58788aaa6339
+
+# Diff at Mon, 14 Dec 2026 17:52:43 GMT:
+
+- id: 2c14dc18
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    contract Slasher (eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7) [aztecnetwork/Slasher] {
+    +++ description: Executes payload actions submitted by the authorized slashing proposer or Governance. Execution is blocked while slashing is disabled or when the vetoer has vetoed the payload; voting and execution-delay rules are enforced by the proposer, while Governance can bypass the proposer.
+      values.$bytecodeAddresses:
++        ["eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480"]
+    }
+```
+
+```diff
+    contract HonkVerifier (eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db) [aztecnetwork/HonkVerifier_v6] {
+    +++ description: UltraHonk verifier for Aztec v6 epoch proofs with an immutable verification key.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RewardBooster (eth:0x1b0bDD2Da1bD5Ea8541631A3F8647d8C178e4BCe) [aztecnetwork/RewardBooster] {
+    +++ description: Calculates boosted reward shares for active provers based on a configured curve, incentivizing consistent participation.
+      values.$bytecodeAddresses:
++        ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    }
+```
+
+```diff
+    contract AttesterExitExtLib (eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E) [aztecnetwork/AttesterExitExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator exits started by the attester key instead of the withdrawer. The stake still goes to the withdrawer. Such exits are limited to about 5% of the validator set per Governance withdrawal delay, and only the canonical Rollup accepts them. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$bytecodeAddresses:
++        ["eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E"]
+    }
+```
+
+```diff
+    contract RollupOperationsExtLib (eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e) [aztecnetwork/RollupOperationsExtLib_v6] {
+    +++ description: Library immutably linked into the Rollup for checkpoint proposal, header, Inbox and blob validation, and pruning. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$bytecodeAddresses:
++        ["eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e","eth:0x656C656374696f6e2e7472616e7369656E742E70","eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"]
+    }
+```
+
+```diff
+    contract FeeJuicePortal (eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3) [aztecnetwork/FeeJuicePortal] {
+    +++ description: One-way gas bridge: Escrows the fee asset (AZTEC) used to pay for L2 mana (gas). Users deposit tokens here, which are minted on L2 via the Inbox. The Rollup contract holds exclusive rights to withdraw tokens from this portal to distribute them as rewards to L1 sequencers and provers. Apart from that, this escrow does NOT afford a way to withdraw tokens.
+      values.$bytecodeAddresses:
++        ["eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD","eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2","eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    }
+```
+
+```diff
+    contract Inbox (eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD) [aztecnetwork/Inbox_v6] {
+    +++ description: Facilitates canonical L1 to L2 communication. It accepts messages (including fee asset deposits) from L1 and appends them to a rolling hash, snapshotted per L1 block in a fixed ring of buckets. Each checkpoint must consume every message that reached L1 at least one L1 slot before the previous L2 slot started, up to a per-checkpoint cap. This forces message inclusion. New messages revert while every ring bucket holds messages that the proven chain has not consumed.
+      values.$bytecodeAddresses:
++        ["eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3","eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    }
+```
+
+```diff
+    contract EscapeHatch (eth:0x613fF7D166C834816384FeaeA2B48568363A4D57) [aztecnetwork/EscapeHatch] {
+    +++ description: Provides a fallback mechanism for block production if the primary sequencer committee fails or censors. Candidates post a bond of 332,000,000 AZTEC and enter the candidate set. For each hatch, the contract snapshots the eligible set and uses RANDAO to select one designated proposer; posting a bond does not grant immediate proposal rights. If the designated proposer fails to propose and prove, their bond is slashed by 9,600,000 AZTEC. The minimum tax deducted from their bond is 1,660,000 AZTEC, even if the proposal is successful. The escape hatch regularly opens every 112 epochs, given there are any eligible bonded candidates.
+      values.$bytecodeAddresses:
++        ["eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2","eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    }
+```
+
+```diff
+    contract RewardExtLib (eth:0x6A76197044f6FFcA086523b1A89654E626778bf1) [aztecnetwork/RewardExtLib] {
+    +++ description: Library immutably linked into the Rollup for sequencer and prover reward accounting. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$bytecodeAddresses:
++        ["eth:0x6A76197044f6FFcA086523b1A89654E626778bf1","eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"]
+    }
+```
+
+```diff
+    contract ValidatorOperationsExtLib (eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69) [aztecnetwork/ValidatorOperationsExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator entry, exits, slashing, and Slasher rotation. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$bytecodeAddresses:
++        ["eth:0x656C656374696f6e2e7472616e7369656E742E70","eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"]
+    }
+```
+
+```diff
+    contract SlashingProposer (eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295) [aztecnetwork/SlashingProposer] {
+    +++ description: Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.
+      values.$bytecodeAddresses:
++        ["eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295","eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B"]
+    }
+```
+
+```diff
+    contract RegistryReductionCalculator (eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D) [aztecnetwork/RegistryReductionCalculator] {
+    +++ description: Sequencer reward calculator for the Rollup. It pays a reduced reward per proven checkpoint to validators staked through token positions (ATPs) of owner-listed registries, and the default reward to everyone else. It never pays more than the default.
+      values.$bytecodeAddresses:
++        ["eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f"]
+    }
+```
+
+```diff
+    contract EpochProofExtLib (eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d) [aztecnetwork/EpochProofExtLib] {
+    +++ description: Library immutably linked into the Rollup for epoch proof verification, proven chain-tip advancement and Outbox root insertion. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$bytecodeAddresses:
++        ["eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"]
+    }
+```
+
+```diff
+    contract SlashPayloadCloneable (eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B) [aztecnetwork/SlashPayloadCloneable] {
+    +++ description: A template for specific slashing payload contracts deployed deterministically to encode one or more slashing actions (validators and amounts) that the Slasher executes.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      values.$bytecodeAddresses:
++        ["eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db","eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E","eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e","eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3","eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD","eth:0x6A76197044f6FFcA086523b1A89654E626778bf1","eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69","eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2","eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1","eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"]
+    }
+```
+
+```diff
+    contract Outbox (eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1) [aztecnetwork/Outbox] {
+    +++ description: Facilitates L2 to L1 communication. It stores the roots of L2 to L1 message trees per epoch, which are inserted by the Rollup contract. Users and portals can consume these messages on L1 by providing a Merkle proof against the stored root. A nullifier bitmap prevents double consumption.
+      values.$bytecodeAddresses:
++        ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    }
+```
+
+Generated with discovered.json: 0xc1aa09681e3fc71f8b5ea5392570ac8e8ce24834
+
+# Diff at Mon, 07 Dec 2026 10:10:17 GMT:
+
+- id: b4602cc7
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    contract HonkVerifier (eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db) [aztecnetwork/HonkVerifier_v6] {
+    +++ description: UltraHonk verifier for Aztec v6 epoch proofs with an immutable verification key.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract AttesterExitExtLib (eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E) [aztecnetwork/AttesterExitExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator exits started by the attester key instead of the withdrawer. The stake still goes to the withdrawer. Such exits are limited to about 5% of the validator set per Governance withdrawal delay, and only the canonical Rollup accepts them. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupOperationsExtLib (eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e) [aztecnetwork/RollupOperationsExtLib_v6] {
+    +++ description: Library immutably linked into the Rollup for checkpoint proposal, header, Inbox and blob validation, and pruning. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ValidatorOperationsExtLib (eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69) [aztecnetwork/ValidatorOperationsExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator entry, exits, slashing, and Slasher rotation. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SlashingProposer (eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295) [aztecnetwork/SlashingProposer] {
+    +++ description: Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract EpochProofExtLib (eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d) [aztecnetwork/EpochProofExtLib] {
+    +++ description: Library immutably linked into the Rollup for epoch proof verification, proven chain-tip advancement and Outbox root insertion. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover","kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0x5b87b7fc65a474c3ddf018f7bcd7aca830482513
 
 # Diff at Mon, 23 Nov 2026 13:15:02 GMT:

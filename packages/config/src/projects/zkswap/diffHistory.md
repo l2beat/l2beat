@@ -1,3 +1,96 @@
+Generated with discovered.json: 0x5b4f37fd7e80433734bcffae8d621e4616c61901
+
+# Diff at Mon, 14 Dec 2026 17:53:29 GMT:
+
+- id: 2e011a10
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1751872967
+- current timestamp: 1751872967
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751872967 (main branch discovery), not current.
+
+```diff
+    contract Governance (eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Verifier (eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSyncCommitBlock (eth:0x2c543eBd91DAB7Be40eDB671D48CeDF35A75e157) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PairManager (eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2Ab734b9bBB0B82b191D102327a92124A22222A7","eth:0x64732d6D6174682d6164642d6F766572666c6f77"]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x714B2D10210f2A3a7AA614F949259C87613689aB) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSyncExit (eth:0x8A1DBf1C32A4f5AfBD70D778F25FBEed7Cc881e5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x743a2076616C756520646f65736e277420666974"]
+    }
+```
+
+```diff
+    contract ZkSync (eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x743a2076616C756520646f65736e277420666974"]
+    }
+```
+
+```diff
+    contract VerifierExit (eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xa81529c4a59aaf9b6b80bd30cef9d552697a813b
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

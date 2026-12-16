@@ -1,7 +1,10 @@
-import type {
+import {
+  type Bytes,
   ChainSpecificAddress,
-  Hash256,
-  UnixTime,
+  EthereumAddress,
+  type Hash256,
+  type UnixTime,
+  unique,
 } from '@l2beat/shared-pure'
 
 import type { DiscoveryCustomType } from '../config/StructureConfig'
@@ -19,10 +22,16 @@ import type {
 } from '../source/SourceCodeService'
 import {
   get$Beacons,
+  get$Factories,
   get$Implementations,
   get$PastUpgrades,
 } from '../utils/extractors'
-import { codeIsEOA } from './bytecode'
+import {
+  codeIsEOA,
+  extractBytecodeAddresses,
+  isStatelessBytecode,
+} from './bytecode'
+import { getPrecompileValues } from './getPrecompileValues'
 import {
   getFollowedParameters,
   getRelativesWithSuggestedTemplates,
@@ -125,6 +134,7 @@ export class AddressAnalyzer {
     )
     const implementations = get$Implementations(proxy.values)
     const beacons = get$Beacons(proxy.values)
+    const factories = get$Factories(proxy.values)
     const pastUpgrades = get$PastUpgrades(proxy.values)
 
     const sources = await this.sourceCodeService.getSources(
@@ -164,7 +174,11 @@ export class AddressAnalyzer {
       await this.handlerExecutor.execute(provider, address, sources.abi, config)
 
     const proxyResults = Object.entries(proxy.values).map(
-      ([field, value]): HandlerResult => ({ field, value }),
+      ([field, value]): HandlerResult => ({
+        field,
+        value,
+        ...(isZeroSafeGuard(field, value) ? { ignoreRelative: true } : {}),
+      }),
     )
 
     const libraryResults: HandlerResult[] =
@@ -177,6 +191,7 @@ export class AddressAnalyzer {
     const ignoredAddresses = [
       ...implementations,
       ...beacons,
+      ...factories,
       ...pastUpgrades.flatMap((e) => e[2]),
     ]
     const parameters = handlerResults
@@ -193,8 +208,30 @@ export class AddressAnalyzer {
       config.ignoreRelatives,
     ).map((param) => param.field)
 
+    const shouldScanBytecode = !isEOA && provider.chain === 'ethereum'
+    const uniqueImpls = shouldScanBytecode
+      ? unique(implementations).filter((i) => i !== address)
+      : []
+    const implCodes = shouldScanBytecode
+      ? await Promise.all(uniqueImpls.map((impl) => provider.getBytecode(impl)))
+      : []
+
+    const precompileValues = shouldScanBytecode
+      ? await getPrecompileValues(
+          provider,
+          address,
+          code,
+          implementations,
+          implCodes,
+        )
+      : {}
+    const bytecodeValues = shouldScanBytecode
+      ? getBytecodeAnalysisValues(provider.chain, code, implCodes)
+      : {}
     const mergedValues = {
       ...proxy.values,
+      ...precompileValues,
+      ...bytecodeValues,
       ...values,
     }
 
@@ -257,4 +294,51 @@ export class AddressAnalyzer {
         this.templateService.getTemplateHash(now) !== used?.templateHash)
     )
   }
+}
+
+export function getBytecodeAnalysisValues(
+  chain: string,
+  code: Bytes,
+  implCodes: Bytes[],
+): Record<string, ContractValue> {
+  if (chain !== 'ethereum') {
+    return {}
+  }
+
+  const format = (addrs: string[]) =>
+    addrs.map((a) => ChainSpecificAddress.fromLong(chain, a).toString())
+
+  const result: Record<string, ContractValue> = {}
+  if (implCodes.length === 0) {
+    // Always record `$bytecodeAddresses` (including `[]`) on scanned Ethereum
+    // contracts so downstream consumers can distinguish scanned-empty from unscanned.
+    result.$bytecodeAddresses = format(extractBytecodeAddresses(code))
+    if (isStatelessBytecode(code)) {
+      result.$stateless = true
+    }
+    return result
+  }
+
+  const implAddresses = new Set<string>()
+  for (const implCode of implCodes) {
+    for (const found of extractBytecodeAddresses(implCode)) {
+      implAddresses.add(found)
+    }
+  }
+  result.$bytecodeAddresses = format([...implAddresses].sort())
+  return result
+}
+
+function isZeroSafeGuard(
+  field: string,
+  value: ContractValue | undefined,
+): boolean {
+  if (field !== '$safeGuard' || typeof value !== 'string') {
+    return false
+  }
+  const address = ChainSpecificAddress.tryParse(value)
+  return (
+    address !== undefined &&
+    ChainSpecificAddress.address(address) === EthereumAddress.ZERO
+  )
 }

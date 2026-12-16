@@ -20,6 +20,16 @@
       "category": "bridge-canonical",
       "description": "Legacy bridge for depositing ERC20 tokens to ADI Chain."
     },
+    "eth:0x95f0c748f60624ddAd536d979993fA23FD86021a": {
+      "dependencies": { "$safeGuard": "$self" }
+    },
+    "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D": {
+      "nonBlockingSafeGuardFor": "safeAddress",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Safe transaction guard. The guarded Safe can remove it directly in pass-through mode or via its pre-approved 1-day self-revoke timelock."
+      }
+    },
     "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754": {
       "ignoreInWatchMode": [],
       "fields": {

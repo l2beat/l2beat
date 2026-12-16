@@ -4,6 +4,16 @@
   "critical": true,
   "category": "core",
   "description": "Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from L2_TOKEN and a signature from a TEE signer registered in the TEE_REGISTRY. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint. A refund needs a zk proof against that snapshot and a registered signer's signature.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable zk.money escrow holding user deposits on Aztec."
+  },
+  "dependencies": {
+    "TEE_REGISTRY": "fixed",
+    "FROZEN_NOTES_REFUND_VERIFIER": "fixed",
+    "FROZEN_DEPOSITS_REFUND_VERIFIER": "fixed",
+    "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "fixed"
+  },
   "ignoreInWatchMode": [
     "_$cachedAvailable",
     "_$lastUpdatedTime",

@@ -1,3 +1,284 @@
+Generated with discovered.json: 0x46d1738103d0d04bc7e153857cc3c35dda83ff87
+
+# Diff at Mon, 14 Dec 2026 23:36:45 GMT:
+
+- id: 4b7c684a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96) {
+    +++ description: None
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance","via":[{"address":"eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06"}]}
+    }
+```
+
+```diff
+    contract Governance (eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06) [polygonposbridge/Governance] {
+    +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance"}
+    }
+```
+
+Generated with discovered.json: 0xdc076f9c86b7185671434f4ce80c443ad2c8f9e1
+
+# Diff at Mon, 14 Dec 2026 17:53:18 GMT:
+
+- id: 5d328012
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    contract ERC1155Predicate (eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576"]
+    }
+```
+
+```diff
+    contract MintableERC721Predicate (eth:0x03c77e03dB8183C8a9eFC178eC1Dfd98c1EfD665) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576"]
+    }
+```
+
+```diff
+    contract RootChainManager (eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82) [polygonposbridge/RootChainManager] {
+    +++ description: Main configuration contract to manage tokens, token types, escrows (predicates) for given token types. It also serves as an entry point for deposits and withdrawals effectively acting as a token router.
+      values.$bytecodeAddresses:
++        ["eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d","eth:0x20766572696679696e67436f6E74726163742C62","eth:0x616374696F6e2875696e74323536206e6F6e6365","eth:0x616374696f6E3A20494E56414C49445F5349474E","eth:0x7420626520616E2061646D696e20746F20726576","eth:0x7472696e672076657273696f6e2c616464726573","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract EventsHub (eth:0x12185669Dac70749f717247971E0B8819b2e472e) [polygonposbridge/EventsHub] {
+    +++ description: Emits staking events on behalf of the StakeManager and the validator share contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakeManagerExtension (eth:0x17174796E0eF24330aed565c87Ba5e85431DE19e) [polygonposbridge/StakeManagerExtension_shibarium] {
+    +++ description: Contract primarily used to check whether a validator is whitelisted or not. It also provides the ability to update the validator registry address.
+      values.$bytecodeAddresses:
++        ["eth:0x416C726561647920757365642061646472657373"]
+    }
+```
+
+```diff
+    contract StateSender (eth:0x3a122785bC4d951D132B2CAD31FC187D6DC7A21C) [polygonposbridge/StateSender] {
+    +++ description: Smart contract allowing whitelisted addresses to send messages to contracts on the child chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakingNFT (eth:0x495eea66B0f8b636D441dC6a98d8F5C3D455C4c0) [polygonposbridge/StakingNFT] {
+    +++ description: NFT that represents each validator slot. The holder controls the validator.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StakingInfo (eth:0x539964b3d225194717fb896D26c8b3E635b8A1aE) [polygonposbridge/StakingInfo] {
+    +++ description: Contains logging and getter functions about staking.
+      values.$bytecodeAddresses:
++        ["eth:0x0C2E4Cee640d8cADcceE8d040DAD2E6dac2E8c6d"]
+    }
+```
+
+```diff
+    contract ValidatorRegistry (eth:0x53D63B9523Ab13399e2071BB4056bbc7Bf98e6A6) [polygonposbridge/ValidatorRegistry] {
+    +++ description: Defines the whitelist of validators that can stake and therefore participate in the PoS consensus protocol.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract WithdrawalManager (eth:0x5F683665ca87dbC3D1358913da80e3C71c328Fb0) [shibarium/WithdrawManager] {
+    +++ description: Contract handling users’ withdrawal finalization for tokens escrowed in DepositManager. It has blacklisting support.
+      values.$bytecodeAddresses:
++        ["eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d","eth:0x494E56414C49445f524F4f545F544f5f4348494C"]
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064) [polygonposbridge/StakeManager_shibarium] {
+    +++ description: Main configuration contract to manage stakers and their voting power and validate checkpoint signatures. After the shibarium hack, this contract also includes a validator blacklist managed by eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06.
+      values.$bytecodeAddresses:
++        ["eth:0x092dceCC2D8d2C840E0e4DEDecC40d8CADCcee8d","eth:0x1d1c985b9CD9995C88199c9bdb4819985a5b1959"]
+    }
+```
+
+```diff
+    contract ERC20Predicate (eth:0x6Aca26bFCE7675FF71C734BF26C8c0aC4039A4Fa) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        ["eth:0x7420626520616E2061646D696e20746F20726576","eth:0x756363656564416363657373436F6e74726F6c3A"]
+    }
+```
+
+```diff
+    contract ExitNFT (eth:0x7ad7f98f229c5C1EA5161bEd952c3007DBE1F307) [polygonposbridge/ExitNFT] {
+    +++ description: NFTs used to represent a withdrawal in the withdrawal PriorityQueue (Only used for tokens initially deposited via DepositManager).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DepositManager (eth:0x885fcE983b6a01633f764325B8c3c5D31032C995) [polygonposbridge/DepositManager] {
+    +++ description: Contract to deposit and escrow ETH, ERC20 or ERC721 tokens.
+      values.$bytecodeAddresses:
++        ["eth:0x732073686f756c64206368616e67654f6e6C7920"]
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x8ed7d143Ef452316Ab1123d28Ab302dC3b80d3ce) [polygonposbridge/SlashingManager] {
+    +++ description: Contract that allows the consensus supermajority to slash validators.
+      values.$bytecodeAddresses:
++        ["eth:0x0c8bccCAcc48141bDdd95c881C995C5d5a5c9959"]
+    }
+```
+
+```diff
+    contract ERC721Predicate (eth:0x98C831cFB18852f7deB3E3a970e907475b49730f) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ERC721Predicate (eth:0x9df56e63CD340F0f3D811dd2aAAEEa42ec27D5a3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EtherPredicate (eth:0xc3897302aB4B42931cB4857050Fa60f53B775870) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Governance (eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06) [polygonposbridge/Governance] {
+    +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RootChain (eth:0xd46042f503B8Ec0A166af8C0BFbB0a3C562353F9) [polygonposbridge/RootChain] {
+    +++ description: Contract storing chain checkpoints. Note that validity of these checkpoints is not verified, it is assumed to be valid if signed by 2/3 of the validators.
+      values.$bytecodeAddresses:
++        ["eth:0x125B9D985B1a5908189BDc8818DA185A5B881A59"]
+    }
+```
+
+```diff
+    contract ERC20Predicate (eth:0xdaF14950155DF895E9D0fd2521D05477d26F462c) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Registry (eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB) [polygonposbridge/Registry] {
+    +++ description: Maintains the addresses of the contracts used in the system, part of the old 'plasma bridge'.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x24170e4031859073ad8e2071c3564678d2fa9a45
+
+# Diff at Mon, 07 Dec 2026 10:12:01 GMT:
+
+- id: 3ffe91a9
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    contract RootChainManager (eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82) [polygonposbridge/RootChainManager] {
+    +++ description: Main configuration contract to manage tokens, token types, escrows (predicates) for given token types. It also serves as an entry point for deposits and withdrawals effectively acting as a token router.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StakingNFT (eth:0x495eea66B0f8b636D441dC6a98d8F5C3D455C4c0) [polygonposbridge/StakingNFT] {
+    +++ description: NFT that represents each validator slot. The holder controls the validator.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064) [polygonposbridge/StakeManager_shibarium] {
+    +++ description: Main configuration contract to manage stakers and their voting power and validate checkpoint signatures. After the shibarium hack, this contract also includes a validator blacklist managed by eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x8ed7d143Ef452316Ab1123d28Ab302dC3b80d3ce) [polygonposbridge/SlashingManager] {
+    +++ description: Contract that allows the consensus supermajority to slash validators.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x51411027372923b505e28b7175c04a4d5599557d
 
 # Diff at Fri, 16 Oct 2026 15:41:18 GMT:

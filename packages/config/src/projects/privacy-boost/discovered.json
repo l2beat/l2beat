@@ -1,6 +1,6 @@
 {
   "name": "privacy-boost",
-  "timestamp": 1794387097,
+  "timestamp": 1796886478,
   "configHash": "0x80c127acf5e73a58fefd348ef6f14d2909c9243c0ccbb49b98654dbe1c2d3726",
   "entries": [
     {
@@ -593,6 +593,7 @@
           "base:0x90d3EbF1bbE3075F41772bB6f0A54e6038C84244",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x140c99bedb3e9ce785e85d451aaf5c4f86b35b4ea3430147d19a500519a06a7f",
         "getChainId": 8453,
@@ -787,6 +788,7 @@
       "sinceBlock": 50793855,
       "values": {
         "$admin": "base:0x32b0998c86d33b1b6898F486dC78D80FaA27095f",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x2D90FB53C5194E2Dd9a3dc4D4Cf71253799e555E",
         "$pastUpgrades": [
           [
@@ -1159,6 +1161,7 @@
           "base:0x90d3EbF1bbE3075F41772bB6f0A54e6038C84244",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xd5345ddce45d780c9ea6b81efb5306562e9868a24868ee6ae35c088c3c159b5c",
         "getChainId": 8453,
@@ -1193,6 +1196,7 @@
       "sinceBlock": 50793857,
       "values": {
         "$admin": "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xECBB712DC58156228187587783286B0662Bc06da",
         "$pastUpgrades": [
           [
@@ -1207,14 +1211,14 @@
         "authTreeDepth": 20,
         "currentAuthTreeNumber": 0,
         "getAllAuthTreeRoots": [
-          "11583666493873090504853922667533374024416800656331679726915993251282516543519"
+          "21886009555019914728240315290280064137249352740721570363937244492441572987298"
         ],
         "MAX_APPROVAL_LIFETIME": 2592000,
         "MAX_AUTH_TREE_NUMBER": 32767,
         "operator": "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95",
         "owner": "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7",
         "pendingOwner": "base:0x0000000000000000000000000000000000000000",
-        "registryRoot": "11583666493873090504853922667533374024416800656331679726915993251282516543519"
+        "registryRoot": "21886009555019914728240315290280064137249352740721570363937244492441572987298"
       },
       "fieldMeta": {
         "allowedRelays": {
@@ -1257,6 +1261,7 @@
       "sinceBlock": 50794242,
       "values": {
         "$admin": "base:0xd4C0599a5d9A2CcA46Ee05a03405B3ad3407b15e",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935",
         "$pastUpgrades": [
           [
@@ -1421,6 +1426,7 @@
           "base:0xB30347E816B525453468cC95C17231Ab04a0C0A9",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x87251a629a537c54c34295c965f0a866c42af92b68087205dfccabc516e2cb0f",
         "getChainId": 8453,
@@ -1450,6 +1456,7 @@
       "sinceBlock": 50794246,
       "values": {
         "$admin": "base:0xB32ef2884794999e1E260a3f68368A24CEF25b35",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x27776Ed100A4D1C6e1479319BE6eB2e262F7CEc4",
         "$pastUpgrades": [
           [
@@ -3025,7 +3032,7 @@
     "privacy-boost/PrivacyBoost_v2": "0xfa919fb7deac56c5265566b40b691108381cf867ebde39c52ba2780bdf80dfbc",
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
-  "usedBlockNumbers": { "base": 55983611 },
+  "usedBlockNumbers": { "base": 68480516 },
   "permissionsConfigHash": "0x3b93d53f79aabf8ef4ffe4c49d657c059d1d5fb2e157be3c5f3f6abbdfe63a8e",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {

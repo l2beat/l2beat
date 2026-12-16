@@ -1,12 +1,12 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { KyselyLogEvent } from '@l2beat/database'
-import { expect, mockFn, mockObject } from 'earl'
-import { makeDbLogger } from './database'
 import {
   runInBackground,
   runWithRequestContext,
   wrapDatabaseWithQueryNames,
-} from './utils/requestContext'
+} from '@l2beat/database'
+import { expect, mockFn, mockObject } from 'earl'
+import { makeDbLogger } from './database'
 
 describe(makeDbLogger.name, () => {
   // Each case issues a query through a wrapped repository, as getDb() callers
