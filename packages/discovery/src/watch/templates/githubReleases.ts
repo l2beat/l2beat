@@ -4,9 +4,10 @@ import type { WatchTemplate } from '../WatchTemplate'
 import { sortDeep } from '../watchedValue'
 import { fetchGithubJson, isRepository } from './github'
 
-// Releases are listed newest first. Once more are published, the oldest one
-// leaves the window and reads as removed.
-const RELEASES_PER_PAGE = 10
+// Releases are listed by creation, not publication, so one published late can
+// sit below newer ones; the window is wide to still catch it. Once more are
+// published, the oldest one leaves the window and reads as removed.
+const RELEASES_PER_PAGE = 100
 
 const Params = v.strictObject({
   repository: v.string().check(isRepository, 'Expected owner/repo'),

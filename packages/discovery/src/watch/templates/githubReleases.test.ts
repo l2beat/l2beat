@@ -48,7 +48,7 @@ describe(githubReleases.name, () => {
       },
     })
     expect(fetch).toHaveBeenOnlyCalledWith(
-      'https://api.github.com/repos/org/app/releases?per_page=10',
+      'https://api.github.com/repos/org/app/releases?per_page=100',
       {
         headers: {
           accept: 'application/vnd.github+json',
