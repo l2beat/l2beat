@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "AnchorStateRegistry",
+  "critical": true,
+  "description": "Contains the latest confirmed state root that can be used as a starting point in a dispute game. It also stores the respected game type, the retirement timestamp and the dispute game finality delay. The ProxyAdmin owner can change the finality delay within bounds fixed in the implementation, without an upgrade.",
+  "ignoreInWatchMode": ["anchorGame", "getAnchorRoot"],
+  "ignoreRelatives": ["anchorGame", "blacklistedGames"],
+  "types": {
+    "DisputeGameMap": {
+      "typeCaster": "Mapping",
+      "arg": {
+        "0": "FaultDisputeGame",
+        "1": "PermissionedDisputeGame",
+        "8": "FaultDisputeGame",
+        "9": "SuperFaultDisputeGame",
+        "5": "SuperPermissionedDisputeGame",
+        "621": "AggregateVerifier",
+        "1337": "KailuaGame"
+      }
+    }
+  },
+  "fields": {
+    "disputeGameFinalityDelaySeconds": {
+      // setDisputeGameFinalityDelaySeconds (ProxyAdmin owner, no upgrade)
+      // changes it within the implementation's bounds, also for games
+      // already resolved
+      "severity": "HIGH"
+    },
+    "paused": {
+      "severity": "MEDIUM"
+    },
+
+    "respectedGameType": {
+      "severity": "HIGH"
+    },
+    "RespectedGameString": {
+      "severity": "HIGH",
+      "handler": {
+        "type": "call",
+        "expectRevert": true,
+        "method": "respectedGameType",
+        "args": []
+      },
+      "edit": ["format", "DisputeGameMap"]
+    },
+    "retirementTimestamp": {
+      // guardian emergency action that does not change the rules: it retires
+      // every earlier game, like a pause of pending withdrawals
+      "severity": "MEDIUM"
+    },
+    "blacklistedGames": {
+      // guardian emergency action on single games, like a pause
+      "severity": "MEDIUM",
+      "handler": {
+        "type": "event",
+        "select": "disputeGame",
+        "add": { "event": "DisputeGameBlacklisted" }
+      }
+    }
+  }
+}

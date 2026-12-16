@@ -41,7 +41,7 @@ export const REFERENCE_APP = {
         "Sends ten of the user's deposit addresses per request to Tacit's relay at every sign-in, with no setting for the user's own node.",
       fix: 'Read each deposit address in its own request and offer an own-node setting, as anon.wei does.',
       source: 'https://tacit.finance/pay/eth/',
-      checked: '2026-11-18',
+      checked: '2026-12-16',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -119,8 +119,8 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
         },
         {
           title:
-            'Two-output transactions: 168 of 1,003 withdrawals, and 114 of 1,067 deposits from 43 wallets. 27 sweeps of deposit addresses add 11 wallets',
-          checked: '2026-12-10',
+            'Two-output transactions: 188 of 1,101 withdrawals, and 115 of 1,154 deposits from 44 wallets. 27 sweeps of deposit addresses add 11 wallets',
+          checked: '2026-12-16',
           url: 'https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9',
         },
         {

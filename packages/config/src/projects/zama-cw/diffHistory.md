@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x68edef7a1c6f25e38f9cfbb479e5e3075af9eb65
+
+# Diff at Wed, 16 Dec 2026 10:02:15 GMT:
+
+- id: 7a12d7c3
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796886520
+- current timestamp: 1797415233
+
+## Description
+
+The ConfidentialSwap market maker 0xD872…30fe is a plain EOA without an EIP-7702 delegation.
+
+## Watched changes
+
+```diff
+    EOA (eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe) {
+    +++ description: None
+      sourceHashes:
+-        ["0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"]
+      proxyType:
+-        "EIP7702 EOA"
++        "EOA"
+      values:
+-        {"$implementation":"eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B","delegationManager":"eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3","DOMAIN_VERSION":"1","eip712Domain":{"fields":"0x0f","name":"EIP7702StatelessDeleGator","version":"1","chainId":1,"verifyingContract":"eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe","salt":"0x0000000000000000000000000000000000000000000000000000000000000000","extensions":[]},"entryPoint":"eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032","getDeposit":0,"getDomainHash":"0x453a77b4f2a960fc023491780a7e261b19f544175efb54278e7c77c888c70542","getNonce":0,"NAME":"EIP7702StatelessDeleGator","PACKED_USER_OP_TYPEHASH":"0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18","VERSION":"1.3.0"}
+    }
+```
+
 Generated with discovered.json: 0x76cae9517d981964391a9e565e968d56341f2dba
 
 # Diff at Mon, 14 Dec 2026 23:01:33 GMT:

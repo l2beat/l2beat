@@ -1,5 +1,6 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { EIP_8141_SPEC, eip, type Source } from './sources'
+import type { TableData } from './table'
 
 /**
  * What a post-quantum signature costs without aggregation, as research
@@ -41,11 +42,15 @@ export interface CostTerm {
   gas: number
 }
 
+/** What the transfer's proof frame, the signature in it, pays at the floor. */
+export const PQ_PROOF_FRAME_GAS =
+  PQ_TRANSFER.proofFrameBytes * FLOOR_GAS_PER_BYTE
+
 export const PQ_TRANSFER_TERMS: CostTerm[] = [
   { label: 'Frame transaction base cost', gas: PQ_TRANSFER.baseGas },
   {
     label: `Proof frame, ${formatNumberWithCommas(PQ_TRANSFER.proofFrameBytes)} RLP bytes at the floor`,
-    gas: PQ_TRANSFER.proofFrameBytes * FLOOR_GAS_PER_BYTE,
+    gas: PQ_PROOF_FRAME_GAS,
   },
   {
     label: `Verify and sender frames, ${PQ_TRANSFER.verifyAndSenderFrameBytes} RLP bytes at the floor`,
@@ -57,6 +62,19 @@ export const PQ_TRANSFER_GAS = PQ_TRANSFER_TERMS.reduce(
   (sum, term) => sum + term.gas,
   0,
 )
+
+/** The transfer's gas by term, each with its share, then the total. */
+export const PQ_TRANSFER_TABLE: TableData = {
+  headers: ['Term', 'Gas', 'Share'],
+  rows: [
+    ...PQ_TRANSFER_TERMS.map((term) => [
+      term.label,
+      formatNumberWithCommas(term.gas),
+      `${((term.gas / PQ_TRANSFER_GAS) * 100).toFixed(1)}%`,
+    ]),
+    ['**Total**', `**${formatNumberWithCommas(PQ_TRANSFER_GAS)}**`, '**100%**'],
+  ],
+}
 
 export interface CostFigure {
   label: string

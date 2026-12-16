@@ -3,6 +3,11 @@
   "displayName": "Bridge",
   "critical": true,
   "description": "Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.",
+  "retirement": {
+    "kind": "protocol",
+    "standalone": true,
+    "reason": "Immutable escrow router. The withdrawAccount authority can withdraw all escrowed ERC20 and ETH from ERC20Handler to any address via adminWithdraw, and pauseAccount can pause deposits and releases."
+  },
   "ignoreMethods": ["isProposalExecuted"],
   "fields": {
     "paused": { "severity": "MEDIUM" },
@@ -18,6 +23,22 @@
     "_accessControl": {
       "severity": "HIGH",
       "description": "Contract defining authority for each administrative function, including unrestricted escrow withdrawals."
+    },
+    "withdrawAccount": {
+      "severity": "MEDIUM",
+      "handler": {
+        "type": "call",
+        "address": "{{ _accessControl }}",
+        "method": "function functionAccess(bytes4) view returns (address)",
+        "args": ["0xbd2a1820"]
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "retires": true,
+          "description": "withdraw all escrow funds through adminWithdraw."
+        }
+      ]
     },
     "_feeHandler": {
       "description": "Configurable contract collecting deposit fees."

@@ -209,5 +209,11 @@
     "address": "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377",
     "chain": "ethereum",
     "blockNumber": 26430859
+  },
+  "SystemConfig_v4_4_0": {
+    "hash": "0xb164703c287982efc9178b83a82ba77b7387d7385de9cd931d78494a240a5562",
+    "address": "eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4",
+    "chain": "ethereum",
+    "blockNumber": 26629073
   }
 }

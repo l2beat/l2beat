@@ -16,15 +16,12 @@ import { formatPercent } from '../formatShare'
 import {
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_KIND_COLORS,
-  POST_QUANTUM_KIND_LABELS,
-  POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_TIER_LABELS,
   POST_QUANTUM_TIER_TOOLTIPS,
 } from '../postQuantumConstants'
 
 const KINDS = POST_QUANTUM_ACTION_ORDER.map((key) => ({
   key,
-  label: POST_QUANTUM_KIND_LABELS[key],
   tierLabel: POST_QUANTUM_TIER_LABELS[key],
   color: POST_QUANTUM_KIND_COLORS[key],
 }))
@@ -32,8 +29,8 @@ const KINDS = POST_QUANTUM_ACTION_ORDER.map((key) => ({
 const LABEL = 'font-semibold text-label-value-12 text-primary uppercase'
 
 /** Compact horizontal summary strip matching ETHBEAT summary pages:
- *  affected projects, migrated count, current TVS split by highest-friction
- *  blocker, and a 100% stacked bar of affected contracts and signers. */
+ *  affected projects, migrated count, and current TVS split by
+ *  highest-friction blocker. */
 export function PostQuantumHeadline({
   summary,
   migrated,
@@ -41,12 +38,6 @@ export function PostQuantumHeadline({
   summary: PostQuantumSummary
   migrated: PostQuantumMigratedEntry[]
 }) {
-  const totalContracts = POST_QUANTUM_ACTION_ORDER.reduce(
-    (sum, k) => sum + summary.contracts[k],
-    0,
-  )
-  const safeContractsTotal = Math.max(totalContracts, 1)
-
   const totalTvs = POST_QUANTUM_ACTION_ORDER.reduce(
     (sum, k) => sum + summary.tvsByTier[k],
     0,
@@ -210,69 +201,6 @@ export function PostQuantumHeadline({
               )
             })}
           </div>
-        </div>
-      </div>
-
-      <HorizontalSeparator />
-
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        {/* One line of text, so on a phone "migration path" and the count
-            wrap together, the count on the label's last line. */}
-        <div className="leading-4">
-          <span className={LABEL}>
-            Affected contracts &amp; signers by migration&nbsp;path
-          </span>
-          {/* No space before it: a margin keeps it on the label's line. */}
-          <span className="ml-2 font-bold text-label-value-14 tabular-nums">
-            {totalContracts}
-          </span>
-        </div>
-        <div
-          className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
-          role="img"
-          aria-label={`Affected contracts and signers by migration path (${totalContracts}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
-        >
-          {KINDS.map((kind) => {
-            const count = summary.contracts[kind.key]
-            if (count === 0) return null
-            return (
-              <div
-                key={kind.key}
-                className="h-full min-w-0.5"
-                style={{
-                  width: `${(count / safeContractsTotal) * 100}%`,
-                  background: kind.color,
-                }}
-                title={`${kind.label}: ${count} (${formatPercent(count, totalContracts)})`}
-              />
-            )
-          })}
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
-          {KINDS.map((kind) => {
-            const count = summary.contracts[kind.key]
-            return (
-              <Tooltip key={kind.key}>
-                <TooltipTrigger className="inline-flex items-center gap-1.5">
-                  <span
-                    aria-hidden
-                    className="size-2.5 shrink-0 rounded-[2px]"
-                    style={{ background: kind.color }}
-                  />
-                  <span className="underline decoration-dotted underline-offset-4">
-                    {kind.label}
-                  </span>
-                  <span className="font-semibold tabular-nums">{count}</span>
-                  <span className="text-secondary tabular-nums">
-                    ({formatPercent(count, totalContracts)})
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-[300px]">
-                  {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
-                </TooltipContent>
-              </Tooltip>
-            )
-          })}
         </div>
       </div>
 

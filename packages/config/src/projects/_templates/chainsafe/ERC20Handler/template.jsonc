@@ -3,6 +3,9 @@
   "displayName": "ERC20Handler",
   "critical": true,
   "description": "Escrow holding ERC20 tokens and ETH for the configured bridge. Only that bridge can execute releases, withdraw funds or configure token mappings. Its own admin can set deposit limits.",
+  "dependencies": {
+    "_bridgeAddress": false
+  },
   "ignoreMethods": ["tokenLimitedMap"],
   "fields": {
     "accessControl": { "handler": { "type": "accessControl" } },

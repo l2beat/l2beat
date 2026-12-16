@@ -246,6 +246,16 @@ export const etherfi: BaseProject = {
       },
     },
   },
+  milestones: [
+    {
+      title: 'eETH launch',
+      url: 'https://x.com/ether_fi/status/1723398430150783210',
+      date: '2023-11-11T00:00:00Z',
+      description:
+        'eETH goes live on mainnet, with minting open to whitelisted users first.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [
     {
       type: 'not-tracked',
