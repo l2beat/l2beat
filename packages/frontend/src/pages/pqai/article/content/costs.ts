@@ -1,5 +1,6 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { EIP_8141_SPEC, eip, type Source } from './sources'
+import type { TableData } from './table'
 
 /**
  * What a post-quantum signature costs without aggregation, as research
@@ -57,6 +58,19 @@ export const PQ_TRANSFER_GAS = PQ_TRANSFER_TERMS.reduce(
   (sum, term) => sum + term.gas,
   0,
 )
+
+/** The transfer's gas by term, each with its share, then the total. */
+export const PQ_TRANSFER_TABLE: TableData = {
+  headers: ['Term', 'Gas', 'Share'],
+  rows: [
+    ...PQ_TRANSFER_TERMS.map((term) => [
+      term.label,
+      formatNumberWithCommas(term.gas),
+      `${((term.gas / PQ_TRANSFER_GAS) * 100).toFixed(1)}%`,
+    ]),
+    ['**Total**', `**${formatNumberWithCommas(PQ_TRANSFER_GAS)}**`, '**100%**'],
+  ],
+}
 
 export interface CostFigure {
   label: string

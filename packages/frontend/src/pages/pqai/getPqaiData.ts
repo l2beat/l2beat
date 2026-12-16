@@ -28,8 +28,7 @@ import {
   POST_QUANTUM_DESCRIPTION,
 } from './dashboard/postQuantumConstants'
 import { renderPostQuantumMarkdown } from './dashboard/renderPostQuantumMarkdown'
-
-export const PQAI_PATH = '/pqai'
+import { PQAI_PATH } from './pqaiPaths'
 
 const CACHE_TIMES = { ttl: 5 * 60, staleWhileRevalidate: 25 * 60 }
 

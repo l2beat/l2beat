@@ -10,7 +10,7 @@ import {
 import { TRACKER_UPDATED_AT } from '../content/tracker'
 import { formatGuideDate } from '../formatGuideDate'
 import { ArticleIntro } from './ArticleIntro'
-import { ArticleSection } from './ArticleParts'
+import { ArticleSection, GuideHeader } from './ArticleParts'
 import { GuidanceSection } from './GuidanceSection'
 import { NewStackSection } from './NewStackSection'
 import { RoadmapSection } from './RoadmapSection'
@@ -30,31 +30,12 @@ export function PostQuantumArticle({
 }) {
   return (
     <article aria-labelledby="pqai-guide-title">
-      <header>
-        <p className="text-brand-deep text-subtitle-12 uppercase">
-          Guide{DOT_SEPARATOR}Updated {formatGuideDate(TRACKER_UPDATED_AT)}
-        </p>
-        <h2
-          id="pqai-guide-title"
-          className="mt-2 text-balance font-bold text-heading-24 md:text-heading-28"
-        >
-          {ARTICLE_TITLE}
-        </h2>
-        <nav aria-label="In this guide" className="mt-3">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {Object.values(ARTICLE_SECTIONS).map((section) => (
-              <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="text-label-value-14 text-link hover:underline"
-                >
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <GuideHeader
+        id="pqai-guide-title"
+        eyebrow={`Guide${DOT_SEPARATOR}Updated ${formatGuideDate(TRACKER_UPDATED_AT)}`}
+        title={ARTICLE_TITLE}
+        sections={Object.values(ARTICLE_SECTIONS)}
+      />
       <div className="mt-6 border-divider border-t pt-6">
         <ArticleIntro activity={activity} />
         <ThreatMapSection />

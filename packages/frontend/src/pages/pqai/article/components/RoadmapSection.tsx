@@ -11,6 +11,7 @@ import {
 import { formatGuideDate } from '../formatGuideDate'
 import {
   ArticleSection,
+  DatedEvents,
   ExpandableList,
   ExpandableRow,
   Field,
@@ -52,25 +53,7 @@ export function RoadmapSection() {
       title="What core developers are building"
       lead={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not final yet.`}
     >
-      <ol className="grid gap-4 sm:grid-cols-2">
-        {DECISIONS_DUE.map((event) => (
-          <li
-            key={event.title}
-            className="space-y-1 border-brand-deep border-l-2 pl-3"
-          >
-            <span className="block font-semibold text-brand-deep text-label-value-13 uppercase">
-              {formatGuideDate(event.date)}
-            </span>
-            <span className="block font-semibold text-label-value-15">
-              {event.title}
-            </span>
-            <div className="text-paragraph-13 text-secondary">
-              <Prose>{event.description}</Prose>
-            </div>
-            <SourceLinks sources={event.sources} />
-          </li>
-        ))}
-      </ol>
+      <DatedEvents events={DECISIONS_DUE} />
       <Proposals
         title="Hegotá scope and active drafts"
         items={TRACKER_ITEMS.filter((i) => IN_HEGOTA.includes(i.status))}

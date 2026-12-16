@@ -7,7 +7,12 @@ import {
 } from '~/server/markdown/markdownAlternate'
 import type { RenderFunction } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
-import { getPqaiData, getPqaiMarkdown, PQAI_PATH } from './getPqaiData'
+import {
+  getFrameTransactionsData,
+  getFrameTransactionsMarkdown,
+} from './frame-transactions/getFrameTransactionsData'
+import { getPqaiData, getPqaiMarkdown } from './getPqaiData'
+import { FRAME_TRANSACTIONS_PATH, PQAI_PATH } from './pqaiPaths'
 
 export function createPqaiRouter(
   manifest: Manifest,
@@ -28,6 +33,21 @@ export function createPqaiRouter(
     serveMarkdownIfPreferred(getMarkdown),
     async (req, res) => {
       const data = await getPqaiData(manifest, cache, req.originalUrl)
+      const html = await render(data, req.originalUrl)
+      res.status(200).send(html)
+    },
+  )
+
+  router.get(
+    `${FRAME_TRANSACTIONS_PATH}.md`,
+    serveMarkdown(getFrameTransactionsMarkdown),
+  )
+
+  router.get(
+    FRAME_TRANSACTIONS_PATH,
+    serveMarkdownIfPreferred(getFrameTransactionsMarkdown),
+    async (req, res) => {
+      const data = await getFrameTransactionsData(manifest, req.originalUrl)
       const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     },
