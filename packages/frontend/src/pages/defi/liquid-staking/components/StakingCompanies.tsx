@@ -92,7 +92,7 @@ export function StakingCompanyDetails({
   barShare,
 }: {
   company: StakingCompanyShare
-  /** Of the ETH staked, its segment among the other stakers in a bar. */
+  /** Of the ETH staked, its slice in a bar, outside its token. */
   barShare?: number
 }) {
   const bar = barShare !== undefined ? formatPercent(barShare) : undefined
@@ -113,7 +113,11 @@ export function StakingCompanyDetails({
         </p>
       )}
       {bar !== undefined && bar !== formatPercent(company.stakedEthShare) && (
-        <p>Among other stakers: {bar} of staked ETH</p>
+        <p>
+          This slice: {bar} of staked ETH
+          {company.token &&
+            `, excl. ${company.token.name}, which has its own slice, so it isn't counted twice`}
+        </p>
       )}
     </>
   )
