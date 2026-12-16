@@ -239,7 +239,7 @@ export const privacyPools: BaseProject = {
           name: 'moneysurfer',
           finding:
             'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
-          fix: "Start every sync at the pool's deployment block, as v1.privacypools.com does.",
+          fix: "Start every sync at the pool's deployment block.",
           source:
             'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
         },
