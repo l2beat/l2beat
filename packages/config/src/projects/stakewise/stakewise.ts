@@ -124,6 +124,9 @@ if (daoSigners.length > 0 || daoModules.length !== 1) {
     'stakewise: the DAO no longer acts only through Reality.eth, update the text',
   )
 }
+// Applies to new proposals. Question 0xe65398d1b12908edd1e9b09792723f5e86c01e63bf7345259e96a2b969a4f594
+// was asked before the timeout was raised and keeps 1 day. Once it is answered,
+// drop the sentence about it from detailedDescription.md.
 const questionTimeoutSeconds = number(
   'StakeWise DAO RealityModule',
   'questionTimeout',

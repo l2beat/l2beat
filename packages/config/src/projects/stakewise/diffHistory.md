@@ -9,7 +9,7 @@ Generated with discovered.json: 0xb1a6bdcef4005816eb3a4152abae11d3edcd98ec
 
 ## Description
 
-StakeWise DAO Multisig: all 7 members removed and replaced by the dead address `0x000000000000000000000000000000000000dEaD` at threshold 1, so no one can sign for it and the DAO now acts only through its StakeWise DAO RealityModule. The module executed [SWIP-43 "Tighten StakeWise DAO Governance Security"](https://app.stakewise.io/governance/0x5537699bc8baa8e2db1f37f8b14ee5b863f06b6a17a6480be38ebf63058eb7fa), voted on StakeWise's governance page (3,025,578 SWISE for, 0 against). The same proposal raised the RealityModule's minimum bond from 1,000,000 to 5,000,000 SWISE and its question timeout from 1d to 3d, set the cooldown to 0 and switched to question template 7.
+StakeWise DAO Multisig: all 7 members removed and replaced by the dead address `0x000000000000000000000000000000000000dEaD` at threshold 1, so no one can sign for it and the DAO now acts only through its StakeWise DAO RealityModule. The module executed [SWIP-43 "Tighten StakeWise DAO Governance Security"](https://app.stakewise.io/governance/0x5537699bc8baa8e2db1f37f8b14ee5b863f06b6a17a6480be38ebf63058eb7fa), voted on StakeWise's governance page (3,025,578 SWISE for, 0 against). The same proposal raised the RealityModule's minimum bond from 1,000,000 to 5,000,000 SWISE and its question timeout from 1d to 3d, set the cooldown to 0 and switched to question template 7. One proposal submitted before the change is still unanswered and keeps its 1d timeout.
 
 Safe (admin of two private vaults): AllowanceModule removed.
 
