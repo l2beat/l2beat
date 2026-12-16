@@ -1,6 +1,6 @@
 {
   "name": "lumia",
-  "timestamp": 1761895563,
+  "timestamp": 1797420182,
   "configHash": "0x57eb42768a5022beff82bc2a6b7d303593811688c1edf5fe96d073b6219d2d1d",
   "entries": [
     {
@@ -11,7 +11,27 @@
       "targetProject": "shared-polygon-cdk"
     },
     {
+      "address": "eth:0x1F2dfE740e4B018B233FB76cd229D757703dB48F",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x220848096B0e61cc1f39439337d539Ae0acE09fB",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x258862dec9a77db57b398c441390783293E2a7A1",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x26f0ca47F1AEd8CA2112558f1c88Eeee963631A0",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x27E90bf9FAD3dBC211B25E4df883D309e951223d",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -21,6 +41,11 @@
       "type": "Reference",
       "targetType": "Contract",
       "targetProject": "shared-polygon-cdk"
+    },
+    {
+      "address": "eth:0x4A7887c6E0DA05A2FaF830d961b3A1397E6f491a",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "AgglayerManager",
@@ -35,6 +60,45 @@
       "type": "Reference",
       "targetType": "Contract",
       "targetProject": "shared-polygon-cdk"
+    },
+    {
+      "name": "Lumia Multisig",
+      "address": "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0x26f0ca47F1AEd8CA2112558f1c88Eeee963631A0",
+      "sinceTimestamp": 1787211359,
+      "sinceBlock": 25794876,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": false,
+        "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+        "$members": [
+          "eth:0x26f0ca47F1AEd8CA2112558f1c88Eeee963631A0",
+          "eth:0x4A7887c6E0DA05A2FaF830d961b3A1397E6f491a",
+          "eth:0x1F2dfE740e4B018B233FB76cd229D757703dB48F",
+          "eth:0x220848096B0e61cc1f39439337d539Ae0acE09fB",
+          "eth:0x27E90bf9FAD3dBC211B25E4df883D309e951223d"
+        ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$threshold": 3,
+        "domainSeparator": "0x34f1b45dd9a4c6e82beb4688d6c5d9ac879f5b216e38fb7141720d8beb8594b1",
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "3 of 5 (60%)",
+        "nonce": 2,
+        "VERSION": "1.5.0"
+      },
+      "implementationNames": {
+        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb": "SafeProxy",
+        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": "Safe"
+      }
     },
     {
       "address": "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F",
@@ -92,13 +156,13 @@
           ]
         ],
         "$upgradeCount": 4,
-        "admin": "eth:0x258862dec9a77db57b398c441390783293E2a7A1",
+        "admin": "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb",
         "AGGCHAIN_ECDSA_MULTISIG_VERSION": "v1.0.0",
         "AGGCHAIN_TYPE": "0x0000",
-        "aggchainManager": "eth:0x258862dec9a77db57b398c441390783293E2a7A1",
+        "aggchainManager": "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb",
         "aggchainMetadataManager": "eth:0x0000000000000000000000000000000000000000",
-        "aggchainMultisigHash": "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b",
-        "aggchainSigners": ["eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"],
+        "aggchainMultisigHash": "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5",
+        "aggchainSigners": ["eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"],
         "aggLayerGateway": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
         "bridgeAddress": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
         "CONSENSUS_TYPE": 1,
@@ -106,15 +170,15 @@
         "forceBatchTimeout": 432000,
         "gasTokenAddress": "eth:0xD9343a049D5DBd89CD19DC6BcA8c48fB3a0a42a7",
         "gasTokenNetwork": 0,
-        "getAggchainMultisigHash": "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b",
+        "getAggchainMultisigHash": "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5",
         "getAggchainSignerInfos": [
           {
-            "addr": "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F",
-            "url": "https://prism-sequencer.eu-north-2.gateway.fm/"
+            "addr": "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42",
+            "url": "https://mainnet-rpc.lumia.org"
           }
         ],
         "getAggchainSigners": [
-          "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
+          "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
         ],
         "getAggchainSignersCount": 1,
         "getThreshold": 1,
@@ -124,7 +188,7 @@
         "lastForceBatchSequenced": 0,
         "MAX_AGGCHAIN_SIGNERS": 255,
         "networkName": "prism",
-        "pendingAdmin": "eth:0x0000000000000000000000000000000000000000",
+        "pendingAdmin": "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb",
         "pendingAggchainManager": "eth:0x0000000000000000000000000000000000000000",
         "pol": "eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
         "rollupManager": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
@@ -157,6 +221,11 @@
         "eth:0x0D49fD0d79723e4D24AaC83f604ED2D3d5fC0f21": "AggchainECDSAMultisig"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42",
+      "type": "EOA",
+      "proxyType": "EOA"
     }
   ],
   "abis": {
@@ -333,6 +402,9 @@
       "function useDefaultVkeys() view returns (bool)",
       "function version() pure returns (string)"
     ],
+    "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb": [
+      "constructor(address _singleton)"
+    ],
     "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B": [
       "constructor(address _logic, address admin, bytes _data) payable",
       "error AddressEmptyCode(address target)",
@@ -342,13 +414,64 @@
       "error FailedInnerCall()",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": [
+      "constructor()",
+      "event AddedOwner(address indexed owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address indexed handler)",
+      "event ChangedGuard(address indexed guard)",
+      "event ChangedModuleGuard(address indexed moduleGuard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address indexed module)",
+      "event EnabledModule(address indexed module)",
+      "event ExecutionFailure(bytes32 indexed txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 indexed txHash, uint256 payment)",
+      "event RemovedOwner(address indexed owner)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkNSignatures(address executor, bytes32 dataHash, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function checkSignatures(address executor, bytes32 dataHash, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32 txHash)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setModuleGuard(address moduleGuard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ]
   },
   "usedTemplates": {
+    "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
-  "usedBlockNumbers": { "ethereum": 23695838 },
-  "permissionsConfigHash": "0x160676d82b1cdbea44752af38e140a29f4585df45913e93b91a23a196e6216c8",
+  "usedBlockNumbers": { "ethereum": 26642559 },
+  "permissionsConfigHash": "0xbbe1a819d48bdfcabcd6c599b4b095fb5c0ff697cad5c63c45d2d163d71ae69b",
   "modelledAgainst": {
     "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f"
   },
@@ -638,18 +761,6 @@
         {
           "permission": "interact",
           "from": "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B",
-          "description": "replace the aggchainSigners and the signature threshold (which sign the state transitions of this aggchain), switch to the default signers of the AgglayerGateway, upgrade the aggchain to a newer rollup type of the same aggchain type registered in the AgglayerManager, set the aggchain metadata manager and transfer the aggchainManager role.",
-          "role": ".aggchainManager"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B",
-          "description": "set the trusted sequencer address.",
-          "role": ".admin"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B",
           "description": "sole address that can force batches.",
           "role": ".forceBatchAddress"
         }
@@ -674,7 +785,23 @@
         }
       ]
     },
-    "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F": {
+    "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B",
+          "description": "replace the aggchainSigners and the signature threshold (which sign the state transitions of this aggchain), switch to the default signers of the AgglayerGateway, upgrade the aggchain to a newer rollup type of the same aggchain type registered in the AgglayerManager, set the aggchain metadata manager and transfer the aggchainManager role.",
+          "role": ".aggchainManager"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B",
+          "description": "set the trusted sequencer address.",
+          "role": ".admin"
+        }
+      ]
+    },
+    "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42": {
       "receivedPermissions": [
         {
           "permission": "interact",

@@ -1,3 +1,33 @@
+Generated with discovered.json: 0x9f8d1b970a8be1a6858f85089d3af2ce2985cfcc
+
+# Diff at Wed, 16 Dec 2026 11:49:36 GMT:
+
+- id: 1fe2320f
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796906280
+- current timestamp: 1796906280
+
+## Description
+
+Config: track RISC Zero router route 0x2f34b762.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796906280 (main branch discovery), not current.
+
+```diff
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
++++ severity: MEDIUM
+      values.verifier_2f34b762:
++        "eth:0x0000000000000000000000000000000000000000"
+      fieldMeta.verifier_2f34b762:
++        {"severity":"MEDIUM"}
+    }
+```
+
 Generated with discovered.json: 0x80ec9f39ed26413d2db353d0f9165e2098fe6657
 
 # Diff at Tue, 15 Dec 2026 09:07:45 GMT:

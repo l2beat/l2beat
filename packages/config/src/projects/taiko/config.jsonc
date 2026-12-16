@@ -158,6 +158,15 @@
       // RiscZeroGroth16Verifier v3.1.0 behind the active estop 0x5144..., same verifying key as 0x9538..., other control root
       "critical": { "sinceTimestamp": 1794182867 }
     },
+    // route 0x2f34b762, added to the router by tx 0xf753a5b7...
+    "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069": {
+      // active RiscZeroVerifierEmergencyStop (selector 0x2f34b762)
+      "critical": { "sinceTimestamp": 1797030515 }
+    },
+    "eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3": {
+      // RiscZeroGroth16Verifier v3.2.0 behind the active estop 0x67eC..., listed in RISC Zero's deployment.toml, new verifying key
+      "critical": { "sinceTimestamp": 1797030515 }
+    },
     // --- ossification: retired critical contracts (keep their change history; untilTimestamp = time they left the perimeter) ---
     // tier-system era (deleted in diffHistory 167b8dff, 2025-05-28)
     "eth:0x579f40D0BE111b823962043702cabe6Aaa290780": {
