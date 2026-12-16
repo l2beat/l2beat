@@ -327,7 +327,7 @@ export const stakewise: BaseProject = {
         description: `${osETH} holders queue in the redeemer, paid in batches at least ${redeemInterval} apart by redeeming staker positions that a ${opsSafe} multisig selects. The queue moves only when positions are redeemed or someone buys queued ${osETH}. The DAO can set a fee of up to ${maxRedeemFee} and replace the redeemer.`,
       },
       upgrades: {
-        value: 'SWISE DAO (Reality.eth)',
+        value: 'SWISE DAO',
         secondLine: `${formatSeconds(questionTimeoutSeconds + questionCooldownSeconds)} · no veto`,
         sentiment: 'warning',
         description: `Core contracts cannot be upgraded, but the DAO can change oracles, collateral rules and approved vault code, and register any contract as a vault, after a Reality.eth challenge period of ${questionTimeout}. Holders have no veto.`,
