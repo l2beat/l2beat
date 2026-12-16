@@ -1,6 +1,6 @@
 {
   "name": "cartesi-prt-honeypot-v2",
-  "timestamp": 1790850950,
+  "timestamp": 1797419426,
   "configHash": "0xa3ae62a88751f3b190a18934950a9e6f0d202e2b6217ad823ba98a8c629b1115",
   "entries": [
     {
@@ -149,7 +149,7 @@
         "$immutable": false,
         "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
         "$members": [
-          "eth:0xD91C0C2fC065a2e094129066D2683ef16E6F6032",
+          "eth:0xbf7ad6E9704cC29084E5C3e0ef0F6C67566A3bdD",
           "eth:0x53cfaE10bb087bd67288eCA9e7d58E216aEbD961",
           "eth:0xF4554F08Ed918893996DC36428Cb9DCbF2De990E",
           "eth:0xA7Dd0A6AF60ae9Accc7533d016dc7B68Db3324b1",
@@ -161,7 +161,7 @@
         "domainSeparator": "0x5da08fdea0dbcc8c2e5ff2167841877be4e4105aceec36114c391bed58448056",
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 339,
+        "nonce": 344,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -317,6 +317,11 @@
       }
     },
     {
+      "address": "eth:0xbf7ad6E9704cC29084E5C3e0ef0F6C67566A3bdD",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xC826D6061b5C62237932c834B60a5eFf04D80F30",
       "type": "EOA",
       "proxyType": "EOA"
@@ -355,11 +360,6 @@
       "implementationNames": {
         "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113": "CanonicalTournamentParametersProvider"
       }
-    },
-    {
-      "address": "eth:0xD91C0C2fC065a2e094129066D2683ef16E6F6032",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "name": "BottomTournament",
@@ -409,15 +409,15 @@
         "$immutable": true,
         "canSettle": {
           "isFinished": false,
-          "epochNumber": 46,
+          "epochNumber": 56,
           "winnerCommitment": "0x0000000000000000000000000000000000000000000000000000000000000000"
         },
         "getApplicationContract": "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998",
         "getCurrentSealedEpoch": {
-          "epochNumber": 46,
+          "epochNumber": 56,
           "inputIndexLowerBound": 3,
           "inputIndexUpperBound": 3,
-          "tournament": "eth:0xF2bd8FAe53068A219Fe7586173A4fa041d1b8Eb2"
+          "tournament": "eth:0xAdf321F6b556d23f96CC3599275DB4F57892b6A7"
         },
         "getDeploymentBlockNumber": 23751050,
         "getInputBox": "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac",
@@ -889,8 +889,8 @@
     "cartesi/TopTournamentFactory": "0x923d60afe222ac83f542612d719320f16646244a35b371e99bcc8add0e00f072",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
-  "usedBlockNumbers": { "ethereum": 26096908 },
-  "permissionsConfigHash": "0x07d318e1bcd3ea2d11b7db3c52963bd9f975e9aaca89f78a99fc789e955cb616",
+  "usedBlockNumbers": { "ethereum": 26642496 },
+  "permissionsConfigHash": "0x61db9cdbf28bd877b2785e72154a56b6edcf496634e8f5053ad39de5c8da8871",
   "permissions": {
     "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": {
       "receivedPermissions": [

@@ -1,8 +1,8 @@
 {
-  "CredibleSafeGuard.sol": {
+  "CredibleSafeGuard": {
     "hash": "0x1bc33eead033468abae5ff30832180c7d263dd41081cb15ef840ee922c8ce6dd",
     "address": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
     "chain": "ethereum",
-    "blockNumber": 26631703
+    "blockNumber": 26498788
   }
 }

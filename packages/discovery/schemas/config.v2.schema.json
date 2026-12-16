@@ -719,7 +719,8 @@
                       "mutates": {
                         "type": "array",
                         "items": { "type": "string" }
-                      }
+                      },
+                      "retires": { "type": "boolean" }
                     },
                     "additionalProperties": false,
                     "required": ["type"]

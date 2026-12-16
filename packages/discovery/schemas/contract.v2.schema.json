@@ -670,7 +670,8 @@
                 "description": { "type": "string" },
                 "condition": { "type": "string" },
                 "role": { "type": "string" },
-                "mutates": { "type": "array", "items": { "type": "string" } }
+                "mutates": { "type": "array", "items": { "type": "string" } },
+                "retires": { "type": "boolean" }
               },
               "additionalProperties": false,
               "required": ["type"]

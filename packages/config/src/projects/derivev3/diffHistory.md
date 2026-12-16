@@ -1,18 +1,15 @@
-Generated with discovered.json: 0x9a31c381643e3857192c7f6393ba58bc2f57bc9a
+Generated with discovered.json: 0x6e088e4d75ba66add108b22a5071903566ee0f24
 
-# Diff at Tue, 15 Dec 2026 23:36:03 GMT:
+# Diff at Wed, 16 Dec 2026 11:49:40 GMT:
 
-- id: 8162c6a8
-- author: vincfurc (<vincfurc@users.noreply.github.com>)
-- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1794850814
-- current timestamp: 1797289629
+- id: 745b102e
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1794850814
+- current timestamp: 1797419720
 
 ## Description
 
-- DeriveTimelock: minimum delay 4h → 1d.
-- Derive Multisig and Derive Guardian Multisig: Phylax's CredibleSafeGuard is now the guard of both, so their owners can execute transactions only in blocks the Credible Layer marks as credible, unless no block was marked for 600 blocks. Each Safe also enabled a RemoveGuardModule, through which the Derive Bypass Multisig can remove the guard 7 days after queueing it. Discovered with them: the CredibleRegistry with its timelock and Phylax's multisig, and the Derive Safe that manages the Guardian Multisig's Phylax registration.
-- Derive Guardian Multisig: 6 members rotated.
-- WithdrawalOutbox: three EOAs got their own rate-limit bucket, with the same 2,000,000 USD capacity and refill as the shared one. One pauser added. Static prices of 11 assets lowered.
+Timelock delay 4h → 1d, the bypass multisig still acts immediately. The owner, proposer and guardian Safes now execute only in blocks a Phylax builder marked, unless none was marked within 600 blocks. The bypass multisig can remove this guard after 7d. Three EOAs get their own withdrawal limits.
 
 ## Watched changes
 
@@ -80,10 +77,23 @@ Generated with discovered.json: 0x9a31c381643e3857192c7f6393ba58bc2f57bc9a
 ```diff
     contract Derive Bypass Multisig (eth:0x5F8D40613d49179376a200cc808d322f4331453a) [GnosisSafe] {
     +++ description: None
-      receivedPermissions.2:
-+        {"permission":"interact","from":"eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD","delay":604800,"description":"remove the guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391.","role":".recoverer"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x466ba3323793c1244563fb81383F92b056d46E75","description":"queue the removal of the transaction guard of eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7, executable by anyone after 7d, and cancel it.","role":".recoverer"}
       receivedPermissions.3:
-+        {"permission":"interact","from":"eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1","delay":604800,"description":"remove the guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8.","role":".recoverer"}
++        {"permission":"interact","from":"eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD","description":"queue the removal of the transaction guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391, executable by anyone after 7d, and cancel it.","role":".recoverer"}
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1","description":"queue the removal of the transaction guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8, executable by anyone after 7d, and cancel it.","role":".recoverer"}
+    }
+```
+
+```diff
+    contract Derive Owner Multisig (eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0"
+      values.GnosisSafe_modules.0:
++        "eth:0x466ba3323793c1244563fb81383F92b056d46E75"
     }
 ```
 
@@ -171,20 +181,20 @@ Generated with discovered.json: 0x9a31c381643e3857192c7f6393ba58bc2f57bc9a
 
 ```diff
 +   Status: CREATED
-    contract TimelockController (eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757) [global/TimelockController]
-    +++ description: A timelock with access control. The current minimum delay is 3d.
+    contract RemoveGuardModule (eth:0x466ba3323793c1244563fb81383F92b056d46E75) [derivev3/RemoveGuardModule]
+    +++ description: Safe module that can only remove the transaction guard of eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.
 ```
 
 ```diff
 +   Status: CREATED
-    contract Safe (eth:0xa4556B53286206A9B50e65700C4372c9Be62b934) [GnosisSafe]
+    contract PhylaxMultisig (eth:0xa4556B53286206A9B50e65700C4372c9Be62b934) [GnosisSafe]
     +++ description: None
 ```
 
 ```diff
 +   Status: CREATED
-    contract RemoveGuardModule (eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD) [phylax/RemoveGuardModule]
-    +++ description: Safe module that can only remove the guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391. The recoverer queues the removal, anyone can execute it 7d later, and the Safe or the recoverer can cancel it.
+    contract RemoveGuardModule (eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD) [derivev3/RemoveGuardModule]
+    +++ description: Safe module that can only remove the transaction guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.
 ```
 
 ```diff
@@ -195,20 +205,14 @@ Generated with discovered.json: 0x9a31c381643e3857192c7f6393ba58bc2f57bc9a
 
 ```diff
 +   Status: CREATED
-    contract RemoveGuardModule (eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1) [phylax/RemoveGuardModule]
-    +++ description: Safe module that can only remove the guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8. The recoverer queues the removal, anyone can execute it 7d later, and the Safe or the recoverer can cancel it.
-```
-
-```diff
-+   Status: CREATED
-    contract Safe (eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5) [GnosisSafe]
-    +++ description: None
+    contract RemoveGuardModule (eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1) [derivev3/RemoveGuardModule]
+    +++ description: Safe module that can only remove the transaction guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.
 ```
 
 ```diff
 +   Status: CREATED
     contract CredibleSafeGuard (eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0) [phylax/CredibleSafeGuard]
-    +++ description: Safe transaction guard: the Safe's owners can execute transactions only in blocks that eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70 marks as credible, unless the registry cannot be read or no block was marked credible in the last 600 blocks. Transactions sent by a module skip it.
+    +++ description: Transaction guard of a Safe. Owner transactions execute only in a block that a builder of eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70 marked as credible, unless no block was marked within the last 600 blocks or the registry cannot be read. It also blocks enabling modules and setting the Safe as its own fallback handler. Module transactions skip the guard.
 ```
 
 ## Source code changes
@@ -216,14 +220,12 @@ Generated with discovered.json: 0x9a31c381643e3857192c7f6393ba58bc2f57bc9a
 ```diff
 .../projects/derivev3/.flat/CredibleRegistry.sol   | 1778 +++++++++++++++++++
  .../projects/derivev3/.flat/CredibleSafeGuard.sol  |  338 ++++
+ .../derivev3/.flat/PhylaxMultisig/Safe.sol         | 1797 ++++++++++++++++++++
+ .../derivev3/.flat/PhylaxMultisig/SafeProxy.p.sol  |   28 +
+ ...:0x466ba3323793c1244563fb81383F92b056d46E75.sol |  160 ++
  ...:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD.sol |  160 ++
  ...:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1.sol |  160 ++
- .../Safe.sol                                       | 1797 ++++++++++++++++++++
- .../SafeProxy.p.sol                                |   28 +
- .../Safe.sol                                       | 1797 ++++++++++++++++++++
- .../SafeProxy.p.sol                                |   28 +
- .../projects/derivev3/.flat/TimelockController.sol | 1265 ++++++++++++++
- 9 files changed, 7351 insertions(+)
+ 7 files changed, 4421 insertions(+)
 ```
 
 Generated with discovered.json: 0x02f330a64b7acada770d751aa24de42752e50dba

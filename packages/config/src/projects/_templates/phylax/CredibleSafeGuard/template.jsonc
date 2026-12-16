@@ -1,10 +1,14 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "CredibleSafeGuard",
-  "description": "Safe transaction guard: the Safe's owners can execute transactions only in blocks that {{ credibleRegistry }} marks as credible, unless the registry cannot be read or no block was marked credible in the last {{ failOpenBlockThreshold }} blocks. Transactions sent by a module skip it.",
-  // eth_call runs with a zero gas price, which the registry always accepts as
-  // credible, so the result says nothing about real blocks
-  "ignoreMethods": ["isCurrentBlockAllowed"],
-  // flips with builder activity
-  "ignoreInWatchMode": ["failOpenActive"]
+  "description": "Transaction guard of a Safe. Owner transactions execute only in a block that a builder of {{ credibleRegistry }} marked as credible, unless no block was marked within the last {{ failOpenBlockThreshold }} blocks or the registry cannot be read. It also blocks enabling modules and setting the Safe as its own fallback handler. Module transactions skip the guard.",
+  // depend on the current block
+  "ignoreMethods": ["isCurrentBlockAllowed", "failOpenActive"],
+  // read once by the Phylax StateOracle to register the assertion manager of the Safe
+  "ignoreRelatives": ["initialProtocolManager"],
+  "fields": {
+    "initialProtocolManager": {
+      "description": "Account the Phylax StateOracle registers as the assertion manager of the guarded Safe."
+    }
+  }
 }

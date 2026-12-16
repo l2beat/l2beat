@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
+
+# Diff at Wed, 16 Dec 2026 09:51:06 GMT:
+
+- id: 0c4a1e91
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796891485
+- current timestamp: 1797414474
+
+## Description
+
+Ciphernodes 0x5946…c3a6 and 0x86Ab…e2a1 are deregistered with zero bond and zero tickets. 42 ciphernodes remain registered.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x59461947EC279863138fae477C35B0c551A5c3a6) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+```diff
+    EOA (eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
 Generated with discovered.json: 0x5c25a381ab34322c8fb8859355731a3faf043a04
 
 # Diff at Tue, 15 Dec 2026 09:22:54 GMT:

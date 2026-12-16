@@ -45,6 +45,9 @@
       "edit": ["get", "roles", "SECURITY_COUNCIL_NO_DELAY_ROLE", "members"],
       "permissions": [
         {
+          "type": "act"
+        },
+        {
           "type": "interact",
           "description": "upgrade all core contracts of the system."
         },

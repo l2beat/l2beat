@@ -57,6 +57,24 @@ const withdrawFeeBps = discovery.getContractValue<number>(
   'PrivacyBoost',
   'withdrawFeeBps',
 )
+// The pool's publicGiftExit verifies with the single-gift key (param 1),
+// relay-settled gift epochs with the padded three-slot key (param 3).
+const giftKeys = discovery.getContractValue<number[]>(
+  'Groth16GiftClaimVerifier',
+  'supportedParams',
+)
+assert(giftKeys.includes(3), 'Gift epochs must have their three-slot key')
+const publicGiftExitLive = giftKeys.includes(1)
+const round3VerificationSteps = readProjectMarkdown(
+  'privacy-boost',
+  'verificationSteps-round3-23.09.2026',
+  {
+    onchainKeys: publicGiftExitLive
+      ? 'The verifiers hold all 12.'
+      : 'The verifiers hold 11 of them, since the gift claim verifier holds only `g3`.',
+    giftParams: publicGiftExitLive ? '`1`, `3`' : '`3`',
+  },
+)
 
 function formatBasisPoints(value: number): string {
   return `${Number((value / 100).toFixed(4))}%`
@@ -186,6 +204,9 @@ export const privacyBoost: BaseProject = {
         withdrawFee: formatBasisPoints(withdrawFeeBps),
         portalSweepFee: formatBasisPoints(portalSweepFeeBps),
         maxForcedInputs: String(maxForcedInputs),
+        giftRoutes: publicGiftExitLive
+          ? 'Either way runs privately through the relay or through a public gift exit.'
+          : 'Either way runs privately through the relay. A public gift exit reverts, since the gift verifier holds no key for its proof.',
         auditorCount: discovery.getContractValue<string[]>(
           'AuditGateway',
           'getAllAuditors',
@@ -244,7 +265,13 @@ export const privacyBoost: BaseProject = {
         ZK_CATALOG_TAGS.Other.CustomCircuits,
       ],
     },
-    proofSystemInfo: readProjectMarkdown('privacy-boost', 'proofSystemInfo'),
+    proofSystemInfo: readProjectMarkdown('privacy-boost', 'proofSystemInfo', {
+      giftFamily: publicGiftExitLive
+        ? 'private gift claims/refunds and public gift exits, with registered batch sizes 1 and 3.'
+        : 'private gift claims/refunds with registered batch size 3. Public gift exits need batch size 1, which is not registered, so they revert.',
+      keyCount: String(15 + giftKeys.length),
+      giftKeyCount: String(giftKeys.length),
+    }),
     trustedSetups: [
       {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Gnark,
@@ -275,10 +302,7 @@ export const privacyBoost: BaseProject = {
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
       {
         hash: 'Privacy Boost deposit verifier 09.09.2026',
@@ -317,10 +341,7 @@ export const privacyBoost: BaseProject = {
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
       {
         hash: 'Privacy Boost portal deposit verifier 09.09.2026',
@@ -346,25 +367,23 @@ export const privacyBoost: BaseProject = {
       },
       {
         hash: 'Privacy Boost gift claim verifier 23.09.2026',
-        name: 'Privacy Boost gift claim verifier, 2 circuits',
-        description:
-          'Verifies the batched gift claim, refund and public gift exit proofs.',
+        name: `Privacy Boost gift claim verifier, ${publicGiftExitLive ? '2 circuits' : '1 circuit'}`,
+        description: publicGiftExitLive
+          ? 'Verifies the batched gift claim, refund and public gift exit proofs.'
+          : 'Verifies the batched gift claim and refund proofs.',
         sourceLink:
           'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/frontend/gift_claim_circuit.go',
         proofSystem: ZK_CATALOG_TAGS.Groth16.Gnark,
         knownDeployments: [
           {
             address: ChainSpecificAddress(
-              'base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05',
+              'base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3',
             ),
           },
         ],
         verificationStatus: 'successful',
         attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'privacy-boost',
-          'verificationSteps-round3-23.09.2026',
-        ),
+        verificationSteps: round3VerificationSteps,
       },
     ],
   },
@@ -375,8 +394,8 @@ export const privacyBoost: BaseProject = {
       url: 'https://app.privacyboost.io',
       since: '2026-10-13',
       delivery: { type: 'hosted' },
-      build: 'dpl_3gK61K28kwaEyHLzAiSGTwDxfM4v',
-      checked: '2026-12-10',
+      build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
+      checked: '2026-12-16',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],

@@ -226,6 +226,10 @@ interface FunctionCall {
   functionSignature: `function ${string}`
   /** Topics are used to filter logs and identify internal calls*/
   topics?: string[]
+  /** Other projects that track this same call, e.g. chains proposing to one
+   *  shared DisputeGameFactory. Every project sharing the call lists the
+   *  others, and their cost multipliers may not add up to more than 1. */
+  sharedWith?: ProjectId[]
   /** Inclusive */
   sinceTimestamp: UnixTime
   /** Inclusive */

@@ -10,9 +10,9 @@ const SNP =
 // SDK release PRIVACY-0.14.3-RC.8.
 const SDK =
   'https://github.com/starkware-libs/starknet-privacy/blob/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/sdk/src/'
-// Bramble v0.10.11, whose store build matches a rebuild of this commit.
+// Bramble v0.10.13, whose release zip matches a rebuild of this commit.
 const BRAMBLE =
-  'https://github.com/starknet-innovation/bramble/blob/898879ff5007d5b9e7c387205341f597de635f09/'
+  'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const WALLET_API =
   'https://github.com/starknet-io/types-js/blob/0b483f51f4bc33c7253b209a25136d9d6ec1bc41/src/wallet-api/methods.ts'
 const POOL =

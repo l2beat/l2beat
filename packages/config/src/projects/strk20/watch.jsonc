@@ -1,0 +1,13 @@
+{
+  "public": true,
+  "watches": {
+    "avnuHelper": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "avnu-labs/avnu-contracts-v2",
+        "branch": "main",
+        "path": "src"
+      }
+    }
+  }
+}

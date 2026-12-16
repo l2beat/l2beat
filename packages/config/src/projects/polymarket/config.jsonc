@@ -180,9 +180,52 @@
     },
     // Kernel v0.3.1 smart account; supportsModule(uint256) reverts out of bounds
     // when auto-probed, and ERC-4337 EntryPoint is chain-level infrastructure.
+    // VALIDATION_MANAGER_STORAGE_SLOT packs rootValidator (bytes21: 1-byte type
+    // + 20-byte validator address) in the lower 21 bytes, so its bottom 20 bytes
+    // are the active root validator contract (ECDSAValidator).
+    // Marked non-critical because upgrading this smart account only affects the
+    // operator wallet itself (it holds no user funds and cannot upgrade protocol
+    // contracts), so its EOA owner should not trigger the critical-upgrade red
+    // warning.
     "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "category": "non-critical",
+      "description": "Upgradeable Kernel v0.3.1 ERC-4337 smart account. Its root ECDSA validator delegates arbitrary execution, module management, validator changes, and implementation upgrades to a single owner key.",
       "ignoreMethods": ["supportsModule"],
-      "ignoreRelatives": ["entrypoint"]
+      "ignoreRelatives": ["entrypoint"],
+      "fields": {
+        "rootValidator": {
+          "severity": "HIGH"
+        },
+        "rootValidatorAddress": {
+          "severity": "HIGH",
+          "description": "Active root validator module extracted from Kernel's VALIDATION_MANAGER_STORAGE_SLOT.",
+          "handler": {
+            "type": "storage",
+            "slot": "0x7bcaa2ced2a71450ed5a9a1b4848e8e5206dbc3f06011e595f7f55428cc6f84f",
+            "returnType": "address",
+            "ignoreRelative": true
+          }
+        },
+        "rootValidatorOwner": {
+          "severity": "HIGH",
+          "description": "Owner registered for this account in the root ECDSAValidator module.",
+          "handler": {
+            "type": "call",
+            "address": "{{ rootValidatorAddress }}",
+            "method": "function ecdsaValidatorStorage(address) view returns (address owner)",
+            "args": ["0xAC9930b2AE455a671b62dE86876A7e8587825294"]
+          },
+          "permissions": [
+            {
+              "type": "act"
+            },
+            {
+              "type": "upgrade",
+              "description": "can execute arbitrary calls from the account, install or uninstall modules, change the root validator, and upgrade the Kernel implementation."
+            }
+          ]
+        }
+      }
     },
     // Chain-level native token predeploy, not part of the protocol.
     "matic:0x0000000000000000000000000000000000001010": {

@@ -45,5 +45,11 @@
     "address": "eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e",
     "chain": "ethereum",
     "blockNumber": 26258520
+  },
+  "RiscZeroGroth16Verifier_v3_2_0.sol": {
+    "hash": "0x5f23c9a0b7de4af0484fae8660b3c229a397c943556f114a1e830c083ae88106",
+    "address": "eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3",
+    "chain": "ethereum",
+    "blockNumber": 26587815
   }
 }

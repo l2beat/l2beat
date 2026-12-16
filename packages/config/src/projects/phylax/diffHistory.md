@@ -1,17 +1,15 @@
-Generated with discovered.json: 0x82240350f824f41b5fa13e5dd592c94ea7939260
+Generated with discovered.json: 0xd9ae7dbe34ed25e7f34cd0cc348eaaa64f262862
 
-# Diff at Tue, 15 Dec 2026 23:36:02 GMT:
+# Diff at Wed, 16 Dec 2026 11:49:51 GMT:
 
-- id: 01c04907
-- author: vincfurc (<vincfurc@users.noreply.github.com>)
-- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1796160599
-- current timestamp: 1797289629
+- id: 0758c4a0
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796160599
+- current timestamp: 1797419393
 
 ## Description
 
-- StateOracle: five adopters registered with a manager: Derive's Guardian Multisig (no assertions yet, managed by a new Derive 2/3 Safe), two Safes and two unverified contracts. Six assertions added across them, plus one test assertion on ScenarioProxy. Three accounts added to the registration allowlist.
-- AdminVerifierWhitelist: the same five adopters assigned to their managers, plus BebopSettlement, which is not registered on the StateOracle.
-- Adopter manager Safe: Member added, threshold 1/3 → 2/4.
+Five new adopters in the StateOracle, among them the Derive Guardian Multisig without assertions. Manager Safe 0x3A24 now 2/4.
 
 ## Watched changes
 
@@ -49,6 +47,9 @@ Generated with discovered.json: 0x82240350f824f41b5fa13e5dd592c94ea7939260
 +++ severity: MEDIUM
       values.registrationAllowlist.5:
 +        "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221"
++++ severity: MEDIUM
+      values.registrationAllowlist.6:
++        "eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C"
     }
 ```
 
@@ -79,6 +80,10 @@ Generated with discovered.json: 0x82240350f824f41b5fa13e5dd592c94ea7939260
 +++ severity: MEDIUM
       values.assignedManagers.20:
 +        {"assertionAdopter":"eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.21:
++        {"assertionAdopter":"eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
     }
 ```
 

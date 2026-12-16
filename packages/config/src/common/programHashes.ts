@@ -2770,6 +2770,19 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'common/programHashes/0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9.md',
     ),
   },
+  // SUPER_CANNON_KONA (game type 9) prestate set by OPCM 10.0.0.
+  // Reproduced via kona Docker build, tag kona-client/v1.10.0 (commit 66dffd81).
+  '0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d': {
+    title: 'OP Kona interop absolute prestate v1.10.0 (cannon64-kona-interop)',
+    description:
+      'A commitment to the initial state of the OP stack fault proof program of Kona client, in the interop variant run by the super fault dispute game (respected game type 9).',
+    programUrl:
+      'https://github.com/ethereum-optimism/optimism/tree/kona-client/v1.10.0/rust/kona',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d.md',
+    ),
+  },
   '0x0337ecb3604c0b40c352e0c7711beb17a212d583f4fe956fd8d66e29ad5f9025': {
     title: 'OP Kona absolute prestate v1.6.0-rc.2 (cannon64)',
     description:
@@ -3087,7 +3100,15 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Aggregates range proofs of correct execution for several consecutive sub-ranges of Base L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0x003bf461ab9a4e62f8383ed7222d04278e95c1d8c0cf3efa8e02f4aa1d936aad': {
     title: 'Aggregation program of Base AggregateVerifier',
@@ -3170,7 +3191,15 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Proves correct state transition function of the Base rollup over a sub-range of L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0x3318e30561fcda4d052a4546491cd1e97a6ed3b44f5b657257b064391962013c': {
     title: 'Range program of Base AggregateVerifier',
@@ -3236,7 +3265,14 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'https://github.com/base/base/tree/6efa75662b57c578d897fea2449035636f6ad9ad/crates/proof/tee/nitro-enclave',
     description:
       'TEE image hash of Base L2 node program. AWS Nitro Enclave attestations guarantee that exactly this program was run within a TEE.',
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-tee-enclave-image-mold.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+      },
+    ),
   },
   '0x1d046f662cee9bcb549f0b2342cbea3c192c203ab1c16dfd15d110815a7e6c1c': {
     title: 'TEE enclave image hash of Base client',

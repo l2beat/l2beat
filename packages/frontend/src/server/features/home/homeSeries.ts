@@ -24,6 +24,12 @@ export interface HomeSparklineSeries {
   perDay: boolean
   /** The tooltip's names for each point's parts, in their order. */
   partLabels?: string[]
+  /**
+   * Points that are snapshots at this resolution rather than weekly
+   * averages, for a sparkline outside the home page. The tooltip then gives
+   * the snapshot's time instead of the week.
+   */
+  snapshots?: 'hour' | 'six hours' | 'day'
 }
 
 /** A headline figure with its change, and the sparkline under it. */

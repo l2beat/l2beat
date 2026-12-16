@@ -1269,6 +1269,14 @@
       "updateId": "4d8c7614",
       "transaction": "0xa61b5ba7378d1ef301e7a171ebf183a294a5e42e0cd56ed8c384f98092f3ab9e",
       "reason": "Added route 0xe71e6620 to the estop 0x5144… wrapping a second RiscZeroGroth16Verifier v3.1.0 with another control root and the same Groth16 verifying key, which matches no published RISC Zero setup (addVerifier via the timelock)."
+    },
+    {
+      "timestamp": 1797030515,
+      "type": "state",
+      "contract": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+      "updateId": "642b87f7",
+      "transaction": "0xf753a5b704be2c9ad6b2b0093fa07b7aa869381d2f0198194112d250fc84c4ff",
+      "reason": "Added route 0x2f34b762 to the estop 0x67eC… wrapping RISC Zero's RiscZeroGroth16Verifier v3.2.0, with a new verifying key from trusted setup 2026-12-01.1 (addVerifier via the timelock)."
     }
   ]
 }

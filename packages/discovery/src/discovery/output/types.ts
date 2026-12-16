@@ -148,6 +148,7 @@ export interface AuthoritySummary {
 export interface ContractAuthority {
   generalUpgrade: AuthoritySummary
   fields?: Record<string, AuthoritySummary>
+  retirement?: AuthoritySummary
 }
 
 export type MutabilityVerdict =
@@ -158,8 +159,8 @@ export type MutabilityVerdict =
 
 export interface ReplacementStep {
   via: ChainSpecificAddress
-  field: string
-  operation: 'upgrade' | 'overwrite'
+  field?: string
+  operation: 'upgrade' | 'overwrite' | 'retire'
   actors?: ChainSpecificAddress[]
 }
 

@@ -50,6 +50,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["members"],
           "description": "add or remove oracle committee members and change the report quorum."
         }
       ]

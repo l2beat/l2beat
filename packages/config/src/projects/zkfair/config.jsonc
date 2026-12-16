@@ -104,9 +104,65 @@
           },
           "permissions": [
             {
+              "type": "interact",
+              "description": "manage all access control roles."
+            },
+            {
               "type": "act",
-              "delay": "{{ getMinDelay }}",
-              "condition": "(no delay if in emergency state)"
+              "delay": "{{ getMinDelay }}"
+            },
+            {
+              "type": "act",
+              "delay": 0,
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        "timelockProposers": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "PROPOSER_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "propose transactions."
+            }
+          ]
+        },
+        "timelockExecutors": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "EXECUTOR_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "execute transactions that are ready."
+            },
+            {
+              "type": "act",
+              "delay": "{{ getMinDelay }}"
+            },
+            {
+              "type": "act",
+              "delay": 0,
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        "timelockCancellers": {
+          "severity": "MEDIUM",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "CANCELLER_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "cancel queued transactions."
             }
           ]
         }

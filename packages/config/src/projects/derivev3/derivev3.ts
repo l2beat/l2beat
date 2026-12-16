@@ -75,13 +75,16 @@ function getCredibleLayerText(): string {
   const threshold = guardOf(first.values?.['$safeGuard'])?.values?.[
     'failOpenBlockThreshold'
   ]
-  const names = guarded.map((c) => c.name).join(' and the ')
-  let text = ` Transactions signed by the owners of the ${names} execute only in blocks that builders whitelisted in Phylax's CredibleRegistry mark as credible, unless the registry cannot be read or no block has been marked for ${threshold} blocks, so those builders can delay them.`
+  const names = guarded
+    .map((c) => `the ${c.name}`)
+    .join(', ')
+    .replace(/, ([^,]*)$/, ' and $1')
+  let text = ` Transactions signed by the owners of ${names} execute only in blocks that builders whitelisted in Phylax's CredibleRegistry mark as credible, unless the registry cannot be read or no block has been marked for ${threshold} blocks, so those builders can delay them.`
   const removers = discovery
     .getContracts()
     .filter(
       (c) =>
-        c.template === 'phylax/RemoveGuardModule' &&
+        c.template === 'derivev3/RemoveGuardModule' &&
         guarded.some((s) => s.address === c.values?.['safe']),
     )
   const recoverers = [

@@ -1,0 +1,13 @@
+{
+  "public": true,
+  "watches": {
+    "page": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "ERC8244/dapps",
+        "branch": "main",
+        "path": "tacit-pay"
+      }
+    }
+  }
+}

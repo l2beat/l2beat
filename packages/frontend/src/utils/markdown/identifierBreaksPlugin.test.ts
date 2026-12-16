@@ -34,4 +34,23 @@ describe(identifierBreaksPlugin.name, () => {
       '<a href="/a">Security<wbr>Council<wbr>Nominee<wbr>Election<wbr>Governor</a> <code>UpgradeExecutorImplementation</code>',
     )
   })
+
+  it('keeps hyphenated identifiers on one line', () => {
+    const unbroken = (word: string) =>
+      `<span class="whitespace-nowrap">${word}</span>`
+    expect(render('EIP-8141 adds post-quantum RISC-V verifiers')).toEqual(
+      `${unbroken('EIP-8141')} adds post-quantum ${unbroken('RISC-V')} verifiers`,
+    )
+    expect(render('ML-DSA-44 over Keccak-256')).toEqual(
+      `${unbroken('ML-DSA-44')} over ${unbroken('Keccak-256')}`,
+    )
+  })
+
+  it('leaves hyphenated words, link targets and code alone', () => {
+    expect(
+      render('Lock-and-mint, Post-Quantum [x](/EIP-8141) `EIP-8141`'),
+    ).toEqual(
+      'Lock-and-mint, Post-Quantum <a href="/EIP-8141">x</a> <code>EIP-8141</code>',
+    )
+  })
 })
