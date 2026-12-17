@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { EthereumStakingCompaniesHistory } from '../kysely/generated/types'
 
@@ -56,6 +56,11 @@ export class EthereumStakingCompaniesHistoryRepository extends BaseRepository {
   ): Promise<void> {
     const rows = records.map(toRow)
     await this.transaction(async () => {
+      // Two writers at once would each delete the old frames and keep both
+      // of their own.
+      await sql`LOCK TABLE "EthereumStakingCompaniesHistory" IN EXCLUSIVE MODE`.execute(
+        this.db,
+      )
       await this.db.deleteFrom('EthereumStakingCompaniesHistory').execute()
       await this.batch(rows, 1_000, async (batch) => {
         await this.db
