@@ -6,7 +6,7 @@
   "retirement": {
     "kind": "protocol",
     "standalone": true,
-    "reason": "Resolver holding no user funds or user records. The owner can disable ECDSA signature verification via setSigner(address(0)) and clear gateways via setGateways."
+    "reason": "Resolver holding no user funds or user records. The owner can make callbacks reject every ECDSA signature via setSigner(address(0)) and clear gateways via setGateways."
   },
   "fields": {
     "gateways": {
