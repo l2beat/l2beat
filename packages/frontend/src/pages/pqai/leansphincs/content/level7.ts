@@ -105,7 +105,7 @@ export const LEVEL_7: Level = {
         ],
         [
           'Quantum attackers (at the pinned commit)',
-          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$.`,
+          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$ with total parallel query slots $P \\cdot q \\le 2^{108}$ (standard) or $2^{107}$ (automated) for a single user, and $P \\cdot q \\le 2^{91}$ or $2^{94}$ for up to $2^{40}$ users (where multi-user $q$ also counts signing requests).`,
         ],
         [
           'Multi-user pin lag and mixed-profile composition',

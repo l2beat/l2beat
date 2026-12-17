@@ -144,7 +144,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, upstream `ethereum/lean-sphincs` merged a standalone 160-bit Geas assembly verifier on December 17 (PR #120) measuring ~80.9k warm gas on Prague (`80,827` to `80,905` measured, down from `91,330` in Solidity), fitting under the cap even without a precompile. Nethermind proposed raising the cap to 300,000 gas (PR #12644) and PR #12972 (December 17) keeps data costs out of `MAX_VERIFY_GAS`, while core developers kept the cap at 100,000 gas pending devnet-1 benchmarks.',
+    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, upstream `ethereum/lean-sphincs` merged a standalone 160-bit Geas assembly verifier on December 17 (PR #120) measuring ~80.9k warm gas on Prague (`80,827` to `80,905` measured, down from `91,330` worst case in Solidity), fitting under the cap even without a precompile. Nethermind proposed raising the cap to 300,000 gas (PR #12644) and PR #12972 (December 17) keeps data costs out of `MAX_VERIFY_GAS`, while core developers kept the cap at 100,000 gas pending devnet-1 benchmarks.',
     sources: [
       pr(12644),
       pr(12972),
@@ -159,7 +159,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Proof frames, signing hash, and witness-free transaction hashes',
     status: '40-byte SHAKE256 and variable claims merged Dec 17',
-    body: 'On December 17, PR #12931 (carrying PR #12930’s claim layout), PR #12954, and PR #12958 merged 66-to-130-byte proof claims (1-byte length prefixes `k`, `m` for 32-to-64-byte keys and messages), memory-slice `HASCLAIM(verifier, offset, length)`, the 40-byte `SHAKE256` canonical signing hash, direct 36-byte `leanSPHINCS` public keys, and the removal of `TXPARAM(0x08)`. Both pinned native verifiers still require a 32-byte `msg` until PR #12932 (40-byte / 160-bit `leanSPHINCS` without padding) merges. Other open follow-ups include PR #12882 and PR #12974 (witness-free transaction hashes), PR #12907 (restricting `APPROVE` to `VERIFY` frames), PR #12966 (lowering intrinsic cost to 9,000), and PR #12973 (signature floor pricing).',
+    body: 'On December 17, PR #12931 (carrying PR #12930’s claim layout), PR #12954, and PR #12958 merged 66-to-130-byte proof claims (1-byte length prefixes `k`, `m` for 32-to-64-byte keys and messages), memory-slice `HASCLAIM(verifier, offset, length)`, the 40-byte `SHAKE256` canonical signing hash, direct 36-byte `leanSPHINCS` public keys, and the removal of `TXPARAM(0x08)`. Both native verifiers require a 32-byte `msg` at the pinned commit, while open PR #12932 proposes moving `leanSPHINCS` to 40 bytes (`secp256k1` stays at 32 bytes). Other open follow-ups include PR #12882 and PR #12974 (witness-free transaction hashes), PR #12907 (restricting `APPROVE` to `VERIFY` frames), PR #12966 (lowering intrinsic cost to 9,000), and PR #12973 (signature floor pricing).',
     sources: [
       pr(12931),
       pr(12954),
@@ -174,7 +174,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Final leanSPHINCS parameters',
-    status: '144-bit in devnet-0, 160-bit + Geas + QRPM for devnet-1',
+    status: '144-bit in devnet-0, 160-bit for devnet-1',
     body: 'EIP-8141 currently keeps `LEANSPHINCS_VERIFIER` at 144-bit (`5,646`-byte signatures, `36`-byte public keys, `21,200` verification gas) pending PR #12932 (`23,500` gas proposed at 160-bit). Upstream `ethereum/lean-sphincs` moved to 160-bit / 20-byte hashes in PR #90 (`6,772`-byte signatures, `40`-byte keys and messages, FORS 17x10, and Lean-verified limits of 130,687 standard or 33,981,680 automated requests), replaced the Solidity verifier with standalone Geas assembly (~80.9k warm gas on Prague, `80,827` to `80,905` measured) in PR #120 (December 17), and added single- and multi-user QRPM SUF-CMA proofs in PR #113 (December 17). The scheme remains under audit ahead of `hegota-devnet-1`.',
     sources: [
       pr(12912),
@@ -215,7 +215,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Claims signed by retired keys',
     status: 'EIP-8151 scheduled, SECP256K1_VERIFIER still unaffected',
-    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, ACDE #251 on December 17 scheduled EIP-8151 for Hegotá and urged apps on `ecRecover`-only flows to review impact early. PR #12854 and PR #12964 set base `ecRecover` cost to `2,800` gas (`3,000` warm, `5,900` cold) while keeping EIP-7702 authorization recovery at `3,000` gas. In `#pq-el` on December 17, developers debated replacing transient-storage vouching with a `VOUCH` precompile (PR #12949) or `VOUCH` opcode (EIP-8565, PR #12965) so `TSTORE` stays frame-scoped, while open PR #12967 removes the obsolete `TXPARAM(0x08)` digest split from EIP-8151.',
+    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, ACDE #251 on December 17 scheduled EIP-8151 for Hegotá and urged apps on `ecRecover`-only flows to review impact early. PR #12854 and PR #12964 set base `ecRecover` cost to `2,800` gas (`3,000` warm, `5,900` cold) while keeping EIP-7702 authorization recovery at `3,000` gas, and PR #12967 merged on December 17 to remove the obsolete `TXPARAM(0x08)` digest split and canonical paymaster signer rule from EIP-8151. To keep `TSTORE` frame-scoped, researchers chose a `VOUCH` opcode (EIP-8565, PR #12965) over a precompile (PR #12949), keeping `TSTORE` vouching for `hegota-devnet-1` and targeting `VOUCH` for `devnet-2`.',
     sources: [
       call('acde', 251, '00:42:39'),
       eip8141('accounts after set-delegate', 'accounts-after-set-delegate'),
@@ -341,7 +341,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Target for Hegotá spec freeze (if safe) and the SSZ vs RLP decision, following next week’s final round on EIP-8563 (keccak-f, default in) and additional verifiers (default out).',
+      'Target for Hegotá spec freeze (if safe) and the SSZ vs RLP decision, following the week of December 21 final round on EIP-8563 (keccak-f, default in) and additional verifiers (default out).',
     sources: [
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:17:46'),

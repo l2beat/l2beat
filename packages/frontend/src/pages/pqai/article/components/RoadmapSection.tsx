@@ -51,7 +51,7 @@ export function RoadmapSection() {
     <ArticleSection
       id={ARTICLE_SECTIONS.roadmap.id}
       title="What core developers are building"
-      lead={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected next week and spec freeze targeted for December 29.`}
+      lead={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected the week of December 21 and spec freeze targeted for December 29.`}
     >
       <DatedEvents events={DECISIONS_DUE} />
       <Proposals

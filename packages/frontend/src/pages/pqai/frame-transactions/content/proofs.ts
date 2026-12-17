@@ -48,7 +48,7 @@ export const PROTOCOL_VERIFIERS_TABLE: TableData = {
 }
 
 export const PROTOCOL_VERIFIERS_NOTE =
-  'Verified natively by Ethereum clients and callable only from `PROOF` frames. At the pinned spec commit, both native verifiers require a 32-byte `msg` (`m = 32`), rejecting 40-byte messages until PR #12932 merges. Addresses are provisional.'
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Both require a 32-byte `msg` (`m = 32`) at the pinned spec commit, while open PR #12932 proposes moving `leanSPHINCS` to 40 bytes (`secp256k1` stays at 32 bytes). Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
   'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on the resolved `claim || proof` (including the two length bytes) and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'

@@ -83,7 +83,6 @@ export const PQAI_2_POST: Source = {
  *  the pin. */
 const EIP_8141_URL =
   'https://github.com/ethereum/EIPs/blob/e20631d9bdb1971a07c4670519237f5477c8d6cf/EIPS/eip-8141.md'
-export const EIP_8141_SPEC_DATE = '2026-12-17'
 
 export const EIP_8141_SPEC: Source = {
   label: 'EIP-8141 as of 17 Dec 2026',
