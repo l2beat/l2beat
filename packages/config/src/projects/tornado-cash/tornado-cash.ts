@@ -197,8 +197,8 @@ export const tornadoCash: BaseProject = {
       websites: ['https://app.ens.domains/tornadocash.eth?tab=records'],
       repositories: [
         'https://github.com/tornadocash/tornado-core',
-        // the fork that holds the pinned app's commit, linked at that commit
-        'https://github.com/torndao777-eng/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
+        // the DAO's repository, linked at the pinned app's commit
+        'https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       ],
       socialMedia: ['https://t.me/TornadoCashOfficialDAO'],
     },
@@ -340,7 +340,7 @@ export const tornadoCash: BaseProject = {
         rebuild: RECIPE,
       },
       source: {
-        repository: 'https://github.com/torndao777-eng/classic-ui',
+        repository: 'https://github.com/tornado-dao/classic-ui',
         commit: '4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       },
       checkedApps: [

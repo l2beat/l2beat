@@ -20,6 +20,7 @@ import {
 } from '../types'
 import { correctedValues } from './coingeckoCorrections'
 import type { DBStorage } from './DBStorage'
+import type { EthLockboxShareProvider } from './EthLockboxShareProvider'
 import type { LocalStorage } from './LocalStorage'
 
 export class DataFormulaExecutor {
@@ -34,6 +35,7 @@ export class DataFormulaExecutor {
     private starknetTotalSupplyProvider: StarknetTotalSupplyProvider,
     private starknetBalanceProvider: StarknetBalanceProvider,
     private balanceProvider: BalanceProvider,
+    private ethLockboxShareProvider: EthLockboxShareProvider,
     private coingeckoCorrections: CoingeckoCorrection[],
     private logger: Logger,
   ) {}
@@ -313,6 +315,26 @@ export class DataFormulaExecutor {
                   timestamp,
                   Array.from(values.values()).map((value, i) => ({
                     id: configs[i].id,
+                    amount: value,
+                  })),
+                )
+                break
+              }
+              case 'ethLockboxShare': {
+                assert(configs.every((c) => c.type === 'ethLockboxShare'))
+                const shareConfigs = configs as Extract<
+                  OnchainAmountConfig,
+                  { type: 'ethLockboxShare' }
+                >[]
+                const values = await Promise.all(
+                  shareConfigs.map((c) =>
+                    this.ethLockboxShareProvider.getShare(c, block),
+                  ),
+                )
+                await this.localStorage.writeAmounts(
+                  timestamp,
+                  values.map((value, i) => ({
+                    id: shareConfigs[i].id,
                     amount: value,
                   })),
                 )

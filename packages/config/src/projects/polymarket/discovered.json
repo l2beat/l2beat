@@ -1,7 +1,7 @@
 {
   "name": "polymarket",
   "timestamp": 1785484385,
-  "configHash": "0x2393085a665c262d7cf5abd574e58a2630cf94de1b7cd151a1986f395223d0e4",
+  "configHash": "0x480617c4caeb6112599fc17aab3f5331352699edbad7dbd0bc87eb8404c3ee0d",
   "entries": [
     {
       "address": "matic:0x0000000000000000000000000000000000000000",
@@ -1974,6 +1974,11 @@
       }
     },
     {
+      "address": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "matic:0x3F8a831e515E460f5502056a1408d46b6609fD9f",
       "type": "EOA",
       "proxyType": "EOA"
@@ -2013,6 +2018,7 @@
       "values": {
         "$immutable": true,
         "ADMIN_ROLE": 0,
+        "admins": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
         "CANCELLER_ROLE": 3,
         "EXECUTOR_ROLE": 2,
         "MAX_ROLE": 3,
@@ -3069,7 +3075,7 @@
       "type": "Contract",
       "template": "polymarket/SafeProxyFactory",
       "sourceHashes": [
-        "0x8b864829d6f20f028f7d08e36530cd234b5da9f58e632213562d0c57986962a6"
+        "0x998ed3f6989f7e714bd9b0ee695ba44a357e1c23845e1e4f173fafe9256b96e7"
       ],
       "proxyType": "immutable",
       "description": "Deterministic factory for single-owner Safe proxies. Anyone can submit an EIP-712 creation signature to deploy a wallet owned by the recovered signer at an address derived from that signer.",
@@ -3106,7 +3112,7 @@
       "type": "Contract",
       "template": "polymarket/ProxyWalletFactory",
       "sourceHashes": [
-        "0xad93efe85422a298afbf8524d6f7673af59710cf56843344c5543cac431d798f"
+        "0xb694942288881131b005912d5ac3bd17871e95c4a61a0ba60636b093856cc811"
       ],
       "proxyType": "immutable",
       "description": "Deterministic factory that associates each effective caller with one minimal-proxy wallet and forwards batched calls to it. The constructor deploys and stores the wallet implementation, with no direct setter. The owner can replace the gas-relay module, whose code executes by delegatecall and can modify factory storage.",
@@ -3158,8 +3164,12 @@
       "name": "OperationsAccount",
       "address": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
       "type": "Contract",
-      "unverified": true,
+      "sourceHashes": [
+        "0x106e4ed89bb73a61965e8c8f4a7f15316123a26f4023737e7e22dd95a7e40acb",
+        "0x106e4ed89bb73a61965e8c8f4a7f15316123a26f4023737e7e22dd95a7e40acb"
+      ],
       "proxyType": "EIP1967 proxy",
+      "description": "Upgradeable Kernel v0.3.1 ERC-4337 smart account. Its root ECDSA validator delegates arbitrary execution, module management, validator changes, and implementation upgrades to a single owner key.",
       "deployerAddress": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
       "sinceTimestamp": 1775594059,
       "sinceBlock": 85237011,
@@ -3168,12 +3178,40 @@
         "$adminProvenance": "zero",
         "$implementation": "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D",
         "$pastUpgrades": [],
-        "$upgradeCount": 0
+        "$upgradeCount": 0,
+        "accountId": "kernel.advanced.v0.3.1",
+        "currentNonce": 1,
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "Kernel",
+          "version": "0.3.1",
+          "chainId": 137,
+          "verifyingContract": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entrypoint": "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "rootValidator": "0x01845adb2c711129d4f3966735ed98a9f09fc4ce57",
+        "rootValidatorAddress": "matic:0x845ADb2C711129d4f3966735eD98a9F09fC4cE57",
+        "rootValidatorOwner": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
+        "validNonceFrom": 0
+      },
+      "fieldMeta": {
+        "rootValidator": { "severity": "HIGH" },
+        "rootValidatorAddress": {
+          "severity": "HIGH",
+          "description": "Active root validator module extracted from Kernel's VALIDATION_MANAGER_STORAGE_SLOT."
+        },
+        "rootValidatorOwner": {
+          "severity": "HIGH",
+          "description": "Owner registered for this account in the root ECDSAValidator module."
+        }
       },
       "implementationNames": {
-        "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "",
-        "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": ""
-      }
+        "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "Kernel",
+        "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": "Kernel"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
     },
     {
       "name": "CtfCollateralAdapter",
@@ -18818,6 +18856,77 @@
       "function resolveLegacyRequest(bytes32 identifier, uint256 time, bytes ancillaryData, address childRequester)",
       "function setFxRootTunnel(address _fxRootTunnel)"
     ],
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": [
+      "constructor(address _entrypoint)",
+      "error EnableNotApproved()",
+      "error ExecutionReverted()",
+      "error InitConfigError(uint256 idx)",
+      "error InvalidCallType()",
+      "error InvalidCaller()",
+      "error InvalidExecutor()",
+      "error InvalidFallback()",
+      "error InvalidMode()",
+      "error InvalidModuleType()",
+      "error InvalidNonce()",
+      "error InvalidSelector()",
+      "error InvalidSignature()",
+      "error InvalidValidationType()",
+      "error InvalidValidator()",
+      "error NonceInvalidationError()",
+      "error NotSupportedCallType()",
+      "error OnlyExecuteUserOp()",
+      "error PermissionDataLengthMismatch()",
+      "error PermissionNotAlllowedForSignature()",
+      "error PermissionNotAlllowedForUserOp()",
+      "error PolicyDataTooLarge()",
+      "error PolicyFailed(uint256 i)",
+      "error PolicySignatureOrderError()",
+      "error RootValidatorCannotBeRemoved()",
+      "error SignerPrefixNotPresent()",
+      "event ModuleInstalled(uint256 moduleTypeId, address module)",
+      "event ModuleUninstallResult(address module, bool result)",
+      "event ModuleUninstalled(uint256 moduleTypeId, address module)",
+      "event NonceInvalidated(uint32 nonce)",
+      "event PermissionInstalled(bytes4 permission, uint32 nonce)",
+      "event PermissionUninstalled(bytes4 permission)",
+      "event Received(address sender, uint256 amount)",
+      "event RootValidatorUpdated(bytes21 rootValidator)",
+      "event SelectorSet(bytes4 selector, bytes21 vId, bool allowed)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "event Upgraded(address indexed implementation)",
+      "event ValidatorInstalled(address validator, uint32 nonce)",
+      "event ValidatorUninstalled(address validator)",
+      "function accountId() pure returns (string accountImplementationId)",
+      "function changeRootValidator(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData) payable",
+      "function currentNonce() view returns (uint32)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function entrypoint() view returns (address)",
+      "function execute(bytes32 execMode, bytes executionCalldata) payable",
+      "function executeFromExecutor(bytes32 execMode, bytes executionCalldata) payable returns (bytes[] returnData)",
+      "function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash) payable",
+      "function executorConfig(address executor) view returns (tuple(address hook))",
+      "function initialize(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData, bytes[] initConfig)",
+      "function installModule(uint256 moduleType, address module, bytes initData) payable",
+      "function installValidations(bytes21[] vIds, tuple(uint32 nonce, address hook)[] configs, bytes[] validationData, bytes[] hookData) payable",
+      "function invalidateNonce(uint32 nonce) payable",
+      "function isAllowedSelector(bytes21 vId, bytes4 selector) view returns (bool)",
+      "function isModuleInstalled(uint256 moduleType, address module, bytes additionalContext) view returns (bool)",
+      "function isValidSignature(bytes32 hash, bytes signature) view returns (bytes4)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) pure returns (bytes4)",
+      "function permissionConfig(bytes4 pId) view returns (tuple(bytes2 permissionFlag, address signer, bytes22[] policyData))",
+      "function rootValidator() view returns (bytes21)",
+      "function selectorConfig(bytes4 selector) view returns (tuple(address hook, address target, bytes1 callType))",
+      "function supportsExecutionMode(bytes32 mode) pure returns (bool)",
+      "function supportsModule(uint256 moduleTypeId) pure returns (bool)",
+      "function uninstallModule(uint256 moduleType, address module, bytes deInitData) payable",
+      "function uninstallValidation(bytes21 vId, bytes deinitData, bytes hookDeinitData) payable",
+      "function upgradeTo(address _newImplementation) payable",
+      "function validNonceFrom() view returns (uint32)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash, uint256 missingAccountFunds) payable returns (uint256 validationData)",
+      "function validationConfig(bytes21 vId) view returns (tuple(uint32 nonce, address hook))"
+    ],
     "matic:0xADa100874d00e3331D00F2007a9c336a65009718": [
       "constructor(address _owner, address _admin, address _conditionalTokens, address _collateralToken, address _usdce)",
       "error AlreadyInitialized()",
@@ -19025,6 +19134,77 @@
       "function initialize()",
       "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
       "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)"
+    ],
+    "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": [
+      "constructor(address _entrypoint)",
+      "error EnableNotApproved()",
+      "error ExecutionReverted()",
+      "error InitConfigError(uint256 idx)",
+      "error InvalidCallType()",
+      "error InvalidCaller()",
+      "error InvalidExecutor()",
+      "error InvalidFallback()",
+      "error InvalidMode()",
+      "error InvalidModuleType()",
+      "error InvalidNonce()",
+      "error InvalidSelector()",
+      "error InvalidSignature()",
+      "error InvalidValidationType()",
+      "error InvalidValidator()",
+      "error NonceInvalidationError()",
+      "error NotSupportedCallType()",
+      "error OnlyExecuteUserOp()",
+      "error PermissionDataLengthMismatch()",
+      "error PermissionNotAlllowedForSignature()",
+      "error PermissionNotAlllowedForUserOp()",
+      "error PolicyDataTooLarge()",
+      "error PolicyFailed(uint256 i)",
+      "error PolicySignatureOrderError()",
+      "error RootValidatorCannotBeRemoved()",
+      "error SignerPrefixNotPresent()",
+      "event ModuleInstalled(uint256 moduleTypeId, address module)",
+      "event ModuleUninstallResult(address module, bool result)",
+      "event ModuleUninstalled(uint256 moduleTypeId, address module)",
+      "event NonceInvalidated(uint32 nonce)",
+      "event PermissionInstalled(bytes4 permission, uint32 nonce)",
+      "event PermissionUninstalled(bytes4 permission)",
+      "event Received(address sender, uint256 amount)",
+      "event RootValidatorUpdated(bytes21 rootValidator)",
+      "event SelectorSet(bytes4 selector, bytes21 vId, bool allowed)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "event Upgraded(address indexed implementation)",
+      "event ValidatorInstalled(address validator, uint32 nonce)",
+      "event ValidatorUninstalled(address validator)",
+      "function accountId() pure returns (string accountImplementationId)",
+      "function changeRootValidator(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData) payable",
+      "function currentNonce() view returns (uint32)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function entrypoint() view returns (address)",
+      "function execute(bytes32 execMode, bytes executionCalldata) payable",
+      "function executeFromExecutor(bytes32 execMode, bytes executionCalldata) payable returns (bytes[] returnData)",
+      "function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash) payable",
+      "function executorConfig(address executor) view returns (tuple(address hook))",
+      "function initialize(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData, bytes[] initConfig)",
+      "function installModule(uint256 moduleType, address module, bytes initData) payable",
+      "function installValidations(bytes21[] vIds, tuple(uint32 nonce, address hook)[] configs, bytes[] validationData, bytes[] hookData) payable",
+      "function invalidateNonce(uint32 nonce) payable",
+      "function isAllowedSelector(bytes21 vId, bytes4 selector) view returns (bool)",
+      "function isModuleInstalled(uint256 moduleType, address module, bytes additionalContext) view returns (bool)",
+      "function isValidSignature(bytes32 hash, bytes signature) view returns (bytes4)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) pure returns (bytes4)",
+      "function permissionConfig(bytes4 pId) view returns (tuple(bytes2 permissionFlag, address signer, bytes22[] policyData))",
+      "function rootValidator() view returns (bytes21)",
+      "function selectorConfig(bytes4 selector) view returns (tuple(address hook, address target, bytes1 callType))",
+      "function supportsExecutionMode(bytes32 mode) pure returns (bool)",
+      "function supportsModule(uint256 moduleTypeId) pure returns (bool)",
+      "function uninstallModule(uint256 moduleType, address module, bytes deInitData) payable",
+      "function uninstallValidation(bytes21 vId, bytes deinitData, bytes hookDeinitData) payable",
+      "function upgradeTo(address _newImplementation) payable",
+      "function validNonceFrom() view returns (uint32)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash, uint256 missingAccountFunds) payable returns (uint256 validationData)",
+      "function validationConfig(bytes21 vId) view returns (tuple(uint32 nonce, address hook))"
     ],
     "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB": [
       "constructor(address _usdc, address _usdce, address _vault)",
@@ -19858,7 +20038,7 @@
     "polymarket/ProxyWallet": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "polymarket/ProxyWalletFactory": "0xec953070100fa946fdd1595a83c5082d7e378f60baa4d24055e32aebfbf9aaec",
     "polymarket/SafeProxyFactory": "0x7a754736c407d853299dac9286d604ade9c58e51a3d3b473ec3d52134322254a",
-    "polymarket/Timelock": "0xd8d97a0af1ca24e169845f5c380a8ec4289acc92bdcc7a1f1de6c3fcb691cf41",
+    "polymarket/Timelock": "0xc6e144806979747aefa9a8d6e0ca3c0ba1bc32460838218f67c387a3b893c9fe",
     "polymarket/UmaAddressWhitelist": "0x69e6632f3173e459b6788df25788c8e5a53fc171a191bcdc60dbf6573a17ef38",
     "polymarket/UmaCtfAdapter": "0xac924499b4f7945869a8b352fecbe36ebd681c0e92e98e66fdeb888864cb5fe8",
     "polymarket/UmaCtfAdapterLegacy": "0x04448403a97e5e8221d7377e2022864cecdcdb13c30b6cc77ad344500bf90a73",
@@ -19871,7 +20051,7 @@
     "uma/OptimisticOracleV2": "0xdb25a0cd206ef5646439b0ddbabcb9a6834c1c3c0f395b01803b7e38944859dc"
   },
   "usedBlockNumbers": { "polygonpos": 91186243 },
-  "permissionsConfigHash": "0x6b915222e9d344bf1cbd536765876dc51b125b8efe81f2cedd12cb28aa07a88f",
+  "permissionsConfigHash": "0xeac2d00e99a7199587929172c9f1449393d2a0431c3dfd745d1e85465f4014a2",
   "permissions": {
     "matic:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -19923,6 +20103,18 @@
         },
         {
           "permission": "interact",
+          "from": "matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854",
+          "description": "can grant and revoke the admin role that can pause unwrapping of supported assets through this contract with no delay.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1",
           "description": "set the requester and proposer whitelists, the default liveness, the minimum dispute window and the allowed bond ranges, and add or remove request managers.",
           "role": ".configAdmins"
@@ -19968,6 +20160,66 @@
         },
         {
           "permission": "interact",
+          "from": "matic:0x93070a847efEf7F70739046A929D47a521F5B8ee",
+          "description": "can grant and revoke the admin role that pauses wrapping through this contract.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "matic:0xADa100874d00e3331D00F2007a9c336a65009718",
+          "description": "can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "matic:0xAdA100Db00Ca00073811820692005400218FcE1f",
+          "description": "can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "matic:0xAdA200001000ef00D07553cEE7006808F895c6F1",
+          "description": "can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "matic:0xadA2005600Dec949baf300f4C6120000bDB6eAab",
+          "description": "can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "matic:0xE111180000d2663C0091e4f400237545B87B996B",
           "description": "manage admins and operators, pause and unpause all trading, and set the fee receiver, the maximum fee rate and the user-pause interval.",
           "role": ".admin"
@@ -19977,9 +20229,147 @@
           "from": "matic:0xe2222d279d744050d28e00520010520000310F59",
           "description": "manage admins and operators, pause and unpause all trading, and set the fee receiver, the maximum fee rate and the user-pause interval.",
           "role": ".admin"
+        },
+        {
+          "permission": "interact",
+          "from": "matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08",
+          "description": "can grant and revoke the admin and witness roles; admins can pause wrapping and unwrapping through this contract with no delay, witnesses co-sign every operation.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07",
+          "description": "can upgrade the factory implementation, manage all roles, and authorise or unauthorise implementations for legacy wallet upgrades.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "description": "can upgrade the implementation of the outcome-token ledger and manage all roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba",
+          "description": "can upgrade the module implementation and manage all roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x200000900045e3B6259600682756002200028933",
+          "description": "can upgrade the module implementation and manage all roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x30000034706C7d8e12009DAB006Be20000c031A8",
+          "description": "can upgrade the module implementation and manage all roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a",
+          "description": "can replace the default implementation used by every caller without a pinned implementation.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xa1200000d0002264C9a1698e001292D00E1b00af",
+          "description": "can upgrade the redemption helper implementation and manage all roles. An upgrade could transfer positions belonging to users who approved this contract or redirect their redemption proceeds.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "description": "can upgrade the token implementation, and grant or revoke the minter and wrapper roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1",
+          "description": "can execute arbitrary calls from the account, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.",
+          "role": ".getNativeOwner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa",
+          "description": "can upgrade the exchange implementation and manage all roles.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+              "delay": 43200
+            }
+          ]
         }
       ],
       "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+          "delay": 43200,
+          "role": ".admins"
+        },
         {
           "permission": "act",
           "from": "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296",
@@ -19988,8 +20378,34 @@
         }
       ]
     },
-    "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C": {
+    "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93",
+          "description": "prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.",
+          "role": ".admins",
+          "via": [
+            { "address": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "description": "can execute arbitrary calls from the account, install or uninstall modules, change the root validator, and upgrade the Kernel implementation.",
+          "role": ".rootValidatorOwner"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "role": ".rootValidatorOwner"
+        }
+      ]
+    },
+    "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C": {
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854",
@@ -20161,7 +20577,7 @@
       ]
     },
     "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93",

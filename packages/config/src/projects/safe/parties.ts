@@ -12,7 +12,7 @@ export const safeParties = defineParties({
   app: {
     take: {
       sentiment: 'bad',
-      text: 'A changed page can ask owners to sign away control of the Safe. Raw calldata alone hides that effect.',
+      text: 'A changed Safe{Wallet} page can ask owners to sign away control. A separate wallet showing only raw calldata leaves that effect hidden.',
     },
   },
   servers: {
@@ -22,7 +22,13 @@ export const safeParties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'The gateway supplies both the proposal and its decoded summary. A substitution needs fresh signatures from enough owners to control the Safe.',
+      text: 'The gateway supplies both the proposal and its decoded summary. A substituted call can transfer control if enough owners sign it.',
+      sources: [
+        {
+          title: 'Safe{Wallet} rebuilds the proposal from gateway data',
+          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff41/apps/web/src/services/tx/extractTxInfo.ts',
+        },
+      ],
     },
   },
   keyholders: {

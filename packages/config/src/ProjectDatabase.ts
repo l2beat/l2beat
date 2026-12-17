@@ -81,6 +81,7 @@ const schema = {
   discoveryUpdates: 'TEXT',
   ossificationHistory: 'TEXT',
   auditCoverage: 'TEXT',
+  postQuantum: 'TEXT',
   versions: 'TEXT',
 
   archivedAt: 'INTEGER',

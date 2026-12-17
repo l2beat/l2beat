@@ -2,11 +2,13 @@ import type { PrivacyAttribute, ProjectRedWarning } from '@l2beat/config'
 import type { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import type { ProjectIconListItem } from '~/components/ProjectIconList'
 import { PARTIES } from '~/components/parties/partiesUi'
-import { getPartyRosetteValues } from '~/components/parties/partyDetails'
+import {
+  getPartyRosetteValues,
+  type PartyRosetteValue,
+} from '~/components/parties/partyDetails'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
-import type { RosetteValue } from '~/components/rosette/types'
 import { ADVICE } from '~/pages/privacy/adviceUi'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
@@ -64,7 +66,7 @@ export interface ProjectPrivacyEntry {
   trackedOn: ProjectIconListItem[]
   scalingProjects: ProjectIconListItem[]
   promise: string
-  sovereignty: RosetteValue[]
+  sovereignty: PartyRosetteValue[]
   referenceApp?: PrivacyReferenceApp
   summary: {
     totalValueLockedUsd: number | undefined

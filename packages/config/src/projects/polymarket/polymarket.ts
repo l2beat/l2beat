@@ -1,9 +1,4 @@
-import {
-  ChainSpecificAddress,
-  formatSeconds,
-  ProjectId,
-  UnixTime,
-} from '@l2beat/shared-pure'
+import { formatSeconds, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -127,12 +122,7 @@ export const polymarket: BaseProject = {
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
-    // Smart account with admin on the multi-outcome operator (zero-delay
-    // outcome override) and roles on the outcome modules; its code is not
-    // verified on the explorer.
-    unverifiedContracts: [
-      ChainSpecificAddress('matic:0xAC9930b2AE455a671b62dE86876A7e8587825294'),
-    ],
+    unverifiedContracts: [],
   },
   display: {
     description:

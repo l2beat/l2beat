@@ -5,7 +5,7 @@ import type { PrivacyAdviceStep, TrustedSetup } from '../../types'
 const SRC =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/'
 const OA_CHAT =
-  'https://github.com/OpenAnonymity/oa-chat/blob/601fa9a57717b412633f15a11510586fece9a567/'
+  'https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/'
 
 export function zkapiParties(setup: TrustedSetup) {
   return defineParties({

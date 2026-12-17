@@ -4,7 +4,7 @@ import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const CAKE =
-  'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/'
+  'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/'
 const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
 
@@ -18,8 +18,7 @@ export const moneroCakeWalletParties = defineParties({
           title:
             'The deposit is a plain transfer from the wallet to the address the service returned',
           url:
-            CAKE +
-            'lib/view_model/exchange/exchange_trade_view_model.dart#L205-L211',
+            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
         },
         {
           title: 'An EVM wallet has a single address',
@@ -53,7 +52,7 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         {
           title: 'Built-in Tor is off unless the user enables it',
-          url: CAKE + 'lib/store/settings_store.dart#L1627',
+          url: CAKE + 'lib/store/settings_store.dart#L1654',
         },
         {
           title:
@@ -129,7 +128,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install the APK of the [6.5.4 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.5.4) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
+    text: `Install the APK of the [6.6.1 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.6.1) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },

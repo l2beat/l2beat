@@ -1,3 +1,60 @@
+Generated with discovered.json: 0xc3063683611e1d96b397ed90fce343ca0c449a34
+
+# Diff at Wed, 16 Dec 2026 15:27:42 GMT:
+
+- id: f4955bf4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@1df8d08a9bb92c13e2fde6b77f3e6a3ce40cc883 block: 1794829337
+- current timestamp: 1797339476
+
+## Description
+
+Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the original one was removed on-chain, so the permission to post state roots moves from `initialProposer` to `additionalProposers`.
+
+## Watched changes
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      values.additionalProposers.0:
++        "eth:0xbc6ff929C644E4293F87df0Da8387670cDDc0834"
++++ description: Verification key of the SP1 aggregation program: defines which validity proofs are accepted to finalize proposed state roots.
++++ severity: HIGH
+      values.aggregationVkey:
+-        "0x007ed65c7e2e8c98e61b66811a86adc05a182e444cee082fda55242fe9b4a56e"
++        "0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8"
++++ description: Commitment to the verification key of the SP1 range program that proves the block-range state transitions aggregated into a proposal.
++++ severity: HIGH
+      values.rangeVkeyCommitment:
+-        "0x57b7251f39bcced01bb272042859b1511b1cb42d49ac5ebe45117b32570ad872"
++        "0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
++++ severity: LOW
+      values.batcherHash:
+-        "eth:0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"
++        "eth:0x9864b02eB83f2618DA01A1c3dAF27e9e7D42CE08"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x6667961f5e9C98A76a48767522150889703Ed77D) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","description":"Allowed to post new state roots of the current layer to the host chain.","role":".initialProposer"}]
+    }
+```
+
 Generated with discovered.json: 0x100d80e55d2b289347f1427132a29a29dd80ad37
 
 # Diff at Mon, 14 Dec 2026 17:53:05 GMT:

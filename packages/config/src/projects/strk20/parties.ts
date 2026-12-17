@@ -8,7 +8,7 @@ const SNP =
 const SDK =
   'https://github.com/starkware-libs/starknet-privacy/blob/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/sdk/src/'
 const BRAMBLE =
-  'https://github.com/starknet-innovation/bramble/blob/898879ff5007d5b9e7c387205341f597de635f09/'
+  'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const WALLET_API =
   'https://github.com/starknet-io/types-js/blob/0b483f51f4bc33c7253b209a25136d9d6ec1bc41/src/wallet-api/methods.ts'
 const POOL =
@@ -35,12 +35,21 @@ export const strk20Parties = defineParties({
   },
   app: {
     see: {
-      sentiment: 'bad',
-      text: 'Starknet Holdings can read viewing keys through Bramble updates that Chrome installs automatically.',
+      sentiment: 'good',
+      text: 'The verified, unpacked Bramble release keeps automatic updates off. A store update could read your viewing keys.',
+      sources: [
+        { title: 'Bramble build instructions', url: BRAMBLE + 'BUILDING.md' },
+      ],
     },
     take: {
-      sentiment: 'bad',
-      text: 'New code gets the account key at the next unlock.',
+      sentiment: 'good',
+      text: 'The code handling your account key changes only when you install a new release.',
+      sources: [
+        {
+          title: 'Bramble release archive',
+          url: 'https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13',
+        },
+      ],
     },
   },
   servers: {
@@ -138,7 +147,7 @@ export const strk20Parties = defineParties({
 export const strk20Advice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: A.ipHidingRoute('Bramble'),
+    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the listed hash. Extract it and load it unpacked before creating your account. ${A.ipHidingRoute('Bramble')}`,
 
     outside: true,
   },

@@ -276,6 +276,17 @@ export const lido: BaseProject = {
       },
     },
   },
+  milestones: [
+    {
+      title: 'Mainnet Launch',
+      url: 'https://etherscan.io/tx/0xe4f4a779647229e935928abffe882bc7a943fd36a102bfe2b0b01f66afb863cd',
+      linkLabel: 'First stETH mint',
+      date: '2020-12-18T00:00:00Z',
+      description:
+        'Lido opens ETH staking on Ethereum and mints the first stETH.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [],
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

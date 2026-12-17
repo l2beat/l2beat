@@ -14,10 +14,12 @@ import { BlobFeeRepository } from './repositories/BlobFeeRepository'
 import { BlobsRepository } from './repositories/BlobsRepository'
 import { CropAttestationRepository } from './repositories/CropAttestationRepository'
 import { CurrentPriceRepository } from './repositories/CurrentPriceRepository'
+import { CurveVerifyingTxsDailyRepository } from './repositories/CurveVerifyingTxsDailyRepository'
 import { DaBeatStatsRepository } from './repositories/DaBeatStatsRepository'
 import { DataAvailabilityRepository } from './repositories/DataAvailabilityRepository'
 import { DefiTvlRepository } from './repositories/DefiTvlRepository'
 import { DiscoveryCacheRepository } from './repositories/DiscoveryCacheRepository'
+import { EthereumStakingCompaniesDailyRepository } from './repositories/EthereumStakingCompaniesDailyRepository'
 import { EthereumStakingDailyRepository } from './repositories/EthereumStakingDailyRepository'
 import { EthereumSupplyDailyRepository } from './repositories/EthereumSupplyDailyRepository'
 import { FlatSourcesRepository } from './repositories/FlatSourcesRepository'
@@ -132,6 +134,9 @@ export function createDatabase(
     defiTvl: new DefiTvlRepository(db),
     liquidStakingSnapshot: new LiquidStakingSnapshotRepository(db),
     ethereumStakingDaily: new EthereumStakingDailyRepository(db),
+    ethereumStakingCompaniesDaily: new EthereumStakingCompaniesDailyRepository(
+      db,
+    ),
     ethereumSupplyDaily: new EthereumSupplyDailyRepository(db),
     // #endregion
 
@@ -142,6 +147,10 @@ export function createDatabase(
     gasFeesWalletTip: new GasFeesWalletTipRepository(db),
     gasFeesMempool: new GasFeesMempoolRepository(db),
     gasFeesTipPayersDaily: new GasFeesTipPayersDailyRepository(db),
+    // #endregion
+
+    // #region Post-quantum
+    curveVerifyingTxsDaily: new CurveVerifyingTxsDailyRepository(db),
     // #endregion
 
     // #region UIF

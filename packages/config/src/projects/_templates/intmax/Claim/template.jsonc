@@ -9,8 +9,10 @@
     },
     "owner": {
       "permissions": [
+        { "type": "upgrade" },
         {
           "type": "interact",
+          "mutates": ["claimVerifier"],
           "description": "can update the verifier address."
         }
       ]

@@ -8,11 +8,15 @@ import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySu
 import { ps } from '~/server/projects'
 import { getPrivacySummaryGroups } from './privacySummaryGroups'
 
-// Grouping reads only the promise.
-function entry(id: string, protects: PrivacyField): PrivacySummaryEntry {
+function entry(
+  id: string,
+  protects: PrivacyField,
+  category: PrivacySummaryEntry['category']['id'] = 'pool',
+): PrivacySummaryEntry {
   const fields: Partial<PrivacySummaryEntry> = {
     id,
     promise: { protects, text: '' },
+    category: { id: category, label: '', description: '' },
   }
   return fields as PrivacySummaryEntry
 }
@@ -33,6 +37,19 @@ describe(getPrivacySummaryGroups.name, () => {
     ).toEqual([
       { label: 'Link privacy', ids: ['b', 'c'] },
       { label: 'Amount privacy', ids: ['a'] },
+    ])
+  })
+
+  it('keeps API requests and ballots out of the payment ranking', () => {
+    const groups = getPrivacySummaryGroups([
+      entry('api', 'linkage', 'anonymousAccess'),
+      entry('vote', 'linkage', 'secretBallot'),
+      entry('pay', 'linkage'),
+    ])
+    expect(groups.map((group) => group.field)).toEqual([
+      'linkage',
+      'anonymousAccess',
+      'secretBallot',
     ])
   })
 
@@ -66,7 +83,11 @@ describe(getPrivacySummaryGroups.name, () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.promise.protects),
+        entry(
+          project.id,
+          project.privacyInfo.promise.protects,
+          project.privacyInfo.category.id,
+        ),
       ),
     )
 
@@ -81,7 +102,11 @@ describe(getPrivacySummaryGroups.name, () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.promise.protects),
+        entry(
+          project.id,
+          project.privacyInfo.promise.protects,
+          project.privacyInfo.category.id,
+        ),
       ),
     )
 

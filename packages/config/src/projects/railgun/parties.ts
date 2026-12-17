@@ -93,6 +93,10 @@ export function railgunParties(v: {
         text: 'Bypassing the PPoI list requires custom software. If broadcasters refuse, a block builder can sponsor gas on Ethereum. Without either, you need gas from a wallet unlinked to your deposit.',
         sources: [
           {
+            title: 'RailOxide filters spendable notes by PPoI status',
+            url: RAILOXIDE + 'crates/wallet-ops/src/utxos.rs#L90-L98',
+          },
+          {
             title: 'Builder endpoints for sponsored submissions',
             url:
               RAILOXIDE + 'crates/wallet-ops/src/settings/effective.rs#L12-L15',
@@ -100,8 +104,20 @@ export function railgunParties(v: {
         ],
       },
       take: {
-        sentiment: 'warning',
-        text: '1Click names the deposit address of a NEAR Intents swap and holds those funds until delivery. Other swap routes avoid it.',
+        sentiment: 'good',
+        text: 'RailOxide builds the payment locally and limits the broadcaster fee. The broadcaster cannot change the signed payment.',
+        sources: [
+          {
+            title: 'Broadcaster fee checks',
+            url:
+              RAILOXIDE +
+              'crates/wallet-ops/src/desktop/public_broadcaster/fee_amounts.rs#L76-L90',
+          },
+          {
+            contract: 'RailgunSmartWallet',
+            title: 'Proof and bound transaction data',
+          },
+        ],
       },
     },
     keyholders: {
@@ -173,6 +189,10 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
     text: A.wait,
 
     randomWait: true,
+  },
+  {
+    name: 'Pay',
+    text: 'Stay on Ethereum and pay in the shielded token. A NEAR Intents swap gives 1Click custody of the swap amount until delivery.',
   },
   {
     name: 'Unshield',

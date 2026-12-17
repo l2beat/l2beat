@@ -8,7 +8,7 @@ const OZ =
 const WRAPPER =
   'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/ConfidentialWrapper.sol'
 const SDK =
-  'https://github.com/zama-ai/sdk/blob/62722240e80cb22af80e88894b8da4eba0616ed0/packages/sdk/src/'
+  'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/'
 
 export function zamaCwParties(v: {
   kmsKeyThreshold: number
@@ -89,16 +89,42 @@ export function zamaCwParties(v: {
     },
     servers: {
       see: {
-        sentiment: 'warning',
-        text: 'Zama receives each swap amount in cleartext. Ordinary confidential transfers keep their amounts from the quote service.',
+        sentiment: 'good',
+        text: 'The app encrypts the transfer amount on your device. The relay receives the encrypted input and its proof.',
+        sources: [
+          {
+            title: 'Encryption in the browser',
+            url: SDK + 'worker/encrypt.worker.ts#L118-L134',
+          },
+          {
+            title: 'Transfer input sent to the relay',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js',
+            checked: '2026-12-16',
+          },
+        ],
       },
       stop: {
-        sentiment: 'warning',
-        text: "Zama's screening endpoint can block an address. A different client can skip screening and run its own relay.",
+        sentiment: 'UnderReview',
+        text: 'Zama can refuse screening or relay access. Zama distributes the self-hosted relay on request. Direct submission to the Gateway remains unverified.',
+        sources: [
+          {
+            title: 'Access to Zama’s relay and self-hosting',
+            url: 'https://docs.zama.org/protocol/sdk/guides/relayer-api-keys',
+            checked: '2026-12-02',
+          },
+        ],
       },
       take: {
-        sentiment: 'warning',
-        text: "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
+        sentiment: 'good',
+        text: 'The app computes an identifier for each encrypted input and rejects any mismatch in the relay’s reply. The relay cannot substitute another amount.',
+        sources: [
+          {
+            title:
+              'The bundled SDK checks each returned handle against the local ciphertext',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js',
+            checked: '2026-12-16',
+          },
+        ],
       },
     },
     keyholders: {
@@ -168,7 +194,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay and get paid inside the confidential token, since wraps and unwraps show their amounts. Transfer often, even zero amounts, so your balance stops matching your wraps. Skip swaps for amounts that must stay hidden.',
+    text: 'Pay and get paid inside the confidential token, since wraps and unwraps show their amounts. Transfer often, even zero amounts, so your balance stops matching your wraps. Skip swaps and vaults. Swap quotes disclose the amount to Zama and set the minimum payout. Vaults share balances with Merkl by default.',
   },
   {
     name: 'Unwrap',

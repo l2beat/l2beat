@@ -1,0 +1,8 @@
+{
+  "exclude": [
+    "eth:0xB24043ebDC72ddC1923ec749cFBDFbEfF3FC82f6",
+    "eth:0x795884e56c58D4fF1B26Eb1494F39FcfB38917a1",
+    "eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd"
+  ],
+  "include": []
+}

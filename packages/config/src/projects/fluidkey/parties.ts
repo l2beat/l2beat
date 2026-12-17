@@ -127,8 +127,16 @@ export const fluidkeyParties = defineParties({
       text: 'No contract role stands between a Safe and its owner.',
     },
     take: {
-      sentiment: 'warning',
-      text: 'A resolver signer can redirect a payment by name. Auto-earn relayers can move tokens only into vaults your Safe enabled.',
+      sentiment: 'good',
+      text: 'A fresh Safe receives the payment directly. Without auto-earn, no relayer has permission to invest it.',
+      sources: [
+        { contract: 'OffchainResolver' },
+        {
+          title: 'Safe address and owner',
+          url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+        },
+        { title: 'Enabling auto-earn', url: EARN + '#L243-L260' },
+      ],
     },
   },
   codebreaker: {
@@ -172,7 +180,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Share a fresh Safe address for each payment instead of your name. Use a new one for each chain as well. Label payments by payer.',
+    text: 'Share a fresh Safe address for each payment on each chain. A resolver can redirect payments by name. Leave auto-earn off so its relayers cannot move funds into vaults. Label payments by payer.',
   },
   {
     name: 'Spend',

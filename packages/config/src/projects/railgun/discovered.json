@@ -1,6 +1,6 @@
 {
   "name": "railgun",
-  "timestamp": 1796886492,
+  "timestamp": 1797414763,
   "configHash": "0x0c3e2877cc5b1aa4ebc5f6e5230b6f5144d679fb900c5e4cb51a9c220462f2d1",
   "entries": [
     {
@@ -424,6 +424,7 @@
       "sinceBlock": 16445969,
       "values": {
         "$admin": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8",
+        "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
         "$implementation": "eth:0xaC76eB94703b16e704f76ECFFDADF36b6A53ECDB",
         "$pastUpgrades": [
@@ -522,6 +523,7 @@
       "sinceBlock": 15505785,
       "values": {
         "$admin": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+        "$adminProvenance": "slot",
         "$bytecodeAddresses": [
           "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
         ],
@@ -1023,6 +1025,7 @@
       "sinceBlock": 15138802,
       "values": {
         "$admin": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8",
+        "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
         "$implementation": "eth:0xA092c7577354EA82a6c7e55B423c3DD80f0dF255",
         "$pastUpgrades": [
@@ -1058,7 +1061,7 @@
         "defaultAdminRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"
         ],
-        "RAILBalance": "1,784,277.24793928208996886",
+        "RAILBalance": "1,784,782.235189851832751966",
         "TRANSFER_ROLE": "0x8502233096d909befbda0999bb8ea2f3a6be3c138b9fbf003752a4c8bce86f6c",
         "transferRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
@@ -1133,7 +1136,7 @@
         "$immutable": true,
         "DEPLOY_TIME": 1625670240,
         "intervalAtTime": [],
-        "RAILStaked": "42,231,060.972733840376754762",
+        "RAILStaked": "42,454,906.645136112213635612",
         "SNAPSHOT_INTERVAL": 86400,
         "SNAPSHOT_INTERVAL_fmt": "1d",
         "STAKE_LOCKTIME": 2592000,
@@ -1246,6 +1249,7 @@
       "sinceBlock": 14693013,
       "values": {
         "$admin": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8",
+        "$adminProvenance": "slot",
         "$bytecodeAddresses": [
           "eth:0x02930B4b633baB729b6B0b93a2BB0b63632BA1d1",
           "eth:0xCC29DBF69896278a0C6B886Ef8Cc30A56fA6164a",
@@ -1869,7 +1873,7 @@
     "railgun/VKeySetter": "0x91335987d90d44c42826772e13ce649fe7f74f91f53eb69227ef49ff63fe5d89",
     "railgun/Voting": "0xd951bd25dff168ea3b0715944af749b4109a1b0268357a269c84246ccd3b7c29"
   },
-  "usedBlockNumbers": { "ethereum": 26598201 },
+  "usedBlockNumbers": { "ethereum": 26642109 },
   "permissionsConfigHash": "0xebf00396320748500e3d18a5b850424e18d6efe0924d736e9512cc8b9f03ef18",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {

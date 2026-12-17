@@ -30,7 +30,7 @@ export const BN254_FLOWS_LIVE_NOTE =
 
 /** Only for the page: its markdown has no charts. */
 export const BN254_FLOWS_CHARTS_NOTE =
-  'The 24H and 7D charts are live while the figures are. Their newest hours of deposits and withdrawals leave out protocols marked “Hourly data” until those hours are indexed. Longer ranges show indexed data only. A chart that is not live says whether its data is hourly, 6-hour or daily.'
+  'Charts ending today include live data when available. Shaded periods exclude flows from protocols marked “Hourly data” after the last hour indexed for all protocols. The dashed lines show deposits and withdrawals so far in the current hour, six-hour period or day.'
 
 /** Only for the page: its markdown has no single flows. */
 export const BN254_RECENT_FLOWS_NOTE =

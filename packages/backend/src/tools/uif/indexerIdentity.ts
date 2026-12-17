@@ -11,10 +11,12 @@ export const INDEXER_NAMES = {
   LIQUID_STAKING: 'liquid_staking_indexer',
   ETHEREUM_STAKING: 'ethereum_staking_indexer',
   ETHEREUM_SUPPLY: 'ethereum_supply_indexer',
+  ETHEREUM_STAKING_COMPANIES: 'ethereum_staking_companies_indexer',
   GAS_FEES_DAILY: 'gas_fees_daily_indexer',
   GAS_FEES_TIPS: 'gas_fees_tip_indexer',
   GAS_FEES_MEMPOOL: 'gas_fees_mempool_indexer',
   GAS_FEES_TIP_PAYERS: 'gas_fees_tip_payers_indexer',
+  CURVE_VERIFYING_TXS: 'curve_verifying_txs_indexer',
   INTEROP_RELAY: 'relay_indexer',
   INTEROP_RECENT_PRICES: 'interop_recent_prices_indexer',
   // TVS

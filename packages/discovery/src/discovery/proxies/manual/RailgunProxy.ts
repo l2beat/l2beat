@@ -33,9 +33,17 @@ export async function getRailgunProxy(
     address,
     'event ProxyUpgrade(address previousImplementation, address implementation)',
   )
-  let admin = await getAdmin(provider, address)
+  const slotAdmin = await getAdmin(provider, address)
+  let admin = slotAdmin
+  let adminProvenance: 'slot' | 'ownerFallback' | 'zero' = 'slot'
   if (admin === ChainSpecificAddress.ZERO(provider.chain)) {
-    admin = await getOwner(provider, address)
+    const ownerAdmin = await getOwner(provider, address)
+    if (ownerAdmin !== ChainSpecificAddress.ZERO(provider.chain)) {
+      admin = ownerAdmin
+      adminProvenance = 'ownerFallback'
+    } else {
+      adminProvenance = 'zero'
+    }
   }
   const paused = await getPaused(provider, address)
 
@@ -43,6 +51,7 @@ export async function getRailgunProxy(
     type: 'Railgun proxy',
     values: {
       $admin: admin.toString(),
+      $adminProvenance: adminProvenance,
       $implementation: implementation.toString(),
       $paused: paused,
       $pastUpgrades: pastUpgrades as ContractValue,

@@ -1,20 +1,24 @@
+import type { PartyVerb } from '@l2beat/config'
 import {
   Tooltip,
   TooltipContent,
+  TooltipHtmlCopyOnly,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
-import { PizzaRosetteTooltip } from '~/components/rosette/pizza/PizzaRosetteTooltip'
-import type { RosetteValue } from '~/components/rosette/types'
+import { RiskAnalysisUnderReview } from '~/components/rosette/RiskAnalysisUnderReview'
+import { RiskValue } from '~/components/rosette/RiskValue'
 import { TableLink } from '~/components/table/TableLink'
 import { cn } from '~/utils/cn'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { PARTIES } from './partiesUi'
+import { PARTY_RISK, PARTY_VERBS, type PartyRosetteValue } from './partyDetails'
 
 interface Props {
   isUnderReview: boolean
   iconClassName?: string
   linkClassName?: string
-  values: RosetteValue[]
+  values: PartyRosetteValue[]
   /** The project page. */
   href: string
 }
@@ -45,13 +49,66 @@ export function PartiesCell({
         </TableLink>
       </TooltipTrigger>
       <TooltipContent fitContent collisionPadding={16}>
-        <PizzaRosetteTooltip
-          includeDescriptionsInHtml
-          isUnderReview={isUnderReview}
-          title={PARTIES.title}
-          values={values}
-        />
+        {isUnderReview ? (
+          <RiskAnalysisUnderReview title={PARTIES.title} />
+        ) : (
+          <PowerTable values={values} />
+        )}
       </TooltipContent>
     </Tooltip>
+  )
+}
+
+const verbs = Object.keys(PARTY_VERBS) as PartyVerb[]
+
+function PowerTable({ values }: { values: PartyRosetteValue[] }) {
+  return (
+    <table className="text-left">
+      <thead>
+        <tr>
+          <th className="pr-4 text-heading-16">{PARTIES.title}</th>
+          {verbs.map((verb) => (
+            <th key={verb} className="px-2 text-center text-label-value-14">
+              {PARTY_VERBS[verb]}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {values.map((value) => (
+          <tr key={value.name}>
+            <th scope="row" className="pt-2.5 pr-4">
+              <RiskValue {...value} />
+              {value.sentiment !== 'UnderReview' && (
+                <TooltipHtmlCopyOnly>
+                  <p>{value.description}</p>
+                </TooltipHtmlCopyOnly>
+              )}
+            </th>
+            {verbs.map((verb) => {
+              const risk = value.powers[verb] ?? 'neutral'
+              return (
+                <td key={verb} className="pt-2.5 text-center">
+                  <span className="sr-only">{PARTY_RISK[risk]}</span>
+                  {risk === 'UnderReview' || risk === 'neutral' ? (
+                    <span aria-hidden="true" className="text-secondary">
+                      {risk === 'UnderReview' ? '?' : '–'}
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'mx-auto block size-3 rounded-xs',
+                        sentimentToOpaqueBgColor(risk),
+                      )}
+                    />
+                  )}
+                </td>
+              )
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   )
 }
