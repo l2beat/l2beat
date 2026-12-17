@@ -2,6 +2,7 @@ import { Logger } from '@l2beat/backend-tools'
 import type {
   Database,
   EthereumStakingCompaniesDailyRecord,
+  EthereumStakingCompaniesHistoryRecord,
   EthereumStakingDailyRecord,
 } from '@l2beat/database'
 import { slotProgressAt, slotStart, UnixTime } from '@l2beat/shared-pure'
@@ -67,19 +68,125 @@ describe(StakingCompaniesIndexer.name, () => {
         },
       ],
     })
-    expect(stakalytics.readLines).toHaveBeenCalledTimes(2)
+    expect(stakalytics.readLines).toHaveBeenCalledTimes(3)
+  })
+
+  it('swaps the history for that of the release, once its snapshot is stored', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      storedHistory: frame(8),
+    })
+
+    await indexer.update(day(1), day(10))
+
+    expect(companiesHistory.replaceAll).toHaveBeenOnlyCalledWith([
+      {
+        timestamp: epochTimeOf(2),
+        epoch: epochOf(2),
+        totalEth: 1000,
+        companies: { bitmine: 300, coinbase: 100 },
+      },
+      {
+        timestamp: epochTimeOf(9),
+        epoch: epochOf(9),
+        totalEth: 1000,
+        companies: { bitmine: 400, coinbase: 400 },
+      },
+    ])
   })
 
   it('does nothing when the release is the one stored', async () => {
-    const { indexer, companiesDaily, stakalytics } = createIndexer({
-      release: release(9),
-      stored: stored(9),
-    })
+    const { indexer, companiesDaily, companiesHistory, stakalytics } =
+      createIndexer({
+        release: release(9),
+        stored: stored(9),
+        storedHistory: frame(9),
+      })
 
     expect(await indexer.update(day(1), day(10))).toEqual(day(10))
 
     expect(stakalytics.readLines).not.toHaveBeenCalled()
+    expect(stakalytics.readFile).not.toHaveBeenCalled()
     expect(companiesDaily.upsert).not.toHaveBeenCalled()
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('stores the history of a release whose snapshot is already stored', async () => {
+    const { indexer, companiesDaily, companiesHistory } = createIndexer({
+      release: release(9),
+      stored: stored(9),
+      storedHistory: frame(8),
+    })
+
+    await indexer.update(day(1), day(10))
+
+    expect(companiesDaily.upsert).not.toHaveBeenCalled()
+    expect(companiesHistory.replaceAll).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the last history when the release is older than the stored snapshot', async () => {
+    const { indexer, companiesDaily, companiesHistory } = createIndexer({
+      release: release(9),
+      stored: stored(10),
+    })
+
+    await indexer.update(day(1), day(11))
+
+    expect(companiesDaily.upsert).not.toHaveBeenCalled()
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('keeps the last history when its latest frame is not the snapshot', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      // Coinbase with 1 ETH less than the history's latest frame.
+      stored: {
+        ...stored(9),
+        companies: stored(9).companies.map((company) =>
+          company.id === 'coinbase' ? { ...company, eth: 199 } : company,
+        ),
+      },
+    })
+
+    expect(await indexer.update(day(1), day(10))).toEqual(day(10))
+
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('keeps the last history when a frame is over 2% from the beacon chain', async () => {
+    const { indexer, companiesDaily, companiesHistory } = createIndexer({
+      release: release(9),
+      staking: [staking(2, 1021n), staking(9, 1000n)],
+    })
+
+    expect(await indexer.update(day(1), day(10))).toEqual(day(10))
+
+    expect(companiesDaily.upsert).toHaveBeenCalledTimes(1)
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('accepts frames within 2% of the beacon chain, and those of days without a read', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      staking: [staking(2, 1019n), staking(9, 1000n)],
+    })
+
+    await indexer.update(day(1), day(10))
+
+    expect(companiesHistory.replaceAll).toHaveBeenCalledTimes(1)
+  })
+
+  it('throws, to retry, when the history fails to download or its hash check', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      stored: stored(9),
+      fileError: new Error('Stakalytics file does not match its manifest hash'),
+    })
+
+    await expect(indexer.update(day(1), day(10))).toBeRejectedWith(
+      'Stakalytics file does not match its manifest hash',
+    )
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
   })
 
   it('waits until the staking day of the release is stored', async () => {
@@ -91,6 +198,7 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(await indexer.update(day(1), day(5))).toEqual(day(5))
 
     expect(stakalytics.readLines).not.toHaveBeenCalled()
+    expect(stakalytics.readFile).not.toHaveBeenCalled()
     expect(companiesDaily.upsert).not.toHaveBeenCalled()
   })
 
@@ -102,8 +210,8 @@ describe(StakingCompaniesIndexer.name, () => {
     )
   })
 
-  it('keeps the last snapshot when its total is over 2% from the beacon chain', async () => {
-    const { indexer, companiesDaily } = createIndexer({
+  it('keeps the last snapshot and history when its total is over 2% from the beacon chain', async () => {
+    const { indexer, companiesDaily, companiesHistory } = createIndexer({
       release: release(9),
       staking: [staking(9, 1021n)],
     })
@@ -111,6 +219,7 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(await indexer.update(day(1), day(10))).toEqual(day(10))
 
     expect(companiesDaily.upsert).not.toHaveBeenCalled()
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
   })
 
   it('accepts a total within 2% of the beacon chain', async () => {
@@ -244,6 +353,8 @@ function manifest({
     files: [
       { name: 'validators.csv.gz', sha256: 'aa', rows },
       { name: 'entities.csv', sha256: 'bb', rows: 3 },
+      { name: 'boxes.csv', sha256: 'cc', rows: 5 },
+      { name: 'treemap.parquet', sha256: 'dd', rows: 8 },
     ],
   }
 }
@@ -264,7 +375,41 @@ const FILES: Record<string, string[]> = {
     'bitmine,BitMine,treasury_company',
     'coinbase,Coinbase,exchange',
   ],
+  'boxes.csv': [
+    'box_id,organisation,basis',
+    '1,bitmine,asserted',
+    '2,coinbase,asserted',
+    '3,coinbase,inferred',
+    '4,lido,derived',
+    '5,,',
+  ],
 }
+
+/**
+ * treemap.parquet with two frames of those boxes, written with pyarrow. At
+ * epochOf(2): 300, 100, -, 600, - ETH. At epochOf(9), as the validators
+ * above: 400, 200, 200, 100, 100 ETH.
+ */
+const TREEMAP = Buffer.from(
+  'UEFSMRUEFSAVMkwVBBUAEgAAKLUv/SAQgQAAZ98DAAAAAACO5QMAAAAAABUAFRIVJCwVEBUQ' +
+    'FQYVBhwAAAAotS/9IAlJAAACAAAAEAEBA/gVBBUgFTJMFQQVABIAACi1L/0gEIEAAMAjN0UJ' +
+    'DgYAwMMaFpYOBgAVABUSFSQsFRAVEBUGFQYcAAAAKLUv/SAJSQAAAgAAABABAQP4FQQVUBVA' +
+    'TBUKFQASAAAotS/9ICi9AACAAQACAAQAAwAFAAAAAAAAAARUAgADARUAFRYVKCwVEBUQFQYV' +
+    'BhwAAAAotS/9IAtZAAACAAAAEAEDA4iQiRUEFVAVTEwVChUAEgAAKLUv/SAo7QAAiCwBAGQA' +
+    'WAIAkMgAAAAAAAAABAA7U4A2AOIWDAEVABUWFSgsFRAVEBUGFQYcAAAAKLUv/SALWQAAAgAA' +
+    'ABABAwOIRiYVBBVQFUBMFQoVABIAACi1L/0gKL0AAIAJAAMAEgAMAAYAAAAAAAAABFQCAAMB' +
+    'FQAVFhUoLBUQFRAVBhUGHAAAACi1L/0gC1kAAAIAAAAQAQMDiEYmFQQZbDUAGAZzY2hlbWEV' +
+    'CgAVBCUCGAVlcG9jaAAVBCUCGAR0aW1lJRRMjBEcLAAAAAAAFQQlAhgHbm9kZV9pZAAVBCUC' +
+    'GANldGgAFQQlAhgKdmFsaWRhdG9ycwAWEBkcGVwmABwVBBk1AAYQGRgFZXBvY2gVDBYQFnQW' +
+    'mAEmViYIKSwVBBUAFQIAFQAVEBUCADwpBhkmABAAAAAmABwVBBk1AAYQGRgEdGltZRUMFhAW' +
+    'dBaYASbuASagASksFQQVABUCABUAFRAVAgA8KQYZJgAQAAAAJgAcFQQZNQAGEBkYB25vZGVf' +
+    'aWQVDBYQFqgBFqoBJpQDJrgCKSwVBBUAFQIAFQAVEBUCADwpBhkmABAAAAAmABwVBBk1AAYQ' +
+    'GRgDZXRoFQwWEBaoARa2ASbKBCbiAyksFQQVABUCABUAFRAVAgA8KQYZJgAQAAAAJgAcFQQZ' +
+    'NQAGEBkYCnZhbGlkYXRvcnMVDBYQFqgBFqoBJvQFJpgFKSwVBBUAFQIAFQAVEBUCADwpBhkm' +
+    'ABAAAAAW4AUWECYIFroGACggcGFycXVldC1jcHAtYXJyb3cgdmVyc2lvbiAyNi4wLjEZXBwA' +
+    'ABwAABwAABwAABwAAADNAQAAUEFSMQ==',
+  'base64',
+)
 
 function stored(n: number): EthereumStakingCompaniesDailyRecord {
   return {
@@ -273,7 +418,36 @@ function stored(n: number): EthereumStakingCompaniesDailyRecord {
     epochTimestamp: epochTimeOf(n),
     totalEth: 1000,
     attributedEth: 600,
-    companies: [],
+    companies: [
+      {
+        id: 'bitmine',
+        name: 'BitMine',
+        kind: 'treasury_company',
+        eth: 400,
+        validators: 2,
+        inferredEth: 0,
+        inferredValidators: 0,
+      },
+      {
+        id: 'coinbase',
+        name: 'Coinbase',
+        kind: 'exchange',
+        eth: 200,
+        validators: 1,
+        inferredEth: 200,
+        inferredValidators: 1,
+      },
+    ],
+  }
+}
+
+/** The latest frame of a history from the release of day `n`. */
+function frame(n: number): EthereumStakingCompaniesHistoryRecord {
+  return {
+    timestamp: epochTimeOf(n),
+    epoch: epochOf(n),
+    totalEth: 1000,
+    companies: { bitmine: 400, coinbase: 400 },
   }
 }
 
@@ -297,18 +471,28 @@ function staking(n: number, activeEth: bigint): EthereumStakingDailyRecord {
 function createIndexer({
   release,
   stored,
+  storedHistory,
   staking: stakingDays = [staking(release.day, 1000n)],
   readError,
+  fileError,
 }: {
   release: Release
   stored?: EthereumStakingCompaniesDailyRecord
+  storedHistory?: EthereumStakingCompaniesHistoryRecord
   staking?: EthereumStakingDailyRecord[]
   readError?: Error
+  fileError?: Error
 }) {
   const companiesDaily = mockObject<Database['ethereumStakingCompaniesDaily']>({
     findLatest: mockFn().resolvesTo(stored),
     upsert: mockFn().resolvesTo(undefined),
     deleteAll: mockFn().resolvesTo(0),
+  })
+  const companiesHistory = mockObject<
+    Database['ethereumStakingCompaniesHistory']
+  >({
+    findLatest: mockFn().resolvesTo(storedHistory),
+    replaceAll: mockFn().resolvesTo(undefined),
   })
   const stakingDaily = mockObject<Database['ethereumStakingDaily']>({
     getInRange: mockFn().executes(async (from: UnixTime, to: UnixTime) =>
@@ -316,7 +500,7 @@ function createIndexer({
     ),
   })
   const stakalytics = mockObject<
-    Pick<StakalyticsClient, 'getManifest' | 'readLines'>
+    Pick<StakalyticsClient, 'getManifest' | 'readLines' | 'readFile'>
   >({
     getManifest: mockFn().resolvesTo(manifest(release)),
     readLines: mockFn().executes(async function* (
@@ -326,6 +510,10 @@ function createIndexer({
       if (readError) throw readError
       for (const line of FILES[name] ?? []) yield line
     }),
+    readFile: mockFn().executes(async () => {
+      if (fileError) throw fileError
+      return TREEMAP
+    }),
   })
   const indexer = new StakingCompaniesIndexer(
     {
@@ -334,11 +522,12 @@ function createIndexer({
       firstDay: FIRST_DAY,
       db: mockDatabase({
         ethereumStakingCompaniesDaily: companiesDaily,
+        ethereumStakingCompaniesHistory: companiesHistory,
         ethereumStakingDaily: stakingDaily,
       }),
       stakalytics,
     },
     Logger.SILENT,
   )
-  return { indexer, companiesDaily, stakalytics }
+  return { indexer, companiesDaily, companiesHistory, stakalytics }
 }
