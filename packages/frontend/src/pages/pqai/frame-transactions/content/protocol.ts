@@ -215,7 +215,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Claims signed by retired keys',
     status: 'EIP-8151 scheduled, SECP256K1_VERIFIER still unaffected',
-    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, ACDE #251 on December 17 scheduled EIP-8151 for Hegotá and urged apps on `ecRecover`-only flows to review impact early. PR #12854 and PR #12964 set base `ecRecover` cost to `2,800` gas (`3,000` warm, `5,900` cold) while keeping EIP-7702 authorization recovery at `3,000` gas, and PR #12967 merged on December 17 to remove the obsolete `TXPARAM(0x08)` digest split and canonical paymaster signer rule from EIP-8151. To keep `TSTORE` frame-scoped, researchers chose a `VOUCH` opcode (EIP-8565, PR #12965) over a precompile (PR #12949), keeping `TSTORE` vouching for `hegota-devnet-1` and targeting `VOUCH` for `devnet-2`.',
+    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, ACDE #251 on December 17 scheduled EIP-8151 for Hegotá and urged apps on `ecRecover`-only flows to review impact early. PR #12854 and PR #12964 set base `ecRecover` cost to `2,800` gas (`3,000` warm, `5,900` cold) while keeping EIP-7702 authorization recovery at `3,000` gas, and PR #12967 merged on December 17 to remove the obsolete `TXPARAM(0x08)` digest split and canonical paymaster signer rule from EIP-8151. To keep `TSTORE` frame-scoped, researchers chose a `VOUCH` opcode (EIP-8565, open PR #12965) over a precompile (PR #12949), keeping `TSTORE` vouching for `hegota-devnet-1` and targeting `VOUCH` for `devnet-2`.',
     sources: [
       call('acde', 251, '00:42:39'),
       eip8141('accounts after set-delegate', 'accounts-after-set-delegate'),
@@ -226,6 +226,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
       pr(12949),
       pr(12965, 8565),
       pr(12967),
+      devnetSpec('hegota-devnet-1'),
     ],
   },
   {
@@ -341,7 +342,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Target for Hegotá spec freeze (if safe) and the SSZ vs RLP decision, following the week of December 21 final round on EIP-8563 (keccak-f, default in) and additional verifiers (default out).',
+      'Target for Hegotá spec freeze (if safe) and the SSZ vs RLP decision, following a final round the week of December 21 on EIP-8563 (keccak-f, default in) and additional verifiers (default out).',
     sources: [
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:17:46'),

@@ -180,7 +180,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Prevents the ecrecover precompile from returning any address that holds contract code (excluding EIP-7702 delegations). Once an account migrates permanently, offchain permits and orders signed by its retired secp256k1 key stop working across all ecrecover-based contracts. A vouching rule lets a migrated account authorize a single signature so funds in immutable multisigs are not stranded.',
     latest:
-      'Scheduled for inclusion in Hegotá at ACDE #251 on December 17, with developers urging wallets and apps on ecrecover-only flows to review impact early. On December 17, PR #12964 confirmed EIP-7702 authorization recovery keeps its 3,000-gas cost after PR #12854 lowered base ecrecover gas to 2,800 (3,000 warm, 5,900 cold), PR #12959 clarified migrated account code in the motivation, and PR #12967 merged to remove the obsolete TXPARAM(0x08) digest split and canonical paymaster signer rule from EIP-8151. To keep TSTORE frame-scoped, researchers chose a dedicated VOUCH opcode (EIP-8565, PR #12965) over a precompile (PR #12949), keeping TSTORE vouching for hegota-devnet-1 and targeting VOUCH for devnet-2.',
+      'Scheduled for inclusion in Hegotá at ACDE #251 on December 17, with developers urging wallets and apps on ecrecover-only flows to review impact early. On December 17, PR #12964 confirmed EIP-7702 authorization recovery keeps its 3,000-gas cost after PR #12854 lowered base ecrecover gas to 2,800 (3,000 warm, 5,900 cold), PR #12959 clarified migrated account code in the motivation, and PR #12967 merged to remove the obsolete TXPARAM(0x08) digest split and canonical paymaster signer rule from EIP-8151. To keep TSTORE frame-scoped, researchers chose a dedicated VOUCH opcode (EIP-8565, open PR #12965) over a precompile (PR #12949), keeping TSTORE vouching for hegota-devnet-1 and targeting VOUCH for devnet-2.',
     sources: [
       call('acde', 251, '00:42:39'),
       call('acde', 251, '01:47:20'),
@@ -195,6 +195,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12965, 8565),
       pr(12967),
       discordThread('pq-el', 'EIP-8151 vouching', '2026-12-17'),
+      {
+        label: 'hegota-devnet-1 spec',
+        href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-1',
+      },
       {
         label: 'pq-chain-analysis',
         href: 'https://github.com/ethereum/pq-chain-analysis',
@@ -389,7 +393,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Rescheduled from December 31 to Tuesday December 29 at 14:00 UTC. Targets Hegotá spec freeze (if safe) and the SSZ vs RLP framing decision, following the week of December 21 final round on EIP-8563 (keccak-f, default in) and additional signature verifiers (default out).',
+      'Rescheduled from December 31 to Tuesday December 29 at 14:00 UTC. Targets Hegotá spec freeze (if safe) and the SSZ vs RLP framing decision, following a final round the week of December 21 on EIP-8563 (keccak-f, default in) and additional signature verifiers (default out).',
     sources: [
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:17:46'),

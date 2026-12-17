@@ -105,15 +105,15 @@ export const LEVEL_7: Level = {
         ],
         [
           'Quantum attackers (at the pinned commit)',
-          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$ with total parallel query slots $P \\cdot q \\le 2^{108}$ (standard) or $2^{107}$ (automated) for a single user, and $P \\cdot q \\le 2^{91}$ or $2^{94}$ for up to $2^{40}$ users (where multi-user $q$ also counts signing requests).`,
+          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$ with total parallel query slots $P \\cdot q \\le 2^{108}$ (standard) or $2^{107}$ (automated) for a single user, and $P \\cdot q \\le 2^{91}$ or $2^{94}$ for up to $2^{40}$ users (where multi-user $q$ also counts signing requests), assuming at most 130,687 standard or 33,981,680 automated signing requests per forged key.`,
         ],
         [
           'Multi-user pin lag and mixed-profile composition',
           `At the pinned commit [\`e03316dff0\`](${PINNED_TREE}), the multi-user theorem loses $k$ bits for $2^k$ users and assumes all users share one profile. Tighter direct multi-user theorems landed later in [PR #74](${PR_74}). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how mixed standard and automated users compose with 1 bit of loss, but that composition lemma is not formalized yet.`,
         ],
         [
-          'More than 340K / 32.6M signatures',
-          'The security theorems stop at 340,000 (standard) and 32,610,000 (automated) signing requests per target key. Nothing onchain enforces those limits.',
+          'More than 340K / 32.6M signatures (at the pinned 144-bit commit)',
+          'At the pinned 144-bit commit, the security theorems stop at 340,000 (standard) and 32,610,000 (automated) signing requests per target key (130,687 and 33,981,680 in the upstream 160-bit scheme). Nothing onchain enforces those limits.',
         ],
         [
           'Implementation equivalence and side channels',
