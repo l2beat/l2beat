@@ -1,3 +1,39 @@
+Generated with discovered.json: 0x378dd7675109177a673919689a231ad04c5eb4b7
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 89cb0a85
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1797414474
+- current timestamp: 1797414474
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+    contract SlashingManager (eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4) [interfold/SlashingManager] {
+    +++ description: Policy and evidence router for ciphernode penalties, appeals and bans. Slashing is effective only for reasons with an enabled policy and through a manager authorized by the BondingRegistry.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CiphernodeRegistry (eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7) [interfold/CiphernodeRegistry] {
+    +++ description: Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
 Generated with discovered.json: 0x4d3a67343a33a2edc82d50a39b0da2058e41cbd2
 
 # Diff at Thu, 17 Dec 2026 10:54:49 GMT:

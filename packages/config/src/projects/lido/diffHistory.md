@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xd65abee09479b123f885f09329f4458d292ee0e7
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 1f9a3aa9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1797289629
+- current timestamp: 1797289629
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289629 (main branch discovery), not current.
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      values.$precompilesIncomplete:
++        true
+    }
+```
 Generated with discovered.json: 0x466463778daf927755e0d7299c597bc6ff770189
 
 # Diff at Tue, 15 Dec 2026 23:35:53 GMT:

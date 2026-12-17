@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xba85ba957fb4a050e380e3d15f498b7b1f1e5a9c
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 41e2ea72
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1794986308
+- current timestamp: 1794986308
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986308 (main branch discovery), not current.
+
+```diff
+    contract USD Coin Token (eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) [tokens/circle/USDC] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
 Generated with discovered.json: 0x8c1e397f6430fbe5849bc86cc6ec396189f48060
 
 # Diff at Thu, 17 Dec 2026 09:58:58 GMT:

@@ -1331,6 +1331,7 @@
             ["eth:0x1f9D91f85fdeC6A2dE1AE0612CbD0242D4CdacCF"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {

@@ -1262,6 +1262,8 @@
             ["eth:0xFf09c2C917180cDDb5d217073dd774fAA4A47677"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {

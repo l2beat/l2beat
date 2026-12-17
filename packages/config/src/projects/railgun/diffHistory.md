@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xb65846bbd17c35541257ba86ff5359591bae6556
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 69776f4c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1797414763
+- current timestamp: 1797414763
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414763 (main branch discovery), not current.
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$precompilesIncomplete:
++        true
+    }
+```
 Generated with discovered.json: 0x1e277027d3a4eb0a1c378fcddc869fcd5202d405
 
 # Diff at Tue, 15 Dec 2026 09:23:03 GMT:

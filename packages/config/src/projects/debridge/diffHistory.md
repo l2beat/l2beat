@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x151a8da214f8beeb2d6a99fb5ae52f84408e315b
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 52c3f336
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1793874763
+- current timestamp: 1793874763
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793874763 (main branch discovery), not current.
+
+```diff
+    contract DeBridgeIntentManager (eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708) [debridge/DeBridgeIntentManager] {
+    +++ description: Fills user-signed intents by creating DLN orders on their behalf: it pulls input tokens from users through the DeBridgeAllowanceHolder and forwards them into DlnSource in the same transaction, charging a variable fee that is not part of the user-signed intent.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
 Generated with discovered.json: 0xbef9ca6417452fc1e3d79c03cb1b3ce3caaf5135
 
 # Diff at Mon, 14 Dec 2026 17:52:48 GMT:
