@@ -1,6 +1,6 @@
 import {
   assert,
-  type ChainSpecificAddress,
+  ChainSpecificAddress,
   formatSeconds,
   ProjectId,
   UnixTime,
@@ -55,21 +55,22 @@ assert(
   'Governance votes no longer request the smallest allowed committee: update the committee texts.',
 )
 
-const UNVERIFIED_V1_V2_BALLOT_VERIFIERS = new Set([
-  'CrispBallotVerifierV1',
-  'CrispOnchainBallotVerifierV1',
-  'CrispBallotVerifierV2',
-  'CrispOnchainBallotVerifierV2',
+const UNVERIFIED_V1_V2_BALLOT_VERIFIERS = new Set<ChainSpecificAddress>([
+  ChainSpecificAddress('eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C'), // CrispBallotVerifierV1
+  ChainSpecificAddress('eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0'), // CrispOnchainBallotVerifierV1
+  ChainSpecificAddress('eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E'), // CrispBallotVerifierV2
+  ChainSpecificAddress('eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C'), // CrispOnchainBallotVerifierV2
 ])
-const unverifiedContractNames = discovery
-  .getContracts()
-  .filter((contract) => contract.unverified)
-  .map((contract) => contract.name)
+const unverifiedContractAddresses = new Set(
+  discovery
+    .getContracts()
+    .filter((contract) => contract.unverified)
+    .map((contract) => contract.address),
+)
 assert(
-  unverifiedContractNames.length === UNVERIFIED_V1_V2_BALLOT_VERIFIERS.size &&
-    unverifiedContractNames.every(
-      (name) =>
-        name !== undefined && UNVERIFIED_V1_V2_BALLOT_VERIFIERS.has(name),
+  unverifiedContractAddresses.size === UNVERIFIED_V1_V2_BALLOT_VERIFIERS.size &&
+    [...unverifiedContractAddresses].every((address) =>
+      UNVERIFIED_V1_V2_BALLOT_VERIFIERS.has(address),
     ),
   'Interfold unverified contract set changed: update the reproducibility text.',
 )
