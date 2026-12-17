@@ -29,6 +29,17 @@ describeDatabase(EthereumStakingCompaniesHistoryRepository.name, (db) => {
     expect(await repository.getAll()).toEqual(frames)
   })
 
+  it('keeps the stored frames when a replacement fails', async () => {
+    await repository.replaceAll([frame(1), frame(2)])
+    // The second batch repeats a timestamp, after the first is inserted.
+    const frames = Array.from({ length: 1_500 }, (_, i) => frame(i))
+    frames.push(frame(1_200))
+
+    await expect(repository.replaceAll(frames)).toBeRejected()
+
+    expect(await repository.getAll()).toEqual([frame(1), frame(2)])
+  })
+
   it('finds the latest frame', async () => {
     expect(await repository.findLatest()).toEqual(undefined)
 
