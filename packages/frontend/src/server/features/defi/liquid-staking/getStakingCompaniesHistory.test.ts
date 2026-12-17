@@ -3,42 +3,46 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { toStakingCompaniesHistory } from './getStakingCompaniesHistory'
 
-const WEEK = 7 * UnixTime.DAY
-const NOW = 100 * WEEK
+const { DAY, HOUR } = UnixTime
+const NOW = 100 * DAY
 
 describe(toStakingCompaniesHistory.name, () => {
   const frames = [frame(96, 10), frame(97, 20), frame(98, 30), frame(99, 40)]
 
-  it('gives the frames around the days, a column per company', () => {
-    const history = toStakingCompaniesHistory(
-      frames,
-      97 * WEEK + UnixTime.DAY,
-      98 * WEEK - UnixTime.DAY,
-      NOW,
-    )
+  it('gives the frames read on the days, a column per company', () => {
+    const history = toStakingCompaniesHistory(frames, 97 * DAY, 98 * DAY, NOW)
 
     expect(history).toEqual({
-      timestamps: [97 * WEEK, 98 * WEEK],
+      timestamps: [97 * DAY + 12 * HOUR, 98 * DAY + 12 * HOUR],
       totalEth: [1_097, 1_098],
       companies: { bitmine: [20, 30], coinbase: [97, 98] },
     })
   })
 
-  it('keeps a frame on the first or the last day as the edge', () => {
-    const history = toStakingCompaniesHistory(frames, 97 * WEEK, 98 * WEEK, NOW)
-
-    expect(history?.timestamps).toEqual([97 * WEEK, 98 * WEEK])
-  })
-
-  it('gives the frames it has when the days reach past them', () => {
+  it('starts at the last frame before a first day that has none', () => {
     const history = toStakingCompaniesHistory(
-      frames,
-      90 * WEEK,
-      NOW + UnixTime.DAY,
+      [frame(95, 5), frame(96, 10), frame(98, 30), frame(99, 40)],
+      97 * DAY,
+      98 * DAY,
       NOW,
     )
 
+    expect(history?.timestamps).toEqual([
+      96 * DAY + 12 * HOUR,
+      98 * DAY + 12 * HOUR,
+    ])
+  })
+
+  it('gives the frames it has when the days reach past them', () => {
+    const history = toStakingCompaniesHistory(frames, 90 * DAY, NOW + DAY, NOW)
+
     expect(history?.timestamps).toEqual(frames.map((f) => f.timestamp))
+  })
+
+  it('gives the first frame for days from before it', () => {
+    const history = toStakingCompaniesHistory(frames, 90 * DAY, 91 * DAY, NOW)
+
+    expect(history?.timestamps).toEqual([96 * DAY + 12 * HOUR])
   })
 
   it('reads a company as zero at a frame that leaves it out', () => {
@@ -47,8 +51,8 @@ describe(toStakingCompaniesHistory.name, () => {
         { ...frame(98, 30), companies: { coinbase: 98 } },
         { ...frame(99, 40), companies: { bitmine: 40, coinbase: 99 } },
       ],
-      98 * WEEK,
-      99 * WEEK,
+      98 * DAY,
+      99 * DAY,
       NOW,
     )
 
@@ -60,28 +64,26 @@ describe(toStakingCompaniesHistory.name, () => {
   })
 
   it('gives none when the latest frame is over 7 days old', () => {
+    const latest = 99 * DAY + 12 * HOUR
+
     expect(
-      toStakingCompaniesHistory(frames, 0, NOW, 99 * WEEK + 7 * UnixTime.DAY),
+      toStakingCompaniesHistory(frames, 0, NOW, latest + 7 * DAY),
     ).not.toEqual(undefined)
     expect(
-      toStakingCompaniesHistory(
-        frames,
-        0,
-        NOW,
-        99 * WEEK + 7 * UnixTime.DAY + 1,
-      ),
+      toStakingCompaniesHistory(frames, 0, NOW, latest + 7 * DAY + 1),
     ).toEqual(undefined)
   })
 })
 
+/** The frame read at noon of a day. */
 function frame(
-  week: number,
+  day: number,
   bitmine: number,
 ): EthereumStakingCompaniesHistoryRecord {
   return {
-    timestamp: UnixTime(week * WEEK),
-    epoch: week * 1_575,
-    totalEth: 1_000 + week,
-    companies: { bitmine, coinbase: week },
+    timestamp: UnixTime(day * DAY + 12 * HOUR),
+    epoch: day * 225,
+    totalEth: 1_000 + day,
+    companies: { bitmine, coinbase: day },
   }
 }

@@ -1,3 +1,4 @@
+import { UnixTime } from '@l2beat/shared-pure'
 import type { StakingCompanyShare } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { StakingCompaniesHistory } from '~/server/features/defi/liquid-staking/getStakingCompaniesHistory'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
@@ -14,11 +15,11 @@ export interface OthersSplit {
 
 /**
  * Other stakers split on each day that has them, by the day's timestamp. A
- * company's part is its share of all stake in the dataset that day, between
- * the weekly frames around it, applied to our stake, without the ETH behind
- * a token of its own that the chart draws as a protocol. The largest first,
- * each cut to what is still left of the other stakers, as their data and
- * ours are not read at the same moment.
+ * company's part is its share of all stake in the dataset's frame of that
+ * day, applied to our stake, without the ETH behind a token of its own that
+ * the chart draws as a protocol. The largest first, each cut to what is
+ * still left of the other stakers, as their data and ours are not read at
+ * the same moment.
  */
 export function splitOthers(
   rows: TvlBreakdown[],
@@ -26,16 +27,19 @@ export function splitOthers(
   history: StakingCompaniesHistory,
 ): Map<number, OthersSplit> {
   const split = new Map<number, OthersSplit>()
+  const frameDays = history.timestamps.map((timestamp) =>
+    UnixTime.toStartOf(UnixTime(timestamp), 'day'),
+  )
   for (const row of rows) {
     if (row.others === null || row.staked === null) continue
-    const at = locate(history.timestamps, row.timestamp)
-    const total = interpolate(history.totalEth, at)
+    const frame = getFrameOf(frameDays, row.timestamp)
+    const total = history.totalEth[frame] ?? 0
     const parts: Record<string, number> = {}
     let left = row.others
     for (const company of companies) {
       const series = history.companies[company.id]
       if (!series || total <= 0) continue
-      const stake = (interpolate(series, at) / total) * row.staked
+      const stake = ((series[frame] ?? 0) / total) * row.staked
       const token = company.token ? (row.projects[company.token.id] ?? 0) : 0
       const part = Math.min(Math.max(stake - token, 0), left)
       parts[company.id] = part
@@ -46,29 +50,16 @@ export function splitOthers(
   return split
 }
 
-/** Where a time lies among the frames: after frame `index`, `weight` of the way to the next. */
-interface Position {
-  index: number
-  weight: number
-}
-
-/** Before the first frame or after the last, the nearest one. */
-function locate(timestamps: number[], timestamp: number): Position {
-  const next = timestamps.findIndex((time) => time >= timestamp)
-  if (next === -1) return { index: timestamps.length - 1, weight: 0 }
-  if (next === 0) return { index: 0, weight: 0 }
-  const before = timestamps[next - 1] ?? 0
-  const after = timestamps[next] ?? 0
-  return {
-    index: next - 1,
-    weight: (timestamp - before) / (after - before),
-  }
-}
-
-function interpolate(series: number[], { index, weight }: Position): number {
-  const before = series[index] ?? 0
-  const after = series[index + 1] ?? before
-  return before + (after - before) * weight
+/**
+ * The frame read on a day, as an index. A day without one, as the latest
+ * days are until their release, has the last frame before it; a day before
+ * every frame has the first.
+ */
+function getFrameOf(frameDays: number[], day: number): number {
+  return Math.max(
+    frameDays.findLastIndex((frameDay) => frameDay <= day),
+    0,
+  )
 }
 
 /**

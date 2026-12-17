@@ -63,7 +63,7 @@ const DESCRIPTION = [
   "USD values are that ETH at the day's ETH price, so they can differ slightly from the TVL in the table, which prices the tokens themselves.",
   'A protocol also holds ETH not yet staked, or exited but not yet withdrawn, so Other stakers can read slightly low. Days on which a protocol has no data show no Other stakers.',
   `In vs. Supply view, Not staked is the rest of ETH's supply: ${SUPPLY_SOURCE} Above a protocol without data for a day, the stack shows nothing that day.`,
-  "A company's layer is its share of all staked ETH in Stakalytics' weekly history, read between the two nearest weeks, or as in the latest week after it, and applied to the day's ETH staked. It leaves out the ETH behind a token of the company's that has its own layer.",
+  "A company's layer is its share of all staked ETH that day in Stakalytics' data, which is read at 12:00 UTC, applied to the day's ETH staked. A day after its latest read shows that read's shares. The layer leaves out the ETH behind a token of the company's that has its own layer.",
 ].join(' ')
 
 export function LiquidStakingTvlChart({

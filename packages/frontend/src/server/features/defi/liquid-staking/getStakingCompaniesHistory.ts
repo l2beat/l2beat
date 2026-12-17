@@ -9,7 +9,8 @@ import {
 
 /**
  * The stake of the largest staking organisations at the frames of the
- * dataset, weekly: enough of them to draw a range of days, oldest first.
+ * dataset, which reads the chain once a day, at noon UTC: those of a range
+ * of days, oldest first.
  */
 export interface StakingCompaniesHistory {
   /** Unix seconds of each frame. */
@@ -32,10 +33,10 @@ export async function getStakingCompaniesHistory(
 }
 
 /**
- * The frames around the days, from the last one up to `from` to the first
- * one from `to` on, so that every day lies between two frames where the
- * history reaches that far. Hidden on the snapshot's terms: it runs to the
- * same day, and is drawn only with the snapshot's companies.
+ * The frames of the days from `from` to `to`, each read on its day, with
+ * the last one before `from` when that day has none: a day without a frame
+ * is drawn as the last one before it. Hidden on the snapshot's terms: it
+ * runs to the same day, and is drawn only with the snapshot's companies.
  */
 export function toStakingCompaniesHistory(
   frames: EthereumStakingCompaniesHistoryRecord[],
@@ -47,12 +48,11 @@ export function toStakingCompaniesHistory(
   if (!latest || now - latest.timestamp > STAKING_COMPANIES_MAX_AGE) {
     return undefined
   }
-  const first = frames.findLastIndex((frame) => frame.timestamp <= from)
-  const last = frames.findIndex((frame) => frame.timestamp >= to)
-  const shown = frames.slice(
-    Math.max(first, 0),
-    last === -1 ? frames.length : last + 1,
-  )
+  const dayOf = (frame: EthereumStakingCompaniesHistoryRecord) =>
+    UnixTime.toStartOf(frame.timestamp, 'day')
+  const first = frames.findLastIndex((frame) => dayOf(frame) <= from)
+  const last = frames.findLastIndex((frame) => dayOf(frame) <= to)
+  const shown = frames.slice(Math.max(first, 0), Math.max(last, 0) + 1)
   const ids = new Set(shown.flatMap((frame) => Object.keys(frame.companies)))
   return {
     timestamps: shown.map((frame) => frame.timestamp),
@@ -67,22 +67,22 @@ export function toStakingCompaniesHistory(
 }
 
 /**
- * Weekly frames that end at the mock snapshot, each company growing to its
+ * A frame a day that ends at the mock snapshot, each company growing to its
  * stake there from a start of its own, so the layers differ in shape.
  */
 function getMockFrames(): EthereumStakingCompaniesHistoryRecord[] {
   const snapshot = getMockSnapshot()
-  const weeks = 160
-  return Array.from({ length: weeks + 1 }, (_, i) => {
-    const age = weeks - i
+  const days = 1_120
+  return Array.from({ length: days + 1 }, (_, i) => {
+    const age = days - i
     return {
-      timestamp: UnixTime(snapshot.epochTimestamp - age * 7 * UnixTime.DAY),
-      epoch: snapshot.epoch - age * 1_575,
-      totalEth: snapshot.totalEth * (1 - age / (weeks * 5)),
+      timestamp: UnixTime(snapshot.epochTimestamp - age * UnixTime.DAY),
+      epoch: snapshot.epoch - age * 225,
+      totalEth: snapshot.totalEth * (1 - age / (days * 5)),
       companies: Object.fromEntries(
         snapshot.companies.flatMap((company, j) => {
-          const start = (j * weeks) / (snapshot.companies.length * 2)
-          const grown = Math.min(Math.max((i - start) / (weeks - start), 0), 1)
+          const start = (j * days) / (snapshot.companies.length * 2)
+          const grown = Math.min(Math.max((i - start) / (days - start), 0), 1)
           const eth = (company.eth + company.inferredEth) * grown ** (1 + j / 4)
           return eth > 0 ? [[company.id, eth]] : []
         }),
