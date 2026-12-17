@@ -19,7 +19,7 @@ export function fyndParties(v: {
     app: {
       take: {
         sentiment: 'warning',
-        text: 'The hosted page can request a different approval. Check the spender and cap in your wallet before signing.',
+        text: 'The hosted page can request a different approval. Check the token, spender and amount in your wallet for both approvals and permits.',
       },
     },
     servers: {
@@ -29,7 +29,18 @@ export function fyndParties(v: {
       },
       take: {
         sentiment: 'warning',
-        text: 'Fynd supplies the spender, amount and swap transaction. Even with approvals checked independently, it can redirect the swap output.',
+        text: 'Fynd supplies the swap transaction. Even if you check the approval, Fynd can redirect the output through the receiver encoded in the swap.',
+        sources: [
+          {
+            title: 'Fynd passes the quoted transaction to the wallet',
+            url: 'https://swap.fynd.xyz/_next/static/chunks/1halvvnmqmcc1.js',
+            checked: '2026-12-15',
+          },
+          {
+            contract: 'TychoRouterV3',
+            title: 'Swap receiver and minimum output',
+          },
+        ],
       },
     },
     keyholders: {
@@ -39,7 +50,14 @@ export function fyndParties(v: {
       },
       take: {
         sentiment: 'bad',
-        text: `The ${v.executorSetter} multisig can activate a new executor after ${v.executorDelay}. That executor can spend router approvals left by cancelled swaps.`,
+        text: `The ${v.executorSetter} multisig can activate a new executor after ${v.executorDelay}. That executor can spend unused router approvals even if you cancelled the swap.`,
+        sources: [
+          {
+            contract: 'TychoRouterV3',
+            title: 'Executor activation and delegatecall',
+          },
+          { section: 'permissions', title: 'Who can add executors' },
+        ],
       },
     },
     codebreaker: {
