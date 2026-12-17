@@ -1,3 +1,404 @@
+Generated with discovered.json: 0xdd7749896eb86e2a61e28229ff4c648a8bc53ca3
+
+# Diff at Mon, 14 Dec 2026 17:53:28 GMT:
+
+- id: 9e35fb95
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796890997
+- current timestamp: 1796890997
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796890997 (main branch discovery), not current.
+
+```diff
+    contract NitroValidator (eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56) [zkmoney/NitroValidator] {
+    +++ description: Validates AWS Nitro enclave attestations against the certificate chain verified by the CertManager.
+      values.$bytecodeAddresses:
++        ["eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x02353dB283087CD51b13eE088A615Dad03949070) [zkmoney/ResolverVerifierLibrary] {
+    +++ description: Runtime library immutably linked into the zk.money resolver verifier. It evaluates circuit constraints or derives Fiat-Shamir challenges for zero-knowledge UltraHonk proofs.
+      values.$bytecodeAddresses:
++        ["eth:0x02353dB283087CD51b13eE088A615Dad03949070"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract SwapEscrowFactory (eth:0x03b21BBa8e75A1BD0354c5ECbEC078cF59C85343) [zkmoney/SwapEscrowFactory] {
+    +++ description: Swap-on-withdraw: a withdrawal can pay DAI to a SwapEscrow clone whose route, recipient and tip are fixed in its address. Anyone can deploy and execute a funded clone to swap the DAI for USDC, USDT or ETH to the recipient.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf"]
+    }
+```
+
+```diff
+    contract FrozenNotesRefundVerifier (eth:0x0694fF404DDA586C73EfCe21f34fe084541BB877) [zkmoney/FrozenNotesRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of notes that were unspent when the zk.money portal froze. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29"]
+    }
+```
+
+```diff
+    contract RegistrationSIPA (eth:0x0934F010d59b552949DBe44AcBE5AFf0e32C8C34) [zkmoney/RegistrationSIPA] {
+    +++ description: Implementation of zk.money registration addresses. Sweeping a funded clone registers the name through the current RegistrationController of the NameRegistry, pays the committed fees and deposits the rest into the PORTAL. The recipient's account can recover any funds from the clone.
+      values.$bytecodeAddresses:
++        ["eth:0x0934F010d59b552949DBe44AcBE5AFf0e32C8C34","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7","eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"]
+    }
+```
+
+```diff
+    contract RegistrationController (eth:0x10EB6fecD2DCE6DA55d25C355374c970D5D11E23) [zkmoney/RegistrationController] {
+    +++ description: Completes paid name registrations: deploys the user's L1 account, claims the name and writes the user record. Fees above the relayer fee go to an allowlisted beneficiary.
+      values.$bytecodeAddresses:
++        ["eth:0x10EB6fecD2DCE6DA55d25C355374c970D5D11E23","eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee","eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a","eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc","eth:0xd8EE899c28B7FD3Cd47f39B7de82cF57116B910B"]
+    }
+```
+
+```diff
+    contract OxideAccountFactory (eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee) [zkmoney/OxideAccountFactory] {
+    +++ description: Permissionless factory for deterministic L1 accounts. The implementation is immutable and there is no administrator.
+      values.$bytecodeAddresses:
++        ["eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x1ab8c7439B47B474d72963076aB1C8C944750241) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0x1ab8c7439B47B474d72963076aB1C8C944750241"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract FrozenDepositRefundVerifier_sUSDS (eth:0x2E0C30821b9fcCf1CDB47F4e3a3A993593344522) [zkmoney/FrozenDepositRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of deposits included in Aztec's frozen message tree but still unclaimed. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x871Af018DeD698d9753766D41Dbc80B777944263"]
+    }
+```
+
+```diff
+    contract FPCFunderDAI (eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb) [zkmoney/FPCFunderDAI] {
+    +++ description: Collects the portal's funding cut. Anyone can swap it to AZTEC and bridge it as Fee Juice to the zk.money fee-paying contract on Aztec (L2_BENEFICIARY), which pays L2 fees for users.
+      values.$bytecodeAddresses:
++        ["eth:0x14170d3238C43166d83A33a945D3D619C6C0Dd69","eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","eth:0x6015551Cd911FF4685072e2793F56c841E3Ab661","eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2","eth:0xaf73Dd51D1eb8a079BB097f39c832cDD00ac691c","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xd53006d1e3110fD319a79AEEc4c527a0d265E080"]
+    }
+```
+
+```diff
+    contract SwapEscrowFactoryV2 (eth:0x3B5D8c731364902eAFa46Be327AFB044C10c5952) [zkmoney/SwapEscrowFactoryV2] {
+    +++ description: Swap-on-withdraw: a withdrawal can pay DAI to a SwapEscrowV2 clone whose route, recipient, gas share and tip are fixed in its address. Anyone can deploy and execute a funded clone to pay USDC, USDT, ETH or DAI to the recipient.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95"]
+    }
+```
+
+```diff
+    contract Resolver (eth:0x3e9BcF7cCA4b94885aBEB9Bbf0005aA99DC6307F) [zkmoney/Resolver] {
+    +++ description: ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a","eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451","eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0x41F721e09a9C8027165C6Bf1B3771848f6a43D29"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x567771A39903323B81E18b388372897FdAd6338C) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0x567771A39903323B81E18b388372897FdAd6338C"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract SkyEscrow (eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a) [zkmoney/SkyEscrow] {
+    +++ description: Implementation for savings conversion escrows. Each clone fixes the route, deposit commitment, relayer tip and recovery commitment in its address. It converts DAI into sUSDS or redeposits DAI after a savings withdrawal. The recovery account can reclaim stranded tokens, including shares taken without redemption.
+      values.$bytecodeAddresses:
++        ["eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A","eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a","eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x9c4A7d65AFDC2b4eF1164264D9585ED64c869054","eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f","eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F","eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"]
+    }
+```
+
+```diff
+    contract UnprocessedDepositRefundVerifier (eth:0x5C487AEb500BD0fE65fe52Be7e55a150c3220FA5) [zkmoney/UnprocessedDepositRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of deposits not absorbed into Aztec before the zk.money portal froze. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7"]
+    }
+```
+
+```diff
+    contract SkyWithdrawalExecutor (eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475) [zkmoney/SkyWithdrawalExecutor] {
+    +++ description: Payout contract for sUSDS withdrawals and refunds. Only the PORTAL can execute a payout. It normally redeems sUSDS into USDS and converts USDS to DAI before paying the committed recipient and relayer tip. The recipient can complete an ordinary withdrawal in sUSDS shares through withdrawInShares, bypassing redemption.
+      values.$bytecodeAddresses:
++        ["eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f","eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x871Af018DeD698d9753766D41Dbc80B777944263) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0x871Af018DeD698d9753766D41Dbc80B777944263"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract UnprocessedDepositRefundVerifier_sUSDS (eth:0x8ACcBa3958cEF8E30b255c70A4C16CD2D14fb787) [zkmoney/UnprocessedDepositRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of deposits not absorbed into Aztec before the zk.money portal froze. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x567771A39903323B81E18b388372897FdAd6338C"]
+    }
+```
+
+```diff
+    contract SkyEscrowFactory (eth:0x9c4A7d65AFDC2b4eF1164264D9585ED64c869054) [zkmoney/SkyEscrowFactory] {
+    +++ description: Deploys deterministic escrows for moving funds between the DAI and sUSDS portals. Anyone can execute a funded escrow. Its implementation and routes are immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x5C412Ba5B338F3e5E2a1332069bdd3Aae6ae6b8a","eth:0x63e6cD9Ff886cFF198Eaaab01CeC2b707E7F5475","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f","eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0x9e2131C7B89D070a6b27f29c2b8e066399ECA5b7"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract FrozenDepositRefundVerifier (eth:0xa2fd594dCA2d598aF231d615E5D34903154C3cCe) [zkmoney/FrozenDepositRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of deposits included in Aztec's frozen message tree but still unclaimed. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b"]
+    }
+```
+
+```diff
+    contract NameRegistry (eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a) [zkmoney/NameRegistry] {
+    +++ description: Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.
+      values.$bytecodeAddresses:
++        ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
+    }
+```
+
+```diff
+    contract RelationsLib (eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b) [zkmoney/RefundRelationsLib] {
+    +++ description: Library immutably linked into a zk.money refund verifier. It evaluates the UltraHonk circuit constraints during proof verification.
+      values.$bytecodeAddresses:
++        ["eth:0xb66C441BbeFe703E423dbcAa515d32F50e507C2b"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ResolverVerifier (eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451) [zkmoney/ResolverVerifier] {
+    +++ description: UltraHonk verifier for the zk.money resolver circuit with a hardcoded verification key. The Resolver uses it to check that a resolver operator's answer matches the user's registered keys and L2 address.
+      values.$bytecodeAddresses:
++        ["eth:0x02353dB283087CD51b13eE088A615Dad03949070","eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD"]
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor (eth:0xC2363b7155EE8391C5395B72C46a6d22BF49151c) [zkmoney/PlainWithdrawalExecutor] {
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"]
+    }
+```
+
+```diff
+    contract SIPAFactory (eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc) [zkmoney/SIPAFactory] {
+    +++ description: Deploys zk.money deposit addresses (SIPAs) as deterministic clones. The implementation per portal and intent is blessed once by the owner and cannot be changed afterwards.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SwapEscrowV2 (eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95) [zkmoney/SwapEscrowV2] {
+    +++ description: SwapEscrowV2 implementation. A clone swaps via the Curve 3pool (and Uniswap for ETH) with a slippage bound of 100 bps for stablecoins and 200 bps against the Chainlink ETH/USD price for ETH. It can first swap a capped share of the DAI to ETH for the recipient's gas. If the swap cannot execute, only the recovery key committed in the clone's address can move the funds.
+      values.$bytecodeAddresses:
++        ["eth:0x3B5D8c731364902eAFa46Be327AFB044C10c5952","eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xcfAf1DFc22CE92cf3F2b534b3b5C1F116028FB95","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract FrozenNotesRefundVerifier_sUSDS (eth:0xd24a49321878AB82E46992ab853A11903882abf2) [zkmoney/FrozenNotesRefundVerifier] {
+    +++ description: UltraHonk verifier for refunds of notes that were unspent when the zk.money portal froze. Its verification key is immutable.
+      values.$bytecodeAddresses:
++        ["eth:0x1ab8c7439B47B474d72963076aB1C8C944750241"]
+    }
+```
+
+```diff
+    contract ZkMoneyPortal_sUSDS (eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f) [zkmoney/ZkMoneyPortal] {
+    +++ description: Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from the zk.money L2 contract and a signature from a registered TEE signer. Anyone can register a TEE signer with a fresh AWS Nitro attestation of an approved enclave image. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint.
+      values.$bytecodeAddresses:
++        ["eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56","eth:0x2E0C30821b9fcCf1CDB47F4e3a3A993593344522","eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb","eth:0x5B062aB5fD3A66BC7e73b04CeD38587673b6A2D7","eth:0x7d4Ef0676c2032bbCC09227501D34d86641ab8cA","eth:0x8ACcBa3958cEF8E30b255c70A4C16CD2D14fb787","eth:0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34","eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","eth:0xd24a49321878AB82E46992ab853A11903882abf2","eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"]
+    }
+```
+
+```diff
+    contract OxideAccount (eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844) [zkmoney/OxideAccount] {
+    +++ description: Immutable implementation of users' L1 accounts. The bootstrap key authorizes the first passkey. Once a passkey is installed, only the user's passkeys can authorize operations and manage keys. The last passkey cannot be removed. Deposit recovery checks signatures against this account.
+      values.$bytecodeAddresses:
++        ["eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108","eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"]
+    }
+```
+
+```diff
+    contract AccountMetadataRegistry (eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9) [zkmoney/AccountMetadataRegistry] {
+    +++ description: Stores user records (Aztec L2 address, keys, chosen resolver operator) and resolver operator entries. User records can be written by the user or by the RegistrationController. Anyone can register as a resolver operator.
+      values.$bytecodeAddresses:
++        ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
+    }
+```
+
+```diff
+    contract ZkMoneyPortal (eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449) [zkmoney/ZkMoneyPortal] {
+    +++ description: Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from the zk.money L2 contract and a signature from a registered TEE signer. Anyone can register a TEE signer with a fresh AWS Nitro attestation of an approved enclave image. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint.
+      values.$bytecodeAddresses:
++        ["eth:0x0119bC52a09Ac6e7998378BadC16D0e9A866Be56","eth:0x0694fF404DDA586C73EfCe21f34fe084541BB877","eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","eth:0x37cD81C39Bf276ea7e1c6a416A254f688c70eAFb","eth:0x5B062aB5fD3A66BC7e73b04CeD38587673b6A2D7","eth:0x5C487AEb500BD0fE65fe52Be7e55a150c3220FA5","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x7d4Ef0676c2032bbCC09227501D34d86641ab8cA","eth:0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34","eth:0xa2fd594dCA2d598aF231d615E5D34903154C3cCe","eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875"]
+    }
+```
+
+```diff
+    contract CertManager (eth:0xdfe52FD98aa0Cc8Ce7778a2b00ac7B7Dc9595875) [zkmoney/CertManager] {
+    +++ description: Verifies and caches AWS Nitro attestation certificates. The only trust anchor is the hardcoded AWS Nitro root certificate.
+      values.$bytecodeAddresses:
++        ["eth:0x1A5b9d985b1A590818d95C9D08185b19DbC81A59"]
+    }
+```
+
+```diff
+    contract OperationExecutor (eth:0xe883686d9EC4E0430f2233A6BF12B2D226a39e19) [zkmoney/OperationExecutor] {
+    +++ description: Permissionless helper that executes a call and forwards the resulting token payout to the caller. Used by finalizers to collect fees and subsidies.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SwapEscrow (eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf) [zkmoney/SwapEscrow] {
+    +++ description: SwapEscrow implementation. A clone swaps via the Curve 3pool (and Uniswap for ETH) with a slippage bound of 100 bps for stablecoins and 200 bps against the Chainlink ETH/USD price for ETH. If the swap cannot execute, only the recovery key committed in the clone's address can move the funds.
+      values.$bytecodeAddresses:
++        ["eth:0x03b21BBa8e75A1BD0354c5ECbEC078cF59C85343","eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7","eth:0xf16Fd140036925e3a0630d0F743204a4c7d8ccaf"]
+    }
+```
+
+```diff
+    contract ZKTranscriptLib (eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD) [zkmoney/ResolverVerifierLibrary] {
+    +++ description: Runtime library immutably linked into the zk.money resolver verifier. It evaluates circuit constraints or derives Fiat-Shamir challenges for zero-knowledge UltraHonk proofs.
+      values.$bytecodeAddresses:
++        ["eth:0xf3E445E6E292dE756bD66011c23717DAb9e12DBD"]
+    }
+```
+
+```diff
+    contract DepositSIPA (eth:0xF714D8Cf287F4A410b018514074A9371BC45461b) [zkmoney/DepositSIPA] {
+    +++ description: Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI, pays DEPOSIT_FEE to the relayer and deposits the rest into the PORTAL for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xF714D8Cf287F4A410b018514074A9371BC45461b","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7","eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"]
+    }
+```
+
+Generated with discovered.json: 0x565ce9d5797635892cd19bb8704803b3fa580c89
+
+# Diff at Thu, 10 Dec 2026 09:12:41 GMT:
+
+- id: 665fda1f
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@4fc000e3d52eb449886a8e879adf49c23ee71455 block: 1796203599
+- current timestamp: 1796890997
+
+## Description
+
+zk.money names move to a new Resolver in the NameRegistry and ENS, replacing 0x3dc7…A6e, and a new RegistrationController, replacing 0xeC4D…be37. Resolver operator 0x4748…b664 moves from table 0x4cb0…49Bd to 0x001D…fd0B. Deposit addresses from the old factory still sweep.
+
+## Watched changes
+
+```diff
+    contract Resolver (eth:0x3e9BcF7cCA4b94885aBEB9Bbf0005aA99DC6307F) [zkmoney/Resolver] {
+    +++ description: ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.
++++ description: Resolver set for zk.money in the ENS registry.
++++ severity: HIGH
+      values.ensResolver:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+    }
+```
+
+```diff
+    contract NameRegistry (eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a) [zkmoney/NameRegistry] {
+    +++ description: Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.
++++ severity: HIGH
+      values.registrationController:
+-        "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37"
++        "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB"
++++ severity: HIGH
+      values.resolver:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+    }
+```
+
+```diff
+    contract AccountMetadataRegistry (eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9) [zkmoney/AccountMetadataRegistry] {
+    +++ description: Stores user records (Aztec L2 address, keys, chosen resolver operator) and resolver operator entries. User records can be written by the user or by the RegistrationController. Anyone can register as a resolver operator.
+      values.resolverOperators.eth:0x4748f1359c4dFf0cfB7A36968C05cc314016b664.3:
+-        "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
++        "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203599 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601) {
+    +++ description: None
+      receivedPermissions.1.description:
+-        "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to."
++        "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to."
+    }
+```
+
 Generated with discovered.json: 0x1bae42a8ad544db45feb69ec5ae8d0325dfd3e14
 
 # Diff at Mon, 07 Dec 2026 10:12:32 GMT:

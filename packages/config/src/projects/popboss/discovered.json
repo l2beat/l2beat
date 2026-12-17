@@ -45,6 +45,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x660ea1675F7323dC3Ba0c8dDFB593225Eb01E3C1",
         "$pastUpgrades": [
           [
@@ -341,6 +342,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x866CF7AE3d44dC5f7Dd3d4B36e8467F18fd2B9F2",
         "$pastUpgrades": [
           [
@@ -441,6 +443,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x066a4D939302470Bd83F1868A1Ae2485Fe75ccF2",
         "$pastUpgrades": [
           [
@@ -552,6 +555,7 @@
           "arb1:0xa0C600a6e85bf225958FFAcC70B5FDDF9A059038",
           "arb1:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x8e983e66cfd245a874ba795dfb67eec98f9f6261d8eed2360f67db156c7d3a86",
         "getChainId": 42161,
@@ -622,6 +626,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x13BE515E44Eefaf3eBEFAD684F1FBB574Ac0A494",
         "$pastUpgrades": [
           [
@@ -779,6 +784,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x6C6cf18f13C3e9b969e3acE6b8F21DfF95d4D447",
         "$pastUpgrades": [
           [
@@ -835,6 +841,7 @@
       "sinceBlock": 233283633,
       "values": {
         "$admin": "arb1:0x490C4c92Ea9FF02EE8277222C66afD80Bfb1b7c1",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x5AA806015FEC88669bF7DAd746BB4ADC1E79BcED",
         "$pastUpgrades": [
           [

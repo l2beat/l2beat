@@ -58,6 +58,22 @@
       // OPContractsManager 9.0.3
       "ignoreDiscovery": true
     },
+    // ETHLockbox shared with OP Mainnet: both portals are authorized on it. Not
+    // following them keeps OP Mainnet's contracts out of this project.
+    "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624": {
+      "description": "Escrow contract storing the ETH of the canonical bridge. It is shared with OP Mainnet: the OptimismPortal2 of each chain can unlock ETH from it, and it keeps no balance per chain.",
+      "ignoreRelatives": ["authorizedPortals", "authorizedLockboxes"]
+    },
+    // SuperFaultDisputeGame: the template text says each game commits only to
+    // its own chain, which no longer holds on the shared DisputeGameFactory.
+    "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8": {
+      "description": "Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. OP Mainnet and Unichain share one DisputeGameFactory, and the games of their proposer commit to the roots of both chains in one super root. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it."
+    },
+    // OPContractsManager 10.0.0: Ignored so discovery doesn't follow it into
+    // bare implementations; authority is the SuperchainProxyAdminOwner.
+    "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56": {
+      "ignoreDiscovery": true
+    },
     "eth:0xB61177c2d8D929A81604650B06abFCAeCAF4FEb9": {
       // OPContractsManagerStandardValidator
       "ignoreDiscovery": true
@@ -79,9 +95,9 @@
       "critical": true
     },
     // The air gap: how long a resolved dispute game must wait before its root
-    // can finalize withdrawals. Not HIGH: it is a constructor immutable, so it
-    // only changes with an upgrade, which is already a critical code change.
-    "eth:0x27Cf508E4E3Aa8d30b3226aC3b5Ea0e8bcaCAFF9": {
+    // can finalize withdrawals. HIGH through the template: the ProxyAdmin owner
+    // can change it within fixed bounds without an upgrade.
+    "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E": {
       "fields": {
         "disputeGameFinalityDelaySeconds": {
           "description": "Delay between a dispute game resolving and its root claim becoming usable to finalize withdrawals (the air gap)."

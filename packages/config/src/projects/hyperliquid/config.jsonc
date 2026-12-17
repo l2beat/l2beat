@@ -47,6 +47,7 @@
           "permissions": [
             {
               "type": "interact",
+              "retires": true,
               "description": "Can request withdrawals, start a validator set change, add lockers and finalizers (Can also change cold validators by adding a finalizer and proposing/finalizing a new validator set)."
             }
           ]

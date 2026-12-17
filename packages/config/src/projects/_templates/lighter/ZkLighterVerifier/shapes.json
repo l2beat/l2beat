@@ -215,5 +215,11 @@
     "address": "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8",
     "chain": "robinhood",
     "blockNumber": 129746056
+  },
+  "ZkLighterVerifier_v0.0.35": {
+    "hash": "0x0e5232a8d6974689bb4e9fe23cb6f91cba762417d71d887f9badd7ac59bd85b4",
+    "address": "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C",
+    "chain": "ethereum",
+    "blockNumber": 26606170
   }
 }

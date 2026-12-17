@@ -1,3 +1,196 @@
+Generated with discovered.json: 0x492cdf4eaf89982f65e9ebaa90bb0b2ceb48d2fa
+
+# Diff at Wed, 16 Dec 2026 11:45:22 GMT:
+
+- id: 7b5fc83b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1762264414
+- current timestamp: 1762264414
+
+## Description
+
+Model Timelock normal delay and emergency instant execution as separate paths
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264414 (main branch discovery), not current.
+
+```diff
+    external contract (eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","description":"add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.","role":".addPpRouteAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.0.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","description":"upgrade the implementation of wrapped tokens deployed by the bridge.","role":".proxiedTokensManager","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.4.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","description":"manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.","role":".defaultAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.6.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC"}
+      receivedPermissions.14:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.15:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.8.via.0.delay:
+-        259200
+      receivedPermissions.8.via.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.8.via.0:
++        {"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"}
+      receivedPermissions.8.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.8.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.8.delay:
+-        259200
+      receivedPermissions.8.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.8.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.9.via:
++        [{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]
+      receivedPermissions.9.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.9.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.9.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.9.delay:
+-        259200
+      receivedPermissions.9.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.9.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.10.via.1.delay:
+-        259200
+      receivedPermissions.10.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.10.from:
+-        "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.11.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.11.from:
+-        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.12.via.1.delay:
+-        259200
+      receivedPermissions.12.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.12.from:
+-        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
++        "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+      receivedPermissions.13.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        259200
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.1.delay:
+-        259200
+      directlyReceivedPermissions.5.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.5.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
+      directlyReceivedPermissions.5.delay:
+-        259200
+    }
+```
+
+Generated with discovered.json: 0x983e10adb81bd874c023c735e8659d4fbc3ebc00
+
+# Diff at Mon, 14 Dec 2026 17:53:25 GMT:
+
+- id: 07cec543
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1762264414
+- current timestamp: 1762264414
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264414 (main branch discovery), not current.
+
+```diff
+    contract Verifier (eth:0x0775e11309d75aA6b0967917fB0213C5673eDf81) [polygon-cdk/Verifier] {
+    +++ description: Verifies ZK proofs for state roots of this Layer 2 via the PolygonRollupManager.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Validium (eth:0x42Ac57F24EC4C3AAC843f6DBAcd9282DAaeE9238) [polygon-cdk/PolygonZkEVM] {
+    +++ description: The main system contract defining the witnesschain Layer 2 logic. Entry point for sequencing batches.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb","eth:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8cC10554B5C7D322E6a7F33CBb584c7C5fdBA039) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PolygonDataCommittee (eth:0xB0FD8Ba20B1C178b14Dd2a02f4e72c03fdA626f8) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 1/2).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x89cd213718d65be91a079068a93d9852808c81ea
 
 # Diff at Mon, 07 Dec 2026 08:28:53 GMT:

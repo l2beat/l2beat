@@ -1,7 +1,1349 @@
 {
-  "timestamp": 1796299418,
-  "configHash": "0x7d17a9edd37431cb032d809cb67cbdcaffa0f023422ef0c86aa2ea0aa2031edd",
+  "timestamp": 1796992380,
+  "configHash": "0xba826d18ffbc3bb64376dfcb9b7af46f8451470a6be362eced8c718a5d0ebbf8",
   "values": {
+    "app": {
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/asp/allEvents.ts": {
+        "sha": "1cfb242b7ccc3b318b7b0370dc2e759366c42fcf",
+        "size": 1380
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/asp/index.ts": {
+        "sha": "016238b7f1d82049a3ba7bd62335d8c4c1d7ab01",
+        "size": 110
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/asp/mt-leaves.ts": {
+        "sha": "f584a9556b00f6eab08325d59b4e93e3869bd6e8",
+        "size": 5817
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/asp/mt-roots.ts": {
+        "sha": "e9afea89f9b37d584a5de317c8046a36698827e7",
+        "size": 264
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/asp/pool.ts": {
+        "sha": "44e63ae525f11ce420459d6a68fe1ec234869048",
+        "size": 1285
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/index.ts": {
+        "sha": "e0add888816efa6ecabe191cb379bc45d5ea5e1c",
+        "size": 98
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/proof.ts": {
+        "sha": "8aaded2bdf19556368a48386d804a161da4e92e0",
+        "size": 4349
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/relayer.ts": {
+        "sha": "ea967403bf0db71365f8d766a2e1b44d405490b1",
+        "size": 1215
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/__mocks__/sdk.ts": {
+        "sha": "1855d4654edb3b5f118a25e26d24f8ebaa31edf3",
+        "size": 1392
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/accountProvider.test.ts": {
+        "sha": "e52becac048da6ce72df3902639013c572620d30",
+        "size": 9517
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/accountStatus.test.ts": {
+        "sha": "a3c5746a5ddead097ed73b9a029586767cbc5117",
+        "size": 3280
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/allowance.test.ts": {
+        "sha": "4de2d16d91aeea4af1493ee1d7552c5939d3cc48",
+        "size": 3609
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/anonymitySet.test.ts": {
+        "sha": "996fe7150520606282b2ce00ac875018feeaca43",
+        "size": 2677
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/aspClient.test.ts": {
+        "sha": "93a845849b25dd7599a9449995d4c5c1ca0aadb7",
+        "size": 4419
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/auth.test.ts": {
+        "sha": "7b573d6054679a1f5e374cf7ddc2776e987703b6",
+        "size": 6209
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/blockAnchors.test.ts": {
+        "sha": "f3bdf5d68cd973bdfcbf67132d8f3c75a442f221",
+        "size": 13260
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/blockTimestamps.test.ts": {
+        "sha": "06624fb2a4fa551ce472fc4fc461bd139603b762",
+        "size": 7777
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/chainData.test.ts": {
+        "sha": "080b0b5d9bf5af5e711c415ff0797efd4ad2e9ad",
+        "size": 6476
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/customRpc.test.ts": {
+        "sha": "4515281f5682f6c6943b8dc07acbfd643e215f93",
+        "size": 24799
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/dataService.test.ts": {
+        "sha": "544329c1c9c3be5f272685c77676ba6873cb25dd",
+        "size": 4074
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/eip7702.test.ts": {
+        "sha": "a7591f823b101a6923eb7a974ee9464dd42e9bf9",
+        "size": 11400
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/feeDisplayPrecision.test.ts": {
+        "sha": "e84ed20362a57dce4be961e2aad5c0122a80ae45",
+        "size": 8207
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/logTimestampFill.test.ts": {
+        "sha": "7791f6ef4a2fe72c37d6be87aaaba9f7d7568699",
+        "size": 9165
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/noTargetedReads.test.ts": {
+        "sha": "554e55165cf22e3666474d9b12fb79f39cc77c84",
+        "size": 5578
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/poolUnits.test.ts": {
+        "sha": "735c799b9b5a31865a7b6d5e7943c5f5ec30fe38",
+        "size": 3934
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/quotePhases.test.ts": {
+        "sha": "ef4022608644804f513ba8b477f13a70c1d90cfd",
+        "size": 8135
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/relayedReceipt.test.ts": {
+        "sha": "b360d66c0256b1c8d5e8c75cdd268061be2a94b9",
+        "size": 12983
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/relayerClient.test.ts": {
+        "sha": "c03eae00914684a6b4e43c2bb0cc9a9353e0c2d3",
+        "size": 5622
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/safe.test.ts": {
+        "sha": "8489d5f0604f1ed20079d89d9f5e90af32c861ef",
+        "size": 7279
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/seedPhrase.test.ts": {
+        "sha": "56dd34ebef6f6036977bef1c607b4f549143bdd1",
+        "size": 1431
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/selectedPoolAccount.test.ts": {
+        "sha": "fde84e21010147ef021455cbf752110ae4b923d7",
+        "size": 3055
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/smartWalletSigning.test.ts": {
+        "sha": "ad8ff6461df334ec0db14f706527efc35292a5c4",
+        "size": 4533
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/successPoolAccount.test.ts": {
+        "sha": "676d48a661dc9ef3dde1bb5ba71d73a47e322540",
+        "size": 1282
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/telemetry.test.ts": {
+        "sha": "19541e3216e937f9845b332087707a09b642c3b3",
+        "size": 3050
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/useRequestQuote.test.ts": {
+        "sha": "49277710ffccf2c0e5b284597c994fba8b607969",
+        "size": 6144
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/utils.test.ts": {
+        "sha": "a5b69ef1ded9e8ccf91ca456f6de9112df5237a3",
+        "size": 886
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/v2Link.test.ts": {
+        "sha": "3452430bdedbfae1c81e9eb4ba6112e3ca831dd5",
+        "size": 292
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/walletSeed.test.ts": {
+        "sha": "6b2f9a73c0ba51ce69a2976ae61dcaa03522ff50",
+        "size": 4637
+      },
+      "0xbow-io/privacy-pools-website:src/__tests__/withdraw.test.ts": {
+        "sha": "1bd72c2afc4b8085ab3091ca99f464b352d9151e",
+        "size": 1715
+      },
+      "0xbow-io/privacy-pools-website:src/actions.ts": {
+        "sha": "62b9a3008a568c3ac9ba169cb6acc7707a3a5d0c",
+        "size": 807
+      },
+      "0xbow-io/privacy-pools-website:src/app/account/create/page.tsx": {
+        "sha": "26ffebd3da35e8ba0c1ae2dfbb80efaeb086f447",
+        "size": 147
+      },
+      "0xbow-io/privacy-pools-website:src/app/account/layout.tsx": {
+        "sha": "205550125600f4c69217dcf9de1e24b75d644a6d",
+        "size": 616
+      },
+      "0xbow-io/privacy-pools-website:src/app/account/load/page.tsx": {
+        "sha": "a0d29a6f3c0cbfab126fb39120212b38ae1a7399",
+        "size": 139
+      },
+      "0xbow-io/privacy-pools-website:src/app/account/page.tsx": {
+        "sha": "5467a481d5d144af79e19e6352b28695ad86d1da",
+        "size": 115
+      },
+      "0xbow-io/privacy-pools-website:src/app/activity/global/page.tsx": {
+        "sha": "38fc7f98283d7a8a8364bd0bd58cb6bebff754e7",
+        "size": 285
+      },
+      "0xbow-io/privacy-pools-website:src/app/activity/personal/page.tsx": {
+        "sha": "d0aaea5b39cdf1a4fb7459ec64a37a90decbd9be",
+        "size": 289
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/hypersync-rpc/route.ts": {
+        "sha": "ee9d9d79a296c7570d9c03e8784f1e749879fb79",
+        "size": 5992
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/migrate/route.ts": {
+        "sha": "db6b06e3e07ed935cee33a436c0d90599b2d067a",
+        "size": 1366
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/migrate/status/[hash]/route.ts": {
+        "sha": "6fc61631a7467009f90fd5c8d1a76594acb9479d",
+        "size": 1626
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/migrate/utils.ts": {
+        "sha": "c65014c7698d19047f212566392b2b86440c9850",
+        "size": 203
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/newsletter-subscription/route.ts": {
+        "sha": "a100d469dee7296d49d9a4237f5311d88764e45b",
+        "size": 6432
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/self-report/nonce/route.ts": {
+        "sha": "d315fff64deabf1eef8c90b5950fda735eaf5e95",
+        "size": 1958
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/self-report/route.ts": {
+        "sha": "244486db52c972d144d47895fc64235bc0296b30",
+        "size": 2329
+      },
+      "0xbow-io/privacy-pools-website:src/app/api/sentry-example-api/route.ts": {
+        "sha": "c84f1ae9e8cd11d4a80f6ccfdf42c8638eb5bd98",
+        "size": 490
+      },
+      "0xbow-io/privacy-pools-website:src/app/apple-icon.png": {
+        "sha": "c586f80c4ac546f5e26fa7548c61870476314982",
+        "size": 10213
+      },
+      "0xbow-io/privacy-pools-website:src/app/global-error.tsx": {
+        "sha": "d089f3539b20535d7601d29ae65fe9bee08a0e5b",
+        "size": 1435
+      },
+      "0xbow-io/privacy-pools-website:src/app/icon.png": {
+        "sha": "14acb3976749b50bf1a3fdda72b102185692c6d5",
+        "size": 1105
+      },
+      "0xbow-io/privacy-pools-website:src/app/layout.tsx": {
+        "sha": "d0cb554acad08d4585bfe5129d9ce4d086cb84d6",
+        "size": 2088
+      },
+      "0xbow-io/privacy-pools-website:src/app/loading.tsx": {
+        "sha": "b6593777175185cfe3b4292c04168c43053907dc",
+        "size": 1618
+      },
+      "0xbow-io/privacy-pools-website:src/app/not-found.tsx": {
+        "sha": "9e4bc20e3839b05fbeeaf08881940d3c76d7c03a",
+        "size": 1007
+      },
+      "0xbow-io/privacy-pools-website:src/app/opengraph-image.png": {
+        "sha": "957b84d60275fa5ca36963277c243c8bb149f112",
+        "size": 62765
+      },
+      "0xbow-io/privacy-pools-website:src/app/page.tsx": {
+        "sha": "5a48ab899b614fad254f806a089769edf40eb8ca",
+        "size": 189
+      },
+      "0xbow-io/privacy-pools-website:src/app/pool-accounts/page.tsx": {
+        "sha": "97b3296643f4c887eac94262112b60030dafad14",
+        "size": 289
+      },
+      "0xbow-io/privacy-pools-website:src/app/pools/[chain_id]/[pool_id]/PoolPage.tsx": {
+        "sha": "6f12adea275f9be3f10f65799c3eef7c22d7f110",
+        "size": 48490
+      },
+      "0xbow-io/privacy-pools-website:src/app/pools/[chain_id]/[pool_id]/page.tsx": {
+        "sha": "0d86de150c8279022730b09ae367557cad50e503",
+        "size": 398
+      },
+      "0xbow-io/privacy-pools-website:src/app/stats/StatsPage.tsx": {
+        "sha": "c84c47c16e6769ef7c7dc5a6539f9a43a736c4c5",
+        "size": 27646
+      },
+      "0xbow-io/privacy-pools-website:src/app/stats/page.tsx": {
+        "sha": "5ba283ede48a6cea38e717eb905c1f189bf8019d",
+        "size": 200
+      },
+      "0xbow-io/privacy-pools-website:src/app/twitter-image.png": {
+        "sha": "957b84d60275fa5ca36963277c243c8bb149f112",
+        "size": 62765
+      },
+      "0xbow-io/privacy-pools-website:src/assets/artifacts/PrivacyPool_V1.wasm": {
+        "sha": "472c1f479d658e3070b5ec85a4c3c2938cb35121",
+        "size": 2110363
+      },
+      "0xbow-io/privacy-pools-website:src/assets/artifacts/groth16_pkey.zkey": {
+        "sha": "44fb5d68d4cf1443e1d684951104c2f0239badd2",
+        "size": 35666834
+      },
+      "0xbow-io/privacy-pools-website:src/assets/background-pattern-dark.png": {
+        "sha": "689341d12d13bfd43d5a64d39ad0d2d5f86e8414",
+        "size": 46564
+      },
+      "0xbow-io/privacy-pools-website:src/assets/background-pattern-light.png": {
+        "sha": "045970b831ee839fd292d341319cdbf4f7353730",
+        "size": 43574
+      },
+      "0xbow-io/privacy-pools-website:src/assets/background.png": {
+        "sha": "dafc554c5b01ce49e00266d5fb7e322a3d897f08",
+        "size": 76300
+      },
+      "0xbow-io/privacy-pools-website:src/assets/coins/ether.tsx": {
+        "sha": "15b9da02b925605214bd8530bde258bce370751a",
+        "size": 6314
+      },
+      "0xbow-io/privacy-pools-website:src/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-300-normal.woff2": {
+        "sha": "7e404fe278a47ef61c751ff0bf6c57fcdbabd2dd",
+        "size": 14796
+      },
+      "0xbow-io/privacy-pools-website:src/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2": {
+        "sha": "a6c77d653d2e5a0692433d058a8dd2238b94aaec",
+        "size": 14812
+      },
+      "0xbow-io/privacy-pools-website:src/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2": {
+        "sha": "99c261038d1394955e815031abc536f4c298c119",
+        "size": 14988
+      },
+      "0xbow-io/privacy-pools-website:src/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-700-normal.woff2": {
+        "sha": "262a671625ed506bfbe0a7471f843f8fff313b5a",
+        "size": 14956
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/arbitrum.svg": {
+        "sha": "6487b5dc1aaaf81a2108220fbdca4557216d7440",
+        "size": 1895
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/base.svg": {
+        "sha": "2786649721dd2399df72f0782c8ab610936becc7",
+        "size": 322
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/bnb.svg": {
+        "sha": "7fe0505e902850618ae93ba69c20c0a918b306e7",
+        "size": 344
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/bold.svg": {
+        "sha": "7a647ff548ff7738dfaceee737fb8e0a9f042764",
+        "size": 345
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/bsc.svg": {
+        "sha": "7fe0505e902850618ae93ba69c20c0a918b306e7",
+        "size": 344
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/dai.svg": {
+        "sha": "2ae2e32ff0ad5d77e34b494ccef99dd121ae40d3",
+        "size": 2737
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/frxusd.svg": {
+        "sha": "f9ff7903565b61309e99415fa09344ffb94c2d57",
+        "size": 407
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/fxusd.svg": {
+        "sha": "6b1f604f8ace1bf84c13e567f96ed186340fce40",
+        "size": 1115
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/gnosis.svg": {
+        "sha": "cf16b89ba3dcd725ec9b8ce1914afd2c76106ccc",
+        "size": 1249
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/info-hover.svg": {
+        "sha": "da9815738d1c322af4e823eba57ffa99fbe8b0fd",
+        "size": 795
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/info.svg": {
+        "sha": "a7b55f836ba8492de2ce771a477b50dcad2c7c73",
+        "size": 782
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/mainnet.svg": {
+        "sha": "eda709597a22951f7ab69473710c4df511b3cf92",
+        "size": 5324
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/mainnet_color.svg": {
+        "sha": "bc0c279c761752bddd0105110c6f5c821a3b780b",
+        "size": 528
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/optimism.svg": {
+        "sha": "098392b7f625b9bd6c41c4a1645e50f950865c72",
+        "size": 1607
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/starknet.svg": {
+        "sha": "6966fb58e5462ce88db07f028152031d495f9b4f",
+        "size": 546
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/susds.svg": {
+        "sha": "66835d0a8251b9617bdbeba2e4471bf54fd5f8de",
+        "size": 1275
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/usd1.svg": {
+        "sha": "b938d56e3fb5afbfaee46c087ff0a688154ff094",
+        "size": 6951
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/usdc.svg": {
+        "sha": "658054d59452dd3a7e58d2f3b76c5f629c0f9638",
+        "size": 1597
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/usde.svg": {
+        "sha": "a0a8c1efa5a76345776907ef43fb6a464742ee34",
+        "size": 2809
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/usds.svg": {
+        "sha": "a420f4315353ccd2bac304116b4277f0957ef0b5",
+        "size": 1171
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/usdt.svg": {
+        "sha": "fac5172475a46a58c8e0020152479956996b94e6",
+        "size": 808
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/wbtc.svg": {
+        "sha": "ea258cc6fd2651f1bb3c6e512932eddf0027dda6",
+        "size": 1686
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/woeth.svg": {
+        "sha": "b35894f0988d9c15874193b2aaac61d428687c0d",
+        "size": 3031
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/wsteth.svg": {
+        "sha": "db12efecd1e0b476ebd07920f9ee461c3b1b1c04",
+        "size": 1485
+      },
+      "0xbow-io/privacy-pools-website:src/assets/icons/yusnd.svg": {
+        "sha": "e8f52c24e794e24966e5bbd49d49087392dbc1db",
+        "size": 2531
+      },
+      "0xbow-io/privacy-pools-website:src/assets/react.svg": {
+        "sha": "6c87de9bb3358469122cc991d5cf578927246184",
+        "size": 4126
+      },
+      "0xbow-io/privacy-pools-website:src/assets/tree.svg": {
+        "sha": "334bf77590ef1c71e59f90ac321994995c6fe6f2",
+        "size": 2771
+      },
+      "0xbow-io/privacy-pools-website:src/components/ActivityTable.tsx": {
+        "sha": "6c0cc8a9252b2c96be81f2c174e2953bed0658d4",
+        "size": 9400
+      },
+      "0xbow-io/privacy-pools-website:src/components/AdvancedNavigation.tsx": {
+        "sha": "8db7953b217c4ec5363b5d76f1d84f534199cf40",
+        "size": 1329
+      },
+      "0xbow-io/privacy-pools-website:src/components/AdvancedViewContainer.tsx": {
+        "sha": "153755b50126bc1d5a971a861c53ac752c9b24eb",
+        "size": 292
+      },
+      "0xbow-io/privacy-pools-website:src/components/AssetSelect.tsx": {
+        "sha": "db4bc3130c6237eea665700f8722238e538e63d7",
+        "size": 4590
+      },
+      "0xbow-io/privacy-pools-website:src/components/BackButton.tsx": {
+        "sha": "d589445f4c0329a5632f4b1ca38f65f104966613",
+        "size": 1123
+      },
+      "0xbow-io/privacy-pools-website:src/components/BaseModal.tsx": {
+        "sha": "fb5c2fc16eacc63f04e97d1ae343bdf364173fc3",
+        "size": 6123
+      },
+      "0xbow-io/privacy-pools-website:src/components/ChainFilterSelect.tsx": {
+        "sha": "0375dd3bb6c13201d2928bb52715e7a00208df89",
+        "size": 5233
+      },
+      "0xbow-io/privacy-pools-website:src/components/ChainSelect.tsx": {
+        "sha": "26ee64bddd1002b9674969ed6cbf313f7b7a0cbf",
+        "size": 6356
+      },
+      "0xbow-io/privacy-pools-website:src/components/CustomRpcButton.tsx": {
+        "sha": "ed4bc14835156499c01ff5f2f03fb15d74b981a9",
+        "size": 2397
+      },
+      "0xbow-io/privacy-pools-website:src/components/DepositAssetSelect.tsx": {
+        "sha": "61741219c5ab261b3095b781ab43ac7907dfad99",
+        "size": 1363
+      },
+      "0xbow-io/privacy-pools-website:src/components/Disclaimer.tsx": {
+        "sha": "40eca64b397d8915b4af092a00e5424e04c0e978",
+        "size": 3153
+      },
+      "0xbow-io/privacy-pools-website:src/components/DottedMenu.tsx": {
+        "sha": "59f006acb1ae0f6752c4166e38c8d8d2efc8230e",
+        "size": 1826
+      },
+      "0xbow-io/privacy-pools-website:src/components/ExtendedTooltip.tsx": {
+        "sha": "f99dceed274b5675fe5ba2c63237f6b8747d60dd",
+        "size": 984
+      },
+      "0xbow-io/privacy-pools-website:src/components/FeatureFlagInitializer.tsx": {
+        "sha": "ea8194821281744f6f89c64611322f4c035ad045",
+        "size": 414
+      },
+      "0xbow-io/privacy-pools-website:src/components/InfoTooltip.tsx": {
+        "sha": "3888d4526967cb56fe1ab7f4527646d33c36c38b",
+        "size": 1319
+      },
+      "0xbow-io/privacy-pools-website:src/components/LayoutComponents.tsx": {
+        "sha": "9eb4cc2a0ea388faaaad2daa73016d20ee207a9a",
+        "size": 1395
+      },
+      "0xbow-io/privacy-pools-website:src/components/Logo.tsx": {
+        "sha": "dcfd5393761b4df637c713f4389b19f69685e69f",
+        "size": 157
+      },
+      "0xbow-io/privacy-pools-website:src/components/MaintenanceBanner.tsx": {
+        "sha": "689f577c4170ebdbed5afc3f088e455da9ce8fb3",
+        "size": 2424
+      },
+      "0xbow-io/privacy-pools-website:src/components/Menu.tsx": {
+        "sha": "27b6b1dd653031306be15f3348bf03087efe0aae",
+        "size": 10633
+      },
+      "0xbow-io/privacy-pools-website:src/components/NewsletterSubscriptionModal.tsx": {
+        "sha": "fd756a6f133a79263a0f06d3488a0285ba0d5036",
+        "size": 6483
+      },
+      "0xbow-io/privacy-pools-website:src/components/NotificationToast.tsx": {
+        "sha": "e44ee3001a55a2f8b98dbe2b301f4f73b729f569",
+        "size": 2175
+      },
+      "0xbow-io/privacy-pools-website:src/components/Pagination.tsx": {
+        "sha": "ea0fd6a1a5435676988ea9c71a1078eb0129840e",
+        "size": 2038
+      },
+      "0xbow-io/privacy-pools-website:src/components/PoolAccountTable.tsx": {
+        "sha": "47bdf352d4cfdd03db548bef3901c76a432676cd",
+        "size": 9213
+      },
+      "0xbow-io/privacy-pools-website:src/components/SafeApp/SafeAppWrapper.tsx": {
+        "sha": "6038d927126a0a6782029db5d201d35831895a98",
+        "size": 1409
+      },
+      "0xbow-io/privacy-pools-website:src/components/SafeApp/index.ts": {
+        "sha": "1439f46ce063bc9c9ea483619a5bc428cae637b3",
+        "size": 51
+      },
+      "0xbow-io/privacy-pools-website:src/components/SignInButton.tsx": {
+        "sha": "1a7e04dbe7a137427c64d6417f2ccf05e2f1540d",
+        "size": 566
+      },
+      "0xbow-io/privacy-pools-website:src/components/StatusChip.tsx": {
+        "sha": "c373cff9e5856bfda8403d9eb385e266fcc83659",
+        "size": 3512
+      },
+      "0xbow-io/privacy-pools-website:src/components/VersionSwitch.tsx": {
+        "sha": "690399a78f8323141835e127f3ac6849646ea65b",
+        "size": 2095
+      },
+      "0xbow-io/privacy-pools-website:src/components/WithdrawAssetSelect.tsx": {
+        "sha": "be9f97e831871b8f88eaef0b6dcf81c53441f476",
+        "size": 4673
+      },
+      "0xbow-io/privacy-pools-website:src/components/index.ts": {
+        "sha": "88926ef08df72f8b0de4158748cb6e03c82ab4e9",
+        "size": 844
+      },
+      "0xbow-io/privacy-pools-website:src/config/chainData.ts": {
+        "sha": "7361783879e400c9867cef4f676eba04fc8f4672",
+        "size": 27111
+      },
+      "0xbow-io/privacy-pools-website:src/config/constants.ts": {
+        "sha": "bcb20d579f1ac7a9bf79204a4aca04386834d1ce",
+        "size": 1126
+      },
+      "0xbow-io/privacy-pools-website:src/config/customRpc.ts": {
+        "sha": "44f607dd1f24ed588fd4754f2fc0192e56011288",
+        "size": 25898
+      },
+      "0xbow-io/privacy-pools-website:src/config/env.ts": {
+        "sha": "c579f74475ad108008b6340f042367b47ebadfe0",
+        "size": 1886
+      },
+      "0xbow-io/privacy-pools-website:src/config/fonts.ts": {
+        "sha": "834fd80f9972ebfc498dc49c4a9842a93eb279a0",
+        "size": 657
+      },
+      "0xbow-io/privacy-pools-website:src/config/index.ts": {
+        "sha": "004ba7eaecbbb33bd00b02950b03ed062a571b9b",
+        "size": 369
+      },
+      "0xbow-io/privacy-pools-website:src/config/metadata.ts": {
+        "sha": "c58f1bca65ec979c7d44f1bdfcddea07d7f0a398",
+        "size": 769
+      },
+      "0xbow-io/privacy-pools-website:src/config/sUSDSAbi.ts": {
+        "sha": "0e116bd1e1b4cb5591590a18a343931801a5e515",
+        "size": 2426
+      },
+      "0xbow-io/privacy-pools-website:src/config/themes/index.ts": {
+        "sha": "cf418e445ca9288fe5f3ac6ce180ceff8f8159ca",
+        "size": 285
+      },
+      "0xbow-io/privacy-pools-website:src/config/themes/muiThemeConfig.ts": {
+        "sha": "aa3d4429782af9e5d90a7db144b00a2b3a77cb82",
+        "size": 8009
+      },
+      "0xbow-io/privacy-pools-website:src/config/themes/rainbowTheme.ts": {
+        "sha": "805754ef80ee50386bebfd8b8aec578d076b1284",
+        "size": 1724
+      },
+      "0xbow-io/privacy-pools-website:src/config/themes/theme.ts": {
+        "sha": "38cb30374859b8bc2256fcf6bc25e244162938ba",
+        "size": 1955
+      },
+      "0xbow-io/privacy-pools-website:src/config/wagmiConfig.ts": {
+        "sha": "55082c5e53efdd7793fb7df916a3cf36f563cc3f",
+        "size": 2179
+      },
+      "0xbow-io/privacy-pools-website:src/config/woethAbi.ts": {
+        "sha": "4c43f49a227662285c1c41de02cf343f944ea53b",
+        "size": 850
+      },
+      "0xbow-io/privacy-pools-website:src/config/yusndAbi.ts": {
+        "sha": "3a050477dd25cac78f392f92384139d56b1a0c2c",
+        "size": 924
+      },
+      "0xbow-io/privacy-pools-website:src/containers/ActionMenu.tsx": {
+        "sha": "d3a7c74c0cbfd3e741dcd967686b9478942e66f0",
+        "size": 318
+      },
+      "0xbow-io/privacy-pools-website:src/containers/ActivityFull.tsx": {
+        "sha": "47fbf77812b2480a30ef77356608b13812a99b4c",
+        "size": 2306
+      },
+      "0xbow-io/privacy-pools-website:src/containers/ActivityPreview.tsx": {
+        "sha": "9306501dadaa52143c1c87bea4c2b3e0497c1f2b",
+        "size": 12116
+      },
+      "0xbow-io/privacy-pools-website:src/containers/AllPoolAccountsPreview.tsx": {
+        "sha": "cbef914d61f05b27893e685fcdff3929d4788e67",
+        "size": 11804
+      },
+      "0xbow-io/privacy-pools-website:src/containers/AllPoolsStats.tsx": {
+        "sha": "12354fd0c9d7c6df418cafe1ba234126087dbee8",
+        "size": 44554
+      },
+      "0xbow-io/privacy-pools-website:src/containers/ChainFilterSelect.tsx": {
+        "sha": "6acc0a39c464b1818f37a210eedf943c39906257",
+        "size": 5093
+      },
+      "0xbow-io/privacy-pools-website:src/containers/ChainTokenSelector.tsx": {
+        "sha": "f369b903b14839e34ef4511a34a10ed6e781b7ed",
+        "size": 12955
+      },
+      "0xbow-io/privacy-pools-website:src/containers/CreateHistoryFile.tsx": {
+        "sha": "adc3b09bf4cec92095444acf5d2cd3a49917e661",
+        "size": 9733
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Footer.tsx": {
+        "sha": "516588347dcabcf8544e198bcc581435daae90fc",
+        "size": 5482
+      },
+      "0xbow-io/privacy-pools-website:src/containers/GlobalPool.tsx": {
+        "sha": "1db1433dc2704792d96ebbeaa823b36b7dff6013",
+        "size": 2781
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Header.tsx": {
+        "sha": "4235eb89ee36f653be1d374fffe58f6215e9ca40",
+        "size": 2878
+      },
+      "0xbow-io/privacy-pools-website:src/containers/LoadHistoryFile.tsx": {
+        "sha": "7c2b7a7409e190eea1ed369834fe593d61a52e33",
+        "size": 5102
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Main.tsx": {
+        "sha": "1a2c4dd56356ee59a5c20939dd3432a73f7d0989",
+        "size": 639
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ActivityDetails/ActivityDetails.tsx": {
+        "sha": "5ce938f5aae1df3606d821adc0fbc6e3e7c7d522",
+        "size": 1173
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ActivityDetails/DataSection.tsx": {
+        "sha": "6a2ac1668ef6a992d86be0967334958a144de73a",
+        "size": 6891
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ActivityDetails/Resume.tsx": {
+        "sha": "c75b05d45460911f96dc20b6eb0f6c1e8e201e55",
+        "size": 2792
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ActivityDetails/Transaction.tsx": {
+        "sha": "ae57204651ede401c623be4cc67a218c3956a5cf",
+        "size": 1833
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ActivityDetails/index.ts": {
+        "sha": "2cc14895e87eca1eb9e5177ebb01a8a98317fb74",
+        "size": 35
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Connect.tsx": {
+        "sha": "5f1c77a778fb1089b0121a3fbfbf5825bf6d2127",
+        "size": 4305
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/CustomRpc/CustomRpc.tsx": {
+        "sha": "9c48e477e065e75f3d18742c9abf281f9269e604",
+        "size": 21606
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/CustomRpc/index.tsx": {
+        "sha": "8b38c00999f61ec53589a3d0b6630cf2b31c814c",
+        "size": 29
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Deposit/Deposit.tsx": {
+        "sha": "c41565d17a585874399ffd46308194cb046bd28f",
+        "size": 274
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Deposit/DepositForm.tsx": {
+        "sha": "3437ced2fdc8531c7a923e98e955a3948489648c",
+        "size": 35924
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Deposit/index.ts": {
+        "sha": "005f7823faba7974a686744a57ba3639106dc009",
+        "size": 58
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ExitConfirm/ExitConfirm.tsx": {
+        "sha": "ab7f2c0893a1dc0508760c21d190c2651ad41e90",
+        "size": 3659
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/ExitConfirm/index.tsx": {
+        "sha": "6dfecae27f5a6cc14d38a131f58033b274089ebb",
+        "size": 50
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/GeneratingZkProof/AnimatedTree.tsx": {
+        "sha": "d6f2de4949ad1ee6504afe2d9da4e6261af73cf2",
+        "size": 5393
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/GeneratingZkProof/Generating.tsx": {
+        "sha": "beb3d523294bde325521a80840b33f05d4674046",
+        "size": 5736
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/GeneratingZkProof/index.ts": {
+        "sha": "0d4220c72e747f398a191dc6d3cf2a3f2a19d726",
+        "size": 30
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/LinksSection.tsx": {
+        "sha": "9699aeead28a5d918b6507e5d4a42e0bc2027093",
+        "size": 1527
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/PoolDetails/DetailsButtons.tsx": {
+        "sha": "01a9bfeacd63fa9189ea067f40e3a20e17da1d06",
+        "size": 2213
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/PoolDetails/DetailsHeader.tsx": {
+        "sha": "5794d7a1359f8cf48bd2dcb0278100400f4f7774",
+        "size": 1970
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/PoolDetails/Resume.tsx": {
+        "sha": "a601a1aa29fbf813f31ead512faf6325b7bd6184",
+        "size": 1781
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/PoolDetails/WithdrawalsTable.tsx": {
+        "sha": "fc7db4cffe1de31499893f00fb6ae814c4cbef9a",
+        "size": 5825
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/PoolDetails/index.tsx": {
+        "sha": "51c6305909f0d650ab01a579a324364206e22352",
+        "size": 1149
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Processing/DataSection.tsx": {
+        "sha": "392b401d1e876d57226c5938fd213229f3553f8d",
+        "size": 1930
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Processing/Processing.tsx": {
+        "sha": "4ee92f64fb8c2fc52306c393d5ef3680e9ae1dc9",
+        "size": 3270
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Processing/index.ts": {
+        "sha": "17b4662c981c2def6b67219c1e3947b0d55361a8",
+        "size": 30
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/DataSection.tsx": {
+        "sha": "2cae8fda6e834d1e273961894244f34a752d0fd8",
+        "size": 17193
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/ExitMessage.tsx": {
+        "sha": "ac1c747c946102cfa91e77adf3a1bc4d350eff69",
+        "size": 1188
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/FeeBreakdown.tsx": {
+        "sha": "bcd146b6987dc20651ba1e1a8513944741588597",
+        "size": 9429
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/PoolAccountSection.tsx": {
+        "sha": "44212758672b0eca4f2ef8add082c107b5562cbb",
+        "size": 3820
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/Review.tsx": {
+        "sha": "47ff05df02fd0c00785f30b4f6880f66a883c1dd",
+        "size": 11880
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Review/index.ts": {
+        "sha": "591a2c623aeb334af027270abf4dea842bab045b",
+        "size": 26
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/SelfReport/SelfReport.tsx": {
+        "sha": "761d0fad122178ffdeef0d535da5654effb3c45e",
+        "size": 4855
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/SelfReport/index.tsx": {
+        "sha": "ad05d8ec39d3dfd4ae6e372407b353ba86eb69d4",
+        "size": 30
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Success/Success.tsx": {
+        "sha": "6616b4985365fc8758b5aed5242966ea535e8693",
+        "size": 1450
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Success/ValueSection.tsx": {
+        "sha": "84d779083e3da15efe2487fefcd8f93f28b30abf",
+        "size": 3563
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Success/index.ts": {
+        "sha": "21ceccf0ace3a41a097de59b18dd033beeb0f9ee",
+        "size": 27
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/AmountInputSection.tsx": {
+        "sha": "5393d19ab3b20ab7d7ee50616a96cd53a4c0f628",
+        "size": 4911
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/PoolAccountSelectorSection.tsx": {
+        "sha": "6b1cdd19050f17beb9077f4bf97511fb56a58d2d",
+        "size": 1566
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/RelayerSelectorSection.tsx": {
+        "sha": "4bd33132521d689100849c82888fe535986084f4",
+        "size": 3164
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/Withdraw.tsx": {
+        "sha": "a35cfda0f6c4aa0145c94a374fa25c3398bdb90e",
+        "size": 279
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/WithdrawForm.tsx": {
+        "sha": "9cc0763cc92dc1fcb1c2ef5b5019b55ab5c36a73",
+        "size": 18407
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/Withdraw/index.ts": {
+        "sha": "fab33deb49ab673d500dc9caea1c65bae0bc8fd3",
+        "size": 60
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Modals/index.tsx": {
+        "sha": "4d0621fb48454c4390819ffb2862c84092fdc2a4",
+        "size": 1084
+      },
+      "0xbow-io/privacy-pools-website:src/containers/NotificationContainer.tsx": {
+        "sha": "8b67354a7d7529495c462e20d1c7a213d5bafe29",
+        "size": 957
+      },
+      "0xbow-io/privacy-pools-website:src/containers/PoolAccountsFull.tsx": {
+        "sha": "5b00ed803a647299268c999d00e88c3ac0b66c3c",
+        "size": 3588
+      },
+      "0xbow-io/privacy-pools-website:src/containers/PoolAccountsPreview.tsx": {
+        "sha": "92df8c26f61d3a58699c546dfa25f9909a7986cf",
+        "size": 5230
+      },
+      "0xbow-io/privacy-pools-website:src/containers/SeedPhraseForm.tsx": {
+        "sha": "456023a76da2df2b3ac296202851024744b25b3e",
+        "size": 16430
+      },
+      "0xbow-io/privacy-pools-website:src/containers/UserPoolsStats.tsx": {
+        "sha": "94b4926c61e9192acade34d090b5d035ab259791",
+        "size": 18613
+      },
+      "0xbow-io/privacy-pools-website:src/containers/Welcome.tsx": {
+        "sha": "a6e42c6ee90b3fca63eead397c2c48711771b555",
+        "size": 17317
+      },
+      "0xbow-io/privacy-pools-website:src/containers/index.ts": {
+        "sha": "1a22759fbbe8000a4335cec91f8d3601f67454bd",
+        "size": 621
+      },
+      "0xbow-io/privacy-pools-website:src/contexts/QuoteContext.tsx": {
+        "sha": "8992629d14dc6d2ddc8d473bc47b53f8eb17213c",
+        "size": 6168
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/context/useAccountContext.ts": {
+        "sha": "fa7c5a9b86439796f85e68fac05cab3669d91bd0",
+        "size": 338
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/context/useAuthContext.ts": {
+        "sha": "770dcf28fd0383a56eb6bcd7992ba0b9f3dfb711",
+        "size": 321
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/context/useChainContext.ts": {
+        "sha": "2d50c2bd61bdff2ba645e0908c472e50bb9088df",
+        "size": 327
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/context/useNotificationsContext.ts": {
+        "sha": "e8e31e6379324363a80278edfdd814503e92b818",
+        "size": 337
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/context/usePoolAccountsContext.ts": {
+        "sha": "5da6f1b762a91a897f28d1f5bbb7af6dff240fe5",
+        "size": 369
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/index.ts": {
+        "sha": "19f713fc02cdeab9b0cc5508ab5c5add02d5d56c",
+        "size": 1037
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useASP.ts": {
+        "sha": "028fceef6a370e5a54659c9b3c40aea07a248e01",
+        "size": 6557
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useAccountManager.ts": {
+        "sha": "06e4a4d7299f7234b472c8a0d9ffe25ada7e50a5",
+        "size": 3572
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useAccountType.ts": {
+        "sha": "8559c8de5eea3193597a19f586c1012053a8a8b6",
+        "size": 5326
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useActivityAssetPrice.ts": {
+        "sha": "433682234a58a3053190b1df8e9a9023ddd327e0",
+        "size": 2176
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useAdvancedView.ts": {
+        "sha": "c877194e8fee7a1b3567a038aada00f511524077",
+        "size": 3084
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useCircuitPreloader.ts": {
+        "sha": "af6565c1ae11f9f8667f60d0ee99557cacaf5e81",
+        "size": 1687
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useCustomConnect.tsx": {
+        "sha": "80b82e2ba20e707ea089e7a7a0a1789d4624c8bc",
+        "size": 1709
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useDeposit.ts": {
+        "sha": "eebe29bac509be688d62a960786ed44ae93241e6",
+        "size": 26627
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useExit.ts": {
+        "sha": "26d2fb4025cdcb31c56e147c238a542faf7fee9c",
+        "size": 12934
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useExternalServices.ts": {
+        "sha": "af67d95af8796cf350a31a428e731cc2f4246f1d",
+        "size": 860
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useFeatureFlag.ts": {
+        "sha": "e0e92af8780b54e300bc09fa32fee30a7aca63c1",
+        "size": 1428
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useGlobalASP.ts": {
+        "sha": "dfbe58365bc6d735c6237e9762ab481bcdc83aba",
+        "size": 9693
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useGoTo.ts": {
+        "sha": "4aef8489e45ed1dbe585ff1fbee72ab1c01fc619",
+        "size": 344
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useModal.ts": {
+        "sha": "f03470d228b2ecc9ecb45634af864ea501a99771",
+        "size": 298
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useRelayer.ts": {
+        "sha": "fb636a4f2e95311b134d3aab6b8f39fc960d5250",
+        "size": 1428
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useRequestQuote.ts": {
+        "sha": "3bead0743d47bfa89b389bf74a9be94a22fec502",
+        "size": 13699
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useSafeApp.ts": {
+        "sha": "cb40980e4f9a6b5ef28b8ffc3613adf4c2da51ce",
+        "size": 953
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useSafeTransactions.ts": {
+        "sha": "7603da691ddb4fdf96ec8f56e5e7cef771558d8c",
+        "size": 3184
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useSelfReport.ts": {
+        "sha": "afb9e0cb660274309da2696ead8b8b900bde1ada",
+        "size": 2723
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useStore.ts": {
+        "sha": "1d49a9a3adf10606d54e34cd497e11bea3114193",
+        "size": 334
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useTransactionFee.ts": {
+        "sha": "f66860889d0cca94b58d9e268a6a4a96be3da3e6",
+        "size": 1288
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useWithdraw.ts": {
+        "sha": "bd309b7ddd1239f8cd727be9bfd2771f4dddf6ee",
+        "size": 22439
+      },
+      "0xbow-io/privacy-pools-website:src/hooks/useZKProofWorker.ts": {
+        "sha": "2700b0192978a84fa8970203ca6fdeb3672643cb",
+        "size": 3556
+      },
+      "0xbow-io/privacy-pools-website:src/instrumentation-client.ts": {
+        "sha": "90387c790d3c4dbc7447a361a3d41efa2d0800c4",
+        "size": 791
+      },
+      "0xbow-io/privacy-pools-website:src/instrumentation.ts": {
+        "sha": "8aff09f087d02cf9dd569f816ead21f24384aa84",
+        "size": 328
+      },
+      "0xbow-io/privacy-pools-website:src/middleware.ts": {
+        "sha": "729c525766ac3341ba87c305b29d1f07a906f767",
+        "size": 966
+      },
+      "0xbow-io/privacy-pools-website:src/migration/api/migrationRelayerClient.ts": {
+        "sha": "64ebf65148e51405096430a6585e280910afb39d",
+        "size": 7888
+      },
+      "0xbow-io/privacy-pools-website:src/migration/api/mockMigrationRelayerClient.ts": {
+        "sha": "4be11bd23331039ae13aa76f495818a9e05c4b1f",
+        "size": 2863
+      },
+      "0xbow-io/privacy-pools-website:src/migration/config/runtime.ts": {
+        "sha": "364e5d83815c3e98148b6fcf63d39d3c5fe07f87",
+        "size": 721
+      },
+      "0xbow-io/privacy-pools-website:src/migration/hooks/useMigration.tsx": {
+        "sha": "ee36ce3401cffdc8a89995a74b0bd927068a9af4",
+        "size": 8479
+      },
+      "0xbow-io/privacy-pools-website:src/migration/hooks/useMigrationRelayer.ts": {
+        "sha": "c0953592a610141c6b7d72674237daf04587cca0",
+        "size": 1011
+      },
+      "0xbow-io/privacy-pools-website:src/migration/index.ts": {
+        "sha": "3deb74ca92377e329c004bb663fc869bb7d46cf1",
+        "size": 60
+      },
+      "0xbow-io/privacy-pools-website:src/migration/proof/buildMigrationProofs.ts": {
+        "sha": "84932e9c515a7122315af2f1e3c16900b6ba0d35",
+        "size": 6382
+      },
+      "0xbow-io/privacy-pools-website:src/migration/proof/buildMulticallPayloads.ts": {
+        "sha": "85e4478de43544e6b45740d6856429aad5babf55",
+        "size": 3001
+      },
+      "0xbow-io/privacy-pools-website:src/migration/state/buildMigrationReadinessSnapshot.ts": {
+        "sha": "88d4c5f58ce4d2d3d92d3b9a968d7c69a7e6e48e",
+        "size": 3601
+      },
+      "0xbow-io/privacy-pools-website:src/migration/types/migration.ts": {
+        "sha": "4d932d7db6bccc6a6c0fe81af6a8413fc84d9dd4",
+        "size": 1644
+      },
+      "0xbow-io/privacy-pools-website:src/migration/types/relayer.ts": {
+        "sha": "9d192693ed1467a45d5695a23b594b7dd1e6bfac",
+        "size": 897
+      },
+      "0xbow-io/privacy-pools-website:src/migration/ui/MigrationBanner.tsx": {
+        "sha": "4fb7a0275ef52b7d4bc8921ff9a6e6b2c87c0603",
+        "size": 3114
+      },
+      "0xbow-io/privacy-pools-website:src/migration/ui/MigrationGate.tsx": {
+        "sha": "eaafabc7d2754438dca458edf135fbd6cd8b4fa1",
+        "size": 565
+      },
+      "0xbow-io/privacy-pools-website:src/migration/ui/MigrationModal.tsx": {
+        "sha": "91c5995a631f1d0695692206d9bcf6e48cae26d3",
+        "size": 5534
+      },
+      "0xbow-io/privacy-pools-website:src/migration/ui/index.ts": {
+        "sha": "c4f7104c7f02ec7a8f8206c29335b7d6e1e58d33",
+        "size": 102
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/asp.ts": {
+        "sha": "c4ea810de4039d7777c07ef056acd78dd3d2444a",
+        "size": 4525
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/constants.ts": {
+        "sha": "1b80308642266d6c05d235087b419fbe1fb14a3f",
+        "size": 1402
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/executeMigrationFlow.ts": {
+        "sha": "86378f03cdf18747dd70aaecb08596c807b83475",
+        "size": 2144
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/fetchDeclinedLabels.ts": {
+        "sha": "f8b13c20cb9ac5ecb8b620eb32d9d1c99757d13c",
+        "size": 3096
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/helpers.ts": {
+        "sha": "78b8a8aac06433629b149c79519ade4180956208",
+        "size": 4507
+      },
+      "0xbow-io/privacy-pools-website:src/migration/utils/misc.ts": {
+        "sha": "2f7759a7a1b9708d1bb937b78a0812b7d00ed2d1",
+        "size": 602
+      },
+      "0xbow-io/privacy-pools-website:src/providers/AccountProvider.tsx": {
+        "sha": "ab4311803edc6b914fd3dca466c2000a8600359c",
+        "size": 20209
+      },
+      "0xbow-io/privacy-pools-website:src/providers/AuthProvider.tsx": {
+        "sha": "57d9b2da4e53f7b90171fcc19c1b2c235ff53dfe",
+        "size": 2027
+      },
+      "0xbow-io/privacy-pools-website:src/providers/ChainProvider.tsx": {
+        "sha": "409c652f1fa32779fc36fc99d56a6636e098a96b",
+        "size": 14771
+      },
+      "0xbow-io/privacy-pools-website:src/providers/CircuitProvider.tsx": {
+        "sha": "45093b0c3738887c2215c100799d351eb326b063",
+        "size": 853
+      },
+      "0xbow-io/privacy-pools-website:src/providers/ModalProvider.tsx": {
+        "sha": "77c762034eb4ff7b31d7897633202ceaeef1a8cd",
+        "size": 1063
+      },
+      "0xbow-io/privacy-pools-website:src/providers/NotificationProvider.tsx": {
+        "sha": "829977ae8e20c2d6bb7997a78cc260f153ce7ccd",
+        "size": 1480
+      },
+      "0xbow-io/privacy-pools-website:src/providers/PoolAccountsProvider.tsx": {
+        "sha": "5e332f8d84a2f8a49fdafcdb6e1aa9fd1c61aea1",
+        "size": 6081
+      },
+      "0xbow-io/privacy-pools-website:src/providers/SafeProvider.tsx": {
+        "sha": "21bc20781d26ca3ed01a2657db3016c17e768349",
+        "size": 274
+      },
+      "0xbow-io/privacy-pools-website:src/providers/ThemeProvider.tsx": {
+        "sha": "44dc8b56e2b6b5a56ffb5f574b1a9a4853b70472",
+        "size": 869
+      },
+      "0xbow-io/privacy-pools-website:src/providers/WalletProvider.tsx": {
+        "sha": "9101f4d0e4e7ff97881efa0d1ceb7840e32eecc6",
+        "size": 826
+      },
+      "0xbow-io/privacy-pools-website:src/providers/index.tsx": {
+        "sha": "763821b806e81a06740047528bc2c22b1a17c61e",
+        "size": 1566
+      },
+      "0xbow-io/privacy-pools-website:src/types/asp.ts": {
+        "sha": "1dca7b99971e95a400aa14d8fba8407179a8d383",
+        "size": 3525
+      },
+      "0xbow-io/privacy-pools-website:src/types/config.ts": {
+        "sha": "894033b26dca1e6406b0cc037cc11d30120fffe0",
+        "size": 938
+      },
+      "0xbow-io/privacy-pools-website:src/types/cookies.ts": {
+        "sha": "72247c41625624af554435a8a55024f3cb0d7d49",
+        "size": 257
+      },
+      "0xbow-io/privacy-pools-website:src/types/data.ts": {
+        "sha": "71a1d9f53562df514b9fbaaa4d83759630193c09",
+        "size": 187
+      },
+      "0xbow-io/privacy-pools-website:src/types/declarations/customTheme.d.ts": {
+        "sha": "647220e0ba46f9255d9ea8b0eaa112049e99815a",
+        "size": 640
+      },
+      "0xbow-io/privacy-pools-website:src/types/declarations/wasm.d.ts": {
+        "sha": "63cc26f5f85809a9fc46314ddb876d83a382ea32",
+        "size": 79
+      },
+      "0xbow-io/privacy-pools-website:src/types/declarations/zkey.d.ts": {
+        "sha": "824b57ea4575568a4a54e7850122884a00aa96d2",
+        "size": 79
+      },
+      "0xbow-io/privacy-pools-website:src/types/error.ts": {
+        "sha": "dd338bb1b3e556fc669bc2b7d55d2c7c3f513a19",
+        "size": 136
+      },
+      "0xbow-io/privacy-pools-website:src/types/events.ts": {
+        "sha": "1a2a9fca947307e771dfb82d7b81d219cd896087",
+        "size": 1574
+      },
+      "0xbow-io/privacy-pools-website:src/types/index.ts": {
+        "sha": "cd071cb169123bb47878d6f97ea743371ed7c26f",
+        "size": 339
+      },
+      "0xbow-io/privacy-pools-website:src/types/modal.ts": {
+        "sha": "2ba6bc9cae7b242a10f419a31a5bd691039c8796",
+        "size": 475
+      },
+      "0xbow-io/privacy-pools-website:src/types/notification.ts": {
+        "sha": "a7017984487ada0c4de3efa03486920735179d0b",
+        "size": 212
+      },
+      "0xbow-io/privacy-pools-website:src/types/point.ts": {
+        "sha": "cd6cdaf90d9414ebb3aff5a4e78cfcf1071703b5",
+        "size": 77
+      },
+      "0xbow-io/privacy-pools-website:src/types/poolAccount.ts": {
+        "sha": "d6a07d8eecfebd675115b4a01a949bed0ea3c2dc",
+        "size": 824
+      },
+      "0xbow-io/privacy-pools-website:src/types/proof.ts": {
+        "sha": "0f604b2219f7fdcb0480a9b99bb74479b9b1ae5a",
+        "size": 465
+      },
+      "0xbow-io/privacy-pools-website:src/types/relayer.ts": {
+        "sha": "60b69b0f3a5f1a4cff2fd8c8fc48c5396b32be13",
+        "size": 4088
+      },
+      "0xbow-io/privacy-pools-website:src/types/sdk.ts": {
+        "sha": "a633e2d401f02849eca6eeaf0e897e354fc03960",
+        "size": 287
+      },
+      "0xbow-io/privacy-pools-website:src/types/theme.ts": {
+        "sha": "60ba8ad7cc24bc4cb83a817f320a8e7696352173",
+        "size": 627
+      },
+      "0xbow-io/privacy-pools-website:src/utils/abi.ts": {
+        "sha": "11b9b5ec21e5cf41a7e929159c284ab3d74520fe",
+        "size": 28774
+      },
+      "0xbow-io/privacy-pools-website:src/utils/accountStatus.ts": {
+        "sha": "58dee807a427f890b811035f01c8f950f7b5a958",
+        "size": 1722
+      },
+      "0xbow-io/privacy-pools-website:src/utils/allowance.ts": {
+        "sha": "dbca276caafa5ead9072e96fadc7fd86d3697718",
+        "size": 1562
+      },
+      "0xbow-io/privacy-pools-website:src/utils/alternativeTokenDeposit.ts": {
+        "sha": "6855dce5699bd67bb1898561d41431f2c347d023",
+        "size": 4892
+      },
+      "0xbow-io/privacy-pools-website:src/utils/anonymitySet.ts": {
+        "sha": "2f5a4591afd3161c4a5710a3f69a7d24f054a96c",
+        "size": 1662
+      },
+      "0xbow-io/privacy-pools-website:src/utils/aspClient.ts": {
+        "sha": "3a8696df386c9dd47ff552dcb23e2ff9aa82b5e8",
+        "size": 7748
+      },
+      "0xbow-io/privacy-pools-website:src/utils/blockAnchors.ts": {
+        "sha": "a071cbb4ef44afe883c05dc500badbc285c0fbc2",
+        "size": 8569
+      },
+      "0xbow-io/privacy-pools-website:src/utils/blockTimestamps.ts": {
+        "sha": "c056fb1b7b719c83994b3de2bdf981a113e7d289",
+        "size": 10619
+      },
+      "0xbow-io/privacy-pools-website:src/utils/calculateDeposits.ts": {
+        "sha": "ccee905e45cae36dd8b008aba20a8340d95bf59b",
+        "size": 833
+      },
+      "0xbow-io/privacy-pools-website:src/utils/clipboard.ts": {
+        "sha": "9671c83004dd86482217a0428dcb62e2fecf1449",
+        "size": 3809
+      },
+      "0xbow-io/privacy-pools-website:src/utils/dataService.ts": {
+        "sha": "8c8db7933d9c8daea6659e31b2f80848954c8325",
+        "size": 3548
+      },
+      "0xbow-io/privacy-pools-website:src/utils/eip7702.ts": {
+        "sha": "3ff13e196d7327e71d91ac3c34e4065e96b59ba9",
+        "size": 6763
+      },
+      "0xbow-io/privacy-pools-website:src/utils/fetchTokenPrice.ts": {
+        "sha": "e9c810a46b08edd1a64c714547a4ae298927c54e",
+        "size": 6877
+      },
+      "0xbow-io/privacy-pools-website:src/utils/format.ts": {
+        "sha": "cfd162bdcf91d86112f94988bb7768fa822086d6",
+        "size": 4271
+      },
+      "0xbow-io/privacy-pools-website:src/utils/index.ts": {
+        "sha": "d3b5dbf80c9ce76a99a9b2bcfac1612837e1a844",
+        "size": 749
+      },
+      "0xbow-io/privacy-pools-website:src/utils/logTimestampFill.ts": {
+        "sha": "c8d08011f7437c2db5418595f2ce94e9046c45a6",
+        "size": 9009
+      },
+      "0xbow-io/privacy-pools-website:src/utils/misc.ts": {
+        "sha": "b04f1ae4bf93b404c2829bc93f45375c26e6efd6",
+        "size": 4343
+      },
+      "0xbow-io/privacy-pools-website:src/utils/poolUnits.ts": {
+        "sha": "d91f170da473d3c933150afb51164e8f2cb8621d",
+        "size": 2641
+      },
+      "0xbow-io/privacy-pools-website:src/utils/poolUtils.ts": {
+        "sha": "f1a150b94cc1a5cc3735c4e141e70708ad693a9f",
+        "size": 2136
+      },
+      "0xbow-io/privacy-pools-website:src/utils/priceFreshness.ts": {
+        "sha": "ae745340d40f04005018c16d62ef19a6cb68516a",
+        "size": 930
+      },
+      "0xbow-io/privacy-pools-website:src/utils/proof.ts": {
+        "sha": "6d827993e594dcb3af10c2e402fbaabd20e7a2b9",
+        "size": 3358
+      },
+      "0xbow-io/privacy-pools-website:src/utils/quotePhases.ts": {
+        "sha": "2d11e9968e24aa585c15c5cf3e2c103805ef651e",
+        "size": 5901
+      },
+      "0xbow-io/privacy-pools-website:src/utils/relayedReceipt.ts": {
+        "sha": "bf8379b8c59e4af1cd6572739f9c365e36a8caac",
+        "size": 11844
+      },
+      "0xbow-io/privacy-pools-website:src/utils/relayerClient.ts": {
+        "sha": "6c089d785a0e16f161c13c121500698c8345df0f",
+        "size": 2716
+      },
+      "0xbow-io/privacy-pools-website:src/utils/router.ts": {
+        "sha": "b6aabf9ec21a7dc333e5f8a9c39e3b9635a82cf7",
+        "size": 691
+      },
+      "0xbow-io/privacy-pools-website:src/utils/sUSDSYield.ts": {
+        "sha": "1d874f3e60c91b55e37ccde2f9e16fb9a5d83556",
+        "size": 3296
+      },
+      "0xbow-io/privacy-pools-website:src/utils/safe.ts": {
+        "sha": "b3bca399a623ec68cfdc6b0cf5215634bee5b806",
+        "size": 6631
+      },
+      "0xbow-io/privacy-pools-website:src/utils/sdk.ts": {
+        "sha": "4e32989ce89aef606a906ea74b61712a16fb56b7",
+        "size": 18193
+      },
+      "0xbow-io/privacy-pools-website:src/utils/seedPhrase.ts": {
+        "sha": "af828c682fe4e0773665194db5ba06f056c62d1f",
+        "size": 911
+      },
+      "0xbow-io/privacy-pools-website:src/utils/seedSignature.ts": {
+        "sha": "30a0a53fe16209df888cb6535c9bf3e8019957fc",
+        "size": 2432
+      },
+      "0xbow-io/privacy-pools-website:src/utils/selectedPoolAccount.ts": {
+        "sha": "876b24313f16ef4c31cc197f8f16a562a7cfcad9",
+        "size": 1942
+      },
+      "0xbow-io/privacy-pools-website:src/utils/smartWallets.ts": {
+        "sha": "6e4a23a8270b5a2779c7cf1ad3cd9d5ef6e9d63d",
+        "size": 2180
+      },
+      "0xbow-io/privacy-pools-website:src/utils/successPoolAccount.ts": {
+        "sha": "4b86b868be8643f5545aa9f115472ad5a2eae264",
+        "size": 731
+      },
+      "0xbow-io/privacy-pools-website:src/utils/telemetry.ts": {
+        "sha": "8e53d35378ebbf632f622ffdc303572d48718de3",
+        "size": 2380
+      },
+      "0xbow-io/privacy-pools-website:src/utils/v2Link.ts": {
+        "sha": "dff579fa20766c6355c02c13fab21467c6e929e5",
+        "size": 442
+      },
+      "0xbow-io/privacy-pools-website:src/utils/variables.ts": {
+        "sha": "9634d1f543dd2f6de47452cfe02b158f5d081764",
+        "size": 535
+      },
+      "0xbow-io/privacy-pools-website:src/utils/walletSeed.ts": {
+        "sha": "b6a02dc59e558dbc7b2798a8fb75348466aa690b",
+        "size": 3014
+      },
+      "0xbow-io/privacy-pools-website:src/utils/withdraw.ts": {
+        "sha": "c47b3ca4fafcd3fc61c6b63d2a038c6be61256dc",
+        "size": 1017
+      },
+      "0xbow-io/privacy-pools-website:src/workers/zkProofWorker.ts": {
+        "sha": "a5e22bb763879613c9efd3ef91d70ea7bb9b082e",
+        "size": 3290
+      }
+    },
     "audits": {
       "0xbow-io/privacy-pools-core:audit/circuits_audit_oxorio.md": {
         "sha": "6aeca054627c981ca5feab8d818d7a48c171e44d",

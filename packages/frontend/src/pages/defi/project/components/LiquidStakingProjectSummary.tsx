@@ -1,4 +1,8 @@
-import { formatCurrency } from '@l2beat/shared-pure'
+import {
+  formatCurrency,
+  LIQUID_STAKING_RISKS,
+  type LiquidStakingLatestValue,
+} from '@l2beat/shared-pure'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import {
@@ -6,10 +10,7 @@ import {
   type ProjectSummaryStatProps,
 } from '~/components/projects/ProjectSummaryStat'
 import { TableValueCell } from '~/components/table/cells/TableValueCell'
-import type {
-  LiquidStakingLatestValue,
-  ProjectLiquidStakingSummary,
-} from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import type { ProjectLiquidStakingSummary } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
 import { StakedEthShare } from '../../liquid-staking/components/StakedEthShare'
 import {
   formatLatestValue,
@@ -18,7 +19,6 @@ import {
   type LiquidStakingMetric,
   TVL_TOOLTIP,
 } from '../../liquid-staking/liquidStakingMetrics'
-import { LIQUID_STAKING_RISKS } from '../../liquid-staking/liquidStakingRisks'
 
 /** The project's row of the liquid staking table, with its latest yield and cost of exit. */
 export function LiquidStakingProjectSummary({

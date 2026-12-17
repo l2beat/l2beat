@@ -8,7 +8,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Flow
 
-1. **Deposit.** You fund an L1 deposit address called a SIPA, and anyone can sweep it into the portal. USDC and USDT are swapped to DAI through Curve. After fees, an Inbox message credits private notes on Aztec. Reusing a SIPA links its deposits.
+1. **Deposit.** You fund an L1 deposit address called a SIPA, and anyone can sweep it into the portal. USDC is swapped to DAI through Maker's PSM, USDT through Curve. After fees, an Inbox message credits private notes on Aztec. Reusing a SIPA links its deposits.
 2. **Pay.** You add a name as a contact, and the wallet reads its Aztec address from the onchain registry and sends a private transfer.
 3. **Withdraw.** Aztec proves the withdrawal message, an enclave co-signs it and the portal pays out DAI on Ethereum. A relayer submits it, or the user's own wallet after an hour. A swap escrow can instead pay out USDC, USDT or ETH, and give a fresh recipient ETH for gas.
 
@@ -18,7 +18,7 @@ Accounts sign with a passkey. The released wallet creates it only in Apple's, Go
 
 ### App
 
-The ratings cover DAI payments and sUSDS savings in Desktop, which runs local code. Its endpoint settings replace the Aztec node, the frozen v5 network's node, the Ethereum endpoint and the enclave. Outside them, the wallet asks PublicNode's Optimism endpoint whether each withdrawal recipient is an ether.fi Cash account. Aztec Labs always serves the two unsigned contract lists, and replacing them can redirect future deposits and payments. Another unsigned list turns on withdrawals to other chains through Across. Such a withdrawal's quote sends Across the amount and route, and its status check the [transaction hash](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/features/withdraw/bridgeOutQuote.ts#L248-L256). The wallet reads the payout from that chain's public endpoint, outside the settings. Its account service learns which account is open on every launch.
+The ratings cover DAI payments and sUSDS savings in Desktop, which runs local code. Its endpoint settings replace the Aztec node, the frozen v5 network's node, the Ethereum endpoint and the enclave. Outside them, the wallet asks PublicNode's Optimism endpoint whether each withdrawal recipient is an ether.fi Cash account. Aztec Labs always serves the two unsigned contract lists, and replacing them can redirect future deposits and payments. Another unsigned list turns on withdrawals to other chains through Across. Such a withdrawal's quote sends Across the amount and route, and its status check the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout from that chain's public endpoint, outside the settings. Its account service learns which account is open on every launch.
 
 The hosted wallet reloads code on every visit. Its owner can read viewing keys and request harmful passkey signatures through misleading prompts.
 
@@ -26,7 +26,7 @@ The hosted wallet reloads code on every visit. Its owner can read viewing keys a
 
 Savings hold sUSDS in a second portal with its own L2 token and the same enclaves. A move in withdraws DAI to a deterministic SkyEscrow, which converts it through USDS into sUSDS shares and deposits them into the sUSDS portal. A move out reverses both legs into the DAI portal. Each move publishes its DAI and share amounts, tied by the escrow. Moving a whole position out republishes the share amount it went in with. The wallet moves sUSDS only to and from the user's own DAI balance.
 
-A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on Morpho, moved in from DAI through Maker's PSM in one transaction. Desktop does not offer it.
+A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on Morpho, moved in from DAI through Maker's PSM in one transaction.
 
 ### Names
 
@@ -54,7 +54,7 @@ The assessed wallet screens withdrawal recipients through Predicate, via zk.mone
 
 ### Fees and limits
 
-A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A name costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
+A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
 
 Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. Modified code can pay with the account's own Fee Juice.
 
@@ -64,7 +64,7 @@ DAI deposits, payments and withdrawals are capped at {{transactionAmountCap}} ea
 
 ### Anonymity set
 
-Deposit addresses come from two factories. The chart traces depositors through the older factory's addresses and counts each address of the newer one as one depositor. Each migration counts as one depositor, since its v5 refund names no funder. Moves out of savings count no depositor, since the mover already holds funds in zk.money.
+Deposit addresses come from three generations of factories. The chart traces depositors through the first generation's addresses and counts each address of the later ones as one depositor. Each migration counts as one depositor, since its v5 refund names no funder. Moves out of savings count no depositor, since the mover already holds funds in zk.money.
 
 ### Source verification
 

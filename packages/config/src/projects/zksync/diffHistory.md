@@ -1,3 +1,140 @@
+Generated with discovered.json: 0x780b6c85918d3a66688e068617f454194ae55a80
+
+# Diff at Mon, 14 Dec 2026 17:53:29 GMT:
+
+- id: 8051c258
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1784806565
+- current timestamp: 1784806565
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1784806565 (main branch discovery), not current.
+
+```diff
+    contract Multisig 1 (eth:0x002A5dc50bbB8d5808e418Aeeb9F060a2Ca17346) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZkSyncLiteSunsetClaimDistributorL1 (eth:0x0a14B696350546110a0D8acDb86226983af9D2a0) [N/A] {
+    +++ description: Distributor smart contract that holds tokens migrated from zksync lite rollup contract and allows users withdrawing them.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract Multisig 2 (eth:0x19eD6cc20D44e5cF4Bb4894F50162F72402d8567) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Multisig 3 (eth:0x225d3822De44E58eE935440E0c0B829C4232086e) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Governance (eth:0x34460C0EB5074C29A9F6FE13b8e7E23A0D08aF01) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenGovernance (eth:0x35cc31f63deef017c38d51B038891bAE7d614e86) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xaBEA9132b05A70803a4E85094fD0e1800777fBEF"]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x38A43F4330f24fe920F943409709fc9A6084C939) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Verifier (eth:0x5290E9582B4FB706EaDf87BB1c129e897e04d06D) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract NftFactory (eth:0x7C770595a2Be9A87CF49B35eA9bC534f1a59552D) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSync (eth:0xaBEA9132b05A70803a4E85094fD0e1800777fBEF) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x19eD6cc20D44e5cF4Bb4894F50162F72402d8567","eth:0x225d3822De44E58eE935440E0c0B829C4232086e","eth:0x32f51A90f2AB658439B88CE75E891fa3ba78B21f","eth:0x38A43F4330f24fe920F943409709fc9A6084C939","eth:0x39415255619783A2E71fcF7d8f708A951d92e1b6","eth:0x399a6a13D298CF3F41a562966C1a450136Ea52C2","eth:0x4d1E3089042Ab3A93E03CA88B566b99Bd22438C6","eth:0x71E805aB236c945165b9Cd0bf95B9f2F0A0488c3","eth:0x76C6cE74EAb57254E785d1DcC3f812D274bCcB11","eth:0x9D5d6D4BaCCEDf6ECE1883456AA785dc996df607","eth:0xA093284c707e207C36E3FEf9e0B6325fd9d0e33B","eth:0xAfC2F2D803479A2AF3A72022D54cc0901a0ec0d6","eth:0xBF8ee0141203A7986142000B85f7afaBeee1279d","eth:0xFBfF3FF69D65A9103Bf4fdBf988f5271D12B3190","eth:0xa2602ea835E03fb39CeD30B43d6b6EAf6aDe1769","eth:0xe7CCD4F3feA7df88Cf9B59B30f738ec1E049231f","eth:0xee8AE1F1B4B1E1956C8Bda27eeBCE54Cf0bb5eaB"]
+    }
+```
+
+```diff
+    contract Proxy (eth:0xAfC2F2D803479A2AF3A72022D54cc0901a0ec0d6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xDc7009bCAabD4069391C0aa9445D58a759fE1c7d) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkSync Multisig (eth:0xE24f4870Ab85DE8E356C5fC56138587206c70d99) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x572a39bef1946c88d765f7af747c24ece93ff367
 
 # Diff at Fri, 20 Nov 2026 13:08:59 GMT:

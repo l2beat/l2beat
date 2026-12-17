@@ -8,6 +8,7 @@ import { GasFeesIcon } from '~/icons/pages/GasFees'
 import { HomeIcon } from '~/icons/pages/Home'
 import { L2Icon } from '~/icons/pages/L2'
 import { LiquidStakingIcon } from '~/icons/pages/LiquidStaking'
+import { PqaiIcon } from '~/icons/pages/Pqai'
 import { PrivacyIcon } from '~/icons/pages/Privacy'
 import { TokensIcon } from '~/icons/pages/Tokens'
 import { ZkCatalogIcon } from '~/icons/pages/ZkCatalog'
@@ -146,6 +147,20 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     disabled: !env.CLIENT_SIDE_DEFI_ENABLED,
     icon: (
       <LiquidStakingIcon
+        className="transition-colors duration-300 group-data-[active=true]:stroke-nav-active"
+        aria-hidden
+      />
+    ),
+  },
+  // Behind a flag, and not listed until it is on.
+  env.CLIENT_SIDE_POST_QUANTUM_ENABLED && {
+    type: 'single',
+    title: 'PQAI',
+    match: 'pqai',
+    href: '/pqai',
+    launchedOn: '2026-12-16',
+    icon: (
+      <PqaiIcon
         className="transition-colors duration-300 group-data-[active=true]:stroke-nav-active"
         aria-hidden
       />

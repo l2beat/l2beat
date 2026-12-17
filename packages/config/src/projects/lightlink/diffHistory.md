@@ -1,3 +1,181 @@
+Generated with discovered.json: 0x14eaacab779fbffc05379bef6b2305b0e5ca73ea
+
+# Diff at Tue, 15 Dec 2026 11:59:45 GMT:
+
+- id: 937a6a5b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Model L1ERC20Predicate and L1BridgeRegistry UUPS upgrade authority of the L1BridgeRegistry multisig and mark LightlinkMultisig as independent.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Lightlink Multisig 1 (eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8) [lightlink/Multisig] {
+    +++ description: Custom multisig implementation with a hardcoded n/2+1 threshold.
+      receivedPermissions.1:
++        {"permission":"upgrade","from":"eth:0x624631881655a310adcF0d1336658Cc977609b72","role":".multisig"}
+      receivedPermissions.2:
++        {"permission":"upgrade","from":"eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9","role":".multisig"}
+    }
+```
+
+```diff
+    contract L1ERC20Predicate (eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9) [lightlink/L1ERC20Predicate] {
+    +++ description: ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.
++++ description: Multisig address read from L1BridgeRegistry, authorized to upgrade this predicate and recover tokens.
++++ severity: HIGH
+      values.multisig:
++        "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8"
+      fieldMeta:
++        {"multisig":{"severity":"HIGH","description":"Multisig address read from L1BridgeRegistry, authorized to upgrade this predicate and recover tokens."}}
+    }
+```
+
+Generated with discovered.json: 0xf04b5353fd5bf75aceba38de85f444d1f05a13d9
+
+# Diff at Mon, 14 Dec 2026 17:53:03 GMT:
+
+- id: bf7a759b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Challenge (eth:0x1c1271bEE8556918092dA9238FcC77ee8be4b5Cd) [lightlink/Challenge] {
+    +++ description: Allows to challenge block headers. Each challenge requires the payment of a challenger fee. DA challenges are enabled: false. Header challenges are enabled: true. L2 Header challenges are enabled: false.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x4Fc6a6A2e3864709ae6AdCf29280dA01c95Aa10B"]
+    }
+```
+
+```diff
+    contract ChainOracle (eth:0x2fbD45A4B57379492450c3D5a8fdcaD68336DB04) [lightlink/ChainOracle] {
+    +++ description: Used to challenge L2 block headers. If L2 block header challenges are inactive, this contract is not used.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x79B3E839333a74137e78b0DaF84FC12512a8c704"]
+    }
+```
+
+```diff
+    contract Lightlink Multisig 1 (eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8) [lightlink/Multisig] {
+    +++ description: Custom multisig implementation with a hardcoded n/2+1 threshold.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1BridgeRegistry (eth:0x624631881655a310adcF0d1336658Cc977609b72) [lightlink/L1BridgeRegistry] {
+    +++ description: The L1BridgeRegistry contract is used to store the address of the LightLink multisig and the address and voting power of the validators managing the bridge.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xC48F0e7C3c4E385ae84B4f678A0482E00208cf3E"]
+    }
+```
+
+```diff
+    contract L1ERC20Predicate (eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9) [lightlink/L1ERC20Predicate] {
+    +++ description: ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xa8372d6FF00d48A25BaA1AF16d6a86C936708f4E"]
+    }
+```
+
+```diff
+    contract CanonicalStateChain (eth:0x65E325A22c0F519041db69F5693EbAc3b4AE71bE) [lightlink/CanonicalStateChain] {
+    +++ description: Contains the logic to update the state of the chain, and apply rollbacks based on an external challenger contract. If a block header is challenged and rolled back, then all subsequent blocks are also rolled back.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x626c6f636B20616c726561647920657869737473","eth:0xeFE38Bd58ADDf23eFab1FFa16312030384929289"]
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x670E1C42A7A5962348138110E3ede3F422c10e2f) [lightlink/SystemConfig] {
+    +++ description: Fork of the OP stack's SystemConfig. It link to the main portal contract and stores a 'start block' number. Both values are currently unused. Most importantly, it does NOT contain the resource configuration info.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x9EC8231132d6722D463077a7cCe1432c3766d9A2"]
+    }
+```
+
+```diff
+    contract Lightlink Multisig 2 (eth:0x8D43A0d17F9883ED0b2Ddf89761d3cc74a5fC6C7) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xA30eAe91b9184Bb5e14b86Dd10d463F67c699C38) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LightLinkPortal (eth:0xB1Fb5A59A738c2df565d79572b0D6f348aE7cADE) [lightlink/LightLinkPortal] {
+    +++ description: Main contract to deposit ETH and handle L1 to L2 messages. It also allows to prove and finalize withdrawals. It also stores the resource configuration for the chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0xc7a7199bb5F0aA7B54eca90fC793Ec83E5683b0c) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RLPReader (eth:0xEe055Dddc462e35521005e1b00FcEFd78E1fc9E2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
 Generated with discovered.json: 0xf9a2892eda818031d53d2198783ea68572d6cd8e
 
 # Diff at Mon, 07 Dec 2026 10:11:10 GMT:

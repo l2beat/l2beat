@@ -7,6 +7,22 @@
       "transaction": "0xaa9e6c109b5621037c7bc8f61f0ab38ad5c135f572af3454088437d57eda24a4",
       "updateId": "c39eceb9",
       "reason": "RollupProxy: wasmModuleRoot changed (0x5b82aa008989d331bf6f3cf75b85a04c9ee809447c19b85fecaf3b7d749a6576 -> 0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996)."
+    },
+    {
+      "timestamp": 1796756262,
+      "type": "state",
+      "contract": "arb1:0x374de579AE15aD59eD0519aeAf1A23F348Df259c",
+      "transaction": "0x2d227a85f85a8528b98a46c903904d9cce5f0f693d87104bf7a87be750cf5023",
+      "updateId": "92172f9b",
+      "reason": "RollupProxy: wasmModuleRoot changed (0x2dc824fed99dcdf659f2523ad68d1ec70bd5f08e3c533996be3a2d2b19813e83 -> 0x2d3acbadc839b74d7a12f88f4d9246b61211cd97e314887a48f43635b7831473)."
+    },
+    {
+      "timestamp": 1796829382,
+      "type": "state",
+      "contract": "arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C",
+      "transaction": "0x22cd980276d0fc618401b77584f2c8d7fb5a2a35b3a8c34a5120a228acf5c8a7",
+      "updateId": "92172f9b",
+      "reason": "SequencerInbox: new DAC keyset (2 of 3) made valid with setValidKeyset."
     }
   ]
 }

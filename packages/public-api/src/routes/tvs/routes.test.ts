@@ -4,7 +4,12 @@ import type {
   SummedByTimestampTokenValueRecord,
   TvsPriceRecord,
 } from '@l2beat/database'
-import { type InMemoryCache, ProjectId, UnixTime } from '@l2beat/shared-pure'
+import {
+  assert,
+  type InMemoryCache,
+  ProjectId,
+  UnixTime,
+} from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import express from 'express'
 import type { AddressInfo } from 'net'
@@ -80,6 +85,21 @@ describe('/v1/tvs', () => {
     expect(res.body[1]).toEqual(
       expect.subset({ totalTvs: 300, ethPrice: null }),
     )
+  })
+
+  it('only requests chart points for bounded ranges coarser than hourly', async () => {
+    await get('/v1/tvs?range=30d')
+    await get('/v1/tvs?range=7d')
+    await get('/v1/tvs?range=max')
+
+    const [monthly, weekly, full] = getSummed.calls.map(
+      (call) => call.args[3].timestamps,
+    )
+    const from = getSummed.calls[0]?.args[1]
+    assert(from !== null && from !== undefined)
+    expect(monthly?.slice(0, 2)).toEqual([from, from + SIX_HOURS])
+    expect(weekly).toEqual(undefined)
+    expect(full).toEqual(undefined)
   })
 
   for (const [path, keyPrefix] of [

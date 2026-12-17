@@ -43,6 +43,35 @@ export async function fetchGithubJson(
   })
 }
 
+export function isRepository(value: string): boolean {
+  const parts = value.split('/')
+  return parts.length === 2 && parts.every(isGithubName)
+}
+
+export function isGithubName(value: string): boolean {
+  return (
+    value.length > 0 &&
+    value !== '.' &&
+    value !== '..' &&
+    !value.includes('/') &&
+    !hasControlOrQueryChar(value)
+  )
+}
+
+export function hasControlOrQueryChar(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i)
+    if (code <= 32 || code === 127) {
+      return true
+    }
+    const ch = value[i]
+    if (ch === '?' || ch === '#') {
+      return true
+    }
+  }
+  return false
+}
+
 // A truncated tree lists only part of the repository, and the missing part
 // would read as removed files.
 export async function fetchGithubTree(

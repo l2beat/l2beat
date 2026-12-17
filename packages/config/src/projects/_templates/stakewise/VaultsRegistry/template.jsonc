@@ -9,7 +9,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault, with no delay."
+          "description": "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault."
         }
       ]
     },

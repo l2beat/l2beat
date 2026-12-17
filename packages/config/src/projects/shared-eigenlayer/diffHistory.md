@@ -1,3 +1,538 @@
+Generated with discovered.json: 0x58888dbbdad31ed54d810bcc9c235cfc6b3d1f97
+
+# Diff at Mon, 14 Dec 2026 17:53:17 GMT:
+
+- id: 2446752a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794868373
+- current timestamp: 1794868373
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868373 (main branch discovery), not current.
+
+```diff
+    contract AllocationManagerView (eth:0x0D4e5723daAD06510CFd6864b8eB8a08CF0c4a34) [eigenlayer/AllocationManagerView] {
+    +++ description: Read-only view contract that exposes query functions for the AllocationManager, allowing external callers to look up operator stake allocations, magnitudes, operator sets, and slashable/redistributable status.
+      values.$bytecodeAddresses:
++        ["eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7"]
+    }
+```
+
+```diff
+    contract StrategiesBeacon (eth:0x0ed6703C298d28aE0878d1b28e88cA87F9662fE9) [eigenlayer/StrategiesBeacon] {
+    +++ description: UpgradeableBeacon managing the single implementation for all strategies deployed via StrategyFactory.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract UpgradeableBeacon (eth:0x0fCE0A591D96BB76883323eF555867111E2050a9) [global/UpgradeableBeacon] {
+    +++ description: A beacon with an upgradeable implementation currently set as eth:0xc946787cFd6c155886C673BF9815C841c1718903. Beacon proxy contracts pointing to this beacon will all use its implementation.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract swETH-Strategy (eth:0x0Fe4F44beE93503346A3Ac9EE5A26b130a5796d6) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract TaskMailbox (eth:0x132b466d9d5723531F68797519DfED701aC2C749) [eigenlayer/TaskMailbox] {
+    +++ description: Task lifecycle manager where users create tasks with fee payments directed at specific executor operator sets, and executors submit results verified via BN254 or ECDSA certificate verification, with fee distribution on successful verification and refunds on task expiration.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A","eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25"]
+    }
+```
+
+```diff
+    contract AVSDirectory (eth:0x135DDa560e946695d6f155dACaFC6f1F25C1F5AF) [eigenlayer/AVSDirectory] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract ankrETH-Strategy (eth:0x13760F50a9d7377e4F20CB8CF9e4c26586c658ff) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract rETH-Strategy (eth:0x1BeE69b7dFFfA4E2d53C2a2Df135C388AD25dCD2) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x218B5eC7482e072F6D47feb0463B3297eFb4bA56) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PermissionController (eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5) [eigenlayer/PermissionController] {
+    +++ description: Contract that enables AVSs and operators to delegate the ability to call certain core contract functions to other addresses.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProtocolRegistry (eth:0x27a84740FdDed5B7D66d9bb6E5d1DEA6eb0C0129) [eigenlayer/ProtocolRegistry] {
+    +++ description: Admin-controlled on-chain registry that tracks all EigenLayer protocol contract deployments (addresses, names, configs, and versioning) and provides a pauseAll function to pause every registered pausable contract in the protocol.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract METH-Strategy (eth:0x298aFB19A105D59E74658C4C334Ff360BadE6dd2) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract EigenLayerOwningMultisig (eth:0x369e6F597e22EaB55fFb173C6d9cD234BD699111) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract DelegationManager (eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A) [eigenlayer/DelegationManager] {
+    +++ description: The DelegationManager contract is responsible for registering EigenLayer operators and managing the EigenLayer strategies delegations. The EigenDA StakeRegistry contract reads from the DelegationManager to track the total stake of each EigenDA operator.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5","eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xbEaC0eeeEEEEEEeeeeEEeEEEEEEEeeEEEeebEAbf","eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"]
+    }
+```
+
+```diff
+    contract BN254CertificateVerifier (eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A) [eigenlayer/BN254CertificateVerifier] {
+    +++ description: Verifies BLS (BN254 curve) certificates for EigenLayer operator sets by computing the aggregate public key of signers, performing pairing-based signature verification, and returning signed-stake weights for quorum threshold validation.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x3f5Ab2D4418d38568705bFd6672630fCC3435CC9) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EigenLayerOperationsMultisig2 (eth:0x461854d84Ee845F905e0eCf6C288DDEEb4A9533F) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EigenLayerPauserMultisig (eth:0x5050389572f2d220ad927CcbeA0D406831012390) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EigenPod (eth:0x53cC2D82E08370Fe1e44a96f69CEc7d5b54ae868) [eigenlayer/EigenPod] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338"]
+    }
+```
+
+```diff
+    contract cbETH-Strategy (eth:0x54945180dB7943c0ed0FEE7EdaB2Bd24620256bc) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract KeyRegistrar (eth:0x54f4bC6bDEbe479173a2bbDc31dD7178408A57A4) [eigenlayer/KeyRegistrar] {
+    +++ description: Manages the registration and deregistration of operator cryptographic keys (ECDSA or BN254/BLS) for specific operator sets, enforcing signature-based proof of key ownership and global uniqueness of keys across the protocol.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39"]
+    }
+```
+
+```diff
+    contract OperatorTableUpdater (eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5) [eigenlayer/OperatorTableUpdater] {
+    +++ description: Central coordinator for EigenLayer's operator table system: accepts BN254-certified global Merkle table roots from a designated generator operator set, then allows Merkle proof submissions to push per-operator-set tables into the certificate verifier contracts.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25"]
+    }
+```
+
+```diff
+    contract osETH-Strategy (eth:0x57ba429517c3473B6d34CA9aCd56c0e735b94c02) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract UpgradeableBeacon (eth:0x5a2a4F2F3C18f09179B6703e63D9eDD165909073) [eigenlayer/StrategiesBeacon] {
+    +++ description: UpgradeableBeacon managing the single implementation for all strategies deployed via StrategyFactory.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StrategyFactory (eth:0x5e4C39Ad7A3E881585e383dB9827EB4811f6F647) [eigenlayer/StrategyFactory] {
+    +++ description: Factory contract for permissionless strategy creation via beacon proxies.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0ed6703C298d28aE0878d1b28e88cA87F9662fE9","eth:0x0fCE0A591D96BB76883323eF555867111E2050a9","eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75","eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83"]
+    }
+```
+
+```diff
+    contract EmissionsController (eth:0x619F988b4EA2f896ED068d84cE6F52550d6acE84) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda","eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83"]
+    }
+```
+
+```diff
+    contract TimelockControllerBeigen (eth:0x738130BC8eADe1Bc65A9c056DEa636835896bc53) [eigenlayer/TimelockControllerOwning] {
+    +++ description: A timelock that allows scheduling calls and executing or cancelling them with a delay.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RewardsCoordinator (eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda) [N/A] {
+    +++ description: Manages the distribution of rewards (arbitrary tokens, EIGEN) to restakers and commission to operators.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5","eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0x619F988b4EA2f896ED068d84cE6F52550d6acE84","eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"]
+    }
+```
+
+```diff
+    contract wBETH-Strategy (eth:0x7CA911E83dabf90C90dD3De5411a10F1A6112184) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x7F68e9C17D22005688b8E6968fCe31e32B4B03d1) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract bEIGEN token (eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75) [eigenlayer/bEIGENToken] {
+    +++ description: The token backing EIGEN and used for intersubjective staking.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x185C9948185B1c9958591e48191a5Cd8589b1959","eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83"]
+    }
+```
+
+```diff
+    contract StrategyManager (eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A) [eigenlayer/StrategyManager] {
+    +++ description: The StrategyManager contract is responsible for managing the EigenLayer token strategies. Each EigenDA quorum has at least one strategy that defines the operators quorum stake.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract EigenLayerProxyAdmin (eth:0x8b9566AdA63B64d1E1dcF1418b43fd1433b72444) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract sfrxETH-Strategy (eth:0x8CA7A5d6f3acd3A7A8bC468a8CD0FB14B6BD28b6) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract StrategyBase (eth:0x8F6be4A906376bB4481E78cBF6FC783Cc0f8D1Ce) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract EigenPodManager (eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338) [eigenlayer/EigenPodManager] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0x5a2a4F2F3C18f09179B6703e63D9eDD165909073","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"]
+    }
+```
+
+```diff
+    contract CrossChainRegistry (eth:0x9376A5863F2193cdE13e1aB7c678F22554E2Ea2b) [eigenlayer/CrossChainRegistry] {
+    +++ description: Allows AVSs to create generation reservations that configure and schedule the transport of operator tables (stake weight data) from L1 to whitelisted L2 chains, managing per-operator-set configs such as staleness periods and operator table calculators.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5","eth:0x54f4bC6bDEbe479173a2bbDc31dD7178408A57A4","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract stETH-Strategy (eth:0x93c4b944D05dfe6df7645A86cd2206016c51564D) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract EigenLayerBeigenOwningMultisig (eth:0x942eaF324971440384e4cA0ffA39fC3bb369D67d) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract AllocationManager (eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39) [eigenlayer/AllocationManager] {
+    +++ description: Contract used to create Operator Sets, and used by Operators to register to them. The Allocation Manager tracks allocation of stake to a Operator Set, and enables AVSs to slash that stake.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0D4e5723daAD06510CFd6864b8eB8a08CF0c4a34","eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5","eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806","eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7","eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"]
+    }
+```
+
+```diff
+    contract ETHx-Strategy (eth:0x9d7eD45EE2E8FC5482fa2428f15C971e6369011d) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract OETH-Strategy (eth:0xa4C637e0F704745D182e4D38cAb7E7485321d059) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract bEIGEN-Strategy (eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract RiverV1-Strategy (eth:0xAe60d8180437b5C34bB956822ac2710972584473) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract PauserRegistry (eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806) [eigenlayer/EigenLayerPauserRegistry] {
+    +++ description: Defines and stores pauser and unpauser roles for EigenLayer contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EigenLayerOperationsMultisig (eth:0xBE1685C81aA44FF9FB319dD389addd9374383e90) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract TimelockControllerOwning (eth:0xC06Fd4F821eaC1fF1ae8067b36342899b57BAa2d) [eigenlayer/TimelockControllerOwning] {
+    +++ description: A timelock that allows scheduling calls and executing or cancelling them with a delay.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DurationVaultStrategy (eth:0xc946787cFd6c155886C673BF9815C841c1718903) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A","eth:0x5e4C39Ad7A3E881585e383dB9827EB4811f6F647","eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda","eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A","eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39","eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806"]
+    }
+```
+
+```diff
+    contract ECDSACertificateVerifier (eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25) [eigenlayer/ECDSACertificateVerifier] {
+    +++ description: Verifies ECDSA-based certificates for EigenLayer operator sets by recovering signer addresses from concatenated signatures, confirming each signer is a registered operator, and tallying their stake weights against quorum thresholds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xE15AFE000789160BE164D2FBA66EaDd6c6B81e7B) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EIGEN token (eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83) [eigenlayer/EIGENToken] {
+    +++ description: The EIGEN token can be socially forked to slash operators for data withholding attacks (and other intersubjectively attributable faults). EIGEN is a wrapper over a second token, bEIGEN, which will be used solely for intersubjective staking. Forking EIGEN means changing the canonical implementation of the bEIGEN token in the EIGEN token contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75"]
+    }
+```
+
+```diff
+    contract ReleaseManager (eth:0xeDA3CAd031c0cf367cF3f517Ee0DC98F9bA80C8F) [eigenlayer/ReleaseManager] {
+    +++ description: Manages software release lifecycle for EigenLayer operator sets, allowing AVS owners to publish versioned releases (containing artifact digests, registry URLs, and upgrade-by deadlines) and metadata URIs that operators can query for required software versions.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x25E5F8B1E7aDf44518d35D5B2271f114e081f0E5"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xfD636E8EB3839cE82A58936b795043Da7DB0c734) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EigenLayerCommunityMultisig (eth:0xFEA47018D632A77bA579846c840d5706705Dc598) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x43f70923817427e267e2ddafe393bf474512b97b
 
 # Diff at Mon, 07 Dec 2026 10:11:42 GMT:

@@ -15,7 +15,6 @@ import {
   MulticallV3Client,
   type RetryHandlerVariant,
   RpcClient,
-  RpcClientCompat,
   RpcMetricsAggregator,
   StarkexClient,
   StarknetClient,
@@ -64,22 +63,12 @@ export function initClients(config: Config, logger: Logger): Clients {
     timeout?: number
     maxBatchSize?: number
   }): IRpcClient {
-    return config.newClientsEnabled
-      ? RpcClientCompat.create({
-          ...options,
-          http,
-          stepDownOnThrottle: config.rpcStepDownOnThrottle,
-          rpcMetricsAggregator,
-        })
-      : new RpcClient({
-          ...options,
-          http,
-          stepDownOnThrottle: config.rpcStepDownOnThrottle,
-          rpcMetrics: rpcMetricsAggregator.createRecorder({
-            rpcChain: options.chain,
-            rpcClient: RpcClient.name,
-          }),
-        })
+    return RpcClient.create({
+      ...options,
+      http,
+      stepDownOnThrottle: config.rpcStepDownOnThrottle,
+      rpcMetricsAggregator,
+    })
   }
 
   let starkexClient: StarkexClient | undefined

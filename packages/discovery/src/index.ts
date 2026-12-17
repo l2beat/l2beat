@@ -59,6 +59,10 @@ export {
 export { DiscoveryEngine } from './discovery/engine/DiscoveryEngine'
 export { getDiscoveryEngine } from './discovery/getDiscoveryEngine'
 export { UserHandlers } from './discovery/handlers/user'
+export {
+  isAlias,
+  isBurnAddress,
+} from './discovery/modelling/addressClassification'
 export { combinePermissionsIntoDiscovery } from './discovery/modelling/combinePermissionsIntoDiscovery'
 export {
   addReferencedDiscoveries,
@@ -100,6 +104,7 @@ export {
   toRawDiscoveryOutput,
 } from './discovery/output/toDiscoveryOutput'
 export type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -132,6 +137,7 @@ export {
   get$Implementations,
   toAddressArray,
 } from './discovery/utils/extractors'
+export { computeProjectMutability } from './discovery/utils/mutability'
 export { getReachableEntries } from './discovery/utils/reachable'
 export { readJsonc } from './discovery/utils/readJsonc'
 export { sortBySeverity } from './discovery/utils/sortDiffs'

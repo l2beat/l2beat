@@ -60,15 +60,24 @@ export async function detectEip1967Proxy(
     address,
     'event Upgraded(address indexed implementation)',
   )
-  let admin = await getAdmin(provider, address)
+  const slotAdmin = await getAdmin(provider, address)
+  let admin = slotAdmin
+  let adminProvenance: 'slot' | 'ownerFallback' | 'zero' = 'slot'
   // TODO: (sz-piotr) potential for errors
   if (admin === ChainSpecificAddress.ZERO(provider.chain)) {
-    admin = await getOwner(provider, address)
+    const ownerAdmin = await getOwner(provider, address)
+    if (ownerAdmin !== ChainSpecificAddress.ZERO(provider.chain)) {
+      admin = ownerAdmin
+      adminProvenance = 'ownerFallback'
+    } else {
+      adminProvenance = 'zero'
+    }
   }
   return {
     type: 'EIP1967 proxy',
     values: {
       $admin: admin.toString(),
+      $adminProvenance: adminProvenance,
       $implementation: implementation.toString(),
       $pastUpgrades: pastUpgrades as ContractValue,
       $upgradeCount: pastUpgrades.length,

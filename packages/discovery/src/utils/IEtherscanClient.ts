@@ -66,6 +66,8 @@ export interface ContractSource {
   files: Record<string, string>
   remappings: string[]
   libraries: Record<string, EthereumAddress>
+  // The configured explorer that returned a verified source.
+  explorer?: string
   compilerSettings?: {
     optimizer?: { enabled?: boolean; runs?: number }
     evmVersion?: string
@@ -82,9 +84,16 @@ export interface ContractSource {
   }
 }
 
+export interface ContractSourceOptions {
+  maxAttempts?: number
+}
+
 export interface IEtherscanClient {
   getBlockNumberAtOrBefore(timestamp: UnixTime): Promise<number>
-  getContractSource(address: EthereumAddress): Promise<ContractSource>
+  getContractSource(
+    address: EthereumAddress,
+    options?: ContractSourceOptions,
+  ): Promise<ContractSource>
   getContractDeploymentTx(
     address: EthereumAddress,
   ): Promise<Hash256 | undefined>
@@ -100,6 +109,6 @@ export function getExplorerClient(
   httpClient: HttpClient,
   configs: ExplorerConfig[],
   logger: Logger = Logger.SILENT,
-): IEtherscanClient {
+): CombiningEtherscanClient {
   return new CombiningEtherscanClient(httpClient, configs, logger)
 }

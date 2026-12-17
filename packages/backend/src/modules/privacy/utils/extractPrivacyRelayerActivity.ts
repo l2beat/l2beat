@@ -11,7 +11,10 @@ import type {
   PrivacyRpcLog,
 } from '../types'
 import { WITHDRAWAL_TOPIC } from '../zkmoney/abi'
-import { extractZkMoneyWithdrawalRelayer } from '../zkmoney/relayers'
+import {
+  extractZkMoneyStablecoinWithdrawalRelayer,
+  extractZkMoneyWithdrawalRelayer,
+} from '../zkmoney/relayers'
 import {
   getPrivacyPoolsV2Withdrawal,
   PRIVACY_POOLS_V2_TRANSACTED_TOPIC,
@@ -139,6 +142,16 @@ export function getPrivacyRelayerExtractor(
         event: WITHDRAWAL_TOPIC,
         extract: (log, context) =>
           extractZkMoneyWithdrawalRelayer(log, source.params, context),
+      }
+    case 'zkMoneyStablecoinWithdrawalRelayer':
+      return {
+        event: WITHDRAWAL_TOPIC,
+        extract: (log, context) =>
+          extractZkMoneyStablecoinWithdrawalRelayer(
+            log,
+            source.params,
+            context,
+          ),
       }
     default:
       assertUnreachable(source)
