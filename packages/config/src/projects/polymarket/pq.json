@@ -26,6 +26,10 @@
       "primitives": ["ECDSA"]
     },
     {
+      "address": "matic:0xE51abdf814f8854941b9Fe8e3A4F65CAB4e7A4a8",
+      "primitives": ["ECDSA"]
+    },
+    {
       "address": "matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08",
       "primitives": ["ECDSA"]
     },
