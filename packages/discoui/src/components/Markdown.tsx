@@ -29,6 +29,39 @@ function highlightDiff(str: string, escapeHtml: (s: string) => string): string {
   return `<pre class="mdc-diff"><code>${lines.join('\n')}</code></pre>`
 }
 
+function isFileUrl(url: string): boolean {
+  return /^file:/i.test(url.trim())
+}
+
+// Browsers block file:// links from http:// pages, and markdown-it normally
+// leaves them as raw `[label](file:///...)` text. Parse them and drop the
+// anchor tokens so only the readable label remains.
+function stripFileLinks(markdown: MarkdownIt) {
+  const defaultValidateLink = markdown.validateLink.bind(markdown)
+  markdown.validateLink = (url) => isFileUrl(url) || defaultValidateLink(url)
+
+  markdown.core.ruler.push('strip_file_links', (state) => {
+    for (const token of state.tokens) {
+      if (token.type !== 'inline' || token.children === null) {
+        continue
+      }
+      const stack: boolean[] = []
+      token.children = token.children.filter((child) => {
+        if (child.type === 'link_open') {
+          const href = child.attrGet('href') ?? ''
+          const drop = isFileUrl(href)
+          stack.push(drop)
+          return !drop
+        }
+        if (child.type === 'link_close') {
+          return !(stack.pop() ?? false)
+        }
+        return true
+      })
+    }
+  })
+}
+
 function createMarkdown(options: { allowHtml: boolean }): MarkdownIt {
   const markdown: MarkdownIt = MarkdownIt({
     html: options.allowHtml,
@@ -37,6 +70,8 @@ function createMarkdown(options: { allowHtml: boolean }): MarkdownIt {
     highlight: (str, lang) =>
       lang === 'diff' ? highlightDiff(str, markdown.utils.escapeHtml) : '',
   })
+
+  stripFileLinks(markdown)
 
   // Render every markdown anchor as a safe external link (new tab, no referrer).
   const defaultLinkOpen =

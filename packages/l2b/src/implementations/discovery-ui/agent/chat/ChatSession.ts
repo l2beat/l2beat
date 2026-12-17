@@ -488,7 +488,12 @@ function sessionMeta(
     // file rather than the system prompt, so append them directly.
     return {
       antigravity: {
-        systemPrompt: { append: MCP_INSTRUCTIONS },
+        systemPrompt: {
+          append: [
+            MCP_INSTRUCTIONS,
+            'Do not write file:// links in your replies — the browser cannot open them. Use `show` to point at contracts and code in DiscoUI, or write plain file and symbol names.',
+          ].join('\n'),
+        },
       },
     }
   }

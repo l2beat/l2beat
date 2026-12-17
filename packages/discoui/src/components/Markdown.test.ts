@@ -12,4 +12,15 @@ describe('renderMarkdown', () => {
       '<p>hello &lt;img src=x onerror=alert(1)&gt; <strong>world</strong></p>\n',
     )
   })
+
+  it('unwraps file:// links to their label while keeping https links and code spans intact', () => {
+    const rendered = renderMarkdown(
+      'Calls `deposit` on [TacitBlocksV2.sol](file:///Users/me/TacitBlocksV2.sol#L10-L20), [`fn()`](file:///tmp/a.sol), [docs](https://example.com), and `[raw](file:///x)`.',
+      { allowHtml: false },
+    )
+
+    expect(rendered).toEqual(
+      '<p>Calls <code>deposit</code> on TacitBlocksV2.sol, <code>fn()</code>, <a href="https://example.com" target="_blank" rel="noopener noreferrer">docs</a>, and <code>[raw](file:///x)</code>.</p>\n',
+    )
+  })
 })
