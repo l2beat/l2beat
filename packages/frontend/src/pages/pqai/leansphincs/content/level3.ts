@@ -27,7 +27,7 @@ export const LEVEL_3: Level = {
     { kind: 'heading', text: 'Three layers and pruning' },
     {
       kind: 'prose',
-      text: `leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into \`PK.root\`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: about ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} on one laptop core, at the 8 million permutations a second we measured on an Apple M4 Pro, and far longer on a hardware wallet.`,
+      text: `leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into \`PK.root\`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: about ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} on one laptop core, at the 8 million permutations a second we measured with OpenSSL on an Apple M4 Pro, and far longer on a hardware wallet.`,
     },
     {
       kind: 'prose',

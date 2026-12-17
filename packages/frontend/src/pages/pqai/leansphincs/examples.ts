@@ -316,8 +316,8 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
   return examples.map((e) => ({ ...e, name: ADRS_TYPE_NAME[e.type] }))
 }
 
-/** The 40-byte message a frame transaction signs for `text`: `SHAKE256(..., 40)`,
- *  matching EIP-8141's 40-byte canonical signing hash. */
+/** The 40-byte message the demos sign for `text`: `SHAKE256(text, 40)`, with the
+ *  algorithm and length of EIP-8141's signing hash, which hashes a transaction. */
 export function frameMessage(text: string) {
   return shake256(new TextEncoder().encode(text), MESSAGE_LEN)
 }

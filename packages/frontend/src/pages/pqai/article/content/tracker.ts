@@ -317,7 +317,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'Compresses all post-quantum signatures in a block into one STARK proof.',
     summary:
       'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (6,772 bytes under the 160-bit hegota-devnet-1 parameters, up from 5,646 bytes on devnet-0) stop consuming block space individually.',
-    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 calldata floor (unless base or signature-floor pricing changes). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation.`,
+    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 calldata floor (unless base or signature-floor pricing changes). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation. EIP-8288’s draft still has 32-byte key and message fields, so it needs an update to fit the 40-byte ones of 160-bit leanSPHINCS (noted in EIP-8141 PR #12932).`,
     sources: [
       call('aa', 8, '00:16:08'),
       call('focil', 47, '00:17:15'),

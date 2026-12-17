@@ -51,7 +51,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, the core mixing step `Keccak-f[1600]` runs once for every 136 bytes of input absorbed or output squeezed. Any Keccak-256 input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
+      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, runs of the core mixing step `Keccak-f[1600]`. Keccak-256 runs it once for every 136 bytes it absorbs, padding included. Any Keccak-256 input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
     },
     { kind: 'architecture', focus: 'all' },
     {
