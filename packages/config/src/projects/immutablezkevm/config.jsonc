@@ -42,7 +42,7 @@
           "permissions": [
             {
               "type": "upgrade",
-              "description": "upgrade the Gateway via a 3-day timelock or immediately via executeOperatorProposal once approved by Axelar governance."
+              "description": "upgrade the Gateway via a 7-day timelock once approved by Axelar governance."
             }
           ]
         }

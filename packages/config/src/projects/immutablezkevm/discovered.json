@@ -946,7 +946,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 24583056 },
-  "permissionsConfigHash": "0xc60eed8395e085905d60b111e90550862fbfb793c49b94e36dbee8291976b93f",
+  "permissionsConfigHash": "0x432930f7de5d82673cdc673502da1d936ee8126c4d15529d42f66651164314c1",
   "permissions": {
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": {
       "receivedPermissions": [
@@ -994,7 +994,7 @@
         {
           "permission": "upgrade",
           "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
-          "description": "upgrade the Gateway via a 3-day timelock or immediately via executeOperatorProposal once approved by Axelar governance.",
+          "description": "upgrade the Gateway via a 7-day timelock once approved by Axelar governance.",
           "role": ".governance"
         }
       ]
