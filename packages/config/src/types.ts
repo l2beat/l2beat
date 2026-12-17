@@ -412,6 +412,12 @@ interface BaseMilestone {
   linkLabel?: string
   date: string
   description?: string
+  /** The milestone is a step off cryptography a quantum computer could break:
+   *  it is tagged on the project's page and listed on the /pqai dashboard. */
+  postQuantum?: true
+  /** The discovery update that shows the milestone onchain: the `id` of its
+   *  entry in the project's `diffHistory.md`. */
+  updateId?: string
 }
 
 interface GeneralMilestone extends BaseMilestone {
@@ -2554,6 +2560,8 @@ export interface ProjectDiscoveryUpdate {
   isHighSeverity: boolean
   changeCount: number
   sections: ProjectDiscoveryUpdateSection[]
+  /** Derived: a `postQuantum` milestone names this update. */
+  postQuantum?: true
 }
 
 export type ProjectDiscoveryUpdateSectionKind =
@@ -3036,6 +3044,18 @@ export interface ProjectPostQuantum {
   sinceTimestamp?: UnixTime
   /** When the last affected contract was replaced. */
   migratedAt?: UnixTime
+  /** Its `postQuantum` milestones, newest first. */
+  progress?: ProjectPostQuantumStep[]
+}
+
+/** A `postQuantum` milestone of the project. */
+export interface ProjectPostQuantumStep {
+  title: string
+  date: string
+  description?: string
+  url: string
+  /** `ProjectDiscoveryUpdate.id` of the update that shows it onchain. */
+  updateId?: string
 }
 
 /** Who has to act to move a contract off the vulnerable cryptography, as far

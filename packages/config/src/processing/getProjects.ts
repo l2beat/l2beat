@@ -25,6 +25,7 @@ import type {
   ProjectScalingRiskView,
   ScalingProject,
 } from '../internalTypes'
+import { applyPostQuantumProgress } from '../postQuantum/applyPostQuantumProgress'
 import { loadPostQuantumInfo } from '../postQuantum/loadPostQuantumInfo'
 import { versionGroups } from '../projects/versions'
 import { asArray, emptyArrayToUndefined } from '../templates/utils'
@@ -108,7 +109,9 @@ function withAuditCoverage(project: BaseProject): BaseProject {
 
 function withPostQuantum(project: BaseProject): BaseProject {
   const postQuantum = loadPostQuantumInfo(project.id)
-  return postQuantum ? { ...project, postQuantum } : project
+  return applyPostQuantumProgress(
+    postQuantum ? { ...project, postQuantum } : project,
+  )
 }
 
 function withGarden(project: BaseProject): BaseProject {

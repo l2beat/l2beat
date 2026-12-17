@@ -314,6 +314,7 @@ function project(
     contracts,
     hasIncompletePrecompileScan: false,
     tvs: { status: 'unavailable' },
+    progress: [],
   }
 }
 

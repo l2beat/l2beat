@@ -40,6 +40,23 @@ export const POST_QUANTUM_CHART_CLASS_NAME =
  *  phones it switches the tabs to the activity chart. */
 export const POST_QUANTUM_ACTIVITY_CHART_ID = 'precompile-activity'
 
+/** The progress list's anchor: the tags on project pages link to it. */
+export const POST_QUANTUM_PROGRESS_ID = 'progress'
+
+export const POST_QUANTUM_PROGRESS_DESCRIPTION =
+  'Steps projects have taken off cryptography a quantum computer could break, each with where its project stands today: still quantum-vulnerable while any affected contract or signer is left, migrated once none is.'
+
+export function getProgressTotal(steps: number) {
+  return `A total of ${steps} related ${steps === 1 ? 'change' : 'changes'} on projects we track`
+}
+
+/** Where a project stands today, whatever its steps were. */
+export const POST_QUANTUM_STATUS_LABELS = {
+  vulnerable: 'Still quantum-vulnerable',
+  migrated: 'Migrated',
+}
+export type PostQuantumStatus = keyof typeof POST_QUANTUM_STATUS_LABELS
+
 export const POST_QUANTUM_ACTIVITY_TITLE =
   'Transactions using selected cryptographic precompiles'
 

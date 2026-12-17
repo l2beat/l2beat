@@ -25,6 +25,10 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
     ].join('\n\n'),
   },
   {
+    title: 'Progress',
+    body: 'Reviewers flag a project’s milestone when it is a step off the affected cryptography. It is then listed here and marked “PQ-related” on the project’s page, together with the discovery update that shows it onchain. A step does not mean that the project is quantum-safe. The label next to it is the project’s state today: “Still quantum-vulnerable” as long as any affected contract or signer is listed for it, “Migrated” once none is.',
+  },
+  {
     title: 'Value affected',
     body: 'The value chart adds up the value secured (TVS) of every affected project whose TVS we track, as if its contracts had always been what they are now, and stops counting a project on the day it migrated. Projects without tracked TVS are left out of the sum, and value counted by both an L2 and an L3 on top of it is counted once. Not all of a project’s value necessarily depends on its affected contracts.',
   },

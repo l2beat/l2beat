@@ -27,6 +27,15 @@ function render(chart: Chart) {
           statuses: undefined,
           tvs: { status: 'unavailable' },
           hasIncompletePrecompileScan: true,
+          href: '/interop/protocols/a',
+          progress: [
+            {
+              title: 'New verifier',
+              date: '2026-12-10T00:00:00Z',
+              url: 'https://example.com',
+              updateId: 'abc',
+            },
+          ],
           contracts: [
             {
               address: ChainSpecificAddress(
@@ -59,6 +68,14 @@ describe(renderPostQuantumMarkdown.name, () => {
     )
     expect(result).not.toInclude('dynamic jump')
     expect(result).not.toInclude('custom multisigs')
+  })
+
+  it('says that a project with affected contracts left is still vulnerable after a step', () => {
+    const result = render([])
+    expect(result).toInclude(
+      '10 Dec 2026: New verifier. Still quantum-vulnerable. [Onchain update](',
+    )
+    expect(result).toInclude('/interop/protocols/a?update=abc)')
   })
 
   it('allows a sync delay when labelling a full year', () => {

@@ -3,6 +3,7 @@ import {
   type PostQuantumPrimitive,
   type Project,
   type ProjectPostQuantumContract,
+  type ProjectPostQuantumStep,
 } from '@l2beat/config'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
 import { env } from '~/env'
@@ -38,6 +39,8 @@ export interface PostQuantumProject
   tvs: PostQuantumTvs
   sinceTimestamp?: number
   migratedAt?: number
+  /** What it has done so far, newest first. */
+  progress: ProjectPostQuantumStep[]
 }
 
 export interface PostQuantumProjects {
@@ -139,6 +142,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         tvs: projectTvs,
         sinceTimestamp: postQuantum.sinceTimestamp,
         migratedAt: postQuantum.migratedAt,
+        progress: postQuantum.progress ?? [],
       }
     },
   )
