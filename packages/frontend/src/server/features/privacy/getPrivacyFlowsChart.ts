@@ -87,20 +87,21 @@ export async function getPrivacyFlowsChart(
     ? allRows.filter((row) => params.bucketIds?.includes(row.bucketId))
     : allRows
   // A bucket can start years after its project, so the chart starts with it.
+  const bucketsSince = params.bucketIds
+    ? Math.min(...buckets.map((bucket) => bucket.sinceTimestamp))
+    : undefined
   const firstTimestamp =
-    params.bucketIds && firstProjectTimestamp !== undefined
-      ? Math.max(
-          firstProjectTimestamp,
-          Math.min(...buckets.map((bucket) => bucket.sinceTimestamp)),
-        )
+    bucketsSince !== undefined && firstProjectTimestamp !== undefined
+      ? Math.max(firstProjectTimestamp, bucketsSince)
       : firstProjectTimestamp
 
   if (rows.length === 0) {
-    if (from === null || to - step < from) {
+    const emptyFrom = getEmptyChartFrom(from, bucketsSince, resolution)
+    if (emptyFrom === null || to - step < emptyFrom) {
       return { chart: [], syncedUntil }
     }
     return {
-      chart: generateTimestamps([from, to - step], resolution).map(
+      chart: generateTimestamps([emptyFrom, to - step], resolution).map(
         (timestamp) => [timestamp, 0, 0, 0, 0],
       ),
       syncedUntil,
@@ -192,6 +193,19 @@ export function getPrivacyFlowsChartWindow(
         ? undefined
         : UnixTime.toStartOf(sync.slowest, resolution) - step,
   }
+}
+
+/**
+ * Where a chart without flows starts: at the range start, but not before the
+ * selected buckets existed, so a pool reads as quiet only once it was there.
+ */
+export function getEmptyChartFrom(
+  from: UnixTime | null,
+  bucketsSince: number | undefined,
+  resolution: ChartResolution,
+): number | null {
+  if (from === null || bucketsSince === undefined) return from
+  return Math.max(from, UnixTime.toStartOf(UnixTime(bucketsSince), resolution))
 }
 
 function getMockPrivacyFlowsChart(
