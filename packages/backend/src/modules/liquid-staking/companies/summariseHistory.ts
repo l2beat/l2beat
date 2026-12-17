@@ -39,21 +39,34 @@ export async function readBoxes(
   return boxes
 }
 
+/** Its pages unpack to about 0.5 MB today. */
+const MAX_UNPACKED_BYTES = 32 * 1024 * 1024
+
 /**
  * The treemap.parquet file: each box's stake at each frame. A file that
  * cannot be read, with its hash already checked, is one we cannot use.
  */
-export async function readTreemap(bytes: Uint8Array): Promise<BoxStake[]> {
+export async function readTreemap(
+  bytes: Uint8Array,
+  maxUnpackedBytes = MAX_UNPACKED_BYTES,
+): Promise<BoxStake[]> {
   let rows: Record<string, unknown>[]
+  let unpacked = 0
   try {
     rows = await parquetReadObjects({
       // A copy: the bytes may be a view into a larger buffer.
       file: new Uint8Array(bytes).buffer,
       columns: ['epoch', 'node_id', 'eth'],
       compressors: {
-        // The length the page declares bounds what a corrupt one unpacks to.
-        ZSTD: (input, outputLength) =>
-          zstdDecompressSync(input, { maxOutputLength: outputLength }),
+        // Each page declares its length, which bounds what a corrupt one
+        // unpacks to, and all of them together have a budget of our own.
+        ZSTD: (input, outputLength) => {
+          unpacked += outputLength
+          if (unpacked > maxUnpackedBytes) {
+            throw new Error('Pages unpack to too much')
+          }
+          return zstdDecompressSync(input, { maxOutputLength: outputLength })
+        },
       },
     })
   } catch (error) {

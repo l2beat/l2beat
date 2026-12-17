@@ -106,6 +106,13 @@ describe(readTreemap.name, () => {
     )
   })
 
+  it('throws a data error on a file that unpacks to too much', async () => {
+    await expect(readTreemap(TREEMAP, 32)).toBeRejectedWith(
+      StakalyticsDataError,
+      'Stakalytics treemap is unreadable',
+    )
+  })
+
   it('throws a data error on a file that is not Parquet', async () => {
     await expect(
       readTreemap(Buffer.from('<html>Not found</html>')),
