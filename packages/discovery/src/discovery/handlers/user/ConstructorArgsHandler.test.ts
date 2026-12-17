@@ -80,6 +80,56 @@ describe(ConstructorArgsHandler.name, () => {
       })
     })
 
+    it('reads constructor arguments of a referenced address (e.g. $implementation)', async () => {
+      const handler = new ConstructorArgsHandler(
+        'implConstructorArgs',
+        {
+          type: 'constructorArgs',
+          nameArgs: true,
+          address: '{{ $implementation }}',
+          ignoreRelative: true,
+        },
+        [],
+      )
+
+      expect(handler.dependencies).toEqual(['$implementation'])
+
+      const proxyAddress = ChainSpecificAddress.random()
+      const implAddress = ChainSpecificAddress.random()
+      const txHash = Hash256.random()
+      const transaction = fakeEthersTransaction({ data: sampleTxData })
+
+      const provider = mockObject<IProvider>({
+        chain: 'ethereum',
+        blockNumber: 1,
+        getSource: mockFn().resolvesTo({ abi: sampleAbi }),
+        getDeployment: mockFn().resolvesTo({ transactionHash: txHash }),
+        getTransaction: mockFn().resolvesTo(transaction),
+      })
+
+      const response = await handler.execute(provider, proxyAddress, {
+        $implementation: {
+          field: '$implementation',
+          value: implAddress.toString(),
+        },
+      })
+
+      expect(response).toEqual({
+        field: 'implConstructorArgs',
+        ignoreRelative: true,
+        value: {
+          name: 'Pi Day N00b Token',
+          symbol: 'PIE',
+          decimals: 18,
+          someBytes:
+            '0xdc03b7993bad736ad595eb9e3ba51877ac17ecc31d2355f8f270125b9427ece7',
+          someNumber: '0',
+        },
+      })
+      expect(provider.getSource).toHaveBeenOnlyCalledWith(implAddress)
+      expect(provider.getDeployment).toHaveBeenOnlyCalledWith(implAddress)
+    })
+
     it('falls back to extraction with block explorer if heuristic fails', async () => {
       /**
        * You can achieve the same result using:

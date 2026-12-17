@@ -48,6 +48,11 @@ const permissionConditionTemplate: InlineTemplate = {
     'permissionCondition(&permission.to,"&permission.type",&permission.from,&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,"&permission.condition").',
   when: (_c, _cp, p) => p?.condition !== undefined,
 }
+const permissionGatedByTemplate: InlineTemplate = {
+  content:
+    'permissionGatedBy(&permission.from,"&permission.type",&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,&permission.gate).',
+  when: (_c, _cp, p) => p?.gatedBy !== undefined,
+}
 
 export function contractValuesForInterpolation(
   structureEntry: StructureEntry,
@@ -131,6 +136,24 @@ export function buildPermissionsModel(
         const interpolated = interpolateModelTemplate(
           template.content,
           valuesWithPermission,
+          addressToNameMap,
+        )
+        if (!relationsModel.includes(interpolated)) {
+          relationsModel.push(interpolated)
+        }
+      }
+    }
+
+    if (permission.gatedBy !== undefined) {
+      for (const gateAddr of toAddressArray(
+        structureEntry.values?.[permission.gatedBy],
+      )) {
+        if (addressToNameMap[gateAddr.toLowerCase()] === undefined) {
+          continue
+        }
+        const interpolated = interpolateModelTemplate(
+          permissionGatedByTemplate.content,
+          { ...valuesWithPermission, 'permission.gate': gateAddr },
           addressToNameMap,
         )
         if (!relationsModel.includes(interpolated)) {

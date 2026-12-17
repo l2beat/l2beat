@@ -99,15 +99,29 @@
         "ejectingSubVault": "eth:0x0000000000000000000000000000000000000000",
         "ejectingSubVaultShares": 0,
         "getSubVaults": ["eth:0xAC0F906E433d58FA868F936E8A43230473652885"],
+        "implConstructorArgs": {
+          "curatorsRegistry": "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C",
+          "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59"
+        },
         "isCollateralized": true,
         "isStateUpdateRequired": false,
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "metaVault": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
+        "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
-        "subVaultsTotalAssets": "7019275926077722269864"
+        "subVaultsTotalAssets": "7019275926077722269864",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
       },
       "fieldMeta": {
+        "metaVaultAdmin": {
+          "severity": "HIGH",
+          "description": "Admin of the parent meta vault."
+        },
         "getSubVaults": {
           "severity": "HIGH",
           "description": "Vaults this meta vault deposits into."
@@ -217,9 +231,21 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 0,
         "feeRecipient": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "subVaultsRegistryFactory": "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
         "subVaultsRegistry": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
         "totalAssets": "7019301136053236890785",
         "totalShares": "6805316007691691311373",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 7
       },
       "fieldMeta": {
@@ -603,15 +629,29 @@
         "ejectingSubVault": "eth:0x0000000000000000000000000000000000000000",
         "ejectingSubVaultShares": 0,
         "getSubVaults": ["eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039"],
+        "implConstructorArgs": {
+          "curatorsRegistry": "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C",
+          "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59"
+        },
         "isCollateralized": true,
         "isStateUpdateRequired": false,
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "metaVault": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
+        "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
-        "subVaultsTotalAssets": "7019275926076690711749"
+        "subVaultsTotalAssets": "7019275926076690711749",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
       },
       "fieldMeta": {
+        "metaVaultAdmin": {
+          "severity": "HIGH",
+          "description": "Admin of the parent meta vault."
+        },
         "getSubVaults": {
           "severity": "HIGH",
           "description": "Vaults this meta vault deposits into."
@@ -747,9 +787,21 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 0,
         "feeRecipient": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "subVaultsRegistryFactory": "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
         "subVaultsRegistry": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
         "totalAssets": "7019275926077722269864",
         "totalShares": "6804537549179008205781",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 7
       },
       "fieldMeta": {
@@ -984,10 +1036,28 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 300,
         "feeRecipient": "eth:0x89DE27Aa975F0baF0D21cC24222f19edcA7D1936",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "0"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0x4f447635CBE47596c8D156FFe026F5227aaB6977",
         "totalAssets": "5138706496287937655498",
         "totalShares": "4998035640645297174996",
         "validatorsManager": "eth:0x314dC8be0272B821b9055d24c9C46914F933aEFA",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5,
         "whitelister": "eth:0x0000000000000000000000000000000000000000"
       },
@@ -1099,10 +1169,28 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 800,
         "feeRecipient": "eth:0xE0bdDEaC80bD3AdB759844B758Fa0D091B267cDC",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
         "totalAssets": "8266088157336792097302",
         "totalShares": "8150709044805052501924",
         "validatorsManager": "eth:0x4981331c3E7D60f2bf0884BdaACD7fCA2F0b4dBD",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5
       },
       "fieldMeta": {
@@ -1200,6 +1288,14 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 1500,
         "feeRecipient": "eth:0x919F14E6A47890FCdf6A365E04E116C0DEab9178",
+        "implConstructorArgs": {
+          "_keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "_vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "_validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+          "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "exitedAssetsClaimDelay": "86400"
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "keysManager": "eth:0x9e83c6Bf5540f4296D8532e79636993e9eAeD338",
         "mevEscrow": "eth:0x2577609ab927EF4a2Cee449e36cFe156c5aA43B8",
         "queuedShares": "359254260758696873612",
@@ -1207,6 +1303,7 @@
         "totalShares": "61157097048277876360980",
         "validatorIndex": 0,
         "validatorsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 1
       },
       "fieldMeta": {
@@ -1347,10 +1444,28 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 100,
         "feeRecipient": "eth:0xcB915b7E689bcEcD5De2C1d863A77fb187f713a7",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "0"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0xD9111994DB707209053339C879959014255401BF",
         "totalAssets": "8683162831868806842857",
         "totalShares": "8467959883144974515995",
         "validatorsManager": "eth:0xC38332FACB8E7fb79Ca4205f117B17d431694428",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5,
         "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da"
       },
@@ -2026,10 +2141,28 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 500,
         "feeRecipient": "eth:0x9934cE3D368F320EFdC26c8eCe543B8C7FEF026e",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0xB013b4F660108E16514245543f52eA6398202507",
         "totalAssets": "5341443243750863205754",
         "totalShares": "4996858313855295113231",
         "validatorsManager": "eth:0x233a61830d3F707565b5E7d18700A60F2241A50D",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5
       },
       "fieldMeta": {
@@ -2137,10 +2270,30 @@
         "capacity": "1000000000000000000000000",
         "feePercent": 500,
         "feeRecipient": "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "54000"
+          },
+          "poolEscrow": "eth:0x2296e122c1a20Fca3CAc3371357BdAd3be0dF079",
+          "rewardEthToken": "eth:0x20BC832ca081b91433ff6c17f85701B6e92486c5"
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
         "totalAssets": "142445902443912808357750",
         "totalShares": "130429385618716575835077",
         "validatorsManager": "eth:0xAcdC961c6DDEE379B0771d19F08dD9E5D949D7db",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5
       },
       "fieldMeta": {
@@ -2255,6 +2408,23 @@
         "decimals": 18,
         "feePercent": 0,
         "feeRecipient": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "0"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0xdFf3F8DD2199316Da3AB705988bf54B3013D1cd3",
         "name": "CCM Staked ETH",
         "symbol": "ccmETH",
@@ -2262,6 +2432,7 @@
         "totalShares": "5483103134351838437726",
         "totalSupply": "5483103134351838437726",
         "validatorsManager": "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5,
         "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da"
       },
@@ -2288,13 +2459,13 @@
       "name": "EthPrivVault_B266",
       "address": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
       "type": "Contract",
-      "template": "stakewise/EthPrivVault",
+      "template": "stakewise/EthPrivVaultV3",
       "sourceHashes": [
         "0xde02724123ae8b01dee6b4dde77cdd90312292ed8de088e823b7f4ca44dff156",
         "0x331b9b0d766fc4f50ca4776a9a9c1f73634f5a1cd5ebc61fca29ce6666a993bb"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.",
+      "description": "Staking vault that only whitelisted accounts can deposit into or mint osToken from. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.",
       "ignoreInWatchMode": [
         "totalAssets",
         "totalShares",
@@ -2333,12 +2504,25 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 500,
         "feeRecipient": "eth:0x4C1a9c26D110373bC6634999776D1c79df2453C5",
+        "implConstructorArgs": {
+          "_keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "_vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "_validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+          "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "exitingAssetsClaimDelay": "86400"
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
         "queuedShares": 1,
         "totalAssets": "24519883031286102525704",
         "totalExitingAssets": 0,
         "totalShares": "23512812941238185241837",
         "validatorsManager": "eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 3,
         "whitelister": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"
       },
@@ -2634,10 +2818,28 @@
         "capacity": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "feePercent": 500,
         "feeRecipient": "eth:0xA54fBd150518B6131E15B1514466d89d08bdd54c",
+        "implConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "validatorsRegistry": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
+            "validatorsWithdrawals": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+            "validatorsConsolidations": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+            "consolidationsChecker": "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "sharedMevEscrow": "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+            "depositDataRegistry": "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
+        "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "mevEscrow": "eth:0x1d80A09B60f4A65dfb8Dd3035b1812DCa95FFfe4",
         "totalAssets": "58695965141541928209718",
         "totalShares": "53531685477130227091254",
         "validatorsManager": "eth:0x624D55aB24b490cE416Ee1F7EE1468527076639f",
+        "vaultsRegistryOwner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "version": 5
       },
       "fieldMeta": {
@@ -4824,15 +5026,16 @@
   },
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
-    "gnosisSafeModules/RealityModule": "0x6bbcd3e712c75c35c02dfdd703d6201ded47748f91adb3a3647b437821b3fba7",
+    "gnosisSafeModules/RealityModule": "0xfbe5f8dc1826b76134f40330ec119844ecd8fb23aabfff64cbac3790e1f5110f",
     "stakewise/CuratorsRegistry": "0xae6d6fc19a90f5baead836f2abfa36a3beade79a8bbe6f5ed3620902f8e9beac",
     "stakewise/DepositDataRegistry": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "stakewise/EthFoxVault": "0x61a4843d426c3a9e12489230f451240741808a2b1dd66944c5844e59b30bcd9e",
-    "stakewise/EthGenesisVault": "0x69e336c764d109950583c73b422b5774b6527db4c3191fd3d28d092754cb8353",
-    "stakewise/EthMetaVault": "0x776c1e5d4f80f5193f4ed1575878fc867485975c1e0dd83f90c56e0b909e5bbc",
-    "stakewise/EthPrivErc20Vault": "0x61fcd6815a0f30e33fbfa7128d39bd1b5d02e8c84d0057410607f2f7101c8ccb",
-    "stakewise/EthPrivVault": "0x61fcd6815a0f30e33fbfa7128d39bd1b5d02e8c84d0057410607f2f7101c8ccb",
-    "stakewise/EthVault": "0x69e336c764d109950583c73b422b5774b6527db4c3191fd3d28d092754cb8353",
+    "stakewise/EthFoxVault": "0x08ee00793a7b9dc5e0e029b0c6f590e93c3ff4b532c2afdb3164af5e913b5142",
+    "stakewise/EthGenesisVault": "0x7082b9c3dc6d641222d889a4585f9234b5b74ef4642aeb76e93d1f7278d5f1c6",
+    "stakewise/EthMetaVault": "0x74bdee2f53148f6c4e33c8af0b7495c2cb82fc5c3d872fe85176384273aba3ff",
+    "stakewise/EthPrivErc20Vault": "0x2499b2cb000f4b6e9829ce318c41291567d730605b5cf8f0bd0d6064dd5f4f74",
+    "stakewise/EthPrivVault": "0x2499b2cb000f4b6e9829ce318c41291567d730605b5cf8f0bd0d6064dd5f4f74",
+    "stakewise/EthPrivVaultV3": "0x0a1e27652bdb1dc29a1132649aec58a5cc4e5f6160b4bbb3381e72e8ed15de2b",
+    "stakewise/EthVault": "0x7082b9c3dc6d641222d889a4585f9234b5b74ef4642aeb76e93d1f7278d5f1c6",
     "stakewise/Keeper": "0x6c8d268ea1b2c03853b9764101a0a9cf6bfdac5b27824db03c23653197ef59f2",
     "stakewise/OsToken": "0xee1abc77abf884083bf610287e9db44f326d478df0c53953d3b51b515600f2cc",
     "stakewise/OsTokenConfig": "0xa8cd23b9bcab33006ae71d98b91956a5042e1e5c7ad87981b4b35510460bd43d",
@@ -4844,12 +5047,12 @@
     "stakewise/PriceFeed": "0xd2fc722cf8dc5fdb0cbe20902745c9c449c61558d7365e401884b07d77f233a3",
     "stakewise/RealityETH": "0xc594a3277c6f6b9af46428430fa4a17a882b9258aefddcc89d7d46e5f47d8ae1",
     "stakewise/SharedMevEscrow": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "stakewise/SubVaultsRegistry": "0x4e9a9b57439908a1063099dd1fb5a68323346dff276003a3b32966826b534343",
+    "stakewise/SubVaultsRegistry": "0x7372a670e57dfd2dc2c393add619bec989299d6b164a701b367d31ed79b86a44",
     "stakewise/VaultFactory": "0xb57253ef298ddd93d314ff0fd82613b2e012f4bf9e00501a63d73cae35416264",
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0x3a2f1dd3f224c961618f93d5d92d8dc50b398cbe5ecbd6a956e7b425b021f49d",
+  "permissionsConfigHash": "0xe1baaa7488fe277105e1ac3052be3c4b960ab19244869f50de032d9aba2584e1",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -4948,7 +5151,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -4962,6 +5165,16 @@
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
           ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry",
+          "via": [
+            { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
+          ]
         }
       ]
     },
@@ -4970,14 +5183,28 @@
         {
           "permission": "interact",
           "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
         },
         {
           "permission": "interact",
           "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -4985,14 +5212,26 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
+          "description": "add and eject sub-vaults and appoint the sub-vaults curator.",
+          "role": ".metaVaultAdmin"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
-          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay.",
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
         },
         {
           "permission": "interact",
+          "from": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
+          "description": "add and eject sub-vaults and appoint the sub-vaults curator.",
+          "role": ".metaVaultAdmin"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
-          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay.",
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
         },
         {
@@ -5000,6 +5239,34 @@
           "from": "eth:0x9Fc8C7F3C1ff6d0DF39EcB5870884d59777Ea2Bb",
           "description": "publish the Merkle root of osToken positions open to forced redemption and appoint the positions manager, with no delay.",
           "role": ".owner"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
+          "description": "upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved in VaultsRegistry.",
+          "role": ".metaVaultAdmin",
+          "condition": "only when upgrading the meta vault to a next-version implementation approved in VaultsRegistry"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
+          "description": "upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved in VaultsRegistry.",
+          "role": ".metaVaultAdmin",
+          "condition": "only when upgrading the meta vault to a next-version implementation approved in VaultsRegistry"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5088,7 +5355,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -5099,6 +5366,16 @@
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
           "description": "decide which addresses may deposit into and mint osToken from this vault.",
           "role": ".whitelister",
+          "via": [
+            { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
           ]
@@ -5130,8 +5407,15 @@
         {
           "permission": "interact",
           "from": "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5150,8 +5434,15 @@
         {
           "permission": "interact",
           "from": "eth:0x4AafdB911085dd7703e57951279744DD713f744d",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x4AafdB911085dd7703e57951279744DD713f744d",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5160,8 +5451,15 @@
         {
           "permission": "interact",
           "from": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5170,7 +5468,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
         },
         {
@@ -5178,6 +5476,13 @@
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
           "description": "decide which addresses may deposit into and mint osToken from this vault.",
           "role": ".whitelister"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5212,8 +5517,15 @@
         {
           "permission": "interact",
           "from": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5326,8 +5638,15 @@
         {
           "permission": "interact",
           "from": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df",
-          "description": "appoint the keys manager, fee recipient and blocklist manager, and upgrade the vault to the next implementation approved by the vault registry, with no delay.",
+          "description": "appoint the keys manager, fee recipient and blocklist manager, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },
@@ -5366,8 +5685,15 @@
         {
           "permission": "interact",
           "from": "eth:0xAC0F906E433d58FA868F936E8A43230473652885",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
           "role": ".admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xAC0F906E433d58FA868F936E8A43230473652885",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry.",
+          "role": ".admin",
+          "condition": "only to a next-version implementation approved in VaultsRegistry"
         }
       ]
     },

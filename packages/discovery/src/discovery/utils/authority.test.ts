@@ -1016,4 +1016,109 @@ describe(deriveContractAuthority.name, () => {
         ?.retirement,
     ).toEqual({ status: 'unverified' })
   })
+
+  it('derives two-party gated upgrade authority only when both holder and gate are live', () => {
+    const GATE_SAFE = ChainSpecificAddress.random()
+    const GATE_MODULE = ChainSpecificAddress.random()
+    const CONDITION = 'only to an implementation approved in VaultsRegistry'
+    const gatedCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'upgrade',
+                  condition: CONDITION,
+                  gatedBy: 'registryOwner',
+                },
+              ],
+            },
+          },
+        },
+      ],
+      [GATE_MODULE, { canActIndependently: true }],
+    ])
+
+    const activeEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'EIP1967 proxy',
+        values: {
+          $admin: ZERO.toString(),
+          $adminProvenance: 'zero',
+          admin: EOA1.toString(),
+          registryOwner: GATE_SAFE.toString(),
+        },
+      },
+      eoa(EOA1, [
+        {
+          permission: 'upgrade',
+          from: TARGET,
+          role: '.admin',
+          condition: CONDITION,
+        },
+      ]),
+      safe(GATE_SAFE, [ZERO], 1, ZERO),
+      {
+        type: 'Contract',
+        address: GATE_MODULE,
+        proxyType: 'gnosis safe zodiac module',
+        directlyReceivedPermissions: [
+          { permission: 'act', from: GATE_SAFE, role: '.GnosisSafe_modules' },
+        ],
+      },
+    ]
+
+    expect(
+      deriveContractAuthority(activeEntries, gatedCfg)[TARGET]?.generalUpgrade,
+    ).toEqual({
+      status: 'active',
+      actors: [EOA1, GATE_MODULE].sort(),
+    })
+
+    // Fails closed if gate has no live origin (e.g. module is not independent).
+    const nonLiveGateCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'upgrade',
+                  condition: CONDITION,
+                  gatedBy: 'registryOwner',
+                },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(activeEntries, nonLiveGateCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    // Fails closed if a via hop introduces an extra condition.
+    const conditionedHopEntries: EntryParameters[] = [
+      ...activeEntries.filter((e) => e.address !== EOA1),
+      eoa(EOA1, [
+        {
+          permission: 'upgrade',
+          from: TARGET,
+          role: '.admin',
+          condition: CONDITION,
+          via: [{ address: SAFE, condition: 'if in emergency' }],
+        },
+      ]),
+    ]
+    expect(
+      deriveContractAuthority(conditionedHopEntries, gatedCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+  })
 })

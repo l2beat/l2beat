@@ -1,10 +1,20 @@
-import { assert, Bytes, type ChainSpecificAddress } from '@l2beat/shared-pure'
+import {
+  assert,
+  Bytes,
+  ChainSpecificAddress,
+  EthereumAddress,
+} from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { ethers } from 'ethers'
 import type { ContractValue } from '../../output/types'
 
 import type { IProvider } from '../../provider/IProvider'
 import type { Handler, HandlerResult } from '../Handler'
+import {
+  generateReferenceInput,
+  getReferencedName,
+  resolveReference,
+} from '../reference'
 
 export type ConstructorArgsDefinition = v.infer<
   typeof ConstructorArgsDefinition
@@ -12,17 +22,27 @@ export type ConstructorArgsDefinition = v.infer<
 export const ConstructorArgsDefinition = v.strictObject({
   type: v.literal('constructorArgs'),
   nameArgs: v.boolean().optional(),
+  address: v.string().optional(),
+  ignoreRelative: v.boolean().optional(),
 })
 
 export class ConstructorArgsHandler implements Handler {
   readonly dependencies: string[] = []
-  readonly constructorFragment: ethers.utils.Fragment
+  readonly constructorFragment: ethers.utils.Fragment | undefined
 
   constructor(
     readonly field: string,
     private readonly definition: ConstructorArgsDefinition,
     abi: string[],
   ) {
+    if (definition.address !== undefined) {
+      const addressDependency = getReferencedName(definition.address)
+      if (addressDependency) {
+        this.dependencies.push(addressDependency)
+      }
+      return
+    }
+
     assert(
       field === 'constructorArgs',
       'ConstructorArgsHandler can only be used for "constructorArgs" field',
@@ -38,35 +58,79 @@ export class ConstructorArgsHandler implements Handler {
   async execute(
     provider: IProvider,
     address: ChainSpecificAddress,
+    previousResults: Record<string, HandlerResult | undefined> = {},
   ): Promise<HandlerResult> {
-    const result = await this.getSerializedConstructorArgs(provider, address)
+    let targetAddress = address
+    let constructorFragment = this.constructorFragment
 
-    if (!this.definition.nameArgs || !Array.isArray(result)) {
-      return {
-        field: 'constructorArgs',
-        value: result,
-      }
+    if (this.definition.address !== undefined) {
+      const referenceInput = generateReferenceInput(
+        previousResults,
+        provider,
+        address,
+      )
+      const resolved = resolveReference(this.definition.address, referenceInput)
+      assert(
+        typeof resolved === 'string',
+        `Expected address string for ${this.definition.address}`,
+      )
+      targetAddress = ChainSpecificAddress.check(resolved)
+        ? ChainSpecificAddress(resolved)
+        : ChainSpecificAddress.fromLong(
+            provider.chain,
+            EthereumAddress(resolved),
+          )
+      const source = await provider.getSource(targetAddress)
+      constructorFragment = new ethers.utils.Interface(
+        source.abi,
+      ).fragments.find((f) => f.type === 'constructor')
+      assert(
+        constructorFragment,
+        `Constructor does not exist in abi of ${targetAddress.toString()}`,
+      )
     }
 
+    assert(constructorFragment, 'Constructor does not exist in abi')
+
+    const result = await this.getSerializedConstructorArgs(
+      provider,
+      targetAddress,
+      constructorFragment,
+    )
+
+    const value =
+      this.definition.nameArgs && Array.isArray(result)
+        ? nameWithFragments(result, constructorFragment.inputs)
+        : result
+
     return {
-      field: 'constructorArgs',
-      value: nameWithFragments(result, this.constructorFragment.inputs),
+      field: this.field,
+      value,
+      ...(this.definition.ignoreRelative !== undefined
+        ? { ignoreRelative: this.definition.ignoreRelative }
+        : {}),
     }
   }
 
   async getSerializedConstructorArgs(
     provider: IProvider,
     address: ChainSpecificAddress,
+    constructorFragment: ethers.utils.Fragment,
   ): Promise<ContractValue> {
     try {
       const decodedConstructorArguments =
-        await this.getWithDeploymentTransaction(provider, address)
+        await this.getWithDeploymentTransaction(
+          provider,
+          address,
+          constructorFragment,
+        )
 
       return serializeResult(decodedConstructorArguments)
     } catch {
       const decodedConstructorArguments = await this.getWithBlockExplorer(
         provider,
         address,
+        constructorFragment,
       )
       return serializeResult(decodedConstructorArguments)
     }
@@ -75,6 +139,7 @@ export class ConstructorArgsHandler implements Handler {
   async getWithDeploymentTransaction(
     provider: IProvider,
     address: ChainSpecificAddress,
+    constructorFragment: ethers.utils.Fragment,
   ): Promise<ethers.utils.Result> {
     const deployment = await provider.getDeployment(address)
     if (deployment === undefined) {
@@ -93,7 +158,7 @@ export class ConstructorArgsHandler implements Handler {
     }
 
     const decodedConstructorArguments = decodeConstructorArgs(
-      this.constructorFragment,
+      constructorFragment,
       deploymentTx.data,
     )
 
@@ -103,11 +168,12 @@ export class ConstructorArgsHandler implements Handler {
   async getWithBlockExplorer(
     provider: IProvider,
     address: ChainSpecificAddress,
+    constructorFragment: ethers.utils.Fragment,
   ): Promise<ethers.utils.Result> {
     const { constructorArguments } = await provider.getSource(address)
 
     const decodedConstructorArguments = ethers.utils.defaultAbiCoder.decode(
-      this.constructorFragment.inputs,
+      constructorFragment.inputs,
       '0x' + constructorArguments,
     )
 

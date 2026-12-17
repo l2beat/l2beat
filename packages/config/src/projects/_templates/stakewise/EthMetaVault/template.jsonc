@@ -31,13 +31,39 @@
     "queuedShares"
   ],
   "ignoreRelatives": ["feeRecipient"],
+  "dependencies": {
+    "implConstructorArgs": false,
+    "vaultsRegistryOwner": false
+  },
   "fields": {
+    "implConstructorArgs": {
+      "handler": {
+        "type": "constructorArgs",
+        "nameArgs": true,
+        "address": "{{ $implementation }}",
+        "ignoreRelative": true
+      }
+    },
+    "vaultsRegistryOwner": {
+      "handler": {
+        "type": "call",
+        "address": "{{ implConstructorArgs.args.vaultsRegistry }}",
+        "method": "function owner() view returns (address)",
+        "args": []
+      }
+    },
     "admin": {
       "severity": "HIGH",
       "permissions": [
         {
+          "type": "upgrade",
+          "condition": "only to a next-version implementation approved in VaultsRegistry",
+          "gatedBy": "vaultsRegistryOwner",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry."
+        },
+        {
           "type": "interact",
-          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay."
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay."
         }
       ]
     },

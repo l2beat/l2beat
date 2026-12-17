@@ -16,6 +16,7 @@ import type {
 } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
+import { interpolateString } from './interpolateString'
 
 interface IndexedReceivedPermission {
   receiver: ChainSpecificAddress
@@ -180,11 +181,8 @@ export function deriveContractAuthority(
   const canBeLive = (addr: ChainSpecificAddress): boolean =>
     !isBurnAddress(addr)
 
-  const isPermissionUnconditionallyActive = (
-    item: IndexedReceivedPermission,
-  ): boolean => {
+  const hasActiveViaPath = (item: IndexedReceivedPermission): boolean => {
     if (!live.has(item.receiver.toLowerCase())) return false
-    if (item.perm.condition !== undefined) return false
     for (const hop of item.perm.via ?? []) {
       if (hop.condition !== undefined) return false
       const hopEntry = byLower.get(hop.address.toLowerCase())
@@ -197,6 +195,10 @@ export function deriveContractAuthority(
     }
     return true
   }
+
+  const isPermissionUnconditionallyActive = (
+    item: IndexedReceivedPermission,
+  ): boolean => item.perm.condition === undefined && hasActiveViaPath(item)
 
   const summarizeAuthority = (
     matching: IndexedReceivedPermission[],
@@ -301,11 +303,84 @@ export function deriveContractAuthority(
       return true
     })
 
-    const generalUpgrade = summarizeAuthority(
+    const baseUpgrade = summarizeAuthority(
       matchingUpgradePerms,
       rawUpgradeHolders,
       upgradeUnresolved,
     )
+
+    let generalUpgrade: AuthoritySummary = baseUpgrade
+    if (baseUpgrade.status !== 'active') {
+      const upgradeRoleFields = new Map<string, Set<string>>()
+      for (const { field, perm } of explicitGeneralUpgradeFields) {
+        const expectedRole = perm.role ?? '.' + field
+        let fields = upgradeRoleFields.get(expectedRole)
+        if (!fields) {
+          fields = new Set()
+          upgradeRoleFields.set(expectedRole, fields)
+        }
+        fields.add(field)
+      }
+
+      const gatedActiveActors: ChainSpecificAddress[] = []
+      for (const { field, perm } of explicitGeneralUpgradeFields) {
+        if (perm.gatedBy === undefined) continue
+        if (
+          field === '$admin' &&
+          proxyAuth.kind !== 'verified' &&
+          !explicitNonAdminUpgradeRoles.has(perm.role ?? '.' + field)
+        ) {
+          continue
+        }
+        if (
+          entry.errors?.[field] !== undefined ||
+          entry.errors?.[perm.gatedBy] !== undefined
+        ) {
+          continue
+        }
+        const expectedRole = perm.role ?? '.' + field
+        if ((upgradeRoleFields.get(expectedRole)?.size ?? 0) > 1) {
+          continue
+        }
+
+        const gateAddrs = toAddressArray(entry.values?.[perm.gatedBy])
+        if (gateAddrs.length === 0) continue
+        const gateActors: ChainSpecificAddress[] = []
+        let allGatesLive = true
+        for (const gateAddr of gateAddrs) {
+          const origins = liveOrigins.get(gateAddr.toLowerCase())
+          if (!origins || origins.size === 0) {
+            allGatesLive = false
+            break
+          }
+          for (const origin of origins) {
+            gateActors.push(origin)
+          }
+        }
+        if (!allGatesLive || gateActors.length === 0) continue
+
+        const expectedCondition = interpolateString(perm.condition, entry)
+        const holderActors = matchingUpgradePerms
+          .filter(
+            (item) =>
+              item.perm.role === expectedRole &&
+              item.perm.condition === expectedCondition &&
+              hasActiveViaPath(item),
+          )
+          .map((item) => item.receiver)
+
+        if (holderActors.length > 0) {
+          gatedActiveActors.push(...holderActors, ...gateActors)
+        }
+      }
+
+      if (gatedActiveActors.length > 0) {
+        generalUpgrade = {
+          status: 'active',
+          actors: unique(gatedActiveActors).sort(),
+        }
+      }
+    }
 
     // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
     // and standalone retirement authority (from `permissions[].retires`).

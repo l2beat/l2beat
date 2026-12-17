@@ -245,6 +245,175 @@ describe('cluster permission modelling', () => {
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('skips eoaWithUpgradePermissions when upgrade is gated by a non-EOA (including burn-member Safe)', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-eoa-upgrade-'))
+    try {
+      const vault = ChainSpecificAddress.from('eth', '0x111')
+      const vaultAdminEoa = ChainSpecificAddress.from('eth', '0x222')
+      const daoSafe = ChainSpecificAddress.from('eth', '0x333')
+      const daoModule = ChainSpecificAddress.from('eth', '0x444')
+      const dead = ChainSpecificAddress.from(
+        'eth',
+        '0x000000000000000000000000000000000000dEaD',
+      )
+
+      const discovery = output('gated', [
+        {
+          type: 'Contract',
+          address: vault,
+          values: {
+            admin: vaultAdminEoa,
+            registryOwner: daoSafe,
+          },
+        },
+        { type: 'EOA', address: vaultAdminEoa },
+        {
+          type: 'Contract',
+          address: daoSafe,
+          values: {
+            $members: [dead],
+            $threshold: 1,
+            GnosisSafe_modules: [daoModule],
+          },
+        },
+        { type: 'Contract', address: daoModule },
+        { type: 'EOA', address: dead },
+      ])
+
+      const dir = join(root, 'gated')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'gated',
+          initialAddresses: [vault],
+          overrides: {
+            [vault]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+            [daoSafe]: {
+              fields: {
+                $members: { permissions: [{ type: 'act' }] },
+                GnosisSafe_modules: { permissions: [{ type: 'act' }] },
+              },
+            },
+            [daoModule]: {
+              canActIndependently: true,
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('gated', reader)
+      const { clingoByProject } = generateClingoForDiscoveries(
+        registry,
+        reader,
+        templateService,
+      )
+      expect(clingoByProject.gated ?? '').not.toInclude('burnAddress(')
+
+      const model = await modelPermissions(
+        'gated',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual(undefined)
+      expect(
+        model.permissions.some(
+          (p) =>
+            p.permission === 'upgrade' &&
+            p.receiver === vaultAdminEoa &&
+            p.from === vault,
+        ),
+      ).toEqual(true)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('still flags eoaWithUpgradePermissions when the gate is controlled by a live EOA', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-live-eoa-upgrade-'))
+    try {
+      const vault = ChainSpecificAddress.from('eth', '0x111')
+      const vaultAdminEoa = ChainSpecificAddress.from('eth', '0x222')
+      const gateEoa = ChainSpecificAddress.from('eth', '0x333')
+
+      const discovery = output('gated-eoa', [
+        {
+          type: 'Contract',
+          address: vault,
+          values: {
+            admin: vaultAdminEoa,
+            registryOwner: gateEoa,
+          },
+        },
+        { type: 'EOA', address: vaultAdminEoa },
+        { type: 'EOA', address: gateEoa },
+      ])
+
+      const dir = join(root, 'gated-eoa')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'gated-eoa',
+          initialAddresses: [vault],
+          overrides: {
+            [vault]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('gated-eoa', reader)
+      const model = await modelPermissions(
+        'gated-eoa',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual([vaultAdminEoa])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })
 
 function output(name: string, entries: EntryParameters[]): DiscoveryOutput {
