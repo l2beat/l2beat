@@ -1,3 +1,59 @@
+Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
+
+# Diff at Wed, 16 Dec 2026 09:51:06 GMT:
+
+- id: 0c4a1e91
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796891485
+- current timestamp: 1797414474
+
+## Description
+
+Ciphernodes 0x5946…c3a6 and 0x86Ab…e2a1 are deregistered with zero bond and zero tickets. 42 ciphernodes remain registered.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x59461947EC279863138fae477C35B0c551A5c3a6) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+```diff
+    EOA (eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+Generated with discovered.json: 0x5c25a381ab34322c8fb8859355731a3faf043a04
+
+# Diff at Tue, 15 Dec 2026 09:22:54 GMT:
+
+- id: e2eac527
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796891485
+- current timestamp: 1796891485
+
+## Description
+
+Remove retired OpenVmBfvCiphertextVerifier (0x6cD258) from initialAddresses after Interfold switched to 0x42d101 and annotate verifier mutability.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796891485 (main branch discovery), not current.
+
+```diff
+-   Status: DELETED
+    contract OpenVmBfvCiphertextVerifier (eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1) [interfold/OpenVmBfvCiphertextVerifier]
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+```
+
 Generated with discovered.json: 0x6e5304740de4dba059aa7e7f14834e64e60c110d
 
 # Diff at Mon, 14 Dec 2026 17:52:59 GMT:

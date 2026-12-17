@@ -1,4 +1,4 @@
-import type { ProjectDefiToken } from '@l2beat/config'
+import type { Milestone, ProjectDefiToken } from '@l2beat/config'
 import type { AbstractTokenRecord } from '@l2beat/database'
 import type { LiquidStakingTvl } from '@l2beat/shared-pure'
 import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
@@ -35,6 +35,9 @@ export interface LiquidStakingEntry extends LiquidStakingSummary {
   isTracked: boolean
   /** Whether any exit route is read, so its cost of exit can be priced. */
   hasTrackedExit: boolean
+  /** Its line starts hidden in the yield chart, as an unreviewed one's does. */
+  hiddenInCharts?: boolean
+  milestones?: Milestone[]
   tokens: LiquidStakingToken[]
 }
 
@@ -103,6 +106,8 @@ function getEntries(
         isUnderReview: !!project.statuses?.reviewStatus,
         isTracked: synced.has(project.id),
         hasTrackedExit: hasTrackedExit(project.liquidStaking.tracking),
+        hiddenInCharts: project.liquidStaking.hiddenInCharts,
+        milestones: project.milestones,
         tokens: (project.defiInfo.tokens ?? []).map((token) => {
           const abstractToken = findAbstractToken(token)
           return {

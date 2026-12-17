@@ -262,6 +262,13 @@ export const zkCatalogTags = [
       "RISC Zero's Groth16 final wrap circuit for risc0 v3.1.0, proven with snarkjs.",
   },
   {
+    id: 'Risc0_v3_2_0',
+    type: ZkCatalogTagType.Groth16,
+    name: 'Risc0 v3.2.0',
+    description:
+      "RISC Zero's Groth16 final wrap circuit for risc0 v3.2.0, proven with snarkjs.",
+  },
+  {
     id: 'Snarkjs',
     type: ZkCatalogTagType.Groth16,
     name: 'Snarkjs',

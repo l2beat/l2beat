@@ -40,7 +40,7 @@
       "edit": ["format", "DisputeGameMap"]
     },
     "paused": {
-      "description": "Whether the contract is paused or not. Determined by the SuperchainConfig contract PAUSED_SLOT. Here it pauses forced transactions (asset bridging through this portal is disabled).",
+      "description": "Whether the portal is paused, as set in the SuperchainConfig fork. Here it pauses forced transactions (asset bridging through this portal is disabled).",
       "severity": "MEDIUM"
     }
   }

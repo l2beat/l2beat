@@ -1,3 +1,88 @@
+Generated with discovered.json: 0xb99356ee4d1275c446eef6dafc5dd37f84497a92
+
+# Diff at Tue, 15 Dec 2026 11:59:51 GMT:
+
+- id: c79628c9
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796886488
+- current timestamp: 1796886488
+
+## Description
+
+No onchain change. PoolVault, Entrypoint, Keystore and ASPRegistry are upgradable by the UPGRADER_ROLE holder in AccessRouter.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886488 (main branch discovery), not current.
+
+```diff
+    contract PoolVault (eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed) [privacy-pools-v2/PoolVault] {
+    +++ description: Holds every pool asset and the state tree of note commitments and spent nullifiers.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade PoolVault and replace its verifiers.","type":"PERMISSION"}
+    }
+```
+
+```diff
+    contract ASPRegistry (eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0) [privacy-pools-v2/ASPRegistry] {
+    +++ description: Publishes the association set provider's approved-label roots with their IPFS CIDs, and receives the data that ties each deposit to its label, encrypted to the ASP.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade ASPRegistry.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta:
++        {"upgraders":{"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade ASPRegistry.","type":"PERMISSION"}}
+    }
+```
+
+```diff
+    contract Keystore (eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71) [privacy-pools-v2/Keystore] {
+    +++ description: Account registry of Privacy Pools v2: one leaf per account with its nullifying key hash and auth policy, plus an optional X25519 viewing public key.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Keystore.","type":"PERMISSION"}
+    }
+```
+
+```diff
+    contract Entrypoint (eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3) [privacy-pools-v2/Entrypoint] {
+    +++ description: Deposit gate of Privacy Pools v2. It checks each deposit against its asset's configuration and keeps the vetting fee.
++++ description: Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.
++++ severity: HIGH
+      values.upgraders:
++        ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
+      fieldMeta.upgraders:
++        {"severity":"HIGH","description":"Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.","type":"PERMISSION"}
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160","description":"replace the vault's verifiers, registries and tree limits.","role":".upgraders"}
+      receivedPermissions.5:
+-        {"permission":"interact","from":"eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160","description":"upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry, and replace the vault's verifiers, registries and tree limits.","role":".upgraders"}
+      receivedPermissions.10:
++        {"permission":"upgrade","from":"eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed","role":".upgraders"}
+      receivedPermissions.11:
++        {"permission":"upgrade","from":"eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0","role":".upgraders"}
+      receivedPermissions.12:
++        {"permission":"upgrade","from":"eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71","role":".upgraders"}
+      receivedPermissions.13:
++        {"permission":"upgrade","from":"eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3","role":".upgraders"}
+    }
+```
+
 Generated with discovered.json: 0x16eed20267fb3fa1d360651066b8446394cc7e59
 
 # Diff at Mon, 14 Dec 2026 17:53:12 GMT:

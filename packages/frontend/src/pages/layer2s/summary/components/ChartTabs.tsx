@@ -2,21 +2,34 @@ import * as Tabs from '@radix-ui/react-tabs'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
 
+export type ChartTab = 'tvs' | 'activity'
+
 interface Props {
   charts: [React.ReactNode, React.ReactNode]
   /** Names the two charts for screen readers, in the order of `charts`. */
   labels?: [string, string]
   className?: string
+  /** The shown chart, for a page that switches it itself. */
+  value?: ChartTab
+  onValueChange?: (value: ChartTab) => void
 }
 
 export function ChartTabs({
   charts,
   labels = ['Value secured chart', 'Activity chart'],
   className,
+  value,
+  onValueChange,
 }: Props) {
   return (
     <PrimaryCard className={cn(className, 'pb-1')}>
-      <Tabs.Root defaultValue="tvs">
+      <Tabs.Root
+        defaultValue="tvs"
+        value={value}
+        onValueChange={
+          onValueChange && ((next) => onValueChange(next as ChartTab))
+        }
+      >
         <Tabs.Content value="tvs">{charts[0]}</Tabs.Content>
         <Tabs.Content value="activity">{charts[1]}</Tabs.Content>
         <Tabs.List className="flex gap-1.5">

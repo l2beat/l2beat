@@ -2,5 +2,8 @@
   "$schema": "../../../../discovery/schemas/config.v2.schema.json",
   "name": "lumia",
   "import": ["../globalConfig.jsonc"],
-  "initialAddresses": ["eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B"]
+  "initialAddresses": ["eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B"],
+  "names": {
+    "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb": "Lumia Multisig"
+  }
 }

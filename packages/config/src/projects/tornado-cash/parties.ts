@@ -13,7 +13,7 @@ const CIRCUITS =
 export const RECIPE =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
 const APP =
-  'https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
+  'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
 
 export function tornadoCashParties(governanceDelay: number) {
   const notice = formatSeconds(governanceDelay, { fullUnit: true })

@@ -1,3 +1,45 @@
+Generated with discovered.json: 0x4612b93217601f388889741c9f76b613414f7adc
+
+# Diff at Tue, 15 Dec 2026 11:59:49 GMT:
+
+- id: 21f42317
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1787230588
+- current timestamp: 1787230588
+
+## Description
+
+Model Rollup, Withdrawal and Claim owner UUPS upgrade permission and Withdrawal/Claim verifier mutation targets.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787230588 (main branch discovery), not current.
+
+```diff
+    contract Rollup (scr:0x1c88459D014e571c332BF9199aD2D35C93219A2e) [intmax/Rollup] {
+    +++ description: Main rollup contract used to submit blocks and process deposits. It saves block hashes to be then referenced by the Withdrawal contract.
+      fieldMeta:
++        {"owner":{"severity":"HIGH"}}
+    }
+```
+
+```diff
+    contract INTMAX Multisig 2 (scr:0xA3C2a579af4cF3853172058e5c76d273DC1542DD) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.3.role:
+-        "admin"
++        ".owner"
+      receivedPermissions.4.role:
+-        "admin"
++        ".owner"
+    }
+```
+
 Generated with discovered.json: 0x8393ed9cbb47a9e452378c12ab138c9787b9b5b7
 
 # Diff at Mon, 14 Dec 2026 17:53:00 GMT:

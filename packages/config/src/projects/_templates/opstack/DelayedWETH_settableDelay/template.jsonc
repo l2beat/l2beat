@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "DelayedWETH",
+  "critical": true,
+  "description": "Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds. The ProxyAdmin owner can change the withdrawal delay within bounds fixed in the implementation, without an upgrade.",
+  "ignoreInWatchMode": ["totalSupply"],
+  "fields": {
+    "delay": {
+      // setDelay (ProxyAdmin owner, no upgrade) changes it within the
+      // implementation's bounds, also for withdrawals already unlocked
+      "severity": "HIGH"
+    },
+    "proxyAdminOwner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "can pull funds from the contract in case of emergency."
+        }
+      ]
+    }
+  }
+}

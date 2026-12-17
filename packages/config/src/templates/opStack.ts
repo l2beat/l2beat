@@ -33,6 +33,7 @@ import { PROGRAM_HASHES } from '../common/programHashes'
 import { getAltDaStage } from '../common/stages/getAltDaStage'
 
 import { getRollupStage } from '../common/stages/getRollupStage'
+import { TRUSTED_SETUPS } from '../common/zkCatalogTrustedSetups'
 import type { ProjectDiscovery } from '../discovery/ProjectDiscovery'
 import { HARDCODED } from '../discovery/values/hardcoded'
 import type {
@@ -69,6 +70,7 @@ import type {
   ProjectUpgradesAndGovernance,
   ReasonForBeingInOther,
   TableReadyValue,
+  TrustedSetup,
 } from '../types'
 import { readMarkdown } from '../utils/readMarkdown'
 import { getActivityConfig } from './activity'
@@ -101,6 +103,16 @@ import {
   mergeBadges,
   safeGetImplementation,
 } from './utils'
+
+// Kailua verifies RISC Zero Groth16 receipts. These are the trusted setups of
+// the RISC Zero verifiers listed in the ZK Catalog (projects/risc0/risc0.ts).
+const KAILUA_TRUSTED_SETUPS: TrustedSetup[] = [
+  TRUSTED_SETUPS.Risc0Groth16_v3_1_0,
+  TRUSTED_SETUPS.Risc0Groth16_v3_2_0,
+]
+const KAILUA_NO_RED_TRUSTED_SETUPS = KAILUA_TRUSTED_SETUPS.every(
+  (setup) => setup.risk !== 'red',
+)
 
 const DISPUTE_GAME_CREATED_EVENT_TOPIC =
   '0x5b565efe82411da98814f356d0e7bcb8f0219b8d970307c5afb4a6903a8b2e35' // DisputeGameCreated
@@ -320,6 +332,7 @@ function opStackCommon(
     | 'purposes'
     | 'stacks'
     | 'warning'
+    | 'tvsWarning'
   >
 } {
   const optimismPortalTokens = [
@@ -405,6 +418,13 @@ function opStackCommon(
     capability: templateVars.capability ?? 'universal',
     reviewStatus: templateVars.reviewStatus,
     display: {
+      tvsWarning: sharesEthLockbox(templateVars)
+        ? {
+            value:
+              'ETH is pooled in an ETHLockbox shared with other chains. The TVS counts the share that came in through this chain.',
+            sentiment: 'warning',
+          }
+        : undefined,
       purposes: templateVars.overridingPurposes ?? [
         'Universal',
         ...(templateVars.additionalPurposes ?? []),
@@ -523,7 +543,10 @@ function opStackCommon(
     customDa: templateVars.customDa,
     reasonsForBeingOther: templateVars.reasonsForBeingOther,
     stateDerivation: templateVars.stateDerivation,
-    stateValidation: getStateValidation(templateVars, explorerUrl),
+    stateValidation: withSharedLockboxRisk(
+      getStateValidation(templateVars, explorerUrl),
+      templateVars,
+    ),
     riskView: getRiskView(templateVars, daProvider),
     stage: templateVars.stage ?? computedStage(templateVars),
     dataAvailability: extractDA(daProvider),
@@ -1734,7 +1757,7 @@ function computedStage(templateVars: OpStackConfigCommon): ProjectScalingStage {
             templateVars.hasProperSecurityCouncil ?? null,
           noRedTrustedSetups:
             fraudProofType === 'Kailua' || fraudProofType === 'KailuaSoon'
-              ? true
+              ? KAILUA_NO_RED_TRUSTED_SETUPS
               : null,
           programHashesReproducible: programHashesReproducible(templateVars),
           proverSourcePublished:
@@ -1791,7 +1814,7 @@ function computedStage(templateVars: OpStackConfigCommon): ProjectScalingStage {
         daCommitteeDecentralized: templateVars.daCommitteeDecentralized ?? null,
         noRedTrustedSetups:
           fraudProofType === 'Kailua' || fraudProofType === 'KailuaSoon'
-            ? true
+            ? KAILUA_NO_RED_TRUSTED_SETUPS
             : null,
         proverSourcePublished: templateVars.proverSourceLink ? true : null,
         verifierContractsReproducible:
@@ -2700,6 +2723,44 @@ function hasSuperchainConfig(templateVars: OpStackConfigCommon): boolean {
 
 function migratedToLockbox(templateVars: OpStackConfigCommon): boolean {
   return templateVars.discovery.hasContract('ETHLockbox')
+}
+
+// Every portal authorized on an ETHLockbox can unlock all of its ETH, so
+// chains whose portals share one lockbox pool the ETH of their bridges.
+function sharesEthLockbox(templateVars: OpStackConfigCommon): boolean {
+  if (!migratedToLockbox(templateVars)) return false
+  const portals = templateVars.discovery.getContractValueOrUndefined<string[]>(
+    'ETHLockbox',
+    'authorizedPortals',
+  )
+  return (portals?.length ?? 0) > 1
+}
+
+function withSharedLockboxRisk(
+  stateValidation: ProjectScalingStateValidation | undefined,
+  templateVars: OpStackConfigCommon,
+): ProjectScalingStateValidation | undefined {
+  if (stateValidation === undefined || !sharesEthLockbox(templateVars)) {
+    return stateValidation
+  }
+  const [first, ...rest] = stateValidation.categories
+  if (first === undefined) return stateValidation
+  return {
+    ...stateValidation,
+    categories: [
+      {
+        ...first,
+        risks: [
+          ...(first.risks ?? []),
+          {
+            category: 'Funds can be stolen if',
+            text: 'an invalid state root of another chain sharing the ETHLockbox is finalized. Every chain authorized on the lockbox can withdraw the pooled ETH.',
+          },
+        ],
+      },
+      ...rest,
+    ],
+  }
 }
 
 // U16 (Optimism upgrade, July 2025) moved blacklistDisputeGame() from

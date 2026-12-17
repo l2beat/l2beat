@@ -18,6 +18,7 @@ import { type Parser, v } from '@l2beat/validate'
 import type { ZkCatalogAttester } from './common/zkCatalogAttesters'
 import type { ZkCatalogTagType } from './common/zkCatalogTags'
 import type { OsiLicense, OsiLicenseId } from './crops/osiLicenses'
+import type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
 
 // #region shared types
 export type Sentiment = 'bad' | 'warning' | 'good' | 'neutral' | 'UnderReview'
@@ -297,6 +298,9 @@ export interface BaseProject {
    *  contract in their discovery config. */
   ossificationHistory?: OssificationHistory
   auditCoverage?: ProjectAuditCoverage
+  /** Contracts relying on cryptography that is not post-quantum secure, for
+   *  projects reviewed in a `pq.json`. */
+  postQuantum?: ProjectPostQuantum
 
   /** For projects that ship each version as new contracts, with its own
    *  page. Built from `projects/versions.ts` when config builds. */
@@ -1127,6 +1131,11 @@ export interface ProjectLiquidStaking {
    */
   risks?: ProjectLiquidStakingRisks
   /**
+   * Its line starts hidden in the liquid staking page's yield chart, as an
+   * unreviewed protocol's does. The legend shows it.
+   */
+  hiddenInCharts?: boolean
+  /**
    * The token the TVL counts, derived from `tracking` when the projects are
    * built. Not written in a project's config.
    */
@@ -1153,6 +1162,22 @@ export interface ProjectLiquidStakingTracking {
    * Reads before a contract exists fail, and the indexer retries them forever.
    */
   sinceTimestamp?: UnixTime
+  /**
+   * Hours whose exchange rate is known to be wrong, such as an inflation by
+   * a compromised oracle. The charts take no yield to or from them, which
+   * leaves gaps. Only the charts read this: the indexer's configuration id
+   * stays the same, so no history is read again.
+   */
+  badRatePeriods?: ProjectLiquidStakingBadRatePeriod[]
+}
+
+export interface ProjectLiquidStakingBadRatePeriod {
+  /** The first full hour whose read has the wrong rate. */
+  from: UnixTime
+  /** The first full hour whose read has a right rate again. */
+  to: UnixTime
+  /** Why the rate was wrong, in one line. */
+  reason: string
 }
 
 export interface ProjectLiquidStakingRisks {
@@ -2680,6 +2705,32 @@ export const StarknetBalanceOfAmountFormulaSchema = v.object({
   decimals: v.number(),
 })
 
+/**
+ * The share of one chain in an ETHLockbox that several OP Stack portals pool
+ * their ETH in. The lockbox keeps no balance per portal, so the share is
+ * summed from its events: liquidity migrated from the chain's old lockboxes,
+ * plus ETH locked by the chain's portal, minus ETH unlocked by it.
+ */
+export type EthLockboxShareAmountFormula = v.infer<
+  typeof EthLockboxShareAmountFormulaSchema
+>
+export const EthLockboxShareAmountFormulaSchema = v.object({
+  type: v.literal('ethLockboxShare'),
+  chain: v.string(),
+  sinceTimestamp: v.number(),
+  untilTimestamp: v.number().optional(),
+  address: v.literal('native'),
+  decimals: v.number(),
+  /** The shared ETHLockbox. */
+  escrowAddress: v.string().transform(EthereumAddress),
+  /** The chain's OptimismPortal2, authorized on the lockbox. */
+  portalAddress: v.string().transform(EthereumAddress),
+  /** The chain's earlier lockboxes that migrated their liquidity into this one. */
+  migratedLockboxes: v.array(v.string().transform(EthereumAddress)),
+  /** First block that can hold an event of this share. */
+  sinceBlock: v.number(),
+})
+
 export type CirculatingSupplyAmountFormula = v.infer<
   typeof CirculatingSupplyAmountFormulaSchema
 >
@@ -2711,6 +2762,7 @@ export const AmountFormulaSchema = v.union([
   ConstAmountFormulaSchema,
   StarknetTotalSupplyAmountFormulaSchema,
   StarknetBalanceOfAmountFormulaSchema,
+  EthLockboxShareAmountFormulaSchema,
 ])
 
 export type Formula = CalculationFormula | ValueFormula | AmountFormula
@@ -2724,6 +2776,7 @@ export type OnchainAmountFormula =
   | TotalSupplyAmountFormula
   | StarknetTotalSupplyAmountFormula
   | StarknetBalanceOfAmountFormula
+  | EthLockboxShareAmountFormula
 
 export function isOnchainAmountFormula(
   formula: Formula,
@@ -2733,7 +2786,8 @@ export function isOnchainAmountFormula(
     formula.type === 'balanceOfEscrow' ||
     formula.type === 'balanceOfEscrows' ||
     formula.type === 'starknetTotalSupply' ||
-    formula.type === 'starknetBalanceOf'
+    formula.type === 'starknetBalanceOf' ||
+    formula.type === 'ethLockboxShare'
   )
 }
 
@@ -2857,3 +2911,71 @@ export const ProjectTvsConfigSchema = v.object({
   projectId: v.string(),
   tokens: v.array(TvsTokenSchema),
 })
+
+// #region post-quantum data
+
+export type { PostQuantumPrimitive } from './global/postQuantumPrimitives'
+
+export interface ProjectPostQuantum {
+  /** Empty once the project has migrated. */
+  contracts: ProjectPostQuantumContract[]
+  /** Set when the bytecode scan of some contract could not follow every jump
+   *  (`$precompilesIncomplete`), so a contract missing from the list is not
+   *  proof that it is safe. */
+  hasIncompletePrecompileScan?: true
+  /** When the project entered the dashboard, if later than the default. */
+  sinceTimestamp?: UnixTime
+  /** When the last affected contract was replaced. */
+  migratedAt?: UnixTime
+}
+
+/** Who has to act to move a contract off the vulnerable cryptography, as far
+ *  as discovery's mutability analysis can prove it. */
+export type ProjectPostQuantumContract = {
+  address: ChainSpecificAddress
+  name: string
+  primitives: PostQuantumPrimitive[]
+} & (
+  | {
+      /** Nobody can replace it, so users have to move to a new deployment. */
+      kind: 'userMigration'
+      mutability: 'immutable'
+      /** Names of the immutable contracts that pin it in place. */
+      blockedBy: string[]
+    }
+  | {
+      /** Some actor can upgrade it in place or swap it out in a contract that
+       *  points at it. */
+      kind: 'protocolUpgrade'
+      mutability: 'upgradeable' | 'replaceable'
+      replacedVia: PostQuantumMechanismRef[]
+    }
+  | {
+      /** A Safe or an EOA that holds a permission: its signers have to move
+       *  to new keys. */
+      kind: 'signerMigration'
+      actorType: 'safe' | 'eoa'
+    }
+  | {
+      /** Discovery can prove neither of the above. */
+      kind: 'unknown'
+      mutability: 'unknown'
+      unknownReasons: string[]
+    }
+)
+export type PostQuantumActionKind = ProjectPostQuantumContract['kind']
+
+/** One way to replace a contract: upgrading `parentAddress`, writing a new
+ *  address into its `field`, or retiring a standalone contract directly. */
+export interface PostQuantumMechanismRef {
+  parentAddress: ChainSpecificAddress
+  parentName: string
+  /** Missing when the step upgrades or retires the parent directly. */
+  field?: string
+  /** Set when the step retires a standalone parent rather than upgrading it or overwriting a field. */
+  operation?: 'retire'
+  /** Names of the actors who can take the step. */
+  actors: string[]
+}
+
+// #endregion

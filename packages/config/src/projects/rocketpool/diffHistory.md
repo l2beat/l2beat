@@ -1,3 +1,37 @@
+Generated with discovered.json: 0x0318f8827fc7e533cae5ea5188ddc9f76d513c71
+
+# Diff at Tue, 15 Dec 2026 23:35:56 GMT:
+
+- id: 0a7057e9
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1795457619
+- current timestamp: 1797289629
+
+## Description
+
+RocketDAONodeTrusted: Nimbus, removed on 2026-11-20, joined again with a new node address after oracle DAO proposal 35 invited it. 9 seats filled, quorum 4.59 votes.
+
+## Watched changes
+
+```diff
+    contract RocketDAONodeTrusted (eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9) [rocketpool/RocketDAONodeTrusted] {
+    +++ description: Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 9. Each seat carries one vote and a proposal passes once votes for it reach 4.59. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.
+      description:
+-        "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 8. Each seat carries one vote and a proposal passes once votes for it reach 4.08. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed."
++        "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 9. Each seat carries one vote and a proposal passes once votes for it reach 4.59. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed."
+      values.memberCount:
+-        8
++        9
++++ description: Addresses currently seated in the oracle set.
++++ severity: HIGH
+      values.members.8:
++        "eth:0xf84913ace82fF20558D588149d675981Cf540723"
+      values.quorumVotes:
+-        "4.08"
++        "4.59"
+    }
+```
+
 Generated with discovered.json: 0x4ebf0b22ff714660e4b340baa1b289b5bd2d011c
 
 # Diff at Mon, 14 Dec 2026 17:53:14 GMT:

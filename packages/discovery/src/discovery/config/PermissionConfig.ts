@@ -29,6 +29,7 @@ export const RawPermissionConfiguration = v.strictObject({
   condition: v.string().optional(),
   role: v.string().optional(),
   mutates: v.array(v.string()).optional(),
+  retires: v.boolean().optional(),
 })
 
 export type ContractPermissionField = v.infer<typeof ContractPermissionField>

@@ -1,7 +1,7 @@
 {
   "name": "optimism",
-  "timestamp": 1794994625,
-  "configHash": "0xb93cee24843c6c017bf84e3c9e85233e47d5ac0be9069185c3519d5882611d37",
+  "timestamp": 1797289000,
+  "configHash": "0x74cfd41f810ee2af65eb7c9f3c4c8d831a061832b3544741f0c8dca52b416fc0",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -118,63 +118,16 @@
       }
     },
     {
-      "name": "SuperFaultDisputeGame",
-      "address": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
-      "type": "Contract",
-      "template": "opstack/SuperFaultDisputeGame",
-      "sourceHashes": [
-        "0x52b8c2fffc7402103092119f948300df046a65a04eb1c6ed82e57b7f89423dd4"
-      ],
-      "proxyType": "immutable",
-      "description": "Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. The format carries per-chain roots for a future interop set; today each game commits only to its own chain. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it.",
-      "critical": true,
-      "deployerAddress": "eth:0x1D0519EeD308BcD49e4ebc149284F83ebC275284",
-      "sinceTimestamp": 1788049679,
-      "sinceBlock": 25864497,
-      "values": {
-        "$bytecodeAddresses": [],
-        "$immutable": true,
-        "bondDistributionMode": 0,
-        "claimData": [],
-        "claimDataLen": 0,
-        "clockExtension": 10800,
-        "createdAt": 0,
-        "gameCreator": "eth:0x0000000000000000000000000000000000000000",
-        "gameType": 0,
-        "getChallengerDuration": [],
-        "l1Head": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "l2SequenceNumber": 0,
-        "maxClockDuration": 302400,
-        "maxGameDepth": 73,
-        "resolvedAt": 0,
-        "rootClaim": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "rootClaimByChainId": [],
-        "splitDepth": 30,
-        "startingProposal": {
-          "root": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "l2SequenceNumber": 0
-        },
-        "startingRootHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "startingSequenceNumber": 0,
-        "status": 0,
-        "version": "0.8.0",
-        "wasRespectedGameTypeWhenCreated": false
-      },
-      "implementationNames": {
-        "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208": "SuperFaultDisputeGame"
-      }
-    },
-    {
       "name": "DelayedWETH",
       "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
       "type": "Contract",
-      "template": "opstack/DelayedWETH",
+      "template": "opstack/DelayedWETH_settableDelay",
       "sourceHashes": [
         "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
-        "0x02609c2374653d3ec97ddd154d41a72c2eb2335ffc0405b036171512f6d7b187"
+        "0x2bfc1e9056d114bf9d43613effc7205002c6260e4e4d6d5c9164e7457f57d4c0"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.",
+      "description": "Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds. The ProxyAdmin owner can change the withdrawal delay within bounds fixed in the implementation, without an upgrade.",
       "critical": true,
       "ignoreInWatchMode": ["totalSupply"],
       "deployerAddress": "eth:0x1D0519EeD308BcD49e4ebc149284F83ebC275284",
@@ -184,7 +137,7 @@
         "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
-        "$implementation": "eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15",
+        "$implementation": "eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660",
         "$pastUpgrades": [
           [
             "2026-06-25T23:05:47.000Z",
@@ -235,24 +188,67 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660"]
           ]
         ],
-        "$upgradeCount": 10,
+        "$upgradeCount": 18,
         "config": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
         "decimals": 18,
         "delay": 302400,
-        "ethLockbox": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-        "initVersion": 1,
+        "ethLockbox": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
+        "initVersion": 2,
+        "maxDelay": 604800,
+        "minDelay": 43200,
         "name": "Wrapped Ether",
         "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
         "symbol": "WETH",
-        "totalSupply": "20662782000000000000",
-        "version": "2.0.0"
+        "totalSupply": "20750376000000000000",
+        "version": "3.0.0"
       },
+      "fieldMeta": { "delay": { "severity": "HIGH" } },
       "implementationNames": {
         "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162": "Proxy",
-        "eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15": "DelayedWETH"
+        "eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660": "DelayedWETH"
       }
     },
     {
@@ -294,7 +290,7 @@
       "template": "opstack/SystemConfig",
       "sourceHashes": [
         "0x2cdcfef705094aaac53d507bad64d27b48ea5a9c11a7fadffacc192aab7a823f",
-        "0x97fbf6193d46623d373018a57d173d3ba7f7b72f4bc41481d30660dbce223e17"
+        "0xb164703c287982efc9178b83a82ba77b7387d7385de9cd931d78494a240a5562"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.",
@@ -307,7 +303,7 @@
         "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
-        "$implementation": "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377",
+        "$implementation": "eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4",
         "$pastUpgrades": [
           [
             "2023-06-06T15:58:47.000Z",
@@ -433,20 +429,61 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0xADe27248542c0F3E89b49e4eB76155e267F14377"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4"]
           ]
         ],
-        "$upgradeCount": 25,
+        "$upgradeCount": 33,
         "basefeeScalar": 5227,
         "batcherHash": "eth:0x6887246668a3b87F54DeB3b94Ba47a6f63F32985",
         "blobbasefeeScalar": 1014213,
         "daFootprintGasScalar": 0,
         "DELAYED_WETH_SLOT": "0x51547f31a231e1007dca33017faa3da20d959b95087c588a7768bfb922fd58ff",
         "delayedWETH": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
-        "disputeGameFactory": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+        "disputeGameFactory": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
         "eip1559Denominator": 250,
         "eip1559Elasticity": 2,
         "enabledFeatures": [
-          "0x4554485f4c4f434b424f58000000000000000000000000000000000000000000"
+          "0x4554485f4c4f434b424f58000000000000000000000000000000000000000000",
+          "0x494e5445524f5000000000000000000000000000000000000000000000000000"
         ],
         "gasLimit": 40000000,
         "getAddresses": {
@@ -456,7 +493,7 @@
           "optimismPortal": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
           "optimismMintableERC20Factory": "eth:0x75505a97BD334E7BD3C476893285569C4136Fa0F",
           "delayedWETH": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
-          "opcm": "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f"
+          "opcm": "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56"
         },
         "guardian": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
         "initVersion": 3,
@@ -468,8 +505,8 @@
         "l1ERC721Bridge": "eth:0x5a7749f83b81B301cAb5f48EB8516B986DAef23D",
         "l1StandardBridge": "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
         "l2ChainId": 10,
-        "lastUsedOPCM": "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f",
-        "lastUsedOPCMVersion": "9.0.3",
+        "lastUsedOPCM": "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56",
+        "lastUsedOPCMVersion": "10.0.0",
         "maximumGasLimit": 500000000,
         "minBaseFee": 0,
         "minimumGasLimit": 21000000,
@@ -505,7 +542,7 @@
         "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
         "UNSAFE_BLOCK_SIGNER_SLOT": "0x65a7ed542fb37fe237fdfbdd70b31598523fe5b32879e307bae27a0bd9581c08",
         "unsafeBlockSigner": "eth:0xAAAA45d9549EDA09E70937013520214382Ffc4A2",
-        "version": "4.3.0",
+        "version": "4.4.0",
         "VERSION": 0
       },
       "fieldMeta": {
@@ -527,147 +564,9 @@
       },
       "implementationNames": {
         "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290": "Proxy",
-        "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377": "SystemConfig"
+        "eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4": "SystemConfig"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "AnchorStateRegistry",
-      "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-      "type": "Contract",
-      "template": "opstack/AnchorStateRegistry_post20",
-      "sourceHashes": [
-        "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
-        "0x7197656ab0e2deaeee836e2a501e55ae1822f623a5467bd7dde5c8aeeecff5bc"
-      ],
-      "proxyType": "EIP1967 proxy",
-      "description": "Contains the latest confirmed state root that can be used as a starting point in a dispute game. This variant stores respectedGameType, retirementTimestamp, and disputeGameFinalityDelaySeconds locally and drops the legacy *FromGame fields, since the AggregateVerifier model does not expose vm()/weth()/absolutePrestate() on its game implementation.",
-      "critical": true,
-      "ignoreInWatchMode": ["anchorGame", "getAnchorRoot"],
-      "deployerAddress": "eth:0x1D0519EeD308BcD49e4ebc149284F83ebC275284",
-      "sinceTimestamp": 1753379243,
-      "sinceBlock": 22990599,
-      "values": {
-        "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": [],
-        "$implementation": "eth:0x2b27299C577d4720100e2735b652444DcEa652D0",
-        "$pastUpgrades": [
-          [
-            "2025-07-24T17:47:23.000Z",
-            "0x46acdce174c8d83ebe2f208d8c76c867e75617483d64c3e407f69ae2f9868716",
-            ["eth:0xeb69cC681E8D4a557b30DFFBAd85aFfD47a2CF2E"]
-          ],
-          [
-            "2025-10-02T16:35:23.000Z",
-            "0x744cf7d28324729cace731ac736872da669439a0d380f1f52b8d31af203f7329",
-            ["eth:0xeb69cC681E8D4a557b30DFFBAd85aFfD47a2CF2E"]
-          ],
-          [
-            "2026-02-09T20:10:59.000Z",
-            "0x8808cd53114e4cf07bfde30daf24f2984d4a40ab09c5ca67bd171ac29d6dbf37",
-            ["eth:0x36398155Cd17cfe804F69b233eDDA800DD4D5aA5"]
-          ],
-          [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
-            ["eth:0x8F40Cc98D694AB986F026C5383A181FCc9B6B281"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x8F40Cc98D694AB986F026C5383A181FCc9B6B281"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x8F40Cc98D694AB986F026C5383A181FCc9B6B281"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2b27299C577d4720100e2735b652444DcEa652D0"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2b27299C577d4720100e2735b652444DcEa652D0"]
-          ]
-        ],
-        "$upgradeCount": 13,
-        "anchorGame": "eth:0x6470e4b43cdCeEB81Dd38aF4DDFdfAeE911ab937",
-        "blacklistedGames": [],
-        "disputeGameFactory": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-        "disputeGameFinalityDelaySeconds": 302400,
-        "ethLockbox": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-        "getAnchorRoot": [
-          "0x8787792b9a3367347687e4c27bc0fdd69e2003db4973b88291743b9c04b7a39e",
-          1794385351
-        ],
-        "getStartingAnchorRoot": {
-          "root": "0xbd4aeba96e33ef5582e14257fb776b3223ad45934ccd368c2f3084c8b75c1d68",
-          "l2SequenceNumber": 1788842855
-        },
-        "initVersion": 1,
-        "paused": false,
-        "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
-        "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
-        "RespectedGameString": "SuperFaultDisputeGame",
-        "respectedGameType": 9,
-        "retirementTimestamp": 1753379243,
-        "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
-        "version": "4.0.0"
-      },
-      "fieldMeta": {
-        "paused": { "severity": "MEDIUM" },
-        "respectedGameType": { "severity": "HIGH" },
-        "RespectedGameString": { "severity": "HIGH" },
-        "retirementTimestamp": { "severity": "MEDIUM" },
-        "blacklistedGames": { "severity": "MEDIUM" }
-      },
-      "implementationNames": {
-        "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113": "Proxy",
-        "eth:0x2b27299C577d4720100e2735b652444DcEa652D0": "AnchorStateRegistry"
-      },
-      "usedTypes": [
-        {
-          "typeCaster": "Mapping",
-          "arg": {
-            "0": "FaultDisputeGame",
-            "1": "PermissionedDisputeGame",
-            "5": "SuperPermissionedDisputeGame",
-            "8": "FaultDisputeGame",
-            "9": "SuperFaultDisputeGame",
-            "621": "AggregateVerifier",
-            "1337": "KailuaGame"
-          }
-        }
-      ]
     },
     {
       "name": "LivenessGuard",
@@ -691,7 +590,7 @@
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "safe": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03",
-        "timeSinceLastETHbeatInteraction": "1d 11h",
+        "timeSinceLastETHbeatInteraction": "8h 21m",
         "version": "1.0.0"
       },
       "implementationNames": {
@@ -705,7 +604,7 @@
       "template": "opstack/L1CrossDomainMessenger",
       "sourceHashes": [
         "0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7",
-        "0xcbacb373c2208a2fe5c4a368b85facbfda196159950f1e854f67a6aa9ae89cc2"
+        "0x23c67f57984b929d74a416b2740fa1a90010909b8c48a5bf5d36d976e434aa32"
       ],
       "proxyType": "resolved delegate proxy",
       "description": "Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.",
@@ -717,10 +616,13 @@
       "values": {
         "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "$bytecodeAddresses": [
-          "eth:0x4200000000000000000000000000000000000007"
+          "eth:0x4200000000000000000000000000000000000007",
+          "eth:0x4200000000000000000000000000000000000023",
+          "eth:0x4200000000000000000000000000000000000025",
+          "eth:0x4200000000000000000000000000000000000030"
         ],
         "$immutable": false,
-        "$implementation": "eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448",
+        "$implementation": "eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2",
         "$pastUpgrades": [
           [
             "2021-06-22T22:29:27.000Z",
@@ -851,14 +753,34 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2"]
           ]
         ],
-        "$upgradeCount": 26,
+        "$upgradeCount": 30,
         "ENCODING_OVERHEAD": 260,
         "FLOOR_CALLDATA_OVERHEAD": 40,
         "initVersion": 3,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292892978",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292899108",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -871,24 +793,93 @@
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
         "RELAY_CALL_OVERHEAD": 40000,
         "RELAY_CONSTANT_OVERHEAD": 200000,
-        "RELAY_GAS_CHECK_BUFFER": 5000,
+        "RELAY_GAS_CHECK_BUFFER": 7500,
         "RELAY_RESERVED_GAS": 40000,
         "ResolvedDelegateProxy_addressManager": "eth:0xdE1FCfB0851916CA5101820A69b13a4E276bd81F",
         "ResolvedDelegateProxy_implementationName": "OVM_L1CrossDomainMessenger",
         "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
         "systemConfig": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
         "TX_BASE_GAS": 21000,
-        "version": "2.13.0"
+        "version": "3.4.0"
       },
       "fieldMeta": { "paused": { "severity": "MEDIUM" } },
       "implementationNames": {
         "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1": "Lib_ResolvedDelegateProxy",
-        "eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448": "L1CrossDomainMessenger"
+        "eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2": "L1CrossDomainMessenger"
       },
       "usedTypes": [
         { "typeCaster": "ChainPrefix", "arg": { "prefix": "oeth" } }
       ],
       "category": { "name": "Canonical Bridges", "priority": 2 }
+    },
+    {
+      "name": "ETHLockbox",
+      "address": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
+      "type": "Contract",
+      "template": "opstack/ETHLockbox",
+      "sourceHashes": [
+        "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
+        "0x6936a4a3d278806f91055d1c2db624e0d4d2056bdfbcd8cd9c2d1e6afaadfa3b"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Escrow contract storing the ETH of the canonical bridge. It is shared with Unichain: the OptimismPortal2 of each chain can unlock ETH from it, and it keeps no balance per chain.",
+      "critical": true,
+      "deployerAddress": "eth:0xE10A25d4ec17A94CA455F3cDA84137189843B4f2",
+      "sinceTimestamp": 1797259451,
+      "sinceBlock": 26629193,
+      "values": {
+        "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
+        "$implementation": "eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1",
+        "$pastUpgrades": [
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1"]
+          ]
+        ],
+        "$upgradeCount": 4,
+        "authorizedLockboxes": [
+          "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+          "eth:0x08bA0023eD60C7Bd040716dD13C45fA0062df5C5"
+        ],
+        "authorizedPortals": [
+          "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+          "eth:0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2"
+        ],
+        "guardian": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
+        "initVersion": 1,
+        "paused": false,
+        "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+        "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
+        "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+        "version": "2.1.0"
+      },
+      "fieldMeta": {
+        "paused": { "severity": "MEDIUM" },
+        "authorizedPortals": { "severity": "HIGH" },
+        "authorizedLockboxes": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624": "Proxy",
+        "eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1": "ETHLockbox"
+      }
     },
     {
       "name": "Optimism EOA 1",
@@ -900,104 +891,6 @@
       "address": "eth:0x3041BA32f451F5850c147805F5521AC206421623",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "ETHLockbox",
-      "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-      "type": "Contract",
-      "template": "opstack/ETHLockbox",
-      "sourceHashes": [
-        "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
-        "0x2e1b69625d621e8569a0d223d61fd22b3e80afd6e15d634bd684d47113b84a6a"
-      ],
-      "proxyType": "EIP1967 proxy",
-      "description": "A simple escrow contract storing ETH for the canonical bridge.",
-      "critical": true,
-      "deployerAddress": "eth:0x1D0519EeD308BcD49e4ebc149284F83ebC275284",
-      "sinceTimestamp": 1753379243,
-      "sinceBlock": 22990599,
-      "values": {
-        "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": [],
-        "$implementation": "eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe",
-        "$pastUpgrades": [
-          [
-            "2025-07-24T17:47:23.000Z",
-            "0x46acdce174c8d83ebe2f208d8c76c867e75617483d64c3e407f69ae2f9868716",
-            ["eth:0x784d2F03593A42A6E4676A012762F18775ecbBe6"]
-          ],
-          [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
-            ["eth:0xb3A24DB07038b51962026329B62E7a965d56A6ad"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0xb3A24DB07038b51962026329B62E7a965d56A6ad"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0xb3A24DB07038b51962026329B62E7a965d56A6ad"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe"]
-          ]
-        ],
-        "$upgradeCount": 11,
-        "authorizedLockboxes": [],
-        "authorizedPortals": ["eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed"],
-        "guardian": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
-        "initVersion": 1,
-        "paused": false,
-        "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
-        "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
-        "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
-        "version": "2.0.0"
-      },
-      "fieldMeta": {
-        "paused": { "severity": "MEDIUM" },
-        "authorizedPortals": { "severity": "HIGH" },
-        "authorizedLockboxes": { "severity": "HIGH" }
-      },
-      "implementationNames": {
-        "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43": "Proxy",
-        "eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe": "ETHLockbox"
-      }
     },
     {
       "address": "eth:0x3A53B4B081Eb7Cb00C46497b16Ea22e65E4Faa94",
@@ -1038,6 +931,53 @@
       "address": "eth:0x4D014f3c5F33Aa9Cd1Dc29ce29618d07Ae666d15",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "SuperFaultDisputeGame",
+      "address": "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8",
+      "type": "Contract",
+      "template": "opstack/SuperFaultDisputeGame",
+      "sourceHashes": [
+        "0x25e783fadeb66aaf6aea2e513a677db007b1e4481de3546cc2f1de384ba8f0cb"
+      ],
+      "proxyType": "immutable",
+      "description": "Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. OP Mainnet and Unichain share one DisputeGameFactory, and the games of their proposer commit to the roots of both chains in one super root. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it.",
+      "critical": true,
+      "deployerAddress": "eth:0x1D0519EeD308BcD49e4ebc149284F83ebC275284",
+      "sinceTimestamp": 1795468751,
+      "sinceBlock": 26480479,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "bondDistributionMode": 0,
+        "claimData": [],
+        "claimDataLen": 0,
+        "clockExtension": 10800,
+        "createdAt": 0,
+        "gameCreator": "eth:0x0000000000000000000000000000000000000000",
+        "gameType": 0,
+        "getChallengerDuration": [],
+        "l1Head": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "l2SequenceNumber": 0,
+        "maxClockDuration": 302400,
+        "maxGameDepth": 73,
+        "resolvedAt": 0,
+        "rootClaim": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "rootClaimByChainId": [],
+        "splitDepth": 30,
+        "startingProposal": {
+          "root": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "l2SequenceNumber": 0
+        },
+        "startingRootHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "startingSequenceNumber": 0,
+        "status": 0,
+        "version": "0.9.0",
+        "wasRespectedGameTypeWhenCreated": false
+      },
+      "implementationNames": {
+        "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8": "SuperFaultDisputeGame"
+      }
     },
     {
       "name": "SuperchainProxyAdmin",
@@ -1093,7 +1033,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 2 (100%)",
-        "nonce": 49,
+        "nonce": 53,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1232,9 +1172,29 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]
           ]
         ],
-        "$upgradeCount": 22,
+        "$upgradeCount": 26,
         "initVersion": 3,
         "messenger": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
         "MESSENGER": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -1448,9 +1408,29 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]
           ]
         ],
-        "$upgradeCount": 18,
+        "$upgradeCount": 22,
         "bridge": "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
         "BRIDGE": "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
         "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
@@ -1645,7 +1625,7 @@
           "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a"
         ],
         "multisigThreshold": "5 of 7 (71%)",
-        "nonce": 80,
+        "nonce": 89,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1753,9 +1733,29 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]
           ]
         ],
-        "$upgradeCount": 16,
+        "$upgradeCount": 20,
         "guardian": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
         "initVersion": 2,
         "paused": false,
@@ -1782,7 +1782,7 @@
       "template": "opstack/L1StandardBridge",
       "sourceHashes": [
         "0x18e98a64fbfe011a7514d7a547900c02a3e0f9a49ab3413d517fd7e0e3c539dd",
-        "0x6469155800e1489607c8fa062550a362dfa8978885df4714ca4653e5f3d25b0c"
+        "0xddbcad6dc349e874626d52f755dc659f5b0882b7005b33aadbd4aea184c71dc6"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "The main entry point to deposit ERC20 tokens from host chain to this chain.",
@@ -1796,7 +1796,7 @@
         "$bytecodeAddresses": [
           "eth:0x4200000000000000000000000000000000000010"
         ],
-        "$implementation": "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891",
+        "$implementation": "eth:0x6689Ae0CE25899a9a5eF22ddD453d56edabBA36E",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
         "initVersion": 3,
@@ -1810,12 +1810,12 @@
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
         "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
         "systemConfig": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
-        "version": "2.8.2"
+        "version": "2.9.0"
       },
       "fieldMeta": { "paused": { "severity": "MEDIUM" } },
       "implementationNames": {
         "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1": "L1ChugSplashProxy",
-        "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891": "L1StandardBridge"
+        "eth:0x6689Ae0CE25899a9a5eF22ddD453d56edabBA36E": "L1StandardBridge"
       },
       "usedTypes": [
         { "typeCaster": "ChainPrefix", "arg": { "prefix": "oeth" } }
@@ -1845,7 +1845,7 @@
         "$bytecodeAddresses": [],
         "$implementation": "eth:0xE8E847cf573Fc8ed75621660A36AffD18c543d7E",
         "$precompiles": ["ecrecover"],
-        "getNextSequenceId": 141,
+        "getNextSequenceId": 143,
         "initialized": true,
         "safeMode": false
       },
@@ -1924,13 +1924,13 @@
       "name": "OptimismPortal2",
       "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
       "type": "Contract",
-      "template": "opstack/OptimismPortal2",
+      "template": "opstack/OptimismPortal2_settableDelay",
       "sourceHashes": [
         "0x2cdcfef705094aaac53d507bad64d27b48ea5a9c11a7fadffacc192aab7a823f",
-        "0x9ee4540859351bc4af37b89f7fa89dc8e2155d3c50d5014479d4e2f1fb12e110"
+        "0x9c6e024e3b947966034a43fd51d3580f2d14e0801c6e5ab8b70892cc31958865"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the SuperFaultDisputeGame.",
+      "description": "The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the SuperFaultDisputeGame. The ProxyAdmin owner can change the proof maturity delay within bounds fixed in the implementation, without an upgrade.",
       "critical": true,
       "ignoreInWatchMode": ["params", "balance"],
       "deployerAddress": "eth:0x354F3f4ECdcA5E0A7acE08d71348cdC1Dab48960",
@@ -1943,7 +1943,7 @@
           "eth:0x1111000000000000000000000000000000001111",
           "eth:0x4200000000000000000000000000000000000007"
         ],
-        "$implementation": "eth:0xb20B23af6071405C37dDDA0C0640e8eBb7899645",
+        "$implementation": "eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414",
         "$pastUpgrades": [
           [
             "2023-06-06T18:24:11.000Z",
@@ -2069,22 +2069,65 @@
             "2026-11-16T23:23:59.000Z",
             "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
             ["eth:0xb20B23af6071405C37dDDA0C0640e8eBb7899645"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:20:11.000Z",
+            "0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",
+            ["eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414"]
           ]
         ],
-        "$upgradeCount": 25,
-        "anchorStateRegistry": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-        "disputeGameFactory": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+        "$upgradeCount": 33,
+        "anchorStateRegistry": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+        "bridgeHook": "eth:0x0000000000000000000000000000000000000000",
+        "disputeGameFactory": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
         "disputeGameFinalityDelaySeconds": 302400,
-        "ethLockbox": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+        "ethLockbox": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
         "guardian": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
-        "initVersion": 3,
+        "initVersion": 4,
         "l2Sender": "eth:0x000000000000000000000000000000000000dEaD",
+        "maxProofMaturityDelaySeconds": 604800,
         "minimumGasLimitOneByte": 21040,
         "minimumGasLimitZeroBytes": 21000,
+        "minProofMaturityDelaySeconds": 86400,
         "params": {
           "prevBaseFee": 1000000000,
-          "prevBoughtGas": 516982,
-          "prevBlockNum": 26441061
+          "prevBoughtGas": 519482,
+          "prevBlockNum": 26631569
         },
         "paused": false,
         "proofMaturityDelaySeconds": 604800,
@@ -2092,12 +2135,13 @@
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
         "RespectedGameString": "SuperFaultDisputeGame",
         "respectedGameType": 9,
-        "respectedGameTypeUpdatedAt": 1753379243,
+        "respectedGameTypeUpdatedAt": 1797259451,
         "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
         "systemConfig": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
-        "version": "6.1.0"
+        "version": "7.5.1"
       },
       "fieldMeta": {
+        "proofMaturityDelaySeconds": { "severity": "HIGH" },
         "anchorStateRegistry": { "severity": "HIGH" },
         "ethLockbox": { "severity": "HIGH" },
         "paused": {
@@ -2107,7 +2151,7 @@
       },
       "implementationNames": {
         "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed": "Proxy",
-        "eth:0xb20B23af6071405C37dDDA0C0640e8eBb7899645": "OptimismPortal2"
+        "eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414": "OptimismPortal2"
       },
       "usedTypes": [
         {
@@ -2129,6 +2173,102 @@
       "address": "eth:0xbfA046B0bc5cEa1596be62B8b3f79f9f41f1E0d9",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "AnchorStateRegistry",
+      "address": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+      "type": "Contract",
+      "template": "opstack/AnchorStateRegistry_settableDelay",
+      "sourceHashes": [
+        "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
+        "0x62af7dabbe2e3905210261fbe077496498658a5c1ce40e425cc8535a1a0bcf76"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Contains the latest confirmed state root that can be used as a starting point in a dispute game. It also stores the respected game type, the retirement timestamp and the dispute game finality delay. The ProxyAdmin owner can change the finality delay within bounds fixed in the implementation, without an upgrade.",
+      "critical": true,
+      "ignoreInWatchMode": ["anchorGame", "getAnchorRoot"],
+      "deployerAddress": "eth:0xE10A25d4ec17A94CA455F3cDA84137189843B4f2",
+      "sinceTimestamp": 1797259451,
+      "sinceBlock": 26629193,
+      "values": {
+        "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
+        "$implementation": "eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165",
+        "$pastUpgrades": [
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
+          ],
+          [
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
+            ["eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165"]
+          ]
+        ],
+        "$upgradeCount": 4,
+        "anchorGame": "eth:0x0000000000000000000000000000000000000000",
+        "blacklistedGames": [],
+        "disputeGameFactory": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+        "disputeGameFinalityDelaySeconds": 302400,
+        "ethLockbox": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
+        "getAnchorRoot": [
+          "0x687b200a51b7724e4b76fae8c1da3e975de887ddff604104aa1be16bc46a5ace",
+          1796040000
+        ],
+        "getStartingAnchorRoot": {
+          "root": "0x687b200a51b7724e4b76fae8c1da3e975de887ddff604104aa1be16bc46a5ace",
+          "l2SequenceNumber": 1796040000
+        },
+        "initVersion": 2,
+        "maxDisputeGameFinalityDelaySeconds": 302400,
+        "minDisputeGameFinalityDelaySeconds": 43200,
+        "paused": false,
+        "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+        "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
+        "RespectedGameString": "SuperFaultDisputeGame",
+        "respectedGameType": 9,
+        "retirementTimestamp": 1797259451,
+        "superchainConfig": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+        "version": "5.1.0"
+      },
+      "fieldMeta": {
+        "disputeGameFinalityDelaySeconds": { "severity": "HIGH" },
+        "paused": { "severity": "MEDIUM" },
+        "respectedGameType": { "severity": "HIGH" },
+        "RespectedGameString": { "severity": "HIGH" },
+        "retirementTimestamp": { "severity": "MEDIUM" },
+        "blacklistedGames": { "severity": "MEDIUM" }
+      },
+      "implementationNames": {
+        "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E": "Proxy",
+        "eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165": "AnchorStateRegistry"
+      },
+      "usedTypes": [
+        {
+          "typeCaster": "Mapping",
+          "arg": {
+            "0": "FaultDisputeGame",
+            "1": "PermissionedDisputeGame",
+            "5": "SuperPermissionedDisputeGame",
+            "8": "FaultDisputeGame",
+            "9": "SuperFaultDisputeGame",
+            "621": "AggregateVerifier",
+            "1337": "KailuaGame"
+          }
+        }
+      ]
     },
     {
       "address": "eth:0xc27ba3E0Fc01567a5E57Ae0c391AA98cECBA5bE0",
@@ -2178,7 +2318,7 @@
         ],
         "isETHbeatStillAnOwner": true,
         "multisigThreshold": "10 of 13 (77%)",
-        "nonce": 76,
+        "nonce": 80,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -2240,8 +2380,13 @@
       "category": { "name": "Spam", "priority": -1 }
     },
     {
+      "address": "eth:0xE61F12136bA47De67D15a1D59fE2f383ec5176aE",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "DisputeGameFactory",
-      "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+      "address": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
       "type": "Contract",
       "template": "opstack/DisputeGameFactory_v2",
       "sourceHashes": [
@@ -2252,9 +2397,9 @@
       "description": "The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them. This variant exposes per-type reads only; the legacy array views (gameImpls[], initBonds[]) were removed in the new implementation.",
       "critical": true,
       "ignoreInWatchMode": ["gameCount", "permissionedGamesTotal"],
-      "deployerAddress": "eth:0xf2FbAE9b080Ae2AC24a56CF456636804FA54DB29",
-      "sinceTimestamp": 1715887043,
-      "sinceBlock": 19884569,
+      "deployerAddress": "eth:0xE10A25d4ec17A94CA455F3cDA84137189843B4f2",
+      "sinceTimestamp": 1797259451,
+      "sinceBlock": 26629193,
       "values": {
         "$admin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "$adminProvenance": "slot",
@@ -2262,87 +2407,27 @@
         "$implementation": "eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b",
         "$pastUpgrades": [
           [
-            "2024-05-16T19:17:35.000Z",
-            "0x2c16c813ff50e9e09a3c58508a9b90293c896f1f91534d09a5002f50bc8760ff",
-            ["eth:0xc641A33cab81C559F2bd4b21EA34C290E2440C2B"]
-          ],
-          [
-            "2025-04-02T16:50:23.000Z",
-            "0x5f3530e593bbac37c61dc5b7755b6a40c06c20c1a3a1b13fca5b7d00cde65c29",
-            ["eth:0x4bbA758F006Ef09402eF31724203F316ab74e4a0"]
-          ],
-          [
-            "2025-07-24T17:47:23.000Z",
-            "0x46acdce174c8d83ebe2f208d8c76c867e75617483d64c3e407f69ae2f9868716",
-            ["eth:0x33D1e8571a85a538ed3D5A4d88f46C112383439D"]
-          ],
-          [
-            "2025-10-02T16:35:23.000Z",
-            "0x744cf7d28324729cace731ac736872da669439a0d380f1f52b8d31af203f7329",
-            ["eth:0x33D1e8571a85a538ed3D5A4d88f46C112383439D"]
-          ],
-          [
-            "2025-11-25T17:46:35.000Z",
-            "0xf556934cb4de1ab40a4cfba17856cd601cbc8b875b96a9ccd8ee32bcd363abf5",
-            ["eth:0x74Fac1D45B98bae058F8F566201c9A81B85C7D50"]
-          ],
-          [
-            "2026-02-09T20:10:59.000Z",
-            "0x8808cd53114e4cf07bfde30daf24f2984d4a40ab09c5ca67bd171ac29d6dbf37",
-            ["eth:0xc040F392E52Cb6970CA8E110c280fE24E07C5e2c"]
-          ],
-          [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
             ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
           ],
           [
-            "2026-06-25T23:05:47.000Z",
-            "0xbfdac60c9687a2e469159bf2458e73de2915a0a5eb53c4991a7ecde2b1fb3f15",
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
             ["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]
           ],
           [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
             ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
           ],
           [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-09-24T16:51:23.000Z",
-            "0x0a0fe86f7b1a3d3d2d0be990e3f8b15628b885363ae527fa9548cb2c2375741a",
-            ["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
-            ["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]
-          ],
-          [
-            "2026-11-16T23:23:59.000Z",
-            "0x024770b5fba87683ee1466562eefb1bcb408c29c764e24abd07c7d4050a82a99",
+            "2026-12-14T14:44:11.000Z",
+            "0x0f4b5bd12e826fa05ac24c967ccfce721fb1a0baf9717a2b4ae6e236047c77d2",
             ["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]
           ]
         ],
-        "$upgradeCount": 16,
+        "$upgradeCount": 4,
         "absolutePrestateFromDGF": "UNRESOLVED",
         "anchorStateRegistryFromDGF": "UNRESOLVED",
         "chainIdFromDGF": "UNRESOLVED",
@@ -2352,8 +2437,8 @@
         "game1337": "eth:0x0000000000000000000000000000000000000000",
         "game42": "eth:0x0000000000000000000000000000000000000000",
         "game5": "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
-        "game5AnchorStateRegistry": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-        "game5Args": "0x23b2c62946350f4246f9f9d027e071f0264fd113c27ba3e0fc01567a5e57ae0c391aa98cecba5be0",
+        "game5AnchorStateRegistry": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+        "game5Args": "0xc004d3d0ead9d2f9cdf4f59704c869aca139b52ec27ba3e0fc01567a5e57ae0c391aa98cecba5be0",
         "game5Proposer": "eth:0xc27ba3E0Fc01567a5E57Ae0c391AA98cECBA5bE0",
         "game621": "eth:0x0000000000000000000000000000000000000000",
         "game8": "eth:0x0000000000000000000000000000000000000000",
@@ -2363,13 +2448,13 @@
         "game8ChainId": "UNRESOLVED",
         "game8Vm": "UNRESOLVED",
         "game8Weth": "UNRESOLVED",
-        "game9": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
-        "game9AbsolutePrestate": "0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9",
-        "game9AnchorStateRegistry": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-        "game9Args": "0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9acc005dcd857b401e4732e6f7837135a22825cfa23b2c62946350f4246f9f9d027e071f0264fd1131b6dbf05eaf22d4e70dc993e8a19dd9f3dcb31620000000000000000000000000000000000000000000000000000000000000000",
+        "game9": "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8",
+        "game9AbsolutePrestate": "0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d",
+        "game9AnchorStateRegistry": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+        "game9Args": "0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93dacc005dcd857b401e4732e6f7837135a22825cfac004d3d0ead9d2f9cdf4f59704c869aca139b52e1b6dbf05eaf22d4e70dc993e8a19dd9f3dcb31620000000000000000000000000000000000000000000000000000000000000000",
         "game9Vm": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
         "game9Weth": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
-        "gameCount": 21413,
+        "gameCount": 9,
         "gameImpls": [
           "eth:0x0000000000000000000000000000000000000000",
           "eth:0x0000000000000000000000000000000000000000",
@@ -2388,7 +2473,7 @@
         "initVersion": 1,
         "owner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
         "permissionedGameArgs": "0x",
-        "permissionedGamesTotal": 617,
+        "permissionedGamesTotal": 0,
         "proposerFromDGF": "UNRESOLVED",
         "proxyAdmin": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
@@ -2423,7 +2508,7 @@
         "chainIdFromDGF": { "severity": "HIGH" }
       },
       "implementationNames": {
-        "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9": "Proxy",
+        "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536": "Proxy",
         "eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b": "DisputeGameFactory"
       },
       "usedTypes": [
@@ -2439,11 +2524,6 @@
         { "typeCaster": "SliceAddress", "arg": { "offset": 144 } }
       ],
       "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "address": "eth:0xE61F12136bA47De67D15a1D59fE2f383ec5176aE",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "address": "eth:0xEF9A98511939eEe6Ec69af62082E3F2ff606877c",
@@ -2503,11 +2583,6 @@
       }
     },
     {
-      "address": "oeth:0x2eFd8FCbF4a120372e94baFaaA2E12783e1062A5",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "SafeL2",
       "address": "oeth:0x3F3Cd78Ef9Bd85961C0729E6BbB11E94Ca6f61D2",
       "type": "Contract",
@@ -2525,14 +2600,14 @@
         "$immutable": false,
         "$implementation": "oeth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
         "$members": [
-          "oeth:0xb8CF6C0425FD799D617351C24fF35B493eD06Cb4",
+          "oeth:0x69acfE2096Dfb8d5A041eF37693553c48d9BFd02",
           "oeth:0x510Aede8bDB9Fe5278C4ca13D5419922cb41f926",
           "oeth:0x23d85C88792454DcCffD460bC06C349A21aDb102",
-          "oeth:0x2eFd8FCbF4a120372e94baFaaA2E12783e1062A5",
-          "oeth:0xDD086e652f81FBDe8b2148Cc026D357De15d77c1",
+          "oeth:0xf1EfbdC2C0BDC4554E0f1639D7fe88cD870a4639",
+          "oeth:0xa2A58E31C03C59e34ab4d996d811DA0C035BfDea",
           "oeth:0xB2433A0C418Bda24a771489918EF3a7EBC57e24C",
           "oeth:0xa564C83958f7F9fA5a255a540EF5e49445873104",
-          "oeth:0x7F1D4FE689B73B628285454667B93cfd09409f27",
+          "oeth:0x4D014f3c5F33Aa9Cd1Dc29ce29618d07Ae666d15",
           "oeth:0xe4149Acb6F5DA74b760a1007F05FB5514F3351ea"
         ],
         "$safeGuard": "oeth:0x0000000000000000000000000000000000000000",
@@ -2543,7 +2618,7 @@
           "oeth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a"
         ],
         "multisigThreshold": "6 of 9 (67%)",
-        "nonce": 15,
+        "nonce": 20,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2615,7 +2690,7 @@
         "FLOOR_CALLDATA_OVERHEAD": 40,
         "l1CrossDomainMessenger": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292655325",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292655728",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -2687,7 +2762,7 @@
         "$upgradeCount": 5,
         "baseFee": 0,
         "baseFeeScalar": 5227,
-        "blobBaseFee": 5419983,
+        "blobBaseFee": 62760726,
         "blobBaseFeeScalar": 1014213,
         "decimals": 6,
         "DECIMALS": 6,
@@ -2696,7 +2771,7 @@
         "isFjord": true,
         "isIsthmus": true,
         "isJovian": true,
-        "l1BaseFee": 93834889,
+        "l1BaseFee": 1120336710,
         "version": "1.6.0"
       },
       "implementationNames": {
@@ -2972,10 +3047,10 @@
           ]
         ],
         "$upgradeCount": 4,
-        "basefee": 93834889,
+        "basefee": 1120336710,
         "baseFeeScalar": 5227,
         "batcherHash": "0x0000000000000000000000006887246668a3b87f54deb3b94ba47a6f63f32985",
-        "blobBaseFee": 5419983,
+        "blobBaseFee": 62760726,
         "blobBaseFeeScalar": 1014213,
         "daFootprintGasScalar": 400,
         "DEPOSITOR_ACCOUNT": "oeth:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
@@ -2985,17 +3060,17 @@
         },
         "gasPayingTokenName": "Ether",
         "gasPayingTokenSymbol": "ETH",
-        "hash": "0x7731dc09bc8ef12d069cd68b6b9cfd6bb7b0f68d1d3a709da28853ccf073393c",
+        "hash": "0xb808a5a1ad94e96c89e4899a6de418439bd073c184785895f3a65810816ede6e",
         "isCustomGasToken": false,
         "l1FeeOverhead": 188,
         "l1FeeScalar": 684000,
-        "number": 26441081,
+        "number": 26631645,
         "operatorFeeConstant": 0,
         "operatorFeeScalar": 0,
         "proxyAdmin": "oeth:0x4200000000000000000000000000000000000018",
         "proxyAdminOwner": "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
-        "sequenceNumber": 5,
-        "timestamp": 1794994535,
+        "sequenceNumber": 3,
+        "timestamp": 1797288923,
         "version": "1.9.0"
       },
       "implementationNames": {
@@ -3382,6 +3457,11 @@
       }
     },
     {
+      "address": "oeth:0x4D014f3c5F33Aa9Cd1Dc29ce29618d07Ae666d15",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "oeth:0x510Aede8bDB9Fe5278C4ca13D5419922cb41f926",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3413,7 +3493,12 @@
       }
     },
     {
-      "address": "oeth:0x7F1D4FE689B73B628285454667B93cfd09409f27",
+      "address": "oeth:0x69acfE2096Dfb8d5A041eF37693553c48d9BFd02",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "oeth:0xa2A58E31C03C59e34ab4d996d811DA0C035BfDea",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -3449,16 +3534,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "oeth:0xb8CF6C0425FD799D617351C24fF35B493eD06Cb4",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "oeth:0xDD086e652f81FBDe8b2148Cc026D357De15d77c1",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "oeth:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3472,9 +3547,60 @@
       "address": "oeth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "address": "oeth:0xf1EfbdC2C0BDC4554E0f1639D7fe88cD870a4639",
+      "type": "EOA",
+      "proxyType": "EOA"
     }
   ],
   "abis": {
+    "eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660": [
+      "constructor(uint256 _minDelay, uint256 _maxDelay)",
+      "error DelayedWETH_InvalidDelay()",
+      "error DelayedWETH_InvalidDelayBounds()",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "event Approval(address indexed src, address indexed guy, uint256 wad)",
+      "event DelaySet(uint256 delay)",
+      "event Deposit(address indexed dst, uint256 wad)",
+      "event Initialized(uint8 version)",
+      "event Transfer(address indexed src, address indexed dst, uint256 wad)",
+      "event Withdrawal(address indexed src, uint256 wad)",
+      "function allowance(address owner, address spender) view returns (uint256)",
+      "function approve(address guy, uint256 wad) returns (bool)",
+      "function balanceOf(address src) view returns (uint256)",
+      "function config() view returns (address)",
+      "function decimals() view returns (uint8)",
+      "function delay() view returns (uint256)",
+      "function deposit() payable",
+      "function ethLockbox() view returns (address)",
+      "function hold(address _guy, uint256 _wad)",
+      "function hold(address _guy)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _ethLockbox, uint256 _delay)",
+      "function maxDelay() view returns (uint256)",
+      "function minDelay() view returns (uint256)",
+      "function name() view returns (string)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function recover(uint256 _wad)",
+      "function setDelay(uint256 _delay)",
+      "function symbol() view returns (string)",
+      "function totalSupply() view returns (uint256)",
+      "function transfer(address dst, uint256 wad) returns (bool)",
+      "function transferFrom(address src, address dst, uint256 wad) returns (bool)",
+      "function unlock(address _guy, uint256 _wad)",
+      "function version() view returns (string)",
+      "function withdraw(uint256 _wad)",
+      "function withdraw(address _guy, uint256 _wad)",
+      "function withdrawals(address, address) view returns (uint256 amount, uint256 timestamp)"
+    ],
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": [
       "constructor(address _safe, address _livenessGuard, uint256 _livenessInterval, uint256 _minOwners, uint256 _thresholdPercentage, address _fallbackOwner)",
       "error OwnerRemovalFailed(string)",
@@ -3589,7 +3715,295 @@
       "function revokeRole(bytes32 role, address account)",
       "function supportsInterface(bytes4 interfaceId) view returns (bool)"
     ],
-    "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208": [
+    "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162": [
+      "constructor(address _admin)",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)",
+      "function admin() returns (address)",
+      "function changeAdmin(address _admin)",
+      "function implementation() returns (address)",
+      "function upgradeTo(address _implementation)",
+      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
+    ],
+    "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0": [
+      "constructor(uint256 _minProposalSize, uint256 _challengePeriod)",
+      "error ActiveProposal()",
+      "error AlreadyFinalized()",
+      "error AlreadyInitialized()",
+      "error BadProposal()",
+      "error BondTransferFailed()",
+      "error InsufficientBond()",
+      "error InvalidInputSize()",
+      "error InvalidPreimage()",
+      "error InvalidProof()",
+      "error NotEOA()",
+      "error NotInitialized()",
+      "error PartOffsetOOB()",
+      "error PostStateMatches()",
+      "error StatesNotContiguous()",
+      "error TreeSizeOverflow()",
+      "error WrongStartingBlock()",
+      "function KECCAK_TREE_DEPTH() view returns (uint256)",
+      "function MAX_LEAF_COUNT() view returns (uint256)",
+      "function MIN_BOND_SIZE() view returns (uint256)",
+      "function PRECOMPILE_CALL_RESERVED_GAS() view returns (uint256)",
+      "function addLeavesLPP(uint256 _uuid, uint256 _inputStartBlock, bytes _input, bytes32[] _stateCommitments, bool _finalize)",
+      "function challengeFirstLPP(address _claimant, uint256 _uuid, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
+      "function challengeLPP(address _claimant, uint256 _uuid, tuple(uint64[25] state) _stateMatrix, tuple(bytes input, uint256 index, bytes32 stateCommitment) _preState, bytes32[] _preStateProof, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
+      "function challengePeriod() view returns (uint256 challengePeriod_)",
+      "function getTreeRootLPP(address _owner, uint256 _uuid) view returns (bytes32 treeRoot_)",
+      "function initLPP(uint256 _uuid, uint32 _partOffset, uint32 _claimedSize) payable",
+      "function loadBlobPreimagePart(uint256 _z, uint256 _y, bytes _commitment, bytes _proof, uint256 _partOffset)",
+      "function loadKeccak256PreimagePart(uint256 _partOffset, bytes _preimage)",
+      "function loadLocalData(uint256 _ident, bytes32 _localContext, bytes32 _word, uint256 _size, uint256 _partOffset) returns (bytes32 key_)",
+      "function loadPrecompilePreimagePart(uint256 _partOffset, address _precompile, uint64 _requiredGas, bytes _input)",
+      "function loadSha256PreimagePart(uint256 _partOffset, bytes _preimage)",
+      "function minProposalSize() view returns (uint256 minProposalSize_)",
+      "function preimageLengths(bytes32) view returns (uint256)",
+      "function preimagePartOk(bytes32, uint256) view returns (bool)",
+      "function preimageParts(bytes32, uint256) view returns (bytes32)",
+      "function proposalBlocks(address, uint256, uint256) view returns (uint64)",
+      "function proposalBlocksLen(address _claimant, uint256 _uuid) view returns (uint256 len_)",
+      "function proposalBonds(address, uint256) view returns (uint256)",
+      "function proposalBranches(address, uint256, uint256) view returns (bytes32)",
+      "function proposalCount() view returns (uint256 count_)",
+      "function proposalMetadata(address, uint256) view returns (bytes32)",
+      "function proposalParts(address, uint256) view returns (bytes32)",
+      "function proposals(uint256) view returns (address claimant, uint256 uuid)",
+      "function readPreimage(bytes32 _key, uint256 _offset) view returns (bytes32 dat_, uint256 datLen_)",
+      "function squeezeLPP(address _claimant, uint256 _uuid, tuple(uint64[25] state) _stateMatrix, tuple(bytes input, uint256 index, bytes32 stateCommitment) _preState, bytes32[] _preStateProof, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
+      "function version() view returns (string)",
+      "function zeroHashes(uint256) view returns (bytes32)"
+    ],
+    "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290": [
+      "constructor(address _admin)",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)",
+      "function admin() returns (address)",
+      "function changeAdmin(address _admin)",
+      "function implementation() returns (address)",
+      "function upgradeTo(address _implementation)",
+      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
+    ],
+    "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": [
+      "constructor(address _safe)",
+      "event OwnerRecorded(address owner)",
+      "function checkAfterExecution(bytes32, bool)",
+      "function checkTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, address msgSender)",
+      "function lastLive(address) view returns (uint256)",
+      "function safe() view returns (address safe_)",
+      "function showLiveness()",
+      "function version() view returns (string)"
+    ],
+    "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1": [
+      "constructor(address _libAddressManager, string _implementationName)"
+    ],
+    "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624": [
+      "constructor(address _admin)",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)",
+      "function admin() returns (address)",
+      "function changeAdmin(address _admin)",
+      "function implementation() returns (address)",
+      "function upgradeTo(address _implementation)",
+      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
+    ],
+    "eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414": [
+      "constructor(uint256 _minProofMaturityDelaySeconds, uint256 _maxProofMaturityDelaySeconds)",
+      "error ContentLengthMismatch()",
+      "error EmptyItem()",
+      "error InvalidDataRemainder()",
+      "error InvalidHeader()",
+      "error OptimismPortal_AlreadyFinalized()",
+      "error OptimismPortal_BadTarget()",
+      "error OptimismPortal_CallPaused()",
+      "error OptimismPortal_CalldataTooLarge()",
+      "error OptimismPortal_DisputeGameNotInvalidated()",
+      "error OptimismPortal_GasEstimation()",
+      "error OptimismPortal_GasLimitTooLow()",
+      "error OptimismPortal_ImproperDisputeGame()",
+      "error OptimismPortal_InvalidBridgeHookState()",
+      "error OptimismPortal_InvalidDisputeGame()",
+      "error OptimismPortal_InvalidInteropState()",
+      "error OptimismPortal_InvalidLockboxState()",
+      "error OptimismPortal_InvalidMerkleProof()",
+      "error OptimismPortal_InvalidOutputRootProof()",
+      "error OptimismPortal_InvalidProofMaturityDelay()",
+      "error OptimismPortal_InvalidProofMaturityDelayBounds()",
+      "error OptimismPortal_InvalidProofTimestamp()",
+      "error OptimismPortal_InvalidRootClaim()",
+      "error OptimismPortal_L1CDMCallFailed()",
+      "error OptimismPortal_LockboxNotAuthorizedForPortal()",
+      "error OptimismPortal_MigratingToSameRegistry()",
+      "error OptimismPortal_NoReentrancy()",
+      "error OptimismPortal_NotAllowedOnCGTMode()",
+      "error OptimismPortal_NotBridgeHook()",
+      "error OptimismPortal_NotUsingInterop()",
+      "error OptimismPortal_NotUsingLockbox()",
+      "error OptimismPortal_ProofNotOldEnough()",
+      "error OptimismPortal_Unproven()",
+      "error OptimismPortal_ZeroAddress()",
+      "error OutOfGas()",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "error UnexpectedList()",
+      "error UnexpectedString()",
+      "event BridgeHookRemoved(address indexed bridgeHook)",
+      "event BridgeHookSet(address indexed bridgeHook)",
+      "event ETHMigrated(address indexed lockbox, uint256 balance)",
+      "event Initialized(uint8 version)",
+      "event PortalMigrated(address oldLockbox, address newLockbox, address oldAnchorStateRegistry, address newAnchorStateRegistry)",
+      "event ProofMaturityDelaySecondsSet(uint256 proofMaturityDelaySeconds)",
+      "event TransactionDeposited(address indexed from, address indexed to, uint256 indexed version, bytes opaqueData)",
+      "event WithdrawalFinalized(bytes32 indexed withdrawalHash, bool success)",
+      "event WithdrawalProofDeleted(bytes32 indexed withdrawalHash, address indexed proofSubmitter)",
+      "event WithdrawalProven(bytes32 indexed withdrawalHash, address indexed from, address indexed to)",
+      "event WithdrawalProvenExtension1(bytes32 indexed withdrawalHash, address indexed proofSubmitter)",
+      "function anchorStateRegistry() view returns (address)",
+      "function bridgeHook() view returns (address)",
+      "function checkWithdrawal(bytes32 _withdrawalHash, address _proofSubmitter) view",
+      "function completeDepositTransaction(tuple(uint8 direction, uint8 asset, address from, bool aliased, address to, uint256 ethAmount, uint256 l2Value, uint256 gasLimit, bool isCreation, bytes data, uint256 nonce) _item) payable",
+      "function completeWithdrawalTransaction(tuple(uint8 direction, uint8 asset, address from, bool aliased, address to, uint256 ethAmount, uint256 l2Value, uint256 gasLimit, bool isCreation, bytes data, uint256 nonce) _item) payable",
+      "function deleteProvenWithdrawal(bytes32 _withdrawalHash, address _proofSubmitter)",
+      "function depositTransaction(address _to, uint256 _value, uint64 _gasLimit, bool _isCreation, bytes _data) payable",
+      "function disputeGameBlacklist(address _disputeGame) view returns (bool)",
+      "function disputeGameFactory() view returns (address)",
+      "function disputeGameFinalityDelaySeconds() view returns (uint256)",
+      "function donateETH() payable",
+      "function ethLockbox() view returns (address)",
+      "function finalizeWithdrawalTransaction(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx)",
+      "function finalizeWithdrawalTransactionExternalProof(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx, address _proofSubmitter)",
+      "function finalizedWithdrawals(bytes32) view returns (bool)",
+      "function guardian() view returns (address)",
+      "function heldDeposits(bytes32) view returns (bool)",
+      "function heldWithdrawals(bytes32) view returns (bool)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _systemConfig, address _anchorStateRegistry, address _ethLockbox, uint256 _proofMaturityDelaySeconds, address _bridgeHook)",
+      "function l2Sender() view returns (address)",
+      "function maxProofMaturityDelaySeconds() view returns (uint256)",
+      "function migrateLiquidity()",
+      "function migrateToSharedDisputeGame(address _newLockbox, address _newAnchorStateRegistry)",
+      "function minProofMaturityDelaySeconds() view returns (uint256)",
+      "function minimumGasLimit(uint64 _byteCount) pure returns (uint64)",
+      "function numProofSubmitters(bytes32 _withdrawalHash) view returns (uint256)",
+      "function params() view returns (uint128 prevBaseFee, uint64 prevBoughtGas, uint64 prevBlockNum)",
+      "function paused() view returns (bool)",
+      "function proofMaturityDelaySeconds() view returns (uint256)",
+      "function proofSubmitters(bytes32, uint256) view returns (address)",
+      "function proveWithdrawalTransaction(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx, uint256 _disputeGameIndex, tuple(bytes32 version, bytes32 stateRoot, bytes32 messagePasserStorageRoot, bytes32 latestBlockhash) _outputRootProof, bytes[] _withdrawalProof)",
+      "function provenWithdrawals(bytes32, address) view returns (address disputeGameProxy, uint64 timestamp)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function removeHook()",
+      "function respectedGameType() view returns (uint32)",
+      "function respectedGameTypeUpdatedAt() view returns (uint64)",
+      "function setProofMaturityDelaySeconds(uint256 _proofMaturityDelaySeconds)",
+      "function superchainConfig() view returns (address)",
+      "function systemConfig() view returns (address)",
+      "function version() pure returns (string)"
+    ],
+    "eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1": [
+      "constructor()",
+      "error ETHLockbox_DifferentSuperchainConfig()",
+      "error ETHLockbox_InsufficientBalance()",
+      "error ETHLockbox_NoWithdrawalTransactions()",
+      "error ETHLockbox_Paused()",
+      "error ETHLockbox_Unauthorized()",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "event ETHLocked(address indexed portal, uint256 amount)",
+      "event ETHUnlocked(address indexed portal, uint256 amount)",
+      "event Initialized(uint8 version)",
+      "event LiquidityMigrated(address indexed lockbox, uint256 amount)",
+      "event LiquidityReceived(address indexed lockbox, uint256 amount)",
+      "event LockboxAuthorized(address indexed lockbox)",
+      "event PortalAuthorized(address indexed portal)",
+      "function authorizeLockbox(address _lockbox)",
+      "function authorizePortal(address _portal)",
+      "function authorizedLockboxes(address) view returns (bool)",
+      "function authorizedPortals(address) view returns (bool)",
+      "function guardian() view returns (address)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _superchainConfig, address[] _portals)",
+      "function lockETH() payable",
+      "function migrateLiquidity(address _lockbox)",
+      "function paused() view returns (bool)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function receiveLiquidity() payable",
+      "function superchainConfig() view returns (address)",
+      "function unlockETH(uint256 _value)",
+      "function version() view returns (string)"
+    ],
+    "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
+      "constructor()",
+      "event AddedOwner(address indexed owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address indexed handler)",
+      "event ChangedGuard(address indexed guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address indexed module)",
+      "event EnabledModule(address indexed module)",
+      "event ExecutionFailure(bytes32 indexed txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 indexed txHash, uint256 payment)",
+      "event RemovedOwner(address indexed owner)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "eth:0x467194771dAe2967Aef3ECbEDD3Bf9a310C76C65": [
+      "constructor()",
+      "event Approve(address indexed token, address indexed spender, uint256 value)",
+      "event Deny(address indexed usr)",
+      "event Rely(address indexed usr)",
+      "function approve(address token, address spender, uint256 value)",
+      "function deny(address usr)",
+      "function rely(address usr)",
+      "function wards(address) view returns (uint256)"
+    ],
+    "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8": [
       "constructor(tuple(uint256 maxGameDepth, uint256 splitDepth, uint64 clockExtension, uint64 maxClockDuration) _params)",
       "error AlreadyInitialized()",
       "error AnchorRootNotFound()",
@@ -3679,213 +4093,6 @@
       "function wasRespectedGameTypeWhenCreated() view returns (bool)",
       "function weth() pure returns (address weth_)"
     ],
-    "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162": [
-      "constructor(address _admin)",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)",
-      "function admin() returns (address)",
-      "function changeAdmin(address _admin)",
-      "function implementation() returns (address)",
-      "function upgradeTo(address _implementation)",
-      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
-    ],
-    "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0": [
-      "constructor(uint256 _minProposalSize, uint256 _challengePeriod)",
-      "error ActiveProposal()",
-      "error AlreadyFinalized()",
-      "error AlreadyInitialized()",
-      "error BadProposal()",
-      "error BondTransferFailed()",
-      "error InsufficientBond()",
-      "error InvalidInputSize()",
-      "error InvalidPreimage()",
-      "error InvalidProof()",
-      "error NotEOA()",
-      "error NotInitialized()",
-      "error PartOffsetOOB()",
-      "error PostStateMatches()",
-      "error StatesNotContiguous()",
-      "error TreeSizeOverflow()",
-      "error WrongStartingBlock()",
-      "function KECCAK_TREE_DEPTH() view returns (uint256)",
-      "function MAX_LEAF_COUNT() view returns (uint256)",
-      "function MIN_BOND_SIZE() view returns (uint256)",
-      "function PRECOMPILE_CALL_RESERVED_GAS() view returns (uint256)",
-      "function addLeavesLPP(uint256 _uuid, uint256 _inputStartBlock, bytes _input, bytes32[] _stateCommitments, bool _finalize)",
-      "function challengeFirstLPP(address _claimant, uint256 _uuid, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
-      "function challengeLPP(address _claimant, uint256 _uuid, tuple(uint64[25] state) _stateMatrix, tuple(bytes input, uint256 index, bytes32 stateCommitment) _preState, bytes32[] _preStateProof, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
-      "function challengePeriod() view returns (uint256 challengePeriod_)",
-      "function getTreeRootLPP(address _owner, uint256 _uuid) view returns (bytes32 treeRoot_)",
-      "function initLPP(uint256 _uuid, uint32 _partOffset, uint32 _claimedSize) payable",
-      "function loadBlobPreimagePart(uint256 _z, uint256 _y, bytes _commitment, bytes _proof, uint256 _partOffset)",
-      "function loadKeccak256PreimagePart(uint256 _partOffset, bytes _preimage)",
-      "function loadLocalData(uint256 _ident, bytes32 _localContext, bytes32 _word, uint256 _size, uint256 _partOffset) returns (bytes32 key_)",
-      "function loadPrecompilePreimagePart(uint256 _partOffset, address _precompile, uint64 _requiredGas, bytes _input)",
-      "function loadSha256PreimagePart(uint256 _partOffset, bytes _preimage)",
-      "function minProposalSize() view returns (uint256 minProposalSize_)",
-      "function preimageLengths(bytes32) view returns (uint256)",
-      "function preimagePartOk(bytes32, uint256) view returns (bool)",
-      "function preimageParts(bytes32, uint256) view returns (bytes32)",
-      "function proposalBlocks(address, uint256, uint256) view returns (uint64)",
-      "function proposalBlocksLen(address _claimant, uint256 _uuid) view returns (uint256 len_)",
-      "function proposalBonds(address, uint256) view returns (uint256)",
-      "function proposalBranches(address, uint256, uint256) view returns (bytes32)",
-      "function proposalCount() view returns (uint256 count_)",
-      "function proposalMetadata(address, uint256) view returns (bytes32)",
-      "function proposalParts(address, uint256) view returns (bytes32)",
-      "function proposals(uint256) view returns (address claimant, uint256 uuid)",
-      "function readPreimage(bytes32 _key, uint256 _offset) view returns (bytes32 dat_, uint256 datLen_)",
-      "function squeezeLPP(address _claimant, uint256 _uuid, tuple(uint64[25] state) _stateMatrix, tuple(bytes input, uint256 index, bytes32 stateCommitment) _preState, bytes32[] _preStateProof, tuple(bytes input, uint256 index, bytes32 stateCommitment) _postState, bytes32[] _postStateProof)",
-      "function version() view returns (string)",
-      "function zeroHashes(uint256) view returns (bytes32)"
-    ],
-    "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290": [
-      "constructor(address _admin)",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)",
-      "function admin() returns (address)",
-      "function changeAdmin(address _admin)",
-      "function implementation() returns (address)",
-      "function upgradeTo(address _implementation)",
-      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
-    ],
-    "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113": [
-      "constructor(address _admin)",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)",
-      "function admin() returns (address)",
-      "function changeAdmin(address _admin)",
-      "function implementation() returns (address)",
-      "function upgradeTo(address _implementation)",
-      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
-    ],
-    "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": [
-      "constructor(address _safe)",
-      "event OwnerRecorded(address owner)",
-      "function checkAfterExecution(bytes32, bool)",
-      "function checkTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, address msgSender)",
-      "function lastLive(address) view returns (uint256)",
-      "function safe() view returns (address safe_)",
-      "function showLiveness()",
-      "function version() view returns (string)"
-    ],
-    "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1": [
-      "constructor(address _libAddressManager, string _implementationName)"
-    ],
-    "eth:0x2b27299C577d4720100e2735b652444DcEa652D0": [
-      "constructor(uint256 _disputeGameFinalityDelaySeconds)",
-      "error AnchorStateRegistry_InvalidAnchorGame()",
-      "error AnchorStateRegistry_Unauthorized()",
-      "error ProxyAdminOwnedBase_NotProxyAdmin()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
-      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
-      "error ReinitializableBase_ZeroInitVersion()",
-      "event AnchorUpdated(address indexed game)",
-      "event DisputeGameBlacklisted(address indexed disputeGame)",
-      "event Initialized(uint8 version)",
-      "event RespectedGameTypeSet(uint32 gameType)",
-      "event RetirementTimestampSet(uint256 timestamp)",
-      "function anchorGame() view returns (address)",
-      "function anchors(uint32) view returns (bytes32, uint256)",
-      "function blacklistDisputeGame(address _disputeGame)",
-      "function disputeGameBlacklist(address) view returns (bool)",
-      "function disputeGameFactory() view returns (address)",
-      "function disputeGameFinalityDelaySeconds() view returns (uint256)",
-      "function ethLockbox() view returns (address)",
-      "function getAnchorRoot() view returns (bytes32, uint256)",
-      "function getStartingAnchorRoot() view returns (tuple(bytes32 root, uint256 l2SequenceNumber))",
-      "function initVersion() view returns (uint8)",
-      "function initialize(address _ethLockbox, address _disputeGameFactory, tuple(bytes32 root, uint256 l2SequenceNumber) _startingAnchorRoot, uint32 _startingRespectedGameType)",
-      "function isGameBlacklisted(address _game) view returns (bool)",
-      "function isGameClaimValid(address _game) view returns (bool)",
-      "function isGameFinalized(address _game) view returns (bool)",
-      "function isGameProper(address _game) view returns (bool)",
-      "function isGameRegistered(address _game) view returns (bool)",
-      "function isGameResolved(address _game) view returns (bool)",
-      "function isGameRespected(address _game) view returns (bool)",
-      "function isGameRetired(address _game) view returns (bool)",
-      "function paused() view returns (bool)",
-      "function proxyAdmin() view returns (address)",
-      "function proxyAdminOwner() view returns (address)",
-      "function respectedGameType() view returns (uint32)",
-      "function retirementTimestamp() view returns (uint64)",
-      "function setAnchorState(address _game)",
-      "function setRespectedGameType(uint32 _gameType)",
-      "function superchainConfig() view returns (address)",
-      "function updateRetirementTimestamp()",
-      "function version() view returns (string)"
-    ],
-    "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43": [
-      "constructor(address _admin)",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)",
-      "function admin() returns (address)",
-      "function changeAdmin(address _admin)",
-      "function implementation() returns (address)",
-      "function upgradeTo(address _implementation)",
-      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
-    ],
-    "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
-      "constructor()",
-      "event AddedOwner(address indexed owner)",
-      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
-      "event ChangedFallbackHandler(address indexed handler)",
-      "event ChangedGuard(address indexed guard)",
-      "event ChangedThreshold(uint256 threshold)",
-      "event DisabledModule(address indexed module)",
-      "event EnabledModule(address indexed module)",
-      "event ExecutionFailure(bytes32 indexed txHash, uint256 payment)",
-      "event ExecutionFromModuleFailure(address indexed module)",
-      "event ExecutionFromModuleSuccess(address indexed module)",
-      "event ExecutionSuccess(bytes32 indexed txHash, uint256 payment)",
-      "event RemovedOwner(address indexed owner)",
-      "event SafeReceived(address indexed sender, uint256 value)",
-      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
-      "event SignMsg(bytes32 indexed msgHash)",
-      "function VERSION() view returns (string)",
-      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
-      "function approveHash(bytes32 hashToApprove)",
-      "function approvedHashes(address, bytes32) view returns (uint256)",
-      "function changeThreshold(uint256 _threshold)",
-      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
-      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
-      "function disableModule(address prevModule, address module)",
-      "function domainSeparator() view returns (bytes32)",
-      "function enableModule(address module)",
-      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
-      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
-      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
-      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
-      "function getChainId() view returns (uint256)",
-      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
-      "function getOwners() view returns (address[])",
-      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
-      "function getThreshold() view returns (uint256)",
-      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
-      "function isModuleEnabled(address module) view returns (bool)",
-      "function isOwner(address owner) view returns (bool)",
-      "function nonce() view returns (uint256)",
-      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
-      "function setFallbackHandler(address handler)",
-      "function setGuard(address guard)",
-      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
-      "function signedMessages(bytes32) view returns (uint256)",
-      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
-      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
-    ],
-    "eth:0x467194771dAe2967Aef3ECbEDD3Bf9a310C76C65": [
-      "constructor()",
-      "event Approve(address indexed token, address indexed spender, uint256 value)",
-      "event Deny(address indexed usr)",
-      "event Rely(address indexed usr)",
-      "function approve(address token, address spender, uint256 value)",
-      "function deny(address usr)",
-      "function rely(address usr)",
-      "function wards(address) view returns (uint256)"
-    ],
     "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": [
       "constructor(address _owner)",
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
@@ -3959,6 +4166,132 @@
       "function nominateNewOwner(address _owner)",
       "function nominatedOwner() view returns (address)",
       "function owner() view returns (address)"
+    ],
+    "eth:0x6689Ae0CE25899a9a5eF22ddD453d56edabBA36E": [
+      "constructor()",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "event ERC20BridgeFinalized(address indexed localToken, address indexed remoteToken, address indexed from, address to, uint256 amount, bytes extraData)",
+      "event ERC20BridgeInitiated(address indexed localToken, address indexed remoteToken, address indexed from, address to, uint256 amount, bytes extraData)",
+      "event ERC20DepositInitiated(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes extraData)",
+      "event ERC20WithdrawalFinalized(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes extraData)",
+      "event ETHBridgeFinalized(address indexed from, address indexed to, uint256 amount, bytes extraData)",
+      "event ETHBridgeInitiated(address indexed from, address indexed to, uint256 amount, bytes extraData)",
+      "event ETHDepositInitiated(address indexed from, address indexed to, uint256 amount, bytes extraData)",
+      "event ETHWithdrawalFinalized(address indexed from, address indexed to, uint256 amount, bytes extraData)",
+      "event Initialized(uint8 version)",
+      "function MESSENGER() view returns (address)",
+      "function OTHER_BRIDGE() view returns (address)",
+      "function bridgeERC20(address _localToken, address _remoteToken, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
+      "function bridgeERC20To(address _localToken, address _remoteToken, address _to, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
+      "function bridgeETH(uint32 _minGasLimit, bytes _extraData) payable",
+      "function bridgeETHTo(address _to, uint32 _minGasLimit, bytes _extraData) payable",
+      "function depositERC20(address _l1Token, address _l2Token, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
+      "function depositERC20To(address _l1Token, address _l2Token, address _to, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
+      "function depositETH(uint32 _minGasLimit, bytes _extraData) payable",
+      "function depositETHTo(address _to, uint32 _minGasLimit, bytes _extraData) payable",
+      "function deposits(address, address) view returns (uint256)",
+      "function finalizeBridgeERC20(address _localToken, address _remoteToken, address _from, address _to, uint256 _amount, bytes _extraData)",
+      "function finalizeBridgeETH(address _from, address _to, uint256 _amount, bytes _extraData) payable",
+      "function finalizeERC20Withdrawal(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _extraData)",
+      "function finalizeETHWithdrawal(address _from, address _to, uint256 _amount, bytes _extraData) payable",
+      "function holdERC20(uint8 _direction, bytes _message)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _messenger, address _systemConfig)",
+      "function l2TokenBridge() view returns (address)",
+      "function messenger() view returns (address)",
+      "function otherBridge() view returns (address)",
+      "function paused() view returns (bool)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function restoreERC20(uint8 _direction, bytes _message)",
+      "function superchainConfig() view returns (address)",
+      "function systemConfig() view returns (address)",
+      "function version() view returns (string)"
+    ],
+    "eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4": [
+      "constructor()",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "error SystemConfig_InvalidFeatureState()",
+      "event ConfigUpdate(uint256 indexed version, uint8 indexed updateType, bytes data)",
+      "event FeatureSet(bytes32 indexed feature, bool indexed enabled)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event PrivateConfigUpdate(uint256 indexed version, uint256 indexed chainId, uint8 indexed updateType, bytes data)",
+      "function DELAYED_WETH_SLOT() view returns (bytes32)",
+      "function L1_CROSS_DOMAIN_MESSENGER_SLOT() view returns (bytes32)",
+      "function L1_ERC_721_BRIDGE_SLOT() view returns (bytes32)",
+      "function L1_STANDARD_BRIDGE_SLOT() view returns (bytes32)",
+      "function OPCM_SLOT() view returns (bytes32)",
+      "function OPTIMISM_MINTABLE_ERC20_FACTORY_SLOT() view returns (bytes32)",
+      "function OPTIMISM_PORTAL_SLOT() view returns (bytes32)",
+      "function START_BLOCK_SLOT() view returns (bytes32)",
+      "function UNSAFE_BLOCK_SIGNER_SLOT() view returns (bytes32)",
+      "function VERSION() view returns (uint256)",
+      "function basefeeScalar() view returns (uint32)",
+      "function batcherHash() view returns (bytes32)",
+      "function blobbasefeeScalar() view returns (uint32)",
+      "function daFootprintGasScalar() view returns (uint16)",
+      "function delayedWETH() view returns (address addr_)",
+      "function disputeGameFactory() view returns (address addr_)",
+      "function eip1559Denominator() view returns (uint32)",
+      "function eip1559Elasticity() view returns (uint32)",
+      "function gasLimit() view returns (uint64)",
+      "function getAddresses() view returns (tuple(address l1CrossDomainMessenger, address l1ERC721Bridge, address l1StandardBridge, address optimismPortal, address optimismMintableERC20Factory, address delayedWETH, address opcm))",
+      "function guardian() view returns (address)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _owner, uint32 _basefeeScalar, uint32 _blobbasefeeScalar, bytes32 _batcherHash, uint64 _gasLimit, address _unsafeBlockSigner, tuple(uint32 maxResourceLimit, uint8 elasticityMultiplier, uint8 baseFeeMaxChangeDenominator, uint32 minimumBaseFee, uint32 systemTxMaxGas, uint128 maximumBaseFee) _config, tuple(address l1CrossDomainMessenger, address l1ERC721Bridge, address l1StandardBridge, address optimismPortal, address optimismMintableERC20Factory, address delayedWETH, address opcm) _addresses, uint256 _l2ChainId, address _superchainConfig)",
+      "function isCustomGasToken() view returns (bool)",
+      "function isFeatureEnabled(bytes32) view returns (bool)",
+      "function l1CrossDomainMessenger() view returns (address addr_)",
+      "function l1ERC721Bridge() view returns (address addr_)",
+      "function l1StandardBridge() view returns (address addr_)",
+      "function l2ChainId() view returns (uint256)",
+      "function lastUsedOPCM() view returns (address addr_)",
+      "function lastUsedOPCMVersion() view returns (string version_)",
+      "function maximumGasLimit() pure returns (uint64)",
+      "function minBaseFee() view returns (uint64)",
+      "function minimumGasLimit() view returns (uint64)",
+      "function operatorFeeConstant() view returns (uint64)",
+      "function operatorFeeScalar() view returns (uint32)",
+      "function optimismMintableERC20Factory() view returns (address addr_)",
+      "function optimismPortal() view returns (address addr_)",
+      "function overhead() view returns (uint256)",
+      "function owner() view returns (address)",
+      "function paused() view returns (bool)",
+      "function privateConfig(uint256, uint8) view returns (bytes)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function renounceOwnership()",
+      "function resourceConfig() view returns (tuple(uint32 maxResourceLimit, uint8 elasticityMultiplier, uint8 baseFeeMaxChangeDenominator, uint32 minimumBaseFee, uint32 systemTxMaxGas, uint128 maximumBaseFee))",
+      "function scalar() view returns (uint256)",
+      "function setBatcherHash(address _batcher)",
+      "function setBatcherHash(bytes32 _batcherHash)",
+      "function setDAFootprintGasScalar(uint16 _daFootprintGasScalar)",
+      "function setEIP1559Params(uint32 _denominator, uint32 _elasticity)",
+      "function setFeature(bytes32 _feature, bool _enabled)",
+      "function setGasConfigEcotone(uint32 _basefeeScalar, uint32 _blobbasefeeScalar)",
+      "function setGasLimit(uint64 _gasLimit)",
+      "function setMinBaseFee(uint64 _minBaseFee)",
+      "function setOperatorFeeScalars(uint32 _operatorFeeScalar, uint64 _operatorFeeConstant)",
+      "function setPrivateConfig(uint256 _chainId, uint8 _updateType, bytes _data)",
+      "function setUnsafeBlockSigner(address _unsafeBlockSigner)",
+      "function startBlock() view returns (uint256 startBlock_)",
+      "function superchainConfig() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function unsafeBlockSigner() view returns (address addr_)",
+      "function version() pure returns (string)"
     ],
     "eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b": [
       "constructor()",
@@ -4053,8 +4386,14 @@
       "function usedNonces(bytes32) view returns (bool)",
       "function version() view returns (string)"
     ],
-    "eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448": [
+    "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2": [
       "constructor()",
+      "error L1CrossDomainMessenger_InteropNotEnabled()",
+      "error L1CrossDomainMessenger_NotInteropMessenger()",
+      "error L1CrossDomainMessenger_Paused()",
       "error ProxyAdminOwnedBase_NotProxyAdmin()",
       "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
       "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
@@ -4091,15 +4430,14 @@
       "function proxyAdmin() view returns (address)",
       "function proxyAdminOwner() view returns (address)",
       "function relayMessage(uint256 _nonce, address _sender, address _target, uint256 _value, uint256 _minGasLimit, bytes _message) payable",
+      "function relayUndeliveredMessage(bytes32 _messageHash, uint256 _undeliveredAt)",
       "function sendMessage(address _target, bytes _message, uint32 _minGasLimit) payable",
       "function successfulMessages(bytes32) view returns (bool)",
       "function superchainConfig() view returns (address)",
+      "function syncETHLiquidityPause()",
       "function systemConfig() view returns (address)",
       "function version() view returns (string)",
       "function xDomainMessageSender() view returns (address)"
-    ],
-    "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": [
-      "constructor(address _singleton)"
     ],
     "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C": [
       "constructor(address _admin)",
@@ -4294,8 +4632,12 @@
       "function step(bytes _stateData, bytes _proof, bytes32 _localContext) returns (bytes32 postState_)",
       "function version() view returns (string)"
     ],
-    "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377": [
-      "constructor()",
+    "eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165": [
+      "constructor(uint256 _minDisputeGameFinalityDelaySeconds, uint256 _maxDisputeGameFinalityDelaySeconds)",
+      "error AnchorStateRegistry_InvalidAnchorGame()",
+      "error AnchorStateRegistry_InvalidDisputeGameFinalityDelay()",
+      "error AnchorStateRegistry_InvalidDisputeGameFinalityDelayBounds()",
+      "error AnchorStateRegistry_Unauthorized()",
       "error ProxyAdminOwnedBase_NotProxyAdmin()",
       "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
       "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
@@ -4303,202 +4645,56 @@
       "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
       "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
       "error ReinitializableBase_ZeroInitVersion()",
-      "error SystemConfig_InvalidFeatureState()",
-      "event ConfigUpdate(uint256 indexed version, uint8 indexed updateType, bytes data)",
-      "event FeatureSet(bytes32 indexed feature, bool indexed enabled)",
+      "event AnchorUpdated(address indexed game)",
+      "event DisputeGameBlacklisted(address indexed disputeGame)",
+      "event DisputeGameFinalityDelaySecondsSet(uint256 disputeGameFinalityDelaySeconds)",
       "event Initialized(uint8 version)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function DELAYED_WETH_SLOT() view returns (bytes32)",
-      "function L1_CROSS_DOMAIN_MESSENGER_SLOT() view returns (bytes32)",
-      "function L1_ERC_721_BRIDGE_SLOT() view returns (bytes32)",
-      "function L1_STANDARD_BRIDGE_SLOT() view returns (bytes32)",
-      "function OPCM_SLOT() view returns (bytes32)",
-      "function OPTIMISM_MINTABLE_ERC20_FACTORY_SLOT() view returns (bytes32)",
-      "function OPTIMISM_PORTAL_SLOT() view returns (bytes32)",
-      "function START_BLOCK_SLOT() view returns (bytes32)",
-      "function UNSAFE_BLOCK_SIGNER_SLOT() view returns (bytes32)",
-      "function VERSION() view returns (uint256)",
-      "function basefeeScalar() view returns (uint32)",
-      "function batcherHash() view returns (bytes32)",
-      "function blobbasefeeScalar() view returns (uint32)",
-      "function daFootprintGasScalar() view returns (uint16)",
-      "function delayedWETH() view returns (address addr_)",
-      "function disputeGameFactory() view returns (address addr_)",
-      "function eip1559Denominator() view returns (uint32)",
-      "function eip1559Elasticity() view returns (uint32)",
-      "function gasLimit() view returns (uint64)",
-      "function getAddresses() view returns (tuple(address l1CrossDomainMessenger, address l1ERC721Bridge, address l1StandardBridge, address optimismPortal, address optimismMintableERC20Factory, address delayedWETH, address opcm))",
-      "function guardian() view returns (address)",
-      "function initVersion() view returns (uint8)",
-      "function initialize(address _owner, uint32 _basefeeScalar, uint32 _blobbasefeeScalar, bytes32 _batcherHash, uint64 _gasLimit, address _unsafeBlockSigner, tuple(uint32 maxResourceLimit, uint8 elasticityMultiplier, uint8 baseFeeMaxChangeDenominator, uint32 minimumBaseFee, uint32 systemTxMaxGas, uint128 maximumBaseFee) _config, tuple(address l1CrossDomainMessenger, address l1ERC721Bridge, address l1StandardBridge, address optimismPortal, address optimismMintableERC20Factory, address delayedWETH, address opcm) _addresses, uint256 _l2ChainId, address _superchainConfig)",
-      "function isCustomGasToken() view returns (bool)",
-      "function isFeatureEnabled(bytes32) view returns (bool)",
-      "function l1CrossDomainMessenger() view returns (address addr_)",
-      "function l1ERC721Bridge() view returns (address addr_)",
-      "function l1StandardBridge() view returns (address addr_)",
-      "function l2ChainId() view returns (uint256)",
-      "function lastUsedOPCM() view returns (address addr_)",
-      "function lastUsedOPCMVersion() view returns (string version_)",
-      "function maximumGasLimit() pure returns (uint64)",
-      "function minBaseFee() view returns (uint64)",
-      "function minimumGasLimit() view returns (uint64)",
-      "function operatorFeeConstant() view returns (uint64)",
-      "function operatorFeeScalar() view returns (uint32)",
-      "function optimismMintableERC20Factory() view returns (address addr_)",
-      "function optimismPortal() view returns (address addr_)",
-      "function overhead() view returns (uint256)",
-      "function owner() view returns (address)",
-      "function paused() view returns (bool)",
-      "function proxyAdmin() view returns (address)",
-      "function proxyAdminOwner() view returns (address)",
-      "function renounceOwnership()",
-      "function resourceConfig() view returns (tuple(uint32 maxResourceLimit, uint8 elasticityMultiplier, uint8 baseFeeMaxChangeDenominator, uint32 minimumBaseFee, uint32 systemTxMaxGas, uint128 maximumBaseFee))",
-      "function scalar() view returns (uint256)",
-      "function setBatcherHash(address _batcher)",
-      "function setBatcherHash(bytes32 _batcherHash)",
-      "function setDAFootprintGasScalar(uint16 _daFootprintGasScalar)",
-      "function setEIP1559Params(uint32 _denominator, uint32 _elasticity)",
-      "function setFeature(bytes32 _feature, bool _enabled)",
-      "function setGasConfigEcotone(uint32 _basefeeScalar, uint32 _blobbasefeeScalar)",
-      "function setGasLimit(uint64 _gasLimit)",
-      "function setMinBaseFee(uint64 _minBaseFee)",
-      "function setOperatorFeeScalars(uint32 _operatorFeeScalar, uint64 _operatorFeeConstant)",
-      "function setUnsafeBlockSigner(address _unsafeBlockSigner)",
-      "function startBlock() view returns (uint256 startBlock_)",
-      "function superchainConfig() view returns (address)",
-      "function transferOwnership(address newOwner)",
-      "function unsafeBlockSigner() view returns (address addr_)",
-      "function version() pure returns (string)"
-    ],
-    "eth:0xb20B23af6071405C37dDDA0C0640e8eBb7899645": [
-      "constructor(uint256 _proofMaturityDelaySeconds)",
-      "error ContentLengthMismatch()",
-      "error EmptyItem()",
-      "error InvalidDataRemainder()",
-      "error InvalidHeader()",
-      "error OptimismPortal_AlreadyFinalized()",
-      "error OptimismPortal_BadTarget()",
-      "error OptimismPortal_CallPaused()",
-      "error OptimismPortal_CalldataTooLarge()",
-      "error OptimismPortal_DisputeGameNotInvalidated()",
-      "error OptimismPortal_GasEstimation()",
-      "error OptimismPortal_GasLimitTooLow()",
-      "error OptimismPortal_ImproperDisputeGame()",
-      "error OptimismPortal_InvalidDisputeGame()",
-      "error OptimismPortal_InvalidInteropState()",
-      "error OptimismPortal_InvalidLockboxState()",
-      "error OptimismPortal_InvalidMerkleProof()",
-      "error OptimismPortal_InvalidOutputRootProof()",
-      "error OptimismPortal_InvalidProofTimestamp()",
-      "error OptimismPortal_InvalidRootClaim()",
-      "error OptimismPortal_L1CDMCallFailed()",
-      "error OptimismPortal_LockboxNotAuthorizedForPortal()",
-      "error OptimismPortal_MigratingToSameRegistry()",
-      "error OptimismPortal_NoReentrancy()",
-      "error OptimismPortal_NotAllowedOnCGTMode()",
-      "error OptimismPortal_NotUsingInterop()",
-      "error OptimismPortal_NotUsingLockbox()",
-      "error OptimismPortal_ProofNotOldEnough()",
-      "error OptimismPortal_Unproven()",
-      "error OptimismPortal_ZeroAddress()",
-      "error OutOfGas()",
-      "error ProxyAdminOwnedBase_NotProxyAdmin()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
-      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
-      "error ReinitializableBase_ZeroInitVersion()",
-      "error UnexpectedList()",
-      "error UnexpectedString()",
-      "event ETHMigrated(address indexed lockbox, uint256 balance)",
-      "event Initialized(uint8 version)",
-      "event PortalMigrated(address oldLockbox, address newLockbox, address oldAnchorStateRegistry, address newAnchorStateRegistry)",
-      "event TransactionDeposited(address indexed from, address indexed to, uint256 indexed version, bytes opaqueData)",
-      "event WithdrawalFinalized(bytes32 indexed withdrawalHash, bool success)",
-      "event WithdrawalProofDeleted(bytes32 indexed withdrawalHash, address indexed proofSubmitter)",
-      "event WithdrawalProven(bytes32 indexed withdrawalHash, address indexed from, address indexed to)",
-      "event WithdrawalProvenExtension1(bytes32 indexed withdrawalHash, address indexed proofSubmitter)",
-      "function anchorStateRegistry() view returns (address)",
-      "function checkWithdrawal(bytes32 _withdrawalHash, address _proofSubmitter) view",
-      "function deleteProvenWithdrawal(bytes32 _withdrawalHash, address _proofSubmitter)",
-      "function depositTransaction(address _to, uint256 _value, uint64 _gasLimit, bool _isCreation, bytes _data) payable",
-      "function disputeGameBlacklist(address _disputeGame) view returns (bool)",
+      "event RespectedGameTypeSet(uint32 gameType)",
+      "event RetirementTimestampSet(uint256 timestamp)",
+      "function anchorGame() view returns (address)",
+      "function anchors(uint32) view returns (bytes32, uint256)",
+      "function blacklistDisputeGame(address _disputeGame)",
+      "function disputeGameBlacklist(address) view returns (bool)",
       "function disputeGameFactory() view returns (address)",
       "function disputeGameFinalityDelaySeconds() view returns (uint256)",
-      "function donateETH() payable",
       "function ethLockbox() view returns (address)",
-      "function finalizeWithdrawalTransaction(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx)",
-      "function finalizeWithdrawalTransactionExternalProof(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx, address _proofSubmitter)",
-      "function finalizedWithdrawals(bytes32) view returns (bool)",
-      "function guardian() view returns (address)",
+      "function getAnchorRoot() view returns (bytes32, uint256)",
+      "function getStartingAnchorRoot() view returns (tuple(bytes32 root, uint256 l2SequenceNumber))",
       "function initVersion() view returns (uint8)",
-      "function initialize(address _systemConfig, address _anchorStateRegistry, address _ethLockbox)",
-      "function l2Sender() view returns (address)",
-      "function migrateLiquidity()",
-      "function migrateToSharedDisputeGame(address _newLockbox, address _newAnchorStateRegistry)",
-      "function minimumGasLimit(uint64 _byteCount) pure returns (uint64)",
-      "function numProofSubmitters(bytes32 _withdrawalHash) view returns (uint256)",
-      "function params() view returns (uint128 prevBaseFee, uint64 prevBoughtGas, uint64 prevBlockNum)",
+      "function initialize(address _ethLockbox, address _disputeGameFactory, tuple(bytes32 root, uint256 l2SequenceNumber) _startingAnchorRoot, uint32 _startingRespectedGameType, uint256 _disputeGameFinalityDelaySeconds)",
+      "function isGameBlacklisted(address _game) view returns (bool)",
+      "function isGameClaimValid(address _game) view returns (bool)",
+      "function isGameFinalized(address _game) view returns (bool)",
+      "function isGameProper(address _game) view returns (bool)",
+      "function isGameRegistered(address _game) view returns (bool)",
+      "function isGameResolved(address _game) view returns (bool)",
+      "function isGameRespected(address _game) view returns (bool)",
+      "function isGameRetired(address _game) view returns (bool)",
+      "function maxDisputeGameFinalityDelaySeconds() view returns (uint256)",
+      "function minDisputeGameFinalityDelaySeconds() view returns (uint256)",
       "function paused() view returns (bool)",
-      "function proofMaturityDelaySeconds() view returns (uint256)",
-      "function proofSubmitters(bytes32, uint256) view returns (address)",
-      "function proveWithdrawalTransaction(tuple(uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) _tx, uint256 _disputeGameIndex, tuple(bytes32 version, bytes32 stateRoot, bytes32 messagePasserStorageRoot, bytes32 latestBlockhash) _outputRootProof, bytes[] _withdrawalProof)",
-      "function provenWithdrawals(bytes32, address) view returns (address disputeGameProxy, uint64 timestamp)",
       "function proxyAdmin() view returns (address)",
       "function proxyAdminOwner() view returns (address)",
       "function respectedGameType() view returns (uint32)",
-      "function respectedGameTypeUpdatedAt() view returns (uint64)",
+      "function retirementTimestamp() view returns (uint64)",
+      "function setAnchorState(address _game)",
+      "function setDisputeGameFinalityDelaySeconds(uint256 _disputeGameFinalityDelaySeconds)",
+      "function setRespectedGameType(uint32 _gameType)",
       "function superchainConfig() view returns (address)",
-      "function systemConfig() view returns (address)",
-      "function version() pure returns (string)"
-    ],
-    "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891": [
-      "constructor()",
-      "error ProxyAdminOwnedBase_NotProxyAdmin()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
-      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
-      "error ReinitializableBase_ZeroInitVersion()",
-      "event ERC20BridgeFinalized(address indexed localToken, address indexed remoteToken, address indexed from, address to, uint256 amount, bytes extraData)",
-      "event ERC20BridgeInitiated(address indexed localToken, address indexed remoteToken, address indexed from, address to, uint256 amount, bytes extraData)",
-      "event ERC20DepositInitiated(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes extraData)",
-      "event ERC20WithdrawalFinalized(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes extraData)",
-      "event ETHBridgeFinalized(address indexed from, address indexed to, uint256 amount, bytes extraData)",
-      "event ETHBridgeInitiated(address indexed from, address indexed to, uint256 amount, bytes extraData)",
-      "event ETHDepositInitiated(address indexed from, address indexed to, uint256 amount, bytes extraData)",
-      "event ETHWithdrawalFinalized(address indexed from, address indexed to, uint256 amount, bytes extraData)",
-      "event Initialized(uint8 version)",
-      "function MESSENGER() view returns (address)",
-      "function OTHER_BRIDGE() view returns (address)",
-      "function bridgeERC20(address _localToken, address _remoteToken, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
-      "function bridgeERC20To(address _localToken, address _remoteToken, address _to, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
-      "function bridgeETH(uint32 _minGasLimit, bytes _extraData) payable",
-      "function bridgeETHTo(address _to, uint32 _minGasLimit, bytes _extraData) payable",
-      "function depositERC20(address _l1Token, address _l2Token, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
-      "function depositERC20To(address _l1Token, address _l2Token, address _to, uint256 _amount, uint32 _minGasLimit, bytes _extraData)",
-      "function depositETH(uint32 _minGasLimit, bytes _extraData) payable",
-      "function depositETHTo(address _to, uint32 _minGasLimit, bytes _extraData) payable",
-      "function deposits(address, address) view returns (uint256)",
-      "function finalizeBridgeERC20(address _localToken, address _remoteToken, address _from, address _to, uint256 _amount, bytes _extraData)",
-      "function finalizeBridgeETH(address _from, address _to, uint256 _amount, bytes _extraData) payable",
-      "function finalizeERC20Withdrawal(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _extraData)",
-      "function finalizeETHWithdrawal(address _from, address _to, uint256 _amount, bytes _extraData) payable",
-      "function initVersion() view returns (uint8)",
-      "function initialize(address _messenger, address _systemConfig)",
-      "function l2TokenBridge() view returns (address)",
-      "function messenger() view returns (address)",
-      "function otherBridge() view returns (address)",
-      "function paused() view returns (bool)",
-      "function proxyAdmin() view returns (address)",
-      "function proxyAdminOwner() view returns (address)",
-      "function superchainConfig() view returns (address)",
-      "function systemConfig() view returns (address)",
+      "function updateRetirementTimestamp()",
       "function version() view returns (string)"
     ],
     "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed": [
+      "constructor(address _admin)",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)",
+      "function admin() returns (address)",
+      "function changeAdmin(address _admin)",
+      "function implementation() returns (address)",
+      "function upgradeTo(address _implementation)",
+      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
+    ],
+    "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E": [
       "constructor(address _admin)",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)",
@@ -4569,54 +4765,6 @@
       "function setAddress(string _name, address _address)",
       "function transferOwnership(address newOwner)"
     ],
-    "eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe": [
-      "constructor()",
-      "error ETHLockbox_DifferentSuperchainConfig()",
-      "error ETHLockbox_InsufficientBalance()",
-      "error ETHLockbox_NoWithdrawalTransactions()",
-      "error ETHLockbox_Paused()",
-      "error ETHLockbox_Unauthorized()",
-      "error ProxyAdminOwnedBase_NotProxyAdmin()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
-      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
-      "error ReinitializableBase_ZeroInitVersion()",
-      "event ETHLocked(address indexed portal, uint256 amount)",
-      "event ETHUnlocked(address indexed portal, uint256 amount)",
-      "event Initialized(uint8 version)",
-      "event LiquidityMigrated(address indexed lockbox, uint256 amount)",
-      "event LiquidityReceived(address indexed lockbox, uint256 amount)",
-      "event LockboxAuthorized(address indexed lockbox)",
-      "event PortalAuthorized(address indexed portal)",
-      "function authorizeLockbox(address _lockbox)",
-      "function authorizePortal(address _portal)",
-      "function authorizedLockboxes(address) view returns (bool)",
-      "function authorizedPortals(address) view returns (bool)",
-      "function guardian() view returns (address)",
-      "function initVersion() view returns (uint8)",
-      "function initialize(address _superchainConfig, address[] _portals)",
-      "function lockETH() payable",
-      "function migrateLiquidity(address _lockbox)",
-      "function paused() view returns (bool)",
-      "function proxyAdmin() view returns (address)",
-      "function proxyAdminOwner() view returns (address)",
-      "function receiveLiquidity() payable",
-      "function superchainConfig() view returns (address)",
-      "function unlockETH(uint256 _value)",
-      "function version() view returns (string)"
-    ],
-    "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9": [
-      "constructor(address _admin)",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)",
-      "function admin() returns (address)",
-      "function changeAdmin(address _admin)",
-      "function implementation() returns (address)",
-      "function upgradeTo(address _implementation)",
-      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
-    ],
     "eth:0xE8E847cf573Fc8ed75621660A36AffD18c543d7E": [
       "event BatchTransacted(address msgSender, address otherSigner, bytes32 operation)",
       "event BatchTransfer(address sender, address recipient, uint256 value)",
@@ -4635,45 +4783,15 @@
       "function sendMultiSigToken(address toAddress, uint256 value, address tokenContractAddress, uint256 expireTime, uint256 sequenceId, bytes signature)",
       "function signers(address) view returns (bool)"
     ],
-    "eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15": [
-      "constructor(uint256 _delay)",
-      "error ProxyAdminOwnedBase_NotProxyAdmin()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
-      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
-      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
-      "error ReinitializableBase_ZeroInitVersion()",
-      "event Approval(address indexed src, address indexed guy, uint256 wad)",
-      "event Deposit(address indexed dst, uint256 wad)",
-      "event Initialized(uint8 version)",
-      "event Transfer(address indexed src, address indexed dst, uint256 wad)",
-      "event Withdrawal(address indexed src, uint256 wad)",
-      "function allowance(address owner, address spender) view returns (uint256)",
-      "function approve(address guy, uint256 wad) returns (bool)",
-      "function balanceOf(address src) view returns (uint256)",
-      "function config() view returns (address)",
-      "function decimals() view returns (uint8)",
-      "function delay() view returns (uint256)",
-      "function deposit() payable",
-      "function ethLockbox() view returns (address)",
-      "function hold(address _guy, uint256 _wad)",
-      "function hold(address _guy)",
-      "function initVersion() view returns (uint8)",
-      "function initialize(address _ethLockbox)",
-      "function name() view returns (string)",
-      "function proxyAdmin() view returns (address)",
-      "function proxyAdminOwner() view returns (address)",
-      "function recover(uint256 _wad)",
-      "function symbol() view returns (string)",
-      "function totalSupply() view returns (uint256)",
-      "function transfer(address dst, uint256 wad) returns (bool)",
-      "function transferFrom(address src, address dst, uint256 wad) returns (bool)",
-      "function unlock(address _guy, uint256 _wad)",
-      "function version() view returns (string)",
-      "function withdraw(uint256 _wad)",
-      "function withdraw(address _guy, uint256 _wad)",
-      "function withdrawals(address, address) view returns (uint256 amount, uint256 timestamp)"
+    "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536": [
+      "constructor(address _admin)",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)",
+      "function admin() returns (address)",
+      "function changeAdmin(address _admin)",
+      "function implementation() returns (address)",
+      "function upgradeTo(address _implementation)",
+      "function upgradeToAndCall(address _implementation, bytes _data) payable returns (bytes)"
     ],
     "oeth:0x250AF3f400cf8Aac8D410c90f1ba3968dD87DF96": [
       "constructor()",
@@ -5486,8 +5604,8 @@
     "lido/L1LidoTokensBridge": "0xfbf3e83ab86a74d691bbceaf7d057f48ce1eb84928da555a82dee64747e5facc",
     "maker/L1Escrow": "0x98107b0558e4626b48569fdbbad9fba978047c3875c34b905adaa25d98e63d2a",
     "opstack/AddressManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
-    "opstack/AnchorStateRegistry_post20": "0x7a20ab279102d43f00d8981d9ba7240b97b1e33531ab7ea639effbf9cb3267d4",
-    "opstack/DelayedWETH": "0x6204eff8fefa7dd586f22b14f80248f0a502a2faa646eecb1203180349f26d2d",
+    "opstack/AnchorStateRegistry_settableDelay": "0xbce275f25bce469b7121f0dad46a2367ca2108757b714d68bd6248c522d3c561",
+    "opstack/DelayedWETH_settableDelay": "0xb5423ab311437ffeb19d6c4ee9255eabea6c8492f53ddaf28784c6f2ce15d88a",
     "opstack/DeputyPauseModule": "0xe46d6b875d0718adfa6f3783ee2f33a13279377fe7a4db0cc72891b0bce55e9a",
     "opstack/DisputeGameFactory_v2": "0xaa57a6d06b584640b5e7df1b1ca0605b79f694c4380d21737d81c645b3d617d1",
     "opstack/ETHLockbox": "0xbca5a6b0a56b06aa96214339bdd4b866d129669b545b4d36c8c86bc684f2fc8b",
@@ -5511,15 +5629,15 @@
     "opstack/Layer2/SequencerFeeVault_karst": "0x1e841246c5db643208c1cc742c0f02036672e48e3ef31425be11bd69b342355d",
     "opstack/MIPS": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "opstack/OptimismMintableERC20Factory": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "opstack/OptimismPortal2": "0xe53b15bf3d92307599513bfc4cc3c92ccbd3b002df06d48f2e462ec4d7770f28",
+    "opstack/OptimismPortal2_settableDelay": "0xc56acbd63f8305933cae46b2d38637f928bb0af87468daf98b3dbdd21389c2b5",
     "opstack/PreimageOracle": "0x6c435c8491ea31b14ac576d12c5ae3988f849f8c365b3989e522aba5f84ca1ec",
     "opstack/SuperchainConfig_expiry": "0x0b7f77df80d54ec62e70b2baa4cadfc7ac29a79be6ceaae3ce2d8a39017e71ec",
     "opstack/SuperFaultDisputeGame": "0xe700487053704fb924edde231c30f9f105c368a6cc367633f117d07672f2fd74",
     "opstack/SuperPermissionedDisputeGame": "0xa146247ae93d5a2d8d731791462cda682c3558bd36eceef57df055c8d7cfdfd9",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26441088, "optimism": 159697924 },
-  "permissionsConfigHash": "0x083a38a56b76c3d92585f9112fa7800a79ad8eafef4f756dd5e3cf644e4f410a",
+  "usedBlockNumbers": { "ethereum": 26631651, "optimism": 160845111 },
+  "permissionsConfigHash": "0x4df1ebad4633d2d82685f7c0ecebb59d584f3aa08e7082e0c651e9746bd56d33",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -5595,17 +5713,12 @@
         },
         {
           "permission": "upgrade",
-          "from": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-          "role": "admin"
-        },
-        {
-          "permission": "upgrade",
           "from": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
           "role": "admin"
         },
         {
           "permission": "upgrade",
-          "from": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+          "from": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
           "role": "admin"
         },
         {
@@ -5635,13 +5748,24 @@
         },
         {
           "permission": "upgrade",
-          "from": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+          "from": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
           "role": "admin"
         }
       ]
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+          "description": "can pull funds from the contract in case of emergency.",
+          "role": ".proxyAdminOwner"
+        },
         {
           "permission": "interact",
           "from": "eth:0xdE1FCfB0851916CA5101820A69b13a4E276bd81F",
@@ -5653,7 +5777,7 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+          "from": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
           "description": "set the dispute game implementation and initial bond for any game type.",
           "role": ".owner"
         },
@@ -5699,14 +5823,6 @@
         },
         {
           "permission": "upgrade",
-          "from": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04" }
-          ]
-        },
-        {
-          "permission": "upgrade",
           "from": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
           "role": "admin",
           "via": [
@@ -5715,7 +5831,7 @@
         },
         {
           "permission": "upgrade",
-          "from": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+          "from": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
           "role": "admin",
           "via": [
             { "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04" }
@@ -5763,7 +5879,15 @@
         },
         {
           "permission": "upgrade",
-          "from": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+          "from": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
           "role": "admin",
           "via": [
             { "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04" }

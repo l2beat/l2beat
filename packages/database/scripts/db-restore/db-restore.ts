@@ -40,6 +40,7 @@ const FEATURES: Record<string, string[]> = {
     'LiquidStakingSnapshot',
     'EthereumStakingDaily',
     'EthereumSupplyDaily',
+    'EthereumStakingCompaniesDaily',
   ],
   'gas-fees': [
     'IndexerState',
@@ -52,6 +53,11 @@ const FEATURES: Record<string, string[]> = {
     'GasFeesTipLevelWait',
     'GasFeesTierWait',
     'GasFeesTipPayersDaily',
+  ],
+  'post-quantum': [
+    'IndexerState',
+    'IndexerConfiguration',
+    'CurveVerifyingTxsDaily',
   ],
   activity: [
     'IndexerState',

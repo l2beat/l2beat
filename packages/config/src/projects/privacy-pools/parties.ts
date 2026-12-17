@@ -3,8 +3,14 @@ import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
-const WEBSITE =
-  'https://github.com/0xbow-io/privacy-pools-website/blob/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76/src/'
+// The ambire-common submodule of Ambire 7.2.2 (tag v7.2.2 at 204a05b), whose
+// release zip a rebuild matches.
+const AMBIRE_COMMON =
+  'https://github.com/AmbireTech/ambire-common/blob/0cb1b753775b312c6e670ef5ffbf719725c17f85/'
+// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.2 bundles.
+const KOHAKU =
+  'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
+// v1.2.1, the circuits behind the verified verifiers.
 const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
 
@@ -35,57 +41,73 @@ export function privacyPoolsParties(multisig: string) {
     },
     app: {
       see: {
-        sentiment: 'bad',
-        text: '0xbow can change the hosted page on any visit to read your deposit secrets.',
+        sentiment: 'good',
+        text: 'Loading the verified Ambire extension unpacked in both profiles prevents automatic updates from reading your private phrase.',
         sources: [
           {
-            title: 'Sign-in with a recovery phrase needs no wallet',
-            url: WEBSITE + 'providers/AuthProvider.tsx#L39-L47',
+            title: 'Ambire release archive and checksums',
+            url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.2',
           },
         ],
       },
       take: {
-        sentiment: 'bad',
-        text: 'The served code derives your recovery phrase and can withdraw every note elsewhere.',
+        sentiment: 'good',
+        text: 'The code that derives and spends your notes stays fixed until you install another release.',
+        sources: [
+          {
+            title: 'Private account signing key',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
+          },
+        ],
       },
     },
     servers: {
       see: {
         sentiment: 'good',
-        text: 'A separate Tor Browser session and a full pool scan keep the withdrawal request from identifying your deposit.',
+        text: 'After approval, a separate profile scans the whole pool without naming your deposit. By default, Ambire’s RPC sees your depositing account and recipient together.',
         sources: [
           {
-            title: 'Pools scanned whole from deployment',
-            url: WEBSITE + 'utils/dataService.ts#L11-L34',
-          },
-          {
-            title: 'Relayed withdrawals confirmed without naming the hash',
-            url: WEBSITE + 'utils/relayedReceipt.ts#L1-L44',
+            title:
+              'Max privacy turns off every other service and every network but Ethereum',
+            url: AMBIRE_COMMON + 'src/controllers/main/main.ts#L3032-L3046',
           },
           {
             title:
-              'Recipient sent on confirm, or with the first quote where the relayer requires it',
-            url: WEBSITE + 'utils/quotePhases.ts#L4-L140',
+              "Pools read whole from fatlabs' signed copy, then from the RPC",
+            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L74',
           },
           {
-            title: "Displayed anonymity set counted from 0xbow's amount feed",
-            url: WEBSITE + 'hooks/useASP.ts#L63-L75',
+            title: 'Depositor checks ask about all new depositors at once',
+            url:
+              AMBIRE_COMMON +
+              'src/controllers/privacyPools/privacyPools.ts#L397-L432',
+          },
+          {
+            title:
+              'Every listed relayer gets recipient and amount with a quote',
+            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
           },
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: 'You can switch between Fast Relay and Cloaked Relay. If 0xbow stops hosting the app, you need a local build. Without relayers, submit from a wallet funded independently of your deposit.',
+        sentiment: 'UnderReview',
+        text: 'Ambire requests quotes from two relayers. It cannot submit directly. Independent withdrawal of Ambire notes without either relayer remains unverified.',
         sources: [
           {
-            title: "0xbow's v2 app lists Fast Relay as its own relayer",
-            url: 'https://github.com/0xbow-io/privacy-pools-website-v2/blob/6fd83a092004ab7123613abff2b0ca319a2106ce/components/withdraw-modal-provider.tsx#L386-L389',
+            title: 'Relayer selection',
+            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
           },
         ],
       },
       take: {
         sentiment: 'good',
-        text: 'Relayers cannot change recipient or fee, which the proof binds.',
+        text: 'The withdrawal proof binds the recipient and fee. Relayers cannot change them.',
+        sources: [
+          {
+            title: 'Checks on the relayed withdrawal',
+            url: AMBIRE_COMMON + 'src/libs/privacyPools/relayedWithdrawal.ts',
+          },
+        ],
       },
     },
     keyholders: {
@@ -123,19 +145,12 @@ export function privacyPoolsParties(multisig: string) {
     codebreaker: {
       see: {
         sentiment: 'good',
-        text: 'Recovery phrase accounts publish only hash commitments and nullifiers. An elliptic-curve break reveals no link.',
+        text: 'The chain records hashes. The key that derives the note secrets signs no transaction, so a curve break reveals no link.',
         sources: [
+          { title: 'Commitment circuit', url: CIRCUITS + 'commitment.circom' },
           {
-            title: 'Commitment circuit (Poseidon)',
-            url: CIRCUITS + 'commitment.circom',
-          },
-          {
-            title: 'Wallet-signature seed derivation',
-            url: WEBSITE + 'utils/walletSeed.ts#L40-L80',
-          },
-          {
-            title: 'Random recovery phrase option',
-            url: WEBSITE + 'utils/seedPhrase.ts#L3-L7',
+            title: 'Dedicated signing key',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
           },
         ],
       },
@@ -149,25 +164,21 @@ export function privacyPoolsParties(multisig: string) {
 
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
+    name: 'Set up',
+    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.2) against the listed hash. Extract it and load it unpacked before creating your private account.',
+  },
+  {
     name: 'Deposit',
-    text: `Create your account from a recovery phrase, not from a wallet signature. ${A.largestPool} Your usual browser and wallet will do, since the deposit is public.`,
+    text: `Give the private account its own recovery phrase. Deposit from your usual account. ${A.largestPool}`,
   },
   {
     name: 'Wait',
     text: A.wait,
-
     randomWait: true,
   },
   {
-    name: 'Sign in',
-    text: `${A.torBrowser} Sign in with your recovery phrase, so no wallet address is queried. Open no explorer links in that session.`,
-
-    outside: true,
-  },
-  {
-    name: 'Check',
-    text: 'Before withdrawing, find the latest RootUpdated event of the Entrypoint contract and open the list it names on IPFS. Withdraw only if the list holds many deposits.',
-
+    name: 'Separate',
+    text: `Wait for approval before loading the same verified extension unpacked in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account’s phrase.`,
     outside: true,
   },
   {

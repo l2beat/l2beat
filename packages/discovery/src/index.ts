@@ -59,6 +59,10 @@ export {
 export { DiscoveryEngine } from './discovery/engine/DiscoveryEngine'
 export { getDiscoveryEngine } from './discovery/getDiscoveryEngine'
 export { UserHandlers } from './discovery/handlers/user'
+export {
+  isAlias,
+  isBurnAddress,
+} from './discovery/modelling/addressClassification'
 export { combinePermissionsIntoDiscovery } from './discovery/modelling/combinePermissionsIntoDiscovery'
 export {
   addReferencedDiscoveries,

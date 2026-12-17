@@ -145,7 +145,7 @@ export const morph: ScalingProject = {
         noRedTrustedSetups: true,
         programHashesReproducible: true,
         proverSourcePublished: true,
-        verifierContractsReproducible: false,
+        verifierContractsReproducible: true,
       },
       stage2: {
         proofSystemOverriddenOnlyInCaseOfABug: false,

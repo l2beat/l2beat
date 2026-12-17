@@ -395,6 +395,22 @@ model EthereumStakingDaily {
   builderBlockCount Int
 }
 
+/// The organisations staking the most ETH outside the protocols whose validators we read ourselves, from the Stakalytics attributed validator set (pintail.xyz/staking, CC BY 4.0). One row per day the dataset runs to.
+model EthereumStakingCompaniesDaily {
+  /// Start of the UTC day of epochTimestamp.
+  timestamp      DateTime @id @db.Timestamp(6)
+  /// The beacon epoch the dataset runs to.
+  epoch          Int
+  /// When that epoch starts.
+  epochTimestamp DateTime @db.Timestamp(6)
+  /// Effective balance of every active validator in the dataset, in ETH.
+  totalEth       Float
+  /// Of it, in ETH, what is attributed from contracts or recorded evidence to an organisation other than the protocols we read ourselves. Stake attributed by a heuristic is left out.
+  attributedEth  Float
+  /// [{ id, name, kind, eth, validators, inferredEth, inferredValidators }] per organisation with at least 0.1% of totalEth in eth and inferredEth together, the largest first. eth and validators are attributed from contracts or recorded evidence, inferredEth and inferredValidators by a heuristic.
+  companies      Json
+}
+
 /// ETH in existence as each UTC day starts, from CoinGecko: its market cap over its price.
 model EthereumSupplyDaily {
   /// Start of the day.
@@ -1211,4 +1227,23 @@ model GasFeesTipPayersDaily {
   /// The other transactions: tips from 2.5 gwei, to the forwarder, or from the fee recipient.
   nonOrdinaryTxCount Int?
   nonOrdinaryTipEth  Float?
+}
+
+/// Transactions on Ethereum in one UTC day, and how many of them verified
+/// elliptic-curve or RSA cryptography in a precompile.
+model CurveVerifyingTxsDaily {
+  /// Start of the day.
+  timestamp                  DateTime @id @db.Timestamp(6)
+  /// complete: Dune had every block of the day and all of each block's transactions and traces.
+  /// missing: it never did; every column below is null.
+  status                     String   @db.VarChar(16)
+  /// All transactions of the day.
+  transactions               Int?
+  /// Of transactions, those with at least one call from inside the EVM, that did not
+  /// itself fail, to ecrecover, BN254, BLS12-381, KZG point evaluation, P-256, or
+  /// modexp on a curve-field or RSA-size modulus.
+  curveVerifyingTransactions Int?
+  /// The day's first and last block numbers.
+  firstBlock                 Int?
+  lastBlock                  Int?
 }

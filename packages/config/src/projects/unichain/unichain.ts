@@ -12,6 +12,8 @@ import { getOpStackDaTracking, opStackL2 } from '../../templates/opStack'
 const discovery = new ProjectDiscovery('unichain')
 const genesisTimestamp = UnixTime(1730748359)
 const chainId = 130
+// Unichain and OP Mainnet moved to one shared DisputeGameFactory, AnchorStateRegistry and ETHLockbox
+const sharedDisputeGameSince = UnixTime(1797259451) // 2026-12-14T14:44:11Z
 
 export const unichain: ScalingProject = opStackL2({
   ecosystemInfo: {
@@ -109,6 +111,65 @@ export const unichain: ScalingProject = opStackL2({
   genesisTimestamp,
   stateDerivation: DERIVATION.OPSTACK('UNICHAIN'),
   isNodeAvailable: true,
+  nonTemplateTrackedTxs: [
+    {
+      uses: [
+        { type: 'liveness', subtype: 'batchSubmissions' },
+        { type: 'l2costs', subtype: 'batchSubmissions' },
+      ],
+      query: {
+        formula: 'transfer',
+        from: ChainSpecificAddress.address(
+          discovery.getContractValue<ChainSpecificAddress>(
+            'SystemConfig',
+            'batcherHash',
+          ),
+        ),
+        to: ChainSpecificAddress.address(
+          discovery.getContractValue<ChainSpecificAddress>(
+            'SystemConfig',
+            'sequencerInbox',
+          ),
+        ),
+        sinceTimestamp: genesisTimestamp,
+      },
+    },
+    {
+      uses: [
+        { type: 'liveness', subtype: 'stateUpdates' },
+        { type: 'l2costs', subtype: 'stateUpdates' },
+      ],
+      query: {
+        formula: 'functionCall',
+        address: EthereumAddress('0x2F12d621a16e2d3285929C9996f478508951dFe4'),
+        selector: '0x82ecf2f6',
+        functionSignature:
+          'function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)',
+        sinceTimestamp: genesisTimestamp,
+        untilTimestamp: sharedDisputeGameSince,
+      },
+    },
+    {
+      // DisputeGameFactory shared with OP Mainnet: the proposer's games cover both chains,
+      // so each chain counts half of its cost.
+      _hackCostMultiplier: 0.5,
+      uses: [
+        { type: 'liveness', subtype: 'stateUpdates' },
+        { type: 'l2costs', subtype: 'stateUpdates' },
+      ],
+      query: {
+        formula: 'functionCall',
+        address: ChainSpecificAddress.address(
+          discovery.getContract('DisputeGameFactory').address,
+        ),
+        selector: '0x82ecf2f6',
+        functionSignature:
+          'function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)',
+        sharedWith: [ProjectId('optimism')],
+        sinceTimestamp: sharedDisputeGameSince,
+      },
+    },
+  ],
   nonTemplateEscrows: [
     discovery.getEscrowDetails({
       address: ChainSpecificAddress(

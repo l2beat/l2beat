@@ -79,6 +79,7 @@ export async function getDefiProjectEntry(
       'ossificationHistory',
       'garden',
       'liquidStaking',
+      'milestones',
     ],
   })
 
@@ -149,6 +150,9 @@ export async function getDefiProjectEntry(
   }
 
   const sections: ProjectDetailsSection[] = []
+  const milestones = (project.milestones ?? []).toSorted(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  )
 
   const gardenCropsSection = await getGardenCropsSection(project, ossification)
   if (gardenCropsSection) {
@@ -199,6 +203,7 @@ export async function getDefiProjectEntry(
         dataSource: getDefiTvlDataSource(project.defiInfo.tvl),
         ethStakedToggle: !!project.liquidStaking,
         warnings: project.tvsInfo?.warnings ?? [],
+        milestones,
       },
     })
   }
@@ -217,6 +222,18 @@ export async function getDefiProjectEntry(
           icon,
         },
         costOfExitDescription: liquidStaking.costOfExitDescription.chart,
+        milestones,
+      },
+    })
+  }
+
+  if (milestones.length > 0) {
+    sections.push({
+      type: 'MilestonesAndIncidentsSection',
+      props: {
+        id: 'milestones-and-incidents',
+        title: 'Milestones & incidents',
+        milestones,
       },
     })
   }

@@ -1871,7 +1871,7 @@
   "usedBlockNumbers": { "ethereum": 26405636 },
   "permissionsConfigHash": "0x80e0ebd3acb8449d5234337f323c5fc06cb529f5294d72241f69b5500888b2ee",
   "modelledAgainst": {
-    "shared-zk-stack": "0x9254d9944caa0e81a5f366e8ed37bee56a4345ba39937cd3e5a8c94b973feff1"
+    "shared-zk-stack": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
