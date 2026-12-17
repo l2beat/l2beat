@@ -14,7 +14,6 @@ const PROVIDERS: { id: ApiChatProvider; hint: string }[] = [
   { id: 'claude', hint: 'Uses your Claude account' },
   { id: 'codex', hint: 'Uses your ChatGPT account' },
   { id: 'antigravity', hint: 'Uses your Google account, through agy' },
-  { id: 'gemini', hint: 'Uses your Google account or Gemini API key' },
 ]
 
 // A chat with a coding agent that DiscoUI runs, with DiscoUI's tools

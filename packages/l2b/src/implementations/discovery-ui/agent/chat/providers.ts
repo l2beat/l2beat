@@ -1,12 +1,7 @@
 import type { ApiChatProvider } from '@l2beat/discoui/api-types'
 import path from 'path'
 
-export const CHAT_PROVIDERS = [
-  'claude',
-  'codex',
-  'antigravity',
-  'gemini',
-] as const
+export const CHAT_PROVIDERS = ['claude', 'codex', 'antigravity'] as const
 
 interface Provider {
   // Default command when no environment variable overrides it.
@@ -14,8 +9,8 @@ interface Provider {
   args: string[]
   adapterEnv: string
   // Arguments added when the env override points directly at the CLI binary
-  // (matched by basename, e.g. `/path/to/agy` or `/path/to/gemini`) rather
-  // than a dedicated ACP wrapper binary.
+  // (matched by basename, e.g. `/path/to/agy`) rather than a dedicated ACP
+  // wrapper binary.
   cliArgs?: { binaryNames: string[]; args: string[] }
   signIn: string
   missing?: string
@@ -43,17 +38,6 @@ const PROVIDERS: Record<ApiChatProvider, Provider> = {
       'Run `agy` (or `agy acp --login`) in a terminal and sign in, then start a new chat.',
     missing:
       'Install Antigravity CLI (`agy`) or set `L2B_ANTIGRAVITY_ACP` to your ACP binary.',
-  },
-  gemini: {
-    command: 'npx',
-    args: ['--yes', '@google/gemini-cli@0.74.0', '--acp'],
-    adapterEnv: 'L2B_GEMINI_ACP',
-    cliArgs: {
-      binaryNames: ['gemini', 'gemini.exe', 'gemini.cmd'],
-      args: ['--acp'],
-    },
-    signIn:
-      'Run `gemini` in a terminal and sign in (or set `GEMINI_API_KEY`), then start a new chat.',
   },
 }
 

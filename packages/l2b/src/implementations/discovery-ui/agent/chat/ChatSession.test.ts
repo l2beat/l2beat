@@ -269,7 +269,7 @@ describe(ChatSession.name, () => {
       "if (message.method === 'session/new') send({ id: message.id, error: { code: -32000, message: 'Not signed in' } })",
     )
     const { chat, owner } = setup(unauthenticated)
-    chat.start('owner', 'gemini')
+    chat.start('owner', 'antigravity')
     const failed = await waitFor(() =>
       chatEvents(owner).find(
         (e) => e.type === 'status' && e.status === 'failed',
@@ -277,7 +277,7 @@ describe(ChatSession.name, () => {
     )
     const error = failed.type === 'status' ? failed.error : undefined
     expect(error ?? '').toInclude('Not signed in')
-    expect(error ?? '').toInclude('GEMINI_API_KEY')
+    expect(error ?? '').toInclude('agy acp --login')
   })
 
   it('appends the missing-binary hint when antigravity fails to spawn', async () => {

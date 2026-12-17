@@ -8,14 +8,6 @@ describe(describeTool.name, () => {
       isDiscoUi: true,
     })
     expect(describeTool('mcp.discoui.board').label).toEqual('Built a board')
-    expect(describeTool('mcp_discoui_show')).toEqual({
-      label: 'Pointed at it in DiscoUI',
-      isDiscoUi: true,
-    })
-    expect(describeTool('show (discoui MCP Server)')).toEqual({
-      label: 'Pointed at it in DiscoUI',
-      isDiscoUi: true,
-    })
     expect(describeTool('mcp__discoui__later').label).toEqual(
       'Used DiscoUI later',
     )

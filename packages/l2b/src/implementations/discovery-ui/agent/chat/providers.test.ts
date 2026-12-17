@@ -54,31 +54,4 @@ describe('chat providers', () => {
       args: [],
     })
   })
-
-  it('launches gemini via npx @google/gemini-cli --acp by default', () => {
-    const result = adapterCommand('gemini', {})
-    expect(result.command).toEqual('npx')
-    expect(result.args[0]).toEqual('--yes')
-    expect(result.args[1]).toInclude('@google/gemini-cli@')
-    expect(result.args[2]).toEqual('--acp')
-    expect(signInHint('gemini')).toInclude('GEMINI_API_KEY')
-  })
-
-  it('supports L2B_GEMINI_ACP for gemini CLI and standalone wrappers', () => {
-    expect(
-      adapterCommand('gemini', { L2B_GEMINI_ACP: '/usr/local/bin/gemini' }),
-    ).toEqual({
-      command: '/usr/local/bin/gemini',
-      args: ['--acp'],
-    })
-
-    expect(
-      adapterCommand('gemini', {
-        L2B_GEMINI_ACP: '/usr/local/bin/gemini-acp-wrapper',
-      }),
-    ).toEqual({
-      command: '/usr/local/bin/gemini-acp-wrapper',
-      args: [],
-    })
-  })
 })
