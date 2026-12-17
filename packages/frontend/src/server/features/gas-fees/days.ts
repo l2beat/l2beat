@@ -1,10 +1,6 @@
 import { UnixTime } from '@l2beat/shared-pure'
+import { utcDay } from '~/utils/dates'
 import type { ChartRange } from '~/utils/range/range'
-
-/** The start of a UTC day, from "2026-04-22" */
-export function utcDay(date: string): UnixTime {
-  return UnixTime.fromDate(new Date(`${date}T00:00:00Z`))
-}
 
 /** The first day stored: the fee rules were checked from it on */
 export const GAS_FEES_FIRST_DAY = utcDay('2025-11-01')

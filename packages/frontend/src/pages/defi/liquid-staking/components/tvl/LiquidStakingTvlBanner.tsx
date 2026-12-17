@@ -14,12 +14,12 @@ import type {
 } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { formatTimestamp } from '~/utils/dates'
+import { formatSigned } from '~/utils/formatSigned'
 import { formatEthStaked, SUPPLY_SOURCE } from '../../liquidStakingMetrics'
 import type { LiquidStakingChartProject } from '../LiquidStakingCharts'
 import {
   formatChangeDates,
   formatChangePeriod,
-  formatSigned,
   shareOf,
 } from './liquidStakingTvlFormat'
 

@@ -40,6 +40,11 @@ export function optionToRange(option: ChartRangePredefinedOption): ChartRange {
   return [days === null ? null : from, end]
 }
 
+/** The day the preset ranges end in */
+export function presetRangesEndDay(): UnixTime {
+  return UnixTime.toStartOf(getSyncedRange(0)[1], 'day')
+}
+
 /**
  * Whether a range ends today, as the presets and calendar ranges up to today
  * do, save the presets in the hour and a quarter after midnight
