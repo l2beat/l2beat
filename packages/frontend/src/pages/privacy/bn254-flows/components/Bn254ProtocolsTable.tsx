@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
   Tooltip,
@@ -35,18 +35,19 @@ import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
 import { Bn254Number } from './Bn254Number'
+import { Bn254PoolsDialog } from './Bn254PoolsDialog'
 
 /**
  * The names stay put while a phone scrolls the figures sideways, so every
  * figure keeps its protocol beside it.
  */
-const PINNED_COLUMN_PROPS = {
+export const PINNED_COLUMN_PROPS = {
   style: getLeftPinnedCellStyles(0, 0, true),
   className: 'bg-surface-primary',
   ...NOT_A_FOOTER_PROPS,
 }
 
-const PINNED_HEAD_PROPS = {
+export const PINNED_HEAD_PROPS = {
   ...PINNED_COLUMN_PROPS,
   // Starts where the logos below it start.
   className: 'bg-surface-primary first:pl-3',
@@ -122,69 +123,116 @@ export function Bn254ProtocolsTable({
     >
       <TableBody>
         {protocols.map((protocol) => (
-          <TableRow key={protocol.id} highlightId={undefined}>
-            <TableCell {...PINNED_COLUMN_PROPS}>
-              <TableLink href={protocol.href}>
-                <span className="flex items-center gap-2">
-                  <img
-                    src={protocol.icon}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="size-5 rounded-full"
-                  />
-                  <span className="flex flex-col">
-                    <span className="font-bold">{protocol.name}</span>
-                    {hourlyProtocolIds.includes(protocol.id) && (
-                      <span className="text-secondary text-xs">
-                        Hourly data
-                      </span>
-                    )}
-                  </span>
-                </span>
-              </TableLink>
-            </TableCell>
-            <TableCell align="right" className="font-bold tabular-nums">
-              {protocol.valueSecured !== undefined ? (
-                <Bn254Number value={protocol.valueSecured} format={formatUsd} />
-              ) : (
-                <NoDataBadge />
-              )}
-            </TableCell>
-            <TableCell align="right" className="font-medium tabular-nums">
-              <FlowCell flows={protocol.flows}>
-                {(flows) => <NetFlow flows={flows} />}
-              </FlowCell>
-            </TableCell>
-            <TableCell align="right" className="tabular-nums">
-              <FlowCell flows={protocol.flows}>
-                {(flows) => (
-                  <FlowFigure
-                    usd={flows.withdrawalsUsd}
-                    count={flows.withdrawalsCount}
-                    unit="withdrawal"
-                  />
-                )}
-              </FlowCell>
-            </TableCell>
-            <TableCell align="right" className="tabular-nums">
-              <FlowCell flows={protocol.flows}>
-                {(flows) => (
-                  <FlowFigure
-                    usd={flows.depositsUsd}
-                    count={flows.depositsCount}
-                    unit="deposit"
-                  />
-                )}
-              </FlowCell>
-            </TableCell>
-            <TableCell align="center">
-              <ExitWindowCell protocol={protocol} />
-            </TableCell>
-          </TableRow>
+          <ProtocolRow
+            key={protocol.id}
+            protocol={protocol}
+            isHourly={hourlyProtocolIds.includes(protocol.id)}
+          />
         ))}
       </TableBody>
     </Table>
+  )
+}
+
+function ProtocolRow({
+  protocol,
+  isHourly,
+}: {
+  protocol: Bn254Protocol
+  /** Still on hourly figures while the others are live. */
+  isHourly: boolean
+}) {
+  const [isPoolsOpen, setIsPoolsOpen] = useState(false)
+  const poolsButtonRef = useRef<HTMLButtonElement>(null)
+  const { pools } = protocol
+  return (
+    <TableRow highlightId={undefined}>
+      <TableCell {...PINNED_COLUMN_PROPS}>
+        <span className="flex items-center gap-3">
+          <TableLink href={protocol.href}>
+            <span className="flex items-center gap-2">
+              <img
+                src={protocol.icon}
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 rounded-full"
+              />
+              <span className="flex flex-col">
+                <span className="font-bold">{protocol.name}</span>
+                {isHourly && (
+                  <span className="text-secondary text-xs">Hourly data</span>
+                )}
+              </span>
+            </span>
+          </TableLink>
+          {pools && (
+            <>
+              <button
+                ref={poolsButtonRef}
+                type="button"
+                onClick={() => setIsPoolsOpen(true)}
+                className="h-7 shrink-0 rounded-md bg-surface-secondary px-2.5 font-medium text-label-value-13 text-primary transition-colors hover:bg-surface-tertiary"
+              >
+                {pools.length} pools
+              </button>
+              <Bn254PoolsDialog
+                protocol={protocol}
+                pools={pools}
+                isOpen={isPoolsOpen}
+                setIsOpen={setIsPoolsOpen}
+                onCloseAutoFocus={() => poolsButtonRef.current?.focus()}
+              />
+            </>
+          )}
+        </span>
+      </TableCell>
+      <TableCell align="right" className="font-bold tabular-nums">
+        {protocol.valueSecured !== undefined ? (
+          <Bn254Number value={protocol.valueSecured} format={formatUsd} />
+        ) : (
+          <NoDataBadge />
+        )}
+      </TableCell>
+      <TableCell align="right" className="font-medium tabular-nums">
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <NetFlow flows={flows} />}
+        </FlowCell>
+      </TableCell>
+      <TableCell align="right" className="tabular-nums">
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <WithdrawnFigure flows={flows} />}
+        </FlowCell>
+      </TableCell>
+      <TableCell align="right" className="tabular-nums">
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <DepositedFigure flows={flows} />}
+        </FlowCell>
+      </TableCell>
+      <TableCell align="center">
+        <ExitWindowCell protocol={protocol} />
+      </TableCell>
+    </TableRow>
+  )
+}
+
+export function WithdrawnFigure({ flows }: { flows: Bn254Flows }) {
+  return (
+    <FlowFigure
+      usd={flows.withdrawalsUsd}
+      count={flows.withdrawalsCount}
+      unit="withdrawal"
+    />
+  )
+}
+
+export function DepositedFigure({ flows }: { flows: Bn254Flows }) {
+  return (
+    <FlowFigure
+      usd={flows.depositsUsd}
+      count={flows.depositsCount}
+      unit="deposit"
+    />
   )
 }
 

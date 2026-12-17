@@ -9,6 +9,7 @@ import mapValues from 'lodash/mapValues'
 import type { ProjectIconListItem } from '~/components/ProjectIconList'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
+import type { PrivacyFlowsFilterAsset } from '~/components/projects/sections/privacy/PrivacyFlowsFilter'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { ADVICE } from '~/pages/privacy/adviceUi'
@@ -38,7 +39,7 @@ import {
 } from '../../layer2s/tvs/get7dTvsBreakdown'
 import { EMPTY_PROJECTS_CHANGE_REPORT } from '../../projects-change-report/getProjectsChangeReport'
 import type { PrivacyProjectDetails } from '../getPrivacyProjectDetails'
-import type { PrivacyRelayerStat } from '../types'
+import type { PrivacyAsset, PrivacyRelayerStat } from '../types'
 import {
   getPrivacyReferenceApp,
   type PrivacyReferenceApp,
@@ -243,6 +244,7 @@ export async function getPrivacyProjectEntry(
         defaultRange: defaultChartRange,
         project: chartProject,
         milestones: details.milestones,
+        assets: getPrivacyFlowsFilterAssets(details.assets),
       },
     })
 
@@ -448,4 +450,20 @@ export async function getPrivacyProjectEntry(
     },
     sections,
   }
+}
+
+/** Pools of fixed amounts by amount, smallest first; others as listed. */
+function getPrivacyFlowsFilterAssets(
+  assets: PrivacyAsset[],
+): PrivacyFlowsFilterAsset[] {
+  return assets.map((asset) => ({
+    symbol: asset.symbol,
+    buckets: asset.buckets
+      .toSorted((a, b) =>
+        a.denomination !== undefined && b.denomination !== undefined
+          ? Number(a.denomination) - Number(b.denomination)
+          : 0,
+      )
+      .map(({ id, label }) => ({ id, label })),
+  }))
 }
