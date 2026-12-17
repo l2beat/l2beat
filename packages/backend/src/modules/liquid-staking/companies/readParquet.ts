@@ -35,6 +35,7 @@ export async function readParquet<T extends string>(
     const values = new Map(columns.map((name) => [name, new Int32Array(rows)]))
     const read = new Map(columns.map((name) => [name, 0]))
     let unpacked = 0
+    let chunkError: unknown
     // A column of a row group at a time: the library holds what it reads as
     // a value per row, which for all of a file at once is hundreds of MB.
     let rowStart = 0
@@ -63,23 +64,34 @@ export async function readParquet<T extends string>(
                 maxOutputLength: outputLength,
               })
             },
+            // The library would unpack these itself, outside the budget; the
+            // dataset has none.
+            SNAPPY: () => {
+              throw new Error('Pages are not ZSTD')
+            },
           },
           onChunk: (chunk) => {
-            const column = values.get(chunk.columnName as T)
-            if (!column || chunk.rowEnd > rows) {
-              throw new Error('Unexpected rows', {
-                cause: { column: chunk.columnName },
-              })
+            // The library does not wait for this, so nothing may throw here.
+            try {
+              const column = values.get(chunk.columnName as T)
+              if (!column || chunk.rowEnd > rows) {
+                throw new Error('Unexpected rows', {
+                  cause: { column: chunk.columnName },
+                })
+              }
+              for (let i = 0; i < chunk.columnData.length; i++) {
+                column[chunk.rowStart + i] = toInt32(
+                  chunk.columnData[i],
+                  isNullable,
+                )
+              }
+              read.set(name, (read.get(name) ?? 0) + chunk.columnData.length)
+            } catch (error) {
+              chunkError ??= error
             }
-            for (let i = 0; i < chunk.columnData.length; i++) {
-              column[chunk.rowStart + i] = toInt32(
-                chunk.columnData[i],
-                isNullable,
-              )
-            }
-            read.set(name, (read.get(name) ?? 0) + chunk.columnData.length)
           },
         })
+        if (chunkError) throw chunkError
         // Unpacking is not interrupted, so the rest of the process gets a
         // turn between two of them.
         await new Promise((resolve) => setImmediate(resolve))

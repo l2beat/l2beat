@@ -1,7 +1,12 @@
 import { expect } from 'earl'
 import { NO_VALUE, readParquet } from './readParquet'
 import { StakalyticsDataError } from './StakalyticsClient'
-import { epochOf, STAKE, STAKE_OUT_OF_ORDER } from './test/fixtures'
+import {
+  epochOf,
+  STAKE,
+  STAKE_OUT_OF_ORDER,
+  STAKE_SNAPPY,
+} from './test/fixtures'
 
 const options = { name: 'stake.parquet', maxUnpackedBytes: 1024 * 1024 }
 
@@ -60,10 +65,27 @@ describe(readParquet.name, () => {
   })
 
   it('throws a data error on a row without a value in another column', async () => {
-    await expect(readParquet(STAKE, ['to_epoch'], options)).toBeRejectedWith(
-      StakalyticsDataError,
-      'Stakalytics file is unreadable',
-    )
+    const unhandled: unknown[] = []
+    const onUnhandled = (reason: unknown) => unhandled.push(reason)
+    process.on('unhandledRejection', onUnhandled)
+    try {
+      await expect(readParquet(STAKE, ['to_epoch'], options)).toBeRejectedWith(
+        StakalyticsDataError,
+        'Stakalytics file is unreadable',
+      )
+      // The library does not wait for what reads a chunk.
+      await new Promise((resolve) => setImmediate(resolve))
+    } finally {
+      process.off('unhandledRejection', onUnhandled)
+    }
+
+    expect(unhandled).toEqual([])
+  })
+
+  it('throws a data error on pages packed with another codec', async () => {
+    await expect(
+      readParquet(STAKE_SNAPPY, ['validator_index'], options),
+    ).toBeRejectedWith(StakalyticsDataError, 'Stakalytics file is unreadable')
   })
 
   it('throws a data error on a file without a column', async () => {
