@@ -4,11 +4,12 @@ import type {
   ApiChatProvider,
 } from '@l2beat/discoui/api-types'
 import { v as z } from '@l2beat/validate'
+import { MCP_INSTRUCTIONS } from '../mcp'
 import type { AgentTabs } from '../tabs'
 import { ACP_PROTOCOL_VERSION, AcpConnection, AcpError } from './acp'
 import { readConfigOptions } from './config'
 import { appendToLog, clipEvent, toChatEvents } from './events'
-import { signInHint } from './providers'
+import { missingHint, signInHint } from './providers'
 
 const newSessionSchema = z.object({ sessionId: z.string() })
 const promptResultSchema = z.object({ stopReason: z.string() })
@@ -28,6 +29,8 @@ const toolCallSchema = z.object({
 type ToolCall = z.infer<typeof toolCallSchema>
 // Permission requests come for recent calls.
 const TOOL_CALLS_KEPT_MAX = 200
+// Standard ACP JSON-RPC error code when the agent needs credentials.
+const ACP_AUTH_REQUIRED = -32000
 
 const permissionRequestSchema = z.object({
   toolCall: toolCallSchema,
@@ -257,14 +260,7 @@ export class ChatSession {
             headers: [],
           },
         ],
-        // DiscoUI's tools change only what the researcher sees, so Claude
-        // need not ask before each. Older Claude Code matches the bare
-        // server name, newer the glob.
-        _meta: {
-          claudeCode: {
-            options: { allowedTools: ['mcp__discoui', 'mcp__discoui__*'] },
-          },
-        },
+        _meta: sessionMeta(chat.provider),
       })
       chat.sessionId = newSessionSchema.parse(created).sessionId
       const options = readConfigOptions(created)
@@ -273,7 +269,11 @@ export class ChatSession {
       }
       this.setStatus(chat, 'ready')
     } catch (error) {
-      this.fail(chat, messageOf(error))
+      this.fail(
+        chat,
+        messageOf(error),
+        error instanceof AcpError ? error.code : undefined,
+      )
       // A failed start leaves nothing to talk to, only a process to end.
       chat.connection.close()
     }
@@ -367,17 +367,28 @@ export class ChatSession {
       : { outcome: { outcome: 'selected', optionId } }
   }
 
-  private fail(chat: RunningChat, reason: string) {
+  private fail(chat: RunningChat, reason: string, code?: number) {
     if (chat.hasFailed) {
       return
     }
     chat.hasFailed = true
     this.cancelPermissions(chat)
     const lower = reason.toLowerCase()
-    const needsSignIn = lower.includes('auth') || lower.includes('login')
-    const error = needsSignIn
-      ? `${reason}\n${signInHint(chat.provider)}`
-      : reason
+    const needsSignIn =
+      code === ACP_AUTH_REQUIRED ||
+      lower.includes('auth') ||
+      lower.includes('login') ||
+      lower.includes('api key')
+    const isMissing =
+      lower.includes('enoent') ||
+      lower.includes('not recognized') ||
+      lower.includes('command not found')
+    const hint = needsSignIn
+      ? signInHint(chat.provider)
+      : isMissing
+        ? missingHint(chat.provider)
+        : undefined
+    const error = hint !== undefined ? `${reason}\n${hint}` : reason
     this.emit(chat, {
       type: 'status',
       status: 'failed',
@@ -457,6 +468,36 @@ function mergeToolCall(
     locations: later.locations ?? earlier?.locations,
     rawInput: later.rawInput ?? earlier?.rawInput,
   }
+}
+
+function sessionMeta(
+  provider: ApiChatProvider,
+): Record<string, unknown> | undefined {
+  if (provider === 'claude') {
+    // DiscoUI's tools change only what the researcher sees, so Claude
+    // need not ask before each. Older Claude Code matches the bare
+    // server name, newer the glob.
+    return {
+      claudeCode: {
+        options: { allowedTools: ['mcp__discoui', 'mcp__discoui__*'] },
+      },
+    }
+  }
+  if (provider === 'antigravity') {
+    // Antigravity lazy-loads MCP servers and writes their instructions to a
+    // file rather than the system prompt, so append them directly.
+    return {
+      antigravity: {
+        systemPrompt: {
+          append: [
+            MCP_INSTRUCTIONS,
+            'Do not write file:// links in your replies — the browser cannot open them. Use `show` to point at contracts and code in DiscoUI, or write plain file and symbol names.',
+          ].join('\n'),
+        },
+      },
+    }
+  }
+  return undefined
 }
 
 function messageOf(error: unknown): string {
