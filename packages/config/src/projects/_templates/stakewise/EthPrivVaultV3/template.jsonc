@@ -65,7 +65,7 @@
         },
         {
           "type": "interact",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay."
+          "description": "appoint the validators manager, fee recipient and whitelister, with no delay."
         }
       ]
     },
@@ -74,13 +74,12 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "choose which staking keys the vault's ETH funds, subject to oracle approval, and exit or consolidate the vault's stakes."
+          "description": "choose which staking keys the vault's ETH funds, subject to oracle approval."
         }
       ]
     },
     "feePercent": {
-      "severity": "HIGH",
-      "description": "Share of rewards minted to the fee recipient, in basis points."
+      "description": "Share of rewards minted to the fee recipient, in basis points, fixed at creation."
     },
     "feeRecipient": {
       "description": "Receiver of the vault's fee shares."

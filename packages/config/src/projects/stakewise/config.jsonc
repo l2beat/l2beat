@@ -123,6 +123,11 @@
     "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
       "description": "Its only owner is the burn address, so no one can sign for it and it acts only through its module."
     },
+    // Enabled module on the DAO Safe with no guard and target set to the DAO Safe;
+    // authority derivation still verifies ZodiacModule_guard == 0x0 and ZodiacModule_target == DAO Safe.
+    "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": {
+      "canActIndependently": true
+    },
     "eth:0x867092A32bC16816F12Fb326EfF7A2865E1ec138": {
       "ignoreRelatives": ["token"]
     },

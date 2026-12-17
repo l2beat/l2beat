@@ -58,13 +58,22 @@ ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalD
 #defined burnAddress/1.
 #defined permissionGatedBy/7.
 
+unconditionalAct(Actor, Target) :-
+  permission(Actor, "act", Target, Delay, Description, Role),
+  defaultedPermissionCondition(Actor, "act", Target, Delay, Description, Role, nil).
+unconditionalAct(Actor, Target) :-
+  Actor != Via,
+  unconditionalAct(Via, Target),
+  permission(Actor, "act", Via, Delay, Description, Role),
+  defaultedPermissionCondition(Actor, "act", Via, Delay, Description, Role, nil).
+
 gateControlledByEoa(Gate) :-
   addressType(Gate, eoa),
   not burnAddress(Gate).
 gateControlledByEoa(Gate) :-
   addressType(Eoa, eoa),
   not burnAddress(Eoa),
-  transitivePermission(Eoa, "act", Gate, _, _, _, _, _, _).
+  unconditionalAct(Eoa, Gate).
 
 hasGatedBy(Giver, Permission, Delay, Description, Role, Condition) :-
   permissionGatedBy(Giver, Permission, Delay, Description, Role, Condition, _).
@@ -77,8 +86,9 @@ gatedByNonEoa(Giver, Permission, Delay, Description, Role, Condition) :-
   hasGatedBy(Giver, Permission, Delay, Description, Role, Condition),
   not gatedByEoa(Giver, Permission, Delay, Description, Role, Condition).
 
-eoaWithUpgradePermissions(Eoa) :-
+eoaWithUpgradePermissions(Eoa, Giver) :-
   addressType(Eoa, eoa),
+  not burnAddress(Eoa),
   ultimatePermission(Eoa, "upgrade", Giver, Delay, Description, Role, Condition, _, _, isFinal),
   not gatedByNonEoa(Giver, "upgrade", Delay, Description, Role, Condition).
 
@@ -92,4 +102,4 @@ eoaWithUpgradePermissions(Eoa) :-
 % #show transitivePermission/9.
 #show ultimatePermission/10.
 
-#show eoaWithUpgradePermissions/1.
+#show eoaWithUpgradePermissions/2.

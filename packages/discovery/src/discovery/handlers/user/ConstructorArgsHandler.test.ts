@@ -181,6 +181,58 @@ describe(ConstructorArgsHandler.name, () => {
       })
       expect(provider.getSource).toHaveBeenOnlyCalledWith(contractAddress)
     })
+
+    it('falls back to block explorer for factory deployments instead of decoding factory calldata', async () => {
+      const [ctorFragment] = new ethers.utils.Interface(sampleAbi).fragments
+      const explorerEncodedArgs = ethers.utils.defaultAbiCoder
+        .encode(ctorFragment!.inputs, [
+          'Factory Child Token',
+          'FCT',
+          6,
+          '0x1111111111111111111111111111111111111111111111111111111111111111',
+          '42',
+        ])
+        .slice(2)
+
+      const handler = new ConstructorArgsHandler(
+        'constructorArgs',
+        { type: 'constructorArgs' },
+        sampleAbi,
+      )
+
+      const contractAddress = ChainSpecificAddress.random()
+      const factoryAddress = ChainSpecificAddress.address(
+        ChainSpecificAddress.random(),
+      )
+      const txHash = Hash256.random()
+      // Factory transaction whose calldata would falsely decode via the creation heuristic
+      const factoryTx = fakeEthersTransaction({
+        to: factoryAddress,
+        data: sampleTxData,
+      })
+
+      const provider = mockObject<IProvider>({
+        getDeployment: mockFn().resolvesTo({ transactionHash: txHash }),
+        getTransaction: mockFn().resolvesTo(factoryTx),
+        getSource: mockFn().resolvesTo({
+          constructorArguments: explorerEncodedArgs,
+        }),
+      })
+
+      const response = await handler.execute(provider, contractAddress)
+
+      expect(response).toEqual({
+        field: 'constructorArgs',
+        value: [
+          'Factory Child Token',
+          'FCT',
+          6,
+          '0x1111111111111111111111111111111111111111111111111111111111111111',
+          '42',
+        ],
+      })
+      expect(provider.getSource).toHaveBeenOnlyCalledWith(contractAddress)
+    })
   })
 })
 

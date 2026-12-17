@@ -1,7 +1,7 @@
 {
   "name": "stakewise",
   "timestamp": 1797289629,
-  "configHash": "0x76986ca05e96595a7090c3dfd57c713500d7f7bec2317e4e08e8fb681dc34250",
+  "configHash": "0x370ae7e3aff370f2e461fcb4acb1406f53183fd8a055c2fa7394ecfabd1b8416",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -111,6 +111,18 @@
         "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "metaVault": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
         "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
+        "metaVaultImplConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "subVaultsRegistryFactory": "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
+        "metaVaultImplementation": "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
@@ -641,6 +653,18 @@
         "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
         "metaVault": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
         "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
+        "metaVaultImplConstructorArgs": {
+          "args": {
+            "keeper": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "vaultsRegistry": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "osTokenConfig": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "osTokenVaultEscrow": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "subVaultsRegistryFactory": "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+            "exitingAssetsClaimDelay": "54000"
+          }
+        },
+        "metaVaultImplementation": "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
@@ -2530,8 +2554,7 @@
         "admin": { "severity": "HIGH" },
         "validatorsManager": { "severity": "HIGH" },
         "feePercent": {
-          "severity": "HIGH",
-          "description": "Share of rewards minted to the fee recipient, in basis points."
+          "description": "Share of rewards minted to the fee recipient, in basis points, fixed at creation."
         },
         "feeRecipient": {
           "description": "Receiver of the vault's fee shares."
@@ -5026,7 +5049,7 @@
   },
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
-    "gnosisSafeModules/RealityModule": "0xfbe5f8dc1826b76134f40330ec119844ecd8fb23aabfff64cbac3790e1f5110f",
+    "gnosisSafeModules/RealityModule": "0x6bbcd3e712c75c35c02dfdd703d6201ded47748f91adb3a3647b437821b3fba7",
     "stakewise/CuratorsRegistry": "0xae6d6fc19a90f5baead836f2abfa36a3beade79a8bbe6f5ed3620902f8e9beac",
     "stakewise/DepositDataRegistry": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "stakewise/EthFoxVault": "0x08ee00793a7b9dc5e0e029b0c6f590e93c3ff4b532c2afdb3164af5e913b5142",
@@ -5047,12 +5070,12 @@
     "stakewise/PriceFeed": "0xd2fc722cf8dc5fdb0cbe20902745c9c449c61558d7365e401884b07d77f233a3",
     "stakewise/RealityETH": "0xc594a3277c6f6b9af46428430fa4a17a882b9258aefddcc89d7d46e5f47d8ae1",
     "stakewise/SharedMevEscrow": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "stakewise/SubVaultsRegistry": "0x7372a670e57dfd2dc2c393add619bec989299d6b164a701b367d31ed79b86a44",
+    "stakewise/SubVaultsRegistry": "0xc786173ed4664d9105a18e3534b47b4fbec054cc6c7a018467f134cf6f1f223f",
     "stakewise/VaultFactory": "0xb57253ef298ddd93d314ff0fd82613b2e012f4bf9e00501a63d73cae35416264",
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0xe58dd21ae5e6c50fe61d1685e419c015f29d3a801d208e0dda31b5ec096f5a88",
+  "permissionsConfigHash": "0x8d18fd9364261b12c241ff62417e6993dc4a2b24a59a6c079f4dd61083d9752f",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -5151,7 +5174,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the validators manager, fee recipient and whitelister, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -5183,13 +5206,13 @@
         {
           "permission": "interact",
           "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
           "permission": "interact",
           "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5219,7 +5242,7 @@
         {
           "permission": "interact",
           "from": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
-          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5231,7 +5254,7 @@
         {
           "permission": "interact",
           "from": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
-          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5285,7 +5308,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "choose which staking keys the vault's ETH funds, subject to oracle approval, and exit or consolidate the vault's stakes.",
+          "description": "choose which staking keys the vault's ETH funds, subject to oracle approval.",
           "role": ".validatorsManager"
         }
       ]
@@ -5355,7 +5378,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the validators manager, fee recipient and whitelister, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -5407,7 +5430,7 @@
         {
           "permission": "interact",
           "from": "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5434,7 +5457,7 @@
         {
           "permission": "interact",
           "from": "eth:0x4AafdB911085dd7703e57951279744DD713f744d",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5451,7 +5474,7 @@
         {
           "permission": "interact",
           "from": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5468,7 +5491,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the validators manager, fee recipient and whitelister, with no delay.",
           "role": ".admin"
         },
         {
@@ -5517,7 +5540,7 @@
         {
           "permission": "interact",
           "from": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {
@@ -5685,7 +5708,7 @@
         {
           "permission": "interact",
           "from": "eth:0xAC0F906E433d58FA868F936E8A43230473652885",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.",
           "role": ".admin"
         },
         {

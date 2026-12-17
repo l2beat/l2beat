@@ -34,8 +34,18 @@ export const RawPermissionConfiguration = v
     retires: v.boolean().optional(),
   })
   .check(
-    (p) => p.gatedBy === undefined || p.condition !== undefined,
-    'gatedBy requires a condition describing the gate',
+    (p) => p.gatedBy === undefined || p.gatedBy.trim().length > 0,
+    'gatedBy must be a non-empty field name',
+  )
+  .check(
+    (p) => p.gatedBy === undefined || p.type === 'upgrade',
+    'gatedBy is only supported on upgrade permissions',
+  )
+  .check(
+    (p) =>
+      p.gatedBy === undefined ||
+      (p.condition !== undefined && p.condition.trim().length > 0),
+    'gatedBy requires a non-empty condition describing the gate',
   )
 
 export type ContractPermissionField = v.infer<typeof ContractPermissionField>

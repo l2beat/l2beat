@@ -119,7 +119,26 @@ const daoModules = discovery.getContractValue<string[]>(
   'StakeWise DAO Multisig',
   'GnosisSafe_modules',
 )
-if (daoSigners.length > 0 || daoModules.length !== 1) {
+const daoSafeAddress = discovery
+  .getContract('StakeWise DAO Multisig')
+  .address.toLowerCase()
+const realityModuleAddress = discovery
+  .getContract('StakeWise DAO RealityModule')
+  .address.toLowerCase()
+const realityModuleTarget = value(
+  'StakeWise DAO RealityModule',
+  'ZodiacModule_target',
+).toLowerCase()
+const realityModuleGuard = ChainSpecificAddress(
+  value('StakeWise DAO RealityModule', 'ZodiacModule_guard'),
+)
+if (
+  daoSigners.length > 0 ||
+  daoModules.length !== 1 ||
+  daoModules[0]?.toLowerCase() !== realityModuleAddress ||
+  realityModuleTarget !== daoSafeAddress ||
+  realityModuleGuard !== ChainSpecificAddress.ZERO('ethereum')
+) {
   throw new Error(
     'stakewise: the DAO no longer acts only through Reality.eth, update the text',
   )

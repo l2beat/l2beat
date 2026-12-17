@@ -1066,6 +1066,10 @@ describe(deriveContractAuthority.name, () => {
         type: 'Contract',
         address: GATE_MODULE,
         proxyType: 'gnosis safe zodiac module',
+        values: {
+          ZodiacModule_guard: ZERO.toString(),
+          ZodiacModule_target: GATE_SAFE.toString(),
+        },
         directlyReceivedPermissions: [
           { permission: 'act', from: GATE_SAFE, role: '.GnosisSafe_modules' },
         ],
@@ -1100,6 +1104,39 @@ describe(deriveContractAuthority.name, () => {
     ])
     expect(
       deriveContractAuthority(activeEntries, nonLiveGateCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    // Fails closed if Zodiac module has a non-zero guard or targets a different Safe.
+    const guardedModuleEntries: EntryParameters[] = activeEntries.map((e) =>
+      e.address === GATE_MODULE
+        ? {
+            ...e,
+            values: {
+              ...e.values,
+              ZodiacModule_guard: EOA2.toString(),
+            },
+          }
+        : e,
+    )
+    expect(
+      deriveContractAuthority(guardedModuleEntries, gatedCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    const mismatchedTargetEntries: EntryParameters[] = activeEntries.map((e) =>
+      e.address === GATE_MODULE
+        ? {
+            ...e,
+            values: {
+              ...e.values,
+              ZodiacModule_target: SAFE.toString(),
+            },
+          }
+        : e,
+    )
+    expect(
+      deriveContractAuthority(mismatchedTargetEntries, gatedCfg)[TARGET]
         ?.generalUpgrade,
     ).toEqual({ status: 'unverified' })
 

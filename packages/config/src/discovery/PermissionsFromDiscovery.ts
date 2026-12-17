@@ -241,37 +241,70 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
       contract.address,
     )
 
-    const upgradersWithDelay: Record<
+    const groupedByActor = new Map<
       string,
-      { delay: number; unreachable: boolean }
-    > = Object.fromEntries(
-      issuedPermissions
-        ?.filter((p) => p.permission === 'upgrade')
-        .map((p) => {
-          const actor = this.projectDiscovery.getName(p.to)
-          const delay =
-            (p.delay ?? 0) + sum(p.via?.map((v) => v.delay ?? 0) ?? [])
-          return [
-            actor,
-            {
-              delay,
-              unreachable: !this.projectDiscovery.isReachable(p.to),
-            },
-          ]
-        }) ?? [],
-    )
+      {
+        delay: number
+        unreachable: boolean
+        hasUnconditional: boolean
+        conditions: Set<string>
+      }
+    >()
 
-    return Object.entries(upgradersWithDelay).map(([actor, value]) => ({
-      name: actor,
-      delay: value.delay === 0 ? 'no' : formatSeconds(value.delay),
-      ...(value.unreachable ? { unreachable: true } : {}),
-    }))
+    for (const p of issuedPermissions) {
+      if (p.permission !== 'upgrade') continue
+      const actor = this.projectDiscovery.getName(p.to)
+      const delay = totalPermissionDelay(p)
+      const unreachable = !this.projectDiscovery.isReachable(p.to)
+      const pathConditions = [
+        ...(p.via ?? []).map((v) => v.condition),
+        p.condition,
+      ]
+        .filter((c): c is string => c !== undefined && c !== '')
+        .map((c) => formatPermissionCondition(c))
+      const pathCondition =
+        pathConditions.length > 0 ? pathConditions.join(' and ') : undefined
+
+      const existing = groupedByActor.get(actor)
+      if (existing === undefined) {
+        groupedByActor.set(actor, {
+          delay,
+          unreachable,
+          hasUnconditional: pathCondition === undefined,
+          conditions: new Set(pathCondition ? [pathCondition] : []),
+        })
+      } else {
+        existing.delay = Math.min(existing.delay, delay)
+        existing.unreachable = existing.unreachable && unreachable
+        if (pathCondition === undefined) {
+          existing.hasUnconditional = true
+        } else {
+          existing.conditions.add(pathCondition)
+        }
+      }
+    }
+
+    return Array.from(groupedByActor.entries()).map(([actor, value]) => {
+      const condition =
+        !value.hasUnconditional && value.conditions.size > 0
+          ? Array.from(value.conditions).sort().join(' or ')
+          : undefined
+      return {
+        name: actor,
+        delay: value.delay === 0 ? 'no' : formatSeconds(value.delay),
+        ...(condition !== undefined ? { condition } : {}),
+        ...(value.unreachable ? { unreachable: true } : {}),
+      }
+    })
   }
 
   formatMultiplePermissionsVia(permissions: ReceivedPermission[]) {
     const sumTotalDelays = sum(permissions.map((p) => totalPermissionDelay(p)))
     const sumAllVias = sum(permissions.map((p) => p.via?.length ?? 0))
-    if (sumTotalDelays === 0 && sumAllVias === 0) {
+    const hasConditions = permissions.some(
+      (p) => p.condition !== undefined && p.condition !== '',
+    )
+    if (sumTotalDelays === 0 && sumAllVias === 0 && !hasConditions) {
       return ''
     }
     const result = permissions

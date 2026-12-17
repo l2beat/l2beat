@@ -157,6 +157,12 @@ export class ConstructorArgsHandler implements Handler {
       )
     }
 
+    if (deploymentTx.to !== undefined && deploymentTx.to !== null) {
+      throw new Error(
+        "Can't decode constructor args from factory deployment transaction calldata",
+      )
+    }
+
     const decodedConstructorArguments = decodeConstructorArgs(
       constructorFragment,
       deploymentTx.data,

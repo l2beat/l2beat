@@ -48,6 +48,11 @@ const permissionConditionTemplate: InlineTemplate = {
     'permissionCondition(&permission.to,"&permission.type",&permission.from,&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,"&permission.condition").',
   when: (_c, _cp, p) => p?.condition !== undefined,
 }
+const permissionConditionNilTemplate: InlineTemplate = {
+  content:
+    'permissionCondition(&permission.to,"&permission.type",&permission.from,&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,nil).',
+  when: () => true,
+}
 const permissionGatedByTemplate: InlineTemplate = {
   content:
     'permissionGatedBy(&permission.from,"&permission.type",&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,"&permission.condition",&permission.gate).',
@@ -106,7 +111,7 @@ export function buildPermissionsModel(
     structureEntry,
   )
 
-  for (const permission of issuedPermissions) {
+  const preparedPermissions = issuedPermissions.map((permission) => {
     const valuesWithPermission: Record<string, ContractValue | undefined> = {
       ...contractValues,
       'permission.from': structureEntry.address,
@@ -126,15 +131,80 @@ export function buildPermissionsModel(
       ),
       'permission.role': permission.role ?? '.' + permission.field,
     }
+    const to = String(valuesWithPermission['permission.to']).toLowerCase()
+    const isKnownTarget = addressToNameMap[to] !== undefined
+    const permissionFact = isKnownTarget
+      ? interpolateModelTemplate(
+          permissionTemplate.content,
+          valuesWithPermission,
+          addressToNameMap,
+        )
+      : undefined
+    const conditionKey = [
+      String(valuesWithPermission['permission.from']).toLowerCase(),
+      String(valuesWithPermission['permission.type']),
+      String(valuesWithPermission['permission.delay']),
+      String(valuesWithPermission['permission.description'] ?? ''),
+      String(valuesWithPermission['permission.role'] ?? ''),
+      String(valuesWithPermission['permission.condition'] ?? ''),
+    ].join('|')
+    return {
+      permission,
+      valuesWithPermission,
+      isKnownTarget,
+      permissionFact,
+      conditionKey,
+    }
+  })
 
-    for (const template of [permissionTemplate, permissionConditionTemplate]) {
-      const to = String(valuesWithPermission['permission.to']).toLowerCase()
-      if (addressToNameMap[to] === undefined) {
-        continue
+  // Track 6-tuples (`permission(...)` facts) that have both an unconditional
+  // grant and a conditional grant so neither suppresses the other in Clingo.
+  const hasConditionalForFact = new Set<string>()
+  // Track 7-tuples (including condition) that have an ungated grant so a
+  // colliding gated grant cannot silence an ungated sibling.
+  const hasUngatedForConditionKey = new Set<string>()
+  for (const item of preparedPermissions) {
+    if (
+      item.permissionFact !== undefined &&
+      item.valuesWithPermission['permission.condition'] !== undefined
+    ) {
+      hasConditionalForFact.add(item.permissionFact)
+    }
+    if (item.isKnownTarget && item.permission.gatedBy === undefined) {
+      hasUngatedForConditionKey.add(item.conditionKey)
+    }
+  }
+
+  for (const {
+    permission,
+    valuesWithPermission,
+    isKnownTarget,
+    permissionFact,
+    conditionKey,
+  } of preparedPermissions) {
+    if (isKnownTarget) {
+      for (const template of [
+        permissionTemplate,
+        permissionConditionTemplate,
+      ]) {
+        if (template.when(structureEntry, contractPermission, permission)) {
+          const interpolated = interpolateModelTemplate(
+            template.content,
+            valuesWithPermission,
+            addressToNameMap,
+          )
+          if (!relationsModel.includes(interpolated)) {
+            relationsModel.push(interpolated)
+          }
+        }
       }
-      if (template.when(structureEntry, contractPermission, permission)) {
+      if (
+        valuesWithPermission['permission.condition'] === undefined &&
+        permissionFact !== undefined &&
+        hasConditionalForFact.has(permissionFact)
+      ) {
         const interpolated = interpolateModelTemplate(
-          template.content,
+          permissionConditionNilTemplate.content,
           valuesWithPermission,
           addressToNameMap,
         )
@@ -144,20 +214,28 @@ export function buildPermissionsModel(
       }
     }
 
-    if (permission.gatedBy !== undefined) {
-      for (const gateAddr of toAddressArray(
+    if (
+      permission.gatedBy !== undefined &&
+      !hasUngatedForConditionKey.has(conditionKey)
+    ) {
+      const gateAddrs = toAddressArray(
         structureEntry.values?.[permission.gatedBy],
-      )) {
-        if (addressToNameMap[gateAddr.toLowerCase()] === undefined) {
-          continue
-        }
-        const interpolated = interpolateModelTemplate(
-          permissionGatedByTemplate.content,
-          { ...valuesWithPermission, 'permission.gate': gateAddr },
-          addressToNameMap,
+      )
+      if (
+        gateAddrs.length > 0 &&
+        gateAddrs.every(
+          (gateAddr) => addressToNameMap[gateAddr.toLowerCase()] !== undefined,
         )
-        if (!relationsModel.includes(interpolated)) {
-          relationsModel.push(interpolated)
+      ) {
+        for (const gateAddr of gateAddrs) {
+          const interpolated = interpolateModelTemplate(
+            permissionGatedByTemplate.content,
+            { ...valuesWithPermission, 'permission.gate': gateAddr },
+            addressToNameMap,
+          )
+          if (!relationsModel.includes(interpolated)) {
+            relationsModel.push(interpolated)
+          }
         }
       }
     }
@@ -196,10 +274,15 @@ export function getPermissionsDefinedOnFields(
   })
   const adminPermissions = getPermissionsForAdmins(structureEntry)
   adminPermissions.forEach((ap) => {
-    // add admin permission only if there's no existing upgrade permission for that address
+    // add admin permission only if there's no existing unconditional upgrade permission for that address
     if (
-      issuedPermissions.find((p) => p.type === 'upgrade' && p.to === ap.to) ===
-      undefined
+      issuedPermissions.find(
+        (p) =>
+          p.type === 'upgrade' &&
+          p.to === ap.to &&
+          p.condition === undefined &&
+          p.gatedBy === undefined,
+      ) === undefined
     ) {
       issuedPermissions.push(ap)
     }

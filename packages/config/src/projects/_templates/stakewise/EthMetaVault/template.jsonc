@@ -63,7 +63,7 @@
         },
         {
           "type": "interact",
-          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay."
+          "description": "set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay."
         }
       ]
     },

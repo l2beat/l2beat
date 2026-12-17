@@ -16,6 +16,8 @@
   ],
   "dependencies": {
     "implConstructorArgs": false,
+    "metaVaultImplementation": false,
+    "metaVaultImplConstructorArgs": false,
     "vaultsRegistryOwner": false
   },
   "fields": {
@@ -31,10 +33,27 @@
       "copy": "implConstructorArgs",
       "edit": ["get", "keeper"]
     },
+    "metaVaultImplementation": {
+      "handler": {
+        "type": "call",
+        "address": "{{ metaVault }}",
+        "method": "function implementation() view returns (address)",
+        "args": [],
+        "ignoreRelative": true
+      }
+    },
+    "metaVaultImplConstructorArgs": {
+      "handler": {
+        "type": "constructorArgs",
+        "nameArgs": true,
+        "address": "{{ metaVaultImplementation }}",
+        "ignoreRelative": true
+      }
+    },
     "vaultsRegistryOwner": {
       "handler": {
         "type": "call",
-        "address": "{{ implConstructorArgs.vaultsRegistry }}",
+        "address": "{{ metaVaultImplConstructorArgs.args.vaultsRegistry }}",
         "method": "function owner() view returns (address)",
         "args": []
       }

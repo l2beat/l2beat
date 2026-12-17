@@ -1,15 +1,15 @@
-Generated with discovered.json: 0xd257f81dd47fc3c1a4e8c093675ffdb79b48609d
+Generated with discovered.json: 0x86eeb14765d6da3d03a09a2690dbcd9325843a41
 
-# Diff at Thu, 17 Dec 2026 10:02:52 GMT:
+# Diff at Thu, 17 Dec 2026 11:04:49 GMT:
 
-- id: f6a7a795
+- id: e62c8a4a
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289629
 - current timestamp: 1797289629
 
 ## Description
 
-Model two-party gated vault upgrades (admin gated by VaultsRegistry owner), expose implementation `_keeper` immutables on vaults and SubVaultsRegistry, and mark RealityModule independent.
+Model two-party gated upgrades on StakeWise vaults and SubVaultsRegistry proxies via each vault's VaultsRegistry owner, deriving SubVaultsRegistry's gate from its parent MetaVault. Split EthPrivVaultV3 from V5 vaults with accurate admin, validatorsManager, and fixed feePercent metadata, clarify the 0% to 1% initial fee increase exception on V5 vaults, and scope StakeWise DAO RealityModule's canActIndependently override to the StakeWise deployment.
 
 ## Config/verification related changes
 
@@ -28,6 +28,10 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
 +++ severity: HIGH
       values.metaVaultAdmin:
 +        "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
+      values.metaVaultImplConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.metaVaultImplementation:
++        "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
       values.vaultsRegistryOwner:
 +        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
       fieldMeta.metaVaultAdmin:
@@ -50,7 +54,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     +++ description: None
       receivedPermissions.0.description:
 -        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
-+        "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
       receivedPermissions.2:
 +        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry","via":[{"address":"eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"}]}
     }
@@ -60,9 +64,9 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     contract Safe (eth:0x25854e2a49A6CDAeC7f0505b4179834509038549) [GnosisSafe] {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.1:
-+        {"permission":"interact","from":"eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:
@@ -88,7 +92,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
       receivedPermissions.0:
 +        {"permission":"interact","from":"eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7","description":"add and eject sub-vaults and appoint the sub-vaults curator.","role":".metaVaultAdmin"}
       receivedPermissions.1:
-+        {"permission":"interact","from":"eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3","description":"set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3","description":"set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.role:
 -        ".admin"
 +        ".metaVaultAdmin"
@@ -100,7 +104,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
 +        "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4"
       receivedPermissions.1.description:
 -        "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay."
-+        "set the fee recipient, and raise the fee by at most a fifth every three days, with no delay."
++        "set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay."
       receivedPermissions.5:
 +        {"permission":"upgrade","from":"eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7","description":"upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved in VaultsRegistry.","role":".metaVaultAdmin","condition":"only when upgrading the meta vault to a next-version implementation approved in VaultsRegistry"}
       receivedPermissions.6:
@@ -123,6 +127,10 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
 +++ severity: HIGH
       values.metaVaultAdmin:
 +        "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
+      values.metaVaultImplConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.metaVaultImplementation:
++        "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
       values.vaultsRegistryOwner:
 +        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
       fieldMeta.metaVaultAdmin:
@@ -137,6 +145,15 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
 +        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
       values.vaultsRegistryOwner:
 +        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    EOA (eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57) {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "choose which staking keys the vault's ETH funds, subject to oracle approval, and exit or consolidate the vault's stakes."
++        "choose which staking keys the vault's ETH funds, subject to oracle approval."
     }
 ```
 
@@ -181,7 +198,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     +++ description: None
       receivedPermissions.0.description:
 -        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
-+        "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
       receivedPermissions.2:
 +        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry","via":[{"address":"eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"}]}
     }
@@ -203,7 +220,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     contract Safe (eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2) [GnosisSafe] {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:
@@ -219,7 +236,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     contract Safe (eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89) [GnosisSafe] {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0x4AafdB911085dd7703e57951279744DD713f744d","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0x4AafdB911085dd7703e57951279744DD713f744d","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:
@@ -235,7 +252,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     EOA (eth:0x9934cE3D368F320EFdC26c8eCe543B8C7FEF026e) {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:
@@ -252,7 +269,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     +++ description: None
       directlyReceivedPermissions.0.description:
 -        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
-+        "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
       directlyReceivedPermissions.2:
 +        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry"}
     }
@@ -262,7 +279,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     EOA (eth:0xA54fBd150518B6131E15B1514466d89d08bdd54c) {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:
@@ -325,6 +342,11 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
 +        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
       values.vaultsRegistryOwner:
 +        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+      fieldMeta.feePercent.severity:
+-        "HIGH"
+      fieldMeta.feePercent.description:
+-        "Share of rewards minted to the fee recipient, in basis points."
++        "Share of rewards minted to the fee recipient, in basis points, fixed at creation."
     }
 ```
 
@@ -344,7 +366,7 @@ discovery. Values are for block 1797289629 (main branch discovery), not current.
     contract Genesis Vault Admin Multisig (eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802) [GnosisSafe] {
     +++ description: None
       receivedPermissions.0:
-+        {"permission":"interact","from":"eth:0xAC0F906E433d58FA868F936E8A43230473652885","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.","role":".admin"}
++        {"permission":"interact","from":"eth:0xAC0F906E433d58FA868F936E8A43230473652885","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
       receivedPermissions.0.condition:
 +        "only to a next-version implementation approved in VaultsRegistry"
       receivedPermissions.0.description:

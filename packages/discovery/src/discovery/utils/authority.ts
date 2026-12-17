@@ -24,6 +24,7 @@ interface IndexedReceivedPermission {
 }
 
 const SAFE_PROXY_TYPE = 'gnosis safe'
+const ZODIAC_MODULE_PROXY_TYPE = 'gnosis safe zodiac module'
 
 /**
  * Derives 3-valued executable authority (`active` | `none` | `unverified`)
@@ -97,6 +98,34 @@ export function deriveContractAuthority(
     )
   }
 
+  const isZodiacModuleUnblocked = (entry: EntryParameters): boolean => {
+    if (entry.proxyType !== ZODIAC_MODULE_PROXY_TYPE) return true
+    const rawGuard = entry.values?.['ZodiacModule_guard']
+    if (typeof rawGuard !== 'string') return false
+    try {
+      return isZeroAddress(ChainSpecificAddress(rawGuard))
+    } catch {
+      return false
+    }
+  }
+
+  const zodiacModuleTargets = (
+    moduleEntry: EntryParameters,
+    targetAddress: ChainSpecificAddress,
+  ): boolean => {
+    if (moduleEntry.proxyType !== ZODIAC_MODULE_PROXY_TYPE) return true
+    const rawTarget = moduleEntry.values?.['ZodiacModule_target']
+    if (typeof rawTarget !== 'string') return false
+    try {
+      return (
+        ChainSpecificAddress(rawTarget).toLowerCase() ===
+        targetAddress.toLowerCase()
+      )
+    } catch {
+      return false
+    }
+  }
+
   // Least fixpoint 1: proven-live actors and the final live origins that can
   // reach each contract via unconditional `act` chains.
   const live = new Set<string>()
@@ -126,7 +155,8 @@ export function deriveContractAuthority(
     }
     if (
       permissionsByAddress.get(key)?.canActIndependently === true &&
-      isSafeGuardNonBlocking(entry)
+      isSafeGuardNonBlocking(entry) &&
+      isZodiacModuleUnblocked(entry)
     ) {
       live.add(key)
       addOrigin(key, entry.address)
@@ -164,6 +194,14 @@ export function deriveContractAuthority(
       for (const { receiver, perm } of directByFrom.get(key) ?? []) {
         if (perm.permission !== 'act') continue
         if (perm.condition !== undefined) continue
+        const receiverEntry = byLower.get(receiver.toLowerCase())
+        if (
+          receiverEntry !== undefined &&
+          (!isZodiacModuleUnblocked(receiverEntry) ||
+            !zodiacModuleTargets(receiverEntry, entry.address))
+        ) {
+          continue
+        }
         const origins = liveOrigins.get(receiver.toLowerCase())
         if (!origins) continue
         for (const origin of origins) {
@@ -182,8 +220,23 @@ export function deriveContractAuthority(
     !isBurnAddress(addr)
 
   const hasActiveViaPath = (item: IndexedReceivedPermission): boolean => {
-    if (!live.has(item.receiver.toLowerCase())) return false
-    for (const hop of item.perm.via ?? []) {
+    const receiverKey = item.receiver.toLowerCase()
+    if (!live.has(receiverKey)) return false
+    const via = item.perm.via ?? []
+    const receiverEntry = byLower.get(receiverKey)
+    if (receiverEntry !== undefined) {
+      if (!isZodiacModuleUnblocked(receiverEntry)) return false
+      const lastHop = via[via.length - 1]
+      if (
+        lastHop !== undefined &&
+        !zodiacModuleTargets(receiverEntry, lastHop.address)
+      ) {
+        return false
+      }
+    }
+    for (let i = 0; i < via.length; i++) {
+      const hop = via[i]
+      if (hop === undefined) continue
       if (hop.condition !== undefined) return false
       const hopEntry = byLower.get(hop.address.toLowerCase())
       if (
@@ -191,6 +244,16 @@ export function deriveContractAuthority(
         !isSafeGuardNonBlocking(hopEntry)
       ) {
         return false
+      }
+      if (hopEntry !== undefined) {
+        if (!isZodiacModuleUnblocked(hopEntry)) return false
+        const targetHop = i > 0 ? via[i - 1] : undefined
+        if (
+          targetHop !== undefined &&
+          !zodiacModuleTargets(hopEntry, targetHop.address)
+        ) {
+          return false
+        }
       }
     }
     return true

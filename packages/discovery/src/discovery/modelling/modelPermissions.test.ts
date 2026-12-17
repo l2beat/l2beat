@@ -409,7 +409,9 @@ describe('cluster permission modelling', () => {
         paths,
         { debug: false },
       )
-      expect(model.eoasWithUpgradePermissions).toEqual([vaultAdminEoa])
+      expect(model.eoasWithUpgradePermissions).toEqual([
+        { eoa: vaultAdminEoa, from: vault },
+      ])
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
@@ -481,7 +483,331 @@ describe('cluster permission modelling', () => {
         paths,
         { debug: false },
       )
-      expect(model.eoasWithUpgradePermissions).toEqual([ungatedEoa])
+      expect(model.eoasWithUpgradePermissions).toEqual([
+        { eoa: ungatedEoa, from: vault },
+      ])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('preserves eoaWithUpgradePermissions when the same holder has both unconditional and gated upgrades on the same contract', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-same-holder-'))
+    try {
+      const vault = ChainSpecificAddress.from('eth', '0x111')
+      const adminEoa = ChainSpecificAddress.from('eth', '0x222')
+      const gateContract = ChainSpecificAddress.from('eth', '0x444')
+
+      const discovery = output('same-holder', [
+        {
+          type: 'Contract',
+          address: vault,
+          values: {
+            admin: adminEoa,
+            registryOwner: gateContract,
+          },
+        },
+        { type: 'EOA', address: adminEoa },
+        { type: 'Contract', address: gateContract },
+      ])
+
+      const dir = join(root, 'same-holder')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'same-holder',
+          initialAddresses: [vault],
+          overrides: {
+            [vault]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    { type: 'upgrade', role: 'admin' },
+                    {
+                      type: 'upgrade',
+                      role: 'admin',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('same-holder', reader)
+      const model = await modelPermissions(
+        'same-holder',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual([
+        { eoa: adminEoa, from: vault },
+      ])
+      const upgradePerms = model.permissions.filter(
+        (p) =>
+          p.permission === 'upgrade' &&
+          p.receiver === adminEoa &&
+          p.from === vault,
+      )
+      expect(upgradePerms.some((p) => p.condition === undefined)).toEqual(true)
+      expect(
+        upgradePerms.some(
+          (p) =>
+            p.condition === 'only to implementations whitelisted in registry',
+        ),
+      ).toEqual(true)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('preserves EIP-1967 $admin EOA warning alongside a gated upgrade field for the same address', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-eip1967-admin-'))
+    try {
+      const proxy = ChainSpecificAddress.from('eth', '0x111')
+      const adminEoa = ChainSpecificAddress.from('eth', '0x222')
+      const gateContract = ChainSpecificAddress.from('eth', '0x444')
+
+      const discovery = output('eip1967-admin', [
+        {
+          type: 'Contract',
+          address: proxy,
+          values: {
+            $admin: adminEoa,
+            admin: adminEoa,
+            registryOwner: gateContract,
+          },
+        },
+        { type: 'EOA', address: adminEoa },
+        { type: 'Contract', address: gateContract },
+      ])
+
+      const dir = join(root, 'eip1967-admin')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'eip1967-admin',
+          initialAddresses: [proxy],
+          overrides: {
+            [proxy]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      role: 'admin',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('eip1967-admin', reader)
+      const model = await modelPermissions(
+        'eip1967-admin',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual([
+        { eoa: adminEoa, from: proxy },
+      ])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('does not emit critical EOA warning when EOA upgrades non-critical contract unconditionally and critical contract only via gate', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-mixed-criticality-'))
+    try {
+      const nonCritical = ChainSpecificAddress.from('eth', '0x111')
+      const critical = ChainSpecificAddress.from('eth', '0x222')
+      const eoa = ChainSpecificAddress.from('eth', '0x333')
+      const gateContract = ChainSpecificAddress.from('eth', '0x444')
+
+      const discovery = output('mixed-criticality', [
+        {
+          type: 'Contract',
+          address: nonCritical,
+          category: { name: 'Other', priority: 0 },
+          values: { admin: eoa },
+        },
+        {
+          type: 'Contract',
+          address: critical,
+          category: { name: 'Core', priority: 5 },
+          values: { admin: eoa, registryOwner: gateContract },
+        },
+        { type: 'EOA', address: eoa },
+        { type: 'Contract', address: gateContract },
+      ])
+
+      const dir = join(root, 'mixed-criticality')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'mixed-criticality',
+          initialAddresses: [nonCritical, critical],
+          overrides: {
+            [nonCritical]: {
+              fields: {
+                admin: { permissions: [{ type: 'upgrade' }] },
+              },
+            },
+            [critical]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('mixed-criticality', reader)
+      const model = await modelPermissions(
+        'mixed-criticality',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual([
+        { eoa, from: nonCritical },
+      ])
+
+      combinePermissionsIntoDiscovery(discovery, model, discovery.entries)
+      expect(discovery.permissions?.[eoa]?.eoaWithUpgradePermissions).toEqual(
+        undefined,
+      )
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('ignores conditional act paths on gates and burn-address EOA holders', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-cond-act-burn-'))
+    try {
+      const vault = ChainSpecificAddress.from('eth', '0x111')
+      const adminEoa = ChainSpecificAddress.from('eth', '0x222')
+      const gateContract = ChainSpecificAddress.from('eth', '0x333')
+      const conditionalGateEoa = ChainSpecificAddress.from('eth', '0x444')
+      const dead = ChainSpecificAddress.from(
+        'eth',
+        '0x000000000000000000000000000000000000dEaD',
+      )
+
+      const discovery = output('cond-act-burn', [
+        {
+          type: 'Contract',
+          address: vault,
+          values: {
+            admin: adminEoa,
+            burnAdmin: dead,
+            registryOwner: gateContract,
+          },
+        },
+        { type: 'EOA', address: adminEoa },
+        {
+          type: 'Contract',
+          address: gateContract,
+          values: { emergencyOperator: conditionalGateEoa },
+        },
+        { type: 'EOA', address: conditionalGateEoa },
+        { type: 'EOA', address: dead },
+      ])
+
+      const dir = join(root, 'cond-act-burn')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'cond-act-burn',
+          initialAddresses: [vault],
+          overrides: {
+            [vault]: {
+              fields: {
+                admin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+                burnAdmin: {
+                  permissions: [{ type: 'upgrade' }],
+                },
+              },
+            },
+            [gateContract]: {
+              fields: {
+                emergencyOperator: {
+                  permissions: [
+                    { type: 'act', condition: 'only during emergency' },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('cond-act-burn', reader)
+      const model = await modelPermissions(
+        'cond-act-burn',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual(undefined)
     } finally {
       rmSync(root, { recursive: true, force: true })
     }
