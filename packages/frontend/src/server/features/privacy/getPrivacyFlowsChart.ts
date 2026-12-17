@@ -97,7 +97,9 @@ export async function getPrivacyFlowsChart(
 
   if (rows.length === 0) {
     const emptyFrom = getEmptyChartFrom(from, bucketsSince, resolution)
-    if (emptyFrom === null || to - step < emptyFrom) {
+    // Without sync metadata nothing is known to be indexed, so no flows is
+    // no data, not a quiet pool.
+    if (sync === undefined || emptyFrom === null || to - step < emptyFrom) {
       return { chart: [], syncedUntil }
     }
     return {
