@@ -5,8 +5,10 @@ import type {
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
-import { getPartyRosetteValues } from '~/components/parties/partyDetails'
-import type { RosetteValue } from '~/components/rosette/types'
+import {
+  getPartyRosetteValues,
+  type PartyRosetteValue,
+} from '~/components/parties/partyDetails'
 import {
   getRowBackgroundColor,
   type RowBackgroundColor,
@@ -42,8 +44,7 @@ export interface PrivacySummaryEntry {
   backgroundColor: RowBackgroundColor
   category: PrivacyCategory
   promise: PrivacyPromise
-  parties: RosetteValue[]
-  hasUnreviewedPower: boolean
+  parties: PartyRosetteValue[]
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
   verifiedBuild: boolean
@@ -173,10 +174,6 @@ function getPrivacySummaryBaseEntry(
     category: project.privacyInfo.category,
     promise: project.privacyInfo.promise,
     parties: getPartyRosetteValues(project.parties),
-    // A known red or yellow power can mask an unreviewed cell in the slice.
-    hasUnreviewedPower: project.parties.slices.some((slice) =>
-      slice.cells.some((cell) => cell.sentiment === 'UnderReview'),
-    ),
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
       !!project.privacyInfo.referenceApp &&

@@ -1,9 +1,10 @@
-import type { PartySentiment, PartySlice, ProjectParties } from '@l2beat/config'
+import type { PartySlice, ProjectParties } from '@l2beat/config'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
   PARTY_INTRO,
+  PARTY_RISK,
   PARTY_VERBS,
 } from '~/components/parties/partyDetails'
 import { GrissiniStick } from '~/components/rosette/grissini/GrissiniStick'
@@ -117,14 +118,6 @@ function Party({ slice }: { slice: PartySlice }) {
   )
 }
 
-const RISK = {
-  good: 'Low risk',
-  warning: 'Limited protection',
-  bad: 'High risk',
-  neutral: 'Not applicable',
-  UnderReview: 'Not reviewed',
-} satisfies Record<PartySentiment, string>
-
 function Power({ cell }: { cell: PartySlice['cells'][number] }) {
   const sources = cell.sources?.filter((source) => 'url' in source)
   const sourceCount =
@@ -133,16 +126,20 @@ function Power({ cell }: { cell: PartySlice['cells'][number] }) {
     <li className="flex items-start gap-2 py-3 md:gap-4">
       <span
         className="flex h-5.5 w-12 shrink-0 items-center gap-1.5 font-semibold text-label-value-12 uppercase tracking-wide md:h-6 md:w-14 md:gap-2"
-        title={RISK[cell.sentiment]}
+        title={PARTY_RISK[cell.sentiment]}
       >
-        <span
-          className={cn(
-            'h-4 w-1 rounded-full',
-            sentimentToOpaqueBgColor(cell.sentiment),
-          )}
-        />
+        {cell.sentiment === 'UnderReview' ? (
+          <span aria-hidden="true">?</span>
+        ) : (
+          <span
+            className={cn(
+              'h-4 w-1 rounded-full',
+              sentimentToOpaqueBgColor(cell.sentiment),
+            )}
+          />
+        )}
         {PARTY_VERBS[cell.verb]}
-        <span className="sr-only"> {RISK[cell.sentiment]}</span>
+        <span className="sr-only"> {PARTY_RISK[cell.sentiment]}</span>
       </span>
       <div className="min-w-0 grow text-paragraph-15 md:text-paragraph-16">
         {sources?.length ? (

@@ -16,7 +16,7 @@ export type PrivacySummaryOptionalColumn =
   (typeof PRIVACY_SUMMARY_OPTIONAL_COLUMNS)[keyof typeof PRIVACY_SUMMARY_OPTIONAL_COLUMNS]
 
 interface PrivacySummaryGroupConfig {
-  field: PrivacyField
+  field: PrivacyField | 'anonymousAccess' | 'secretBallot'
   label: string
   description: string
   hiddenColumns: PrivacySummaryOptionalColumn[]
@@ -31,12 +31,7 @@ export interface PrivacySummaryGroup extends PrivacySummaryGroupConfig {
 
 const COLUMNS = PRIVACY_SUMMARY_OPTIONAL_COLUMNS
 
-/**
- * Hiding the link, the recipient or the amount are different promises, so
- * protocols are only ranked against those making the same one. Each table
- * shows one headline number: TVL where funds stay in the protocol, the 30-day
- * volume where they only pass through.
- */
+// A ballot and an API request also hide links, but neither is a payment.
 const GROUPS: PrivacySummaryGroupConfig[] = [
   {
     field: 'linkage',
@@ -64,13 +59,30 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
     // A depositor count does not measure how well an amount is hidden.
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet],
   },
+  {
+    field: 'anonymousAccess',
+    label: 'Anonymous access',
+    description: 'Hides which payment funded a request.',
+    hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
+  },
+  {
+    field: 'secretBallot',
+    label: 'Secret ballots',
+    description: 'Hides how each voter voted.',
+    hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
+  },
 ]
 
 /** Keeps the entries' order, so each group stays ranked by Sovereignty. */
 export function getPrivacySummaryGroups(
   entries: PrivacySummaryEntry[],
 ): PrivacySummaryGroup[] {
-  const byField = groupBy(entries, (entry) => entry.promise.protects)
+  const byField = groupBy(entries, (entry) => {
+    const { id } = entry.category
+    return id === 'anonymousAccess' || id === 'secretBallot'
+      ? id
+      : entry.promise.protects
+  })
   const unsupported = Object.keys(byField).filter(
     (field) => !GROUPS.some((group) => group.field === field),
   )
