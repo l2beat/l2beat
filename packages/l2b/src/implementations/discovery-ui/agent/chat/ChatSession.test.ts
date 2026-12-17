@@ -283,7 +283,7 @@ describe(ChatSession.name, () => {
   it('passes DiscoUI instructions via _meta.antigravity.systemPrompt.append', async () => {
     const captureMeta = FAKE_AGENT.replace(
       "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
-      "if (message.method === 'session/new') { const append = message.params._meta?.antigravity?.systemPrompt?.append ?? ''; send({ id: message.id, result: { sessionId: append.includes('DiscoUI') ? 's1' : '' } }) }",
+      "if (message.method === 'session/new') { const append = message.params._meta?.antigravity?.systemPrompt?.append ?? ''; if (append.includes('DiscoUI')) send({ id: message.id, result: { sessionId: 's1' } }); else send({ id: message.id, error: { code: -32602, message: 'missing instructions' } }) }",
     )
     const { chat, owner } = setup(captureMeta)
     chat.start('owner', 'antigravity')

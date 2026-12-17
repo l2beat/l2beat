@@ -47,6 +47,15 @@ describe('chat providers', () => {
 
     expect(
       adapterCommand('antigravity', {
+        L2B_ANTIGRAVITY_ACP: '"C:\\Program Files\\Antigravity\\agy.cmd"',
+      }),
+    ).toEqual({
+      command: '"C:\\Program Files\\Antigravity\\agy.cmd"',
+      args: ['acp'],
+    })
+
+    expect(
+      adapterCommand('antigravity', {
         L2B_ANTIGRAVITY_ACP: '/opt/antigravity/antigravity-acp',
       }),
     ).toEqual({

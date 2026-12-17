@@ -37,7 +37,7 @@ const PROVIDERS: Record<ApiChatProvider, Provider> = {
     signIn:
       'Run `agy` (or `agy acp --login`) in a terminal and sign in, then start a new chat.',
     missing:
-      'Install Antigravity CLI (`agy`) or set `L2B_ANTIGRAVITY_ACP` to your ACP binary.',
+      'Install Antigravity CLI (`agy`) or set `L2B_ANTIGRAVITY_ACP` to your `agy` binary (`agy`/`agy.exe`/`agy.cmd`, launched with `acp`) or a standalone ACP binary (launched with no extra args).',
   },
 }
 
@@ -51,7 +51,8 @@ export function adapterCommand(
   const entry = PROVIDERS[provider]
   const installed = env[entry.adapterEnv]
   if (installed !== undefined && installed.length > 0) {
-    const base = path.basename(installed).toLowerCase()
+    const unquoted = installed.trim().replace(/^"(.*)"$/, '$1')
+    const base = path.basename(unquoted.replace(/\\/g, '/')).toLowerCase()
     const args =
       entry.cliArgs !== undefined && entry.cliArgs.binaryNames.includes(base)
         ? [...entry.cliArgs.args]
