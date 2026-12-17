@@ -197,7 +197,9 @@ export function LiquidStakingTvlRail({
           >
             {protocolLayers.map(renderRow)}
             {companies.length > 0 && (
-              <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
+              // In the two-column grid the companies start a row of their
+              // own, so one tall cell doesn't stretch a protocol's row.
+              <div className="md:max-lg:col-start-1 lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
                 {otherLayers.map(renderRow)}
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
