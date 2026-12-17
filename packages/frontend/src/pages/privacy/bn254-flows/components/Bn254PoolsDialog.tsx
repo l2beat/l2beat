@@ -1,7 +1,13 @@
 import { useContext, useState } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from '~/components/core/Dialog'
+import { Drawer, DrawerContent, DrawerTitle } from '~/components/core/Drawer'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
@@ -12,6 +18,7 @@ import {
   TableHeaderRow,
   TableRow,
 } from '~/components/table/Table'
+import { useBreakpoint } from '~/hooks/useBreakpoint'
 import type {
   Bn254Pool,
   Bn254Protocol,
@@ -52,17 +59,54 @@ const COLUMNS: {
 ]
 
 /**
- * A protocol's pools, one token at a time, so the protocols table above
- * stays one row per protocol.
+ * A protocol's pools, one token at a time, opened from its row so the
+ * protocols table stays one row per protocol.
  */
-export function Bn254PoolsCard({
+export function Bn254PoolsDialog({
   protocol,
   pools,
-  headingClassName,
+  isOpen,
+  setIsOpen,
 }: {
   protocol: Bn254Protocol
   pools: Bn254Pool[]
-  headingClassName: string
+  isOpen: boolean
+  setIsOpen: (isOpen: boolean) => void
+}) {
+  const breakpoint = useBreakpoint()
+  const title = `${protocol.name} pools`
+  const body = <PoolsBody protocol={protocol} pools={pools} />
+
+  if (breakpoint === 'xs' || breakpoint === 'sm') {
+    return (
+      <Drawer open={isOpen} onOpenChange={setIsOpen}>
+        <DrawerContent>
+          <DrawerTitle className="mb-1 text-xl">{title}</DrawerTitle>
+          <div className="max-h-[70dvh] overflow-y-auto">{body}</div>
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[90dvh] max-w-[min(960px,calc(100vw-2rem))] overflow-y-auto bg-surface-primary"
+      >
+        <DialogClose className="top-8 right-6" />
+        <DialogTitle>{title}</DialogTitle>
+        {body}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function PoolsBody({
+  protocol,
+  pools,
+}: {
+  protocol: Bn254Protocol
+  pools: Bn254Pool[]
 }) {
   const tokens = getTokens(pools)
   const [picked, setPicked] = useState(tokens[0]?.symbol)
@@ -71,9 +115,8 @@ export function Bn254PoolsCard({
   const shown = pools.filter((pool) => pool.token === picked)
 
   return (
-    <PrimaryCard>
-      <h2 className={headingClassName}>{protocol.name} pools</h2>
-      <p className="mt-1 text-paragraph-14 text-secondary">
+    <div>
+      <p className="text-paragraph-14 text-secondary">
         Each pool takes deposits of one token and amount.
         {isLive && ' Hourly data.'}
       </p>
@@ -129,7 +172,7 @@ export function Bn254PoolsCard({
           ))}
         </TableBody>
       </Table>
-    </PrimaryCard>
+    </div>
   )
 }
 

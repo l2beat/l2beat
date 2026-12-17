@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
   Tooltip,
@@ -35,6 +35,7 @@ import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
 import { Bn254Number } from './Bn254Number'
+import { Bn254PoolsDialog } from './Bn254PoolsDialog'
 
 /**
  * The names stay put while a phone scrolls the figures sideways, so every
@@ -141,26 +142,47 @@ function ProtocolRow({
   /** Still on hourly figures while the others are live. */
   isHourly: boolean
 }) {
+  const [isPoolsOpen, setIsPoolsOpen] = useState(false)
+  const { pools } = protocol
   return (
     <TableRow highlightId={undefined}>
       <TableCell {...PINNED_COLUMN_PROPS}>
-        <TableLink href={protocol.href}>
-          <span className="flex items-center gap-2">
-            <img
-              src={protocol.icon}
-              alt=""
-              width={20}
-              height={20}
-              className="size-5 rounded-full"
-            />
-            <span className="flex flex-col">
-              <span className="font-bold">{protocol.name}</span>
-              {isHourly && (
-                <span className="text-secondary text-xs">Hourly data</span>
-              )}
+        <span className="flex items-center gap-3">
+          <TableLink href={protocol.href}>
+            <span className="flex items-center gap-2">
+              <img
+                src={protocol.icon}
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 rounded-full"
+              />
+              <span className="flex flex-col">
+                <span className="font-bold">{protocol.name}</span>
+                {isHourly && (
+                  <span className="text-secondary text-xs">Hourly data</span>
+                )}
+              </span>
             </span>
-          </span>
-        </TableLink>
+          </TableLink>
+          {pools && (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsPoolsOpen(true)}
+                className="h-7 shrink-0 rounded-md bg-surface-secondary px-2.5 font-medium text-label-value-13 text-primary transition-colors hover:bg-surface-tertiary"
+              >
+                {pools.length} pools
+              </button>
+              <Bn254PoolsDialog
+                protocol={protocol}
+                pools={pools}
+                isOpen={isPoolsOpen}
+                setIsOpen={setIsPoolsOpen}
+              />
+            </>
+          )}
+        </span>
       </TableCell>
       <TableCell align="right" className="font-bold tabular-nums">
         {protocol.valueSecured !== undefined ? (
