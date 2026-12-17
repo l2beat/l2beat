@@ -310,7 +310,9 @@ export function deriveContractAuthority(
     )
 
     let generalUpgrade: AuthoritySummary = baseUpgrade
-    if (baseUpgrade.status !== 'active') {
+    if (
+      explicitGeneralUpgradeFields.some((f) => f.perm.gatedBy !== undefined)
+    ) {
       const upgradeRoleFields = new Map<string, Set<string>>()
       for (const { field, perm } of explicitGeneralUpgradeFields) {
         const expectedRole = perm.role ?? '.' + field
@@ -377,7 +379,12 @@ export function deriveContractAuthority(
       if (gatedActiveActors.length > 0) {
         generalUpgrade = {
           status: 'active',
-          actors: unique(gatedActiveActors).sort(),
+          actors: unique([
+            ...(baseUpgrade.status === 'active'
+              ? (baseUpgrade.actors ?? [])
+              : []),
+            ...gatedActiveActors,
+          ]).sort(),
         }
       }
     }

@@ -1120,5 +1120,53 @@ describe(deriveContractAuthority.name, () => {
       deriveContractAuthority(conditionedHopEntries, gatedCfg)[TARGET]
         ?.generalUpgrade,
     ).toEqual({ status: 'unverified' })
+
+    // Merges gated actors with unconditional upgrade actors when both paths exist.
+    const bothPathsCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            admin: {
+              permissions: [
+                {
+                  type: 'upgrade',
+                  condition: CONDITION,
+                  gatedBy: 'registryOwner',
+                },
+              ],
+            },
+            emergencyAdmin: {
+              permissions: [{ type: 'upgrade' }],
+            },
+          },
+        },
+      ],
+      [GATE_MODULE, { canActIndependently: true }],
+    ])
+    const bothPathsEntries: EntryParameters[] = [
+      {
+        ...activeEntries[0]!,
+        values: {
+          ...activeEntries[0]!.values,
+          emergencyAdmin: EOA2.toString(),
+        },
+      },
+      ...activeEntries.slice(1),
+      eoa(EOA2, [
+        {
+          permission: 'upgrade',
+          from: TARGET,
+          role: '.emergencyAdmin',
+        },
+      ]),
+    ]
+    expect(
+      deriveContractAuthority(bothPathsEntries, bothPathsCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({
+      status: 'active',
+      actors: [EOA1, EOA2, GATE_MODULE].sort(),
+    })
   })
 })
