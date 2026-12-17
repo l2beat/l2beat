@@ -21,7 +21,7 @@ export const LEVEL_3: Level = {
     { kind: 'heading', text: 'Three layers and pruning' },
     {
       kind: 'prose',
-      text: 'leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: hours on a single laptop core, and months on a hardware wallet.',
+      text: 'leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: about a day on one laptop core, at the 8 million permutations a second we measured on an Apple M4 Pro, and over a year on a hardware wallet.',
     },
     {
       kind: 'prose',
@@ -37,7 +37,7 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That finishes in several seconds on a server or laptop, but takes hours on a hardware wallet. That leaves one question: how does a normal user generate a key without paying that cost?',
+      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That finishes in about 80 seconds on the same laptop core, but takes hours on a hardware wallet. That leaves one question: how does a normal user generate a key without paying that cost?',
     },
     {
       kind: 'prose',

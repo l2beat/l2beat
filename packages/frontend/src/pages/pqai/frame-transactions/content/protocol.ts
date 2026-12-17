@@ -129,6 +129,7 @@ export const GAS_SOURCES = [
   eip8141('gas accounting', 'gas-accounting'),
   eip8141('fee budget', 'fee-budget'),
   eip8141('two-dimensional gas budgets', 'two-dimensional-gas-budgets'),
+  pr(12932),
   { label: 'Our cost breakdown', href: '/pqai#new-stack' },
 ]
 

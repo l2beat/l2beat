@@ -68,7 +68,8 @@ const STATS: Record<
   },
   automated: {
     keygen: formatPerms(AUTOMATED_KEYGEN_PERMUTATIONS),
-    keygenNote: 'Several seconds on a laptop, hours on a hardware wallet',
+    keygenNote:
+      'About 80 seconds on one laptop core, hours on a hardware wallet',
     cached: formatBytes(AUTOMATED_BYTES),
     cachedNote: `Full height-${TOP_HEIGHT} top tree cached`,
     signing: `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms`,
@@ -78,7 +79,8 @@ const STATS: Record<
   },
   flat: {
     keygen: formatPerms(FLAT_TREE_KEYGEN_PERMUTATIONS),
-    keygenNote: 'Hours on a laptop, months on a hardware wallet',
+    keygenNote:
+      'About a day on one laptop core, over a year on a hardware wallet',
     cached: formatBytes(FLAT_BYTES),
     cachedNote: `Every node of a height-${HEIGHT} tree`,
     signing: '0 lower trees',
@@ -260,7 +262,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
   const activeBotX = activeMidX + 12
 
   // Geometrically exact binary-tree halving for the top tree spanning x = 176..656 (width 480, root x = 416):
-  // shows the top 3 exact binary splits, followed by a dotted 5-level continuation down to the kept h = 10 subtree.
+  // shows the top 3 exact binary splits, followed by a dotted 7-level continuation down to the kept h = 10 subtree.
   const prunedSplits = [
     {
       parentX: 416,
@@ -376,7 +378,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             </g>
           ))}
 
-          {/* Dotted continuation slanting down-left for the remaining 5 pruned levels (h = 15 down to h = 10) */}
+          {/* Dotted continuation slanting down-left for the remaining 7 pruned levels (h = 17 down to h = 10) */}
           <line
             x1={206}
             y1={83}
@@ -402,7 +404,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             2¹⁰
           </text>
 
-          {/* Ellipsis dots between the kept 2^10 triangle and the 3 shown gray triangles for the 5 smaller skipped subtrees */}
+          {/* Ellipsis dots between the kept 2^10 triangle and the 3 shown gray triangles for the 7 smaller skipped subtrees */}
           {[218, 224, 230].map((cx) => (
             <circle
               key={cx}

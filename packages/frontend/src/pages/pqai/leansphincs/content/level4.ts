@@ -1,5 +1,5 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { eip8141 } from '../../article/content/sources'
+import { eip8141, pr } from '../../article/content/sources'
 import { coverBits, coverLifetime, instanceBits, PROVED_LIMITS } from '../cover'
 import { formatDuration, formatLarge, pow2 } from '../format'
 import {
@@ -99,7 +99,7 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: 'For an individual user signing 10 transactions a day, a standard key lasts over 35 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once in several seconds on a modern server for 34.0 million signatures and rotate before reaching the cap.',
+      text: 'For an individual user signing 10 transactions a day, a standard key lasts over 35 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once, in about 80 seconds on one laptop core, for 34.0 million signatures and rotate before reaching the cap.',
     },
     { kind: 'heading', text: 'Seventeen FORS trees' },
     {
@@ -114,6 +114,7 @@ export const LEVEL_4: Level = {
         COST_MODEL,
         HYPERTREE_PRUNING,
         eip8141('leanSPHINCS signature limit', 'leansphincs-signature-limit'),
+        pr(12932),
       ],
     },
   ],

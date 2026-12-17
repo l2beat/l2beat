@@ -68,7 +68,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           Fixed value signed by Level 3’s bottom one-time key
         </text>
 
-        {/* Clean collector bus merging the 16 roots into the FORS public key */}
+        {/* Clean collector bus merging the 17 roots into the FORS public key */}
         <line
           x1={74}
           y1={64}
@@ -136,7 +136,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           (Trees 3–15)
         </text>
 
-        {/* Bottom 32-byte (256-bit) digest bar: BYTES 0-19 with exact 10-bit slices */}
+        {/* Bottom 32-byte (256-bit) digest bar: BYTES 0-21 with exact 10-bit slices */}
         <rect
           x={20}
           y={224}
@@ -193,7 +193,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-primary font-semibold text-[10px] uppercase tracking-wide"
         >
-          BYTES 0–21 (170 BITS){DOT_SEPARATOR}17 × 10-bit FORS slices
+          BYTES 0–21 (FIRST 170 BITS){DOT_SEPARATOR}17 × 10-bit FORS slices
         </text>
 
         {/* BYTES 22-26 (30-bit idx) */}

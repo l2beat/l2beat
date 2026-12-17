@@ -37,7 +37,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href}), 10,490 bytes, ~80.9k warm gas on Prague, 80,827 to 80,905 measured) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit commit [\`d06a1ad1e1\`](${PINNED_TREE}), which carries the exact same \`Spec.lean\` as commit \`27c690a4\` in open EIP-8141 [PR #12932](${PR_12932}) alongside the 160-bit parameter bump ([PR #90](${PR_90})), the standalone Geas assembly verifier ([PR #120](${PR_120})), and quantum random permutation model (QRPM) proofs ([PR #113](${PR_113})).`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href}), 10,490 bytes of runtime bytecode, ~80.9k warm gas on Prague, 80,827 to 80,905 measured) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit commit [\`d06a1ad1e1\`](${PINNED_TREE}), which carries the exact same \`Spec.lean\` as commit \`27c690a4\` in open EIP-8141 [PR #12932](${PR_12932}) alongside the 160-bit parameter bump ([PR #90](${PR_90})), the standalone Geas assembly verifier ([PR #120](${PR_120})), and quantum random permutation model (QRPM) proofs ([PR #113](${PR_113})).`,
     },
     {
       kind: 'prose',
@@ -65,7 +65,7 @@ export const LEVEL_7: Level = {
           '`qrpmUnforgeabilityStandard`, `qrpmUnforgeabilityAutomated`',
         ],
         [
-          'Multi-user quantum strong unforgeability in the QRPM (`{direct, sign}` mode): up to $2^{40}$ users and at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, gives a general $(P, q)$ bound and a concrete $\\le 1/2$ guarantee at $q \\le 2^{40}$ with $P \\cdot q \\le 2^{91}$ (standard) or $2^{94}$ (automated), where $q$ counts both quantum rounds and all signing requests.',
+          'Multi-user quantum strong unforgeability in the QRPM (`{direct, sign}` mode): up to $2^{40}$ users and at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, gives a general bound for every $q$ and $P \\ge 1$ and a concrete $\\le 1/2$ guarantee at $q \\le 2^{40}$ with $P \\cdot q \\le 2^{91}$ (standard) or $2^{94}$ (automated), where $q$ counts both quantum rounds and all signing requests.',
           '`multiUserQrpmUnforgeabilityStandard`, `multiUserQrpmUnforgeabilityAutomated`',
         ],
         [
@@ -98,7 +98,7 @@ export const LEVEL_7: Level = {
     },
     {
       kind: 'prose',
-      text: `In the multi-user classical theorems, counting signing requests for all users (\`{direct, sign, verifier}\`) avoids the naive $k$-bit hybrid loss for $2^k$ users: even across $2^{40}$ users (over a trillion keys), the standard profile retains 140 proved classical bits and the automated profile retains 144 proved classical bits. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $P \\cdot q$ bounds parallel superposition query slots rather than quantum gates, and signing requests remain classical.`,
+      text: `The multi-user classical theorems are proved directly for many users, which avoids the $k$-bit loss of applying the single-user bound to each of $2^k$ users. Their counting mode \`{direct, sign, verifier}\` charges signing requests for all users to $q$, because an adversary could otherwise request unlimited signatures from users it does not target and weaken the bound for free. Even across $2^{40}$ users (over a trillion keys), the standard profile retains 140 proved classical bits and the automated profile retains 144 proved classical bits. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $P \\cdot q$ bounds parallel superposition query slots rather than quantum gates, and signing requests remain classical.`,
     },
     { kind: 'heading', text: 'Assumptions and gaps' },
     {
@@ -115,7 +115,7 @@ export const LEVEL_7: Level = {
         ],
         [
           'Mixed-profile multi-user composition',
-          `Each multi-user theorem assumes every user shares one profile (all standard or all automated). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how mixed standard and automated users compose with 1 bit of loss when signing requests are counted, but that composition lemma is not formalized yet.`,
+          `Each multi-user theorem assumes every user shares one profile (all standard or all automated). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how a mix of standard and automated users loses only 1 bit, provided the query budget also covers generating keys and signing for the other profile’s users. If it does not, more security is lost. That composition lemma is not formalized yet.`,
         ],
         [
           'BUFF properties (message binding)',
@@ -139,7 +139,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Independent verification' },
     {
       kind: 'prose',
-      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`d06a1ad1e1\`](${PINNED_TREE}) and run \`cd formal && lake exe cache get && lake build\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`cd evm && forge test\` to test the Geas EVM verifier and measure gas, and \`python3 scripts/check.py\` to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
+      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`d06a1ad1e1\`](${PINNED_TREE}) and run \`cd formal && lake exe cache get && lake build\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`cd evm && make test\` to check the Geas bytecode, test the EVM verifier and measure gas, and \`python3 scripts/check.py\` to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
     },
     {
       kind: 'sources',

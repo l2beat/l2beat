@@ -220,7 +220,7 @@ function Histogram({ histogram }: { histogram: number[] }) {
   const slot = width / bins
   const x = (sum: number) => (sum - MIN_SUM + 0.5) * slot
   const plot = HEIGHT - AXIS
-  const ticks = [225, 265, 300, 340, 375]
+  const ticks = [225, 250, 275, 300, 325, 350, 375]
   const averageLabel = `Average ${AVERAGE}`
   const targetLabel = `Target ${TARGET_SUM}`
   // The average's label reads right of its line and the target's left of its

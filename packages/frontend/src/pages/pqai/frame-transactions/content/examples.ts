@@ -79,7 +79,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         short: 'Post-quantum transfer',
         frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
         explanation:
-          'Frame 0 verifies the 6,772-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+          'Frame 0 verifies the leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. The sizes shown are the 160-bit ones proposed for `hegota-devnet-1` in open PR #12932. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
         mempool: 'Relayed.',
       },
     ],

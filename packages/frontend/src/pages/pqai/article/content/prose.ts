@@ -169,10 +169,10 @@ export const NEW_STACK: StackPiece[] = [
   {
     tags: ['Lean 4 spec & proofs'],
     title: 'leanSPHINCS',
-    role: 'The hash-based signature scheme built on Keccak-256',
+    role: 'The hash-based signature scheme built on Keccak',
     summary:
       'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 23,500 gas (proposed for hegota-devnet-1), with 6,772-byte signatures until block-wide aggregation ships.',
-    sources: [pr(12672, 8504), LEAN_SPHINCS_REPO],
+    sources: [pr(12932), pr(12672, 8504), LEAN_SPHINCS_REPO],
     guide: {
       label: 'Explore leanSPHINCS level by level',
       href: LEANSPHINCS_PATH,
