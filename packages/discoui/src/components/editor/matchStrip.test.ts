@@ -1,6 +1,10 @@
 import { EditorSelection, EditorState } from '@codemirror/state'
 import { expect } from 'earl'
-import { selectionMatchLineStarts, toMarkRange } from './matchStrip'
+import {
+  selectionMatchKey,
+  selectionMatchLineStarts,
+  selectionMatchQuery,
+} from './matchStrip'
 
 const DOC = [
   'bool public frozen;',
@@ -62,15 +66,27 @@ describe('matchStrip', () => {
     expect(selectionMatchLineStarts(spaces)).toEqual([])
   })
 
-  it('scales line bands into visible strip marks with a minimum height', () => {
-    expect(toMarkRange({ top: 900, bottom: 918 }, 1800, 300)).toEqual({
-      top: 150,
-      height: 3,
+  it('distinguishes whole-word cursor queries from literal selection queries in cache keys', () => {
+    const start = DOC.indexOf('frozen')
+    const cursorA = EditorState.create({
+      doc: DOC,
+      selection: EditorSelection.cursor(start + 1),
     })
-    expect(toMarkRange({ top: 1790, bottom: 1800 }, 1800, 300)).toEqual({
-      top: 298,
-      height: 2,
+    const cursorB = EditorState.create({
+      doc: DOC,
+      selection: EditorSelection.cursor(start + 4),
     })
+    const literal = EditorState.create({
+      doc: DOC,
+      selection: EditorSelection.range(start, start + 'frozen'.length),
+    })
+
+    expect(selectionMatchKey(selectionMatchQuery(cursorA))).toEqual(
+      selectionMatchKey(selectionMatchQuery(cursorB)),
+    )
+    expect(selectionMatchKey(selectionMatchQuery(cursorA))).not.toEqual(
+      selectionMatchKey(selectionMatchQuery(literal)),
+    )
   })
 })
 

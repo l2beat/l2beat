@@ -4,17 +4,13 @@ import {
   searchPanelOpen,
 } from '@codemirror/search'
 import type { EditorState, Extension } from '@codemirror/state'
-import { type EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view'
+import { EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view'
+import { type Band, toStripRange } from './diff/changeStrip'
 import { findMatches } from './searchMatches'
 
 const SELECTION_LENGTH_MAX = 200
 const MARK_HEIGHT_MIN = 2
 const SCROLL_SETTLE_MS = 150
-
-interface Band {
-  top: number
-  bottom: number
-}
 
 interface RulerLayout {
   selection: Band[]
@@ -65,8 +61,19 @@ export function selectionMatchQuery(
   })
 }
 
-export function selectionMatchLineStarts(state: EditorState): number[] {
-  const query = selectionMatchQuery(state)
+export function selectionMatchKey(
+  query: SearchQuery | undefined,
+): string | undefined {
+  if (query === undefined) {
+    return undefined
+  }
+  return `${query.wholeWord ? 'w' : 'l'}:${query.search}`
+}
+
+export function selectionMatchLineStarts(
+  state: EditorState,
+  query: SearchQuery | undefined = selectionMatchQuery(state),
+): number[] {
   if (query === undefined) {
     return []
   }
@@ -103,28 +110,13 @@ function uniqueLineStarts(state: EditorState, offsets: number[]): number[] {
   return starts
 }
 
-export function toMarkRange(
-  band: Band,
-  contentHeight: number,
-  stripHeight: number,
-): { top: number; height: number } {
-  const scale = stripHeight / contentHeight
-  const height = Math.min(
-    Math.max((band.bottom - band.top) * scale, MARK_HEIGHT_MIN),
-    stripHeight,
-  )
-  return {
-    top: Math.max(0, Math.min(band.top * scale, stripHeight - height)),
-    height,
-  }
-}
-
 // Like Monaco's overview ruler on the scrollbar: hints at all other
 // occurrences of the current selection/word and any open Find matches.
 class MatchStripPlugin {
   private readonly canvas = document.createElement('canvas')
   private readonly resizeObserver: ResizeObserver
   private readonly themeObserver: MutationObserver
+  private selectionKey: string | undefined
   private selectionStarts: number[] = []
   private searchStarts: number[] = []
   private settleTimeout: ReturnType<typeof setTimeout> | undefined
@@ -138,9 +130,10 @@ class MatchStripPlugin {
     this.themeObserver = new MutationObserver(() => this.schedule())
     this.themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['data-theme', 'class'],
     })
-    this.recompute(view.state)
+    this.refreshSelection(view.state, true)
+    this.refreshSearch(view.state)
     this.schedule()
   }
 
@@ -148,8 +141,17 @@ class MatchStripPlugin {
     const searchChanged =
       searchPanelOpen(update.state) !== searchPanelOpen(update.startState) ||
       getSearchQuery(update.state) !== getSearchQuery(update.startState)
-    if (update.docChanged || update.selectionSet || searchChanged) {
-      this.recompute(update.state)
+    let dirty = false
+    if (update.docChanged || searchChanged) {
+      this.refreshSearch(update.state)
+      dirty = true
+    }
+    if (update.docChanged || update.selectionSet) {
+      if (this.refreshSelection(update.state, update.docChanged)) {
+        dirty = true
+      }
+    }
+    if (dirty) {
       this.schedule()
       return
     }
@@ -172,8 +174,18 @@ class MatchStripPlugin {
     this.canvas.remove()
   }
 
-  private recompute(state: EditorState) {
-    this.selectionStarts = selectionMatchLineStarts(state)
+  private refreshSelection(state: EditorState, docChanged: boolean): boolean {
+    const query = selectionMatchQuery(state)
+    const key = selectionMatchKey(query)
+    if (!docChanged && key === this.selectionKey) {
+      return false
+    }
+    this.selectionKey = key
+    this.selectionStarts = selectionMatchLineStarts(state, query)
+    return true
+  }
+
+  private refreshSearch(state: EditorState) {
     this.searchStarts = searchMatchLineStarts(state)
   }
 
@@ -263,9 +275,22 @@ function drawBands(
   }
   context.fillStyle = color
   for (const band of bands) {
-    const mark = toMarkRange(band, layout.contentHeight, layout.stripHeight)
+    const mark = toStripRange(
+      band,
+      layout.contentHeight,
+      layout.stripHeight,
+      MARK_HEIGHT_MIN,
+    )
     context.fillRect(left, mark.top, width, mark.height)
   }
 }
 
-export const matchStrip: Extension = ViewPlugin.fromClass(MatchStripPlugin)
+// Reserve space for the 12px strip when overlay scrollbars take zero layout width.
+const stripPadding = EditorView.theme({
+  '.cm-content': { paddingRight: '12px' },
+})
+
+export const matchStrip: Extension = [
+  ViewPlugin.fromClass(MatchStripPlugin),
+  stripPadding,
+]
