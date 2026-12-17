@@ -24,14 +24,14 @@ const MESSAGES = [
   'Bridge 2 ETH to Arbitrum',
 ]
 
-/** Fixed bytes 20–23 (tree 1, leaf 10 -> idx 42) so all demo messages land on the same FORS instance. */
-const DEMO_IDX_BYTES = new Uint8Array([0x00, 0x00, 0x01, 0x0a])
+/** Fixed bytes 22–26 (tree 1, leaf 10 -> idx 42) so all demo messages land on the same FORS instance. */
+const DEMO_IDX_BYTES = new Uint8Array([0x00, 0x00, 0x00, 0x01, 0x0a])
 
 const FORS_BYTES = FORS_TREES * TREE_OPENING_SIZE
 const FORS_ROOTS_PERMS = permutations(PREFIX_LEN + FORS_TREES * N)
 const FORS_VERIFY_PERMS = FORS_TREES * (1 + FORS_HEIGHT) + FORS_ROOTS_PERMS
 
-/** Interactive diagram of one FORS instance: 32-byte digest -> 16 × 10-bit slices -> 16 trees -> 18-byte FORS public key. */
+/** Interactive diagram of one FORS instance: 32-byte digest -> 17 × 10-bit slices -> 17 trees -> 20-byte FORS public key. */
 export function ForsAnatomy() {
   const [messageIdx, setMessageIdx] = useState(0)
   const message = MESSAGES[messageIdx] ?? MESSAGES[0] ?? 'Send 1 ETH to Alice'
@@ -45,19 +45,19 @@ export function ForsAnatomy() {
         ),
       ),
     )
-    d.set(DEMO_IDX_BYTES, 20)
+    d.set(DEMO_IDX_BYTES, 22)
     return { digest: d, leaves: digestLeaves(d), idx: digestIndex(d) }
   }, [message])
 
   const forsFirst5Hex = toHex(digest.subarray(0, 5))
-  const forsRestHex = toHex(digest.subarray(5, 20)).slice(2)
-  const idxHex = toHex(digest.subarray(20, 24)).slice(2)
-  const unusedHex = toHex(digest.subarray(24, 32)).slice(2)
+  const forsRestHex = toHex(digest.subarray(5, 22)).slice(2)
+  const idxHex = toHex(digest.subarray(22, 27)).slice(2)
+  const unusedHex = toHex(digest.subarray(27, 32)).slice(2)
 
   return (
     <WidgetFrame
       title="How one FORS instance signs a 32-byte message digest"
-      hint={`Uses a demo Keccak-256 digest with bytes 20–23 held fixed on one FORS instance (idx ${idx}) so only the 160 FORS leaf-selection bits in bytes 0–19 vary. Every message landing on this instance opens different leaves yet climbs to the same 16 tree roots and 18-byte FORS public key.`}
+      hint={`Uses a demo Keccak-256 digest with bytes 22–26 fixed at idx ${idx}. Each message supplies new leaf picks from the first 170 bits of bytes 0–21. Selected leaves can overlap, while the ${FORS_TREES} tree roots and ${N}-byte FORS public key stay fixed. Bytes 27–31 are unused.`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Pill
@@ -74,7 +74,7 @@ export function ForsAnatomy() {
       <div className="flex flex-col gap-3 rounded-md bg-surface-primary p-3">
         <Field
           label="32-byte Keccak-256 demo digest"
-          detail={`bytes 0–19 FORS leaves${DOT_SEPARATOR}bytes 20–23 fixed idx ${idx}${DOT_SEPARATOR}bytes 24–31 unused`}
+          detail={`bytes 0–21 FORS leaves${DOT_SEPARATOR}bytes 22–26 fixed idx ${idx}${DOT_SEPARATOR}bytes 27–31 unused`}
         >
           <code className="break-all font-mono text-[0.8125rem] leading-5">
             <span className="rounded-sm bg-brand/15 px-0.5 font-semibold text-brand">
@@ -111,7 +111,7 @@ export function ForsAnatomy() {
         <MetricTile
           label={`All ${FORS_TREES} trees`}
           value={`${formatNumberWithCommas(FORS_BYTES)} B`}
-          note={`${FORS_TREES} × ${TREE_OPENING_SIZE} B (56% of the signature)`}
+          note={`${FORS_TREES} × ${TREE_OPENING_SIZE} B (55% of the signature)`}
         />
         <MetricTile
           label="Verification work"

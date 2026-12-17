@@ -1,9 +1,9 @@
 /**
  * Key generation (`keygen` in `formal/Scheme/Spec.lean`). The secret key starts
- * from a 32-byte seed `S` and a pruning profile `b` (`10` standard, `18`
- * automated). One SHAKE256 call derives `P` (18 bytes) and `SK.prf` (32 bytes),
- * then the signer builds the first `2^b` leaves of the height-18 top tree and
- * replaces the `18 - b` sibling subtrees above height `b` with SHAKE256
+ * from a 32-byte seed `S` and a pruning profile `b` (`10` standard, `20`
+ * automated). One SHAKE256 call derives `P` (20 bytes) and `SK.prf` (32 bytes),
+ * then the signer builds the first `2^b` leaves of the height-20 top tree and
+ * replaces the `20 - b` sibling subtrees above height `b` with SHAKE256
  * surrogates. Because `b` enters the key-derivation call and surrogates, the
  * two profiles yield distinct public keys from the same seed.
  */
@@ -29,26 +29,26 @@ import type { PublicKey } from './verify'
 
 /** What `SK.seed` expands to under a pruning profile `b`. */
 export interface ExpandedKey {
-  /** `P` (`PK.seed`): the first 18 bytes of the SHAKE256 output. */
+  /** `P` (`PK.seed`): the first 20 bytes of the SHAKE256 output. */
   pkSeed: Uint8Array
   /** `SK.prf`: the remaining 32 bytes, keying the initial randomizer `R0`. */
   skPrf: Uint8Array
 }
 
 /**
- * The 72-byte input to the `KEYS` SHAKE256 derivation:
- * `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | S`.
+ * The 74-byte input to the `KEYS` SHAKE256 derivation:
+ * `"leanSPHINCS" | 0x00^8 | b | adrs(0, 0, KEYS) | S`.
  */
 export function expandInput(seed: Uint8Array, keptHeight: number): Uint8Array {
   return concatBytes(
     SEED_TAG,
-    new Uint8Array([0, 0, 0, 0, 0, 0, keptHeight]),
+    new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, keptHeight]),
     adrsKeys(),
     seed,
   )
 }
 
-/** Derive `P` (18 bytes) and `SK.prf` (32 bytes) in one SHAKE256 call. */
+/** Derive `P` (20 bytes) and `SK.prf` (32 bytes) in one SHAKE256 call. */
 export function expandKey(
   xof: Xof,
   seed: Uint8Array,
@@ -63,7 +63,7 @@ export function expandKey(
 
 /**
  * The full prepared `SecretKey` of `formal/Scheme/Spec.lean`: keeps the built
- * top-tree subtree (`2^b` leaves) and the `18 - b` surrogates so signing does
+ * top-tree subtree (`2^b` leaves) and the `20 - b` surrogates so signing does
  * not rebuild the top tree on every signature.
  */
 export interface SecretKey {
@@ -78,7 +78,7 @@ export interface SecretKey {
 }
 
 export interface KeyGenResult {
-  /** `P | PK.root`, 36 bytes. */
+  /** `P | PK.root`, 40 bytes. */
   publicKey: Uint8Array
   pkSeed: Uint8Array
   root: Uint8Array
@@ -124,7 +124,7 @@ export function keyGenWith(
 
 /**
  * Generate a leanSPHINCS key pair from a 32-byte seed. Defaults to the
- * `standard` pruning profile (`b = 10`, 1,024 kept top leaves, 565,258
+ * `standard` pruning profile (`b = 10`, 1,024 kept top leaves, 628,748
  * permutations).
  */
 export function keyGen(

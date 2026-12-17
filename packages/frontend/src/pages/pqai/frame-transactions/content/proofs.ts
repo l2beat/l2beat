@@ -30,9 +30,9 @@ const PROTOCOL_VERIFIERS: VerifierInfo[] = [
   {
     name: 'leanSPHINCS',
     address: '0x81a3',
-    key: '36-byte public key',
-    proof: '5,646-byte signature',
-    gas: 21_200,
+    key: '40-byte public key',
+    proof: '6,772-byte signature',
+    gas: 23_500,
   },
 ]
 
@@ -48,7 +48,7 @@ export const PROTOCOL_VERIFIERS_TABLE: TableData = {
 }
 
 export const PROTOCOL_VERIFIERS_NOTE =
-  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Both require a 32-byte `msg` (`m = 32`) at the pinned spec commit, while open PR #12932 proposes moving `leanSPHINCS` to 40 bytes (`secp256k1` stays at 32 bytes). Addresses are provisional.'
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. The `leanSPHINCS` row shows the 160-bit, 40-byte `msg` (`m = 40`) parameters scheduled for `hegota-devnet-1` in open PR #12932 (`secp256k1` stays at `m = 32`, while EIP-8141 `master` still pins 144-bit `m = 32` at 21,200 gas pending merge). Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
   'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on the resolved `claim || proof` (including the two length bytes) and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'

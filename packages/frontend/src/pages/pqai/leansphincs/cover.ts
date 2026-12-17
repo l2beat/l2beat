@@ -1,9 +1,9 @@
 /**
  * The cover attack on FORS under hypertree pruning (`formal/Scheme/Spec.lean`).
- * A key keeping `2^b` top-tree leaves (`b = 10` standard, `b = 18` automated)
- * signs with `2^(b + 10)` of the `2^28` FORS instances. A forger's random
- * digest lands inside that kept slice with probability `2^-(18 - b)`, and
- * wins if every one of its 16 chosen leaves was already revealed by an earlier
+ * A key keeping `2^b` top-tree leaves (`b = 10` standard, `b = 20` automated)
+ * signs with `2^(b + 10)` of the `2^30` FORS instances. A forger's random
+ * digest lands inside that kept slice with probability `2^-(20 - b)`, and
+ * wins if every one of its 17 chosen leaves was already revealed by an earlier
  * signature at that instance.
  */
 
@@ -17,9 +17,9 @@ import {
   TOP_HEIGHT,
 } from './crypto/constants'
 
-export const TARGET_BITS = 143
+export const TARGET_BITS = 159
 
-/** Proved single-user SUF-CMA signature limits at 143 bits (`Statements/Security.lean`). */
+/** Proved single-user SUF-CMA signature limits at 159 bits (`Statements/Security.lean`). */
 export const PROVED_LIMITS = PROFILE_SIGNATURE_LIMIT
 
 /** Reachable FORS instances for a pruning profile (`2^(b + 10)`). */
@@ -43,7 +43,7 @@ export function instanceBits(
 
 /**
  * Bits of security against the FORS cover attack after `n` distinct messages
- * under `profile`: the `18 - b` pruning bits (digests landing on unkept
+ * under `profile`: the `20 - b` pruning bits (digests landing on unkept
  * surrogate leaves cannot win a cover attack) plus the Poisson-averaged cover
  * bits across the `2^(b + 10)` reachable instances.
  */
@@ -74,7 +74,7 @@ export function coverBits(
   return TOP_HEIGHT - keptB + conditionalBits
 }
 
-/** Most signatures for which the cover attack alone still needs at least 2^143 tries. */
+/** Most signatures for which the cover attack alone still needs at least 2^159 tries. */
 export function coverLifetime(
   profile: Profile = 'standard',
   trees = FORS_TREES,

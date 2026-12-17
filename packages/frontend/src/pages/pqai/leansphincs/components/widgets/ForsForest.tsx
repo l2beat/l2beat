@@ -20,18 +20,18 @@ const SHOWN_TREES = [
     bitRange: 'bits 20–29',
   },
   {
-    index: 15,
+    index: 16,
     cx: 462,
-    label: 'Tree 15',
-    rootLabel: 'R₁₅',
-    bitRange: 'bits 150–159',
+    label: 'Tree 16',
+    rootLabel: 'R₁₆',
+    bitRange: 'bits 160–169',
   },
 ] as const
 
 type ShownTree = (typeof SHOWN_TREES)[number]
 
-/** Bytes 0 to 19 of the digest split into 10-bit slices, each picking a leaf
- *  in its tree, and the 16 roots hashed into the FORS public key. */
+/** First 170 bits of bytes 0 to 21 of the digest split into 10-bit slices, each
+ *  picking a leaf in its tree, and the 17 roots hashed into the FORS public key. */
 export function ForsForest({ leaves }: { leaves: number[] }) {
   return (
     <div className="overflow-x-auto rounded-md bg-surface-primary p-2 md:p-3">
@@ -39,9 +39,9 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
         viewBox="0 0 680 310"
         className="block h-auto w-full min-w-[540px]"
         role="img"
-        aria-label="Bytes 0 to 19 of the 32-byte Keccak-256 message digest split into 16 10-bit slices, each picking one leaf in one of 16 height-10 Merkle trees whose roots hash into one 18-byte FORS public key"
+        aria-label="First 170 bits of bytes 0 to 21 of the 32-byte Keccak-256 message digest split into 17 10-bit slices, each picking one leaf in one of 17 height-10 Merkle trees whose roots hash into one 20-byte FORS public key"
       >
-        {/* Top FORS public key box centered over the 16 trees (cx = 268) */}
+        {/* Top FORS public key box centered over the 17 trees (cx = 268) */}
         <rect
           x={96}
           y={8}
@@ -98,10 +98,10 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
         />
         <polygon points="264,50 272,50 268,44" className="fill-primary" />
         <text x={280} y={58} className="fill-secondary font-mono text-[10px]">
-          th(P, FORS_ROOTS, R₀ | … | R₁₅)
+          th(P, FORS_ROOTS, R₀ | … | R₁₆)
         </text>
 
-        {/* 4 shown Merkle trees (Trees 0, 1, 2, ..., 15) aligned directly over their 10-bit slices */}
+        {/* 4 shown Merkle trees (Trees 0, 1, 2, ..., 16) aligned directly over their 10-bit slices */}
         {SHOWN_TREES.map((tree) => (
           <ForsTree
             key={tree.index}
@@ -110,7 +110,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           />
         ))}
 
-        {/* Ellipsis for Trees 3..14 */}
+        {/* Ellipsis for Trees 3..15 */}
         <text
           x={376}
           y={132}
@@ -125,7 +125,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-secondary text-[10px]"
         >
-          12 more trees
+          13 more trees
         </text>
         <text
           x={376}
@@ -133,7 +133,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-secondary text-[10px]"
         >
-          (Trees 3–14)
+          (Trees 3–15)
         </text>
 
         {/* Bottom 32-byte (256-bit) digest bar: BYTES 0-19 with exact 10-bit slices */}
@@ -193,10 +193,10 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-primary font-semibold text-[10px] uppercase tracking-wide"
         >
-          BYTES 0–19 (160 BITS){DOT_SEPARATOR}16 × 10-bit FORS slices
+          BYTES 0–21 (170 BITS){DOT_SEPARATOR}17 × 10-bit FORS slices
         </text>
 
-        {/* BYTES 20-23 (28-bit idx) */}
+        {/* BYTES 22-26 (30-bit idx) */}
         <rect
           x={522}
           y={224}
@@ -212,7 +212,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-primary font-semibold text-[9.5px] uppercase tracking-wide"
         >
-          BYTES 20–23
+          BYTES 22–26
         </text>
         <text
           x={563}
@@ -220,7 +220,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-secondary text-[10px]"
         >
-          28-bit idx
+          30-bit idx
         </text>
         <text
           x={563}
@@ -231,7 +231,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           picks FORS
         </text>
 
-        {/* BYTES 24-31 (unused) */}
+        {/* BYTES 27-31 (unused) */}
         <rect
           x={610}
           y={224}
@@ -247,7 +247,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           textAnchor="middle"
           className="fill-secondary font-semibold text-[9.5px] uppercase tracking-wide"
         >
-          24–31
+          27–31
         </text>
         <text
           x={638}
@@ -265,7 +265,7 @@ export function ForsForest({ leaves }: { leaves: number[] }) {
           className="fill-secondary text-[10px]"
         >
           Full 32-byte (256-bit) Keccak-256 message digest{DOT_SEPARATOR}not
-          truncated to 18 bytes
+          truncated to {N} bytes
         </text>
       </svg>
     </div>

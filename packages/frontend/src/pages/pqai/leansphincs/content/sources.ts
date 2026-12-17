@@ -2,11 +2,12 @@ import type { Source } from '../../article/content/sources'
 
 /**
  * The normative leanSPHINCS specification is `formal/Scheme/Spec.lean` in
- * `ethereum/lean-sphincs` at the commit EIP-8141 pins. When EIP-8141 moves the
- * pin, re-read the spec and formal statements, update this explainer and
- * `crypto/`, and move this constant.
+ * `ethereum/lean-sphincs`. This commit carries the 160-bit parameter set
+ * targeted for `hegota-devnet-1` (identical `Spec.lean` to commit `27c690a4` in
+ * open EIP-8141 PR #12932) together with the standalone Geas assembly verifier
+ * (PR #120) and QRPM quantum security proofs (PR #113).
  */
-export const LEAN_SPHINCS_COMMIT = 'e03316dff00781c6e11a9ddaba15d3f6b63a87d5'
+export const LEAN_SPHINCS_COMMIT = 'd06a1ad1e1173ff2a8fcdcfd7233e633ab85423f'
 const REPO = `https://github.com/ethereum/lean-sphincs/blob/${LEAN_SPHINCS_COMMIT}`
 
 /** A file inside `ethereum/lean-sphincs` at the pinned commit. */
@@ -25,8 +26,8 @@ export const PYTHON_SIGNER = repoFile(
 )
 
 export const EVM_VERIFIER = repoFile(
-  'evm/src/LeanSphincs.sol',
-  'EVM verifier (evm/src/LeanSphincs.sol)',
+  'evm/asm/main.eas',
+  'EVM Geas assembly verifier (evm/asm/main.eas)',
 )
 
 export const COST_MODEL = repoFile(
@@ -57,6 +58,11 @@ export const TEST_VECTORS = repoFile(
 export const STATEMENTS_SECURITY = repoFile(
   'formal/Statements/Security.lean',
   'Security theorems (Statements/Security.lean)',
+)
+
+export const STATEMENTS_QUANTUM_SECURITY = repoFile(
+  'formal/Statements/QuantumSecurity.lean',
+  'Quantum security theorems (Statements/QuantumSecurity.lean)',
 )
 
 export const STATEMENTS_COSTS = repoFile(

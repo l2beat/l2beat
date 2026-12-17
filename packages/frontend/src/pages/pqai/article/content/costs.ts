@@ -4,7 +4,8 @@ import type { TableData } from './table'
 
 /**
  * What a post-quantum signature costs without aggregation, measured against
- * mainnet block 26,613,440 and EIP-8141 at the pinned commit (17 Dec 2026).
+ * mainnet block 26,613,440 using EIP-8141 (17 Dec 2026) with the 160-bit
+ * leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932).
  * The inputs are below, and the totals are worked out from them so each
  * figure can be checked by hand.
  */
@@ -17,25 +18,25 @@ const GAS_TARGET = 100_000_000
 /** A plain ETH transfer today, the most common gas use in the measured block. */
 const PLAIN_TRANSFER_GAS = 21_000
 
-const SIGNATURE_BYTES = { secp256k1: 65, leanSphincs: 5_646 }
+const SIGNATURE_BYTES = { secp256k1: 65, leanSphincs: 6_772 }
 
 /** A plain ETH transfer from a minimal leanSPHINCS account: the transaction
  *  pays its frame-byte floor, which is more than its standard gas. */
 const PQ_TRANSFER = {
   baseGas: 12_000,
-  /** The proof frame (70-byte claim + 5,646-byte signature), RLP-encoded. */
-  proofFrameBytes: 5_751,
+  /** The proof frame (82-byte claim + 6,772-byte signature), RLP-encoded. */
+  proofFrameBytes: 6_889,
   verifyAndSenderFrameBytes: 49,
-  verificationGas: 21_200,
-  /** What it would pay without the floor: 19,425 overhead + 91,072 data + 21,300 proof + 167 minimal VERIFY (100 warm + 67 opcodes/mem for MSTORE, HASCLAIM(0x81a3, 0, 70), APPROVE) + 3,000 cold recipient. */
-  standardGas: 134_964,
+  verificationGas: 23_500,
+  /** What it would pay without the floor: 19,425 overhead + 109,184 data + 23,600 proof + 167 minimal VERIFY (100 warm + 67 opcodes/mem for MSTORE, HASCLAIM(0x81a3, 0, 82), APPROVE) + 3,000 cold recipient. */
+  standardGas: 155_376,
   /** The floor with the account's check at the public mempool's cap, as a
    *  higher execution limit lengthens the verify frame's encoding. */
-  maxInMempool: 383_328,
+  maxInMempool: 456_160,
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 17 Dec 2026 (144-bit leanSPHINCS, 5,646-byte signatures). Open hegota-devnet-1 PRs, including 160-bit 6,772-byte signatures (PR #12932), a 9,000 base cost (PR #12966), and signature-floor pricing (PR #12973), would move these figures, which remain subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 17 Dec 2026 with the 160-bit, 6,772-byte leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932, 23,500 verification gas proposed). Other open PRs, including a 9,000 base cost (PR #12966) and signature-floor pricing (PR #12973), would move these figures, which remain subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string

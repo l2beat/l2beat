@@ -20,11 +20,13 @@ interface DigestField {
   kind: 'leaf' | 'unread' | 'index'
 }
 
-const TREE_BITS = HEIGHT - LOWER_HEIGHT // 23
-const TREE_UNREAD = TREE_INDEX_BYTES * 8 - TREE_BITS // 1
+const FORS_BITS = FORS_TREES * FORS_HEIGHT // 170
+const MD_UNREAD = MD_BYTES * 8 - FORS_BITS // 6
+const TREE_BITS = HEIGHT - LOWER_HEIGHT // 25
+const TREE_UNREAD = TREE_INDEX_BYTES * 8 - TREE_BITS // 7
 const LEAF_UNREAD = LEAF_INDEX_BYTES * 8 - LOWER_HEIGHT // 3
 
-/** The 24 read bytes (192 bits) of the 32-byte Keccak-256 digest, grouped into fields. */
+/** The 27 read bytes (216 bits) of the 32-byte Keccak-256 digest, grouped into fields. */
 export function DigestBits() {
   const { inspected } = useInspected()
   const trace = useInspectedTrace()
@@ -40,8 +42,18 @@ export function DigestBits() {
       value,
       kind: 'leaf' as const,
     })),
+    ...(MD_UNREAD > 0
+      ? [
+          {
+            label: `Unread (byte ${MD_BYTES - 1})`,
+            start: FORS_BITS,
+            length: MD_UNREAD,
+            kind: 'unread' as const,
+          },
+        ]
+      : []),
     {
-      label: 'Unread',
+      label: `Unread (byte ${MD_BYTES})`,
       start: MD_BYTES * 8,
       length: TREE_UNREAD,
       kind: 'unread',
@@ -54,7 +66,7 @@ export function DigestBits() {
       kind: 'index',
     },
     {
-      label: 'Unread (byte 23)',
+      label: `Unread (byte ${MD_BYTES + TREE_INDEX_BYTES})`,
       start: (MD_BYTES + TREE_INDEX_BYTES) * 8,
       length: LEAF_UNREAD,
       kind: 'unread',
@@ -71,7 +83,7 @@ export function DigestBits() {
   return (
     <WidgetFrame
       title={`The digest of ${inspected.label}, bit by bit`}
-      hint={`One 32-byte Keccak-256 hash. Bytes 0–19 hold the ${FORS_TREES} FORS leaves (10 bits each), bytes 20–23 hold the 28-bit index (with 4 unread top bits), and bytes 24–31 are unused.`}
+      hint={`One 32-byte Keccak-256 hash. The first ${FORS_BITS} bits of bytes 0–${MD_BYTES - 1} hold the ${FORS_TREES} FORS leaves (10 bits each, leaving ${MD_UNREAD} unread bits in byte ${MD_BYTES - 1}), bytes ${MD_BYTES}–${MD_BYTES + TREE_INDEX_BYTES} hold the ${HEIGHT}-bit index (with ${TREE_UNREAD + LEAF_UNREAD} unread top bits), and bytes ${MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES}–31 are unused.`}
     >
       <Hex bytes={digest} />
       <ol className="flex flex-wrap gap-1.5">
@@ -111,7 +123,7 @@ export function DigestBits() {
       <p className="text-paragraph-14 md:text-paragraph-15">
         idx = {formatNumberWithCommas(fields.tree)} × {2 ** LOWER_HEIGHT} +{' '}
         {fields.leaf} = {formatNumberWithCommas(fields.idx)}, the FORS instance
-        and the bottom leaf of this signature. Bytes 24–31 of the Keccak-256
+        and the bottom leaf of this signature. Bytes 27–31 of the Keccak-256
         output are ignored.
       </p>
     </WidgetFrame>

@@ -33,16 +33,16 @@ import {
   type Xof,
 } from './tweakableHash'
 
-/** `|C|`: 36-digit base-16 strings whose digits sum to 340 (`n_sum(36, 16, 340)`). */
-export const CODE_SIZE = 12971737023669964696945882972726250491320n
+/** `|C|`: 40-digit base-16 strings whose digits sum to 375 (`n_sum(40, 16, 375)`). */
+export const CODE_SIZE = 724418366804487518629039186501598504944906880n
 
-/** Expected counter trials per WOTS+C signature: `16^36 / |C|`, about 1,719. */
-export const EXPECTED_TRIALS = Number(16n ** 36n) / Number(CODE_SIZE)
+/** Expected counter trials per WOTS+C signature: `16^40 / |C|`, about 2,017. */
+export const EXPECTED_TRIALS = Number(16n ** 40n) / Number(CODE_SIZE)
 
 const STEP = permutations(PREFIX_LEN + N)
 const NODE = permutations(PREFIX_LEN + 2 * N)
 const KEYS_DERIVE = shake256Permutations(
-  11 + 6 + 1 + 22 + SEED_LEN,
+  11 + 8 + 1 + 22 + SEED_LEN,
   N + HASH_LEN,
 )
 const WOTS_DERIVE = shake256Permutations(PREFIX_LEN + SEED_LEN, V * N)
@@ -60,8 +60,8 @@ function treePermutations(height: number): number {
 
 /**
  * Permutations of key generation for a profile keeping `2^b` top-tree leaves:
- * - Standard (`b = 10`): 565,258 permutations (556,041 hash calls)
- * - Automated (`b = 18`): 144,703,488 permutations (142,344,192 hash calls)
+ * - Standard (`b = 10`): 628,748 permutations
+ * - Automated (`b = 20`): 643,825,664 permutations
  */
 export function keygenPermutations(profile: Profile = 'standard'): number {
   const b = PROFILE_KEPT_HEIGHT[profile]
@@ -73,20 +73,20 @@ export function keygenPermutations(profile: Profile = 'standard'): number {
   return KEYS_DERIVE + treePermutations(b) + surrogates
 }
 
-/** Standard-profile key generation permutations: 565,258. */
+/** Standard-profile key generation permutations: 628,748. */
 export const KEYGEN_PERMUTATIONS = keygenPermutations('standard')
 
-/** Automated-profile key generation permutations: 144,703,488. */
+/** Automated-profile key generation permutations: 643,825,664. */
 export const AUTOMATED_KEYGEN_PERMUTATIONS = keygenPermutations('automated')
 
-/** Hypothetical single flat height-28 Merkle tree keygen permutations: ~148.2 billion. */
+/** Hypothetical single flat height-30 Merkle tree keygen permutations: ~659.3 billion. */
 export const FLAT_TREE_KEYGEN_PERMUTATIONS =
   KEYS_DERIVE + treePermutations(HEIGHT)
 
-/** Permutations to build the 1 middle and 1 bottom height-5 tree on demand at signing: 35,326. */
+/** Permutations to build the 1 middle and 1 bottom height-5 tree on demand at signing: 39,294. */
 export const LOWER_TREES_SIGN_PERMUTATIONS = 2 * treePermutations(LOWER_HEIGHT)
 
-/** Bytes of kept top-tree nodes and surrogates cached in `SecretKey`: 36,990 B (standard). */
+/** Bytes of kept top-tree nodes and surrogates cached in `SecretKey`: 41,140 B (standard). */
 export function secretKeyStateBytes(profile: Profile = 'standard'): number {
   const b = PROFILE_KEPT_HEIGHT[profile]
   return (2 ** (b + 1) - 1 + (TOP_HEIGHT - b)) * N
@@ -105,8 +105,8 @@ export function expectedGrindPermutations(
 /**
  * Fixed permutations of signing with a prepared `SecretKey` (excluding
  * randomizer grinding and WOTS+C counter trials):
- * initial randomizer + 16 FORS trees + FORS roots + 2 lower trees (h = 5)
- * + 3 WOTS+C secret derivations and chain walks (340 steps each) = 71,293.
+ * initial randomizer + 17 FORS trees + FORS roots + 2 lower trees (h = 5)
+ * + 3 WOTS+C secret derivations and chain walks (375 steps each) = 77,807.
  */
 export const SIGN_FIXED_PERMUTATIONS =
   permutations(HASH_LEN + N + FRAMED_LEN) +
@@ -118,13 +118,13 @@ export const SIGN_FIXED_PERMUTATIONS =
   2 * treePermutations(LOWER_HEIGHT) +
   3 * (WOTS_DERIVE + TARGET_SUM * STEP)
 
-/** One WOTS+C counter trial: a 62-byte Keccak-256 call (1 permutation). */
+/** One WOTS+C counter trial: a 66-byte Keccak-256 call (1 permutation). */
 export const TRIAL_PERMUTATIONS = permutations(PREFIX_LEN + N + COUNTER_LEN)
 
-/** One randomizer grinding trial: a 132-byte digest call (1 permutation). */
+/** One randomizer grinding trial: a 120-byte digest call (1 permutation). */
 export const GRIND_TRIAL_PERMUTATIONS = permutations(3 * N + FRAMED_LEN)
 
-/** Expected total permutations for one standard-profile signature (with prepared key): ~76,707. */
+/** Expected total permutations for one standard-profile signature (with prepared key): ~84,883. */
 export const EXPECTED_SIGN_PERMUTATIONS =
   SIGN_FIXED_PERMUTATIONS +
   expectedGrindPermutations('standard') +

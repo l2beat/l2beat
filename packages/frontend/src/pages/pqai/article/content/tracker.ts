@@ -216,7 +216,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: 'stays at 100,000 for now',
     oneLiner: 'Caps how much gas validation can spend in the public mempool.',
     summary:
-      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native leanSPHINCS verification costs 21,200 gas on devnet-0, so up to four fit comfortably. Upstream ethereum/lean-sphincs (PR #120) reports ~80.9k warm gas on Prague (80,827 to 80,905 measured, down from 91,330 worst case in Solidity) for its standalone 160-bit Geas assembly verifier, keeping leanSPHINCS under the cap even in EVM code, whereas a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier (~146,000 gas) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call (~241,000 gas) stay above it.',
+      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native 160-bit leanSPHINCS verification takes 23,500 gas as proposed in PR #12932 (up from 21,200 on devnet-0), so up to four still fit within the cap. Upstream ethereum/lean-sphincs (PR #120) reports ~80.9k warm gas on Prague (80,827 to 80,905 measured, down from 91,330 worst case in Solidity) for its standalone 160-bit Geas assembly verifier, keeping leanSPHINCS under the cap even in EVM code, whereas a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier (~146,000 gas) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call (~241,000 gas) stay above it.',
     latest:
       'Nethermind proposed raising the cap to 300,000 gas (PR #12644), and PR #12972 opened on December 17 (alongside PR #12617) to keep frame data costs out of MAX_VERIFY_GAS. Core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks on devnet-1 client implementations.',
     sources: [
@@ -316,8 +316,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     oneLiner:
       'Compresses all post-quantum signatures in a block into one STARK proof.',
     summary:
-      'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (5,646 bytes on hegota-devnet-0, 6,772 bytes under the 160-bit bump) stop consuming block space individually.',
-    latest: `Hegotá will ship without aggregation, leaving a minimal 144-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 calldata floor (rising once 6,772-byte 160-bit signatures land unless base or signature-floor pricing changes). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation.`,
+      'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (6,772 bytes under the 160-bit hegota-devnet-1 parameters, up from 5,646 bytes on devnet-0) stop consuming block space individually.',
+    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 calldata floor (unless base or signature-floor pricing changes). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation.`,
     sources: [
       call('aa', 8, '00:16:08'),
       call('focil', 47, '00:17:15'),

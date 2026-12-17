@@ -96,7 +96,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Bind account approval to the signature hash',
-    body: 'Account validation should write a claim in memory with an all-zero `msg` (32 bytes for both pinned native verifiers today, or 40 bytes once 40-byte verifiers land) and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical signature hash of that length. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied 32- or 40-byte zero messages unless you intend to check the signature hash.',
+    body: 'Account validation should write a claim in memory with an all-zero `msg` (32 bytes for `secp256k1` or 40 bytes for 160-bit `leanSPHINCS`) and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical `SHAKE256` signature hash of that length. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied 32- or 40-byte zero messages unless you intend to check the signature hash.',
   },
   {
     title: 'Hardcode verifiers by address',
@@ -112,7 +112,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
+    body: 'Under the 160-bit parameters scheduled for `hegota-devnet-1`, leanSPHINCS specifies at most 130,687 signing requests per standard key or 33,981,680 per automated key, counting repeats and failed requests across devices. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
   },
 ]
 
@@ -178,9 +178,9 @@ export const OPCODES_TABLE: TableData = {
 }
 
 export const OPCODES_SNIPPET = [
-  '// Minimal VERIFY frame for a leanSPHINCS smart account (Yul pseudocode)',
-  '// Write 70-byte claim to memory[0..70): 0x2420 (k=36, m=32) || 36-byte pk || bytes32(0)',
-  'let ok := hasclaim(0x81a3, 0, 70) // LEANSPHINCS_VERIFIER, offset, length',
+  '// Minimal VERIFY frame for a 160-bit leanSPHINCS smart account (Yul pseudocode)',
+  '// Write 82-byte claim to memory[0..82): 0x2828 (k=40, m=40) || 40-byte pk || 40 zero bytes',
+  'let ok := hasclaim(0x81a3, 0, 82) // LEANSPHINCS_VERIFIER, offset, length',
   'if iszero(ok) { revert(0, 0) }',
   'approve(0, 0, 0x03) // offset, length, APPROVE_EXECUTION_AND_PAYMENT',
 ].join('\n')

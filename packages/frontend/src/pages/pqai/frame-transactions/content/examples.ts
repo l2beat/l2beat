@@ -38,7 +38,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '70-byte claim (2-byte header + 36-byte public key + 32-byte msg) + 5,646-byte signature',
+  data: '82-byte claim (2-byte header + 40-byte public key + 40-byte msg) + 6,772-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -79,7 +79,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         short: 'Post-quantum transfer',
         frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
         explanation:
-          'Frame 0 verifies the 5,646-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+          'Frame 0 verifies the 6,772-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
         mempool: 'Relayed.',
       },
     ],

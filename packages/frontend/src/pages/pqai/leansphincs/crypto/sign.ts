@@ -1,10 +1,10 @@
 /**
  * Signing (`sign` in `formal/Scheme/Spec.lean`): stateless and deterministic.
- * Starting from `R0 = Trunc_18(Keccak-256(SK.prf | P | FRAME | m))`, the signer
- * increments `R` modulo `2^144` until `digest(R, P, root, m)` lands in the
- * kept `2^b` top-tree leaves (~256 tries for standard, 1 for automated). It
+ * Starting from `R0 = Trunc_20(Keccak-256(SK.prf | P | FRAME | m))`, the signer
+ * increments `R` modulo `2^160` until `digest(R, P, root, m)` lands in the
+ * kept `2^b` top-tree leaves (~1,024 tries for standard, 1 for automated). It
  * then signs the FORS instance, rebuilds the two height-5 lower trees, and
- * attaches the cached top-tree path plus the `18 - b` surrogates.
+ * attaches the cached top-tree path plus the `20 - b` surrogates.
  */
 
 import {
@@ -38,7 +38,7 @@ import {
 import { type Layer, layerHeight, otsKeyOfIndex } from './types'
 import type { LayerSignature, Signature } from './verify'
 
-/** Increment an 18-byte big-endian unsigned integer by 1 modulo 2^144. */
+/** Increment a 20-byte big-endian unsigned integer by 1 modulo 2^160. */
 function incrementBe(bytes: Uint8Array): Uint8Array {
   const out = bytes.slice()
   for (let i = out.length - 1; i >= 0; i--) {
@@ -182,7 +182,7 @@ export function signWithKey(
 }
 
 export interface SignResult {
-  /** 5,646 bytes. */
+  /** 6,772 bytes. */
   signature: Uint8Array
   /** The WOTS+C counter of the bottom, middle and top layer. */
   counters: [number, number, number]
@@ -207,8 +207,8 @@ function toSignResult(sig: Signature, randomizerTrials: number): SignResult {
 }
 
 /**
- * Sign a 36-byte message using a prepared `SecretKey` (without rebuilding the
- * top tree). Averages ~76,707 permutations for the standard profile.
+ * Sign a 40-byte message using a prepared `SecretKey` (without rebuilding the
+ * top tree). Averages ~84,883 permutations for the standard profile.
  */
 export function signWithSecretKey(
   secretKey: SecretKey,
@@ -234,7 +234,7 @@ export function signWithSecretKey(
 }
 
 /**
- * Sign a 36-byte message directly from a 32-byte seed. Builds the kept top-tree
+ * Sign a 40-byte message directly from a 32-byte seed. Builds the kept top-tree
  * subtree once (`keygen`) and then signs.
  */
 export function sign(

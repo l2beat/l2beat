@@ -8,12 +8,14 @@ import {
   COUNTER_LEN,
   FORS_HEIGHT,
   FORS_TREES,
+  LEAF_INDEX_BYTES,
   MD_BYTES,
   N,
   SIG_SIZE,
   STANDARD_KEPT_HEIGHT,
   TARGET_SUM,
   TOP_HEIGHT,
+  TREE_INDEX_BYTES,
   TREE_OPENING_SIZE,
   V,
 } from '../../crypto/constants'
@@ -39,7 +41,7 @@ function shortHex(bytes: Uint8Array | null, n = 4): string {
   return `${full.slice(0, 2 + n * 2)}…${full.slice(-n * 2)}`
 }
 
-/** Interactive graphical tree trace + byte map of a 5,646-byte signature. */
+/** Interactive graphical tree trace + byte map of a 6,772-byte signature. */
 export function SignatureMap() {
   const { inspected, inspect } = useInspected()
   const trace = useInspectedTrace()
@@ -76,7 +78,7 @@ export function SignatureMap() {
         </div>
       )}
 
-      {/* Proportional 5,646-byte signature bar */}
+      {/* Proportional 6,772-byte signature bar */}
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-2">
           <Label
@@ -247,7 +249,7 @@ function LegendItem({
   )
 }
 
-/** Full 4-tier graphical SVG of the leanSPHINCS hypertree + 16 FORS trees. */
+/** Full 4-tier graphical SVG of the leanSPHINCS hypertree + 17 FORS trees. */
 function HypertreeTraceSvg({
   trace,
   selected,
@@ -281,7 +283,7 @@ function HypertreeTraceSvg({
   // Right labels: x = 630..776
   const centerX = 406
 
-  // Top tree geometry (h=18)
+  // Top tree geometry (h=20)
   const topLeft = 206
   const topRight = 606
   const topApexX = centerX
@@ -297,7 +299,7 @@ function HypertreeTraceSvg({
       8 +
       (topLeaf / (2 ** TOP_HEIGHT - 1)) * (topRight - topLeft - 16)
 
-  // Build 6-step schematic climb inside the top triangle (representing 18 levels)
+  // Build 6-step schematic climb inside the top triangle (representing 20 levels)
   const topClimbPoints: { x: number; y: number; sibX: number }[] = []
   const topSteps = 6
   for (let i = 0; i <= topSteps; i++) {
@@ -339,13 +341,13 @@ function HypertreeTraceSvg({
   const botApexX = binX(5, 0)
   const botLeafX = binX(0, botLeaf)
 
-  // 16 FORS mini triangles
+  // 17 FORS mini triangles
   const forsPkX = centerX
   const forsPkY = 446
   const forsYTop = 482
   const forsYBase = 522
   const forsStartX = 28
-  const forsSlot = 46.5
+  const forsSlot = 43.8
 
   return (
     <svg
@@ -388,11 +390,11 @@ function HypertreeTraceSvg({
         </text>
       </g>
 
-      {/* ── TIER 1: TOP TREE (h=18) ── */}
+      {/* ── TIER 1: TOP TREE (h=20) ── */}
       <g
         role="button"
         tabIndex={0}
-        aria-label={`Inspect Top tree, height 18, leaf ${formatNumberWithCommas(topLeaf)}, 976 bytes`}
+        aria-label={`Inspect Top tree, height 20, leaf ${formatNumberWithCommas(topLeaf)}, 1,204 bytes`}
         aria-pressed={selected === 'top'}
         onClick={() => onSelectPart('top')}
         onKeyDown={(e) => {
@@ -425,16 +427,16 @@ function HypertreeTraceSvg({
           Top tree
         </text>
         <text x={24} y={76} className="fill-secondary text-[11px]">
-          h = 18{DOT_SEPARATOR}262,144 leaves
+          h = 20{DOT_SEPARATOR}1,048,576 leaves
         </text>
         <text x={24} y={92} className="fill-primary font-mono text-[11px]">
           leaf #{formatNumberWithCommas(topLeaf)}
         </text>
-        <text x={24} y={108} className="fill-secondary text-[10px]">
-          18 siblings{DOT_SEPARATOR}976 B
+        <text x={24} y={108} className="fill-primary text-[10px]">
+          20 siblings{DOT_SEPARATOR}1,204 B
         </text>
         {top && (
-          <text x={24} y={124} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={124} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(top.counter)}
           </text>
         )}
@@ -462,7 +464,7 @@ function HypertreeTraceSvg({
           textAnchor="end"
           className="fill-secondary text-[10px]"
         >
-          {isPrunedHit ? '1,024 kept + 8 surrogates' : 'all 262,144 kept'}
+          {isPrunedHit ? '1,024 kept + 10 surrogates' : 'all 1,048,576 kept'}
         </text>
         <text
           x={776}
@@ -541,7 +543,7 @@ function HypertreeTraceSvg({
       <g
         role="button"
         tabIndex={0}
-        aria-label={`Inspect Middle tree, height 5, leaf ${midLeaf}, 742 bytes`}
+        aria-label={`Inspect Middle tree, height 5, leaf ${midLeaf}, 904 bytes`}
         aria-pressed={selected === 'middle'}
         onClick={() => onSelectPart('middle')}
         onKeyDown={(e) => {
@@ -578,11 +580,11 @@ function HypertreeTraceSvg({
         <text x={24} y={230} className="fill-primary font-mono text-[11px]">
           tree #{formatNumberWithCommas(middle?.key.tree ?? 0)}, leaf #{midLeaf}
         </text>
-        <text x={24} y={246} className="fill-secondary text-[10px]">
-          5 siblings{DOT_SEPARATOR}742 B
+        <text x={24} y={246} className="fill-primary text-[10px]">
+          5 siblings{DOT_SEPARATOR}904 B
         </text>
         {middle && (
-          <text x={24} y={262} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={262} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(middle.counter)}
           </text>
         )}
@@ -616,7 +618,7 @@ function HypertreeTraceSvg({
       <g
         role="button"
         tabIndex={0}
-        aria-label={`Inspect Bottom tree, height 5, leaf ${botLeaf}, 742 bytes`}
+        aria-label={`Inspect Bottom tree, height 5, leaf ${botLeaf}, 904 bytes`}
         aria-pressed={selected === 'bottom'}
         onClick={() => onSelectPart('bottom')}
         onKeyDown={(e) => {
@@ -654,11 +656,11 @@ function HypertreeTraceSvg({
           tree #{formatNumberWithCommas(bottom?.key.tree ?? fields.tree)}, leaf
           #{botLeaf}
         </text>
-        <text x={24} y={378} className="fill-secondary text-[10px]">
-          5 siblings{DOT_SEPARATOR}742 B
+        <text x={24} y={378} className="fill-primary text-[10px]">
+          5 siblings{DOT_SEPARATOR}904 B
         </text>
         {bottom && (
-          <text x={24} y={394} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={394} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(bottom.counter)}
           </text>
         )}
@@ -688,12 +690,12 @@ function HypertreeTraceSvg({
         />
       </g>
 
-      {/* ── TIER 4: 16 FORS TREES (h=10 each) ── */}
+      {/* ── TIER 4: 17 FORS TREES (h=10 each) ── */}
       <g>
         <g
           role="button"
           tabIndex={0}
-          aria-label="Inspect 16 FORS trees, height 10 each, 3,168 bytes"
+          aria-label="Inspect 17 FORS trees, height 10 each, 3,740 bytes"
           aria-pressed={selected === 'fors'}
           onClick={() => onSelectPart('fors')}
           onKeyDown={(e) => {
@@ -722,10 +724,10 @@ function HypertreeTraceSvg({
         {/* FORS PK hub dot at top edge, clear of all labels */}
         <circle cx={forsPkX} cy={forsPkY} r={4.5} className="fill-brand" />
 
-        {/* 16 mini triangles fanning cleanly into FORS PK */}
+        {/* 17 mini triangles fanning cleanly into FORS PK */}
         {trace.fors.map((t) => {
           const cx = forsStartX + t.tree * forsSlot + forsSlot / 2
-          const half = 17
+          const half = 16
           const isPicked = selected === 'fors' && selectedForsTree === t.tree
           const leafX = cx - half + 3 + (t.leafIndex / 1023) * (half * 2 - 6)
           return (
@@ -800,14 +802,14 @@ function HypertreeTraceSvg({
           )
         })}
 
-        {/* FORS footer label cleanly below the 16 triangles, zero overlap with fan lines */}
+        {/* FORS footer label cleanly below the 17 triangles, zero overlap with fan lines */}
         <text
           x={24}
           y={548}
           className="pointer-events-none fill-primary font-semibold text-[10.5px] uppercase"
         >
-          16 FORS trees (h = 10{DOT_SEPARATOR}1,024 leaves each{DOT_SEPARATOR}
-          3,168 B)
+          17 FORS trees (h = 10{DOT_SEPARATOR}1,024 leaves each{DOT_SEPARATOR}
+          3,740 B)
         </text>
         <text
           x={776}
@@ -823,7 +825,7 @@ function HypertreeTraceSvg({
       <g
         role="button"
         tabIndex={0}
-        aria-label="Inspect randomizer R and message digest, 18 bytes"
+        aria-label="Inspect randomizer R and message digest, 20 bytes"
         aria-pressed={selected === 'randomizer'}
         onClick={() => onSelectPart('randomizer')}
         onKeyDown={(e) => {
@@ -877,7 +879,7 @@ function HypertreeTraceSvg({
           className="fill-primary font-mono text-[10px]"
         >
           idx {formatNumberWithCommas(fields.idx)}
-          {DOT_SEPARATOR}16 FORS leaves{DOT_SEPARATOR}R: 18 B
+          {DOT_SEPARATOR}17 FORS leaves{DOT_SEPARATOR}R: 20 B
         </text>
       </g>
 
@@ -1070,7 +1072,7 @@ function WotsBridge({
   )
 }
 
-/** Zoomed-in SVG climb for a single Merkle path (FORS h=10, Bottom/Middle h=5, Top h=18). */
+/** Zoomed-in SVG climb for a single Merkle path (FORS h=10, Bottom/Middle h=5, Top h=20). */
 function MerkleClimbSvg({
   leafIndex,
   siblings,
@@ -1188,7 +1190,7 @@ function MerkleClimbSvg({
 
       <details className="rounded bg-surface-secondary px-2.5 py-2">
         <summary className="cursor-pointer select-none font-medium text-label-value-12 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
-          All {height} authentication siblings (full 18-byte hex)
+          All {height} authentication siblings (full {N}-byte hex)
         </summary>
         <ol className="mt-2 flex flex-col gap-1 font-mono text-label-value-12">
           {siblings.map((sib, z) => {
@@ -1238,27 +1240,32 @@ function RandomizerDetail({
   return (
     <div className="flex flex-col gap-3">
       <div className="grid gap-2 sm:grid-cols-3">
-        <Field label="R" detail="bytes 0–17 in signature">
-          <Hex bytes={randomizer} head={9} />
+        <Field label="R" detail={`bytes 0–${N - 1} in signature`}>
+          <Hex bytes={randomizer} head={10} />
         </Field>
-        <Field label="Message" detail="36 B">
-          <Hex bytes={message} head={9} />
+        <Field label="Message" detail="40 B">
+          <Hex bytes={message} head={10} />
         </Field>
-        <Field label="P (PK.seed)" detail="18 B">
-          <Hex bytes={publicKey.subarray(0, N)} head={9} />
+        <Field label="P (PK.seed)" detail={`${N} B`}>
+          <Hex bytes={publicKey.subarray(0, N)} head={10} />
         </Field>
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
         <div className="rounded bg-surface-secondary p-2">
-          <Label label="Digest bytes 0–19" detail="160 bits → 16 FORS picks" />
+          <Label label="Digest bytes 0–21" detail="170 bits → 17 FORS picks" />
           <div className="mt-1">
-            <Hex bytes={digest.subarray(0, MD_BYTES)} head={10} />
+            <Hex bytes={digest.subarray(0, MD_BYTES)} head={11} />
           </div>
         </div>
         <div className="rounded bg-surface-secondary p-2">
-          <Label label="Digest bytes 20–23" detail="28-bit idx" />
+          <Label label="Digest bytes 22–26" detail="30-bit idx" />
           <div className="mt-1">
-            <Hex bytes={digest.subarray(MD_BYTES, MD_BYTES + 4)} />
+            <Hex
+              bytes={digest.subarray(
+                MD_BYTES,
+                MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES,
+              )}
+            />
           </div>
           <p className="mt-1 text-label-value-12 text-secondary tabular-nums">
             top {formatNumberWithCommas(topLeaf)}
@@ -1267,17 +1274,22 @@ function RandomizerDetail({
           </p>
         </div>
         <div className="rounded bg-surface-secondary p-2">
-          <Label label="Digest bytes 24–31" detail="8 bytes unused" />
+          <Label label="Digest bytes 27–31" detail="5 bytes unused" />
           <div className="mt-1">
             <Hex
-              bytes={digest.subarray(MD_BYTES + 4)}
+              bytes={digest.subarray(
+                MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES,
+              )}
               className="text-secondary"
             />
           </div>
         </div>
       </div>
       <div className="flex flex-col gap-1">
-        <Label label="16 picked FORS leaves" detail="10 bits each, 0–1,023" />
+        <Label
+          label={`${FORS_TREES} picked FORS leaves`}
+          detail="10 bits each, 0–1,023"
+        />
         <div className="grid grid-cols-4 gap-1 sm:grid-cols-8">
           {fields.leaves.map((leaf, i) => (
             <div
@@ -1315,7 +1327,7 @@ function ForsDetail({
       <div className="flex flex-col gap-1.5">
         <Label
           label="Select FORS tree"
-          detail={`${TREE_OPENING_SIZE} B each = 18 B secret + ${FORS_HEIGHT} × 18 B siblings`}
+          detail={`${TREE_OPENING_SIZE} B each = ${N} B secret + ${FORS_HEIGHT} × ${N} B siblings`}
         />
         <div className="grid grid-cols-4 gap-1 sm:grid-cols-8">
           {trees.map((t) => {
@@ -1357,7 +1369,10 @@ function ForsDetail({
           <Hex bytes={active.root} />
         </Field>
         {forsPk && (
-          <Field label="FORS PK" detail="hash of all 16 tree roots">
+          <Field
+            label="FORS PK"
+            detail={`hash of all ${FORS_TREES} tree roots`}
+          >
             <Hex bytes={forsPk} />
           </Field>
         )}
@@ -1421,7 +1436,7 @@ function LayerDetail({
           </p>
         </div>
         <div className="rounded bg-surface-secondary px-2.5 py-1.5">
-          <Label label="36 WOTS+C chains" detail="648 B" />
+          <Label label={`${V} WOTS+C chains`} detail={`${V * N} B`} />
           <p className="text-label-value-12 text-primary tabular-nums">
             bytes {formatNumberWithCommas(chainsOffset)}–
             {formatNumberWithCommas(pathOffset - 1)}
@@ -1430,7 +1445,7 @@ function LayerDetail({
         <div className="rounded bg-surface-secondary px-2.5 py-1.5">
           <Label
             label="Merkle path"
-            detail={`${height} × 18 B = ${pathSize} B`}
+            detail={`${height} × ${N} B = ${pathSize} B`}
           />
           <p className="text-label-value-12 text-primary tabular-nums">
             bytes {formatNumberWithCommas(pathOffset)}–
@@ -1440,7 +1455,7 @@ function LayerDetail({
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <Field label={`Signs (${signsLabel})`} detail="18 B input">
+        <Field label={`Signs (${signsLabel})`} detail={`${N} B input`}>
           <Hex bytes={layer.message} />
         </Field>
         <Field
@@ -1453,7 +1468,7 @@ function LayerDetail({
 
       <div className="flex flex-col gap-1.5">
         <Label
-          label="36 codeword digits"
+          label={`${V} codeword digits`}
           detail={`${layer.digitSum === TARGET_SUM ? `sum ${layer.digitSum}, as required` : `sum ${layer.digitSum} (target ${TARGET_SUM})`}${DOT_SEPARATOR}click a digit to inspect its chain`}
         />
         <DigitStrip
