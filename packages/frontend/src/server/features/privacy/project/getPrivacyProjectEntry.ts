@@ -453,7 +453,7 @@ export async function getPrivacyProjectEntry(
 }
 
 /** Pools of fixed amounts by amount, smallest first; others as listed. */
-export function getPrivacyFlowsFilterAssets(
+function getPrivacyFlowsFilterAssets(
   assets: PrivacyAsset[],
 ): PrivacyFlowsFilterAsset[] {
   return assets.map((asset) => ({
