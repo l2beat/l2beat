@@ -1897,6 +1897,7 @@ export type PrivacyAnonymitySetDepositSource = {
       | 'privacyPoolsValue'
       | 'privacyPoolsV2Value'
       | 'railgunShield'
+      | 'starfishDeposit'
       | 'strk20Deposit'
       | 'tacitPayDeposit'
       | 'zkMoneyDeposit'
@@ -1979,6 +1980,25 @@ export type PrivacyFlowExtractorConfig =
       params: {
         tokenAddress: string
       }
+    }
+  | {
+      /**
+       * Tacit Starfish's Deposited of one asset (1 ETH, 2 TAC, 3 DAI,
+       * 4 wstETH), with the amount scaled from value units to base units. The
+       * anonymity set takes the event's refund address as the depositor. A
+       * deposit that goes back through reclaim still counts.
+       */
+      extractor: 'starfishDeposit'
+      params: { asset: number }
+    }
+  | {
+      /**
+       * Tacit Starfish's Published, one per block: the exits of one asset in
+       * the block's list, without the tip the block pays its leader. One log
+       * can hold several withdrawals.
+       */
+      extractor: 'starfishWithdrawal'
+      params: { asset: number }
     }
   | {
       /** Tacit Pay's Transact with a positive extAmount: the deposited value. */
