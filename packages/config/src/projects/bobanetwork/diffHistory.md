@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x144cd430f0c231a6e935886ced9b7ce7a08546ca
+
+# Diff at Thu, 17 Dec 2026 09:53:17 GMT:
+
+- id: 2664c353
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1794868564
+- current timestamp: 1794868564
+
+## Description
+
+Move proposer and challenger permissions from stale PermissionedDisputeGame address to DisputeGameFactory CWIA fields.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868564 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x67b2426fB1ba42c6168e53E1e40E116A4E963d60) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challengerFromDGF"}]
+    }
+```
+
+```diff
+    EOA (eth:0xf115011037999B39F0f89A40722AC8887a5f0515) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposerFromDGF"}]
+    }
+```
+
 Generated with discovered.json: 0xf659effbd580e80be7dd2f675be26fddd9fa9d72
 
 # Diff at Mon, 14 Dec 2026 17:52:44 GMT:

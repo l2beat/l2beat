@@ -1,7 +1,7 @@
 {
   "name": "cyber",
   "timestamp": 1797289000,
-  "configHash": "0xb301009ea55ba6e4bab420254c67ab3e0fdf108b4df5d2865c38b4419ec7d843",
+  "configHash": "0xe6caae6bc6da7b3c263d10ce4ef94126d18439b7913b28ad014212d063731928",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2499,7 +2499,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26631651 },
-  "permissionsConfigHash": "0x826babdcda879db46d82a2a6cd6951789a83c793d762997c0fd3b7d9a680cfe0",
+  "permissionsConfigHash": "0xc080640db2bae4c369a4f5fa7f4d00048c3da310dc0b2ade889384b0d72e64da",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -2605,6 +2605,16 @@
           "permission": "act",
           "from": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x6462d3fE96C89ECe3351673592406B0Acf5CbaD0": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x924B10d37392414b0813190F01DbaF6c3322E906",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challenger"
         }
       ]
     },
@@ -2737,6 +2747,16 @@
           "permission": "act",
           "from": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92",
           "role": ".GnosisSafe_modules"
+        }
+      ]
+    },
+    "eth:0xAA0F8C544a9DBBb8737197455d7E249A1Fa899Ab": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x924B10d37392414b0813190F01DbaF6c3322E906",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposer"
         }
       ]
     },

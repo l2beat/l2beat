@@ -1,7 +1,7 @@
 {
   "name": "orderly",
   "timestamp": 1796906280,
-  "configHash": "0xbf59f4904735222663575f1815e622ba0b10b8aa4b731ebd22820b42186c6407",
+  "configHash": "0xbe33a3dede6083d9d5b4ab161789ee8684e91b6bf8cfc8440a5575687e88f916",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2733,7 +2733,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26599845 },
-  "permissionsConfigHash": "0x0313f95d9cf92c8c7da949a07fe09a338194628da32854cf69a453bc08d44fb7",
+  "permissionsConfigHash": "0x63b0673066f7c9c72dff7bfe22e419085e9ffd2fc45d96900855f20075d429d1",
   "permissions": {
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -2757,6 +2757,12 @@
           "from": "eth:0x886B187C3D293B1449A3A0F23Ca9e2269E0f2664",
           "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
           "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xC8BF04A73704051E5E274F1B43B1F2F153Db2136",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challengerFromDGF"
         },
         {
           "permission": "interact",
@@ -2863,6 +2869,16 @@
           "permission": "act",
           "from": "eth:0xb570F4aD27e7De879A2E4F2F3DE27dBaBc20E9B9",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x74BaD482a7f73C8286F50D8Aa03e53b7d24A5f3B": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xC8BF04A73704051E5E274F1B43B1F2F153Db2136",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposerFromDGF"
         }
       ]
     },

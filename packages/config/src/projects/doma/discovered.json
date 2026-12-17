@@ -1,7 +1,7 @@
 {
   "name": "doma",
   "timestamp": 1796906280,
-  "configHash": "0xfaa3bd5179725bc0897ffbc1f399d058039cc190d3bb9de10ad41fb7e8007fd1",
+  "configHash": "0x58c1036ce25127c93899637d12bb0fe328bf140956a37c89e38815b68ce9e63d",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2578,7 +2578,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26599845 },
-  "permissionsConfigHash": "0x71926a6ab7d7bf94ce056f5299f135712f440f1981c2b4f58aebe422f9e8a4ca",
+  "permissionsConfigHash": "0xef1375876023d076f3e771cd93c8800e0d49072bfbb418991c60908917a380a9",
   "permissions": {
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -2596,6 +2596,12 @@
           "via": [
             { "address": "eth:0x61BCFA6D6712A551b61307B079Ed7F6Df970E13e" }
           ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x609Df4AE1f9f2E9d81d357C0a205A9e8d8d03F28",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challengerFromDGF"
         },
         {
           "permission": "interact",
@@ -2768,6 +2774,16 @@
           "permission": "upgrade",
           "from": "eth:0xCC8FbdCDD32C44F57091205B2056F70b88D04138",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0xa183053A9d22b9f2c44921532950A81Ddf7b10ac": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x609Df4AE1f9f2E9d81d357C0a205A9e8d8d03F28",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposerFromDGF"
         }
       ]
     },
