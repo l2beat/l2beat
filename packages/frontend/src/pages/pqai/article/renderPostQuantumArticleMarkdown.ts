@@ -168,7 +168,7 @@ function renderNewStack() {
 function renderRoadmap() {
   return joinBlocks([
     heading(3, 'What core developers are building'),
-    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not final yet.`,
+    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with spec freeze and remaining PFI decisions targeted for December 29.`,
     heading(4, 'Dates ahead'),
     bulletList(
       DECISIONS_DUE.map(

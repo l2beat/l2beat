@@ -32,13 +32,13 @@ export interface FrameExample {
 const SIGNATURE_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'secp256k1',
-  data: '64-byte claim + 65-byte signature',
+  data: '66-byte claim + 65-byte signature',
 }
 
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '64-byte claim + 36-byte public key + 5,646-byte signature',
+  data: '70-byte claim (36-byte public key + msg) + 5,646-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {

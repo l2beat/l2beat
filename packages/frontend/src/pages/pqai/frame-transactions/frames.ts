@@ -90,10 +90,10 @@ const MAX_VERIFY_GAS = 100_000
 const MAX_TX_GAS = 16_777_216
 const FRAME_TX_INTRINSIC_COST = 12_000
 const FLOOR_GAS_PER_BYTE = 64
-/** Minimum RLP byte lengths of protocol proof frames (64-byte claim + proof + RLP framing). */
+/** Minimum RLP byte lengths of protocol proof frames (66-to-70-byte claim + proof + RLP framing). */
 const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
-  secp256k1: 162,
-  leanSphincs: 5_781,
+  secp256k1: 164,
+  leanSphincs: 5_751,
 }
 const MIN_OTHER_FRAME_RLP_BYTES = 9
 
