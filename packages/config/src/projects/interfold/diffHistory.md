@@ -1,3 +1,58 @@
+Generated with discovered.json: 0x246aac2888fa81d2ebd8746289e5e4126ee3452e
+
+# Diff at Thu, 17 Dec 2026 10:04:16 GMT:
+
+- id: 8c8f0177
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797414474
+- current timestamp: 1797414474
+
+## Description
+
+Extract private immutable Honk ballot verifiers via constructorArgs on CRISPProgram V1/V2.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+    contract CRISPProgramV2 (eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
++++ description: Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.
+      values.ballotVerifier:
++        "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E"
+      values.constructorArgs:
++        {"_initialOwner":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","_risc0Verifier":"eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331","_honkVerifier":"eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E","_onchainHonkVerifier":"eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C","_dataAvailabilityVerifier":"eth:0xC038C7ba5717bDa886115e5d954085bce069069E","_availabilityFinalizationWindow":"10800","_inputAvailabilitySigner":"eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7","_imageId":"0x9d3e21fd7cc08e629cb467e5ca6bfc8e1a645b483bfd91b6b1648ced259110fc"}
++++ description: Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.
+      values.onchainBallotVerifier:
++        "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C"
+      fieldMeta.ballotVerifier:
++        {"description":"Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.","type":"CODE_CHANGE"}
+      fieldMeta.onchainBallotVerifier:
++        {"description":"Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.","type":"CODE_CHANGE"}
+    }
+```
+
+```diff
+    contract CRISPProgramV1 (eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
++++ description: Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.
+      values.ballotVerifier:
++        "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C"
+      values.constructorArgs:
++        {"_initialOwner":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","_risc0Verifier":"eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0","_honkVerifier":"eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C","_onchainHonkVerifier":"eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0","_imageId":"0x7ed0ddeb0cafa64228b51399dff5ea00696c2617f28636b05bd67e6c1506eac3"}
++++ description: Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.
+      values.onchainBallotVerifier:
++        "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0"
+      fieldMeta.ballotVerifier:
++        {"description":"Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.","type":"CODE_CHANGE"}
+      fieldMeta.onchainBallotVerifier:
++        {"description":"Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.","type":"CODE_CHANGE"}
+    }
+```
+
 Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
 
 # Diff at Wed, 16 Dec 2026 09:51:06 GMT:

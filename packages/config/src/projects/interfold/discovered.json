@@ -1868,6 +1868,17 @@
         "$precompiles": ["ecrecover"],
         "$precompilesIncomplete": true,
         "availabilityFinalizationWindow": 10800,
+        "ballotVerifier": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
+        "constructorArgs": {
+          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
+          "_risc0Verifier": "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331",
+          "_honkVerifier": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
+          "_onchainHonkVerifier": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
+          "_dataAvailabilityVerifier": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
+          "_availabilityFinalizationWindow": "10800",
+          "_inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+          "_imageId": "0x9d3e21fd7cc08e629cb467e5ca6bfc8e1a645b483bfd91b6b1648ced259110fc"
+        },
         "dataAvailabilityVerifier": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
         "eip712Domain": {
           "fields": "0x0f",
@@ -1885,6 +1896,7 @@
         "inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
         "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
         "MIN_VOTING_DURATION": 3600,
+        "onchainBallotVerifier": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "risc0Verifier": "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331",
         "TREE_DEPTH": 20
@@ -1914,6 +1926,14 @@
         "availabilityFinalizationWindow": {
           "description": "Immutable window after voting in which input availability must be finalized.",
           "type": "RISK_PARAMETER"
+        },
+        "ballotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
+          "type": "CODE_CHANGE"
+        },
+        "onchainBallotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
+          "type": "CODE_CHANGE"
         }
       },
       "implementationNames": {
@@ -3341,6 +3361,14 @@
         ],
         "$immutable": true,
         "$precompilesIncomplete": true,
+        "ballotVerifier": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
+        "constructorArgs": {
+          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
+          "_risc0Verifier": "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0",
+          "_honkVerifier": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
+          "_onchainHonkVerifier": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
+          "_imageId": "0x7ed0ddeb0cafa64228b51399dff5ea00696c2617f28636b05bd67e6c1506eac3"
+        },
         "eip712Domain": {
           "fields": "0x0f",
           "name": "CRISP",
@@ -3353,6 +3381,7 @@
         "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
         "imageId": "0x7ed0ddeb0cafa64228b51399dff5ea00696c2617f28636b05bd67e6c1506eac3",
         "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
+        "onchainBallotVerifier": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "risc0Verifier": "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0",
         "TREE_DEPTH": 20
@@ -3382,6 +3411,14 @@
         "availabilityFinalizationWindow": {
           "description": "Immutable window after voting in which input availability must be finalized.",
           "type": "RISK_PARAMETER"
+        },
+        "ballotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
+          "type": "CODE_CHANGE"
+        },
+        "onchainBallotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
+          "type": "CODE_CHANGE"
         }
       },
       "implementationNames": {
@@ -9204,7 +9241,7 @@
     "interfold/BondingRegistry": "0xfb0a79dcd5f386f65949470f906c196a59a3b3827bcb58fbf9d26f39e16d2e1c",
     "interfold/ChainlinkVrfRandomnessProvider": "0x288e9d662bd6ec1b644494a31643f7d25d2a5a73db51bb110028ecde018d07ce",
     "interfold/CiphernodeRegistry": "0x6c668ca0f4158f5a849e6dfcf1e4d686a5a994312f133a50c01e7bc97c0b7865",
-    "interfold/CRISPProgram": "0xbc5cf16d0e1b7b897793a7fc0df0c2e1fa3e390b75f50f20baf9f134b9fd520b",
+    "interfold/CRISPProgram": "0x972bc02c9ba0e45934a219063b2084512cd9a0c6dfde572c5441cfd32edd9d59",
     "interfold/CRISPProgramOpenVm": "0x20c8e5f718f43170d6a31408c745f042341cc5ade641c65ef5c6c1e8c17d54d9",
     "interfold/CrispVoting": "0x2e77bd08460dd06f751df79cf12ac20500e91ca3ce0bbebd774cee6eed0e7bbd",
     "interfold/DecryptionAggregatorVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
