@@ -20,6 +20,8 @@ import {
 export const PrivacyFlowsChartParams = v.object({
   projectIds: v.array(v.string()),
   range: ChartRange,
+  /** Only the flows of these buckets of the projects. All when left out. */
+  bucketIds: v.array(v.string()).optional(),
 })
 
 export type PrivacyFlowsChartParams = v.infer<typeof PrivacyFlowsChartParams>
@@ -54,7 +56,12 @@ export async function getPrivacyFlowsChart(
     ids: params.projectIds.map(ProjectId),
     select: ['privacyInfo'],
   })
-  const buckets = getPrivacyFlowBuckets(projects)
+  const buckets = getPrivacyFlowBuckets(projects).filter(
+    (bucket) => !params.bucketIds || params.bucketIds.includes(bucket.id),
+  )
+  if (params.bucketIds && buckets.length === 0) {
+    return { chart: [], syncedUntil: undefined }
+  }
   const records = await db.syncMetadata.getByFeatureAndIds(
     'privacy',
     buckets.map((bucket) => bucket.id),
@@ -67,7 +74,7 @@ export async function getPrivacyFlowsChart(
   )
   const step = UnixTime.periodToSeconds(resolution)
 
-  const [rows, firstTimestamp] = await Promise.all([
+  const [allRows, firstProjectTimestamp] = await Promise.all([
     db.privacyFlowEvent.getBucketedByProjectIds(
       params.projectIds,
       from,
@@ -76,6 +83,17 @@ export async function getPrivacyFlowsChart(
     ),
     db.privacyFlowEvent.getFirstTimestampByProjectIds(params.projectIds),
   ])
+  const rows = params.bucketIds
+    ? allRows.filter((row) => params.bucketIds?.includes(row.bucketId))
+    : allRows
+  // A bucket can start years after its project, so the chart starts with it.
+  const firstTimestamp =
+    params.bucketIds && firstProjectTimestamp !== undefined
+      ? Math.max(
+          firstProjectTimestamp,
+          Math.min(...buckets.map((bucket) => bucket.sinceTimestamp)),
+        )
+      : firstProjectTimestamp
 
   if (rows.length === 0) {
     if (from === null || to - step < from) {
