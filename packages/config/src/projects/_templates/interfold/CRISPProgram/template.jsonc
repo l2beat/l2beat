@@ -7,11 +7,6 @@
     "kind": "protocol",
     "reason": "In-flight CRISP voting rounds complete before new rounds use a replacement registered E3 program."
   },
-  "dependencies": {
-    "ballotVerifier": "fixed",
-    "onchainBallotVerifier": "fixed",
-    "constructorArgs": false
-  },
   "ignoreMethods": [
     "ballotDigest",
     "censusModeOf",
@@ -66,23 +61,6 @@
     "availabilityFinalizationWindow": {
       "description": "Immutable window after voting in which input availability must be finalized.",
       "type": "RISK_PARAMETER"
-    },
-    // The ballot verifiers are private immutables, readable only from the
-    // constructor arguments.
-    "constructorArgs": {
-      "handler": { "type": "constructorArgs", "nameArgs": true }
-    },
-    "ballotVerifier": {
-      "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
-      "type": "CODE_CHANGE",
-      "copy": "constructorArgs",
-      "edit": ["get", "_honkVerifier"]
-    },
-    "onchainBallotVerifier": {
-      "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot.",
-      "type": "CODE_CHANGE",
-      "copy": "constructorArgs",
-      "edit": ["get", "_onchainHonkVerifier"]
     }
   }
 }
