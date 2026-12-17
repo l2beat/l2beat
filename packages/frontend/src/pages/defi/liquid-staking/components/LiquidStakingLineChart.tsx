@@ -1,3 +1,4 @@
+import type { Milestone } from '@l2beat/config'
 import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
@@ -14,6 +15,7 @@ import {
   type ChartYAxis,
   TimeSeriesChart,
 } from '~/components/core/chart/TimeSeriesChart'
+import { getShownMilestones } from '../liquidStakingMilestones'
 
 export interface LiquidStakingChartSeries {
   key: string
@@ -52,6 +54,8 @@ interface Props {
   formatTooltipValue: (value: number, key: string, timestamp: number) => string
   formatTooltipDate: (timestamp: number) => string
   background?: LiquidStakingChartBackground
+  /** A protocol's ones (type `project`) show while its line does. */
+  milestones?: Milestone[]
 }
 
 /** One line per series over a daily grid, with an optional shaded background series. */
@@ -67,6 +71,7 @@ export function LiquidStakingLineChart({
   formatTooltipValue,
   formatTooltipDate,
   background,
+  milestones,
 }: Props) {
   // The legend follows the meta's order. The dashed benchmark and the shaded
   // background lead it, so their keys stay in view when the project keys
@@ -97,6 +102,10 @@ export function LiquidStakingLineChart({
 
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(chartMeta, hiddenKeys)
+  const shownMilestones = useMemo(
+    () => milestones && getShownMilestones(milestones, dataKeys),
+    [milestones, dataKeys],
+  )
 
   const chartSeries: ChartSeries<string, LiquidStakingChartData[number]>[] = [
     ...(background
@@ -121,6 +130,7 @@ export function LiquidStakingLineChart({
     <ChartContainer
       data={data}
       meta={chartMeta}
+      milestones={shownMilestones}
       isLoading={isLoading}
       isPlaceholderData={isPlaceholderData}
       interactiveLegend={{

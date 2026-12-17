@@ -27,6 +27,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["latestVerifier"],
           "description": "register new verifiers to be used starting from a given L2 batch index."
         }
       ]

@@ -11,6 +11,7 @@ import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { ChartRange } from '~/utils/range/range'
 import type { ZkCatalogEntry } from '../../../server/features/zk-catalog/getZkCatalogEntries'
 import { ZkCatalogHeader } from './components/ZkCatalogHeader'
+import { ZkCatalogTagWarnings } from './components/ZkCatalogTagWarnings'
 import { ZkCatalogTvsChart } from './components/ZkCatalogTvsChart'
 import { ZkCatalogTable } from './table/ZkCatalogTable'
 
@@ -25,12 +26,13 @@ export function ZkCatalogPage({ ...props }: Props) {
     <AppLayout {...props}>
       <HydrationBoundary state={props.queryState}>
         <SideNavLayout>
-          <ZkCatalogHeader />
-          <ZkCatalogTvsChart
-            provers={props.entries}
-            defaultRange={props.defaultChartRange}
-          />
           <TableFilterContextProvider>
+            <ZkCatalogHeader />
+            <ZkCatalogTagWarnings entries={props.entries} />
+            <ZkCatalogTvsChart
+              provers={props.entries}
+              defaultRange={props.defaultChartRange}
+            />
             <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 max-md:mt-4 max-md:px-4">
               <TableFilters entries={props.entries} />
               <TrustedSetupFrameworkLink />

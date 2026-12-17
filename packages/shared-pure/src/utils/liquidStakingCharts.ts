@@ -153,12 +153,48 @@ export function getLiquidStakingCostOfExitChartReads(
   return { days, from, to, readFrom: lookback, readTo: UnixTime(now) }
 }
 
+/**
+ * Snapshots whose exchange rate is known to be wrong, as when a compromised
+ * oracle inflated it: from `from` up to, but not including, `to`.
+ */
+export interface LiquidStakingBadRatePeriod {
+  /** The first snapshot with the wrong rate. */
+  from: number
+  /** The first snapshot with a right rate again. */
+  to: number
+}
+
+/** By project id. */
+export type LiquidStakingBadRatePeriods = ReadonlyMap<
+  string,
+  readonly LiquidStakingBadRatePeriod[]
+>
+
+/** The periods each project's config declares, for the charts. */
+export function getLiquidStakingBadRatePeriods(
+  projects: {
+    id: string
+    liquidStaking: {
+      tracking?: { badRatePeriods?: readonly LiquidStakingBadRatePeriod[] }
+    }
+  }[],
+): LiquidStakingBadRatePeriods {
+  return new Map(
+    projects.map((project) => [
+      project.id,
+      project.liquidStaking.tracking?.badRatePeriods ?? [],
+    ]),
+  )
+}
+
 export interface LiquidStakingYieldChartInputs {
   /** The chart's days, oldest first. */
   days: UnixTime[]
   projectIds: string[]
   /** The snapshots that start a day, in getLiquidStakingYieldChartReads's window. */
   snapshots: LiquidStakingSnapshotLike[]
+  /** A yield to or from a snapshot in one of a project's periods has no value. */
+  badRatePeriods: LiquidStakingBadRatePeriods
   /** Daily, oldest first, in the same window. */
   network: EthereumStakingDayLike[]
   /** USD per ETH, by timestamp. */
@@ -171,6 +207,11 @@ export interface LiquidStakingCostOfExitChartInputs {
   projectIds: string[]
   /** Hourly, oldest first, in getLiquidStakingCostOfExitChartReads's window. */
   snapshots: LiquidStakingSnapshotLike[]
+  /**
+   * As in the yield chart. On a day without a yield, a fee or a discount
+   * has no cost in days of it.
+   */
+  badRatePeriods: LiquidStakingBadRatePeriods
 }
 
 const DAY = UnixTime.DAY
@@ -182,7 +223,10 @@ export function computeLiquidStakingYieldChart(
   const rates = new Map(
     inputs.projectIds.map((id) => [
       id,
-      new ExchangeRates(inputs.snapshots.filter((s) => s.projectId === id)),
+      new ExchangeRates(
+        inputs.snapshots.filter((s) => s.projectId === id),
+        inputs.badRatePeriods.get(id),
+      ),
     ]),
   )
   const network = new NetworkSeries(inputs.network)
@@ -214,7 +258,10 @@ export function computeLiquidStakingCostOfExitChart(
   const byProject = new Map(
     inputs.projectIds.map((id) => [
       id,
-      new ExitCostSeries(inputs.snapshots.filter((s) => s.projectId === id)),
+      new ExitCostSeries(
+        inputs.snapshots.filter((s) => s.projectId === id),
+        inputs.badRatePeriods.get(id),
+      ),
     ]),
   )
 
@@ -236,7 +283,10 @@ export function computeLiquidStakingCostOfExitChart(
 class ExchangeRates {
   private readonly byTimestamp: Map<number, bigint>
 
-  constructor(snapshots: LiquidStakingSnapshotLike[]) {
+  constructor(
+    snapshots: LiquidStakingSnapshotLike[],
+    private readonly badRatePeriods: readonly LiquidStakingBadRatePeriod[] = [],
+  ) {
     this.byTimestamp = new Map(
       snapshots.map((s) => [s.timestamp, s.exchangeRate]),
     )
@@ -253,8 +303,14 @@ class ExchangeRates {
   /** ETH per token. */
   at(timestamp: number): number | undefined {
     const rate = this.byTimestamp.get(timestamp)
-    // A zero rate is a bad read, and would divide the yield by zero.
-    return rate !== undefined && rate > 0n ? weiToEth(rate) : undefined
+    // A zero rate is a bad read, and would divide the yield by zero. So is
+    // any rate in a period the project's config declares wrong.
+    const isDeclaredBad = this.badRatePeriods.some(
+      (period) => period.from <= timestamp && timestamp < period.to,
+    )
+    return rate !== undefined && rate > 0n && !isDeclaredBad
+      ? weiToEth(rate)
+      : undefined
   }
 }
 
@@ -285,8 +341,11 @@ class ExitCostSeries {
   /** The last snapshot's time. */
   private readonly now: number
 
-  constructor(snapshots: LiquidStakingSnapshotLike[]) {
-    this.rates = new ExchangeRates(snapshots)
+  constructor(
+    snapshots: LiquidStakingSnapshotLike[],
+    badRatePeriods?: readonly LiquidStakingBadRatePeriod[],
+  ) {
+    this.rates = new ExchangeRates(snapshots, badRatePeriods)
     this.hoursByDay = new Map()
     for (const snapshot of snapshots) {
       const day = UnixTime.toStartOf(snapshot.timestamp, 'day')

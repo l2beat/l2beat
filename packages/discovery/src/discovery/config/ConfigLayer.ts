@@ -12,6 +12,7 @@ import {
   mergeRecordByName,
   mergeRecordShallow,
   mergeWithPolicy,
+  overrideDefined,
   overrideScalar,
   replaceArray,
   unionStrings,
@@ -84,6 +85,8 @@ const fieldLayerPolicy: MergePolicy<FieldLayer> = {
 const contractLayerPolicy: MergePolicy<ContractLayer> = {
   discoverLibraries: overrideScalar,
   canActIndependently: overrideScalar,
+  dependencies: mergeRecordByName(overrideDefined),
+  nonBlockingSafeGuardFor: overrideScalar,
   ignoreDiscovery: overrideScalar,
   proxyType: overrideScalar,
   ignoreInWatchMode: unionStrings,
@@ -97,6 +100,7 @@ const contractLayerPolicy: MergePolicy<ContractLayer> = {
   categories: mergeRecordShallow,
   category: overrideScalar,
   critical: (base, override) => override ?? base,
+  retirement: overrideDefined,
   description: overrideScalar,
   references: replaceArray,
 }

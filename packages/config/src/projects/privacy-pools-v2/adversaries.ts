@@ -90,8 +90,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
-      exposureContinued: `The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. ${S.walletFingerprint('relayer')}`,
+        "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
+      exposureContinued: `The ASP posts an [approved list](#privacy-approved-list) update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. ${S.walletFingerprint('relayer')}`,
       interior: {
         sender: 'private',
         recipient: 'private',

@@ -1,3 +1,118 @@
+Generated with discovered.json: 0x98146a6ad9f3e1b67f30bf8b095dc327ab762a9e
+
+# Diff at Mon, 14 Dec 2026 17:52:59 GMT:
+
+- id: b803f36c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1782118661
+- current timestamp: 1782118661
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782118661 (main branch discovery), not current.
+
+```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC","eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b"]
+    }
+```
+
+```diff
+    contract AxelarGatewayProxyMultisig (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RootAxelarBridgeAdaptor (eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract StarkExchangeMigration (eth:0x58b5484F489f7858DC83a5a677338074b57de806) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkExchange (eth:0x5FDCCA53617f4d2b9134B29090C87D01058e27e9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x10cbBBb225BBEA137aC01F0F6D91CDB126BccaA6","eth:0x216e8577B504aC3dB213eDd261e47fffBb354248","eth:0x409F85D2207796b543b8abdB6a0E2490BB1483D1","eth:0x5eBb994EBC1c44815FbF2fA61a6E1f8368dcB0C7","eth:0x941f54cb53Dc1478Cb126a2Ba8a83b2130419dB5","eth:0xBC6EeB5111fEa2B5e9B2Bc534bBcbCa9568999a4","eth:0xCE5A537D4dA620DE59efA6F74a0A065732600c71"]
+    }
+```
+
+```diff
+    contract Operators (eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChildERC20 (eth:0x8804A8aA1F18f23aE8A456dD73806FdA3219FaD1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x616374696F6e2875696e74323536206e6F6e6365"]
+    }
+```
+
+```diff
+    contract VaultRootSenderAdapter (eth:0x9Fabd9Cc71f15b9Cfd717E117FBb9cfD9fC7cd32) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2d5d7d31F671F86C782533cc367F14109a082712","eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","eth:0x5FDCCA53617f4d2b9134B29090C87D01058e27e9"]
+    }
+```
+
+```diff
+    contract RootERC20BridgeFlowRate (eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract IMXAdminMultisig (eth:0xD2C37fC6fD89563187f3679304975655e448D192) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x9aa4441dc923885b9e4a7c9bc5053fe8b98f8f3f
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

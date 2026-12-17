@@ -18,12 +18,18 @@
       "critical": true
     },
     // OPContractsManagerV2 8.0.1, a separate deployment used to create this
-    // chain (SystemConfig.lastUsedOPCM). Ignored so discovery doesn't follow it
-    // into bare implementations; authority is the ProxyAdmin owner.
+    // chain (SystemConfig.lastUsedOPCM until Upgrade 21). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
     "eth:0xC19CBD026d1Bf9724fEF6A2DbF5e82eEae1b1277": {
       "ignoreDiscovery": true
     },
     "eth:0x9Ce712Ff84E02659846dc6450BB9b7642fE8bE5D": {
+      "ignoreDiscovery": true
+    },
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling, shared with the Superchain).
+    // Ignored so discovery doesn't follow it into bare implementations and
+    // Optimism's Superchain contracts; authority is the ProxyAdmin owner.
+    "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f": {
       "ignoreDiscovery": true
     },
     "eth:0x1De4f415Dc5bF6e458Cf32d13452c24A35Ec90e3": {

@@ -26,6 +26,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["bfvCiphertextVerifier"],
           "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
         }
       ]

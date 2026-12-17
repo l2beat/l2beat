@@ -8,6 +8,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
@@ -186,7 +187,9 @@ export const tornadoCash: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
     yellowWarning: undefined,
-    redWarning: undefined,
+    redWarning: {
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254 and no one can change or pause them, so anyone who can break the curve can forge withdrawals.`,
+    },
     emergencyWarning: undefined,
     reviewStatus: undefined,
     unverifiedContracts: [],
@@ -203,8 +206,8 @@ export const tornadoCash: BaseProject = {
       websites: ['https://app.ens.domains/tornadocash.eth?tab=records'],
       repositories: [
         'https://github.com/tornadocash/tornado-core',
-        // the fork that holds the pinned app's commit, linked at that commit
-        'https://github.com/torndao777-eng/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
+        // the DAO's repository, linked at the pinned app's commit
+        'https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       ],
       socialMedia: ['https://t.me/TornadoCashOfficialDAO'],
     },
@@ -345,7 +348,7 @@ export const tornadoCash: BaseProject = {
         rebuild: RECIPE,
       },
       source: {
-        repository: 'https://github.com/torndao777-eng/classic-ui',
+        repository: 'https://github.com/tornado-dao/classic-ui',
         commit: '4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       },
       checkedApps: [

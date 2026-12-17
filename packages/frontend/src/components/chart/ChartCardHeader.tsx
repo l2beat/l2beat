@@ -41,6 +41,7 @@ interface Props {
   isLoading?: boolean
   /** The figure is a previous query's, kept on screen while this one loads. */
   isPlaceholderData?: boolean
+  className?: string
 }
 
 /**
@@ -65,6 +66,7 @@ export function ChartCardHeader({
   rangeLabel,
   isLoading,
   isPlaceholderData,
+  className,
 }: Props) {
   const hasFigure = value !== undefined || isLoading
   const heading = (
@@ -95,7 +97,7 @@ export function ChartCardHeader({
   )
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex flex-col gap-1">
         <div
           className={cn(

@@ -3,5 +3,9 @@
   "displayName": "PreimageOracle",
   "critical": true,
   "description": "The PreimageOracle contract is used to load the required data from L1 for a dispute game.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "Open large-preimage proposals hold bonds until the challenge period completes."
+  },
   "ignoreMethods": ["zeroHashes"]
 }

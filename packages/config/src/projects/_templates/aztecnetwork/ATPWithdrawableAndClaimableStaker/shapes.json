@@ -8,5 +8,11 @@
     "hash": "0xdedad47dc80d82e89d8c6cd872c622e045234f9096fe5a384d21e54c4bc4ce8e",
     "address": "eth:0x11ED6b4a9D44cf8bC4e1763D08304eF20c998c95",
     "blockNumber": 24283306
+  },
+  "ATPWithdrawableStakerV2.sol": {
+    "hash": "0x84afecd85d1d9ed7f2f9f8b316801d06162216e983f4c661ef387b54762f4dd3",
+    "address": "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E",
+    "chain": "ethereum",
+    "blockNumber": 26440548
   }
 }

@@ -356,15 +356,29 @@ export const ethereum: BaseProject = {
         ],
       },
       {
-        // OP Stack, chainId 9134 (SystemConfig.l2ChainId)
-        projectId: ProjectId('giwa'),
-        name: 'GIWA',
+        // Operator unconfirmed: ethereum-lists/chains registers chainId 9134 (SystemConfig.l2ChainId)
+        // to GIWA, but no owner or role onchain links these deployments to it. The two share the
+        // inbox derived from the chain ID, so the batcher filter matters.
+        projectId: ProjectId('opstack-9134'),
+        name: 'OP Stack chain 9134',
         daTrackingConfig: [
           {
+            // SystemConfig 0xea20564c9cca1b2e35e88e7a75babcc74f7765c8
             type: 'ethereum',
             inbox: '0x00b4148589a62ec7ca2c46722940e4dd79306c8d',
             sequencers: ['0x0f3498258819bece3f47661b3e331bd36c1cf857'],
-            sinceBlock: 26063366,
+            sinceBlock: 26063331, // batcherHash set
+            untilBlock: 26067332, // last blob
+          },
+          {
+            // SystemConfig 0x0113972591a0fd3fccd943a7280725e47604afe2
+            type: 'ethereum',
+            inbox: '0x00b4148589a62ec7ca2c46722940e4dd79306c8d',
+            sequencers: [
+              '0x09953a0e002951bb1fa74bbd6bab78f8a02bc323',
+              '0x72bb4597b91cfbee430d7033de6610861a421b67',
+            ],
+            sinceBlock: 26620147,
           },
         ],
       },

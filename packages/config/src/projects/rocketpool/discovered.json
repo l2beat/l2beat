@@ -1,6 +1,6 @@
 {
   "name": "rocketpool",
-  "timestamp": 1795457619,
+  "timestamp": 1797289629,
   "configHash": "0xa6a9822ddd71880057980f9e2c341ca5e55c753ecf65ea6e21995f167d043aff",
   "entries": [
     {
@@ -18,9 +18,10 @@
       "sinceTimestamp": 1602667372,
       "sinceBlock": 11052984,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "get_deposit_count": "0x7d91270000000000",
-        "get_deposit_root": "0x725203a80150280d09f6a42569f069060753cf1bfbf3363e0e133fdd094a466c"
+        "get_deposit_count": "0x48aa270000000000",
+        "get_deposit_root": "0x979d697132404b26af437e928903b08a5db2bafd2bfe1ab781cbef2b2c58b19e"
       },
       "implementationNames": {
         "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa": "DepositContract"
@@ -39,7 +40,20 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1660521997,
       "sinceBlock": 15342811,
-      "values": { "$immutable": true, "version": 2 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x206E6f7420737570706C69656420612076616C69",
+          "eth:0x206e6F6465277320696e7669746174696f6e2074",
+          "eth:0x206e6F74207375636365737366756c4d656d6265",
+          "eth:0x7366756C6C7920726573706f6E64656420746f20",
+          "eth:0x7366756C726F636b657444414F4e6F6465547275",
+          "eth:0x74207061792045544820746f206368616C6C656e",
+          "eth:0x74207761697420666F7220746865206368616c6C",
+          "eth:0x74656453657474696e67734d656D626572735468"
+        ],
+        "$immutable": true,
+        "version": 2
+      },
       "implementationNames": {
         "eth:0x029d946F28F93399a5b0D09c879FC8c94E596AEb": "RocketDAONodeTrustedActions"
       },
@@ -59,6 +73,15 @@
       "sinceTimestamp": 1728694835,
       "sinceBlock": 20946112,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x20616c726561647920766F74656420746F207363",
+          "eth:0x656420746F2070726F6D6F746555736572206469",
+          "eth:0x65642c20696e207072656C61756E63682C206f72",
+          "eth:0x74616B696E67726f636b657444414f50726f746F",
+          "eth:0x74616b65546865206d696E69706f6F6C2063616e",
+          "eth:0x7461746520616c726561647920696E697469616c",
+          "eth:0x747269627574696F6e20616c7265616479207065"
+        ],
         "$immutable": true,
         "calculateNodeShare": [],
         "calculateUserShare": [],
@@ -113,6 +136,7 @@
       "sinceTimestamp": 1632979947,
       "sinceBlock": 13325236,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getAllottedRPLBalance": 0,
         "getLotClaimedRPLAmount": [],
@@ -143,6 +167,10 @@
       "sinceTimestamp": 1770607715,
       "sinceBlock": 24416526,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1B389D76a04d01026c5f5B0a125D4CCF26F9cd51",
+          "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
+        ],
         "$immutable": true,
         "getDelegate": "eth:0x0000000000000000000000000000000000000000",
         "getUseLatestDelegate": false
@@ -167,6 +195,7 @@
       "sinceTimestamp": 1717466363,
       "sinceBlock": 20015327,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getInflationIntervalRate": "1000133680617113500",
         "getInflationIntervalStartTime": 1633066914,
@@ -191,6 +220,7 @@
       "sinceTimestamp": 1632979917,
       "sinceBlock": 13325233,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressQueueStorage": "eth:0x44E31944E1A6F3b8F805E105B130F8bdb7E2EBd8",
         "addressSetStorage": "eth:0xD4ae2511dF21F367792bA4D67c6eb032171c6a16",
@@ -315,17 +345,18 @@
       "sinceTimestamp": 1770608255,
       "sinceBlock": 24416571,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "consensusThreshold": "51",
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getBalancesBlock": 26475898,
-        "getBalancesTimestamp": 1795414583,
-        "getETHUtilizationRate": "859682399081765471",
-        "getStakingETHBalance": "305764096935710728964185",
-        "getTotalETHBalance": "355670998106161205860488",
-        "getTotalRETHSupply": "302372327473799702490446",
+        "getBalancesBlock": 26626582,
+        "getBalancesTimestamp": 1797229223,
+        "getETHUtilizationRate": "995858822034492807",
+        "getStakingETHBalance": "352177294597784558836808",
+        "getTotalETHBalance": "353641788178672639981034",
+        "getTotalRETHSupply": "300269678922281647610727",
         "maxDelta": "2",
         "networkSettings": "eth:0x67Fd03a5095197D1aD1F932BC55E022C420b1153",
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
@@ -366,9 +397,10 @@
       "sinceTimestamp": 1728693083,
       "sinceBlock": 20945967,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getState": [6, 6, 6, 6],
-        "getTotal": 34,
+        "getTotal": 35,
         "version": 2
       },
       "implementationNames": {
@@ -390,6 +422,7 @@
       "sinceTimestamp": 1770607955,
       "sinceBlock": 24416546,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getAssignDepositsEnabled": true,
         "getDepositEnabled": true,
@@ -432,12 +465,13 @@
       "sinceTimestamp": 1717466111,
       "sinceBlock": 20015307,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getPricesBlock": 26475898,
-        "getRPLPrice": 657718408119851,
+        "getPricesBlock": 26626582,
+        "getRPLPrice": 786323243481822,
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
         "version": 4
       },
@@ -467,12 +501,13 @@
       "sinceTimestamp": 1728693479,
       "sinceBlock": 20945999,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
         "executeWindow": "28d",
-        "getTotal": 12,
+        "getTotal": 13,
         "proposalQuorum": "15",
         "proposalSettings": "eth:0xf6ad771dfB1cd10c66F688E251b5E5c21cbfDF81",
         "version": 2,
@@ -498,6 +533,7 @@
       "sinceTimestamp": 1770608123,
       "sinceBlock": 24416560,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "allowed_auction_auction_lot_bidding_enabled": true,
         "allowed_auction_auction_lot_create_enabled": true,
@@ -599,7 +635,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608375,
       "sinceBlock": 24416581,
-      "values": { "$immutable": true, "version": 3 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 3 },
       "implementationNames": {
         "eth:0x35A85d4c115801395e6E3abAa784Fb05826f129D": "RocketNodeDistributorDelegate"
       },
@@ -619,6 +655,7 @@
       "sinceTimestamp": 1728694739,
       "sinceBlock": 20946104,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getBidOnLotEnabled": true,
         "getCreateLotEnabled": false,
@@ -647,7 +684,13 @@
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632979935,
       "sinceBlock": 13325235,
-      "values": { "$immutable": true, "version": 1 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x69744E6F2076616c696420616d6f756e74206f66"
+        ],
+        "$immutable": true,
+        "version": 1
+      },
       "implementationNames": {
         "eth:0x3bDC69C4E5e13E52A65f5583c23EFB9636b469d6": "RocketVault"
       },
@@ -667,6 +710,7 @@
       "sinceTimestamp": 1770608027,
       "sinceBlock": 24416552,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getDissolvePenalty": "50000000000000000",
         "getLateNotifyFine": "50000000000000000",
@@ -697,6 +741,7 @@
       "sinceTimestamp": 1632980730,
       "sinceBlock": 13325311,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "capacity": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
         "version": 1
@@ -720,6 +765,9 @@
       "sinceTimestamp": 1667262551,
       "sinceBlock": 15871625,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D"
+        ],
         "$immutable": true,
         "errorCount": 691,
         "executed": true,
@@ -744,7 +792,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770607859,
       "sinceBlock": 24416538,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0x52590E8aaC140E2020f8F51695719922ebcCb6D6": "LinkedListStorage"
       },
@@ -764,6 +812,10 @@
       "sinceTimestamp": 1680940991,
       "sinceBlock": 17002378,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x560656C8947564363497E9C78A8BDEff8d3EFF33",
+          "eth:0x616D6520617320746865206578697374696e6720"
+        ],
         "$immutable": true,
         "getDelegate": "eth:0x0000000000000000000000000000000000000000",
         "getEffectiveDelegate": "eth:0x0000000000000000000000000000000000000000",
@@ -788,7 +840,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608567,
       "sinceBlock": 24416597,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0x569F5b3024054AB4049A50df223a747AFE18a891": "RocketNetworkSnapshotsTime"
       },
@@ -808,6 +860,7 @@
       "sinceTimestamp": 1770608615,
       "sinceBlock": 24416601,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "lockedA": true,
         "lockedB": true,
@@ -832,6 +885,9 @@
       "sinceTimestamp": 1717466423,
       "sinceBlock": 20015332,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D"
+        ],
         "$immutable": true,
         "executed": true,
         "locked": true,
@@ -856,6 +912,7 @@
       "sinceTimestamp": 1770607979,
       "sinceBlock": 24416548,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getAllowListedControllers": [],
         "getEffectiveNodeShare": "50000000000000000",
@@ -901,7 +958,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770607787,
       "sinceBlock": 24416532,
-      "values": { "$immutable": true, "version": 5 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 5 },
       "implementationNames": {
         "eth:0x6B13698c306a297Fee1383cdC2c65d63781D2D47": "RocketNodeDeposit"
       },
@@ -922,6 +979,7 @@
       "sinceTimestamp": 1751870639,
       "sinceBlock": 22865608,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -930,6 +988,7 @@
           "eth:0xFdcC80C42881C045a75651D5D09bc3BB4F86f538"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x8d337247346963a755c40227de202f3c2968bf1d4169b2025fd974d097286c5d",
         "getChainId": 1,
@@ -956,7 +1015,13 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1660520593,
       "sinceBlock": 15342714,
-      "values": { "$immutable": true, "version": 2 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7465642050726F706f73616c7320636f6e747261"
+        ],
+        "$immutable": true,
+        "version": 2
+      },
       "implementationNames": {
         "eth:0x7322c24752f79c05FFD1E2a6FCB97020C1C264F1": "RocketDAONodeTrustedSettingsRewards"
       },
@@ -980,7 +1045,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1680940955,
       "sinceBlock": 17002375,
-      "values": { "$immutable": true, "version": 2 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 2 },
       "implementationNames": {
         "eth:0x7B8c48256CaF462670f84c7e849cab216922B8D3": "RocketMinipoolFactory"
       },
@@ -1000,6 +1065,7 @@
       "sinceTimestamp": 1717465979,
       "sinceBlock": 20015296,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "memberCount": 1,
         "members": ["eth:0x6C565aF34f15dE064b56afEdF7B0F59C15bB20FE"],
@@ -1033,6 +1099,7 @@
       "sinceTimestamp": 1717466243,
       "sinceBlock": 20015318,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getRewardsClaimersNodePerc": "500000000000000000",
         "getRewardsClaimersPerc": {
@@ -1075,7 +1142,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1771897835,
       "sinceBlock": 24523581,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0x91003AD0e47d3B963467A22f2a42F92fdc161d22": "RocketUpgradeOneDotFourDissolveHotfix"
       },
@@ -1095,6 +1162,7 @@
       "sinceTimestamp": 1770608147,
       "sinceBlock": 24416562,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1155,6 +1223,7 @@
       "sinceTimestamp": 1770608075,
       "sinceBlock": 24416556,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1189,7 +1258,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608495,
       "sinceBlock": 24416591,
-      "values": { "$immutable": true, "version": 3 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 3 },
       "implementationNames": {
         "eth:0x994A9C49230FEC0c127B8F42D6c5288F02610AeD": "RocketNetworkVoting"
       },
@@ -1209,6 +1278,9 @@
       "sinceTimestamp": 1680941087,
       "sinceBlock": 17002385,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D"
+        ],
         "$immutable": true,
         "executed": true,
         "locked": true,
@@ -1239,6 +1311,7 @@
       "sinceTimestamp": 1770608231,
       "sinceBlock": 24416569,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getCurrentNodeShare": "50000000000000000",
         "getCurrentProtocolDAOShare": 0,
@@ -1270,6 +1343,7 @@
       "sinceTimestamp": 1680940883,
       "sinceBlock": 17002369,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getContainsLegacy": false,
         "getEffectiveCapacity": 0,
@@ -1304,6 +1378,7 @@
       "sinceTimestamp": 1770608543,
       "sinceBlock": 24416595,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1345,6 +1420,10 @@
       "sinceTimestamp": 1632980057,
       "sinceBlock": 13325246,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x75626D69747465642E636F756E744d696e69706F",
+          "eth:0x75626d69747465642E6E6F64655375626d697474"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1382,6 +1461,9 @@
       "sinceTimestamp": 1632980421,
       "sinceBlock": 13325283,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7465642050726F706f73616c7320636f6e747261"
+        ],
         "$immutable": true,
         "getActionTime": 2419200,
         "getCooldownTime": 172800,
@@ -1415,19 +1497,22 @@
       "sinceTimestamp": 1632980684,
       "sinceBlock": 13325304,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656420616C6C6F77616E63652062656c6F77207A"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
         "decimals": 18,
         "getCollateralRate": 0,
-        "getExchangeRate": "1176268347959122636",
-        "getTotalCollateral": 17,
+        "getExchangeRate": "1177747248566530141",
+        "getTotalCollateral": 1,
         "name": "Rocket Pool ETH",
         "networkSettings": "eth:0x67Fd03a5095197D1aD1F932BC55E022C420b1153",
         "symbol": "rETH",
         "targetCollateralRate": "1",
-        "totalSupply": "302368565906805031473915",
+        "totalSupply": "300249204690337059075121",
         "transferDelayBlocks": 0,
         "version": 1
       },
@@ -1459,6 +1544,7 @@
       "sinceTimestamp": 1770608051,
       "sinceBlock": 24416554,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getBondReductionEnabled": true,
         "getFullDepositUserAmount": "16000000000000000000",
@@ -1493,6 +1579,7 @@
       "sinceTimestamp": 1770607931,
       "sinceBlock": 24416544,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getBaseBondArray": ["4000000000000000000", "8000000000000000000"],
         "getDepositEnabled": true,
@@ -1524,7 +1611,14 @@
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632980330,
       "sinceBlock": 13325271,
-      "values": { "$immutable": true, "version": 1 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x20616C72656164792070617274206F6620746865",
+          "eth:0x50726f706F73616C7353656e646572206973206E"
+        ],
+        "$immutable": true,
+        "version": 1
+      },
       "implementationNames": {
         "eth:0xb0ec3F657ef43A615aB480FA8D5A53BF2c2f05d5": "RocketDAONodeTrustedProposals"
       },
@@ -1545,6 +1639,7 @@
       "sinceTimestamp": 1504750041,
       "sinceBlock": 4246532,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "decimals": 18,
         "exponent": "1000000000000000000",
@@ -1585,7 +1680,7 @@
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632980506,
       "sinceBlock": 13325290,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0xB50d513de40eE70A662c39207b4382a693f9e08D": "RocketDAOProtocolActions"
       },
@@ -1600,11 +1695,12 @@
         "0x0036cbc3f786192d7ffafe55ded82b12f008c9e2c73b469ef8d852f61d762179"
       ],
       "proxyType": "immutable",
-      "description": "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 8. Each seat carries one vote and a proposal passes once votes for it reach 4.08. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.",
+      "description": "Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 9. Each seat carries one vote and a proposal passes once votes for it reach 4.59. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.",
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632980313,
       "sinceBlock": 13325269,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1612,7 +1708,7 @@
         "getBootstrapModeDisabled": true,
         "getMemberMinRequired": 3,
         "memberBond": "1,750",
-        "memberCount": 8,
+        "memberCount": 9,
         "members": [
           "eth:0xD7F94c53691AFB5A616C6af96e7075c1FFA1D8eE",
           "eth:0x9f56F3aEed0E79f0e7612119ACa0bab15477cEC6",
@@ -1621,10 +1717,11 @@
           "eth:0x751683968FD078341C48B90bC657d6bAbc2339F7",
           "eth:0x2354628919e1D53D2a69cF700Cc53C4093977B94",
           "eth:0x8fB569C14b372430f9aF8B235940187b449d0dec",
-          "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb"
+          "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb",
+          "eth:0xf84913ace82fF20558D588149d675981Cf540723"
         ],
         "memberSettings": "eth:0xdA1AB39e62E0A5297AF44C7064E501b0613f0D01",
-        "quorumVotes": "4.08",
+        "quorumVotes": "4.59",
         "version": 1
       },
       "fieldMeta": {
@@ -1657,6 +1754,9 @@
       "sinceTimestamp": 1728694871,
       "sinceBlock": 20946115,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D"
+        ],
         "$immutable": true,
         "executed": true,
         "locked": true,
@@ -1681,6 +1781,7 @@
       "sinceTimestamp": 1787801843,
       "sinceBlock": 25843914,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "challengeBond": "10",
         "challengePeriod": "30m",
@@ -1717,6 +1818,9 @@
       "sinceTimestamp": 1660527396,
       "sinceBlock": 15343192,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D"
+        ],
         "$immutable": true,
         "executed": true,
         "setup": true,
@@ -1741,6 +1845,7 @@
       "sinceTimestamp": 1770608003,
       "sinceBlock": 24416550,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getActionTime": 2419200,
         "getExecuteTime": 2419200,
@@ -1770,6 +1875,11 @@
       "sinceTimestamp": 1770607667,
       "sinceBlock": 24416522,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xfF00000000000000000000000000000000000000"
+        ],
         "$immutable": true,
         "calculatePendingRewards": {
           "nodeRewards": 0,
@@ -1815,6 +1925,7 @@
       "sinceTimestamp": 1770607883,
       "sinceBlock": 24416540,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getBootstrapModeDisabled": true,
         "version": 3
@@ -1854,6 +1965,7 @@
       "sinceTimestamp": 1770608327,
       "sinceBlock": 24416577,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -1861,10 +1973,10 @@
         "getClaimIntervalsPassed": 0,
         "getClaimIntervalTime": 2419200,
         "getClaimIntervalTimeStart": 1795066539,
-        "getEthBalance": "2481864931613412271",
-        "getPendingETHRewards": "3859056017112177091",
-        "getPendingRPLRewards": "15406643009363188213072",
-        "getPendingVoterShare": "2481864931613412271",
+        "getEthBalance": "11148773474401972855",
+        "getPendingETHRewards": "52041221786218545880",
+        "getPendingRPLRewards": "80227106462198372360168",
+        "getPendingVoterShare": "11148773474401972855",
         "getRewardIndex": 56,
         "getRPLBalance": "3080504884177031823597",
         "oracleSet": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
@@ -1907,22 +2019,26 @@
       "sinceTimestamp": 1770607835,
       "sinceBlock": 24416536,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3bDC69C4E5e13E52A65f5583c23EFB9636b469d6",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
         "depositFee": "0.05",
         "depositSettings": "eth:0x227BE8dD01DF8ad9BED0178e4F8cEC2996C5c365",
-        "getBalance": "4336320333442741935",
+        "getBalance": "28336320333442741935",
         "getExcessBalance": 0,
-        "getExpressQueueLength": 215,
-        "getMaximumDepositAmount": "6021435663679666557258065",
+        "getExpressQueueLength": 231,
+        "getMaximumDepositAmount": "6022243663679666557258065",
         "getMinipoolQueueLength": 0,
-        "getNodeBalance": "2680000000000000000000",
-        "getQueueIndex": 4005,
-        "getStandardQueueLength": 455,
-        "getTotalQueueLength": 670,
-        "getUserBalance": "-2675663679666557258065",
+        "getNodeBalance": "2784000000000000000000",
+        "getQueueIndex": 4011,
+        "getStandardQueueLength": 465,
+        "getTotalQueueLength": 696,
+        "getUserBalance": "-2755663679666557258065",
         "maximumPoolSize": "6,000,000",
         "minimumDeposit": "0.01",
         "version": 4
@@ -1956,11 +2072,12 @@
       "sinceTimestamp": 1770607763,
       "sinceBlock": 24416530,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getNodeCount": 4169,
+        "getNodeCount": 4177,
         "nodeSettings": "eth:0xb02B883303e658Ddcd58D3871Dc4Ca0C91f0fc9D",
         "registrationState": true,
         "version": 5
@@ -1989,6 +2106,7 @@
       "sinceTimestamp": 1770607907,
       "sinceBlock": 24416542,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -2028,21 +2146,26 @@
       "sinceTimestamp": 1632980703,
       "sinceBlock": 13325306,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x206E6f74207375636365737366756C4552433230",
+          "eth:0x656420616C6C6F77616E63652062656c6F77207A",
+          "eth:0x74696E672052504c20636f6e7472616374207761"
+        ],
         "$immutable": true,
         "decimals": 18,
         "getInflationCalcTime": 1795066914,
         "getInflationIntervalRate": "1000133680617113500",
-        "getInflationIntervalsPassed": 4,
+        "getInflationIntervalsPassed": 25,
         "getInflationIntervalStartTime": 1633066914,
         "getInflationIntervalTime": 86400,
         "getInflationRewardsContractAddress": "eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD",
-        "inflationCalculate": "12326138125186156389475",
+        "inflationCalculate": "77146601578021340536571",
         "inflationInterval": "1d",
         "inflationRate": "1.0001336806171135",
         "name": "Rocket Pool Protocol",
         "symbol": "RPL",
         "totalSupply": "23046846689487920756648589",
-        "totalSwappedRPL": "17317537562553744786065615",
+        "totalSwappedRPL": "17319981627398797737974723",
         "version": 1
       },
       "implementationNames": {
@@ -2064,7 +2187,7 @@
       "deployerAddress": "eth:0x0cCF14983364A7735d369879603930Afe10df21e",
       "sinceTimestamp": 1632980759,
       "sinceBlock": 13325314,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0xD4ae2511dF21F367792bA4D67c6eb032171c6a16": "AddressSetStorage"
       },
@@ -2084,7 +2207,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1660520610,
       "sinceBlock": 15342715,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0xd4E96eF8eee8678dBFf4d535E033Ed1a4F7605b7": "RocketSmoothingPool"
       },
@@ -2103,7 +2226,13 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770607691,
       "sinceBlock": 24416524,
-      "values": { "$immutable": true, "version": 1 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73"
+        ],
+        "$immutable": true,
+        "version": 1
+      },
       "implementationNames": {
         "eth:0xD5bffeaa9f373B9C367132772FAA0b88e3F0E38b": "RocketMegapoolFactory"
       },
@@ -2128,6 +2257,9 @@
       "sinceTimestamp": 1632980397,
       "sinceBlock": 13325279,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x616c7320636f6E74726163742063616e20757064"
+        ],
         "$immutable": true,
         "getChallengeCooldown": 604800,
         "getChallengeCost": "1000000000000000000",
@@ -2157,6 +2289,7 @@
       "sinceTimestamp": 1770608447,
       "sinceBlock": 24416587,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -2188,7 +2321,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1660520802,
       "sinceBlock": 15342728,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0xe228017f77B3E0785e794e4c0a8A6b935bB4037C": "RocketNodeDistributorFactory"
       },
@@ -2207,7 +2340,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608279,
       "sinceBlock": 24416573,
-      "values": { "$immutable": true, "version": 2 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 2 },
       "implementationNames": {
         "eth:0xe37F2d9dFb7397caF671DF5190a5dFB601028f17": "RocketNetworkSnapshots"
       },
@@ -2226,7 +2359,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608519,
       "sinceBlock": 24416593,
-      "values": { "$immutable": true, "version": 3 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 3 },
       "implementationNames": {
         "eth:0xE4E2612EE8d7fdc8518Faea85770A3b9c886E2f5": "RocketMerkleDistributorMainnet"
       },
@@ -2246,6 +2379,9 @@
       "sinceTimestamp": 1680941015,
       "sinceBlock": 17002380,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x207468616E206C61756e63682074696d656F7574"
+        ],
         "$immutable": true,
         "getBondReductionWindowLength": 172800,
         "getBondReductionWindowStart": 43200,
@@ -2282,11 +2418,12 @@
       "sinceTimestamp": 1770608471,
       "sinceBlock": 24416589,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "getActiveMinipoolCount": 11028,
-        "getFinalisedMinipoolCount": 31287,
+        "getActiveMinipoolCount": 10943,
+        "getFinalisedMinipoolCount": 31372,
         "getMinipoolCount": 42315,
-        "getStakingMinipoolCount": 11018,
+        "getStakingMinipoolCount": 10933,
         "getVacantMinipoolCount": 0,
         "version": 6
       },
@@ -2309,6 +2446,7 @@
       "sinceTimestamp": 1632980070,
       "sinceBlock": 13325248,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -2347,7 +2485,13 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770608351,
       "sinceBlock": 24416579,
-      "values": { "$immutable": true, "version": 1 },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02"
+        ],
+        "$immutable": true,
+        "version": 1
+      },
       "implementationNames": {
         "eth:0xE9a114c50f26001443B91079Ab5573a90D2D8469": "BeaconStateVerifier"
       },
@@ -2366,7 +2510,7 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1717466003,
       "sinceBlock": 20015298,
-      "values": { "$immutable": true, "version": 1 },
+      "values": { "$bytecodeAddresses": [], "$immutable": true, "version": 1 },
       "implementationNames": {
         "eth:0xeaa442dF4Bb5394c66C8024eFb4979bEc89Eb59a": "RocketDAOSecurityActions"
       },
@@ -2386,6 +2530,7 @@
       "sinceTimestamp": 1770608303,
       "sinceBlock": 24416575,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -2425,13 +2570,17 @@
       "sinceTimestamp": 1770607811,
       "sinceBlock": 24416534,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3bDC69C4E5e13E52A65f5583c23EFB9636b469d6",
+          "eth:0xD33526068D116cE69F19A9ee46F0bd304F21A51f"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
         },
-        "getTotalLegacyStakedRPL": "4632232366264807483546887",
-        "getTotalMegapoolStakedRPL": "3407740350535780535906102",
-        "getTotalStakedRPL": "8039972716800588019452989",
+        "getTotalLegacyStakedRPL": "4600195095048475088494453",
+        "getTotalMegapoolStakedRPL": "3667805611632501887656333",
+        "getTotalStakedRPL": "8268000706680976976150786",
         "nodeSettings": "eth:0xb02B883303e658Ddcd58D3871Dc4Ca0C91f0fc9D",
         "unstakingPeriod": "28d",
         "version": 7
@@ -2455,7 +2604,12 @@
       "deployerAddress": "eth:0x27e80dB1f5a975f4C43C5eC163114E796cdB603D",
       "sinceTimestamp": 1770607739,
       "sinceBlock": 24416528,
-      "values": { "$immutable": true, "getValidatorCount": 5654, "version": 1 },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "getValidatorCount": 5708,
+        "version": 1
+      },
       "implementationNames": {
         "eth:0xf2CCd522Ba5fFEda28fe0389963845D61F342034": "RocketMegapoolManager"
       },
@@ -2475,6 +2629,7 @@
       "sinceTimestamp": 1770608591,
       "sinceBlock": 24416599,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getChallengeBond": "10000000000000000000",
         "getChallengePeriod": 1800,
@@ -2508,8 +2663,9 @@
       "sinceTimestamp": 1680940967,
       "sinceBlock": 17002376,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "getNodeDemand": "4336320333442741935",
+        "getNodeDemand": "28336320333442741935",
         "getNodeFee": "50000000000000000",
         "version": 2
       },
@@ -2517,6 +2673,11 @@
         "eth:0xf824e2d69dc7e7c073162C2bdE87dA4746d27a0f": "RocketNetworkFees"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0xf84913ace82fF20558D588149d675981Cf540723",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "RocketClaimDAO",
@@ -2532,6 +2693,7 @@
       "sinceTimestamp": 1770608399,
       "sinceBlock": 24416583,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "constructorArgs": {
           "_rocketStorageAddress": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46"
@@ -4327,8 +4489,8 @@
     "rocketpool/RocketUpgradeOneDotTwo": "0x327a0ba9225fde0a0eb14e2dc57a9de8dbdc2609e8145ddd325d2cc5099d7be5",
     "rocketpool/RocketVault": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0xf2e9c5ac03a2d89d268b61f5d6bb4c0e7ebfddf2d7c158a6d26e643eff96d919",
+  "usedBlockNumbers": { "ethereum": 26631703 },
+  "permissionsConfigHash": "0xc96d774ff718f56ed9b3c3f6f081556f12766bbd4d2ecf27a0866eeeb3ff1a3d",
   "permissions": {
     "eth:0x0cCF14983364A7735d369879603930Afe10df21e": {
       "receivedPermissions": [
@@ -4610,6 +4772,16 @@
           "from": "eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa",
           "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
           "role": ".governanceProposals"
+        }
+      ]
+    },
+    "eth:0xf84913ace82fF20558D588149d675981Cf540723": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9",
+          "description": "one seat of the oracle set: reports the network balances that price the staking token, the collateral token price, and the periodic rewards tree, and votes on operator penalties, member kicks, and contract upgrades.",
+          "role": ".members"
         }
       ]
     }

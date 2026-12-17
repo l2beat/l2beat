@@ -73,6 +73,7 @@
         "$immutable": false,
         "$implementation": "arb1:0xfb1bffC9d739B8D520DaF37dF666da4C687191EA",
         "$members": ["arb1:0x1B15bb40898Ca818E28C0448Ebac4165d5Dd0b5E"],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x2c3c37b161b4c8d556294d7e6c9bd1187d71d68041cc81f1e79c52839e3a7e2b",
         "getChainId": 42161,
@@ -113,6 +114,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x92329713Dc1a897D67a1C7f2a40eeeA83F5362CE",
         "$pastUpgrades": [
           [
@@ -287,6 +289,7 @@
       "sinceBlock": 269256316,
       "values": {
         "$admin": "arb1:0x401eCb1D350407f13ba348573E5630B83638E30D",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x5625F3f678087335BfA11c2b41E7582D3414431F",
         "$pastUpgrades": [
           [
@@ -333,6 +336,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x4b4fdb082b44490c9AEEd91C932c3E33AAbfF653",
         "$pastUpgrades": [
           [
@@ -397,6 +401,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x7be08B013de2b23a6329De51C4994f841dcE1a10",
         "$pastUpgrades": [
           [
@@ -706,6 +711,7 @@
           "arb1:0xa0C600a6e85bf225958FFAcC70B5FDDF9A059038",
           "arb1:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x8e983e66cfd245a874ba795dfb67eec98f9f6261d8eed2360f67db156c7d3a86",
         "getChainId": 42161,
@@ -756,6 +762,7 @@
       "sinceBlock": 262324820,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xd106EC93D2c1adaA65C4B17ffc7bB166Ce30DDAe",
         "$pastUpgrades": [
           [
@@ -809,6 +816,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x2A8ccC4829c0323b470357cffDaD492C789f9315",
         "$pastUpgrades": [
           [
@@ -857,6 +865,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xb6298031A9536600EBB8B59f3DD24b0e33d86008",
         "$pastUpgrades": [
           [
@@ -963,6 +972,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xD87f160f8c414d834cBDd9477c3D8c3ad1802255",
         "$pastUpgrades": [
           [
@@ -1085,6 +1095,7 @@
       "sinceBlock": 262324820,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x8b73Ef238ADaB31EBC7c05423d243c345241a22f",
         "$pastUpgrades": [
           [
@@ -1154,6 +1165,7 @@
       "sinceBlock": 262322617,
       "values": {
         "$admin": "arb1:0xd12478d6edD1db996313E2F4350F2FD99c118B6E",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xd2e4Cc9Ec636eC9cFE840A2cF6ca32B690fD921A",
         "$pastUpgrades": [
           [
@@ -1209,6 +1221,7 @@
           "arb1:0x9209D04e475Cb4780b75b31eCa5C3e8fb8e75b4C",
           "arb1:0x876D482379731F2fb2978C86BBc07f69BE7C6482"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xed81df6d2e565162dbc772fda77cdcebe0f704265c7c16deb0f4f3a391b101e0",
         "getChainId": 42161,

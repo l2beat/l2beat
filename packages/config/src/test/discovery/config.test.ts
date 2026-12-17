@@ -6,10 +6,13 @@ import {
   getHashToBeMatched,
   loadDiscoveriesForModelling,
   makeEntryStructureConfig,
+  readJsonc,
   TemplateService,
 } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { readdirSync, readFileSync } from 'fs'
+import { join } from 'path'
 import { isDeepStrictEqual } from 'util'
 import { layer2s } from '../../processing/layer2s'
 import { layer3s } from '../../processing/layer3s'
@@ -364,6 +367,161 @@ describe('discovery config.jsonc', () => {
     }
   })
 
+  it('model.lp files do not hardcode addresses', () => {
+    const files = collectFiles(paths.discovery, (name) => name === 'model.lp', [
+      '.flat',
+      '_clingo',
+    ])
+    for (const file of files) {
+      const hardcoded = findHardcodedModelAddresses(readFileSync(file, 'utf8'))
+      assert(
+        hardcoded.length === 0,
+        `${file} hardcodes address(es): ${hardcoded.join(', ')}. Reference discovered fields instead.`,
+      )
+    }
+  })
+
+  it('findHardcodedModelAddresses handles comments, quoted % strings, and 32-byte hex values', () => {
+    const addr = '0x1111111111111111111111111111111111111111'
+    const zero = '0x0000000000000000000000000000000000000000'
+    const bytes32 =
+      '0x1111111111111111111111111111111111111111222222222222222222222222'
+    expect(findHardcodedModelAddresses(`note("50%", "${addr}").`)).toEqual([
+      addr,
+    ])
+    expect(findHardcodedModelAddresses(`note("a\\"%", "${addr}").`)).toEqual([
+      addr,
+    ])
+    expect(
+      findHardcodedModelAddresses(`%* block ${addr} *%\nf(${zero}).`),
+    ).toEqual([])
+    expect(
+      findHardcodedModelAddresses(`% line ${addr}\nf(${bytes32}).`),
+    ).toEqual([])
+  })
+
+  it('mutability annotations have no misspelled keys and reference existing fields', () => {
+    const NEW_CONTRACT_KEYS = [
+      'retirement',
+      'dependencies',
+      'nonBlockingSafeGuardFor',
+    ]
+    const KNOWN_CONTRACT_KEYS = new Set([
+      '$schema',
+      '//',
+      'schema',
+      'name',
+      'displayName',
+      'categories',
+      'category',
+      'critical',
+      'description',
+      'references',
+      'fields',
+      'manualSourcePaths',
+      'discoverLibraries',
+      'canActIndependently',
+      'ignoreDiscovery',
+      'proxyType',
+      'ignoreInWatchMode',
+      'ignoreMethods',
+      'ignoreRelatives',
+      'methods',
+      'types',
+      ...NEW_CONTRACT_KEYS,
+    ])
+
+    const checkContractKeys = (obj: Record<string, unknown>, label: string) => {
+      for (const key of Object.keys(obj)) {
+        if (KNOWN_CONTRACT_KEYS.has(key)) continue
+        for (const target of NEW_CONTRACT_KEYS) {
+          if (
+            key.toLowerCase() === target.toLowerCase() ||
+            editDistance(key.toLowerCase(), target.toLowerCase()) <= 2
+          ) {
+            assert(
+              false,
+              `${label} has likely typo "${key}" (did you mean "${target}"?)`,
+            )
+          }
+        }
+      }
+    }
+
+    const files = collectFiles(
+      paths.discovery,
+      (name) => name === 'template.jsonc' || name === 'config.jsonc',
+      ['.flat'],
+    )
+    for (const file of files) {
+      const parsed = readJsonc(file) as unknown as Record<string, unknown>
+      if (file.endsWith('template.jsonc')) {
+        checkContractKeys(parsed, file)
+      } else {
+        const overrides = parsed.overrides as
+          | Record<string, Record<string, unknown>>
+          | undefined
+        for (const [addr, ov] of Object.entries(overrides ?? {})) {
+          if (ov && typeof ov === 'object') {
+            checkContractKeys(ov, `${file} [${addr}]`)
+          }
+        }
+      }
+    }
+
+    for (const c of configs) {
+      const discovery = discoveryOf(c.name)
+      for (const entry of discovery.entries) {
+        if (entry.type !== 'Contract') continue
+        const tplPerm =
+          entry.template !== undefined
+            ? templateService.loadContractPermissionTemplate(entry.template)
+            : undefined
+        const ovPerm = c.permission.overrides?.[entry.address.toString()]
+        const depKeys = new Set([
+          ...Object.keys(tplPerm?.dependencies ?? {}),
+          ...Object.keys(ovPerm?.dependencies ?? {}),
+        ])
+        const mutatedKeys = new Set<string>()
+        const actorFields = new Set([
+          ...Object.keys(tplPerm?.fields ?? {}),
+          ...Object.keys(ovPerm?.fields ?? {}),
+        ])
+        for (const actorField of actorFields) {
+          const perms =
+            ovPerm?.fields?.[actorField]?.permissions ??
+            tplPerm?.fields?.[actorField]?.permissions ??
+            []
+          for (const p of perms) {
+            for (const target of p.mutates ?? []) {
+              mutatedKeys.add(target)
+            }
+          }
+        }
+        if (depKeys.size === 0 && mutatedKeys.size === 0) continue
+
+        const tplStruct =
+          entry.template !== undefined
+            ? templateService.loadContractTemplate(entry.template)
+            : undefined
+        const knownFields = new Set([
+          ...Object.keys(entry.values ?? {}),
+          ...Object.keys(entry.errors ?? {}),
+          ...Object.keys(tplStruct?.fields ?? {}),
+          ...Object.keys(
+            c.structure.overrides?.[entry.address.toString()]?.fields ?? {},
+          ),
+        ])
+        for (const f of [...depKeys, ...mutatedKeys]) {
+          assert(
+            knownFields.has(f),
+            `${c.name} ${entry.name ?? entry.address} (${entry.template ?? 'no template'}): mutability annotation references unknown field "${f}"`,
+          )
+        }
+      }
+    }
+  })
+
   it('model-permissions is up to date', () => {
     for (const c of configs) {
       const discoveries = loadDiscoveriesForModelling(c.name, configReader)
@@ -392,6 +550,94 @@ describe('discovery config.jsonc', () => {
     }
   }).timeout(10_000)
 })
+
+function findHardcodedModelAddresses(source: string): string[] {
+  const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
+  const stripped = stripClingoComments(source)
+  return (
+    stripped.match(/(?<![0-9a-fA-F])0x[0-9a-fA-F]{40}(?![0-9a-fA-F])/g) ?? []
+  ).filter((addr) => addr.toLowerCase() !== ZERO_ADDRESS)
+}
+
+function stripClingoComments(source: string): string {
+  let out = ''
+  let i = 0
+  let inString = false
+  let blockDepth = 0
+  while (i < source.length) {
+    const ch = source[i]!
+    const next = source[i + 1]
+    if (blockDepth > 0) {
+      if (ch === '%' && next === '*') {
+        blockDepth++
+        i += 2
+      } else if (ch === '*' && next === '%') {
+        blockDepth--
+        i += 2
+      } else {
+        i++
+      }
+      continue
+    }
+    if (inString) {
+      out += ch
+      if (ch === '\\' && next !== undefined) {
+        out += next
+        i += 2
+      } else {
+        if (ch === '"') inString = false
+        i++
+      }
+      continue
+    }
+    if (ch === '"') {
+      inString = true
+      out += ch
+      i++
+    } else if (ch === '%' && next === '*') {
+      blockDepth = 1
+      i += 2
+    } else if (ch === '%') {
+      while (i < source.length && source[i] !== '\n') i++
+    } else {
+      out += ch
+      i++
+    }
+  }
+  return out
+}
+
+function editDistance(a: string, b: string): number {
+  const dp: number[] = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0]!
+    dp[0] = i
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j]!
+      dp[j] =
+        a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j]!, dp[j - 1]!)
+      prev = tmp
+    }
+  }
+  return dp[b.length]!
+}
+
+function collectFiles(
+  dir: string,
+  match: (name: string) => boolean,
+  skipDirs: string[],
+  out: string[] = [],
+): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (skipDirs.includes(entry.name)) continue
+      collectFiles(join(dir, entry.name), match, skipDirs, out)
+    } else if (match(entry.name)) {
+      out.push(join(dir, entry.name))
+    }
+  }
+  return out
+}
 
 function compareLeftKeysInRight(
   left: Record<string, any>,

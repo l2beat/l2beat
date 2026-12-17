@@ -31,6 +31,7 @@ import { PermissionsSection } from './sections/permissions/PermissionsSection'
 import { PrivacyAdversariesSection } from './sections/privacy/PrivacyAdversariesSection'
 import { PrivacyAdviceSection } from './sections/privacy/PrivacyAdviceSection'
 import { PrivacyAnonymitySetSection } from './sections/privacy/PrivacyAnonymitySetSection'
+import { PrivacyApprovedListSection } from './sections/privacy/PrivacyApprovedListSection'
 import { PrivacyAssetsBreakdownSection } from './sections/privacy/PrivacyAssetsBreakdownSection'
 import { PrivacyExitWindowSection } from './sections/privacy/PrivacyExitWindowSection'
 import { PrivacyFlowsSection } from './sections/privacy/PrivacyFlowsSection'
@@ -451,6 +452,14 @@ function renderSection(
     case 'PrivacyAnonymitySetSection':
       return (
         <PrivacyAnonymitySetSection
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    case 'PrivacyApprovedListSection':
+      return (
+        <PrivacyApprovedListSection
           key={item.props.id}
           {...{ nested, sectionOrder }}
           {...item.props}

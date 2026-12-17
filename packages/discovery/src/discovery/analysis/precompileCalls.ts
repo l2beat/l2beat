@@ -66,19 +66,46 @@ export function findPrecompileCalls(
   bytecode: Bytes,
   statesMax = STATES_MAX,
 ): PrecompileCalls {
+  const { calls, complete } = analyzePrecompileCalls(bytecode, statesMax)
+  return { calls, complete }
+}
+
+export function hasOnlyPrecompileStaticCalls(
+  bytecode: Bytes,
+  statesMax = STATES_MAX,
+): boolean {
+  const { complete, hasNonPrecompileStaticCall } = analyzePrecompileCalls(
+    bytecode,
+    statesMax,
+    true,
+  )
+  return complete && !hasNonPrecompileStaticCall
+}
+
+function analyzePrecompileCalls(
+  bytecode: Bytes,
+  statesMax = STATES_MAX,
+  widenUnkeyed = false,
+): PrecompileCalls & { hasNonPrecompileStaticCall: boolean } {
   const program = decode(bytecode.toBuffer())
   const calls = new Map<string, PrecompileCall>()
   const seen = new Set<string>()
   const pending: State[] = [{ pc: 0, stack: [] }]
   let complete = true
+  let hasNonPrecompileStaticCall = false
 
   while (pending.length > 0) {
-    const state = pending.pop()
-    assert(state !== undefined)
-    if (state.stack.length > STACK_SIZE_MAX) {
+    const rawState = pending.pop()
+    assert(rawState !== undefined)
+    if (rawState.stack.length > STACK_SIZE_MAX) {
       continue
     }
-    const key = stateKey(program, state)
+    // When proving that every STATICCALL targets a precompile, widen every
+    // stack slot omitted from `stateKey` to `undefined` before exploring so
+    // `stateKey` is exact on the abstract state and never merges distinct
+    // non-precompile targets under a precompile-only state.
+    const state = widenUnkeyed ? widenState(program, rawState) : rawState
+    const key = stateKey(program, state, widenUnkeyed)
     if (seen.has(key)) {
       continue
     }
@@ -100,11 +127,14 @@ export function findPrecompileCalls(
     if (result.unresolvedJump) {
       complete = false
     }
+    if (result.hasNonPrecompileStaticCall) {
+      hasNonPrecompileStaticCall = true
+    }
   }
   const sortedCalls = [...calls.values()].sort(
     (a, b) => a.pc - b.pc || a.precompile.localeCompare(b.precompile),
   )
-  return { calls: sortedCalls, complete }
+  return { calls: sortedCalls, complete, hasNonPrecompileStaticCall }
 }
 
 function decode(code: Uint8Array): Program {
@@ -137,11 +167,29 @@ function isJumpTarget(program: Program, value: Value): value is bigint {
   )
 }
 
-function stateKey(program: Program, state: State): string {
+function widenState(program: Program, state: State): State {
+  return {
+    pc: state.pc,
+    stack: state.stack.map((value) =>
+      isJumpTarget(program, value) || isAnyPrecompileAddress(value)
+        ? value
+        : undefined,
+    ),
+  }
+}
+
+function stateKey(
+  program: Program,
+  state: State,
+  includeAllPrecompiles: boolean,
+): string {
   let key = `${state.pc}:${state.stack.length}`
   for (let i = 0; i < state.stack.length; i++) {
     const value = state.stack[i]
-    if (isJumpTarget(program, value) || isPrecompile(value)) {
+    const keep = includeAllPrecompiles
+      ? isJumpTarget(program, value) || isAnyPrecompileAddress(value)
+      : isJumpTarget(program, value) || isPrecompile(value)
+    if (keep && value !== undefined) {
       key += `,${i}=${value.toString(16)}`
     }
   }
@@ -171,6 +219,7 @@ interface BlockResult {
   next: State[]
   calls: PrecompileCall[]
   unresolvedJump: boolean
+  hasNonPrecompileStaticCall: boolean
 }
 
 function runBlock(program: Program, state: State): BlockResult {
@@ -179,6 +228,7 @@ function runBlock(program: Program, state: State): BlockResult {
   const next: State[] = []
   const calls: PrecompileCall[] = []
   let unresolvedJump = false
+  let hasNonPrecompileStaticCall = false
   const jumpTo = (target: Value) => {
     if (target === undefined) {
       unresolvedJump = true
@@ -207,7 +257,11 @@ function runBlock(program: Program, state: State): BlockResult {
       stack[top] = stack[top - depth]
       stack[top - depth] = swapped
     } else if (isCall(op)) {
-      const precompile = precompileAt(stack[stack.length - 2])
+      const target = stack[stack.length - 2]
+      const precompile = precompileAt(target)
+      if (op === OPCODES.STATICCALL.code && !isAnyPrecompileAddress(target)) {
+        hasNonPrecompileStaticCall = true
+      }
       if (!applyOpcode(op, stack)) break
       if (precompile !== undefined) {
         calls.push({ precompile, pc })
@@ -225,7 +279,13 @@ function runBlock(program: Program, state: State): BlockResult {
       break
     }
   }
-  return { next, calls, unresolvedJump }
+  return { next, calls, unresolvedJump, hasNonPrecompileStaticCall }
+}
+
+function isAnyPrecompileAddress(target: Value): boolean {
+  if (target === undefined) return false
+  const addr = target & ADDRESS_MASK
+  return (addr >= 1n && addr <= 0x11n) || addr === 0x100n
 }
 
 function isCall(op: number): boolean {

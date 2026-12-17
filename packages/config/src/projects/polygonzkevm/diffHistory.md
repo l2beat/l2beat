@@ -1,3 +1,208 @@
+Generated with discovered.json: 0x1b62791112b020337e109bf89296d16165bc0c78
+
+# Diff at Wed, 16 Dec 2026 11:45:20 GMT:
+
+- id: 5e2a936c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796303887
+- current timestamp: 1796303887
+
+## Description
+
+Model Timelock normal delay and emergency instant execution as separate paths
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796303887 (main branch discovery), not current.
+
+```diff
+    external contract PolygonAdminMultisig (eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","description":"add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.","role":".addPpRouteAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.0.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","description":"upgrade the implementation of wrapped tokens deployed by the bridge.","role":".proxiedTokensManager","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.4.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","description":"manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.","role":".defaultAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.6.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.15:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.16:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC"}
+      receivedPermissions.17:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.18:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.11.via.0.delay:
+-        259200
+      receivedPermissions.11.via.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.11.via.0:
++        {"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"}
+      receivedPermissions.11.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.11.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.11.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.11.delay:
+-        259200
+      receivedPermissions.11.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.11.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.12.via:
++        [{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]
+      receivedPermissions.12.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.12.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.12.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.12.delay:
+-        259200
+      receivedPermissions.12.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.12.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.13.via.1.delay:
+-        259200
+      receivedPermissions.13.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.13.from:
+-        "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.14.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.14.from:
+-        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.15.via.1.delay:
+-        259200
+      receivedPermissions.15.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.15.from:
+-        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
++        "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+      receivedPermissions.16.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        259200
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.1.delay:
+-        259200
+      directlyReceivedPermissions.5.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.5.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
+      directlyReceivedPermissions.5.delay:
+-        259200
+    }
+```
+
+Generated with discovered.json: 0x50a34132557c632c24b1c955577c50afdf17a230
+
+# Diff at Mon, 14 Dec 2026 17:53:10 GMT:
+
+- id: 91bcd964
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796303887
+- current timestamp: 1796303887
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796303887 (main branch discovery), not current.
+
+```diff
+    contract daiBridge (eth:0x4A27aC91c5cD3768F140ECabDe3FC2B2d92eDb98) [N/A] {
+    +++ description: Custom Bridge escrow for DAI bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xF684f2CB299cCDaAB483ffc1573B82f40C6b775b"]
+    }
+```
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the polygon zkEVM Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"]
+    }
+```
+
+```diff
+    contract usdcBridge (eth:0x70E70e58ed7B1Cec0D8ef7464072ED8A52d755eB) [N/A] {
+    +++ description: Custom Bridge escrow for USDC bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0xA4e6762eAAf259DA74696F46fAAF79bA9DdE14E6"]
+    }
+```
+
+```diff
+    contract wstETHBridge (eth:0xf0CDE1E7F0FAD79771cd526b1Eb0A12F69582C01) [N/A] {
+    +++ description: Custom Bridge escrow for wstETH bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x18FED1E19dC564DC917D203be9d40790472D22e9"]
+    }
+```
+
+```diff
+    contract Polygon zkEVM Multisig (eth:0xf694C9e3a34f5Fa48b6f3a0Ff186C1c6c4FcE904) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x1c9e632b20bf680f71cf57feb37b15cab7ceb7b5
 
 # Diff at Mon, 07 Dec 2026 10:11:26 GMT:

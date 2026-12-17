@@ -14,6 +14,7 @@ import { BlobFeeRepository } from './repositories/BlobFeeRepository'
 import { BlobsRepository } from './repositories/BlobsRepository'
 import { CropAttestationRepository } from './repositories/CropAttestationRepository'
 import { CurrentPriceRepository } from './repositories/CurrentPriceRepository'
+import { CurveVerifyingTxsDailyRepository } from './repositories/CurveVerifyingTxsDailyRepository'
 import { DaBeatStatsRepository } from './repositories/DaBeatStatsRepository'
 import { DataAvailabilityRepository } from './repositories/DataAvailabilityRepository'
 import { DefiTvlRepository } from './repositories/DefiTvlRepository'
@@ -48,6 +49,7 @@ import { LiveBlockRepository } from './repositories/LiveBlockRepository'
 import { LivenessRepository } from './repositories/LivenessRepository'
 import { NotificationsRepository } from './repositories/NotificationsRepository'
 import { PrivacyAnonymitySetEventRepository } from './repositories/PrivacyAnonymitySetEventRepository'
+import { PrivacyApprovedListUpdateRepository } from './repositories/PrivacyApprovedListUpdateRepository'
 import { PrivacyBlockTimestampRepository } from './repositories/PrivacyBlockTimestampRepository'
 import { PrivacyFlowEventRepository } from './repositories/PrivacyFlowEventRepository'
 import { PrivacyPriceRepository } from './repositories/PrivacyPriceRepository'
@@ -147,6 +149,10 @@ export function createDatabase(
     gasFeesTipPayersDaily: new GasFeesTipPayersDailyRepository(db),
     // #endregion
 
+    // #region Post-quantum
+    curveVerifyingTxsDaily: new CurveVerifyingTxsDailyRepository(db),
+    // #endregion
+
     // #region UIF
     indexerConfiguration: new IndexerConfigurationRepository(db),
     indexerState: new IndexerStateRepository(db),
@@ -169,6 +175,7 @@ export function createDatabase(
 
     // #region Privacy
     privacyAnonymitySetEvent: new PrivacyAnonymitySetEventRepository(db),
+    privacyApprovedListUpdate: new PrivacyApprovedListUpdateRepository(db),
     privacyBlockTimestamp: new PrivacyBlockTimestampRepository(db),
     privacyFlowEvent: new PrivacyFlowEventRepository(db),
     privacyPrice: new PrivacyPriceRepository(db),

@@ -89,7 +89,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry, and replace the vault's verifiers, registries and tree limits."
+          "description": "replace the vault's verifiers, registries and tree limits."
         }
       ]
     },

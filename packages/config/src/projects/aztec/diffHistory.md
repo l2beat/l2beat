@@ -1,3 +1,56 @@
+Generated with discovered.json: 0x87b17bdc7bd4745bc17c7d4de8c9e74231c9957d
+
+# Diff at Mon, 14 Dec 2026 17:52:42 GMT:
+
+- id: edaa109e
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1747043363
+- current timestamp: 1747043363
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1747043363 (main branch discovery), not current.
+
+```diff
+    contract AztecFeeDistributor (eth:0x41A57F5581aDf11b25F3eDb7C1DB19f18bb76734) [aztecv1/AztecFeeDistributor] {
+    +++ description: Contract responsible for collecting transaction fees and reimbursing gas to whitelisted Rollup Providers.
+      values.$bytecodeAddresses:
++        ["eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f","eth:0x64732d6D6174682d6164642d6F766572666c6f77","eth:0x64732d6D6174682d6d756C2d6f766572666c6f77","eth:0x737901bea3eeb88459df9ef1BE8fF3Ae1B42A2ba","eth:0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+    }
+```
+
+```diff
+    contract TurboVerifier (eth:0x48Cb7BA00D087541dC8E2B3738f80fDd1FEe8Ce8) [aztecv1/TurboVerifier] {
+    +++ description: Turbo Plonk ZK verifier.
+      values.$bytecodeAddresses:
++        ["eth:0xF3761B450571a49Fa8e2aF6e37e1Eb3516209d56"]
+    }
+```
+
+```diff
+    contract RollupProcessor (eth:0x737901bea3eeb88459df9ef1BE8fF3Ae1B42A2ba) [aztecv1/RollupProcessor] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Aztec Multisig (eth:0xE298a76986336686CC3566469e3520d23D1a8aaD) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x2d757ed1bb8fae38504ce4ea247122fdd27c3ee6
 
 # Diff at Fri, 15 May 2026 12:35:41 GMT:

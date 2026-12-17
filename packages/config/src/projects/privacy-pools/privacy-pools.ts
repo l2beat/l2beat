@@ -5,6 +5,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
@@ -79,7 +80,9 @@ export const privacyPools: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
     yellowWarning: undefined,
-    redWarning: undefined,
+    redWarning: {
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254, and the pools and their verifiers are immutable, so anyone who can break the curve can forge withdrawals. The multisig can upgrade the Entrypoint, not the pools.`,
+    },
     emergencyWarning: undefined,
     reviewStatus: undefined,
     unverifiedContracts: [],
@@ -194,15 +197,35 @@ export const privacyPools: BaseProject = {
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {
-      name: 'v1.privacypools.com',
-      url: 'https://v1.privacypools.com',
-      since: '2026-09-16',
-      delivery: { type: 'hosted' },
+      name: 'Ambire extension',
+      icon: 'ambire',
+      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.2',
+      since: '2026-12-16',
+      delivery: {
+        type: 'pinned',
+        pin: {
+          type: 'sha256',
+          file: 'ambire-extension-v7.2.2-webkit.zip',
+          hash: '770bd4ae74ab44421c95f77e237e9fddde3baa5bbd8dc3e12bd69b51efe5484c',
+        },
+        rebuild:
+          'https://github.com/AmbireTech/extension/blob/204a05b33c6ad8fe08c3947fd5533874e9b5bb0a/.github/workflows/build-extensions.yml',
+      },
+      version: '7.2.2',
       source: {
-        repository: 'https://github.com/0xbow-io/privacy-pools-website',
-        commit: '8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76',
+        repository: 'https://github.com/AmbireTech/extension',
+        commit: '204a05b33c6ad8fe08c3947fd5533874e9b5bb0a',
       },
       checkedApps: [
+        {
+          name: 'v1.privacypools.com',
+          icon: 'privacy-pools',
+          finding:
+            "0xbow serves the website anew at each visit, so a changed build could read the user's recovery phrase.",
+          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+          source: 'https://v1.privacypools.com',
+          checked: '2026-12-16',
+        },
         {
           name: 'Cloaked web app',
           icon: 'cloaked',
@@ -210,38 +233,30 @@ export const privacyPools: BaseProject = {
             'Its relay submits both the deposit and the withdrawal, and Cloaked keeps which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
-          checked: '2026-10-30',
+          checked: '2026-12-16',
         },
         {
           name: 'moneysurfer',
           finding:
             'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
-          fix: "Start every sync at the pool's deployment block, as v1.privacypools.com does.",
+          fix: "Start every sync at the pool's deployment block.",
           source:
-            'https://github.com/microprivacy/moneysurfer/blob/32893bac45ee8fde9e8c0c2a991c1cf5043126f2/src/v1/chain.ts#L458-L495',
+            'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
         },
         {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
             'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
-          fix: 'Offer the relayers v1.privacypools.com uses as a withdrawal path.',
+          fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',
-        },
-        {
-          name: 'Ambire extension',
-          icon: 'ambire',
-          finding:
-            "By default, Ambire's RPC gets the depositing account and each recipient as it is typed, so it can link deposit and withdrawal.",
-          fix: 'Give the private account a session of its own that loads no public account, as the recovery phrase sign-in on v1.privacypools.com does.',
-          source:
-            'https://github.com/AmbireTech/extension/blob/93b1edbf05aee3c797aefcd469dd2f6cee528030/src/common/hooks/useReverseLookup/useReverseLookup.tsx#L33-L57',
         },
       ],
     },
     trackedOn: ['ethereum'],
-    // Chains v1.privacypools.com serves (src/config/chainData.ts).
+    // Chains v1.privacypools.com serves (src/config/chainData.ts). Ambire serves
+    // Ethereum only.
     runsOn: [ProjectId('arbitrum'), ProjectId('optimism')],
     tokens: getPrivacyTokens(),
     relayerTracking: {
@@ -254,6 +269,11 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
+    approvedList: {
+      registry: ENTRYPOINT.address,
+      sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
+      extractor: 'privacyPoolsRootUpdated',
+    },
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
@@ -262,9 +282,9 @@ export const privacyPools: BaseProject = {
             'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.none,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           description:
-            "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
+            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
@@ -279,9 +299,9 @@ export const privacyPools: BaseProject = {
       },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
+        "The verifiers' keys and Ambire's release zip rebuild from public source and match what runs.",
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     adversaries: privacyPoolsAdversaries,

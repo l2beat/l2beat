@@ -353,7 +353,8 @@
                         },
                         "includeEmptyRoles": { "type": "boolean" },
                         "pickRoleMembers": { "type": "string" },
-                        "ignoreRelative": { "type": "boolean" }
+                        "ignoreRelative": { "type": "boolean" },
+                        "address": { "type": "string" }
                       },
                       "additionalProperties": false,
                       "required": ["type"]
@@ -714,8 +715,14 @@
                       },
                       "description": { "type": "string" },
                       "condition": { "type": "string" },
-                      "role": { "type": "string" }
+                      "role": { "type": "string" },
+                      "mutates": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                      },
+                      "retires": { "type": "boolean" }
                     },
+                    "additionalProperties": false,
                     "required": ["type"]
                   }
                 }
@@ -792,6 +799,29 @@
               }
             ]
           },
+          "retirement": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "user" },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false,
+                "required": ["kind", "reason"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "protocol" },
+                  "standalone": { "type": "boolean" },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false,
+                "required": ["kind"]
+              }
+            ]
+          },
           "description": { "type": "string" },
           "references": {
             "type": "array",
@@ -803,7 +833,19 @@
               },
               "required": ["text", "href"]
             }
-          }
+          },
+          "dependencies": {
+            "type": "object",
+            "propertyNames": { "type": "string" },
+            "additionalProperties": {
+              "anyOf": [
+                { "const": "fixed" },
+                { "const": "$self" },
+                { "const": false }
+              ]
+            }
+          },
+          "nonBlockingSafeGuardFor": { "type": "string" }
         }
       }
     },

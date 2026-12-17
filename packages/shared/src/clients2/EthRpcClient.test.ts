@@ -121,6 +121,67 @@ describe(EthRpcClient.name, () => {
     ])
   })
 
+  it('traces a block with the call tracer, one trace per transaction with its hash', async () => {
+    const http = new MockHttp()
+    const client = new EthRpcClient(http, 'https://rpc.url', () => 1)
+    const root = {
+      type: 'CALL',
+      from: '0x1111111111111111111111111111111111111111',
+      to: '0x2222222222222222222222222222222222222222',
+      input: '0x',
+      gas: '0x5208',
+      calls: [
+        {
+          type: 'STATICCALL',
+          from: '0x2222222222222222222222222222222222222222',
+          to: '0x0000000000000000000000000000000000000001',
+          input: '0x12',
+          error: 'out of gas',
+        },
+      ],
+    }
+    http.queueResponse(
+      200,
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        result: [{ txHash: HASH_A, result: root }],
+      }),
+    )
+
+    expect(await client.traceBlockByNumber(0x10n)).toEqual([
+      { txHash: HASH_A, result: root },
+    ])
+    expect(JSON.parse(http.lastFetch?.init.body as string)).toEqual({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'debug_traceBlockByNumber',
+      params: ['0x10', { tracer: 'callTracer' }],
+    })
+  })
+
+  it('refuses a trace with a malformed frame at any depth', async () => {
+    const http = new MockHttp()
+    const client = new EthRpcClient(http, 'https://rpc.url', () => 1)
+    const frame = (calls?: unknown[]) => ({
+      type: 'CALL',
+      from: '0x1111111111111111111111111111111111111111',
+      to: '0x2222222222222222222222222222222222222222',
+      input: '0x',
+      calls,
+    })
+    http.queueResponse(
+      200,
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        result: [{ result: frame([frame([{ ...frame(), input: null }])]) }],
+      }),
+    )
+
+    await expect(client.traceBlockByNumber(0x10n)).toBeRejected()
+  })
+
   it('refuses a batch with an error for any of its calls', async () => {
     const http = new MockHttp()
     let id = 0

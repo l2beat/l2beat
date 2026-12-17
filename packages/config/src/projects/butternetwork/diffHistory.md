@@ -1,3 +1,136 @@
+Generated with discovered.json: 0x117d12f3b3628c4d8cb7369db3a31b5177f59275
+
+# Diff at Mon, 14 Dec 2026 17:52:44 GMT:
+
+- id: e96b5641
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794824811
+- current timestamp: 1794824811
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794824811 (main branch discovery), not current.
+
+```diff
+    contract Butter Bridge (base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract SafeL2 (base:0x9987463102993e177b107e0cE97a0420428D1999) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Butter Verifier (base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4) [N/A] {
+    +++ description: Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract SafeL2 (base:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Butter Bridge (eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x57ab46D8aF007aB3FdB9Af81Da189e1068feFdC0","eth:0x5d287A93366C0ADa471440699966B34B6cd6bFa6","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xa614f803B6FD780986A42c78Ec9c7f77e6DeD13C"]
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0x9987463102993e177b107e0cE97a0420428D1999) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Butter Verifier (eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B) [N/A] {
+    +++ description: Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56","eth:0x57ab46D8aF007aB3FdB9Af81Da189e1068feFdC0","eth:0x5e55955D31eC6632eaC30aa10Ef35185E9cd1cE3"]
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
+      values.$bytecodeAddresses:
++        ["eth:0xffFffFFfffFFffFFFFFfffFFFFff000000000000"]
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
+      values.$bytecodeAddresses:
++        ["eth:0xffFffFFfffFFffFFFFFfffFFFFff000000000000"]
+    }
+```
+
+```diff
+    contract Butter Reserve (eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
+      values.$bytecodeAddresses:
++        ["eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56","eth:0xa614f803B6FD780986A42c78Ec9c7f77e6DeD13C","eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x2f2c9d4ca665e41f5cf561317b7c0177154f18f1
 
 # Diff at Mon, 07 Dec 2026 10:10:25 GMT:

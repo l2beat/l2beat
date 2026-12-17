@@ -1,3 +1,58 @@
+Generated with discovered.json: 0xa5bc65ce85e4056afebefb51e7b1430fcea502d6
+
+# Diff at Mon, 14 Dec 2026 17:53:26 GMT:
+
+- id: 622e2d57
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1783513675
+- current timestamp: 1783513675
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783513675 (main branch discovery), not current.
+
+```diff
+    contract TokenImplementation (eth:0x0fD04a68d3c3A692d6Fa30384D1A87Ef93554eE6) [wormhole/BridgeToken] {
+    +++ description: Wormhole wrapped ERC20 token implementation. When initialized as a wrapped asset, the Token Bridge is the token owner and can mint, burn, and update metadata after accepting valid Token Bridge VAAs. This makes the tokens bridge-owned by default.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenBridge (eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585) [wormhole/TokenBridge] {
+    +++ description: Wormhole Token Bridge on Ethereum. It escrows Ethereum-native tokens and mints or burns wrapped assets such as WSOL after Wormhole Core verifies Guardian-signed VAAs. WSOL has no Ethereum-side escrow because it is a wrapped asset on Ethereum.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x34B73b30b634B2103a30B933B2BA1031B430b4b7","eth:0x746F55696E7431365F6f75744F66426f756e6473"]
+    }
+```
+
+```diff
+    contract WormholeCore (eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B) [wormhole/WormholeCore] {
+    +++ description: Wormhole Core Bridge on Ethereum. It verifies VAAs signed by the active Wormhole Guardian set and is the security root for Wormhole application contracts on Ethereum, including the Token Bridge by storing the active Guardian set.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x1593481cdA59DB985D1d5c99481a5b9D985B1a59","eth:0x1a5B9D985B1A590819dd585c991a585B881CD95D","eth:0x696e76616c6964205472616e7366657246656573","eth:0x746F55696E7431365F6f75744F66426f756e6473","eth:0x746F55696e7436345F6f75744f66426F756e6473","eth:0x746f55696e7433325f6F75744F66426f756E6473"]
+    }
+```
+
+```diff
+    contract WSOL (eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c) [wormhole/BridgeToken] {
+    +++ description: WSOL is the Wormhole-wrapped ERC20 representation of native SOL on Ethereum. The Token Bridge owns this token and mints or burns it after accepting valid Token Bridge VAAs for the Solana route. The native SOL backing is escrowed on Solana, not Ethereum.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x36589d53d215192c97ce9ffbc193ce2edc3dd025
 
 # Diff at Mon, 07 Dec 2026 10:12:19 GMT:

@@ -2,6 +2,7 @@ import type { Env } from '@l2beat/backend-tools'
 import type {
   ChainConfig,
   PrivacyFlowSource,
+  ProjectPrivacyApprovedList,
   ProjectPrivacyBucket,
   ProjectPrivacyInfo,
   ProjectPrivacyOnchainRelayerSource,
@@ -23,6 +24,10 @@ import {
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
 import { PrivacyAnonymitySetIndexer } from '../../modules/privacy/indexers/PrivacyAnonymitySetIndexer'
+import {
+  APPROVED_LIST_EVENTS,
+  PrivacyApprovedListIndexer,
+} from '../../modules/privacy/indexers/PrivacyApprovedListIndexer'
 import { PrivacyBlockTimestampIndexer } from '../../modules/privacy/indexers/PrivacyBlockTimestampIndexer'
 import { PrivacyFlowIndexer } from '../../modules/privacy/indexers/PrivacyFlowIndexer'
 import { PrivacyPriceIndexer } from '../../modules/privacy/indexers/PrivacyPriceIndexer'
@@ -33,6 +38,7 @@ import { PrivacyRelayerSampler } from '../../modules/privacy/PrivacyRelayerSampl
 import type {
   PrivacyAnonymitySetIndexerConfig,
   PrivacyAnonymitySetIndexerConfigProperties,
+  PrivacyApprovedListIndexerConfig,
   PrivacyBlockTimestampConfig,
   PrivacyConfig,
   PrivacyFlowIndexerConfig,
@@ -64,7 +70,8 @@ export async function getPrivacyConfig(
       (project) =>
         project.privacyInfo.tokens.some((token) => token.buckets.length > 0) ||
         getPrivacyAnonymitySetSources(project.privacyInfo).length > 0 ||
-        project.privacyInfo.relayerTracking !== undefined,
+        project.privacyInfo.relayerTracking !== undefined ||
+        project.privacyInfo.approvedList !== undefined,
     )
     .map((project) => ({
       projectId: project.id.toString(),
@@ -88,6 +95,7 @@ export async function getPrivacyConfig(
   const starknetFlowConfigs: StarknetPrivacyFlowIndexerConfig[] = []
   const relayerConfigs: PrivacyRelayerActivityIndexerConfig[] = []
   const relayerSampleConfigs: PrivacyRelayerSampleConfig[] = []
+  const approvedListConfigs: PrivacyApprovedListIndexerConfig[] = []
   for (const project of projects) {
     for (const source of getPrivacyAnonymitySetSources(project.privacyInfo)) {
       const config = toAnonymitySetConfig(
@@ -136,6 +144,16 @@ export async function getPrivacyConfig(
           }
         }
       }
+    }
+
+    if (project.privacyInfo.approvedList) {
+      approvedListConfigs.push(
+        toApprovedListConfig(
+          project.projectId,
+          project.privacyInfo.approvedList,
+          minTimestamp,
+        ),
+      )
     }
 
     const tracking = project.privacyInfo.relayerTracking
@@ -193,6 +211,7 @@ export async function getPrivacyConfig(
     ...starknetAnonymitySetConfigs,
     ...starknetFlowConfigs,
     ...relayerConfigs,
+    ...approvedListConfigs,
   ]
   const chains = Array.from(
     new Set(onchainConfigs.map((config) => config.chain)),
@@ -220,6 +239,7 @@ export async function getPrivacyConfig(
     flowConfigs,
     starknetFlowConfigs,
     relayerConfigs,
+    approvedListConfigs,
     relayerSampleConfigs,
     priceConfigs,
     blockTimestampConfigs,
@@ -245,6 +265,26 @@ function toRelayerSampleConfig(
 
   return {
     id: PrivacyRelayerSampler.idToConfigurationId(base),
+    ...base,
+  }
+}
+
+function toApprovedListConfig(
+  projectId: string,
+  { registry, sinceTimestamp, extractor }: ProjectPrivacyApprovedList,
+  minTimestamp: UnixTime,
+): PrivacyApprovedListIndexerConfig {
+  const base = {
+    projectId,
+    chain: ChainSpecificAddress.longChain(registry),
+    address: ChainSpecificAddress.address(registry),
+    sinceTimestamp: Math.max(sinceTimestamp, minTimestamp),
+    event: APPROVED_LIST_EVENTS[extractor],
+    extractor,
+  }
+
+  return {
+    id: PrivacyApprovedListIndexer.idToConfigurationId(base),
     ...base,
   }
 }

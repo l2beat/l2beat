@@ -3,6 +3,10 @@
   "displayName": "CRISPProgram",
   "category": "core",
   "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "In-flight CRISP voting rounds complete before new rounds use a replacement registered E3 program."
+  },
   "ignoreMethods": [
     "ballotDigest",
     "censusModeOf",
