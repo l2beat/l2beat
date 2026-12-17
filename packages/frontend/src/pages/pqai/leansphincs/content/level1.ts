@@ -104,7 +104,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to the 160-bit parameters targeted for \`hegota-devnet-1\`. The scheme is still under audit. Open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) would verify it natively for 23,500 gas, while its [standalone EVM verifier](${EVM_VERIFIER.href}) takes about 80.9k gas. [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), an open alternative, would verify signatures outside the EVM.`,
+      text: `On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to the 160-bit parameters targeted for \`hegota-devnet-1\`. The scheme is still under audit. Open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) would verify it natively for 23,500 gas, while its [standalone EVM verifier](${EVM_VERIFIER.href}) takes about 80.9k gas.`,
     },
     { kind: 'heading', text: 'Formal proofs' },
     {

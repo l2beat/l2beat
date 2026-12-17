@@ -102,7 +102,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
   },
   {
     title: 'leanSPHINCS signatures',
-    refs: [pr(12672, 8504)],
+    refs: [pr(12932)],
     status: 'draft',
     statusNote: '144-bit in devnet-0, 160-bit for devnet-1',
     oneLiner:
