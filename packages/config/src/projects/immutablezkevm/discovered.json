@@ -1,7 +1,7 @@
 {
   "name": "immutablezkevm",
   "timestamp": 1797504976,
-  "configHash": "0x27a0287ecdb2b41256867ee402b7f0f6d706a9a4b72cb65a51aa822feb7c8233",
+  "configHash": "0xda0134afdca8d69a8a3811268ed4a4068784d986311b54046e41e566d29a65fe",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000007B",
@@ -52,10 +52,12 @@
       "name": "AxelarAuthWeighted",
       "address": "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0",
       "type": "Contract",
+      "template": "axelar/AxelarAuthWeighted",
       "sourceHashes": [
         "0x695f25b68adf0d39d397c89da7eff1c8a068ad30358dec6f5540c458ceaaac14"
       ],
       "proxyType": "immutable",
+      "description": "Weighted validator signature verification module used by the Axelar Gateway.",
       "ignoreInWatchMode": ["currentEpoch"],
       "deployerAddress": "eth:0xB1209B087e544785138784A50933d163A9087a7D",
       "sinceTimestamp": 1794237539,
@@ -81,11 +83,13 @@
       "name": "AxelarGateway",
       "address": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
       "type": "Contract",
+      "template": "axelar/AxelarGateway",
       "sourceHashes": [
         "0x822a5c606e9714df1be7958cc596ec9a0032cdf3678cb174f99339501ec7889e",
         "0xce0f50f9511a7175bf9206e9246ddb0df93d584c77cabcae67b1542245f7ae7c"
       ],
       "proxyType": "Axelar proxy",
+      "description": "Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation.",
       "deployerAddress": "eth:0xA57ADCE1d2fE72949E4308867D894CD7E7DE0ef2",
       "sinceTimestamp": 1640210870,
       "sinceBlock": 13857570,
@@ -240,10 +244,12 @@
       "name": "AxelarServiceGovernance",
       "address": "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525",
       "type": "Contract",
+      "template": "axelar/AxelarServiceGovernance",
       "sourceHashes": [
         "0xdd62e290e2eb8b182d6d1798c4d0ee62f5361abcf94e5c653e75fd00f11b27a2"
       ],
       "proxyType": "immutable",
+      "description": "Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator.",
       "deployerAddress": "eth:0xba76c6980428A0b10CFC5d8ccb61949677A61233",
       "sinceTimestamp": 1780505243,
       "sinceBlock": 25238151,
@@ -980,27 +986,32 @@
     ]
   },
   "usedTemplates": {
+    "axelar/AxelarAuthWeighted": "0xe6c3430556907db94f77c7dfa84f217d08515735ce2e21ac6434e4a39942a952",
+    "axelar/AxelarGateway": "0x7cf59e8481c91badb5e5293dbb4b2cd78f48dcde1e627513c46ac1f2aabbd26f",
+    "axelar/AxelarServiceGovernance": "0x14acbce4ac6ab73af5da78ed0a6e0fba4f77de00c1a6021291d85f532215aa5b",
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26649599 },
-  "permissionsConfigHash": "0x8187d02aaeeda85597b24281a79bf4d389cd9431b5877566673eefcb7a619adb",
+  "permissionsConfigHash": "0x81176b29de9cd4386de7c13795ab7e85cc2310fa211dc4a1af6b9e444b341f4b",
   "permissions": {
+    "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "description": "pause or unpause the Gateway without delay, or transfer the pauser role.",
+          "role": ".pauser"
+        }
+      ]
+    },
     "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
       "receivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
-          "delay": 259200,
-          "description": "upgrade the Gateway via a 3-day timelock once approved by Axelar governance.",
+          "description": "upgrade the Gateway after the governance timelock or immediately via executeOperatorProposal once a proposal is approved.",
           "role": ".governance"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
-          "description": "upgrade the Gateway immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.",
-          "role": ".governance",
-          "condition": "executed by the operator EOA via executeOperatorProposal once approved by Axelar governance"
         }
       ]
     },
@@ -1036,7 +1047,7 @@
         {
           "permission": "interact",
           "from": "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525",
-          "description": "execute Axelar-governance-approved proposals immediately via executeOperatorProposal without waiting for the 3-day timelock, or transfer operatorship.",
+          "description": "execute approved proposals immediately via executeOperatorProposal without waiting for the timelock, or transfer operatorship.",
           "role": ".operator"
         }
       ]

@@ -1,21 +1,21 @@
-Generated with discovered.json: 0xe76cfa84f82c49d603b8e5a228b4593bce0f104a
+Generated with discovered.json: 0x09d1f11a6f8b5f339de294f31c08993031a6fdc2
 
-# Diff at Thu, 17 Dec 2026 10:59:10 GMT:
+# Diff at Thu, 17 Dec 2026 14:15:47 GMT:
 
-- id: 75b1cd73
+- id: d73123c9
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1772614819
 - current timestamp: 1797504976
 
 ## Description
 
-Refresh discovery to latest block, configure AxelarGateway as Axelar proxy, and model AxelarServiceGovernance upgrade paths and current AxelarAuthWeighted.
+Refresh `immutablezkevm` discovery to pick up the upgraded `AxelarGateway`, `AxelarServiceGovernance`, and `AxelarAuthWeighted`, modeled through the shared `axelar/*` templates.
 
 ## Watched changes
 
 ```diff
-    contract AxelarGateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
-    +++ description: None
+    contract AxelarGateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [axelar/AxelarGateway] {
+    +++ description: Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation.
       sourceHashes.1:
 -        "0xc1a528b419310a96bdf3cdd6e8c3ae0ca76414a6c47559e9b39381cae14fbe12"
 +        "0xce0f50f9511a7175bf9206e9246ddb0df93d584c77cabcae67b1542245f7ae7c"
@@ -50,6 +50,10 @@ Refresh discovery to latest block, configure AxelarGateway as Axelar proxy, and 
 -        "AxelarGateway"
       implementationNames.eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960:
 +        "AxelarGateway"
+      template:
++        "axelar/AxelarGateway"
+      description:
++        "Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation."
     }
 ```
 
@@ -67,14 +71,14 @@ Refresh discovery to latest block, configure AxelarGateway as Axelar proxy, and 
 
 ```diff
 +   Status: CREATED
-    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A]
-    +++ description: None
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [axelar/AxelarAuthWeighted]
+    +++ description: Weighted validator signature verification module used by the Axelar Gateway.
 ```
 
 ```diff
 +   Status: CREATED
-    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A]
-    +++ description: None
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [axelar/AxelarServiceGovernance]
+    +++ description: Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator.
 ```
 
 ## Source code changes
