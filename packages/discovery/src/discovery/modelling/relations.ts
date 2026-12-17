@@ -50,7 +50,7 @@ const permissionConditionTemplate: InlineTemplate = {
 }
 const permissionGatedByTemplate: InlineTemplate = {
   content:
-    'permissionGatedBy(&permission.from,"&permission.type",&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,&permission.gate).',
+    'permissionGatedBy(&permission.from,"&permission.type",&permission.delay,&permission.description|orNil,&permission.role|quote|orNil,"&permission.condition",&permission.gate).',
   when: (_c, _cp, p) => p?.gatedBy !== undefined,
 }
 

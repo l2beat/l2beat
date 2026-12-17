@@ -56,7 +56,7 @@ ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalD
 % BEGIN: Flag EOAs that have upgrade permissions
 
 #defined burnAddress/1.
-#defined permissionGatedBy/6.
+#defined permissionGatedBy/7.
 
 gateControlledByEoa(Gate) :-
   addressType(Gate, eoa),
@@ -66,21 +66,21 @@ gateControlledByEoa(Gate) :-
   not burnAddress(Eoa),
   transitivePermission(Eoa, "act", Gate, _, _, _, _, _, _).
 
-hasGatedBy(Giver, Permission, Delay, Description, Role) :-
-  permissionGatedBy(Giver, Permission, Delay, Description, Role, _).
+hasGatedBy(Giver, Permission, Delay, Description, Role, Condition) :-
+  permissionGatedBy(Giver, Permission, Delay, Description, Role, Condition, _).
 
-gatedByEoa(Giver, Permission, Delay, Description, Role) :-
-  permissionGatedBy(Giver, Permission, Delay, Description, Role, Gate),
+gatedByEoa(Giver, Permission, Delay, Description, Role, Condition) :-
+  permissionGatedBy(Giver, Permission, Delay, Description, Role, Condition, Gate),
   gateControlledByEoa(Gate).
 
-gatedByNonEoa(Giver, Permission, Delay, Description, Role) :-
-  hasGatedBy(Giver, Permission, Delay, Description, Role),
-  not gatedByEoa(Giver, Permission, Delay, Description, Role).
+gatedByNonEoa(Giver, Permission, Delay, Description, Role, Condition) :-
+  hasGatedBy(Giver, Permission, Delay, Description, Role, Condition),
+  not gatedByEoa(Giver, Permission, Delay, Description, Role, Condition).
 
 eoaWithUpgradePermissions(Eoa) :-
   addressType(Eoa, eoa),
-  ultimatePermission(Eoa, "upgrade", Giver, Delay, Description, Role, _, _, _, isFinal),
-  not gatedByNonEoa(Giver, "upgrade", Delay, Description, Role).
+  ultimatePermission(Eoa, "upgrade", Giver, Delay, Description, Role, Condition, _, _, isFinal),
+  not gatedByNonEoa(Giver, "upgrade", Delay, Description, Role, Condition).
 
 % END
 % ------------------------------------------------------------------------------------------------

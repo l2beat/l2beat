@@ -5052,7 +5052,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0xe1baaa7488fe277105e1ac3052be3c4b960ab19244869f50de032d9aba2584e1",
+  "permissionsConfigHash": "0xe58dd21ae5e6c50fe61d1685e419c015f29d3a801d208e0dda31b5ec096f5a88",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [

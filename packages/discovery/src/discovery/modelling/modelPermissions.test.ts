@@ -414,6 +414,78 @@ describe('cluster permission modelling', () => {
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('keeps eoaWithUpgradePermissions for an unconditional grant sharing delay, description, and role with a gated grant', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'gated-sibling-eoa-upgrade-'))
+    try {
+      const vault = ChainSpecificAddress.from('eth', '0x111')
+      const ungatedEoa = ChainSpecificAddress.from('eth', '0x222')
+      const gatedEoa = ChainSpecificAddress.from('eth', '0x333')
+      const gateContract = ChainSpecificAddress.from('eth', '0x444')
+
+      const discovery = output('gated-sibling', [
+        {
+          type: 'Contract',
+          address: vault,
+          values: {
+            ungatedAdmin: ungatedEoa,
+            gatedAdmin: gatedEoa,
+            registryOwner: gateContract,
+          },
+        },
+        { type: 'EOA', address: ungatedEoa },
+        { type: 'EOA', address: gatedEoa },
+        { type: 'Contract', address: gateContract },
+      ])
+
+      const dir = join(root, 'gated-sibling')
+      mkdirSync(dir)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'gated-sibling',
+          initialAddresses: [vault],
+          overrides: {
+            [vault]: {
+              fields: {
+                ungatedAdmin: {
+                  permissions: [{ type: 'upgrade', role: 'admin' }],
+                },
+                gatedAdmin: {
+                  permissions: [
+                    {
+                      type: 'upgrade',
+                      role: 'admin',
+                      condition:
+                        'only to implementations whitelisted in registry',
+                      gatedBy: 'registryOwner',
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )
+
+      const reader = new ConfigReader(root)
+      const templateService = new TemplateService(root)
+      const paths = getDiscoveryPaths()
+      const registry = loadDiscoveriesForModelling('gated-sibling', reader)
+      const model = await modelPermissions(
+        'gated-sibling',
+        registry,
+        reader,
+        templateService,
+        paths,
+        { debug: false },
+      )
+      expect(model.eoasWithUpgradePermissions).toEqual([ungatedEoa])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })
 
 function output(name: string, entries: EntryParameters[]): DiscoveryOutput {

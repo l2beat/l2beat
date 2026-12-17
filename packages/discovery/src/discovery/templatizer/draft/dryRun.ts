@@ -82,12 +82,14 @@ export async function runTemplateFields(
   abi: string[],
   config: StructureContractConfig,
   template: StructureContract,
+  proxyValues: Record<string, ContractValue | undefined> = {},
 ): Promise<FieldValues> {
   const run = await runOrFail(
     provider,
     handlerExecutor,
     abi,
     withTemplate(config, template),
+    proxyValues,
   )
   if ('failure' in run) {
     return {
@@ -117,6 +119,7 @@ export async function dryRunDraft(
     handlerExecutor,
     facts.abi,
     withTemplate(config, draft.template),
+    facts.proxyValues,
   )
   if ('failure' in run) {
     return failedDryRun(blockNumber, draft.added, run.failure)
@@ -416,6 +419,7 @@ async function runOrFail(
   handlerExecutor: HandlerExecutor,
   abi: string[],
   config: StructureContractConfig,
+  proxyValues: Record<string, ContractValue | undefined> = {},
 ): Promise<FieldValues | RunFailure> {
   try {
     const { values, errors, results } = await handlerExecutor.execute(
@@ -423,6 +427,7 @@ async function runOrFail(
       config.address,
       abi,
       config,
+      Object.entries(proxyValues).map(([field, value]) => ({ field, value })),
     )
     return { values: values ?? {}, errors, results }
   } catch (error) {
