@@ -1,11 +1,13 @@
 import type { EthereumStakingCompaniesHistoryRecord } from '@l2beat/database'
-import { slotStart } from '@l2beat/shared-pure'
+import { slotStart, type UnixTime } from '@l2beat/shared-pure'
 import { parquetReadObjects } from 'hyparquet'
 import { zstdDecompressSync } from 'zlib'
 import { StakalyticsDataError } from './StakalyticsClient'
 import { isAttributed, MIN_STORED_SHARE, readCsv } from './summariseCompanies'
 
 const SLOTS_PER_EPOCH = 32
+/** A release has a frame a week, then one at the epoch it runs to. */
+const EPOCHS_PER_WEEK = (7 * 24 * 60 * 60) / (SLOTS_PER_EPOCH * 12)
 
 /** A box of the Stakalytics treemap: validators attributed the same way. */
 export interface Box {
@@ -153,4 +155,22 @@ function toCount(value: unknown, column: string): number {
     })
   }
   return number
+}
+
+/**
+ * Whether a release's history covers the days from `from` on: it starts no
+ * later, and no two of its frames are over a week apart. One that does not
+ * would have the chart draw a company's stake over weeks that nobody
+ * measured.
+ */
+export function coversHistory(
+  frames: EthereumStakingCompaniesHistoryRecord[],
+  from: UnixTime,
+): boolean {
+  const oldest = frames.at(0)
+  if (!oldest || oldest.timestamp > from) return false
+  return frames.every(
+    (frame, i) =>
+      i === 0 || frame.epoch - (frames[i - 1]?.epoch ?? 0) <= EPOCHS_PER_WEEK,
+  )
 }

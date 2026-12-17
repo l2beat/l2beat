@@ -16,7 +16,12 @@ import {
   type StakalyticsManifest,
 } from './StakalyticsClient'
 import { readEntities, summariseCompanies } from './summariseCompanies'
-import { readBoxes, readTreemap, summariseHistory } from './summariseHistory'
+import {
+  coversHistory,
+  readBoxes,
+  readTreemap,
+  summariseHistory,
+} from './summariseHistory'
 
 const DAY = UnixTime.DAY
 const SLOTS_PER_EPOCH = 32
@@ -195,8 +200,9 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
 
   /**
    * Swaps the stored history for the release's, unless it is the one stored.
-   * Its latest frame has to be the snapshot, and every frame's stake has to
-   * agree with our beacon read of the day, where we have one.
+   * Its latest frame has to be the snapshot, it has to cover every week
+   * since our first day, and every frame's stake has to agree with our
+   * beacon read of the day, where we have one.
    */
   private async saveHistory(
     manifest: StakalyticsManifest,
@@ -239,6 +245,13 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
           latestTotalEth: latest?.totalEth,
         },
       )
+    }
+
+    if (!coversHistory(frames, this.$.firstDay)) {
+      throw new StakalyticsDataError('Stakalytics history is incomplete', {
+        frames: frames.length,
+        firstEpoch: frames[0].epoch,
+      })
     }
 
     const staking = await this.$.db.ethereumStakingDaily.getInRange(

@@ -81,6 +81,12 @@ describe(StakingCompaniesIndexer.name, () => {
 
     expect(companiesHistory.replaceAll).toHaveBeenOnlyCalledWith([
       {
+        timestamp: epochTimeOf(-5),
+        epoch: epochOf(-5),
+        totalEth: 1000,
+        companies: { bitmine: 200 },
+      },
+      {
         timestamp: epochTimeOf(2),
         epoch: epochOf(2),
         totalEth: 1000,
@@ -146,6 +152,18 @@ describe(StakingCompaniesIndexer.name, () => {
           company.id === 'coinbase' ? { ...company, eth: 199 } : company,
         ),
       },
+    })
+
+    expect(await indexer.update(day(1), day(10))).toEqual(day(10))
+
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('keeps the last history when the release starts after our first day', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      // A day before the first frame of the release.
+      firstDay: day(-6),
     })
 
     expect(await indexer.update(day(1), day(10))).toEqual(day(10))
@@ -354,7 +372,7 @@ function manifest({
       { name: 'validators.csv.gz', sha256: 'aa', rows },
       { name: 'entities.csv', sha256: 'bb', rows: 3 },
       { name: 'boxes.csv', sha256: 'cc', rows: 5 },
-      { name: 'treemap.parquet', sha256: 'dd', rows: 8 },
+      { name: 'treemap.parquet', sha256: 'dd', rows: 10 },
     ],
   }
 }
@@ -386,28 +404,30 @@ const FILES: Record<string, string[]> = {
 }
 
 /**
- * treemap.parquet with two frames of those boxes, written with pyarrow. At
- * epochOf(2): 300, 100, -, 600, - ETH. At epochOf(9), as the validators
- * above: 400, 200, 200, 100, 100 ETH.
+ * treemap.parquet with three frames of those boxes, a week apart, written
+ * with pyarrow. At epochOf(-5): 200, -, -, 800, - ETH. At epochOf(2): 300,
+ * 100, -, 600, - ETH. At epochOf(9), as the validators above: 400, 200,
+ * 200, 100, 100 ETH.
  */
 const TREEMAP = Buffer.from(
-  'UEFSMRUEFSAVMkwVBBUAEgAAKLUv/SAQgQAAZ98DAAAAAACO5QMAAAAAABUAFRIVJCwVEBUQ' +
-    'FQYVBhwAAAAotS/9IAlJAAACAAAAEAEBA/gVBBUgFTJMFQQVABIAACi1L/0gEIEAAMAjN0UJ' +
-    'DgYAwMMaFpYOBgAVABUSFSQsFRAVEBUGFQYcAAAAKLUv/SAJSQAAAgAAABABAQP4FQQVUBVA' +
-    'TBUKFQASAAAotS/9ICi9AACAAQACAAQAAwAFAAAAAAAAAARUAgADARUAFRYVKCwVEBUQFQYV' +
-    'BhwAAAAotS/9IAtZAAACAAAAEAEDA4iQiRUEFVAVTEwVChUAEgAAKLUv/SAo7QAAiCwBAGQA' +
-    'WAIAkMgAAAAAAAAABAA7U4A2AOIWDAEVABUWFSgsFRAVEBUGFQYcAAAAKLUv/SALWQAAAgAA' +
-    'ABABAwOIRiYVBBVQFUBMFQoVABIAACi1L/0gKL0AAIAJAAMAEgAMAAYAAAAAAAAABFQCAAMB' +
-    'FQAVFhUoLBUQFRAVBhUGHAAAACi1L/0gC1kAAAIAAAAQAQMDiEYmFQQZbDUAGAZzY2hlbWEV' +
-    'CgAVBCUCGAVlcG9jaAAVBCUCGAR0aW1lJRRMjBEcLAAAAAAAFQQlAhgHbm9kZV9pZAAVBCUC' +
-    'GANldGgAFQQlAhgKdmFsaWRhdG9ycwAWEBkcGVwmABwVBBk1AAYQGRgFZXBvY2gVDBYQFnQW' +
-    'mAEmViYIKSwVBBUAFQIAFQAVEBUCADwpBhkmABAAAAAmABwVBBk1AAYQGRgEdGltZRUMFhAW' +
-    'dBaYASbuASagASksFQQVABUCABUAFRAVAgA8KQYZJgAQAAAAJgAcFQQZNQAGEBkYB25vZGVf' +
-    'aWQVDBYQFqgBFqoBJpQDJrgCKSwVBBUAFQIAFQAVEBUCADwpBhkmABAAAAAmABwVBBk1AAYQ' +
-    'GRgDZXRoFQwWEBaoARa2ASbKBCbiAyksFQQVABUCABUAFRAVAgA8KQYZJgAQAAAAJgAcFQQZ' +
-    'NQAGEBkYCnZhbGlkYXRvcnMVDBYQFqgBFqoBJvQFJpgFKSwVBBUAFQIAFQAVEBUCADwpBhkm' +
-    'ABAAAAAW4AUWECYIFroGACggcGFycXVldC1jcHAtYXJyb3cgdmVyc2lvbiAyNi4wLjEZXBwA' +
-    'ABwAABwAABwAABwAAADNAQAAUEFSMQ==',
+  'UEFSMRUEFTAVQkwVBhUAEgAAKLUv/SAYwQAAQNkDAAAAAABn3wMAAAAAAI7lAwAAAAAAFQAV' +
+    'GBUqLBUUFRAVBhUGHAAAACi1L/0gDGEAAAIAAAAUAQIFUKkKABUEFTAVQkwVBhUAEgAAKLUv' +
+    '/SAYwQAAwINTdHwNBgDAIzdFCQ4GAMDDGhaWDgYAFQAVGBUqLBUUFRAVBhUGHAAAACi1L/0g' +
+    'DGEAAAIAAAAUAQIFUKkKABUEFVAVQEwVChUAEgAAKLUv/SAovQAAgAEABAACAAMABQAAAAAA' +
+    'AAAEVAIAAwEVABUcFS4sFRQVEBUGFQYcAAAAKLUv/SAOcQAAAgAAABQBAwUIFGghAAAVBBVg' +
+    'FVJMFQwVABIAACi1L/0gMAUBAKjIACADACwBAGQAWAIAkAEAAAAAAAAFEABiDL7RBoYFFQAV' +
+    'HBUuLBUUFRAVBhUGHAAAACi1L/0gDnEAAAIAAAAUAQMFiMYCGwAAFQQVYBVETBUMFQASAAAo' +
+    'tS/9IDDNAACQBgAYAAkAAwASAAwAAAAAAAAABVQCAAMBFQAVHBUuLBUUFRAVBhUGHAAAACi1' +
+    'L/0gDnEAAAIAAAAUAQMFiMYCGwAAFQQZbDUAGAZzY2hlbWEVCgAVBCUCGAVlcG9jaAAVBCUC' +
+    'GAR0aW1lJRRMjBIcLAAAAAAAFQQlAhgHbm9kZV9pZAAVBCUCGANldGgAFQQlAhgKdmFsaWRh' +
+    'dG9ycwAWFBkcGVwmABwVBBk1AAYQGRgFZXBvY2gVDBYUFooBFq4BJmYmCCksFQQVABUCABUA' +
+    'FRAVAgA8KQYZJgAUAAAAJgAcFQQZNQAGEBkYBHRpbWUVDBYUFooBFq4BJpQCJrYBKSwVBBUA' +
+    'FQIAFQAVEBUCADwpBhkmABQAAAAmABwVBBk1AAYQGRgHbm9kZV9pZBUMFhQWrgEWsAEmwAMm' +
+    '5AIpLBUEFQAVAgAVABUQFQIAPCkGGSYAFAAAACYAHBUEGTUABhAZGANldGgVDBYUFr4BFsIB' +
+    'JoIFJpQEKSwVBBUAFQIAFQAVEBUCADwpBhkmABQAAAAmABwVBBk1AAYQGRgKdmFsaWRhdG9y' +
+    'cxUMFhQWvgEWtAEmtgYm1gUpLBUEFQAVAgAVABUQFQIAPCkGGSYAFAAAABa+BhYUJggWggcA' +
+    'KCBwYXJxdWV0LWNwcC1hcnJvdyB2ZXJzaW9uIDI2LjAuMRlcHAAAHAAAHAAAHAAAHAAAAM8B' +
+    'AABQQVIx',
   'base64',
 )
 
@@ -475,6 +495,7 @@ function createIndexer({
   staking: stakingDays = [staking(release.day, 1000n)],
   readError,
   fileError,
+  firstDay = FIRST_DAY,
 }: {
   release: Release
   stored?: EthereumStakingCompaniesDailyRecord
@@ -482,6 +503,7 @@ function createIndexer({
   staking?: EthereumStakingDailyRecord[]
   readError?: Error
   fileError?: Error
+  firstDay?: UnixTime
 }) {
   const companiesDaily = mockObject<Database['ethereumStakingCompaniesDaily']>({
     findLatest: mockFn().resolvesTo(stored),
@@ -519,7 +541,7 @@ function createIndexer({
     {
       parents: [],
       indexerService: mockObject<IndexerService>(),
-      firstDay: FIRST_DAY,
+      firstDay,
       db: mockDatabase({
         ethereumStakingCompaniesDaily: companiesDaily,
         ethereumStakingCompaniesHistory: companiesHistory,

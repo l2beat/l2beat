@@ -4,6 +4,7 @@ import { StakalyticsDataError } from './StakalyticsClient'
 import {
   type Box,
   type BoxStake,
+  coversHistory,
   readBoxes,
   readTreemap,
   summariseHistory,
@@ -234,3 +235,30 @@ function stake(epoch: number, boxId: number, eth: number): BoxStake {
 async function* lines(values: string[]): AsyncGenerator<string> {
   yield* values
 }
+
+describe(coversHistory.name, () => {
+  const frame = (epoch: number) => ({
+    timestamp: slotStart(epoch * 32),
+    epoch,
+    totalEth: 1_000,
+    companies: {},
+  })
+  const frames = [frame(0), frame(1_575), frame(3_150), frame(3_375)]
+
+  it('accepts weekly frames from the first day on, and a last one within a week', () => {
+    expect(coversHistory(frames, frame(0).timestamp)).toEqual(true)
+    expect(coversHistory(frames, frame(2_000).timestamp)).toEqual(true)
+  })
+
+  it('rejects a history with over a week between two frames', () => {
+    const holed = [frame(0), frame(1_575), frame(4_725)]
+
+    expect(coversHistory(holed, frame(0).timestamp)).toEqual(false)
+  })
+
+  it('rejects a history that starts after the first day', () => {
+    expect(coversHistory(frames.slice(1), frame(1_574).timestamp)).toEqual(
+      false,
+    )
+  })
+})
