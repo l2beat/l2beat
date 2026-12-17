@@ -173,6 +173,33 @@ describe(scanPrecompileCalls.name, () => {
     })
   })
 
+  it('distinguishes two zero-padded PUSH32 immutable targets passed into a shared DELEGATECALL helper', () => {
+    const pad12 = '00'.repeat(12)
+    const branchB = 0x03 + 3 + 33 + 3 // 0x2a
+    const helper = branchB + 1 + 33 + 3 // 0x4f
+    const hex = [
+      '0x600035', // 0x00 (3B)
+      `60${branchB.toString(16).padStart(2, '0')}57`, // 0x03 (3B)
+      `7f${pad12}${LIB_A}`, // 0x06 (33B)
+      `60${helper.toString(16).padStart(2, '0')}56`, // 0x27 (3B)
+      '5b', // 0x2a (1B)
+      `7f${pad12}${LIB_B}`, // 0x2b (33B)
+      `60${helper.toString(16).padStart(2, '0')}56`, // 0x4c (3B)
+      '5b', // 0x4f helper: stack = [lib]
+      '6000808080',
+      '84',
+      '5af400',
+    ].join('')
+    expect(scanPrecompileCalls(Bytes.fromHex(hex))).toEqual({
+      calls: [],
+      delegateCallTargets: [
+        EthereumAddress(`0x${LIB_A}`),
+        EthereumAddress(`0x${LIB_B}`),
+      ],
+      complete: true,
+    })
+  })
+
   it('ignores CALL, STATICCALL, zero, precompile, runtime, and unreachable targets', () => {
     const staticCall = Bytes.fromHex(`0x${DELEGATECALL_ARGS}73${LIB_A}5afa00`)
     expect(scanPrecompileCalls(staticCall).delegateCallTargets).toEqual([])

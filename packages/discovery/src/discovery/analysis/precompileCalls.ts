@@ -184,8 +184,7 @@ function decode(code: Uint8Array): Program {
       }
       pushValues[pc] = value
       if (
-        op >= PUSH16 &&
-        op <= PUSH20 &&
+        ((op >= PUSH16 && op <= PUSH20) || op === PUSH32) &&
         value > PRECOMPILE_ADDRESS_MAX &&
         value < ADDRESS_MASK
       ) {

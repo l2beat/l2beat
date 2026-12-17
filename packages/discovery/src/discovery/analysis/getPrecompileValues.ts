@@ -13,7 +13,6 @@ export async function getPrecompileValues(
   code: Bytes,
   implementations: ChainSpecificAddress[],
   prefetchedImplCodes?: Bytes[],
-  libraries: ChainSpecificAddress[] = [],
 ): Promise<Record<string, ContractValue>> {
   if (provider.chain !== SUPPORTED_CHAIN) {
     return {}
@@ -65,9 +64,6 @@ export async function getPrecompileValues(
   scanBytecode(code, 1)
   for (const bytecode of implCodes) {
     scanBytecode(bytecode, 1)
-  }
-  for (const library of libraries) {
-    enqueue(library, 1)
   }
 
   while (queue.length > 0) {

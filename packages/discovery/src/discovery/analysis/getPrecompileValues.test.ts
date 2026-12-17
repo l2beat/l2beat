@@ -116,24 +116,6 @@ describe(getPrecompileValues.name, () => {
     expect(values).toEqual({})
   })
 
-  it('scans compiler-linked libraries passed alongside bytecode', async () => {
-    const provider = mockObject<IProvider>({
-      chain: 'ethereum',
-      getBytecode: async (addr) =>
-        addr === LIBRARY_A ? ECRECOVER_CALL : NO_CALLS,
-    })
-    const values = await getPrecompileValues(
-      provider,
-      PROXY,
-      NO_CALLS,
-      [],
-      [],
-      [LIBRARY_A],
-    )
-    expect(values).toEqual({ $precompiles: ['ecrecover'] })
-    expect(provider.getBytecode).toHaveBeenOnlyCalledWith(LIBRARY_A)
-  })
-
   it('marks incomplete when DELEGATECALL depth exceeds the cap', async () => {
     const chain = [
       ChainSpecificAddress('eth:0x3333333333333333333333333333333333333331'),
