@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
   Tooltip,
@@ -143,6 +143,7 @@ function ProtocolRow({
   isHourly: boolean
 }) {
   const [isPoolsOpen, setIsPoolsOpen] = useState(false)
+  const poolsButtonRef = useRef<HTMLButtonElement>(null)
   const { pools } = protocol
   return (
     <TableRow highlightId={undefined}>
@@ -168,6 +169,7 @@ function ProtocolRow({
           {pools && (
             <>
               <button
+                ref={poolsButtonRef}
                 type="button"
                 onClick={() => setIsPoolsOpen(true)}
                 className="h-7 shrink-0 rounded-md bg-surface-secondary px-2.5 font-medium text-label-value-13 text-primary transition-colors hover:bg-surface-tertiary"
@@ -179,6 +181,7 @@ function ProtocolRow({
                 pools={pools}
                 isOpen={isPoolsOpen}
                 setIsOpen={setIsPoolsOpen}
+                onCloseAutoFocus={() => poolsButtonRef.current?.focus()}
               />
             </>
           )}

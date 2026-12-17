@@ -67,11 +67,14 @@ export function Bn254PoolsDialog({
   pools,
   isOpen,
   setIsOpen,
+  onCloseAutoFocus,
 }: {
   protocol: Bn254Protocol
   pools: Bn254Pool[]
   isOpen: boolean
   setIsOpen: (isOpen: boolean) => void
+  /** It has no trigger of its own to give the focus back to */
+  onCloseAutoFocus: () => void
 }) {
   const breakpoint = useBreakpoint()
   const title = `${protocol.name} pools`
@@ -80,7 +83,7 @@ export function Bn254PoolsDialog({
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
-        <DrawerContent>
+        <DrawerContent onCloseAutoFocus={onCloseAutoFocus}>
           <DrawerTitle className="mb-1 text-xl">{title}</DrawerTitle>
           <div className="max-h-[70dvh] overflow-y-auto">{body}</div>
         </DrawerContent>
@@ -91,6 +94,7 @@ export function Bn254PoolsDialog({
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
         aria-describedby={undefined}
+        onCloseAutoFocus={onCloseAutoFocus}
         className="max-h-[90dvh] max-w-[min(960px,calc(100vw-2rem))] overflow-y-auto bg-surface-primary"
       >
         <DialogClose className="top-8 right-6" />
