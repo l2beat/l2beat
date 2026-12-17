@@ -101,7 +101,7 @@ async function getCachedData() {
     appLayoutProps,
     entries,
     // Every range ends today, so the default one's latest day is the latest.
-    tvlLatest: getLatestComplete(tvlChart),
+    tvlLatest: getLatestComplete(tvlChart.days),
     stakingCompanies: await getStakingCompanies(entries),
     defaultChartRange,
     queryState: helpers.dehydrate(),
