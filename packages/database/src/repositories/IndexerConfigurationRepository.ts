@@ -36,6 +36,15 @@ export function toRow(
 }
 
 export class IndexerConfigurationRepository extends BaseRepository {
+  async lockById(id: string) {
+    return await this.db
+      .selectFrom('IndexerConfiguration')
+      .selectAll()
+      .where('id', '=', id)
+      .forUpdate()
+      .executeTakeFirst()
+  }
+
   async upsertMany(record: IndexerConfigurationRecord[]): Promise<number> {
     if (record.length === 0) return 0
 

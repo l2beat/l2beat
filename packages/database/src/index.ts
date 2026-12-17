@@ -238,14 +238,6 @@ export type {
   UnreadUopsKind,
   UnreadUopsRecord,
 } from './repositories/UnreadUopsRepository'
-export type {
-  UopsBackfillDayRecord,
-  UopsBackfillHour,
-} from './repositories/UopsBackfillDayRepository'
-export type {
-  UopsBackfillRecord,
-  UopsBackfillStatus,
-} from './repositories/UopsBackfillRepository'
 export type { UpdateDiffRecord } from './repositories/UpdateDiffRepository'
 export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository'
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'
