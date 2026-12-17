@@ -35,7 +35,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the pure EVM assembly verifier ([\`evm/src/LeanSphincs.sol\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match EIP-8141’s pinned 144-bit commit [\`e03316dff0\`](${PINNED_TREE}). Upstream \`main\` has since moved to a 160-bit parameter set in [PR #90](${PR_90}), added a standalone Geas assembly verifier (<= 76,688 warm gas on Prague) in [PR #120](${PR_120}), and added quantum random permutation model (QRPM) proofs in [PR #113](${PR_113}) ahead of \`hegota-devnet-1\`.`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the pure EVM assembly verifier ([\`evm/src/LeanSphincs.sol\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match EIP-8141’s pinned 144-bit commit [\`e03316dff0\`](${PINNED_TREE}). Upstream \`main\` has since moved to a 160-bit parameter set in [PR #90](${PR_90}), replaced the Solidity verifier with standalone Geas assembly (~80.9k warm gas on Prague, 80,827 to 80,905 measured) in [PR #120](${PR_120}), and added quantum random permutation model (QRPM) proofs in [PR #113](${PR_113}) ahead of \`hegota-devnet-1\`.`,
     },
     {
       kind: 'prose',
@@ -105,7 +105,7 @@ export const LEVEL_7: Level = {
         ],
         [
           'Quantum attackers (at the pinned commit)',
-          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme.`,
+          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$.`,
         ],
         [
           'Multi-user pin lag and mixed-profile composition',

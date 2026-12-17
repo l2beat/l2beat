@@ -60,7 +60,7 @@ export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
 ]
 
 export const MEMPOOL_ALLOWED = [
-  'Transaction fields, including both lengths of the signature hash',
+  'Transaction fields exposed by `TXPARAM`, and verified claims through `HASCLAIM`',
   'The sender’s nonce, code and storage',
   'The factory’s code, in a deploy frame',
   'Other contracts’ code, as verifiers or through calls',
@@ -96,7 +96,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Bind account approval to the signature hash',
-    body: 'Account validation should write a claim in memory with 32 or 40 zero bytes as `msg` and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical signature hash of that length. Reject untrusted caller-supplied zero messages unless you intend to check the signature hash.',
+    body: 'Account validation should write a claim in memory with an all-zero `msg` (32 bytes for both pinned native verifiers today, or 40 bytes once 40-byte verifiers land) and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical signature hash of that length. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied 32- or 40-byte zero messages unless you intend to check the signature hash.',
   },
   {
     title: 'Hardcode verifiers by address',

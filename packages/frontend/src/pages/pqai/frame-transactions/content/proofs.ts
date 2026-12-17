@@ -7,7 +7,7 @@ import { eip, eip8141 } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 
 export const PROOFS_INTRO = [
-  'Instead of passing raw signature bytes into an account contract, frame transactions can place any signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Proof frames are optional, since accounts can also pass proofs directly into `VERIFY` or `SENDER` frames. Each proof frame carries a variable-length **`claim`** (`k || m || key || msg`, with `k` and `m` each 32 to 64 bytes) followed by the raw proof bytes, where an all-zero `msg` of 32 or 40 bytes stands for the transaction’s **SHAKE256 signature hash** of that length.',
+  'Instead of passing raw signature bytes into an account contract, frame transactions can place any signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Proof frames are optional, since accounts can also pass proofs directly into `VERIFY` or `SENDER` frames. Each proof frame carries a 66-to-130-byte **`claim`** (`k || m || key || msg`, where `k` and `m` are 1-byte length prefixes from 32 to 64 for `key` and `msg`) followed by the raw proof bytes. An all-zero `msg` of 32 or 40 bytes stands for the transaction’s **SHAKE256 signature hash** of that length.',
   'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, offset, length)` opcode, listed in the opcodes section below, to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
@@ -48,7 +48,7 @@ export const PROTOCOL_VERIFIERS_TABLE: TableData = {
 }
 
 export const PROTOCOL_VERIFIERS_NOTE =
-  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. At the pinned spec commit, both native verifiers require a 32-byte `msg` (`m = 32`), rejecting 40-byte messages until PR #12932 merges. Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
   'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on the resolved `claim || proof` (including the two length bytes) and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'

@@ -38,7 +38,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '70-byte claim (36-byte public key + msg) + 5,646-byte signature',
+  data: '70-byte claim (2-byte header + 36-byte public key + 32-byte msg) + 5,646-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {

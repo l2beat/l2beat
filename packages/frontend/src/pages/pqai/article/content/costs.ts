@@ -27,7 +27,7 @@ const PQ_TRANSFER = {
   proofFrameBytes: 5_751,
   verifyAndSenderFrameBytes: 49,
   verificationGas: 21_200,
-  /** What it would pay without the floor, verification included. */
+  /** What it would pay without the floor: 19,425 overhead + 91,072 data + 21,300 proof + 167 minimal VERIFY (100 warm + 67 opcodes/mem for MSTORE, HASCLAIM(0x81a3, 0, 70), APPROVE) + 3,000 cold recipient. */
   standardGas: 134_964,
   /** The floor with the account's check at the public mempool's cap, as a
    *  higher execution limit lengthens the verify frame's encoding. */
@@ -35,7 +35,7 @@ const PQ_TRANSFER = {
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 17 Dec 2026 (144-bit leanSPHINCS, 5,646-byte signatures). hegota-devnet-1 (target Dec 21 to 23) bumps leanSPHINCS to 160-bit (6,772-byte signatures), and figures remain subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 17 Dec 2026 (144-bit leanSPHINCS, 5,646-byte signatures). Open hegota-devnet-1 PRs, including 160-bit 6,772-byte signatures (PR #12932), a 9,000 base cost (PR #12966), and signature-floor pricing (PR #12973), would move these figures, which remain subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string
