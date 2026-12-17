@@ -198,14 +198,17 @@ export function getPrivacyFlowsChartWindow(
 /**
  * Where a chart without flows starts: at the range start, but not before the
  * selected buckets existed, so a pool reads as quiet only once it was there.
+ * On the whole history, selected buckets start when they did; all of a
+ * project's buckets, with no rows, give no chart.
  */
 export function getEmptyChartFrom(
   from: UnixTime | null,
   bucketsSince: number | undefined,
   resolution: ChartResolution,
 ): number | null {
-  if (from === null || bucketsSince === undefined) return from
-  return Math.max(from, UnixTime.toStartOf(UnixTime(bucketsSince), resolution))
+  if (bucketsSince === undefined) return from
+  const since = UnixTime.toStartOf(UnixTime(bucketsSince), resolution)
+  return from === null ? since : Math.max(from, since)
 }
 
 function getMockPrivacyFlowsChart(
