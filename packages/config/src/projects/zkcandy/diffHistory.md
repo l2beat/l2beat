@@ -1,3 +1,94 @@
+Generated with discovered.json: 0x1f8640ac92965a7574c3e4bb53bad9f088aea8f8
+
+# Diff at Mon, 14 Dec 2026 17:53:28 GMT:
+
+- id: a963acf1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1793715893
+- current timestamp: 1793715893
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793715893 (main branch discovery), not current.
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract zkCandyZkEvmAdmin (eth:0x309EfA797ec5cd324Cb473F141F95214F3a25ab2) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0x8eb156588D2FAD21dE0066BAA5BfDcd940695196 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DualVerifier (eth:0x47fC5273145E053A18C0BBF6d88F8d6d573C3d0e) [shared-zk-stack/DualVerifier] {
+    +++ description: A router contract for verifiers. Routes verification requests to eth:0x9f5C39a2790f38542065E7854b90407371923375 or eth:0xd22cA89e8991FCE568456914c616d303e3142395 depending on the supplied proof type.
+      values.$bytecodeAddresses:
++        ["eth:0x9f5C39a2790f38542065E7854b90407371923375","eth:0xd22cA89e8991FCE568456914c616d303e3142395"]
+    }
+```
+
+```diff
+    contract zkCandy Multisig (eth:0x8eb156588D2FAD21dE0066BAA5BfDcd940695196) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ValidiumL1DAValidator (eth:0x907b30407249949521Bf0c89A43558dae200146A) [shared-zk-stack/ValidiumL1DAValidator] {
+    +++ description: Contract that 'verifies' the data availability for validiums. This implementation only checks the correct formatting and does not serve as a DA oracle. Can be used by ZK stack validiums as the L1 part of a DAValidator pair.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0x9f5C39a2790f38542065E7854b90407371923375) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract L1VerifierPlonk (eth:0xd22cA89e8991FCE568456914c616d303e3142395) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Diamond (eth:0xF2704433d11842d15aa76BBF0E00407267a99C92) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x1111111111111111111111111111111111111111","eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45"]
+    }
+```
+
 Generated with discovered.json: 0x6f0a570f1d9104db38a150bbf125598dc33a61ef
 
 # Diff at Fri, 20 Nov 2026 13:08:57 GMT:

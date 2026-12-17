@@ -15,6 +15,7 @@ import { createFlatSourcesModule } from './modules/flat-sources/createFlatSource
 import { createGasFeesModule } from './modules/gas-fees/GasFeesModule'
 import { createInteropModule } from './modules/interop/engine/InteropModule'
 import { createLiquidStakingModule } from './modules/liquid-staking/LiquidStakingModule'
+import { createPostQuantumModule } from './modules/post-quantum/PostQuantumModule'
 import { createPrivacyModule } from './modules/privacy/PrivacyModule'
 import { createTrackedTxsModule } from './modules/tracked-txs/TrackedTxsModule'
 import { initTvsModule } from './modules/tvs/TvsModule'
@@ -86,6 +87,7 @@ export class Application {
       createDefiTvlModule(deps),
       createLiquidStakingModule(deps),
       createGasFeesModule(deps),
+      createPostQuantumModule(deps),
       createPrivacyModule(deps),
       createDaBeatModule(deps),
       createCropAttestationsModule(deps),

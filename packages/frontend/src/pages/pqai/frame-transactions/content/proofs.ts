@@ -1,0 +1,83 @@
+/**
+ * Proof frames and the protocol verifiers. Research's copy, following
+ * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
+ */
+import { formatNumberWithCommas } from '@l2beat/shared-pure'
+import { eip, eip8141 } from '../../article/content/sources'
+import type { TableData } from '../../article/content/table'
+
+export const PROOFS_INTRO = [
+  'Instead of passing raw signature bytes into an account contract, frame transactions can place any signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Proof frames are optional, since accounts can also pass proofs directly into `VERIFY` or `SENDER` frames. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
+  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` opcode, listed in the opcodes section below, to confirm that a valid proof was supplied.',
+].join('\n\n')
+
+interface VerifierInfo {
+  name: string
+  address: string
+  key: string
+  proof: string
+  gas: number
+}
+
+const PROTOCOL_VERIFIERS: VerifierInfo[] = [
+  {
+    name: 'secp256k1',
+    address: '0x81a1',
+    key: 'Signer address',
+    proof: '65-byte signature',
+    gas: 3_000,
+  },
+  {
+    name: 'leanSPHINCS',
+    address: '0x81a3',
+    key: 'Public key hash (keccak256 of 36-byte pk)',
+    proof: '36-byte public key + 5,646-byte signature',
+    gas: 21_200,
+  },
+]
+
+export const PROTOCOL_VERIFIERS_TABLE: TableData = {
+  headers: ['Protocol verifier', 'Address', 'Key', 'Proof', 'Gas'],
+  rows: PROTOCOL_VERIFIERS.map((v) => [
+    v.name,
+    v.address,
+    v.key,
+    v.proof,
+    formatNumberWithCommas(v.gas),
+  ]),
+}
+
+export const PROTOCOL_VERIFIERS_NOTE =
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
+
+export const CONTRACT_VERIFIERS =
+  'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on `key || msg || proof` and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'
+
+export const PROOF_RATIONALE: { title: string; body: string }[] = [
+  {
+    title: 'Forward compatibility with aggregation',
+    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth, calldata gas, and verification throughput. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288) can strip individual proofs before block inclusion and replace them with one block-wide aggregate proof without breaking user signatures or changing execution.',
+  },
+  {
+    title: 'Claim-only protocol verifiers',
+    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` precompile pricing evolve independently.',
+  },
+  {
+    title: 'Pure verification and isolated gas',
+    body: 'Verifiers run with no access to chain storage, balances, or block context, use their own EIP-2929 warm and cold access sets, and charge their full execution gas limit. A state change cannot invalidate pending proofs in the mempool, and replacing a proof with an aggregate later cannot alter gas refunds or warm addresses for subsequent frames.',
+  },
+  {
+    title: 'Extensible and non-EVM verifiers',
+    body: 'Identifying verifiers by address instead of a fixed scheme enum lets new signature schemes and proof systems ship as contracts or new protocol verifiers without changing the transaction format. Because the pure context does not depend on EVM state, a future fork can also add non-EVM verifiers such as `0xEF`-prefixed RISC-V programs that are cheaper to prove in a STARK.',
+  },
+]
+
+export const PROOF_SOURCES = [
+  eip8141('proof frames', 'proof-frames'),
+  eip8141('why proof frames', 'proof-frames-instead-of-a-signature-list'),
+  eip8141('claim-only verifiers', 'claim-only-protocol-verifiers'),
+  eip8141('pure verification', 'pure-verification'),
+  eip8141('aggregation', 'aggregation'),
+  eip8141('non-EVM verifiers', 'non-evm-verifiers'),
+  eip(8288),
+]

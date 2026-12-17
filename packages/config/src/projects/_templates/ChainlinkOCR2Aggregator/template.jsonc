@@ -2,6 +2,7 @@
   "$schema": "../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "ChainlinkOCR2Aggregator",
   "description": "A Chainlink OCR2 aggregator producing a price feed. Each update is the median of a report signed by a quorum (f+1) of its signers and relayed onchain by one of its transmitters, accepted only within a fixed min/max band. A colluding signer quorum can move the reported price anywhere within that band, while a transmitter only relays an already-signed report. Its owner sets the signer and transmitter sets and the quorum size, so it controls who can report the price.",
+  "retirement": { "kind": "protocol" },
   "ignoreRelatives": [
     "getBillingAccessController",
     "getRequesterAccessController",

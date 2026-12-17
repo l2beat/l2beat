@@ -1,20 +1,20 @@
 Privacy Pools lets the user withdraw ETH or ERC-20 tokens in full or in parts, to an address with no visible link to their deposit. Only deposits that 0xbow's association set provider (ASP) currently approves can leave privately. Depositors, recipients, amounts and timing stay public.
 
-Users trust 0xbow, which runs the ASP and hosts the website, and the {{multisigStats}} multisig that can upgrade the Entrypoint without delay. The ASP can withhold approval for any deposit or remove it at any time. Exiting is permissionless: the depositing address can always ragequit its funds from the immutable pools, in public.
+Users trust 0xbow, which runs the ASP, and the {{multisigStats}} multisig that can upgrade the Entrypoint without delay. The ASP can withhold approval for any deposit or remove it at any time. Exiting is permissionless: the depositing address can always ragequit its funds from the immutable pools, in public.
 
 ### Flow
 
 1. **Deposit.** You send funds through the Entrypoint, which keeps the vetting fee and adds a commitment to the asset's pool. Your address and the amount are public.
 2. **Approval.** The ASP adds the deposit's label to its approved list, usually within hours. It posts the list's root onchain and the list itself on IPFS.
-3. **Withdraw.** The website proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. What you leave in the pool stays behind as a change note.
+3. **Withdraw.** The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. What you leave in the pool stays behind as a change note.
 
 ### Keys
 
-All notes derive from one recovery phrase. The website creates a random one or derives it from a signature of the user's wallet. Losing it loses the funds.
+All notes derive from one recovery phrase. Each note's secrets are signatures of one key under that phrase, which signs no transaction. A private account can have a phrase of its own, apart from the wallet's. Losing the phrase loses the funds.
 
 ### App
 
-0xbow hosts the app, built from [public source](https://github.com/0xbow-io/privacy-pools-website/tree/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76). It works in Tor Browser and accepts the user's own RPC endpoint and a sign-in with the recovery phrase alone. It picks the first of 0xbow's Fast Relay and Cloaked Relay that answers, over Tor mostly Cloaked Relay, and offers no way to submit a withdrawal yourself. [Google Analytics](https://github.com/0xbow-io/privacy-pools-website/blob/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76/src/app/layout.tsx#L27) sets a two-year cookie that links a normal browser's visits even over an IP-hiding route. A local build keeps 0xbow from serving other code. Only Fast Relay answers it, and Fast Relay refuses most Tor exits, so it needs a route like NymVPN. Accounts from the older 12-word key method send their deposit labels to 0xbow during migration.
+Ambire is an open-source wallet extension for Chromium browsers. The Chrome Web Store build updates itself, and each GitHub release ships the same build as a zip, from [public source](https://github.com/AmbireTech/extension/tree/204a05b33c6ad8fe08c3947fd5533874e9b5bb0a). Max privacy turns off Ambire's other services and every network but Ethereum. The app syncs every pool from a signed copy on fatlabs' CDN, then from its RPC, Ambire's own by default. Withdrawals go through Fast Relay or Cloaked Relay, whichever quotes lower, with no way to submit one yourself. Accounts do not move between Ambire and v1.privacypools.com, since the two derive notes differently.
 
 ### Exits
 
@@ -22,7 +22,7 @@ All notes derive from one recovery phrase. The website creates a random one or d
 
 ### Compliance
 
-The ASP screens each depositing address before approving its deposit, under 0xbow's own due diligence. It may ask for a Proof of Association, which 0xbow's [separate app](https://tornado.0xbow.io) creates for Tornado Cash withdrawals. Every withdrawal must prove against the ASP's latest list, so a later list can revoke an earlier approval. A deposit without approval can leave only by ragequit.
+The ASP screens each depositing address before approving its deposit, under 0xbow's own due diligence. It may ask for a Proof of Association, which 0xbow's [separate app](https://tornado.0xbow.io) creates for Tornado Cash withdrawals. Every withdrawal must prove against the ASP's latest [approved list](#privacy-approved-list), so a later list can revoke an earlier approval. A deposit without approval can leave only by ragequit.
 
 ### Fees
 

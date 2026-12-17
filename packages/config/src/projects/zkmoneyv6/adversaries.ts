@@ -5,13 +5,13 @@ import {
 } from '../../common/privacyAdversaries'
 import type { PrivacyExposureMap } from '../../types'
 
-// zk.money Desktop v0.13.0, the reference client. vendor/oxide holds Oxide
-// dab3d38, the commit the manifest names. The approved enclave image builds
-// from Oxide 3b5e1f7c8 (zkmoney-public f90b3f2). The cited Oxide lines are the
-// same in both.
+// zk.money Desktop v0.1.28, the reference client. Its vendor/oxide submodule
+// is Oxide 5204144. The approved enclave image builds from Oxide 3b5e1f7c8
+// (zkmoney-public f90b3f2). The cited Oxide lines are the same in both.
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/'
-const OXIDE = `${ZKMONEY_REPO}vendor/oxide/`
+  'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/'
+const OXIDE =
+  'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 // v6.0.0
 const AZTEC_NODE =
   'https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/'
@@ -124,15 +124,15 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: 'Every L1 client reads the configured L1 RPC',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/env.ts#L651-L657`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L76-L79`,
         },
         {
           title: 'Withdrawal recipients are checked on a fixed Optimism RPC',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/features/withdraw/etherfiCheck.ts#L79-L103`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/engine/withdrawals/etherfiClients.ts#L14-L45`,
         },
         {
           title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L82-L96`,
+          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L88-L102`,
         },
       ],
     },
@@ -168,11 +168,11 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: "Deposit claims ask the Aztec node for the deposit's message",
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L138`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L139`,
         },
         {
           title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L196-L197`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L216-L217`,
         },
       ],
     },
@@ -206,7 +206,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: "Each sweep announces the deposit's secret to its recipient",
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L419-L439`,
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L429-L449`,
         },
       ],
     },

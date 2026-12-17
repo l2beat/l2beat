@@ -272,6 +272,16 @@ export const rocketpool: BaseProject = {
   // the Ethereum beacon-chain deposit contract, which is part of the chain
   // rather than a dependency on another protocol. The section renders an
   // explicit "none" message instead of being omitted.
+  milestones: [
+    {
+      title: 'Mainnet Launch',
+      url: 'https://medium.com/rocket-pool/rocket-pool-staking-protocol-part-4-2635c44e4f7e',
+      date: '2021-11-09T00:00:00Z',
+      description:
+        'Rocket Pool launches on mainnet, and stakers can deposit ETH for rETH.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [],
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

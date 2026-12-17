@@ -5,6 +5,7 @@
   "fields": {
     "multisig": {
       "permissions": [
+        { "type": "upgrade" },
         {
           "type": "interact",
           "description": "can remove and add validators, update their voting power, and change the required threshold."

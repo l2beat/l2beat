@@ -16,6 +16,9 @@
     "getReportVariants",
     "getInitialRefSlot"
   ],
+  "dependencies": {
+    "getMembers": false
+  },
   "fields": {
     "members": {
       "description": "Oracle committee members, excluding their changing last-reported reference slots.",
@@ -47,6 +50,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["members"],
           "description": "add or remove oracle committee members and change the report quorum."
         }
       ]

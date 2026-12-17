@@ -14,20 +14,25 @@ export async function getPrecompileValues(
   address: ChainSpecificAddress,
   code: Bytes,
   implementations: ChainSpecificAddress[],
+  prefetchedImplCodes?: Bytes[],
 ): Promise<Record<string, ContractValue>> {
   if (provider.chain !== SUPPORTED_CHAIN) {
     return {}
   }
-  const codes = [code]
-  for (const implementation of unique(implementations)) {
-    if (implementation !== address) {
-      codes.push(await provider.getBytecode(implementation))
-    }
+  const uniqueImpls = unique(implementations).filter((i) => i !== address)
+  const implCodes =
+    prefetchedImplCodes ??
+    (await Promise.all(uniqueImpls.map((impl) => provider.getBytecode(impl))))
+
+  const shellResult = findPrecompileCalls(code)
+  const shellPrecompiles = new Set<PrecompileName>()
+  for (const call of shellResult.calls) {
+    shellPrecompiles.add(call.precompile)
   }
 
-  const precompiles = new Set<PrecompileName>()
-  let complete = true
-  for (const bytecode of codes) {
+  const precompiles = new Set<PrecompileName>(shellPrecompiles)
+  let complete = shellResult.complete
+  for (const bytecode of implCodes) {
     const result = findPrecompileCalls(bytecode)
     for (const call of result.calls) {
       precompiles.add(call.precompile)

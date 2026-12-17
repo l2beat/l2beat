@@ -18,6 +18,7 @@
       "sinceTimestamp": 1742920979,
       "sinceBlock": 22125181,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -27,6 +28,7 @@
           "eth:0x3846c3A30E62075Fa916216b35EF04B8F53931f6"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x49c74e35dec76c4aca6afd7d05d0a2b6b5f81eb5ab3a386f37c23dca62e21a3f",
         "getChainId": 1,
@@ -104,6 +106,10 @@
       "sinceBlock": 23397515,
       "values": {
         "$admin": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"
+        ],
         "$implementation": "eth:0x26C45Df28dABb4DC43fC980913C0501cBC3D69F2",
         "$pastUpgrades": [
           [
@@ -221,6 +227,13 @@
       "sinceTimestamp": 1729680467,
       "sinceBlock": 21027786,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x1111111111111111111111111111111111111111",
+          "eth:0x4a9928907Fa80dd3c0cFBd2d30BF44160F092714",
+          "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
+          "eth:0xc16161C7f704388285fE58db287F6216a350dAFA"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -388,6 +401,7 @@
         "baseTokenGasPriceMultiplierDenominator": 1,
         "baseTokenGasPriceMultiplierNominator": 1,
         "baseTokenSupportsTotalSupply": true,
+        "chainTypeManagerOwner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
         "depositsPaused": false,
         "facetAddresses": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -666,6 +680,7 @@
       "sinceTimestamp": 1743475211,
       "sinceBlock": 22171132,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -676,6 +691,7 @@
           "eth:0xFa700392b4B2223356401eDb1AA51665CC4bD9A4"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x6bd5d176dc3e359b9e03bf0149c82e26ee9a80a970d54f4b7713ef1027771bec",
         "getChainId": 1,
@@ -725,6 +741,7 @@
       "sinceTimestamp": 1743434807,
       "sinceBlock": 22167779,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -733,6 +750,7 @@
           "eth:0xCe20135Ac0253650E28Ea14911c69F1fADD8b06f"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xefbb3ed474511543d81431a8565fcd55242d5ce18219f436039b2f151e5a7c22",
         "getChainId": 1,
@@ -762,6 +780,7 @@
       "sinceTimestamp": 1743588479,
       "sinceBlock": 22180530,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -770,6 +789,7 @@
           "eth:0xbB943Cf3c5b90f2eD04F53658CCA49286601e808"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x311babe4bd563e5f43fb0eb372f00ab961cb56ed2184f54248c26fab440c3269",
         "getChainId": 1,
@@ -821,6 +841,7 @@
       "sinceTimestamp": 1742869559,
       "sinceBlock": 22120925,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -828,6 +849,7 @@
           "eth:0x28228243eb37cd1754c85980c6F6Ce697d2a1332"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0x7b7bb2c704c008bbeabe6f6474fdd366d57472d2106d6dd4a48066705e607ed6",
         "getChainId": 1,
@@ -857,6 +879,7 @@
       "sinceTimestamp": 1729784015,
       "sinceBlock": 21036380,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -870,6 +893,7 @@
           "eth:0x79CF3eCF9Bbfd793d8Be62ED44D98d9AfA657892"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x601992af611ef8a8fceda6a206c8c3ca2aefc6d3b38faea7968180c999ae8c79",
         "getChainId": 1,
@@ -901,6 +925,7 @@
       "sinceTimestamp": 1778529191,
       "sinceBlock": 25074077,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x7F3EaB9ccf1d8B9705F7ede895d3b4aC1b631063",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -925,6 +950,7 @@
       "sinceTimestamp": 1729083287,
       "sinceBlock": 20978253,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x7F3EaB9ccf1d8B9705F7ede895d3b4aC1b631063",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -1014,6 +1040,10 @@
       "sinceBlock": 25074077,
       "values": {
         "$admin": "eth:0x9B9256E7D5b696F7BD7525F42238Ba3d9BBD9cDA",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"
+        ],
         "$implementation": "eth:0xc954B4D51031870624f3e779Ead14C57249C111D",
         "$members": [
           "eth:0x8C84654F387e1c6b75B5ECF6A786997da2e8037a",
@@ -1834,14 +1864,14 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "shared-zk-stack/ChainAdmin": "0x8be9e939e27d818ead1d430f9f603f4143a5f3d809e6f287aa3d463e5a8f5b8b",
-    "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
+    "shared-zk-stack/Diamond": "0xcbef20c0ca38bf944aa9a3567ac28ff348daec5e306b1945884d2d80b7bbc65f",
     "shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable": "0xd384a9c9e6643cddbc13f8e706f8c2ad62ec8f9e6dbef85bcdf7eb8853fd6239",
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f"
   },
   "usedBlockNumbers": { "ethereum": 26405636 },
-  "permissionsConfigHash": "0x491027f2c0158589ab1bf3b1b99489ee90e407350da1606afea371a781b4c585",
+  "permissionsConfigHash": "0x80e0ebd3acb8449d5234337f323c5fc06cb529f5294d72241f69b5500888b2ee",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
@@ -2043,6 +2073,15 @@
           "role": "admin",
           "via": [
             { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2EDc71E9991A962c7FE172212d1aA9E50480fBb9",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner",
+          "via": [
             { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
           ]
         },
@@ -2562,6 +2601,12 @@
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2EDc71E9991A962c7FE172212d1aA9E50480fBb9",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner"
         }
       ]
     },

@@ -3,6 +3,9 @@
   "critical": true,
   "description": "The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions{{isPermanentRollupString}}",
   "category": "core",
+  "dependencies": {
+    "getVerifier": "fixed"
+  },
   "types": {
     "UintPermrollupString": {
       "typeCaster": "Mapping",
@@ -70,6 +73,21 @@
         {
           "type": "interact",
           "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
+        }
+      ]
+    },
+    "chainTypeManagerOwner": {
+      "handler": {
+        "type": "call",
+        "address": "{{ getChainTypeManager }}",
+        "method": "function owner() view returns (address)",
+        "args": [],
+        "ignoreRelative": true
+      },
+      "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade."
         }
       ]
     },

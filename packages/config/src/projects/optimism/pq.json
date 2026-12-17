@@ -1,0 +1,7 @@
+{
+  "exclude": [
+    "eth:0xa3d596EAfaB6B13Ab18D40FaE1A962700C84ADEa",
+    "eth:0x24424336F04440b1c28685a38303aC33C9D14a25"
+  ],
+  "include": []
+}

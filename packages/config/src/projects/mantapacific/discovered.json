@@ -1,6 +1,6 @@
 {
   "name": "mantapacific",
-  "timestamp": 1792012114,
+  "timestamp": 1796906280,
   "configHash": "0x1c5ee19b94b5494094783283ad0ebb7cc9bde4c16ba4724323573552e1324c5b",
   "entries": [
     {
@@ -11,7 +11,31 @@
     {
       "address": "eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A",
       "type": "EOA",
-      "proxyType": "EOA"
+      "sourceHashes": [
+        "0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
+        "delegationManager": "eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+        "DOMAIN_VERSION": "1",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "EIP7702StatelessDeleGator",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getDeposit": 0,
+        "getDomainHash": "0xed60d2a38008eb1e8f38d7c5705b4f8088144e4f4ca6f6725fd30d249f46f8ac",
+        "getNonce": 0,
+        "NAME": "EIP7702StatelessDeleGator",
+        "PACKED_USER_OP_TYPEHASH": "0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18",
+        "VERSION": "1.3.0"
+      }
     },
     {
       "name": "L2OutputOracle",
@@ -35,6 +59,11 @@
       "sinceBlock": 18095727,
       "values": {
         "$admin": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4b1A788B20bb85eb19f8e9B69B8a584e7fA29fe5",
+          "eth:0x853bDfF715eFeDc280C16241dD30A6d651f90aCa"
+        ],
         "$implementation": "eth:0xc9E9b111c5a14C0C75Ef753e26eA5D4D7D2610FE",
         "$pastUpgrades": [
           [
@@ -58,10 +87,10 @@
         "deletedOutputs": [],
         "FINALIZATION_PERIOD_SECONDS": 259200,
         "L2_BLOCK_TIME": 10,
-        "latestBlockNumber": 9777960,
-        "latestOutputIndex": 81482,
-        "nextBlockNumber": 9778080,
-        "nextOutputIndex": 81483,
+        "latestBlockNumber": 10267440,
+        "latestOutputIndex": 85561,
+        "nextBlockNumber": 10267560,
+        "nextOutputIndex": 85562,
         "PROPOSER": "eth:0x853bDfF715eFeDc280C16241dD30A6d651f90aCa",
         "startingBlockNumber": 0,
         "startingTimestamp": 1694223959,
@@ -108,6 +137,7 @@
       "sinceTimestamp": 1694224835,
       "sinceBlock": 18095723,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1"
       },
@@ -134,6 +164,11 @@
       "sinceBlock": 18095729,
       "values": {
         "$admin": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000010",
+          "eth:0x635ba609680c55C3bDd0B3627b4c5dB21b13c310"
+        ],
         "$implementation": "eth:0x62b257A1b1fC81c4e6E5Dc5b47F1E6184341Cd58",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -165,6 +200,7 @@
       "sinceTimestamp": 1695706187,
       "sinceBlock": 18217879,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -177,6 +213,7 @@
           "eth:0x35Aee2b2aa6ACB13C3a38a58AEb069C163734FaD"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 5,
         "domainSeparator": "0x0bf27f0da5ef709aa533b0e7dd8cc96a87f1f0a50be54f7a14627534eac95734",
         "getChainId": 1,
@@ -213,6 +250,10 @@
       "sinceBlock": 18095730,
       "values": {
         "$admin": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000007",
+          "eth:0x9168765EE952de7C6f8fC6FaD5Ec209B960b7622"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x9cDDc6F65eD67Ef19743fFDFD53501457ce8B51f",
         "$pastUpgrades": [
@@ -229,7 +270,7 @@
         ],
         "$upgradeCount": 2,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292684913",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292685059",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -273,6 +314,8 @@
       "sinceBlock": 18095728,
       "values": {
         "$admin": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xeF01a6aE995791FfFcA3d70bDA7B91E5Fa1aD0aE",
         "$pastUpgrades": [
           [
@@ -349,6 +392,13 @@
       "sinceBlock": 18095726,
       "values": {
         "$admin": "eth:0xa2DCa85BB892De55D8B262d1806114733106e8D1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x30c789674ad3B458886BBC9abf42EEe19EA05C1D",
+          "eth:0x4b1A788B20bb85eb19f8e9B69B8a584e7fA29fe5",
+          "eth:0x895E00269A05848F3c9889EfA677D02fF7351a5D"
+        ],
         "$implementation": "eth:0x4fEee20712abF5724C2BC0476BD87CBf1F1eE388",
         "$pastUpgrades": [
           [
@@ -368,8 +418,8 @@
         "l2Sender": "eth:0x000000000000000000000000000000000000dEaD",
         "params": {
           "prevBaseFee": 1000000000,
-          "prevBoughtGas": 490798,
-          "prevBlockNum": 26190119
+          "prevBoughtGas": 491822,
+          "prevBlockNum": 26599325
         },
         "paused": false,
         "SYSTEM_CONFIG": "eth:0x895E00269A05848F3c9889EfA677D02fF7351a5D",
@@ -404,6 +454,7 @@
       "sinceTimestamp": 1694224847,
       "sinceBlock": 18095724,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0x3Ad319BB4872F8cB75a26Ac30CC4bD2d56b67b05",
         "isUpgrading": false,
@@ -786,7 +837,7 @@
     "opstack/OptimismPortal": "0x9965c29a37e54bf5eb2175e2aee7d367fb11669af9b1e358af2c30fd8c9e47b8",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26193332 },
+  "usedBlockNumbers": { "ethereum": 26599845 },
   "permissionsConfigHash": "0x981041198eb52478c18b790390889aecbaf9c0ef361ef6d401526ed9d15fa6f6",
   "permissions": {
     "eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E": {

@@ -1,6 +1,9 @@
 {
   "critical": true,
   "description": "Contract managing SGX DCAP attestation policy, trusted measurements, and certificate revocation data.",
+  "dependencies": {
+    "sigVerifyLib": "fixed"
+  },
   "fields": {
     "$admin": { "severity": "MEDIUM" },
     "paused": { "severity": "MEDIUM" },
@@ -47,6 +50,10 @@
     "owner": {
       "severity": "MEDIUM",
       "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the AutomataDcapV3Attestation UUPS implementation."
+        },
         {
           "type": "interact",
           "description": "manage trusted SGX measurements, revoked certificate serial numbers, TCB info, QE identity, and local report checks."

@@ -1,6 +1,10 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Implementation of the KailuaGame with type {{GAME_TYPE}}. Based on this implementation, new KailuaGames are created with every new state root proposal.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "In-flight Kailua dispute games resolve on their own once DisputeGameFactory points to a new implementation."
+  },
   "ignoreMethods": ["getChallengerDuration"],
   "ignoreRelatives": [
     "children",

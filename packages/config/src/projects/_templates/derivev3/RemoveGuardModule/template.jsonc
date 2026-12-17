@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "RemoveGuardModule",
+  "description": "Safe module that can only remove the transaction guard of {{ safe }}. The recoverer queues the removal, which anyone can execute {{ delayFormatted }} later. The Safe or the recoverer can cancel it.",
+  "ignoreRelatives": ["currentGuard"],
+  "fields": {
+    "delayFormatted": {
+      "handler": {
+        "type": "call",
+        "method": "DELAY",
+        "args": []
+      },
+      "edit": ["format", "FormatSeconds"]
+    },
+    "readyAt": {
+      "description": "Time from which a queued guard removal can be executed, zero when none is queued.",
+      "severity": "MEDIUM"
+    },
+    "recoverer": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "queue the removal of the transaction guard of {{ safe }}, executable by anyone after {{ delayFormatted }}, and cancel it."
+        }
+      ]
+    }
+  }
+}

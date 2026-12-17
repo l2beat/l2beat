@@ -25,6 +25,8 @@
       "sinceBlock": 19578320,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x45920c2242a7F2121716431Dd7c2d68740726934",
         "$pastUpgrades": [
           [
@@ -68,6 +70,10 @@
       "sinceBlock": 19578335,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000014"
+        ],
         "$implementation": "eth:0x91Cb4eb84F7117196B1c117C7705F2eAF55AfA16",
         "$pastUpgrades": [
           [
@@ -109,6 +115,9 @@
       "sinceBlock": 19578332,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000007"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x17AaA27ecEc9a0c530e6Dbd086b6049DCF6D9382",
         "$pastUpgrades": [
@@ -166,6 +175,8 @@
       "sinceBlock": 19578333,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x9a3292E64C7b7bf6E04c1ebC7D6671bD82dAbf8B",
         "$pastUpgrades": [
           [
@@ -204,6 +215,7 @@
       "sinceTimestamp": 1712184383,
       "sinceBlock": 19578315,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -211,6 +223,7 @@
           "eth:0x61fB1FDA30c900404CDfa22D3eAdCA86FdB95450",
           "eth:0x7211399b320a0417286897fCeD1ee4ba1C1771d4"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xdc521cd515bd4f3c050125ab5338bd464bb58522acd78f9b981b6dd81e923688",
         "getChainId": 1,
@@ -247,6 +260,8 @@
       "sinceBlock": 19578330,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xd20eF07Ca38301735782e3B89c0E192fD8Ec002d",
         "$pastUpgrades": [
           [
@@ -336,6 +351,8 @@
       "sinceBlock": 19578326,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xba2507dbC415e0D0fa3AA10C2D4559049A93d946",
         "$pastUpgrades": [
           [
@@ -389,6 +406,8 @@
       "sinceBlock": 19578337,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xB78071f03F4D7601129773070F2Dde6184e1BD87",
         "$pastUpgrades": [
           [
@@ -458,6 +477,10 @@
       "sinceBlock": 19578331,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000010"
+        ],
         "$implementation": "eth:0x49b20cBfA1d582475b2466A784B91dEe4549C737",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -495,6 +518,10 @@
       "sinceBlock": 19578329,
       "values": {
         "$admin": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111"
+        ],
         "$implementation": "eth:0xD0e1065F2A941Dd723F800C34D2D4282C3158A00",
         "$pastUpgrades": [
           [
@@ -544,6 +571,7 @@
       "sinceTimestamp": 1712184407,
       "sinceBlock": 19578317,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0xFe27f187A9E46104a932189dDF229871E06B22F8",
         "isUpgrading": false,
@@ -569,6 +597,7 @@
       "sinceTimestamp": 1712184395,
       "sinceBlock": 19578316,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xCC53b447aFe07926423aB96D5496b1af30485ED2"
       },
