@@ -2,7 +2,7 @@
   "$schema": "../../../../discovery/schemas/config.v2.schema.json",
   "name": "interfold",
   "import": ["../globalConfig.jsonc"],
-  "maxAddresses": 160,
+  "maxAddresses": 170,
   "initialAddresses": [
     "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715", // E3 coordinator
     "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7", // ciphernode registry
@@ -59,7 +59,11 @@
     "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "CrispOnchainBallotVerifier",
     "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": "CRISPProgramV4",
     "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "CrispBallotVerifierV4",
-    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4"
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4",
+    "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": "CrispBallotVerifierV1",
+    "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": "CrispOnchainBallotVerifierV1",
+    "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": "CrispBallotVerifierV2",
+    "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": "CrispOnchainBallotVerifierV2"
   },
   "overrides": {
     "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": {
@@ -77,6 +81,29 @@
     "eth:0xfA711e5fc9de0088491c5021821116a0999da286": {
       "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.",
       "retirement": { "kind": "protocol" }
+    },
+    "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
+      "retirement": { "kind": "protocol" }
+    },
+    "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds that read voting power from the token.",
+      "retirement": { "kind": "protocol" }
+    },
+    "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
+      "retirement": { "kind": "protocol" }
+    },
+    "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds that read voting power from the token.",
+      "retirement": { "kind": "protocol" }
+    },
+    // External RISC Zero verifiers referenced via CRISPProgramV1/V2 constructorArgs, outside this discovery perimeter.
+    "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0": {
+      "ignoreDiscovery": true
+    },
+    "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331": {
+      "ignoreDiscovery": true
     },
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": {
       "fields": {

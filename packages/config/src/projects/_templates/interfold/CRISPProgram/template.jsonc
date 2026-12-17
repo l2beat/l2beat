@@ -26,7 +26,7 @@
     "votingPowerDivisorOf",
     "votingPowerOf"
   ],
-  "ignoreRelatives": ["risc0Verifier", "constructorArgs"],
+  "ignoreRelatives": ["risc0Verifier"],
   "fields": {
     "owner": {
       "description": "Account controlling application-level proof configuration and requester-supplied census roots.",

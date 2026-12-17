@@ -55,9 +55,23 @@ assert(
   'Governance votes no longer request the smallest allowed committee: update the committee texts.',
 )
 
+const UNVERIFIED_V1_V2_BALLOT_VERIFIERS = new Set([
+  'CrispBallotVerifierV1',
+  'CrispOnchainBallotVerifierV1',
+  'CrispBallotVerifierV2',
+  'CrispOnchainBallotVerifierV2',
+])
+const unverifiedContractNames = discovery
+  .getContracts()
+  .filter((contract) => contract.unverified)
+  .map((contract) => contract.name)
 assert(
-  discovery.getContracts().every((contract) => !contract.unverified),
-  'An Interfold contract is unverified: update the reproducibility text.',
+  unverifiedContractNames.length === UNVERIFIED_V1_V2_BALLOT_VERIFIERS.size &&
+    unverifiedContractNames.every(
+      (name) =>
+        name !== undefined && UNVERIFIED_V1_V2_BALLOT_VERIFIERS.has(name),
+    ),
+  'Interfold unverified contract set changed: update the reproducibility text.',
 )
 
 // IPP stages: [bodies, maxAdvance, minAdvance, voteDuration, ...]. Stage 0 is
@@ -219,7 +233,7 @@ export const interfold: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, since the binary embeds unpublished file paths from the builder's machine.",
+        "The contracts, ciphernode software, circuits, CRISP server and app are open source. The four Honk ballot verifiers used by the still-registered legacy CRISPProgramV1 and CRISPProgramV2 contracts are unverified onchain, while all other deployed contracts are verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, since the binary embeds unpublished file paths from the builder's machine.",
     },
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],
     // Ballot proofs are Noir/UltraHonk, verified with Barretenberg's Aztec Ignition setup.

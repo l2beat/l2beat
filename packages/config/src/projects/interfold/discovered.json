@@ -1,7 +1,7 @@
 {
   "name": "interfold",
   "timestamp": 1797414474,
-  "configHash": "0xb8617f0b68e96e200cb0cb6daa44c9e68a9933f1527926e85df9609255278f98",
+  "configHash": "0x9cfdefb4fb77d1add9cfb50d8656eef9f32386b223e17cf5c74026928e438c0c",
   "entries": [
     {
       "name": "BondedVotes",
@@ -62,6 +62,28 @@
         "eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E": "BondedVotes"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "CrispOnchainBallotVerifierV1",
+      "address": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
+      "type": "Contract",
+      "unverified": true,
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds that read voting power from the token.",
+      "deployerAddress": "eth:0x762D0A181d7184d5e224d3320fa7fF82D56a7dc6",
+      "sinceTimestamp": 1787420027,
+      "sinceBlock": 25812207,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xbA4eBcdcef8514cc0f075Ea0d38e601111FBC16b",
+          "eth:0xc263c8Fe10952066dD499473968241966A66f60a"
+        ],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
+      "implementationNames": {
+        "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": ""
+      }
     },
     {
       "name": "VotingEscrowGaugeVoter",
@@ -806,6 +828,28 @@
         "eth:0x4F75D539Dd18292EDa06f56237E921C94092E193": "BondingRegistry"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "CrispBallotVerifierV1",
+      "address": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
+      "type": "Contract",
+      "unverified": true,
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
+      "deployerAddress": "eth:0x762D0A181d7184d5e224d3320fa7fF82D56a7dc6",
+      "sinceTimestamp": 1787419991,
+      "sinceBlock": 25812204,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x49607d66F2a426871aa2f6369AF03A18b7272373",
+          "eth:0xD85e84df022c1dF67e00232b8BBe1639aaEE996e"
+        ],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
+      "implementationNames": {
+        "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": ""
+      }
     },
     {
       "address": "eth:0x12c75ce176D5a58d2a72e85Af158Cbd8749fE1D8",
@@ -4960,6 +5004,28 @@
       "proxyType": "EOA"
     },
     {
+      "name": "CrispOnchainBallotVerifierV2",
+      "address": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
+      "type": "Contract",
+      "unverified": true,
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds that read voting power from the token.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1789668047,
+      "sinceBlock": 25998866,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9F3d91E0C2fC19e5923C43A5E50745EAE056E9d0",
+          "eth:0xDe2e2eFcDEDA28eE1D164d1EaB5c47F035288291"
+        ],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
+      "implementationNames": {
+        "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": ""
+      }
+    },
+    {
       "address": "eth:0xcD34cF9C66F524c91A14e67D3eF68157f809Abf7",
       "type": "EOA",
       "proxyType": "EOA"
@@ -5414,6 +5480,28 @@
         "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904": "InterfoldToken"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "CrispBallotVerifierV2",
+      "address": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
+      "type": "Contract",
+      "unverified": true,
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1789668011,
+      "sinceBlock": 25998863,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x93946242003a338Ef29ec5BF6F4AB774e6988e01",
+          "eth:0xca46cEa944086d56C6cBaB6478F12b43574C3692"
+        ],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
+      "implementationNames": {
+        "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": ""
+      }
     },
     {
       "name": "DkgFoldAttestationVerifier",
@@ -9241,7 +9329,7 @@
     "interfold/BondingRegistry": "0xfb0a79dcd5f386f65949470f906c196a59a3b3827bcb58fbf9d26f39e16d2e1c",
     "interfold/ChainlinkVrfRandomnessProvider": "0x288e9d662bd6ec1b644494a31643f7d25d2a5a73db51bb110028ecde018d07ce",
     "interfold/CiphernodeRegistry": "0x6c668ca0f4158f5a849e6dfcf1e4d686a5a994312f133a50c01e7bc97c0b7865",
-    "interfold/CRISPProgram": "0x972bc02c9ba0e45934a219063b2084512cd9a0c6dfde572c5441cfd32edd9d59",
+    "interfold/CRISPProgram": "0xb734dbfe2ccd50678d1b31829572cec877f7041b386f084dc6bccf5b4f46d16f",
     "interfold/CRISPProgramOpenVm": "0x20c8e5f718f43170d6a31408c745f042341cc5ade641c65ef5c6c1e8c17d54d9",
     "interfold/CrispVoting": "0x2e77bd08460dd06f751df79cf12ac20500e91ca3ce0bbebd774cee6eed0e7bbd",
     "interfold/DecryptionAggregatorVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -9272,7 +9360,7 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26642085 },
-  "permissionsConfigHash": "0x2cc60f9e61dea845eae7fd90029fea841c347d86e2af62335d91e68ff47342f6",
+  "permissionsConfigHash": "0xd062c9235dd8a428ca5aae65419d4ec4490ad9eb4af0601de735fccc7b6bc774",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [

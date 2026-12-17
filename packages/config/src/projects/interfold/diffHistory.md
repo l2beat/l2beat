@@ -1,15 +1,15 @@
-Generated with discovered.json: 0x246aac2888fa81d2ebd8746289e5e4126ee3452e
+Generated with discovered.json: 0xa99d26d47bc25af7f8bd28b691691f9697f2c993
 
-# Diff at Thu, 17 Dec 2026 10:04:16 GMT:
+# Diff at Thu, 17 Dec 2026 10:13:24 GMT:
 
-- id: 8c8f0177
+- id: e9b99162
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797414474
 - current timestamp: 1797414474
 
 ## Description
 
-Extract private immutable Honk ballot verifiers via constructorArgs on CRISPProgram V1/V2.
+Extract `ballotVerifier` and `onchainBallotVerifier` from `CRISPProgram` constructor arguments so the four V1/V2 Honk ballot verifiers are discovered as contract entries while keeping external RISC Zero verifiers outside the discovery perimeter.
 
 ## Config/verification related changes
 
@@ -51,6 +51,30 @@ discovery. Values are for block 1797414474 (main branch discovery), not current.
       fieldMeta.onchainBallotVerifier:
 +        {"description":"Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.","type":"CODE_CHANGE"}
     }
+```
+
+```diff
++   Status: CREATED
+    contract CrispOnchainBallotVerifierV1 (eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds that read voting power from the token.
+```
+
+```diff
++   Status: CREATED
+    contract CrispBallotVerifierV1 (eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+```
+
+```diff
++   Status: CREATED
+    contract CrispOnchainBallotVerifierV2 (eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds that read voting power from the token.
+```
+
+```diff
++   Status: CREATED
+    contract CrispBallotVerifierV2 (eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
 ```
 
 Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
