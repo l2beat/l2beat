@@ -337,6 +337,24 @@ export const TRUSTED_SETUPS = {
       'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
   },
+  TacitPraxis: {
+    id: 'TacitPraxis',
+    name: 'Tacit Praxis ceremony for the SP1 v6.1.0 Groth16 circuit',
+    risk: 'red',
+    contributionCount: 283,
+    phases: {
+      phase1: { count: 54, unit: 'contributions' },
+      phase2: {
+        count: 283,
+        unit: 'contributions',
+        description:
+          "18 from Succinct's ceremony and 265 added by Tacit, of which 257 name only an Ethereum address.",
+      },
+    },
+    shortDescription:
+      "Extension of Succinct's phase 2 for the SP1 v6.1.0 Groth16 final wrap circuit over BN254. Tacit's coordinator added 265 contributions to Succinct's 18 in an open, rewarded ceremony. The added contributors are identified by Ethereum addresses only, so it is impossible to verify that they are distinct entities.",
+    longDescription: readMarkdown('common/trustedSetups/TacitPraxis.md'),
+  },
   Hinkal: {
     id: 'Hinkal',
     name: 'Hinkal',

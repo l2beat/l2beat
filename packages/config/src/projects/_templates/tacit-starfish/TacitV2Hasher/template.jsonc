@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2Hasher",
+  "category": "core",
+  "critical": true,
+  "description": "Poseidon2 and SHA-256 hashing for the exodus, which checks a note's place in the frozen note tree and the absence of its nullifier without a proof system."
+}

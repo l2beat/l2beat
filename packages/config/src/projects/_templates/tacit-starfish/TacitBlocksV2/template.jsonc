@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitBlocksV2",
+  "category": "core",
+  "critical": true,
+  "description": "The Starfish chain: holds every deposited ETH, TAC, DAI and wstETH and pays every exit. It accepts a block of private spends only when each of its block verifiers accepts the block's proof and the posted lists of notes, memos, nullifiers, deposits and exits match it. It also keeps the queue of forced spends and runs the exodus.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable chain contract escrowing the assets behind users' private notes."
+  },
+  "ignoreRelatives": ["TAC", "tacToken", "DAI", "WSTETH", "SWITCHED_TAC"],
+  "ignoreMethods": [
+    "capsAt",
+    "forcedBy",
+    "forcedFee",
+    "queuedAt",
+    "queueHash",
+    "migrationsOf"
+  ],
+  "ignoreInWatchMode": [
+    "state",
+    "noteRoot",
+    "height",
+    "lastLanded",
+    "lastTime",
+    "backlogged",
+    "stuck",
+    "skipWait",
+    "queued",
+    "queueDone",
+    "forcedEscrow",
+    "forceFeeNow",
+    "switchingSupply"
+  ],
+  "fields": {
+    "GOVERNANCE": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to a successor once, which stops deposits, and replace TAC inside the chain with a new token once."
+        }
+      ]
+    },
+    "caps": {
+      "description": "Deposit caps packed as four 64-bit numbers in units of 1e-8 of a token: wstETH, DAI, TAC, ETH from the high bits down.",
+      "severity": "LOW"
+    },
+    "disabled": {
+      "description": "Bitmap of dropped block verifiers. Zero means every verifier must accept each block.",
+      "severity": "HIGH"
+    },
+    "dropping": {
+      "description": "Index plus one of the verifier scheduled to be dropped, zero for none.",
+      "severity": "HIGH"
+    },
+    "successor": {
+      "description": "Chain the governance retired this one to. Deposits stop once it is set.",
+      "severity": "HIGH"
+    },
+    "tacToken": {
+      "description": "Token the chain pays TAC notes in. It equals TAC until the governance switches it to SWITCHED_TAC.",
+      "severity": "HIGH"
+    },
+    "frozen": {
+      "description": "True once anyone froze the chain for the exodus. No block lands after that.",
+      "severity": "HIGH"
+    },
+    "verifierAt": {
+      "description": "The block verifiers, fixed at deployment: the hash-based Ziren leg first, then the SP1 leg."
+    },
+    "WINDOW": {
+      "description": "Seconds after a landing in which only the leader in turn may land the next block."
+    },
+    "FORCE_DELAY": {
+      "description": "Seconds after which every block must reach a forced spend posted to the queue."
+    }
+  }
+}
