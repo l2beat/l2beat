@@ -36,7 +36,7 @@ function isFileUrl(url: string): boolean {
 function fileUrlBasename(url: string): string | undefined {
   const withoutFragment = url.trim().split(/[?#]/)[0] ?? ''
   const pathPart = withoutFragment
-    .replace(/^file:\/\//i, '')
+    .replace(/^file:(?:\/\/)?/i, '')
     .replace(/\/+$/, '')
   const lastSegment = pathPart.split(/[/\\]/).pop()
   if (!lastSegment) {
