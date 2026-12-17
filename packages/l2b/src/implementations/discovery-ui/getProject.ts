@@ -1,8 +1,10 @@
 import type {
+  AddressFieldValue,
   ApiAbiEntry,
   ApiAddressEntry,
   ApiAddressReference,
   ApiAddressType,
+  ApiContractMutability,
   ApiProjectChain,
   ApiProjectContract,
   ApiProjectResponse,
@@ -14,6 +16,8 @@ import {
   type ColorContract,
   type ConfigReader,
   type ContractConfig,
+  type ContractMutabilityOutput,
+  computeProjectMutability,
   type DiscoveryOutput,
   type EntryParameters,
   get$Implementations,
@@ -68,6 +72,12 @@ export function getProject(
       ? reachableAddresses
       : toAddressSet(getReachableEntries(allEntries, entrypoints, maxDepth))
 
+  const mutabilityByAddress = computeProjectMutability(
+    project,
+    configReader,
+    templateService,
+  )
+
   const response: ApiProjectResponse = { entries: [] }
   const meta = getMeta([...ownedEntries.values()].flat())
   for (const { config, discovery } of data) {
@@ -107,6 +117,7 @@ export function getProject(
           discovery.abis,
           template,
           withinDepthAddresses,
+          mutabilityByAddress.get(entry.address),
         )
       })
       .sort(orderAddressEntries)
@@ -261,6 +272,7 @@ function contractFromDiscovery(
   abis: DiscoveryOutput['abis'],
   template: ApiProjectContract['template'],
   withinDepthAddresses: ReadonlySet<ChainSpecificAddress>,
+  mutability: ContractMutabilityOutput | undefined,
 ): ApiProjectContract {
   const getFieldInfo = (name: string): Omit<Field, 'name' | 'value'> => {
     const field = contractConfig.fields[name]
@@ -298,6 +310,7 @@ function contractFromDiscovery(
     template: template,
     proxyType: contract.proxyType,
     critical: contractColorConfig.critical,
+    mutability: toApiMutability(mutability, meta),
     description: contract.description,
     referencedBy: [],
     address: contract.address,
@@ -309,6 +322,58 @@ function contractFromDiscovery(
     })),
     implementationNames: contract.implementationNames,
     isReachable: withinDepthAddresses.has(contract.address),
+  }
+}
+
+function toAddressFieldValue(
+  address: ChainSpecificAddress,
+  meta: Record<string, { name?: string; type: ApiAddressType }>,
+): AddressFieldValue {
+  const entry = meta[address]
+  return {
+    type: 'address',
+    name: entry?.name,
+    address,
+    addressType: entry?.type ?? 'Unknown',
+  }
+}
+
+function toApiMutability(
+  mutability: ContractMutabilityOutput | undefined,
+  meta: Record<string, { name?: string; type: ApiAddressType }>,
+): ApiContractMutability | undefined {
+  if (mutability === undefined) {
+    return undefined
+  }
+  return {
+    verdict: mutability.verdict,
+    ...(mutability.actors
+      ? {
+          actors: mutability.actors.map((a) => toAddressFieldValue(a, meta)),
+        }
+      : {}),
+    ...(mutability.replacedVia
+      ? {
+          replacedVia: mutability.replacedVia.map((step) => ({
+            via: toAddressFieldValue(step.via, meta),
+            ...(step.field !== undefined ? { field: step.field } : {}),
+            operation: step.operation,
+            ...(step.actors
+              ? {
+                  actors: step.actors.map((a) => toAddressFieldValue(a, meta)),
+                }
+              : {}),
+          })),
+        }
+      : {}),
+    ...(mutability.blockedBy
+      ? {
+          blockedBy: mutability.blockedBy.map((a) =>
+            toAddressFieldValue(a, meta),
+          ),
+        }
+      : {}),
+    ...(mutability.reasons ? { reasons: mutability.reasons } : {}),
   }
 }
 
