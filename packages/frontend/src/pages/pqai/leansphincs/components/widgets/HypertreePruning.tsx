@@ -59,7 +59,7 @@ const STATS: Record<
 > = {
   standard: {
     keygen: formatPerms(KEYGEN_PERMUTATIONS),
-    keygenNote: `About ${laptopTime(KEYGEN_PERMUTATIONS)} on one laptop core`,
+    keygenNote: `About ${laptopTime(KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(STANDARD_BYTES),
     cachedNote: `Kept top subtree + ${SURROGATES} surrogates`,
     signing: `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms`,
@@ -69,7 +69,7 @@ const STATS: Record<
   },
   automated: {
     keygen: formatPerms(AUTOMATED_KEYGEN_PERMUTATIONS),
-    keygenNote: `About ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} on one laptop core`,
+    keygenNote: `About ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(AUTOMATED_BYTES),
     cachedNote: `Full height-${TOP_HEIGHT} top tree cached`,
     signing: `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms`,
@@ -79,7 +79,7 @@ const STATS: Record<
   },
   flat: {
     keygen: formatPerms(FLAT_TREE_KEYGEN_PERMUTATIONS),
-    keygenNote: `About ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} on one laptop core`,
+    keygenNote: `About ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(FLAT_BYTES),
     cachedNote: `Every node of a height-${HEIGHT} tree`,
     signing: '0 lower trees',

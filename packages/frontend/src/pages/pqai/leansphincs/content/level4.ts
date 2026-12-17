@@ -100,7 +100,7 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: `For an individual user signing 10 transactions a day, a standard key lasts over 35 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once, in about ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} on one laptop core, for 34.0 million signatures and rotate before reaching the cap.`,
+      text: `For an individual user signing 10 transactions a day, a standard key lasts over 35 years. High-throughput signers such as paymasters, solvers, or relayers can generate an automated key once, in about ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} of hashing on one laptop core, for 34.0 million signatures and rotate before reaching the cap.`,
     },
     { kind: 'heading', text: 'Seventeen FORS trees' },
     {
