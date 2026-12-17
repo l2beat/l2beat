@@ -1,7 +1,7 @@
 {
   "name": "interfold",
   "timestamp": 1797414474,
-  "configHash": "0x9cfdefb4fb77d1add9cfb50d8656eef9f32386b223e17cf5c74026928e438c0c",
+  "configHash": "0xda93d66503bf178e3accbc79cc71d6f389d690288e026d0fa77319a88c11f2e5",
   "entries": [
     {
       "name": "BondedVotes",
@@ -62,28 +62,6 @@
         "eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E": "BondedVotes"
       },
       "category": { "name": "Governance", "priority": 3 }
-    },
-    {
-      "name": "CrispOnchainBallotVerifierV1",
-      "address": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
-      "type": "Contract",
-      "unverified": true,
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds that read voting power from the token.",
-      "deployerAddress": "eth:0x762D0A181d7184d5e224d3320fa7fF82D56a7dc6",
-      "sinceTimestamp": 1787420027,
-      "sinceBlock": 25812207,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0xbA4eBcdcef8514cc0f075Ea0d38e601111FBC16b",
-          "eth:0xc263c8Fe10952066dD499473968241966A66f60a"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": ""
-      }
     },
     {
       "name": "VotingEscrowGaugeVoter",
@@ -221,52 +199,6 @@
       "address": "eth:0x0dB1A5DA3481Ce66B81FC7A48dD982FA0AcFCC99",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "OpenVmReceiptVerifier",
-      "address": "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b",
-      "type": "Contract",
-      "template": "interfold/OpenVmReceiptVerifier",
-      "sourceHashes": [
-        "0x998dd40bdeeba60c8b1998006b3f8f81afbea53b89c700405febe28d85ae2c3d"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565427,
-      "sinceBlock": 26156225,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"
-        ],
-        "$immutable": true,
-        "appExeCommit": "0x00751c5c3a779981db2eaad979669a55443106464b13546a19fea4d92e5bfd45",
-        "appVmCommit": "0x009034802c4d22df352e22772fc613453a77e387b95479ef296bbef78edc588a",
-        "IMAGE_DOMAIN": "0xdf1553954242540219e25976ce26bf8028509fbf538e020305e4056cdc3bee7b",
-        "imageId": "0x126eb3ea8c2d24cbf8e89f7e41dd2f0be5050be7a28276f0bcd4cb0546acdf52",
-        "verifier": "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"
-      },
-      "fieldMeta": {
-        "verifier": {
-          "description": "Immutable generated OpenVM Halo2 verifier that checks the proof."
-        },
-        "appExeCommit": {
-          "description": "Immutable commitment to the OpenVM guest executable whose execution the proof attests.",
-          "type": "CODE_CHANGE"
-        },
-        "appVmCommit": {
-          "description": "Immutable commitment to the OpenVM VM configuration the guest runs on.",
-          "type": "CODE_CHANGE"
-        },
-        "imageId": {
-          "description": "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b": "OpenVmReceiptVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "BondingRegistry",
@@ -830,28 +762,6 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "CrispBallotVerifierV1",
-      "address": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
-      "type": "Contract",
-      "unverified": true,
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "deployerAddress": "eth:0x762D0A181d7184d5e224d3320fa7fF82D56a7dc6",
-      "sinceTimestamp": 1787419991,
-      "sinceBlock": 25812204,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x49607d66F2a426871aa2f6369AF03A18b7272373",
-          "eth:0xD85e84df022c1dF67e00232b8BBe1639aaEE996e"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": ""
-      }
-    },
-    {
       "address": "eth:0x12c75ce176D5a58d2a72e85Af158Cbd8749fE1D8",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1116,106 +1026,6 @@
       }
     },
     {
-      "name": "CRISPProgram",
-      "address": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-      "type": "Contract",
-      "template": "interfold/CRISPProgramOpenVm",
-      "sourceHashes": [
-        "0xc3acadc94c3a6d538c224bd7ba2d20fbed5b79381430711a385ea2c0ddeab827"
-      ],
-      "proxyType": "immutable",
-      "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565559,
-      "sinceBlock": 26156236,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-          "eth:0x41e219d7dfeBA8DabE3F7F871633f15AD5FaDc50",
-          "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0",
-          "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3",
-          "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8"
-        ],
-        "$immutable": true,
-        "$precompiles": ["ecrecover"],
-        "$precompilesIncomplete": true,
-        "availabilityFinalizationWindow": 10800,
-        "ballotVerifier": "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0",
-        "constructorArgs": {
-          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-          "_openVmVerifier": "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b",
-          "_honkVerifier": "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0",
-          "_onchainHonkVerifier": "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8",
-          "_dataAvailabilityVerifier": "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3",
-          "_availabilityFinalizationWindow": "10800",
-          "_inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-          "_imageId": "0x126eb3ea8c2d24cbf8e89f7e41dd2f0be5050be7a28276f0bcd4cb0546acdf52"
-        },
-        "dataAvailabilityVerifier": "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3",
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "CRISP",
-          "version": "1",
-          "chainId": 1,
-          "verifyingContract": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
-        "imageId": "0x126eb3ea8c2d24cbf8e89f7e41dd2f0be5050be7a28276f0bcd4cb0546acdf52",
-        "INPUT_AVAILABILITY_ATTESTATION_TTL": 600,
-        "INPUT_AVAILABILITY_TYPEHASH": "0x0ef694fb5d94f599d7d0df06cd7107089ff602e1780eb83f71819ce33dfd8cd1",
-        "inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-        "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-        "MAX_INPUTS_PER_ROUND": 100000,
-        "MIN_VOTING_DURATION": 3600,
-        "onchainBallotVerifier": "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8",
-        "openVmVerifier": "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b",
-        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "TREE_DEPTH": 20
-      },
-      "fieldMeta": {
-        "owner": {
-          "description": "Account controlling application-level proof configuration and requester-supplied census roots.",
-          "type": "PERMISSION"
-        },
-        "interfold": { "description": "Bound E3 coordinator." },
-        "openVmVerifier": {
-          "description": "Application-level OpenVM receipt verifier. The owner can replace it.",
-          "type": "CODE_CHANGE"
-        },
-        "imageId": {
-          "description": "Application-level OpenVM image ID, copied from the receipt verifier. It must agree with the protocol ciphertext verifier for successful completion.",
-          "type": "CODE_CHANGE"
-        },
-        "dataAvailabilityVerifier": {
-          "description": "Immutable verifier of the proof-backed data availability attestation for ballot inputs.",
-          "type": "CODE_CHANGE"
-        },
-        "inputAvailabilitySigner": {
-          "description": "Immutable signer whose attestations vouch for ballot input availability.",
-          "type": "PERMISSION"
-        },
-        "availabilityFinalizationWindow": {
-          "description": "Immutable window after voting in which input availability must be finalized.",
-          "type": "RISK_PARAMETER"
-        },
-        "ballotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
-          "type": "CODE_CHANGE"
-        },
-        "onchainBallotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28": "CRISPProgram"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "address": "eth:0x1fD2b3d4a9f4Aeb62877cab9dF70A5a6e976b118",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1347,10 +1157,6 @@
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registeredE3Programs": [
-          "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7",
-          "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
           "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9"
         ],
         "requestsPaused": false,
@@ -1366,7 +1172,7 @@
           "type": "RISK_PARAMETER"
         },
         "registeredE3Programs": {
-          "description": "E3 application contracts permanently allowlisted by governance. Registration cannot be revoked in the current implementation.",
+          "description": "E3 application contracts currently allowlisted by governance.",
           "type": "CODE_CHANGE"
         },
         "bfvPkVerifier": {
@@ -1801,30 +1607,6 @@
       "proxyType": "EOA"
     },
     {
-      "name": "MockE3Program",
-      "address": "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7",
-      "type": "Contract",
-      "template": "interfold/MockE3Program",
-      "sourceHashes": [
-        "0x38bddeea4408ea6799cd424256303ee01badb0182f323a92b889a290f8efe00d"
-      ],
-      "proxyType": "immutable",
-      "description": "Permanently allowlisted test E3 application. It accepts arbitrary input and returns successful validation and output verification, so requests using it exercise the protocol proof pipeline without application-level correctness checks.",
-      "deployerAddress": "eth:0x53bcFaEd43441C7bB6149563eC11f756739C9f6A",
-      "sinceTimestamp": 1787108975,
-      "sinceBlock": 25786371,
-      "values": {
-        "$bytecodeAddresses": [],
-        "$immutable": true,
-        "$stateless": true,
-        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6"
-      },
-      "implementationNames": {
-        "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7": "MockE3Program"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "address": "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1883,105 +1665,6 @@
       },
       "implementationNames": {
         "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564": "DkgAggregatorVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "CRISPProgramV2",
-      "address": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-      "type": "Contract",
-      "template": "interfold/CRISPProgram",
-      "sourceHashes": [
-        "0x5e9765e225722280111e7bb95e846592c661d927f741b63b1e1872e8e6a37db9"
-      ],
-      "proxyType": "immutable",
-      "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1789668071,
-      "sinceBlock": 25998868,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-          "eth:0x41e219d7dfeBA8DabE3F7F871633f15AD5FaDc50",
-          "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
-          "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
-          "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E"
-        ],
-        "$immutable": true,
-        "$precompiles": ["ecrecover"],
-        "$precompilesIncomplete": true,
-        "availabilityFinalizationWindow": 10800,
-        "ballotVerifier": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
-        "constructorArgs": {
-          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-          "_risc0Verifier": "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331",
-          "_honkVerifier": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
-          "_onchainHonkVerifier": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
-          "_dataAvailabilityVerifier": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
-          "_availabilityFinalizationWindow": "10800",
-          "_inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-          "_imageId": "0x9d3e21fd7cc08e629cb467e5ca6bfc8e1a645b483bfd91b6b1648ced259110fc"
-        },
-        "dataAvailabilityVerifier": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "CRISP",
-          "version": "1",
-          "chainId": 1,
-          "verifyingContract": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
-        "imageId": "0x9d3e21fd7cc08e629cb467e5ca6bfc8e1a645b483bfd91b6b1648ced259110fc",
-        "INPUT_AVAILABILITY_ATTESTATION_TTL": 600,
-        "INPUT_AVAILABILITY_TYPEHASH": "0x0ef694fb5d94f599d7d0df06cd7107089ff602e1780eb83f71819ce33dfd8cd1",
-        "inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-        "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-        "MIN_VOTING_DURATION": 3600,
-        "onchainBallotVerifier": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
-        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "risc0Verifier": "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331",
-        "TREE_DEPTH": 20
-      },
-      "fieldMeta": {
-        "owner": {
-          "description": "Account controlling application-level proof configuration and requester-supplied census roots.",
-          "type": "PERMISSION"
-        },
-        "interfold": { "description": "Bound E3 coordinator." },
-        "risc0Verifier": {
-          "description": "Application-level RISC Zero verifier. The external RISC Zero deployment is outside this discovery perimeter.",
-          "type": "CODE_CHANGE"
-        },
-        "imageId": {
-          "description": "Application-level RISC Zero guest image ID. It must agree with the protocol ciphertext verifier for successful completion.",
-          "type": "CODE_CHANGE"
-        },
-        "dataAvailabilityVerifier": {
-          "description": "Immutable verifier of the proof-backed data availability attestation for ballot inputs.",
-          "type": "CODE_CHANGE"
-        },
-        "inputAvailabilitySigner": {
-          "description": "Immutable signer whose attestations vouch for ballot input availability.",
-          "type": "PERMISSION"
-        },
-        "availabilityFinalizationWindow": {
-          "description": "Immutable window after voting in which input availability must be finalized.",
-          "type": "RISK_PARAMETER"
-        },
-        "ballotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
-          "type": "CODE_CHANGE"
-        },
-        "onchainBallotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3": "CRISPProgram"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -2926,30 +2609,6 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "CrispBallotVerifier",
-      "address": "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0",
-      "type": "Contract",
-      "sourceHashes": [
-        "0x99bf5fbf93a23bacaf511a363a0aaec649611f98c48105c8d328a0e7cbb984ff"
-      ],
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565475,
-      "sinceBlock": 26156229,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x4B32C8C00Dded128533A5138d981CEBB278C7DEF",
-          "eth:0x6ccb43589b010446a5efFc4015acb4E60118aF50"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": "HonkVerifier"
-      }
-    },
-    {
       "name": "VotingEscrow",
       "address": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
       "type": "Contract",
@@ -3384,93 +3043,6 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
-      "name": "CRISPProgramV1",
-      "address": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-      "type": "Contract",
-      "template": "interfold/CRISPProgram",
-      "sourceHashes": [
-        "0x3649deb6f04282f42e1920d5db900615f2452d03163421de0763f9849233a388"
-      ],
-      "proxyType": "immutable",
-      "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
-      "deployerAddress": "eth:0x762D0A181d7184d5e224d3320fa7fF82D56a7dc6",
-      "sinceTimestamp": 1787420051,
-      "sinceBlock": 25812209,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
-          "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
-          "eth:0x739C1A7e585B2d16daD97Be7Cf79511bD318B7fe",
-          "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f"
-        ],
-        "$immutable": true,
-        "$precompilesIncomplete": true,
-        "ballotVerifier": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
-        "constructorArgs": {
-          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-          "_risc0Verifier": "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0",
-          "_honkVerifier": "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C",
-          "_onchainHonkVerifier": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
-          "_imageId": "0x7ed0ddeb0cafa64228b51399dff5ea00696c2617f28636b05bd67e6c1506eac3"
-        },
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "CRISP",
-          "version": "1",
-          "chainId": 1,
-          "verifyingContract": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
-        "imageId": "0x7ed0ddeb0cafa64228b51399dff5ea00696c2617f28636b05bd67e6c1506eac3",
-        "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-        "onchainBallotVerifier": "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0",
-        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "risc0Verifier": "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0",
-        "TREE_DEPTH": 20
-      },
-      "fieldMeta": {
-        "owner": {
-          "description": "Account controlling application-level proof configuration and requester-supplied census roots.",
-          "type": "PERMISSION"
-        },
-        "interfold": { "description": "Bound E3 coordinator." },
-        "risc0Verifier": {
-          "description": "Application-level RISC Zero verifier. The external RISC Zero deployment is outside this discovery perimeter.",
-          "type": "CODE_CHANGE"
-        },
-        "imageId": {
-          "description": "Application-level RISC Zero guest image ID. It must agree with the protocol ciphertext verifier for successful completion.",
-          "type": "CODE_CHANGE"
-        },
-        "dataAvailabilityVerifier": {
-          "description": "Immutable verifier of the proof-backed data availability attestation for ballot inputs.",
-          "type": "CODE_CHANGE"
-        },
-        "inputAvailabilitySigner": {
-          "description": "Immutable signer whose attestations vouch for ballot input availability.",
-          "type": "PERMISSION"
-        },
-        "availabilityFinalizationWindow": {
-          "description": "Immutable window after voting in which input availability must be finalized.",
-          "type": "RISK_PARAMETER"
-        },
-        "ballotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
-          "type": "CODE_CHANGE"
-        },
-        "onchainBallotVerifier": {
-          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f": "CRISPProgram"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "address": "eth:0x856F8E59dEd8386C57f48a55b007F21F89724CFC",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3652,41 +3224,6 @@
       "address": "eth:0x9aCc89CCD297064779C4e0f1c353079975C731b6",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "AvailVectorXDataAvailabilityVerifier",
-      "address": "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3",
-      "type": "Contract",
-      "template": "interfold/AvailVectorXDataAvailabilityVerifier",
-      "sourceHashes": [
-        "0x2caf22863464e74bad406713b9c50f9365d72475453b8600bf9f88d42e81f531"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565547,
-      "sinceBlock": 26156235,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d",
-          "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a"
-        ],
-        "$immutable": true,
-        "bridge": "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a",
-        "vectorx": "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d"
-      },
-      "fieldMeta": {
-        "bridge": {
-          "description": "Avail bridge contract used for blob attestation lookups. The external Avail deployment is outside this discovery perimeter."
-        },
-        "vectorx": {
-          "description": "Avail VectorX light-client contract whose data roots anchor the inclusion proofs. The external Avail deployment is outside this discovery perimeter."
-        }
-      },
-      "implementationNames": {
-        "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3": "AvailVectorXDataAvailabilityVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "PublicStagedProposalProcessor",
@@ -4471,41 +4008,6 @@
       "proxyType": "EOA"
     },
     {
-      "name": "AvailVectorXDataAvailabilityVerifier",
-      "address": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
-      "type": "Contract",
-      "template": "interfold/AvailVectorXDataAvailabilityVerifier",
-      "sourceHashes": [
-        "0x2caf22863464e74bad406713b9c50f9365d72475453b8600bf9f88d42e81f531"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1789668059,
-      "sinceBlock": 25998867,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d",
-          "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a"
-        ],
-        "$immutable": true,
-        "bridge": "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a",
-        "vectorx": "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d"
-      },
-      "fieldMeta": {
-        "bridge": {
-          "description": "Avail bridge contract used for blob attestation lookups. The external Avail deployment is outside this discovery perimeter."
-        },
-        "vectorx": {
-          "description": "Avail VectorX light-client contract whose data roots anchor the inclusion proofs. The external Avail deployment is outside this discovery perimeter."
-        }
-      },
-      "implementationNames": {
-        "eth:0xC038C7ba5717bDa886115e5d954085bce069069E": "AvailVectorXDataAvailabilityVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "name": "InterfoldTicketToken",
       "address": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
       "type": "Contract",
@@ -4583,30 +4085,6 @@
       "address": "eth:0xC3F8EBC47A4C47D91b643a4C64d34eA7B2584260",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "CrispOnchainBallotVerifier",
-      "address": "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8",
-      "type": "Contract",
-      "sourceHashes": [
-        "0x7848351f9b708fbe10244325719d7d4a8230a3b5785fd41a7d387deeef6f6e5e"
-      ],
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791565535,
-      "sinceBlock": 26156234,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x24D3Aa74649f596b181260770C6444d79eCa0ED0",
-          "eth:0xa1E7c66794080eD2236B3696867AAE415dcc730a"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "HonkVerifier"
-      }
     },
     {
       "address": "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
@@ -5002,28 +4480,6 @@
       "address": "eth:0xCb83ef506989534463a0E3F6E5526a8FE26897B3",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "CrispOnchainBallotVerifierV2",
-      "address": "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C",
-      "type": "Contract",
-      "unverified": true,
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds that read voting power from the token.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1789668047,
-      "sinceBlock": 25998866,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x9F3d91E0C2fC19e5923C43A5E50745EAE056E9d0",
-          "eth:0xDe2e2eFcDEDA28eE1D164d1EaB5c47F035288291"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": ""
-      }
     },
     {
       "address": "eth:0xcD34cF9C66F524c91A14e67D3eF68157f809Abf7",
@@ -5482,28 +4938,6 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "CrispBallotVerifierV2",
-      "address": "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E",
-      "type": "Contract",
-      "unverified": true,
-      "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1789668011,
-      "sinceBlock": 25998863,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x93946242003a338Ef29ec5BF6F4AB774e6988e01",
-          "eth:0xca46cEa944086d56C6cBaB6478F12b43574C3692"
-        ],
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": ""
-      }
-    },
-    {
       "name": "DkgFoldAttestationVerifier",
       "address": "eth:0xE5657c0756B772B600D6c73eDbF046f32129c770",
       "type": "Contract",
@@ -5781,7 +5215,7 @@
         "0xa3f50b75f537f405f262dbf75589b3cfeace4a2343326cd7abc76b9eb1045663"
       ],
       "proxyType": "immutable",
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795795703,
       "sinceBlock": 26507641,
@@ -6280,21 +5714,6 @@
       "error VerificationKeyConfigurationMismatch()",
       "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
-    "eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b": [
-      "constructor(address verifier_, bytes32 appExeCommit_, bytes32 appVmCommit_)",
-      "error InvalidAppCommitment()",
-      "error InvalidProofDataLength()",
-      "error InvalidSealEncoding()",
-      "error InvalidSealVersion()",
-      "error InvalidVerifier()",
-      "error WrongImageId()",
-      "function IMAGE_DOMAIN() view returns (bytes32)",
-      "function appExeCommit() view returns (bytes32)",
-      "function appVmCommit() view returns (bytes32)",
-      "function imageId() view returns (bytes32)",
-      "function verifier() view returns (address)",
-      "function verify(bytes seal, bytes32 expectedImageId, bytes32 expectedJournalDigest) view"
-    ],
     "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F": [
       "constructor(address _logic, address initialOwner, bytes _data) payable",
       "error AddressEmptyCode(address target)",
@@ -6531,111 +5950,6 @@
       "function transferOwnership(address newOwner)",
       "function treasuryClaim(address token) returns (uint256 amount)",
       "function unregisterE3Program(address e3Program)"
-    ],
-    "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28": [
-      "constructor(address _initialOwner, address _openVmVerifier, address _honkVerifier, address _onchainHonkVerifier, address _dataAvailabilityVerifier, uint256 _availabilityFinalizationWindow, address _inputAvailabilitySigner, bytes32 _imageId)",
-      "error CallerNotAuthorized()",
-      "error CensusModeRequiresConstantCredits()",
-      "error CensusModeRequiresToken()",
-      "error ComputeWindowTooShort(uint256 e3Id, uint256 computeWindow, uint256 required)",
-      "error CreditsExceedPlaintextModulus(uint256 credits, uint256 plaintextModulus)",
-      "error CustomCreditsRequireVotesToken()",
-      "error DataAvailabilityHashMismatch(bytes32 expected, bytes32 actual)",
-      "error E3AlreadyInitialized()",
-      "error E3NotAcceptingInputs(uint256 e3Id)",
-      "error E3NotAssignedToProgram(uint256 e3Id)",
-      "error ECDSAInvalidSignature()",
-      "error ECDSAInvalidSignatureLength(uint256 length)",
-      "error ECDSAInvalidSignatureS(bytes32 s)",
-      "error EmptyInputData()",
-      "error InputAlreadyCommitted(bytes32 inputId)",
-      "error InputAvailabilityAttestationExpired(uint64 expiresAt)",
-      "error InputAvailabilityPending(uint40 count)",
-      "error InputAvailabilitySignerAddressZero()",
-      "error InputCommitmentDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error InputDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error InputLimitReached(uint256 e3Id, uint256 limit)",
-      "error InputNotCommitted(bytes32 inputId)",
-      "error InputWindowTooShort(uint256 e3Id, uint256 duration, uint256 required)",
-      "error InterfoldAddressZero()",
-      "error InterfoldAlreadyBound()",
-      "error InterfoldNotContract()",
-      "error InvalidCensusMode()",
-      "error InvalidComputeContext()",
-      "error InvalidCredits()",
-      "error InvalidDataAvailabilityVerifier()",
-      "error InvalidHonkVerifier()",
-      "error InvalidImageId()",
-      "error InvalidInputAvailabilityAttestation()",
-      "error InvalidMerkleRoot()",
-      "error InvalidNoirProof()",
-      "error InvalidNumOptions()",
-      "error InvalidShortString()",
-      "error InvalidTallyLength()",
-      "error KeyNotPublished(uint256 e3Id)",
-      "error MerkleRootAlreadySet()",
-      "error MerkleRootNotSet()",
-      "error MinVotingPowerBelowScale()",
-      "error OpenVmVerifierAddressZero()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error ProgramNotRegistered()",
-      "error SlotIsEmpty()",
-      "error SlotNotEligible()",
-      "error StringTooLong(string str)",
-      "error UnknownParentInput(uint40 parentIndex)",
-      "error VotingPowerDivisorBelowMinimum(uint256 divisor, uint256 minimum)",
-      "error VotingStartsBeforeKeyDeadline(uint256 e3Id, uint256 earliestStart, uint256 actualStart)",
-      "error VotingWindowTooShort(uint256 e3Id, uint256 votingStartsAt, uint256 commitmentDeadline, uint256 required)",
-      "error ZeroEncryptedVoteHash()",
-      "event EIP712DomainChanged()",
-      "event InputCommitted(uint256 indexed e3Id, bytes32 indexed inputId, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, uint40 index)",
-      "event InputPublished(uint256 indexed e3Id, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint32 availabilityBlock, uint128 availabilityLeafIndex, uint256 index, uint40 parentIndexPlusOne)",
-      "event InterfoldBound(address indexed interfold)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
-      "function INPUT_AVAILABILITY_ATTESTATION_TTL() view returns (uint64)",
-      "function INPUT_AVAILABILITY_TYPEHASH() view returns (bytes32)",
-      "function MAX_INPUTS_PER_ROUND() view returns (uint256)",
-      "function MIN_VOTING_DURATION() view returns (uint256)",
-      "function TREE_DEPTH() view returns (uint8)",
-      "function availabilityFinalizationWindow() view returns (uint256)",
-      "function ballotDigest(uint256 e3Id, address slot, bytes32 ciphertextCommitment) view returns (bytes32)",
-      "function bindInterfold(address _interfold)",
-      "function censusModeOf(uint256 e3Id) view returns (uint8)",
-      "function dataAvailabilityVerifier() view returns (address)",
-      "function decodeTally(uint256 e3Id) view returns (uint256[] votes)",
-      "function earliestVotingStart() view returns (uint256)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function finalizeInput(uint256 e3Id, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, bytes availabilityProof)",
-      "function getParamsHash(uint256 e3Id) view returns (bytes32)",
-      "function getRoundData(uint256 e3Id) view returns (uint256 merkleRoot, bytes32 paramsHash, uint256 numOptions, uint8 creditMode, uint256 inputRoot, uint40 numberOfVotes)",
-      "function imageId() view returns (bytes32)",
-      "function inputAvailabilityDigest(uint256 e3Id, bytes32 id, uint64 expiresAt) view returns (bytes32)",
-      "function inputAvailabilitySigner() view returns (address)",
-      "function inputCommitmentDeadline(uint256 e3Id) view returns (uint256)",
-      "function inputCommitmentOf(uint256 e3Id, address slotAddress, uint40 index) view returns (bytes32)",
-      "function inputId(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bytes32)",
-      "function inputLeaf(bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) pure returns (uint256)",
-      "function interfold() view returns (address)",
-      "function isInputCommitted(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
-      "function isInputPublished(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
-      "function openVmVerifier() view returns (address)",
-      "function owner() view returns (address)",
-      "function pendingInputCount(uint256 e3Id) view returns (uint40)",
-      "function publishInput(uint256 e3Id, bytes data)",
-      "function renounceOwnership()",
-      "function setMerkleRoot(uint256 _e3Id, uint256 _root)",
-      "function setOpenVmVerifier(address _openVmVerifier)",
-      "function snapshotOf(uint256 e3Id) view returns (uint48)",
-      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
-      "function transferOwnership(address newOwner)",
-      "function validate(uint256 e3Id, uint256, bytes e3ProgramParams, bytes, bytes customParams) returns (bytes32)",
-      "function validateInputProof(uint256 e3Id, bytes noirProof, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne) view returns (bool)",
-      "function verify(uint256 e3Id, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)",
-      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)",
-      "function votingPowerDivisorOf(uint256 e3Id) view returns (uint256)",
-      "function votingPowerOf(uint256 e3Id, address slot) view returns (uint256)"
     ],
     "eth:0x201d4c1cd48F2fC1297eEa56B14A29a039164a91": [
       "constructor()",
@@ -6967,13 +6281,6 @@
       "function openVmVerifier() view returns (address)",
       "function verify(uint256 e3Id, bytes32 encryptionSchemeId, bytes32 paramsHash, bytes32 committeePublicKey, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes encodedProof) view returns (bool)"
     ],
-    "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7": [
-      "event InputPublished(uint256 indexed e3Id, address indexed publisher, bytes data)",
-      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
-      "function publishInput(uint256 e3Id, bytes data)",
-      "function validate(uint256, uint256, bytes, bytes, bytes) pure returns (bytes32)",
-      "function verify(uint256, bytes32, bytes32, bytes) pure returns (bool success)"
-    ],
     "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9": [
       "constructor()",
       "error ConsistencyCheckFailed()",
@@ -7269,108 +6576,6 @@
       "error ValueGeLimbMax()",
       "error VerificationKeyConfigurationMismatch()",
       "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
-    ],
-    "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3": [
-      "constructor(address _initialOwner, address _risc0Verifier, address _honkVerifier, address _onchainHonkVerifier, address _dataAvailabilityVerifier, uint256 _availabilityFinalizationWindow, address _inputAvailabilitySigner, bytes32 _imageId)",
-      "error CallerNotAuthorized()",
-      "error CensusModeRequiresConstantCredits()",
-      "error CensusModeRequiresToken()",
-      "error ComputeWindowTooShort(uint256 e3Id, uint256 computeWindow, uint256 required)",
-      "error DataAvailabilityHashMismatch(bytes32 expected, bytes32 actual)",
-      "error E3AlreadyInitialized()",
-      "error E3NotAcceptingInputs(uint256 e3Id)",
-      "error E3NotAssignedToProgram(uint256 e3Id)",
-      "error ECDSAInvalidSignature()",
-      "error ECDSAInvalidSignatureLength(uint256 length)",
-      "error ECDSAInvalidSignatureS(bytes32 s)",
-      "error EmptyInputData()",
-      "error InputAlreadyCommitted(bytes32 inputId)",
-      "error InputAlreadyPublished(uint256 leaf)",
-      "error InputAvailabilityAttestationExpired(uint64 expiresAt)",
-      "error InputAvailabilityPending(uint40 count)",
-      "error InputAvailabilitySignerAddressZero()",
-      "error InputCommitmentDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error InputDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error InputNotCommitted(bytes32 inputId)",
-      "error InputWindowTooShort(uint256 e3Id, uint256 duration, uint256 required)",
-      "error InterfoldAddressZero()",
-      "error InterfoldAlreadyBound()",
-      "error InterfoldNotContract()",
-      "error InvalidCensusMode()",
-      "error InvalidComputeContext()",
-      "error InvalidCredits()",
-      "error InvalidDataAvailabilityVerifier()",
-      "error InvalidHonkVerifier()",
-      "error InvalidInputAvailabilityAttestation()",
-      "error InvalidMerkleRoot()",
-      "error InvalidNoirProof()",
-      "error InvalidNumOptions()",
-      "error InvalidShortString()",
-      "error InvalidTallyLength()",
-      "error KeyNotPublished(uint256 e3Id)",
-      "error MerkleRootAlreadySet()",
-      "error MerkleRootNotSet()",
-      "error MinVotingPowerBelowScale()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error ProgramNotRegistered()",
-      "error Risc0VerifierAddressZero()",
-      "error SlotIsEmpty()",
-      "error SlotNotEligible()",
-      "error StringTooLong(string str)",
-      "error UnknownParentInput(uint40 parentIndex)",
-      "error UnsupportedTokenDecimals(uint8 decimals)",
-      "error VotingStartsBeforeKeyDeadline(uint256 e3Id, uint256 earliestStart, uint256 actualStart)",
-      "error VotingWindowTooShort(uint256 e3Id, uint256 votingStartsAt, uint256 commitmentDeadline, uint256 required)",
-      "error ZeroEncryptedVoteHash()",
-      "event EIP712DomainChanged()",
-      "event InputCommitted(uint256 indexed e3Id, bytes32 indexed inputId, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, uint40 index)",
-      "event InputPublished(uint256 indexed e3Id, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint32 availabilityBlock, uint128 availabilityLeafIndex, uint256 index, uint40 parentIndexPlusOne)",
-      "event InterfoldBound(address indexed interfold)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
-      "function INPUT_AVAILABILITY_ATTESTATION_TTL() view returns (uint64)",
-      "function INPUT_AVAILABILITY_TYPEHASH() view returns (bytes32)",
-      "function MIN_VOTING_DURATION() view returns (uint256)",
-      "function TREE_DEPTH() view returns (uint8)",
-      "function availabilityFinalizationWindow() view returns (uint256)",
-      "function ballotDigest(uint256 e3Id, address slot, bytes32 ciphertextCommitment) view returns (bytes32)",
-      "function bindInterfold(address _interfold)",
-      "function censusModeOf(uint256 e3Id) view returns (uint8)",
-      "function dataAvailabilityVerifier() view returns (address)",
-      "function decodeTally(uint256 e3Id) view returns (uint256[] votes)",
-      "function earliestVotingStart() view returns (uint256)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function finalizeInput(uint256 e3Id, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, bytes availabilityProof)",
-      "function getParamsHash(uint256 e3Id) view returns (bytes32)",
-      "function getRoundData(uint256 e3Id) view returns (uint256 merkleRoot, bytes32 paramsHash, uint256 numOptions, uint8 creditMode, uint256 inputRoot, uint40 numberOfVotes)",
-      "function getSlotIndex(uint256 e3Id, address slotAddress) view returns (int40)",
-      "function imageId() view returns (bytes32)",
-      "function inputAvailabilityDigest(uint256 e3Id, bytes32 id, uint64 expiresAt) view returns (bytes32)",
-      "function inputAvailabilitySigner() view returns (address)",
-      "function inputCommitmentDeadline(uint256 e3Id) view returns (uint256 deadline)",
-      "function inputCommitmentOf(uint256 e3Id, address slotAddress, uint40 index) view returns (bytes32)",
-      "function inputId(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bytes32)",
-      "function inputLeaf(bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) pure returns (uint256)",
-      "function interfold() view returns (address)",
-      "function isInputCommitted(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
-      "function isInputPublished(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
-      "function owner() view returns (address)",
-      "function pendingInputCount(uint256 e3Id) view returns (uint40)",
-      "function publishInput(uint256 e3Id, bytes data)",
-      "function renounceOwnership()",
-      "function risc0Verifier() view returns (address)",
-      "function setImageId(bytes32 _imageId)",
-      "function setMerkleRoot(uint256 _e3Id, uint256 _root)",
-      "function setRisc0Verifier(address _risc0Verifier)",
-      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
-      "function transferOwnership(address newOwner)",
-      "function validate(uint256 e3Id, uint256, bytes e3ProgramParams, bytes, bytes customParams) returns (bytes32)",
-      "function validateInputProof(uint256 e3Id, bytes noirProof, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne) view returns (bool)",
-      "function verify(uint256 e3Id, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)",
-      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)",
-      "function votingPowerDivisorOf(uint256 e3Id) view returns (uint256)",
-      "function votingPowerOf(uint256 e3Id, address slot) view returns (uint256)"
     ],
     "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018": [
       "constructor(address _singleton)"
@@ -7839,23 +7044,6 @@
       "function h() view returns (uint256)",
       "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool)"
     ],
-    "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
-    ],
     "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12": [
       "constructor(address _logic, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -8174,72 +7362,6 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f": [
-      "constructor(address _initialOwner, address _risc0Verifier, address _honkVerifier, address _onchainHonkVerifier, bytes32 _imageId)",
-      "error CallerNotAuthorized()",
-      "error CensusModeRequiresConstantCredits()",
-      "error CensusModeRequiresToken()",
-      "error E3AlreadyInitialized()",
-      "error E3NotAcceptingInputs(uint256 e3Id)",
-      "error EmptyInputData()",
-      "error InputAlreadyPublished(uint256 leaf)",
-      "error InputDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error InterfoldAddressZero()",
-      "error InterfoldAlreadyBound()",
-      "error InterfoldNotContract()",
-      "error InvalidCensusMode()",
-      "error InvalidComputeContext()",
-      "error InvalidCredits()",
-      "error InvalidHonkVerifier()",
-      "error InvalidMerkleRoot()",
-      "error InvalidNoirProof()",
-      "error InvalidNumOptions()",
-      "error InvalidShortString()",
-      "error InvalidTallyLength()",
-      "error KeyNotPublished(uint256 e3Id)",
-      "error MerkleRootAlreadySet()",
-      "error MerkleRootNotSet()",
-      "error MinVotingPowerBelowScale()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error ProgramNotRegistered()",
-      "error Risc0VerifierAddressZero()",
-      "error SlotIsEmpty()",
-      "error SlotNotEligible()",
-      "error StringTooLong(string str)",
-      "error UnknownParentInput(uint40 parentIndex)",
-      "error UnsupportedTokenDecimals(uint8 decimals)",
-      "event EIP712DomainChanged()",
-      "event InputPublished(uint256 indexed e3Id, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes encryptedVote, uint256 index, uint40 parentIndexPlusOne)",
-      "event InterfoldBound(address indexed interfold)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
-      "function TREE_DEPTH() view returns (uint8)",
-      "function ballotDigest(uint256 e3Id, address slot, bytes32 ciphertextCommitment) view returns (bytes32)",
-      "function bindInterfold(address _interfold)",
-      "function censusModeOf(uint256 e3Id) view returns (uint8)",
-      "function decodeTally(uint256 e3Id) view returns (uint256[] votes)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function getParamsHash(uint256 e3Id) view returns (bytes32)",
-      "function getRoundData(uint256 e3Id) view returns (uint256 merkleRoot, bytes32 paramsHash, uint256 numOptions, uint8 creditMode, uint256 inputRoot, uint40 numberOfVotes)",
-      "function getSlotIndex(uint256 e3Id, address slotAddress) view returns (int40)",
-      "function imageId() view returns (bytes32)",
-      "function inputCommitmentOf(uint256 e3Id, address slotAddress, uint40 index) view returns (bytes32)",
-      "function inputLeaf(bytes encryptedVote, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) pure returns (uint256)",
-      "function interfold() view returns (address)",
-      "function owner() view returns (address)",
-      "function publishInput(uint256 e3Id, bytes data)",
-      "function renounceOwnership()",
-      "function risc0Verifier() view returns (address)",
-      "function setImageId(bytes32 _imageId)",
-      "function setMerkleRoot(uint256 _e3Id, uint256 _root)",
-      "function setRisc0Verifier(address _risc0Verifier)",
-      "function transferOwnership(address newOwner)",
-      "function validate(uint256 e3Id, uint256, bytes e3ProgramParams, bytes, bytes customParams) returns (bytes32)",
-      "function verify(uint256 e3Id, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)",
-      "function votingPowerDivisorOf(uint256 e3Id) view returns (uint256)",
-      "function votingPowerOf(uint256 e3Id, address slot) view returns (uint256)"
-    ],
     "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593": [
       "constructor(address _singleton)"
     ],
@@ -8259,20 +7381,6 @@
       "function renounceOwnership()",
       "function transferOwnership(address newOwner)",
       "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
-    ],
-    "eth:0x9B5088112Ae1D682782236486290120E27Eb32e3": [
-      "constructor(address _bridge, address _vectorx)",
-      "error BlockNumberOverflow()",
-      "error ContentHashMismatch(bytes32 expected, bytes32 actual)",
-      "error DataRootIndexTooLarge(uint256 value)",
-      "error InvalidAvailabilityProof()",
-      "error InvalidBridge()",
-      "error InvalidVectorX()",
-      "error LeafIndexTooLarge(uint256 value)",
-      "error ZeroContentHash()",
-      "function bridge() view returns (address)",
-      "function vectorx() view returns (address)",
-      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)"
     ],
     "eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb": [
       "constructor(address _logic, bytes _data) payable",
@@ -8625,20 +7733,6 @@
       "function vote(uint256 _proposalId, uint8 _voteOption, bool _tryEarlyExecution)",
       "function votingMode() view returns (uint8)"
     ],
-    "eth:0xC038C7ba5717bDa886115e5d954085bce069069E": [
-      "constructor(address _bridge, address _vectorx)",
-      "error BlockNumberOverflow()",
-      "error ContentHashMismatch(bytes32 expected, bytes32 actual)",
-      "error DataRootIndexTooLarge(uint256 value)",
-      "error InvalidAvailabilityProof()",
-      "error InvalidBridge()",
-      "error InvalidVectorX()",
-      "error LeafIndexTooLarge(uint256 value)",
-      "error ZeroContentHash()",
-      "function bridge() view returns (address)",
-      "function vectorx() view returns (address)",
-      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)"
-    ],
     "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D": [
       "constructor(address baseToken, address registry_, address initialOwner_)",
       "error CannotRescueUnderlying()",
@@ -8734,23 +7828,6 @@
       "function transferOwnership(address newOwner)",
       "function underlying() view returns (address)",
       "function withdrawTo(address receiver, uint256 amount) returns (bool success)"
-    ],
-    "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
     "eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00": [
       "constructor(address requesterAddress, address coordinator, uint256 vrfSubscriptionId, bytes32 vrfKeyHash, uint16 vrfRequestConfirmations, uint32 vrfCallbackGasLimit, bool payInNativeToken, uint96 vrfMinimumSubscriptionBalance, address protocolOwner)",
@@ -9329,7 +8406,6 @@
     "interfold/BondingRegistry": "0xfb0a79dcd5f386f65949470f906c196a59a3b3827bcb58fbf9d26f39e16d2e1c",
     "interfold/ChainlinkVrfRandomnessProvider": "0x288e9d662bd6ec1b644494a31643f7d25d2a5a73db51bb110028ecde018d07ce",
     "interfold/CiphernodeRegistry": "0x6c668ca0f4158f5a849e6dfcf1e4d686a5a994312f133a50c01e7bc97c0b7865",
-    "interfold/CRISPProgram": "0xb734dbfe2ccd50678d1b31829572cec877f7041b386f084dc6bccf5b4f46d16f",
     "interfold/CRISPProgramOpenVm": "0x20c8e5f718f43170d6a31408c745f042341cc5ade641c65ef5c6c1e8c17d54d9",
     "interfold/CrispVoting": "0x2e77bd08460dd06f751df79cf12ac20500e91ca3ce0bbebd774cee6eed0e7bbd",
     "interfold/DecryptionAggregatorVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -9337,11 +8413,10 @@
     "interfold/DkgFoldAttestationVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "interfold/E3RefundManager": "0x855bd52811ecbdce8287a6e031b9bc6af760fd2e4918c6b243080d4b043c66a1",
     "interfold/EscrowVotesAdapter": "0xc0fcfd319841f6937a3f8cb19a9667b0a98ae0242a228bb95f5fa611d026d742",
-    "interfold/Interfold": "0xa6498c8dbf904efbeba2aea5ecf28fcd9bc876b90c4107de7c974c4e84a1e8d1",
+    "interfold/Interfold": "0xe25773cb0b0db87453e71930e7b0008ebf8f1fe56c03e3befab5edb35de757d7",
     "interfold/InterfoldTicketToken": "0xdbb50b3322880f5d78622512b57176b8ddac288df786babb28eb8189ed3379c5",
     "interfold/InterfoldToken": "0x4c2298a429359011baf43e387dc7bf32acbfa98825e4f38b88d4895f5b82192a",
     "interfold/ListedCheckCondition": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "interfold/MockE3Program": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "interfold/NodeReleaseRegistry": "0x7e9475a83c868a09dd1edd2d9c6abffb14b30773939fd91dab3a1bd4a845ce81",
     "interfold/OpenVmBfvCiphertextVerifier": "0x0fd4fed0de3289fda0be1ce33aa16ddcaaf771ff44e09c897897586a370359cb",
     "interfold/OpenVmHalo2Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -9360,7 +8435,7 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26642085 },
-  "permissionsConfigHash": "0xd062c9235dd8a428ca5aae65419d4ec4490ad9eb4af0601de735fccc7b6bc774",
+  "permissionsConfigHash": "0x1a662fc75cbeee5814c6e6b9bd2a873738554e0e64c96cb1014d279e73f97efe",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [
@@ -9529,18 +8604,6 @@
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "attest that ballot inputs are available so a CRISP round can proceed.",
-          "role": ".inputAvailabilitySigner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "attest that ballot inputs are available so a CRISP round can proceed.",
-          "role": ".inputAvailabilitySigner"
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
           "description": "attest that ballot inputs are available so a CRISP round can proceed.",
           "role": ".inputAvailabilitySigner"
@@ -9569,26 +8632,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
@@ -9755,15 +8800,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
@@ -10184,26 +9220,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
@@ -10358,15 +9376,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
@@ -10793,20 +9802,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner"
         },
         {
@@ -10910,12 +9907,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner"
         },
         {
           "permission": "interact",
@@ -11023,26 +10014,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
@@ -11197,15 +10170,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
@@ -11603,26 +10567,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
@@ -11789,15 +10735,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
@@ -12411,26 +11348,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
-          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
@@ -12591,15 +11510,6 @@
           "from": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
           "description": "replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.",
           "role": ".defaultAdmins",
-          "via": [
-            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
-          "description": "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
-          "role": ".owner",
           "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]

@@ -2,7 +2,7 @@
   "$schema": "../../../../discovery/schemas/config.v2.schema.json",
   "name": "interfold",
   "import": ["../globalConfig.jsonc"],
-  "maxAddresses": 170,
+  "maxAddresses": 160,
   "initialAddresses": [
     "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715", // E3 coordinator
     "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7", // ciphernode registry
@@ -11,7 +11,6 @@
     "eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e", // refund manager
     "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D", // ticket token
     "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904", // FOLD token
-    "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f", // CRISP application
     "eth:0xF21e25455988887EE797050080141eba67B33920", // armed Aragon Admin plugin
     "eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb", // public staged proposal processor
     "eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC", // public token voting plugin
@@ -33,12 +32,10 @@
     "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed": "ProtocolProposalProcessor",
     "eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140": "ProtocolProposalCondition",
     "eth:0x16bcC751c778B81902bD9B071135696F951D186a": "CrispTokenVoting",
-    "eth:0x53fcdb21e73a461cfe6c64b19855204384b91ba3": "CRISPProgramV2",
     "eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A": "NodeReleaseRegistry",
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": "InterfoldGovCore",
     "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018": "InterfoldSafeA",
     "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593": "InterfoldSafeB",
-    "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f": "CRISPProgramV1",
     "eth:0xF21e25455988887EE797050080141eba67B33920": "AdminPlugin",
     "eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb": "PublicStagedProposalProcessor",
     "eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC": "PublicTokenVoting",
@@ -55,55 +52,18 @@
     "eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f": "VotingEscrowExitQueue",
     "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0": "VotingEscrowGaugeVoter",
     "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4": "AragonExecutor",
-    "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": "CrispBallotVerifier",
-    "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "CrispOnchainBallotVerifier",
     "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": "CRISPProgramV4",
     "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "CrispBallotVerifierV4",
-    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4",
-    "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": "CrispBallotVerifierV1",
-    "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": "CrispOnchainBallotVerifierV1",
-    "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": "CrispBallotVerifierV2",
-    "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": "CrispOnchainBallotVerifierV2"
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4"
   },
   "overrides": {
-    "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "retirement": { "kind": "protocol" }
-    },
-    "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.",
-      "retirement": { "kind": "protocol" }
-    },
     "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": {
       "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
       "retirement": { "kind": "protocol" }
     },
     "eth:0xfA711e5fc9de0088491c5021821116a0999da286": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.",
       "retirement": { "kind": "protocol" }
-    },
-    "eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "retirement": { "kind": "protocol" }
-    },
-    "eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV1 uses for ballot proofs in rounds that read voting power from the token.",
-      "retirement": { "kind": "protocol" }
-    },
-    "eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
-      "retirement": { "kind": "protocol" }
-    },
-    "eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C": {
-      "description": "Zero-knowledge Honk verifier that CRISPProgramV2 uses for ballot proofs in rounds that read voting power from the token.",
-      "retirement": { "kind": "protocol" }
-    },
-    // External RISC Zero verifiers referenced via CRISPProgramV1/V2 constructorArgs, outside this discovery perimeter.
-    "eth:0x082263Bb53463Ca6c7082bDAFEd51EfA9509cde0": {
-      "ignoreDiscovery": true
-    },
-    "eth:0xB6AC0ef383dafd09b79Eadc96491CAE2AD61D331": {
-      "ignoreDiscovery": true
     },
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": {
       "fields": {
