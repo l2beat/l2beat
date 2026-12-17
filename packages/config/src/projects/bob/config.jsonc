@@ -152,8 +152,6 @@
                 "verifier_242f9d5b",
                 "verifier_8b38038c",
                 "verifier_e71e6620",
-                "verifier5Manual",
-                "verifier6Manual",
                 "verifier7Manual"
               ],
               "description": "add/remove verifiers and the selectors they are mapped to."
@@ -195,21 +193,7 @@
         //     "args": ["0xf536085a"]
         //   }
         // },
-        // above verifiers seem to be unused by BOB, below is v2.2.0
-        "verifier5Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0xbb001d44"]
-          }
-        },
-        "verifier6Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0x73c457ba"]
-          }
-        },
+        // above verifiers seem to be unused by BOB
         "verifier7Manual": {
           "handler": {
             "type": "call",

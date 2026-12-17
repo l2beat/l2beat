@@ -1,7 +1,7 @@
 {
   "name": "immutablezkevm",
   "timestamp": 1772614819,
-  "configHash": "0xcb0f89f61de5262d18931eaef343120c10b3131dfdb1e5da33ea7b98ae2adc59",
+  "configHash": "0x7681f0f71d3a8ffa87f3e1d341efc0047c59e2bbaaff89f3fb84520c847f97da",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000007B",
@@ -19,7 +19,22 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x027c1882B975E2cd771AE068b0389FA38B9dda73",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x1486157d505C7F7E546aD00E3E2Eee25BF665C9b",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x296A19A4e87F5824DBE8DEd53415A4704538bB30",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x2eC991B5c0B742AbD9d2ea31fe6c14a85e91C821",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -34,19 +49,88 @@
       "proxyType": "EOA"
     },
     {
-      "name": "AxelarGatewayProxyMultisig",
+      "address": "eth:0x3f5876a2b06E54949aB106651Ab6694d0289b2b4",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "AxelarGateway",
       "address": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
       "type": "Contract",
       "sourceHashes": [
-        "0x822a5c606e9714df1be7958cc596ec9a0032cdf3678cb174f99339501ec7889e"
+        "0x822a5c606e9714df1be7958cc596ec9a0032cdf3678cb174f99339501ec7889e",
+        "0xc1a528b419310a96bdf3cdd6e8c3ae0ca76414a6c47559e9b39381cae14fbe12"
       ],
-      "proxyType": "immutable",
+      "proxyType": "Axelar proxy",
       "deployerAddress": "eth:0xA57ADCE1d2fE72949E4308867D894CD7E7DE0ef2",
       "sinceTimestamp": 1640210870,
       "sinceBlock": 13857570,
-      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098",
+          "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0",
+          "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"
+        ],
+        "$implementation": "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098",
+        "$pastUpgrades": [
+          [
+            "2022-03-02T19:54:40.000Z",
+            "0x680f83631a2288b45997619247b9b8f385dcf80fdec5bba479c4fce26ea8e6e7",
+            ["eth:0x59C38B3A349BCf7e46b024Cddfb4778229609C28"]
+          ],
+          [
+            "2022-04-28T16:27:39.000Z",
+            "0x50848f5e6afe00c30b6911c95de896725aa453e51f5bf941d484c5eee113cb33",
+            ["eth:0xBD3e8d41874bC123fB6913a2a6c6C8984c71876c"]
+          ],
+          [
+            "2022-05-09T17:27:03.000Z",
+            "0x78ced8b5edfc79dad979666b40c5c19224c265fcf8e559bea2078f69c2d1ee3f",
+            ["eth:0xBc421722aDd7AD3cF23e7BbEFE709330bbfD6188"]
+          ],
+          [
+            "2022-06-09T01:50:50.000Z",
+            "0x5344ca726c0a87185bb2e124398f230cb3353765834f554b32539e22dd71a12e",
+            ["eth:0x46E1F8E746ee9037fA42b3a718dcE6c36CB3f16f"]
+          ],
+          [
+            "2022-08-29T17:23:40.000Z",
+            "0x7d2d73f72a273a7f8995744d8a4737c14b128d2df15318d632bb7452a1ef5fc2",
+            ["eth:0x212207006e5Ae344481Fa34a6F4960EB0f302Ff5"]
+          ],
+          [
+            "2022-12-08T00:29:47.000Z",
+            "0xa75765b7fbdc94a8625940f66bcce34423d5ed463e6cc5cc129770814b5f3e98",
+            ["eth:0xEd9938294aCF9EE52D097133CA2cAafF0C804F16"]
+          ],
+          [
+            "2023-10-23T21:13:23.000Z",
+            "0x23e155b748b569a1c7b26692ccef22da39a65a0cc7b3214e7a5bd1a8bfb518a9",
+            ["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]
+          ],
+          [
+            "2023-10-24T06:02:35.000Z",
+            "0x4b3d43d30af4c0ceafe04e65253a137f8c7cfe58c266bc4f9b580b122621d17b",
+            ["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]
+          ],
+          [
+            "2023-10-29T02:12:23.000Z",
+            "0x5f29d6eccb046d7d92d563231170f817e8a942f76106a86e5defe79d9d00ff19",
+            ["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]
+          ]
+        ],
+        "$upgradeCount": 9,
+        "allTokensFrozen": false,
+        "authModule": "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0",
+        "contractId": "0xad2ae48b4d93c587cd1f0f8f269b84f57dbe98bbe5c61c4b6d324e6a667b3625",
+        "governance": "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66",
+        "implementation": "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098",
+        "mintLimiter": "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68",
+        "tokenDeployer": "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"
+      },
       "implementationNames": {
-        "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": "AxelarGatewayProxyMultisig"
+        "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": "AxelarGatewayProxyMultisig",
+        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098": "AxelarGateway"
       }
     },
     {
@@ -145,6 +229,11 @@
       }
     },
     {
+      "address": "eth:0x9256Fd872118ed3a97754B0fB42c15015d17E0CC",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x94e97260182B9537822687Dd3c301225c6f87a5e",
       "type": "EOA",
       "proxyType": "EOA"
@@ -158,6 +247,22 @@
       "address": "eth:0xA28A84676E3Cec39e6F1D06CD0EEF6cAAa2F7f7b",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "TokenDeployer",
+      "address": "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f",
+      "type": "Contract",
+      "sourceHashes": [
+        "0x62ca7adc02098a140101259b86b5fe3f1d85fa107cf0898cdcb86168bb300c81"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "eth:0x6f24A47Fc8AE5441Eb47EFfC3665e70e69Ac3F05",
+      "sinceTimestamp": 1697785883,
+      "sinceBlock": 18389965,
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
+      "implementationNames": {
+        "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f": "TokenDeployer"
+      }
     },
     {
       "name": "Bridge",
@@ -227,6 +332,36 @@
       "implementationNames": {
         "eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6": "TransparentUpgradeableProxy",
         "eth:0x177EaFe0f1F3359375B1728dae0530a75C83E154": "RootERC20BridgeFlowRate"
+      }
+    },
+    {
+      "name": "Multisig",
+      "address": "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68",
+      "type": "Contract",
+      "sourceHashes": [
+        "0x80123352625b46aa543422c429276ccf317b2fbbf7ea655e4acefb180f0e082b"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "eth:0x6f24A47Fc8AE5441Eb47EFfC3665e70e69Ac3F05",
+      "sinceTimestamp": 1697769227,
+      "sinceBlock": 18388582,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "signerAccounts": [
+          "eth:0x3f5876a2b06E54949aB106651Ab6694d0289b2b4",
+          "eth:0x9256Fd872118ed3a97754B0fB42c15015d17E0CC",
+          "eth:0x1486157d505C7F7E546aD00E3E2Eee25BF665C9b",
+          "eth:0x2eC991B5c0B742AbD9d2ea31fe6c14a85e91C821",
+          "eth:0xf505462A29E36E26f25Ef0175Ca1eCBa09CC118f",
+          "eth:0x027c1882B975E2cd771AE068b0389FA38B9dda73"
+        ],
+        "signerEpoch": 1,
+        "signers": 3,
+        "signerThreshold": 3
+      },
+      "implementationNames": {
+        "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68": "Multisig"
       }
     },
     {
@@ -300,6 +435,62 @@
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
       "implementationNames": {
         "eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8": "ProxyAdmin"
+      }
+    },
+    {
+      "name": "AxelarAuthWeighted",
+      "address": "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xee03b56a88920196c80cc32ba30231a916077f614bd963ad27da949e04c5a253"
+      ],
+      "proxyType": "immutable",
+      "ignoreInWatchMode": ["currentEpoch"],
+      "deployerAddress": "eth:0x6f24A47Fc8AE5441Eb47EFfC3665e70e69Ac3F05",
+      "sinceTimestamp": 1697785871,
+      "sinceBlock": 18389964,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "currentEpoch": 854,
+        "owner": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "implementationNames": {
+        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0": "AxelarAuthWeighted"
+      }
+    },
+    {
+      "address": "eth:0xf505462A29E36E26f25Ef0175Ca1eCBa09CC118f",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "InterchainGovernance",
+      "address": "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xcca8350613357397a59035f61d95ca848eed0c5b1d1d4e863e307af34107bc24"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "eth:0x6f24A47Fc8AE5441Eb47EFfC3665e70e69Ac3F05",
+      "sinceTimestamp": 1697842379,
+      "sinceBlock": 18394640,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"
+        ],
+        "$immutable": true,
+        "gateway": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+        "governanceAddress": "axelar10d07y265gmmuvt4z0w9aw880jnsr700j7v9daj",
+        "governanceAddressHash": "0x63aecca002108196491c5b0d3641258c2095abd3d368bdf85c54c2bbadf980a1",
+        "governanceChain": "Axelarnet",
+        "governanceChainHash": "0x9d38b77bdc2e9ef511420f947b5e8145291232b74f3f3a9e327433ff8f5acb66",
+        "minimumTimeLockDelay": 604800
+      },
+      "implementationNames": {
+        "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66": "InterchainGovernance"
       }
     }
   ],
@@ -460,11 +651,116 @@
       "function transfer(address to, uint256 amount) returns (bool)",
       "function transferFrom(address from, address to, uint256 amount) returns (bool)"
     ],
+    "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098": [
+      "constructor(address authModule_, address tokenDeployer_)",
+      "error BurnFailed(string symbol)",
+      "error ExceedMintLimit(string symbol)",
+      "error InvalidAmount()",
+      "error InvalidAuthModule()",
+      "error InvalidChainId()",
+      "error InvalidCodeHash()",
+      "error InvalidCommands()",
+      "error InvalidGovernance()",
+      "error InvalidImplementation()",
+      "error InvalidMintLimiter()",
+      "error InvalidSetMintLimitsParams()",
+      "error InvalidTokenDeployer()",
+      "error MintFailed(string symbol)",
+      "error NotGovernance()",
+      "error NotMintLimiter()",
+      "error NotProxy()",
+      "error NotSelf()",
+      "error SetupFailed()",
+      "error TokenAlreadyExists(string symbol)",
+      "error TokenContractDoesNotExist(address token)",
+      "error TokenDeployFailed(string symbol)",
+      "error TokenDoesNotExist(string symbol)",
+      "error TokenTransferFailed()",
+      "event ContractCall(address indexed sender, string destinationChain, string destinationContractAddress, bytes32 indexed payloadHash, bytes payload)",
+      "event ContractCallApproved(bytes32 indexed commandId, string sourceChain, string sourceAddress, address indexed contractAddress, bytes32 indexed payloadHash, bytes32 sourceTxHash, uint256 sourceEventIndex)",
+      "event ContractCallApprovedWithMint(bytes32 indexed commandId, string sourceChain, string sourceAddress, address indexed contractAddress, bytes32 indexed payloadHash, string symbol, uint256 amount, bytes32 sourceTxHash, uint256 sourceEventIndex)",
+      "event ContractCallExecuted(bytes32 indexed commandId)",
+      "event ContractCallWithToken(address indexed sender, string destinationChain, string destinationContractAddress, bytes32 indexed payloadHash, bytes payload, string symbol, uint256 amount)",
+      "event Executed(bytes32 indexed commandId)",
+      "event GovernanceTransferred(address indexed previousGovernance, address indexed newGovernance)",
+      "event MintLimiterTransferred(address indexed previousGovernance, address indexed newGovernance)",
+      "event OperatorshipTransferred(bytes newOperatorsData)",
+      "event TokenDeployed(string symbol, address tokenAddresses)",
+      "event TokenMintLimitUpdated(string symbol, uint256 limit)",
+      "event TokenSent(address indexed sender, string destinationChain, string destinationAddress, string symbol, uint256 amount)",
+      "event Upgraded(address indexed implementation)",
+      "function allTokensFrozen() pure returns (bool)",
+      "function approveContractCall(bytes params, bytes32 commandId)",
+      "function approveContractCallWithMint(bytes params, bytes32 commandId)",
+      "function authModule() view returns (address)",
+      "function burnToken(bytes params, bytes32)",
+      "function callContract(string destinationChain, string destinationContractAddress, bytes payload)",
+      "function callContractWithToken(string destinationChain, string destinationContractAddress, bytes payload, string symbol, uint256 amount)",
+      "function contractId() pure returns (bytes32)",
+      "function deployToken(bytes params, bytes32)",
+      "function execute(bytes input)",
+      "function getAddress(bytes32 key) view returns (address)",
+      "function getBool(bytes32 key) view returns (bool)",
+      "function getBytes(bytes32 key) view returns (bytes)",
+      "function getInt(bytes32 key) view returns (int256)",
+      "function getString(bytes32 key) view returns (string)",
+      "function getUint(bytes32 key) view returns (uint256)",
+      "function governance() view returns (address)",
+      "function implementation() view returns (address)",
+      "function isCommandExecuted(bytes32 commandId) view returns (bool)",
+      "function isContractCallAndMintApproved(bytes32 commandId, string sourceChain, string sourceAddress, address contractAddress, bytes32 payloadHash, string symbol, uint256 amount) view returns (bool)",
+      "function isContractCallApproved(bytes32 commandId, string sourceChain, string sourceAddress, address contractAddress, bytes32 payloadHash) view returns (bool)",
+      "function mintLimiter() view returns (address)",
+      "function mintToken(bytes params, bytes32)",
+      "function sendToken(string destinationChain, string destinationAddress, string symbol, uint256 amount)",
+      "function setTokenMintLimits(string[] symbols, uint256[] limits)",
+      "function setup(bytes params)",
+      "function tokenAddresses(string symbol) view returns (address)",
+      "function tokenDeployer() view returns (address)",
+      "function tokenFrozen(string) pure returns (bool)",
+      "function tokenMintAmount(string symbol) view returns (uint256)",
+      "function tokenMintLimit(string symbol) view returns (uint256)",
+      "function transferGovernance(address newGovernance)",
+      "function transferMintLimiter(address newMintLimiter)",
+      "function transferOperatorship(bytes newOperatorsData, bytes32)",
+      "function upgrade(address newImplementation, bytes32 newImplementationCodeHash, bytes setupParams)",
+      "function validateContractCall(bytes32 commandId, string sourceChain, string sourceAddress, bytes32 payloadHash) returns (bool valid)",
+      "function validateContractCallAndMint(bytes32 commandId, string sourceChain, string sourceAddress, bytes32 payloadHash, string symbol, uint256 amount) returns (bool valid)"
+    ],
+    "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f": [
+      "function deployToken(string name, string symbol, uint8 decimals, uint256 cap, bytes32 salt) returns (address tokenAddress)"
+    ],
     "eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68": [
+      "constructor(address[] accounts, uint256 threshold)",
+      "error AlreadyVoted()",
+      "error DuplicateSigner(address account)",
+      "error ExecutionFailed()",
+      "error InsufficientBalance()",
+      "error InvalidContract(address target)",
+      "error InvalidSignerThreshold()",
+      "error InvalidSigners()",
+      "error NativeTransferFailed()",
+      "error NotSigner()",
+      "event MultisigOperationExecuted(bytes32 indexed topic, uint256 indexed signerEpoch, address indexed voter, uint256 threshold)",
+      "event MultisigVoted(bytes32 indexed topic, uint256 indexed signerEpoch, address indexed voter, uint256 voteCount, uint256 threshold)",
+      "event SignersRotated(address[] newAccounts, uint256 newThreshold)",
+      "function executeContract(address target, bytes callData, uint256 nativeValue) payable returns (bytes)",
+      "function getSignerVotesCount(bytes32 topic) view returns (uint256)",
+      "function hasSignerVoted(address account, bytes32 topic) view returns (bool)",
+      "function isSigner(address account) view returns (bool)",
+      "function rotateSigners(address[] newAccounts, uint256 newThreshold)",
+      "function signerAccounts() view returns (address[])",
+      "function signerEpoch() view returns (uint256)",
+      "function signerThreshold() view returns (uint256)",
+      "function signers() view returns (uint256 threshold)",
+      "function votingPerTopic(uint256, bytes32) view returns (uint256 voteCount)",
+      "function withdraw(address recipient, uint256 amount)"
     ],
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": [
       "constructor(address _singleton)"
@@ -582,6 +878,67 @@
       "function updateChildChain(string newChildChain)",
       "function updateGasService(address newGasService)",
       "function updateRootBridge(address newRootBridge)"
+    ],
+    "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0": [
+      "constructor(bytes[] recentOperators)",
+      "error DuplicateOperators()",
+      "error InvalidOperators()",
+      "error InvalidOwner()",
+      "error InvalidOwnerAddress()",
+      "error InvalidS()",
+      "error InvalidSignature()",
+      "error InvalidSignatureLength()",
+      "error InvalidThreshold()",
+      "error InvalidV()",
+      "error InvalidWeights()",
+      "error LowSignaturesWeight()",
+      "error MalformedSigners()",
+      "error NotOwner()",
+      "event OperatorshipTransferred(address[] newOperators, uint256[] newWeights, uint256 newThreshold)",
+      "event OwnershipTransferStarted(address indexed newOwner)",
+      "event OwnershipTransferred(address indexed newOwner)",
+      "function acceptOwnership()",
+      "function currentEpoch() view returns (uint256)",
+      "function epochForHash(bytes32) view returns (uint256)",
+      "function hashForEpoch(uint256) view returns (bytes32)",
+      "function owner() view returns (address owner_)",
+      "function pendingOwner() view returns (address owner_)",
+      "function proposeOwnership(address newOwner)",
+      "function transferOperatorship(bytes params)",
+      "function transferOwnership(address newOwner)",
+      "function validateProof(bytes32 messageHash, bytes proof) view returns (bool)"
+    ],
+    "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66": [
+      "constructor(address gateway_, string governanceChain_, string governanceAddress_, uint256 minimumTimeDelay)",
+      "error ExecutionFailed()",
+      "error InsufficientBalance()",
+      "error InvalidAddress()",
+      "error InvalidCommand()",
+      "error InvalidContract(address target)",
+      "error InvalidTarget()",
+      "error InvalidTimeLockHash()",
+      "error NativeTransferFailed()",
+      "error NotApprovedByGateway()",
+      "error NotGovernance()",
+      "error NotSelf()",
+      "error TimeLockAlreadyScheduled()",
+      "error TimeLockNotReady()",
+      "error TokenNotSupported()",
+      "event ProposalCancelled(bytes32 indexed proposalHash, address indexed target, bytes callData, uint256 value, uint256 indexed eta)",
+      "event ProposalExecuted(bytes32 indexed proposalHash, address indexed target, bytes callData, uint256 value, uint256 indexed timestamp)",
+      "event ProposalScheduled(bytes32 indexed proposalHash, address indexed target, bytes callData, uint256 value, uint256 indexed eta)",
+      "function execute(bytes32 commandId, string sourceChain, string sourceAddress, bytes payload)",
+      "function executeProposal(address target, bytes callData, uint256 nativeValue) payable",
+      "function executeWithToken(bytes32 commandId, string sourceChain, string sourceAddress, bytes payload, string tokenSymbol, uint256 amount)",
+      "function gateway() view returns (address)",
+      "function getProposalEta(address target, bytes callData, uint256 nativeValue) view returns (uint256)",
+      "function getTimeLock(bytes32 hash) view returns (uint256)",
+      "function governanceAddress() view returns (string)",
+      "function governanceAddressHash() view returns (bytes32)",
+      "function governanceChain() view returns (string)",
+      "function governanceChainHash() view returns (bytes32)",
+      "function minimumTimeLockDelay() view returns (uint256)",
+      "function withdraw(address recipient, uint256 amount)"
     ]
   },
   "usedTemplates": {
@@ -589,7 +946,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 24583056 },
-  "permissionsConfigHash": "0xec33773aa5b50f458d33e4d9d315ff422f88f06da9d9dc68539b3b7451c01cf1",
+  "permissionsConfigHash": "0xc60eed8395e085905d60b111e90550862fbfb793c49b94e36dbee8291976b93f",
   "permissions": {
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": {
       "receivedPermissions": [
@@ -629,6 +986,16 @@
           "permission": "upgrade",
           "from": "eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "description": "upgrade the Gateway via a 3-day timelock or immediately via executeOperatorProposal once approved by Axelar governance.",
+          "role": ".governance"
         }
       ]
     }

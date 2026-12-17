@@ -1,7 +1,7 @@
 {
   "name": "bob",
   "timestamp": 1796906280,
-  "configHash": "0x7688705f2e2d282f6ae2d2ba7653e0031c9f91be0c91c3a95b95cc7e16b380d5",
+  "configHash": "0x721cddd9cca3ec8bb19ce6b342a9448a401e7dcd9052fc3ef65560bf0e7ce244",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -1595,8 +1595,6 @@
         "verifier_bb001d44": "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698",
         "verifier_e71e6620": "eth:0x5144A37e65fd032F628663Cb21E16490378a8630",
         "verifier_f536085a": "eth:0xDa8f3de6fBBdb261Ac771B813a578A7aBdA6B2b1",
-        "verifier5Manual": "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698",
-        "verifier6Manual": "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696",
         "verifier7Manual": "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782"
       },
       "fieldMeta": {

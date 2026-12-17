@@ -11179,7 +11179,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 533366862, "ethereum": 26631703 },
-  "permissionsConfigHash": "0x84e8e1582719ff4051368d1565d2efb9ce61b9d6702279a515234bef597cfaff",
+  "permissionsConfigHash": "0x639fd1041084b58fd0d21e0104646c2a17e1aa183e11c5a7dd1da213c33e8d2f",
   "permissions": {
     "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0": {
       "directlyReceivedPermissions": [
@@ -12400,6 +12400,16 @@
           "from": "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0",
           "description": "propose transactions.",
           "role": ".Proposer"
+        }
+      ]
+    },
+    "arb1:0xc610984d9C96a7CE54Bcd335CEee9b0e3874380C": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+          "description": "vet Security Council nominees and exclude non-compliant candidates before member elections.",
+          "role": ".nomineeVetter"
         }
       ]
     },

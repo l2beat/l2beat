@@ -3,6 +3,11 @@
   "displayName": "OffchainResolver",
   "description": "Immutable ENS CCIP-Read resolver used by Cloaked. Every query redirects to a configurable API gateway and accepts the returned ENS record if it is unexpired and signed by the configurable signer. It does not verify that a returned payment address was derived for the named recipient.",
   "category": "core",
+  "retirement": {
+    "kind": "protocol",
+    "standalone": true,
+    "reason": "Stateless ENS CCIP-Read resolver holding no funds; the owner can disable ECDSA resolution via setSigner and setGateways."
+  },
   "fields": {
     "gateways": {
       "description": "URLs used for offchain ENS resolution. The owner can replace the complete list immediately."
@@ -12,6 +17,7 @@
       "permissions": [
         {
           "type": "interact",
+          "retires": true,
           "description": "change the accepted signer and gateway URLs immediately, or transfer resolver ownership."
         }
       ]

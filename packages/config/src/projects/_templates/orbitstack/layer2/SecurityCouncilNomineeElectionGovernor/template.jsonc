@@ -35,7 +35,13 @@
     },
     // Role holder (the vetting address), not a rule change.
     "nomineeVetter": {
-      "severity": "MEDIUM"
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "vet Security Council nominees and exclude non-compliant candidates before member elections."
+        }
+      ]
     },
     "securityCouncilMemberElectionGovernor": {
       "severity": "HIGH"
