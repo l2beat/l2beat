@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "description": "Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by {{BOOJUM_VERIFIER}} and one by {{AIRBENDER_VERIFIER}}, unless the chain admin disabled one of the two proof systems in the diamond of the chain.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "BOOJUM_VERIFIER": "fixed",
+    "AIRBENDER_VERIFIER": "fixed"
+  },
+  "fields": {
+    "BOOJUM_VERIFIER": {
+      "severity": "HIGH"
+    },
+    "AIRBENDER_VERIFIER": {
+      "severity": "HIGH"
+    },
+    "supportedProofSystems": {
+      "description": "Bitmask of the proof systems that have a verifier here: 1 is Boojum, 2 is Airbender, 3 is both.",
+      "severity": "HIGH"
+    },
+    "verificationKeyHash": {
+      "description": "Verification key hash of the Boojum verifier ONLY (backwards compatibility).",
+      "severity": "HIGH"
+    }
+  }
+}

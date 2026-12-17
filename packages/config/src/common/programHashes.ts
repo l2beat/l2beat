@@ -2519,6 +2519,16 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'https://github.com/matter-labs/era-contracts/blob/v0.33.0/system-contracts/bootloader/bootloader.yul',
     verificationStatus: 'notVerified',
   },
+  '0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2': {
+    // bootloader of the Era protocol version 0.34.1, registered in the EraChainTypeManager on 2026-12-16
+    ...BOOJUM_BOOTLOADER('v0.34.1'),
+    programUrl:
+      'https://github.com/matter-labs/era-contracts/blob/era-v0.34.1/system-contracts/bootloader/bootloader.yul',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2.md',
+    ),
+  },
   '0x0059b74a8fd03c44462de3916b45ebeedb9f1158e3037e8c40b8941cbe438d7e': {
     title: 'Morph Guest program (v0.4.5 release)',
     description:
