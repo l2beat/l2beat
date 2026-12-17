@@ -1,7 +1,7 @@
 {
   "name": "aevo",
   "timestamp": 1796906280,
-  "configHash": "0xdd52e9e6ec7a9b39e49e99669915a1e521145f87eaad7b3dee9602da1cc50a41",
+  "configHash": "0x3554758527c49b058335b7660c28cee5c89be28ef9a553b3ab41aae31484737a",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2793,7 +2793,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26599845 },
-  "permissionsConfigHash": "0x7024cfbafaad6311ee9fcf337139ea3a323502bec348ee6a354695b286f79fa0",
+  "permissionsConfigHash": "0xbda3dc4b364ab040d226017c03be1bab6349f8a4d09c30984306f1107921517c",
   "permissions": {
     "eth:0x27ff92b30Cae00dABCF8045cc68fc9dcB67C5019": {
       "directlyReceivedPermissions": [
@@ -2862,6 +2862,12 @@
           "from": "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC",
           "description": "Allowed to pause withdrawals. In op stack systems with a proof system, the Guardian can also blacklist dispute games and set the respected game type (permissioned / permissionless).",
           "role": ".guardian"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x0c0105334a50Db16B51B2911C9956539753A2CF8",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challengerFromDGF"
         },
         {
           "permission": "interact",
@@ -2983,6 +2989,16 @@
           "permission": "act",
           "from": "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x75ACb7ae6C76B3f5cA049431FE2c0797dD002b90": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x0c0105334a50Db16B51B2911C9956539753A2CF8",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposerFromDGF"
         }
       ]
     },
