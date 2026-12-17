@@ -18,6 +18,7 @@ export const BN254_FLOWS_DATA_NOTES = {
   paragraphs: [
     'Value secured is in USD and moves with token prices. Net flow does not: it is deposits minus withdrawals, each at its price at the time.',
     'Deposits and withdrawals count from the advisory, for the tokens we index in each protocol. Hourly figures count them up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
+    'A protocol with more than one pool, such as Tornado Cash with a pool for each token and amount, lists the same figures for each pool. A pool’s value secured is what its contract holds.',
   ],
 }
 
@@ -26,7 +27,7 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since, in the tokens it counts. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since, in the tokens it counts. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. So do pools: where they are marked “Hourly data”, they need not add up to their live protocol’s figures. The newest figures can still change when Ethereum replaces a block or an hour gets its final price.'
 
 /** Only for the page: its markdown has no charts. */
 export const BN254_FLOWS_CHARTS_NOTE =

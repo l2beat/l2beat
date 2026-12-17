@@ -60,6 +60,26 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
     )
   }
 
+  for (const protocol of tracker.protocols) {
+    if (!protocol.pools) continue
+    lines.push(
+      '',
+      `### ${protocol.name} pools`,
+      '',
+      '| Pool | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory |',
+      '| --- | --- | --- | --- | --- |',
+    )
+    for (const pool of protocol.pools) {
+      lines.push(
+        `| ${pool.label} | ${
+          pool.valueSecured !== undefined
+            ? formatCurrency(pool.valueSecured, 'usd')
+            : 'no data'
+        } | ${formatNetFlowMarkdown(pool.flows)} | ${formatCurrency(pool.flows.withdrawalsUsd, 'usd')} (${formatInteger(pool.flows.withdrawalsCount)}) | ${formatCurrency(pool.flows.depositsUsd, 'usd')} (${formatInteger(pool.flows.depositsCount)}) |`,
+      )
+    }
+  }
+
   lines.push(
     '',
     `## ${BN254_FLOWS_DATA_NOTES.heading}`,
