@@ -52,13 +52,20 @@ Add an entry to `packages/backend/src/modules/activity/backfill/uopsBackfills.ts
 }
 ```
 
-- Use a unique, permanent ID and fixed, inclusive UTC dates. Cover at most 30 days per entry. Split longer ranges into entries, newest first. Include the deployment day if it may contain old counts. Entries run in order per project, waiting for the day to close and its last block to fall below the activity indexer's persisted safe height.
-- The backend saves a copy of the published counts and reads the original blocks one at a time. It yields to live traffic, targets a quarter of the effective RPC rate and cools down for five minutes after a rate cut. Progress survives restarts.
-- Each day must match the stored daily and retained hourly transaction totals. Invalid block ranges, timestamps, parent hashes, missing daily UOPS or UOPS below transaction counts skip the day. A decrease in daily or retained hourly UOPS also skips the day unless the declaration explicitly sets `allowDecrease: true`. Explain any expected decrease in the PR.
-- The backend automatically publishes passing days and retained hours in one transaction. If the safe height regresses past a requested end or the published values changed, the whole update stops. Pruned hours stay pruned. Only UOPS change. The public chart remains available and reflects corrections as caches expire.
+Use a unique ID and fixed, inclusive UTC dates. Each entry covers at most 30 days. Include the deployment day if it may contain old counts. Explain any expected decrease in the PR and set `allowDecrease: true` for that entry.
 
-### If a recount stops
+### How publication works
 
-The backend logs problems and uses the existing UOPS Discord webhook when enabled. Check the job by ID in `UopsBackfill` and its days in `UopsBackfillDay`. Failed and stale jobs never retry under the same ID. A changed rule or project adjustment leaves unfinished work waiting. Investigate skipped days before declaring another attempt.
+Each project with requests runs a `ManagedMultiIndexer` in chronological order. A height is the UTC day number at the **end** of the day being recounted. Overlapping requests share one recount and must all allow a decrease for it to pass.
 
-The protected activity tRPC procedures `cancelUopsBackfill` and `revertUopsBackfill` both take `{ id }`. Cancel stops unfinished work. Revert restores saved UOPS only while the published data still matches. Neither operation triggers a new run. To restart under new rules, cancel any active job for the project and declare the range under a new ID. Keep entries until every target deployment has finished them. Removing an entry alone does not cancel a running job on an older deployment.
+The indexer waits for the day to close and its last block to fall below the live activity indexer's safe height. It reads one block at a time, yields to live traffic, targets a quarter of the effective RPC rate and pauses for five minutes after a rate cut.
+
+Invalid block ranges, timestamps, parent hashes, missing daily UOPS, mismatched transaction totals, UOPS below transaction counts and unexpected decreases cause a skip. The backend logs the skip and alerts the UOPS Discord webhook when enabled. Skipped days advance the cursor without changing activity.
+
+For a passing day, the indexer locks and rechecks the safe height, daily row and remaining hourly rows. It updates only UOPS and commits the day's progress in the same transaction. Pruned hours stay pruned. Earlier days can appear on the chart while later days are still running.
+
+### Recovery
+
+Check `IndexerConfiguration` for `indexerId = 'uops_backfill::<projectId>'`. The declaration ID is in `properties`. A null `currentHeight` means no day has finished. When it reaches `maxHeight`, check the logs for skipped dates before treating the range as corrected.
+
+A restart retries the unfinished day from its first block. A changed rule, project adjustment or declaration can prevent an unfinished entry from continuing. Replace it with a new ID and review the affected dates again. Keep declarations until all deployments have processed them. Removing a declaration leaves published counts intact and does not stop older deployments. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.

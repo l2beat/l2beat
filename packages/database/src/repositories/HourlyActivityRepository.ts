@@ -30,13 +30,13 @@ function toRow(record: HourlyActivityRecord): Insertable<HourlyActivity> {
 }
 
 export class HourlyActivityRepository extends BaseRepository {
-  async lockRange(projectId: ProjectId, firstDay: UnixTime, lastDay: UnixTime) {
+  async lockDay(projectId: ProjectId, day: UnixTime) {
     const rows = await this.db
       .selectFrom('HourlyActivity')
       .selectAll()
       .where('projectId', '=', projectId)
-      .where('timestamp', '>=', UnixTime.toDate(firstDay))
-      .where('timestamp', '<', UnixTime.toDate(lastDay + UnixTime.DAY))
+      .where('timestamp', '>=', UnixTime.toDate(day))
+      .where('timestamp', '<', UnixTime.toDate(day + UnixTime.DAY))
       .orderBy('timestamp')
       .forUpdate()
       .execute()
@@ -46,7 +46,7 @@ export class HourlyActivityRepository extends BaseRepository {
   async updateUopsCount(
     projectId: ProjectId,
     timestamp: UnixTime,
-    uopsCount: number | null,
+    uopsCount: number,
   ) {
     const result = await this.db
       .updateTable('HourlyActivity')

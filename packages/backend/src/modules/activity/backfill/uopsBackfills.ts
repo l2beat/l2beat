@@ -1,4 +1,6 @@
 import { assert, type ProjectId, UnixTime } from '@l2beat/shared-pure'
+import type { ActivityConfigProject } from '../../../config/Config'
+import type { ChainApi } from '../../../config/chain/ChainApi'
 
 export interface UopsBackfillRequest {
   id: string
@@ -23,4 +25,18 @@ export function validateBackfill(request: UopsBackfillRequest) {
     'Expected an inclusive UTC day range',
   )
   assert(lastDay - firstDay < 30 * UnixTime.DAY, 'Choose at most 30 days')
+}
+
+export function supportsBackfill(
+  project: ActivityConfigProject,
+  chains: ChainApi[],
+) {
+  return (
+    project.activityConfig.type === 'block' &&
+    chains.some(
+      (chain) =>
+        chain.name === project.chainName &&
+        chain.blockApis.some((api) => api.type === 'rpc'),
+    )
+  )
 }

@@ -3,10 +3,9 @@ import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
-import { supportsBackfill } from './backfill/planUopsBackfill'
+import { UopsBackfillIndexer } from './backfill/UopsBackfillIndexer'
 import { UopsBackfillNotifier } from './backfill/UopsBackfillNotifier'
-import { UopsBackfillRunner } from './backfill/UopsBackfillRunner'
-import { UOPS_BACKFILLS } from './backfill/uopsBackfills'
+import { supportsBackfill, UOPS_BACKFILLS } from './backfill/uopsBackfills'
 import { BlockActivityIndexer } from './indexers/BlockActivityIndexer'
 import { BlockTargetIndexer } from './indexers/BlockTargetIndexer'
 import { DayActivityIndexer } from './indexers/DayActivityIndexer'
@@ -51,7 +50,7 @@ export function initActivityModule({
     : undefined
   const backfillNotifier = new UopsBackfillNotifier(database, logger, discord)
   const unassigned = new Set(UOPS_BACKFILLS)
-  const runners: UopsBackfillRunner[] = []
+  const backfills: (DayTargetIndexer | UopsBackfillIndexer)[] = []
   const headFollowers: HeadFollower[] = []
 
   for (const project of config.activity.projects) {
@@ -101,16 +100,22 @@ export function initActivityModule({
           supportsBackfill(project, config.chainConfig)
         ) {
           for (const request of requests) unassigned.delete(request)
-          const backfill = { id: project.id, rpc, adjustCountHash }
-          runners.push(
-            new UopsBackfillRunner(
-              database,
-              backfill,
-              blockSource,
+          const target = new DayTargetIndexer(logger, clock)
+          backfills.push(
+            target,
+            new UopsBackfillIndexer(
+              {
+                db: database,
+                indexerService,
+                parents: [target],
+                projectId: project.id,
+                rpc,
+                adjustCountHash,
+                counter: blockSource,
+                requests,
+                notifier: backfillNotifier,
+              },
               logger,
-              requests,
-              config.health.commitSha,
-              backfillNotifier,
             ),
           )
         }
@@ -292,7 +297,7 @@ export function initActivityModule({
     start: async () => {
       await Promise.all(headFollowers.map((follower) => follower.initialize()))
       await Promise.all(
-        indexers.map(async (indexer) => {
+        [...indexers, ...backfills].map(async (indexer) => {
           await indexer.start()
         }),
       )
@@ -307,7 +312,6 @@ export function initActivityModule({
             logger.error('Could not report unsupported backfill', error),
           )
       }
-      for (const runner of runners) runner.start()
       cleaner.start()
       uopsCoverageWriter.start()
       uopsCoverageNotifier?.start()

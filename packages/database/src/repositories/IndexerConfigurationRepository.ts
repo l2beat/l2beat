@@ -36,6 +36,15 @@ export function toRow(
 }
 
 export class IndexerConfigurationRepository extends BaseRepository {
+  async lockById(id: string) {
+    return await this.db
+      .selectFrom('IndexerConfiguration')
+      .selectAll()
+      .where('id', '=', id)
+      .forUpdate()
+      .executeTakeFirst()
+  }
+
   async upsertMany(record: IndexerConfigurationRecord[]): Promise<number> {
     if (record.length === 0) return 0
 
@@ -125,8 +134,9 @@ export class IndexerConfigurationRepository extends BaseRepository {
   async updateCurrentHeights(
     indexerId: string,
     currentHeight: number | null,
+    configurationIds?: string[],
   ): Promise<void> {
-    await this.db
+    let query = this.db
       .updateTable('IndexerConfiguration')
       .set('currentHeight', currentHeight)
       .where('indexerId', '=', indexerId)
@@ -143,7 +153,10 @@ export class IndexerConfigurationRepository extends BaseRepository {
           eb('currentHeight', '<', currentHeight),
         ]),
       )
-      .execute()
+    if (configurationIds) {
+      query = query.where('id', 'in', configurationIds)
+    }
+    await query.execute()
   }
 
   async deleteConfigurations(
