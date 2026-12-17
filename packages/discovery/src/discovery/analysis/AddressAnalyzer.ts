@@ -165,10 +165,8 @@ export class AddressAnalyzer {
       }
     }
 
-    const libraries =
-      config.discoverLibraries === true
-        ? getLibraries(provider.chain, sources)
-        : []
+    const sourceLibraries = getLibraries(provider.chain, sources)
+    const libraries = config.discoverLibraries === true ? sourceLibraries : []
 
     const { results, values, errors, usedTypes } =
       await this.handlerExecutor.execute(provider, address, sources.abi, config)
@@ -223,6 +221,7 @@ export class AddressAnalyzer {
           code,
           implementations,
           implCodes,
+          sourceLibraries,
         )
       : {}
     const bytecodeValues = shouldScanBytecode

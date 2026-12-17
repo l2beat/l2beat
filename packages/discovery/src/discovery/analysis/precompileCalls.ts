@@ -1,4 +1,4 @@
-import { assert, type Bytes } from '@l2beat/shared-pure'
+import { assert, type Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import {
   DUP1,
   DUP16,
@@ -42,6 +42,13 @@ export interface PrecompileCalls {
   complete: boolean
 }
 
+export interface BytecodePrecompileScan extends PrecompileCalls {
+  delegateCallTargets: EthereumAddress[]
+}
+
+const PUSH16 = PUSH1 + 15
+const PUSH20 = PUSH1 + 19
+
 const STATES_MAX = 100_000
 const STACK_SIZE_MAX = 1024
 const RETURN_ADDRESS_REPEATS_MAX = 3
@@ -60,6 +67,7 @@ interface Program {
   codeSize: bigint
   pushValues: Value[]
   isJumpdest: Uint8Array
+  addressLiterals: Set<bigint>
 }
 
 export function findPrecompileCalls(
@@ -68,6 +76,17 @@ export function findPrecompileCalls(
 ): PrecompileCalls {
   const { calls, complete } = analyzePrecompileCalls(bytecode, statesMax)
   return { calls, complete }
+}
+
+export function scanPrecompileCalls(
+  bytecode: Bytes,
+  statesMax = STATES_MAX,
+): BytecodePrecompileScan {
+  const { calls, delegateCallTargets, complete } = analyzePrecompileCalls(
+    bytecode,
+    statesMax,
+  )
+  return { calls, delegateCallTargets, complete }
 }
 
 export function hasOnlyPrecompileStaticCalls(
@@ -86,9 +105,10 @@ function analyzePrecompileCalls(
   bytecode: Bytes,
   statesMax = STATES_MAX,
   widenUnkeyed = false,
-): PrecompileCalls & { hasNonPrecompileStaticCall: boolean } {
+): BytecodePrecompileScan & { hasNonPrecompileStaticCall: boolean } {
   const program = decode(bytecode.toBuffer())
   const calls = new Map<string, PrecompileCall>()
+  const delegateCallTargets = new Set<EthereumAddress>()
   const seen = new Set<string>()
   const pending: State[] = [{ pc: 0, stack: [] }]
   let complete = true
@@ -123,6 +143,9 @@ function analyzePrecompileCalls(
     for (const call of result.calls) {
       calls.set(`${call.pc}:${call.precompile}`, call)
     }
+    for (const target of result.delegateCallTargets) {
+      delegateCallTargets.add(target)
+    }
     pending.push(...result.next)
     if (result.unresolvedJump) {
       complete = false
@@ -134,12 +157,19 @@ function analyzePrecompileCalls(
   const sortedCalls = [...calls.values()].sort(
     (a, b) => a.pc - b.pc || a.precompile.localeCompare(b.precompile),
   )
-  return { calls: sortedCalls, complete, hasNonPrecompileStaticCall }
+  const sortedDelegateCallTargets = [...delegateCallTargets].sort()
+  return {
+    calls: sortedCalls,
+    delegateCallTargets: sortedDelegateCallTargets,
+    complete,
+    hasNonPrecompileStaticCall,
+  }
 }
 
 function decode(code: Uint8Array): Program {
   const pushValues: Value[] = new Array(code.length)
   const isJumpdest = new Uint8Array(code.length)
+  const addressLiterals = new Set<bigint>()
   for (let pc = 0; pc < code.length; pc++) {
     const op = code[pc]
     assert(op !== undefined)
@@ -153,10 +183,24 @@ function decode(code: Uint8Array): Program {
         value = (value << 8n) | BigInt(code[pc + i] ?? 0)
       }
       pushValues[pc] = value
+      if (
+        op >= PUSH16 &&
+        op <= PUSH20 &&
+        value > PRECOMPILE_ADDRESS_MAX &&
+        value < ADDRESS_MASK
+      ) {
+        addressLiterals.add(value)
+      }
       pc += size
     }
   }
-  return { code, codeSize: BigInt(code.length), pushValues, isJumpdest }
+  return {
+    code,
+    codeSize: BigInt(code.length),
+    pushValues,
+    isJumpdest,
+    addressLiterals,
+  }
 }
 
 function isJumpTarget(program: Program, value: Value): value is bigint {
@@ -188,7 +232,10 @@ function stateKey(
     const value = state.stack[i]
     const keep = includeAllPrecompiles
       ? isJumpTarget(program, value) || isAnyPrecompileAddress(value)
-      : isJumpTarget(program, value) || isPrecompile(value)
+      : isJumpTarget(program, value) ||
+        isPrecompile(value) ||
+        (value !== undefined &&
+          program.addressLiterals.has(value & ADDRESS_MASK))
     if (keep && value !== undefined) {
       key += `,${i}=${value.toString(16)}`
     }
@@ -218,6 +265,7 @@ function isDeepRecursion(program: Program, stack: Value[]): boolean {
 interface BlockResult {
   next: State[]
   calls: PrecompileCall[]
+  delegateCallTargets: EthereumAddress[]
   unresolvedJump: boolean
   hasNonPrecompileStaticCall: boolean
 }
@@ -227,6 +275,7 @@ function runBlock(program: Program, state: State): BlockResult {
   const stack = [...state.stack]
   const next: State[] = []
   const calls: PrecompileCall[] = []
+  const delegateCallTargets: EthereumAddress[] = []
   let unresolvedJump = false
   let hasNonPrecompileStaticCall = false
   const jumpTo = (target: Value) => {
@@ -259,12 +308,19 @@ function runBlock(program: Program, state: State): BlockResult {
     } else if (isCall(op)) {
       const target = stack[stack.length - 2]
       const precompile = precompileAt(target)
+      const delegateTarget =
+        op === OPCODES.DELEGATECALL.code || op === OPCODES.CALLCODE.code
+          ? delegateCallAddressAt(target)
+          : undefined
       if (op === OPCODES.STATICCALL.code && !isAnyPrecompileAddress(target)) {
         hasNonPrecompileStaticCall = true
       }
       if (!applyOpcode(op, stack)) break
       if (precompile !== undefined) {
         calls.push({ precompile, pc })
+      }
+      if (delegateTarget !== undefined) {
+        delegateCallTargets.push(delegateTarget)
       }
     } else if (op === OPCODES.JUMP.code) {
       if (stack.length < 1) break
@@ -279,7 +335,24 @@ function runBlock(program: Program, state: State): BlockResult {
       break
     }
   }
-  return { next, calls, unresolvedJump, hasNonPrecompileStaticCall }
+  return {
+    next,
+    calls,
+    delegateCallTargets,
+    unresolvedJump,
+    hasNonPrecompileStaticCall,
+  }
+}
+
+function delegateCallAddressAt(target: Value): EthereumAddress | undefined {
+  if (target === undefined) {
+    return undefined
+  }
+  const addr = target & ADDRESS_MASK
+  if (addr === 0n || isAnyPrecompileAddress(addr)) {
+    return undefined
+  }
+  return EthereumAddress(`0x${addr.toString(16).padStart(40, '0')}`)
 }
 
 function isAnyPrecompileAddress(target: Value): boolean {

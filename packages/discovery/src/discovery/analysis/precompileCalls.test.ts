@@ -1,8 +1,8 @@
-import { Bytes } from '@l2beat/shared-pure'
+import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { readFileSync } from 'fs'
 import { join } from 'path'
-import { findPrecompileCalls } from './precompileCalls'
+import { findPrecompileCalls, scanPrecompileCalls } from './precompileCalls'
 
 const STATICCALL_ARGUMENTS = '6000600060006000'
 const STATICCALL_GAS = '5afa'
@@ -119,6 +119,83 @@ describe(findPrecompileCalls.name, () => {
     it('OptimismMintableERC20Factory does not call the permit of the tokens it deploys', () => {
       expect(precompilesIn('OptimismMintableERC20Factory')).toEqual([])
     })
+  })
+})
+
+describe(scanPrecompileCalls.name, () => {
+  const LIB_A = '1111111111111111111111111111111111111111'
+  const LIB_B = '2222222222222222222222222222222222222222'
+  const DELEGATECALL_ARGS = '6000600060006000'
+  const DELEGATECALL_GAS = '5af4'
+
+  it('collects constant DELEGATECALL and CALLCODE targets', () => {
+    const delegateCode = Bytes.fromHex(
+      `0x${DELEGATECALL_ARGS}73${LIB_A}${DELEGATECALL_GAS}00`,
+    )
+    expect(scanPrecompileCalls(delegateCode)).toEqual({
+      calls: [],
+      delegateCallTargets: [EthereumAddress(`0x${LIB_A}`)],
+      complete: true,
+    })
+
+    const callcode = Bytes.fromHex(`0x6000600060006000600073${LIB_B}5af200`)
+    expect(scanPrecompileCalls(callcode)).toEqual({
+      calls: [],
+      delegateCallTargets: [EthereumAddress(`0x${LIB_B}`)],
+      complete: true,
+    })
+  })
+
+  it('distinguishes two library literals passed into a shared DELEGATECALL helper', () => {
+    // Branch on calldata: either push LIB_A or LIB_B, then jump to shared DELEGATECALL helper.
+    const branchB = 0x03 + 3 + 21 + 3 // 0x1e
+    const helper = branchB + 1 + 21 + 3 // 0x37
+    const hex = [
+      '0x600035', // 0x00 (3B)
+      `60${branchB.toString(16).padStart(2, '0')}57`, // 0x03 (3B)
+      `73${LIB_A}`, // 0x06 (21B)
+      `60${helper.toString(16).padStart(2, '0')}56`, // 0x1b (3B)
+      '5b', // 0x1e (1B)
+      `73${LIB_B}`, // 0x1f (21B)
+      `60${helper.toString(16).padStart(2, '0')}56`, // 0x34 (3B)
+      '5b', // 0x37 helper: stack = [lib]
+      '6000808080', // stack = [lib, 0, 0, 0, 0]
+      '84', // DUP5 -> [lib, 0, 0, 0, 0, lib]
+      '5af400', // GAS DELEGATECALL STOP
+    ].join('')
+    expect(scanPrecompileCalls(Bytes.fromHex(hex))).toEqual({
+      calls: [],
+      delegateCallTargets: [
+        EthereumAddress(`0x${LIB_A}`),
+        EthereumAddress(`0x${LIB_B}`),
+      ],
+      complete: true,
+    })
+  })
+
+  it('ignores CALL, STATICCALL, zero, precompile, runtime, and unreachable targets', () => {
+    const staticCall = Bytes.fromHex(`0x${DELEGATECALL_ARGS}73${LIB_A}5afa00`)
+    expect(scanPrecompileCalls(staticCall).delegateCallTargets).toEqual([])
+
+    const regularCall = Bytes.fromHex(`0x6000600060006000600073${LIB_A}5af100`)
+    expect(scanPrecompileCalls(regularCall).delegateCallTargets).toEqual([])
+
+    const zeroAndPrecompile = Bytes.fromHex(
+      `0x${DELEGATECALL_ARGS}6000${DELEGATECALL_GAS}50${DELEGATECALL_ARGS}6001${DELEGATECALL_GAS}00`,
+    )
+    expect(scanPrecompileCalls(zeroAndPrecompile).delegateCallTargets).toEqual(
+      [],
+    )
+
+    const runtimeTarget = Bytes.fromHex(
+      `0x${DELEGATECALL_ARGS}600035${DELEGATECALL_GAS}00`,
+    )
+    expect(scanPrecompileCalls(runtimeTarget).delegateCallTargets).toEqual([])
+
+    const unreachable = Bytes.fromHex(
+      `0x00${DELEGATECALL_ARGS}73${LIB_A}${DELEGATECALL_GAS}00`,
+    )
+    expect(scanPrecompileCalls(unreachable).delegateCallTargets).toEqual([])
   })
 })
 

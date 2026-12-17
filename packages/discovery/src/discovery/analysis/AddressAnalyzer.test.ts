@@ -569,6 +569,78 @@ describe(AddressAnalyzer.name, () => {
       }
     })
 
+    it('scans precompiles inside compiler-linked libraries even when discoverLibraries is false', async () => {
+      const contractAddr = ChainSpecificAddress.random('eth')
+      const libAddr = EthereumAddress.random()
+      const libChainAddr = ChainSpecificAddress.fromLong('ethereum', libAddr)
+      const ecrecoverCall = Bytes.fromHex('0x600060006000600060015afa00')
+
+      const provider = mockObject<IProvider>({
+        getBytecode: async (addr) =>
+          addr === libChainAddr ? ecrecoverCall : Bytes.fromHex('0x00'),
+        chain: 'ethereum',
+      })
+
+      const analyzer = new AddressAnalyzer(
+        mockObject<ProxyDetector>({
+          detectProxy: async () => ({
+            type: 'immutable',
+            values: {},
+            deployment: undefined,
+            addresses: [contractAddr],
+          }),
+        }),
+        mockObject<SourceCodeService>({
+          getSources: async () => ({
+            name: 'Vault',
+            isVerified: true,
+            abi: [],
+            abis: {},
+            sources: [
+              {
+                name: 'Vault',
+                address: contractAddr,
+                source: {
+                  name: 'Vault',
+                  rootFile: 'Vault.sol',
+                  isVerified: true,
+                  abi: [],
+                  solidityVersion: '0.8.20',
+                  constructorArguments: '',
+                  files: { 'Vault.sol': 'contract Vault {}' },
+                  remappings: [],
+                  libraries: { 'ValidatorUtils.sol:ValidatorUtils': libAddr },
+                },
+              },
+            ],
+          }),
+        }),
+        mockObject<HandlerExecutor>({
+          execute: async () => ({
+            results: [],
+            values: {},
+            usedTypes: [],
+            errors: {},
+          }),
+        }),
+        mockObject<TemplateService>({
+          findMatchingTemplates: () => [],
+        }),
+      )
+
+      const result = await analyzer.analyze(
+        provider,
+        contractAddr,
+        makeEntryStructureConfig({}, contractAddr),
+      )
+
+      expect(result.type).toEqual('Contract')
+      if (result.type === 'Contract') {
+        expect(result.values.$precompiles).toEqual(['ecrecover'])
+        expect('$libraries' in result.values).toEqual(false)
+      }
+    })
+
     it('ignores zero $safeGuard as a relative while keeping the value and following non-zero guards', async () => {
       const safeAddr = ChainSpecificAddress.random('zksync')
       const implAddr = ChainSpecificAddress.random('zksync')
