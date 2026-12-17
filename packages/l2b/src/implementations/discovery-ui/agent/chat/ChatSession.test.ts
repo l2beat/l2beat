@@ -280,6 +280,16 @@ describe(ChatSession.name, () => {
     expect(error ?? '').toInclude('agy acp --login')
   })
 
+  it('passes DiscoUI instructions via _meta.antigravity.systemPrompt.append', async () => {
+    const captureMeta = FAKE_AGENT.replace(
+      "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
+      "if (message.method === 'session/new') { const append = message.params._meta?.antigravity?.systemPrompt?.append ?? ''; send({ id: message.id, result: { sessionId: append.includes('DiscoUI') ? 's1' : '' } }) }",
+    )
+    const { chat, owner } = setup(captureMeta)
+    chat.start('owner', 'antigravity')
+    await waitFor(() => statuses(owner).includes('ready'))
+  })
+
   it('appends the missing-binary hint when antigravity fails to spawn', async () => {
     const tabs = new AgentTabs()
     const owner = stream()

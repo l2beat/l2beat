@@ -4,6 +4,7 @@ import type {
   ApiChatProvider,
 } from '@l2beat/discoui/api-types'
 import { v as z } from '@l2beat/validate'
+import { MCP_INSTRUCTIONS } from '../mcp'
 import type { AgentTabs } from '../tabs'
 import { ACP_PROTOCOL_VERSION, AcpConnection, AcpError } from './acp'
 import { readConfigOptions } from './config'
@@ -259,14 +260,7 @@ export class ChatSession {
             headers: [],
           },
         ],
-        // DiscoUI's tools change only what the researcher sees, so Claude
-        // need not ask before each. Older Claude Code matches the bare
-        // server name, newer the glob.
-        _meta: {
-          claudeCode: {
-            options: { allowedTools: ['mcp__discoui', 'mcp__discoui__*'] },
-          },
-        },
+        _meta: sessionMeta(chat.provider),
       })
       chat.sessionId = newSessionSchema.parse(created).sessionId
       const options = readConfigOptions(created)
@@ -474,6 +468,31 @@ function mergeToolCall(
     locations: later.locations ?? earlier?.locations,
     rawInput: later.rawInput ?? earlier?.rawInput,
   }
+}
+
+function sessionMeta(
+  provider: ApiChatProvider,
+): Record<string, unknown> | undefined {
+  if (provider === 'claude') {
+    // DiscoUI's tools change only what the researcher sees, so Claude
+    // need not ask before each. Older Claude Code matches the bare
+    // server name, newer the glob.
+    return {
+      claudeCode: {
+        options: { allowedTools: ['mcp__discoui', 'mcp__discoui__*'] },
+      },
+    }
+  }
+  if (provider === 'antigravity') {
+    // Antigravity lazy-loads MCP servers and writes their instructions to a
+    // file rather than the system prompt, so append them directly.
+    return {
+      antigravity: {
+        systemPrompt: { append: MCP_INSTRUCTIONS },
+      },
+    }
+  }
+  return undefined
 }
 
 function messageOf(error: unknown): string {
