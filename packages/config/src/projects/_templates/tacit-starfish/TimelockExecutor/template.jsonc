@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TimelockExecutor",
+  "category": "gov",
+  "description": "Executor shared by multisigs of this type. With the signatures of every owner it executes a call without the multisig's delay, if the multisig enabled forwarding, and with a threshold of signatures it cancels a queued call."
+}

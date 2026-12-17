@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2Zap",
+  "category": "core",
+  "description": "Deposits TAC, DAI or wstETH into the Starfish chain in one transaction through a token permit or Permit2, and turns ETH into wstETH on the way. It holds nothing between calls.",
+  "ignoreRelatives": ["DAI", "WSTETH", "PERMIT2", "CHAIN"],
+  "ignoreMethods": ["wstethCost"]
+}

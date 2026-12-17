@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitSeatsV2",
+  "category": "core",
+  "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking SEAT of TAC, and each slot of SLOT_BLOCKS Ethereum blocks draws one seat from the epoch's randomness. The house holds HOUSE_SEATS standing seats and leads every epoch without a seed.",
+  "ignoreRelatives": ["TAC", "stakeToken"],
+  "ignoreMethods": ["leaderAt", "seedAt", "seedOf"],
+  "ignoreInWatchMode": ["draw", "epoch", "leader"],
+  "fields": {
+    "house": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "lead the slots its 10 standing seats draw, give those seats up or hand them to another address."
+        }
+      ]
+    },
+    "seats": {
+      "description": "Seats taken by locking TAC, beside the house's standing seats."
+    }
+  }
+}
