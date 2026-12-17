@@ -11179,7 +11179,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 533366862, "ethereum": 26631703 },
-  "permissionsConfigHash": "0x639fd1041084b58fd0d21e0104646c2a17e1aa183e11c5a7dd1da213c33e8d2f",
+  "permissionsConfigHash": "0x0ce16ad9e5bb64dfd81541e1ddf73e02e3d2b6cedcb697f49c8dcc328495f189",
   "permissions": {
     "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0": {
       "directlyReceivedPermissions": [
@@ -12408,7 +12408,7 @@
         {
           "permission": "interact",
           "from": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
-          "description": "vet Security Council nominees and exclude non-compliant candidates before member elections.",
+          "description": "exclude non-compliant Security Council nominees during the vetting period, and add eligible nominees without meeting the voting threshold when fewer compliant nominees remain than the cohort size.",
           "role": ".nomineeVetter"
         }
       ]

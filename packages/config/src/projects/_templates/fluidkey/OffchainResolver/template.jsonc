@@ -6,7 +6,7 @@
   "retirement": {
     "kind": "protocol",
     "standalone": true,
-    "reason": "Stateless ENS CCIP-Read resolver holding no funds; the owner can remove all accepted ECDSA signers via removeSigner."
+    "reason": "Resolver holding no user funds or user records. The owner can remove all accepted ECDSA signers via removeSigner."
   },
   "fields": {
     "url": {

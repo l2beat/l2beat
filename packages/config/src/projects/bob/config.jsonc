@@ -136,73 +136,7 @@
         "untilTimestamp": 1789547003
       },
       // routes added after the Kailua path retired, not part of BOB's system
-      "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"],
-      "fields": {
-        "owner": {
-          "severity": "MEDIUM",
-          "permissions": [
-            {
-              "type": "interact",
-              "mutates": [
-                "verifier_310fe598",
-                "verifier_9f39696c",
-                "verifier_f536085a",
-                "verifier_bb001d44",
-                "verifier_73c457ba",
-                "verifier_242f9d5b",
-                "verifier_8b38038c",
-                "verifier_e71e6620",
-                "verifier7Manual"
-              ],
-              "description": "add/remove verifiers and the selectors they are mapped to."
-            }
-          ]
-        },
-        // "verifier0Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x310fe598"]
-        //   }
-        // },
-        // "verifier1ManualREMOVED": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x50bd1769"]
-        //   }
-        // },
-        // "verifier2ManualREMOVED": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0xc101b42b"]
-        //   }
-        // },
-        // "verifier3Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x9f39696c"]
-        //   }
-        // },
-        // "verifier4Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0xf536085a"]
-        //   }
-        // },
-        // above verifiers seem to be unused by BOB
-        "verifier7Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0x242f9d5b"],
-            "expectRevert": true
-          }
-        }
-      }
+      "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"]
     },
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       // RISC Zero governance timelock: owner of the RiscZeroVerifierRouter used by

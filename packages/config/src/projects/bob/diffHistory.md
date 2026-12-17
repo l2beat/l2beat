@@ -1,15 +1,15 @@
-Generated with discovered.json: 0x36e167b8842a3513c5dc4c90a0e883922627e611
+Generated with discovered.json: 0x40853a26e03a643de707224fe54fa0c2d7f959ca
 
-# Diff at Thu, 17 Dec 2026 10:02:10 GMT:
+# Diff at Thu, 17 Dec 2026 10:59:14 GMT:
 
-- id: eb35692c
+- id: a0d54892
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796906280
 - current timestamp: 1796906280
 
 ## Description
 
-Remove duplicate verifier5Manual and verifier6Manual fields on RiscZeroVerifierRouter.
+Remove duplicate verifier5Manual, verifier6Manual, and verifier7Manual fields and redundant owner override on RiscZeroVerifierRouter.
 
 ## Config/verification related changes
 
@@ -24,6 +24,8 @@ discovery. Values are for block 1796906280 (main branch discovery), not current.
 -        "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698"
       values.verifier6Manual:
 -        "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696"
+      values.verifier7Manual:
+-        "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782"
     }
 ```
 

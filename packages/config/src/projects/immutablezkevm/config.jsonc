@@ -42,16 +42,34 @@
           "permissions": [
             {
               "type": "upgrade",
-              "description": "upgrade the Gateway via a 7-day timelock once approved by Axelar governance."
+              "delay": 259200,
+              "description": "upgrade the Gateway via a 3-day timelock once approved by Axelar governance."
+            },
+            {
+              "type": "upgrade",
+              "delay": 0,
+              "condition": "executed by the operator EOA via executeOperatorProposal once approved by Axelar governance",
+              "description": "upgrade the Gateway immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance."
             }
           ]
         }
       }
     },
-    "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66": {
-      "canActIndependently": true
+    // AxelarServiceGovernance executes proposals approved by Axelar's validator-governed chain.
+    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
+      "canActIndependently": true,
+      "fields": {
+        "operator": {
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "execute Axelar-governance-approved proposals immediately via executeOperatorProposal without waiting for the 3-day timelock, or transfer operatorship."
+            }
+          ]
+        }
+      }
     },
-    "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0": {
+    "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
       "retirement": {
         "kind": "protocol",
         "reason": "Signature verification module storing only weighted validator epoch hashes, with no user funds or persistent user state."

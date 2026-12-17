@@ -1,15 +1,90 @@
-Generated with discovered.json: 0x42d9960deb58d2c0f0941692cb811414e2db06f3
+Generated with discovered.json: 0xe76cfa84f82c49d603b8e5a228b4593bce0f104a
 
-# Diff at Thu, 17 Dec 2026 10:11:32 GMT:
+# Diff at Thu, 17 Dec 2026 10:59:10 GMT:
 
-- id: 0bfba525
+- id: 75b1cd73
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1772614819
-- current timestamp: 1772614819
+- current timestamp: 1797504976
 
 ## Description
 
-Configure AxelarGatewayProxyMultisig as Axelar proxy so AxelarAuthWeighted (ECDSA) is discovered and classified.
+Refresh discovery to latest block, configure AxelarGateway as Axelar proxy, and model AxelarServiceGovernance upgrade paths and current AxelarAuthWeighted.
+
+## Watched changes
+
+```diff
+    contract AxelarGateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      sourceHashes.1:
+-        "0xc1a528b419310a96bdf3cdd6e8c3ae0ca76414a6c47559e9b39381cae14fbe12"
++        "0xce0f50f9511a7175bf9206e9246ddb0df93d584c77cabcae67b1542245f7ae7c"
+      values.$bytecodeAddresses.0:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.$bytecodeAddresses.1:
+-        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
++        "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0"
+      values.$implementation:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.$pastUpgrades.9:
++        ["2026-11-12T00:07:35.000Z","0x412a5698beb96a03e4927b8cbedf35e3399699e0312a9d3b2bbaeab4dc1fd169",["eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"]]
+      values.$upgradeCount:
+-        9
++        10
+      values.authModule:
+-        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
++        "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0"
+      values.governance:
+-        "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66"
++        "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525"
+      values.implementation:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.paused:
++        false
+      values.pauser:
++        "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF"
+      implementationNames.eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098:
+-        "AxelarGateway"
+      implementationNames.eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960:
++        "AxelarGateway"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AxelarAuthWeighted (eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0) [N/A]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract InterchainGovernance (eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../AxelarAuthWeighted.sol                         |   2 +-
+ .../AxelarGateway/AxelarGateway.sol                | 196 +++++--
+ .../AxelarServiceGovernance.sol}                   | 587 +++++++++++----------
+ 3 files changed, 482 insertions(+), 303 deletions(-)
+```
 
 ## Config/verification related changes
 

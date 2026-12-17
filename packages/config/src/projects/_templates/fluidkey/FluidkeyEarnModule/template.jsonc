@@ -6,7 +6,7 @@
   "retirement": {
     "kind": "protocol",
     "standalone": true,
-    "reason": "The owner can remove all authorized relayers via removeAuthorizedRelayer, permanently disabling the sole ECDSA.recover autoEarn codepath without user migration."
+    "reason": "The owner can remove all authorized relayers via removeAuthorizedRelayer, disabling signature-based autoEarn calls without user migration until the owner adds a new relayer. Irreversible retirement requires transferring or renouncing ownership."
   },
   "ignoreRelatives": ["wrappedNative", "NATIVE_TOKEN"],
   "fields": {
