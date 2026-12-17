@@ -86,14 +86,12 @@ export async function getPrivacyFlowsChart(
   const rows = params.bucketIds
     ? allRows.filter((row) => params.bucketIds?.includes(row.bucketId))
     : allRows
-  // A bucket can start years after its project, so the chart starts with it.
+  // A bucket can start years after its project, and is indexed from its
+  // start, so the chart of selected buckets starts with them.
   const bucketsSince = params.bucketIds
     ? Math.min(...buckets.map((bucket) => bucket.sinceTimestamp))
     : undefined
-  const firstTimestamp =
-    bucketsSince !== undefined && firstProjectTimestamp !== undefined
-      ? Math.max(firstProjectTimestamp, bucketsSince)
-      : firstProjectTimestamp
+  const firstTimestamp = bucketsSince ?? firstProjectTimestamp
 
   if (rows.length === 0) {
     const emptyFrom = getEmptyChartFrom(from, bucketsSince, resolution)

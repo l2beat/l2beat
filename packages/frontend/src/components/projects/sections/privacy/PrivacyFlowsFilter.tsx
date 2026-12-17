@@ -64,7 +64,9 @@ export function PrivacyFlowsFilter({
             <Fragment key={asset.symbol}>
               <SelectSeparator />
               <SelectGroup>
-                <SelectLabel>{asset.symbol}</SelectLabel>
+                <SelectLabel className="text-primary">
+                  {asset.symbol}
+                </SelectLabel>
                 <SelectItem value={`asset:${asset.symbol}`}>
                   All {asset.symbol} pools
                 </SelectItem>
