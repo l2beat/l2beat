@@ -4,12 +4,7 @@ import {
   PQ_TRANSFER_GAS,
 } from '../../article/content/costs'
 import { call, eip8141, pr } from '../../article/content/sources'
-import {
-  BN254_ADVISORY_POST,
-  EVM_VERIFIER,
-  FIPS_205,
-  SPEC_FILE,
-} from './sources'
+import { EVM_VERIFIER, FIPS_205, SPEC_FILE } from './sources'
 import type { Level } from './types'
 
 export const LEVEL_1: Level = {
@@ -29,7 +24,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `Elliptic curves and pairings are compact because they rely on rich algebraic structure, and that structure is also an attack surface. Any breakthrough against the elliptic-curve discrete logarithm problem, whether from classical and AI-accelerated cryptanalysis or from a large quantum computer running Shor’s algorithm, would let an attacker compute the private key from an exposed public key and sign arbitrary transactions. The [December 6, 2026 Ethereum Foundation advisory](${BN254_ADVISORY_POST.href}) declaring the BN254 pairing curve insecure even classically underlined that algebraic margins can erode well before large quantum hardware arrives.`,
+      text: 'Elliptic curves and pairings are compact because they rely on rich algebraic structure, and that structure is also an attack surface. Any breakthrough against the elliptic-curve discrete logarithm problem, whether from classical and AI-accelerated cryptanalysis or from a large quantum computer running Shor’s algorithm, would let an attacker compute the private key from an exposed public key and sign arbitrary transactions.',
     },
     { kind: 'heading', text: 'Hash-only assumptions' },
     {
@@ -38,7 +33,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 20-byte (160-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a 160-bit hash output, the best known generic quantum preimage attack is Grover’s algorithm, which roughly halves the exponent to about $2^{80}$ sequential hash evaluations rather than breaking the scheme exponentially. leanSPHINCS proves 159 bits of single-user classical security and also includes formal single-user and multi-user proofs in the quantum random permutation model (QRPM), covered in Level 7. The main trade-off is size: a leanSPHINCS signature is 6,772 bytes, compared to 65 bytes for `secp256k1`.',
+      text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 20-byte (160-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a 160-bit hash output, the best known generic quantum preimage attack is Grover’s algorithm, which roughly halves the exponent to about $2^{80}$ sequential hash evaluations rather than breaking the scheme exponentially. The main trade-off is size: a leanSPHINCS signature is 6,772 bytes, compared to 65 bytes for `secp256k1`.',
     },
     { kind: 'heading', text: 'One-way hashing' },
     {
@@ -47,7 +42,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 40-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. A forger’s main routes are to invert truncated Keccak-256 and find values the signer never revealed, or to collect enough signatures that a new message needs only values already revealed (the cover attack of Level 4). The Lean proofs bound every route together. If the key stays within its signing limit and `Keccak-f[1600]` behaves like a random permutation, a classical attacker who spends $q$ permutation calls, including those that verify the forgery, succeeds with probability at most $q \\cdot 2^{-159}$.',
+      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 40-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. A forger’s main routes are to invert truncated Keccak-256 and find values the signer never revealed, or to collect enough signatures that a new message needs only values already revealed (the cover attack of Level 4). The Lean proofs (Level 7) bound every route together. If the key stays within its signing limit and `Keccak-f[1600]` behaves like a random permutation, a classical attacker who spends $q$ permutation calls, including those that verify the forgery, succeeds with probability at most $q \\cdot 2^{-159}$.',
     },
     {
       kind: 'prose',
@@ -96,7 +91,7 @@ export const LEVEL_1: Level = {
     { kind: 'heading', text: 'Role in Ethereum' },
     {
       kind: 'prose',
-      text: 'In a [frame transaction](/pqai/frame-transactions) under [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) (combining the merged 40-byte `SHAKE256` signing hash with open [PR #12932](https://github.com/ethereum/EIPs/pull/12932) for 160-bit leanSPHINCS), an account places its 40-byte public key, 40 zero bytes standing for the canonical 40-byte `SHAKE256` signature hash, and 6,772-byte signature directly in a dedicated proof frame. The Ethereum client verifies the signature natively against the 40-byte public key and resolved 40-byte message without hashing the key or padding the message. The account’s smart-contract code then writes the 82-byte claim (`0x2828 || pk || 40 zero bytes`) into memory and checks via `HASCLAIM` that the trusted verifier proved it.',
+      text: 'In a [frame transaction](/pqai/frame-transactions) under [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141), an account places its 40-byte public key and 6,772-byte signature in a dedicated proof frame, and the Ethereum client verifies the signature natively.',
     },
     {
       kind: 'prose',
@@ -104,12 +99,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to the 160-bit parameters targeted for \`hegota-devnet-1\`. The scheme is still under audit. Open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) would verify it natively for 23,500 gas, while its [standalone EVM verifier](${EVM_VERIFIER.href}) takes about 80.9k gas.`,
-    },
-    { kind: 'heading', text: 'Formal proofs' },
-    {
-      kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), the [Lean 4 specification](${SPEC_FILE.href}) itself is authoritative, paired with machine-checked proofs in the random-permutation model, which models \`Keccak-f[1600]\` directly rather than as a black-box random oracle. Those proofs establish 159-bit single-user classical strong unforgeability (SUF-CMA) for up to 130,687 signing requests under the standard profile and 33,981,680 under the automated profile, direct multi-user classical security of 154 to 140 bits (standard) and 155 to 144 bits (automated) for up to $2^{10}$ to $2^{40}$ users, single-user and multi-user quantum random permutation model (QRPM) security, honest-signature correctness, and exact worst-case cost bounds. Level 7 unpacks every theorem, assumption, and open audit question in detail.`,
+      text: 'On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to the 160-bit parameters targeted for \`hegota-devnet-1\`. The scheme is still under audit.',
     },
     {
       kind: 'sources',

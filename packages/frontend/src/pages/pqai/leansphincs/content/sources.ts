@@ -94,13 +94,3 @@ export const HYPERTREE_PRUNING: Source = {
   label: 'Hypertree pruning (Conduition)',
   href: 'https://github.com/conduition/hypertree-pruning-paper',
 }
-
-/**
- * The same post as `BN254_ADVISORY` in `privacy/bn254-flows/bn254Advisory.ts`.
- * Importing that module from here gives it one more page and splits a chunk
- * every project page loads (see e2e/nav-perf).
- */
-export const BN254_ADVISORY_POST: Source = {
-  label: 'Ethereum Foundation BN254 advisory',
-  href: 'https://blog.ethereum.org/2026/12/06/bn254-security-warning',
-}

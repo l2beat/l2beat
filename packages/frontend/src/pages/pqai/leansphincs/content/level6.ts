@@ -287,49 +287,6 @@ export const LEVEL_6: Level = {
       kind: 'prose',
       text: `Every valid signature requires exactly **900 Keccak-256 hash calls** and **920 \`Keccak-f[1600]\` permutations** inside leanSPHINCS itself. Invalid signatures whose digits fail to sum to 375 abort earlier, while corrupting the top layer’s chain values or Merkle path runs all 920 permutations before failing at \`PK.root\`. Decoding is completely rigid: the verifier only accepts 40-byte public keys, 40-byte messages, and 6,772-byte signatures, every 6,772-byte string decodes unambiguously, and verification returns a bare boolean. Because open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) passes the 40-byte public key and 40-byte message directly to \`LEANSPHINCS_VERIFIER\`, verification takes at most **920 permutations**. Pricing each permutation at 25.5 gas to match the \`KECCAK256\` opcode’s marginal rate of 6 gas per 32-byte word gives \`920 × 25.5 = 23,460\`, which PR #12932 rounds up to **23,500 gas** for the native verifier (plus 100 warm access). Running the standalone Geas assembly verifier [\`evm/asm/main.eas\`](${EVM_VERIFIER.href}) without a precompile costs **~80.9k warm gas** on Prague (80,827 to 80,905 measured, 81,200 test cap).`,
     },
-    { kind: 'heading', text: 'Changes from FIPS 205' },
-    {
-      kind: 'table',
-      headers: ['', 'FIPS 205 (SLH-DSA)', 'leanSPHINCS'],
-      rows: [
-        [
-          'One-time signature',
-          'WOTS+ with extra checksum chains',
-          'WOTS+C: 40 chains (w = 16), 4-byte counter, fixed digit sum 375',
-        ],
-        [
-          'Hypertree layers',
-          'Uniform layer heights',
-          'Heights 5, 5, and 20 (bottom to top) with optional top-tree pruning',
-        ],
-        [
-          'Addresses',
-          '32-byte `ADRS` (or 22-byte `ADRSc`), 7 types',
-          '22-byte `ADRSc`, 10 types (adds `ENCODING`, `SURROGATE`, `KEYS`)',
-        ],
-        [
-          'Hash functions',
-          'SHAKE256 or SHA-2 (16, 24, or 32 B)',
-          'Keccak-256 (20 B) for public hashes, SHAKE256 for secret derivation',
-        ],
-        [
-          'Message digest',
-          'SHAKE256 or MGF1 over framed message',
-          'Single 120-byte Keccak-256 over `R | P | root | FRAME | m`',
-        ],
-        [
-          'Key material',
-          'SK.seed, SK.prf, and PK.seed drawn independently',
-          '`P` and `SK.prf` derived from `SK.seed` + profile byte `b` via SHAKE256',
-        ],
-        [
-          'Layer signature layout',
-          'Chain values, then Merkle path',
-          '4-byte counter, 40 chain values, then Merkle path',
-        ],
-      ],
-      minWidth: 'min-w-[640px]',
-    },
     {
       kind: 'sources',
       sources: [

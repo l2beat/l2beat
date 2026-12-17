@@ -1,5 +1,4 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { KEYGEN_PERMUTATIONS } from '../crypto/cost'
 import { KAT_RANDOMIZER_TRIALS, KAT_SIGN_PERMUTATIONS } from '../kat'
 import { PYTHON_SIGNER, SPEC_FILE, TEST_VECTORS } from './sources'
 import type { Level } from './types'
@@ -29,7 +28,7 @@ export const LEVEL_5: Level = {
     { kind: 'heading', text: 'Live signer' },
     {
       kind: 'prose',
-      text: `Signing is roughly a hundred times more work than verifying once a key is prepared. Key generation runs once per standard key: it builds the 1,024 kept top leaves and 10 surrogates in ${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations and keeps 41,140 bytes of tree nodes. Each signature then grinds \`R\` into those 1,024 leaves, taking ${KAT_RANDOMIZER_TRIALS} tries for the test vector above, builds one 17-tree FORS instance plus two 32-leaf lower trees, and runs three WOTS+C counter searches. For the test vector above, signing took ${formatNumberWithCommas(KAT_SIGN_PERMUTATIONS)} Keccak permutations, compared to 920 to verify.`,
+      text: `Signing is roughly a hundred times more work than verifying once a key is prepared. Each signature grinds \`R\` into the 1,024 kept top leaves, taking ${KAT_RANDOMIZER_TRIALS} tries for the test vector above, builds one 17-tree FORS instance plus two 32-leaf lower trees, and runs three WOTS+C counter searches. For the test vector above, signing took ${formatNumberWithCommas(KAT_SIGN_PERMUTATIONS)} Keccak permutations, compared to 920 to verify.`,
     },
     { kind: 'widget', widget: 'signer' },
     {

@@ -23,10 +23,6 @@ const SUF_CMA_MODEL = repoFile('formal/Model/SufCma.lean').href
 const QUANTUM_SUF_CMA_MODEL = repoFile('formal/Model/Quantum/SufCma.lean').href
 const CHECK_SCRIPT = repoFile('scripts/check.py').href
 const REPO_README = repoFile('README.md').href
-const PR_90 = 'https://github.com/ethereum/lean-sphincs/pull/90'
-const PR_113 = 'https://github.com/ethereum/lean-sphincs/pull/113'
-const PR_120 = 'https://github.com/ethereum/lean-sphincs/pull/120'
-const PR_12932 = 'https://github.com/ethereum/EIPs/pull/12932'
 
 export const LEVEL_7: Level = {
   id: 'level-7',
@@ -37,7 +33,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href}), 10,490 bytes of runtime bytecode, ~80.9k warm gas on Prague, 80,827 to 80,905 measured) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit commit [\`d06a1ad1e1\`](${PINNED_TREE}), which carries the exact same \`Spec.lean\` as commit \`27c690a4\` in open EIP-8141 [PR #12932](${PR_12932}) alongside the 160-bit parameter bump ([PR #90](${PR_90})), the standalone Geas assembly verifier ([PR #120](${PR_120})), and quantum random permutation model (QRPM) proofs ([PR #113](${PR_113})).`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit commit [\`d06a1ad1e1\`](${PINNED_TREE}).`,
     },
     {
       kind: 'prose',
@@ -84,10 +80,6 @@ export const LEVEL_7: Level = {
           'Adversarial signing cost: for a message chosen after at most $q$ calls and at most 130,687 (standard) or 33,981,680 (automated) prior signing requests, signing finishes within 355,857 (standard) or 365,904 (automated) permutation calls except with probability $(q + 1) \\cdot 2^{-160}$.',
           '`signingCostStandardUsers`, `signingCostAutomatedUsers`',
         ],
-        [
-          'Model equivalence: the lazy random-permutation oracle used across the classical proofs is mathematically equivalent to sampling a uniformly random bijection of `KeccakState` up front.',
-          '`randomPermutationModelEquiv`',
-        ],
       ],
       minWidth: 'min-w-[640px]',
     },
@@ -98,7 +90,7 @@ export const LEVEL_7: Level = {
     },
     {
       kind: 'prose',
-      text: `The multi-user classical theorems are proved directly for many users, which avoids the $k$-bit loss of applying the single-user bound to each of $2^k$ users. Their counting mode \`{direct, sign, verifier}\` charges signing requests for all users to $q$, because an adversary could otherwise request unlimited signatures from users it does not target and weaken the bound for free. Even across $2^{40}$ users (over a trillion keys), the standard profile retains 140 proved classical bits and the automated profile retains 144 proved classical bits. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $P \\cdot q$ bounds parallel superposition query slots rather than quantum gates, and signing requests remain classical.`,
+      text: `The multi-user classical theorems are proved directly for many users, which avoids the $k$-bit loss of applying the single-user bound to each of $2^k$ users. Their counting mode \`{direct, sign, verifier}\` charges signing requests for all users to $q$, because an adversary could otherwise request unlimited signatures from users it does not target and weaken the bound for free. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $P \\cdot q$ bounds parallel superposition query slots rather than quantum gates, and signing requests remain classical.`,
     },
     { kind: 'heading', text: 'Assumptions and gaps' },
     {
