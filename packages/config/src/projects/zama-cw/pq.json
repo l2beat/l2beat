@@ -1,8 +1,7 @@
 {
   "exclude": [
     "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
-    "eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
-    "eth:0xD8236B57394f90726b26aB25D38CeAC776E1a7C4"
+    "eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab"
   ],
   "include": [
     {
