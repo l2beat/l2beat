@@ -141,6 +141,11 @@ export class SourcifyClient implements IEtherscanClient {
       return null
     }
 
+    // A chain Sourcify does not know has no verified contracts there.
+    if (response.status === 400 && (await isUnsupportedChain(response))) {
+      return null
+    }
+
     if (!response.ok) {
       throw new SourcifyError('HTTP error', {
         cause: { status: response.status, statusText: response.statusText },
@@ -166,6 +171,15 @@ export class SourcifyClient implements IEtherscanClient {
   getBlockNumberAtOrBefore(_timestamp: UnixTime): Promise<number> {
     throw new Error(notImplementedMessage('getBlockNumberAtOrBefore'))
   }
+}
+
+async function isUnsupportedChain(response: {
+  json(): Promise<unknown>
+}): Promise<boolean> {
+  const body = SourcifyErrorSchema.safeParse(
+    await response.json().catch(() => undefined),
+  )
+  return body.success && body.data.customCode === 'unsupported_chain'
 }
 
 function toHumanReadableAbi(abi: SourcifyAbi) {
@@ -208,6 +222,8 @@ function getRootFile(
   const path = fullyQualifiedName.slice(0, fullyQualifiedName.lastIndexOf(':'))
   return path in files ? path : undefined
 }
+
+const SourcifyErrorSchema = v.object({ customCode: v.string() })
 
 const SourcifyAbiSchema = v.array(v.unknown())
 type SourcifyAbi = v.infer<typeof SourcifyAbiSchema>

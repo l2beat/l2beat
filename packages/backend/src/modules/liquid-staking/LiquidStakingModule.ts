@@ -1,8 +1,10 @@
-import { DuneQueryService } from '@l2beat/shared'
+import { DuneQueryService, HttpClient } from '@l2beat/shared'
 import { DailyIndexer } from '../../tools/DailyIndexer'
 import { HourlyIndexer } from '../../tools/HourlyIndexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import { StakalyticsClient } from './companies/StakalyticsClient'
+import { StakingCompaniesIndexer } from './companies/StakingCompaniesIndexer'
 import { readDuneBurns } from './network/dune/readDuneBurns'
 import { EthereumStakingIndexer } from './network/EthereumStakingIndexer'
 import { EthereumSupplyIndexer } from './network/EthereumSupplyIndexer'
@@ -90,6 +92,17 @@ export function createLiquidStakingModule({
     logger,
   )
 
+  const stakingCompaniesIndexer = new StakingCompaniesIndexer(
+    {
+      parents: [ethereumStakingIndexer],
+      indexerService,
+      firstDay: sinceTimestamp,
+      db,
+      stakalytics: new StakalyticsClient(new HttpClient()),
+    },
+    logger,
+  )
+
   logger.info('Liquid staking config loaded', { projects: projects.length })
 
   return {
@@ -101,6 +114,7 @@ export function createLiquidStakingModule({
       }
       await ethereumStakingIndexer.start()
       await ethereumSupplyIndexer.start()
+      await stakingCompaniesIndexer.start()
     },
   }
 }
