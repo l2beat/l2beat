@@ -37,7 +37,7 @@ const PQ_TRANSFER = {
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 17 Dec 2026 with the 160-bit, 6,772-byte leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932, 23,500 verification gas proposed). Other open PRs, including a 9,000 base cost (PR #12966) and signature-floor pricing (PR #12973), would move these figures, which remain subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 17 Dec 2026 with the 160-bit, 6,772-byte leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932, 23,500 verification gas proposed). The same devnet’s draft scope also has a 9,000 base cost (open PR #12966) and a cheaper floor for signature bytes (open PR #12973), which would lower these figures. All of it remains subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string

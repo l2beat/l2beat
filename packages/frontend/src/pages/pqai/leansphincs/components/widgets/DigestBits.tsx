@@ -83,7 +83,7 @@ export function DigestBits() {
   return (
     <WidgetFrame
       title={`The digest of ${inspected.label}, bit by bit`}
-      hint={`One 32-byte Keccak-256 hash. The first ${FORS_BITS} bits of bytes 0–${MD_BYTES - 1} hold the ${FORS_TREES} FORS leaves (10 bits each, leaving ${MD_UNREAD} unread bits in byte ${MD_BYTES - 1}), bytes ${MD_BYTES}–${MD_BYTES + TREE_INDEX_BYTES} hold the ${HEIGHT}-bit index (with ${TREE_UNREAD + LEAF_UNREAD} unread top bits), and bytes ${MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES}–31 are unused.`}
+      hint={`One 32-byte Keccak-256 hash. The first ${FORS_BITS} bits of bytes 0–${MD_BYTES - 1} hold the ${FORS_TREES} FORS leaves (10 bits each, leaving ${MD_UNREAD} unread bits in byte ${MD_BYTES - 1}), bytes ${MD_BYTES}–${MD_BYTES + TREE_INDEX_BYTES} hold the ${HEIGHT}-bit index (with ${TREE_UNREAD} unread bits at the top of byte ${MD_BYTES} and ${LEAF_UNREAD} at the top of byte ${MD_BYTES + TREE_INDEX_BYTES}), and bytes ${MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES}–31 are unused.`}
     >
       <Hex bytes={digest} />
       <ol className="flex flex-wrap gap-1.5">

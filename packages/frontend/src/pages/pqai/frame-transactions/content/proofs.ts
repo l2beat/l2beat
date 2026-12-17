@@ -3,7 +3,7 @@
  * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { eip, eip8141 } from '../../article/content/sources'
+import { eip, eip8141, pr } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 
 export const PROOFS_INTRO = [
@@ -79,5 +79,6 @@ export const PROOF_SOURCES = [
   eip8141('pure verification', 'pure-verification'),
   eip8141('aggregation', 'aggregation'),
   eip8141('non-EVM verifiers', 'non-evm-verifiers'),
+  pr(12932),
   eip(8288),
 ]

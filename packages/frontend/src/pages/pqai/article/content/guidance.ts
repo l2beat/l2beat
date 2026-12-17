@@ -48,9 +48,9 @@ const SPHINCS_REPO: Source = {
   href: 'https://github.com/nconsigny/SPHINCS-/tree/61b63f1',
 }
 
-const LEAN_SPHINCS_GEAS_PR: Source = {
-  label: 'ethereum/lean-sphincs PR #120 (Geas)',
-  href: 'https://github.com/ethereum/lean-sphincs/pull/120',
+const LEAN_SPHINCS_GEAS_GAS: Source = {
+  label: 'ethereum/lean-sphincs README (Geas gas)',
+  href: 'https://github.com/ethereum/lean-sphincs/blob/d06a1ad1e1173ff2a8fcdcfd7233e633ab85423f/README.md',
 }
 
 const ZK_CATALOG: Source = { label: 'ZK catalog', href: '/zk-catalog' }
@@ -139,7 +139,7 @@ export const APP_PATTERNS: AppPattern[] = [
       'Once frame transactions ship, committee signatures can travel in proof frames verified natively (23,500 gas proposed for 160-bit leanSPHINCS in PR #12932, up from 21,200 in devnet-0) and checked by your contract via HASCLAIM.',
     sources: [
       SPHINCS_REPO,
-      LEAN_SPHINCS_GEAS_PR,
+      LEAN_SPHINCS_GEAS_GAS,
       pr(12932),
       eip(7976),
       eip(8141),
@@ -193,7 +193,7 @@ export const APP_PATTERNS: AppPattern[] = [
       'In frame transactions, 160-bit leanSPHINCS signatures will verify natively for 23,500 gas as proposed in PR #12932 (up from 21,200 gas in devnet-0).',
     sources: [
       SPHINCS_REPO,
-      LEAN_SPHINCS_GEAS_PR,
+      LEAN_SPHINCS_GEAS_GAS,
       pr(12932),
       eip(7976),
       eip(8141),

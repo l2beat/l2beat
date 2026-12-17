@@ -110,7 +110,7 @@ export function CounterSearch() {
   return (
     <WidgetFrame
       title="Search for a valid counter"
-      hint={`Each step hashes your ${N}-byte value with the next counter through real Keccak-256 in your browser and sums the ${V} base-16 digits. The search halts at the first sum of ${TARGET_SUM}.`}
+      hint={`Each step hashes your ${N}-byte value with the next counter through real Keccak-256 in your browser and sums the ${V} base-16 digits. The search halts at the first sum of ${TARGET_SUM}. The chart shows sums from ${MIN_SUM} to ${MAX_SUM}, which leaves out a few rare ones.`}
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">

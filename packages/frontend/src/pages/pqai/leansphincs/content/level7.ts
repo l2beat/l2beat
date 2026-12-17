@@ -46,7 +46,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Proved theorems' },
     {
       kind: 'prose',
-      text: 'In the classical theorems below, $q$ counts permutation calls to $\\pi$ and $\\pi^{-1}$ (plus signing requests when `sign` is in the counting mode). Each theorem names a counting mode set listing which calls count toward $q$: `direct` for the adversary’s own queries, plus `sign`, `signer`, or `verifier` when signing requests or honest protocol calls are included. In the QRPM theorems, the adversary runs $q$ quantum rounds of $P$ parallel superposition queries to $\\pi$ or $\\pi^{-1}$, with classical signing requests.',
+      text: 'In the classical theorems below, $q$ counts permutation calls to $\\pi$ and $\\pi^{-1}$ (plus signing requests when `sign` is in the counting mode). Each theorem names a counting mode set listing which calls count toward $q$: `direct` for the adversary’s own queries, plus `sign`, `signer`, or `verifier` when signing requests or honest protocol calls are included. In the QRPM theorems, each quantum round makes $P$ parallel superposition queries to $\\pi$ or $\\pi^{-1}$, and signing requests are classical. For a single user, $q$ counts only those rounds. For many users, it also counts every signing request.',
     },
     {
       kind: 'table',
@@ -115,7 +115,7 @@ export const LEVEL_7: Level = {
         ],
         [
           'Mixed-profile multi-user composition',
-          `Each multi-user theorem assumes every user shares one profile (all standard or all automated). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how a mix of standard and automated users loses only 1 bit, provided the query budget also covers generating keys and signing for the other profile’s users. If it does not, more security is lost. That composition lemma is not formalized yet.`,
+          `Each multi-user theorem assumes every user shares one profile (all standard or all automated). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how a mix of standard and automated users stays within 1 bit of the weaker profile, provided the query budget also covers generating keys and signing for the other profile’s users. If it does not, more security is lost. That composition lemma is not formalized yet.`,
         ],
         [
           'BUFF properties (message binding)',

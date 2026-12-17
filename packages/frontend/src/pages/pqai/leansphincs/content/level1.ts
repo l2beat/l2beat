@@ -51,7 +51,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, the core mixing step `Keccak-f[1600]` runs once for every 136 bytes of input absorbed or output squeezed. Any input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
+      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, the core mixing step `Keccak-f[1600]` runs once for every 136 bytes of input absorbed or output squeezed. Any Keccak-256 input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
     },
     { kind: 'architecture', focus: 'all' },
     {
@@ -104,7 +104,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) from its earlier 144-bit draft to the 160-bit parameter set targeted for \`hegota-devnet-1\`. The repo is currently undergoing a formal audit and ships a [standalone Geas EVM assembly verifier](${EVM_VERIFIER.href}) alongside the [Lean specification](${SPEC_FILE.href}), measuring ~80.9k warm gas on Prague (80,827 to 80,905 measured, 81,200 test cap) even without a precompile. Open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) updates \`LEANSPHINCS_VERIFIER\` to these 160-bit parameters at 23,500 gas. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for [Hegotá](/pqai/frame-transactions#timeline), tracked on the [PQAI tracker](/pqai).`,
+      text: `On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) from its earlier 144-bit draft to the 160-bit parameter set targeted for \`hegota-devnet-1\`. The repo is currently undergoing a formal audit and ships a [standalone Geas EVM assembly verifier](${EVM_VERIFIER.href}) alongside the [Lean specification](${SPEC_FILE.href}), taking ~80.9k warm gas on Prague (80,827 to 80,905 measured, 81,200 test cap) even without a precompile. Open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) updates \`LEANSPHINCS_VERIFIER\` to these 160-bit parameters at 23,500 gas. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for [Hegotá](/pqai/frame-transactions#timeline), tracked on the [PQAI tracker](/pqai).`,
     },
     { kind: 'heading', text: 'Formal proofs' },
     {

@@ -122,6 +122,7 @@ export const CHECKLIST_SOURCES = [
   eip8141('security considerations', 'security-considerations'),
   eip8141('SELFDESTRUCT', 'selfdestruct'),
   pr(12882),
+  pr(12932),
   pr(12974),
 ]
 
@@ -179,6 +180,7 @@ export const OPCODES_TABLE: TableData = {
 
 export const OPCODES_SNIPPET = [
   '// Minimal VERIFY frame for a 160-bit leanSPHINCS smart account (Yul pseudocode)',
+  '// Uses the merged zero-msg rule with the 40-byte sizes proposed in open PR #12932',
   '// Write 82-byte claim to memory[0..82): 0x2828 (k=40, m=40) || 40-byte pk || 40 zero bytes',
   'let ok := hasclaim(0x81a3, 0, 82) // LEANSPHINCS_VERIFIER, offset, length',
   'if iszero(ok) { revert(0, 0) }',
@@ -191,4 +193,5 @@ export const OPCODES_NOTE =
 export const OPCODES_SOURCES = [
   eip8141('introspection', 'introspection'),
   eip8141('HASCLAIM', 'hasclaim-instruction-0xb4'),
+  pr(12932),
 ]

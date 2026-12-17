@@ -103,7 +103,8 @@ export function FrameBuilder({ initial }: { initial: FrameExample }) {
         )}
         <p className="border-divider border-t pt-3 text-paragraph-13 text-secondary">
           Assumes every proof holds and every VERIFY frame approves what its
-          flags allow. Full mempool rules are covered further down.
+          flags allow, with leanSPHINCS at the 23,500 gas proposed in open
+          EIP-8141 PR #12932. Full mempool rules are covered further down.
         </p>
       </div>
       <ol className="flex flex-col gap-1.5">

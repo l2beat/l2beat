@@ -1,3 +1,9 @@
+import {
+  AUTOMATED_KEYGEN_PERMUTATIONS,
+  FLAT_TREE_KEYGEN_PERMUTATIONS,
+  KEYGEN_PERMUTATIONS,
+  laptopTime,
+} from '../crypto/cost'
 import { COST_MODEL, HYPERTREE_PRUNING, SPEC_FILE } from './sources'
 import type { Level } from './types'
 
@@ -21,7 +27,7 @@ export const LEVEL_3: Level = {
     { kind: 'heading', text: 'Three layers and pruning' },
     {
       kind: 'prose',
-      text: 'leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: about a day on one laptop core, at the 8 million permutations a second we measured on an Apple M4 Pro, and over a year on a hardware wallet.',
+      text: `leanSPHINCS puts **$2^{30}$ one-time keys** at the bottom, over 1.07 billion. In a single flat Merkle tree of height 30, every bottom leaf is **hashed** into \`PK.root\`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 1.07 billion bottom leaves up front. That takes roughly 659 billion Keccak permutations: about ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} on one laptop core, at the 8 million permutations a second we measured on an Apple M4 Pro, and far longer on a hardware wallet.`,
     },
     {
       kind: 'prose',
@@ -37,7 +43,7 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That finishes in about 80 seconds on the same laptop core, but takes hours on a hardware wallet. That leaves one question: how does a normal user generate a key without paying that cost?',
+      text: `The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That finishes in about ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} on the same laptop core, but the chip in a hardware wallet is far slower. That leaves one question: how does a normal user generate a key without paying that cost?`,
     },
     {
       kind: 'prose',
@@ -46,7 +52,7 @@ export const LEVEL_3: Level = {
     {
       kind: 'prose',
       text: [
-        '- **Standard profile ($b = 10$):** builds only the first $2^{10} = 1{,}024$ leaves of the top tree. That takes 628,748 permutations and keeps 41,140 bytes of tree nodes, running in tens of milliseconds on a laptop or under a minute on a hardware wallet. Climbing the remaining 10 levels up to `PK.root` still needs 10 sibling hashes, which would normally be the roots of the 10 huge unbuilt subtrees on the right. Because the signer never uses any leaf in those skipped subtrees, it plugs in 10 random-looking stand-in (**surrogate**) hashes derived from its secret seed with SHAKE256. Forging a subtree beneath a surrogate would require finding two child nodes whose truncated Keccak-256 tree hash matches that existing 20-byte value, which is infeasible.',
+        `- **Standard profile ($b = 10$):** builds only the first $2^{10} = 1{,}024$ leaves of the top tree. That takes 628,748 permutations, about ${laptopTime(KEYGEN_PERMUTATIONS)} on the same laptop core, and keeps 41,140 bytes of tree nodes. Climbing the remaining 10 levels up to \`PK.root\` still needs 10 sibling hashes, which would normally be the roots of the 10 huge unbuilt subtrees on the right. Because the signer never uses any leaf in those skipped subtrees, it plugs in 10 random-looking stand-in (**surrogate**) hashes derived from its secret seed with SHAKE256. Forging a subtree beneath a surrogate would require finding two child nodes whose truncated Keccak-256 tree hash matches that existing 20-byte value, which is infeasible.`,
         '- **Automated profile ($b = 20$):** builds all $2^{20} = 1{,}048{,}576$ top leaves up front, spending 643.8 million permutations and keeping 41.9 MB of cached tree nodes. It is designed for high-volume keys on servers or laptops such as paymasters and supports 260× more signatures.',
       ].join('\n'),
     },

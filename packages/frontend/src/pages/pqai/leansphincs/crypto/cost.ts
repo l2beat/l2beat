@@ -83,6 +83,21 @@ export const AUTOMATED_KEYGEN_PERMUTATIONS = keygenPermutations('automated')
 export const FLAT_TREE_KEYGEN_PERMUTATIONS =
   KEYS_DERIVE + treePermutations(HEIGHT)
 
+/**
+ * Keccak-f[1600] permutations a second on one Apple M4 Pro core, rounded.
+ * Measured on 17 Dec 2026 with OpenSSL 4.1.0: `openssl speed -seconds 2
+ * -bytes 8192 -evp KECCAK-256` gave 1,088 MB/s, at 136 bytes a permutation.
+ */
+const LAPTOP_PERMUTATIONS_PER_SECOND = 8_000_000
+
+/** Rough time on that core: "79 ms", "80 seconds", "23 hours". */
+export function laptopTime(permutations: number): string {
+  const seconds = permutations / LAPTOP_PERMUTATIONS_PER_SECOND
+  if (seconds < 1) return `${Math.round(seconds * 1_000)} ms`
+  if (seconds < 3_600) return `${Math.round(seconds)} seconds`
+  return `${Math.round(seconds / 3_600)} hours`
+}
+
 /** Permutations to build the 1 middle and 1 bottom height-5 tree on demand at signing: 39,294. */
 export const LOWER_TREES_SIGN_PERMUTATIONS = 2 * treePermutations(LOWER_HEIGHT)
 
