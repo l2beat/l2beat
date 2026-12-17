@@ -23,6 +23,7 @@ import type {
   Bn254Pool,
   Bn254Protocol,
 } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { cn } from '~/utils/cn'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 import { formatUsd } from '../formatFigures'
 import { Bn254FiguresSource, Bn254Number } from './Bn254Number'
@@ -116,7 +117,6 @@ function PoolsBody({
   const [picked, setPicked] = useState(tokens[0]?.symbol)
   // The pools have no live figures, so they say so beside live ones.
   const isLive = useContext(Bn254FiguresSource) === 'live'
-  const shown = pools.filter((pool) => pool.token === picked)
 
   return (
     <div>
@@ -151,9 +151,44 @@ function PoolsBody({
           </RadioGroup>
         </div>
       )}
-      <Table
-        tableWrapperClassName="mt-2"
-        header={
+      {/*
+       * Every token's table sits in the same grid cell, the others hidden, so
+       * the dialog keeps the tallest one's height and the columns their
+       * widths while the tokens switch.
+       */}
+      <div className="mt-2 grid">
+        {tokens.map((token) => (
+          <div
+            key={token.symbol}
+            className={cn(
+              'col-start-1 row-start-1 min-w-0',
+              token.symbol !== picked && 'invisible',
+            )}
+          >
+            <PoolsTable
+              pools={pools.filter((pool) => pool.token === token.symbol)}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Fixed column widths, the same for every token. */
+const COLUMN_WIDTHS = ['22%', '20%', '18%', '20%', '20%']
+
+function PoolsTable({ pools }: { pools: Bn254Pool[] }) {
+  return (
+    <Table
+      className="min-w-[680px] table-fixed"
+      header={
+        <>
+          <colgroup>
+            {COLUMN_WIDTHS.map((width, index) => (
+              <col key={COLUMNS[index]?.label} style={{ width }} />
+            ))}
+          </colgroup>
           <TableHeader>
             <TableHeaderRow>
               {COLUMNS.map(({ label, ...column }, index) => (
@@ -168,15 +203,15 @@ function PoolsBody({
             </TableHeaderRow>
             <BasicTableHeaderDividerRow />
           </TableHeader>
-        }
-      >
-        <TableBody>
-          {shown.map((pool) => (
-            <PoolRow key={pool.id} pool={pool} />
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+        </>
+      }
+    >
+      <TableBody>
+        {pools.map((pool) => (
+          <PoolRow key={pool.id} pool={pool} />
+        ))}
+      </TableBody>
+    </Table>
   )
 }
 
