@@ -18,6 +18,12 @@
       "sinceTimestamp": 1710646991,
       "sinceBlock": 19451970,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xaDC87646f736d6A82e9a6539cddC488b2aA07f38"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {
@@ -55,6 +61,12 @@
       "sinceTimestamp": 1751929523,
       "sinceBlock": 22870483,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708",
+          "eth:0x8E8eB0cC6AE34A38B67D5Cf91ACa38f60bc3Ecf4",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {
@@ -93,6 +105,12 @@
       "sinceTimestamp": 1734955691,
       "sinceBlock": 21465085,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xDc6259E13ec0621e6F19026b2e49D846525548Ed",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {
@@ -131,6 +149,9 @@
       "sinceTimestamp": 1734955691,
       "sinceBlock": 21465085,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xF9C25250523Df26343222fC46de932355B850c97"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0xF9C25250523Df26343222fC46de932355B850c97"
       },
@@ -153,6 +174,12 @@
       "sinceTimestamp": 1710646991,
       "sinceBlock": 19451970,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99",
+          "eth:0x80f1B766817D04870f115fEBbcCADF8DBF75E017",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {
@@ -190,6 +217,9 @@
       "sinceTimestamp": 1751929511,
       "sinceBlock": 22870482,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244"
       },
@@ -212,6 +242,9 @@
       "sinceTimestamp": 1710646991,
       "sinceBlock": 19451970,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99"
       },
@@ -234,6 +267,9 @@
       "sinceTimestamp": 1751929523,
       "sinceBlock": 22870483,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708"
       },
@@ -256,6 +292,10 @@
       "sinceTimestamp": 1710646775,
       "sinceBlock": 19451952,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "APPROVE_AND_CALL_TYPE_HASH": "0x01eb7e05a16709b6f764150593b828b1110ce9fbd8830ba01c079956b1c9cd7f",
@@ -295,6 +335,12 @@
       "sinceTimestamp": 1751929511,
       "sinceBlock": 22870482,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {
@@ -333,6 +379,9 @@
       "sinceTimestamp": 1710646991,
       "sinceBlock": 19451970,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34"
       },
@@ -355,6 +404,9 @@
       "sinceTimestamp": 1734955691,
       "sinceBlock": 21465085,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214"
+        ],
         "$immutable": true,
         "SPLIT_WALLET_IMPLEMENTATION": "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214"
       },
@@ -377,6 +429,12 @@
       "sinceTimestamp": 1734955691,
       "sinceBlock": 21465085,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5cbA88D55Cec83caD5A105Ad40C8c9aF20bE21d1",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xF9C25250523Df26343222fC46de932355B850c97"
+        ],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "eip712Domain": {

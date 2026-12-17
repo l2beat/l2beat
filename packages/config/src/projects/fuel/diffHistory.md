@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xb711dead0e2a5ab949fa126968b4ca4d7f329381
+
+# Diff at Mon, 14 Dec 2026 17:52:54 GMT:
+
+- id: 228a0f06
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1784123940
+- current timestamp: 1784123940
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1784123940 (main branch discovery), not current.
+
+```diff
+    contract Fuel Security Council (eth:0x32da601374b38154f05904B16F44A1911Aa6f314) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FuelERC20Gateway (eth:0xa4cA04d02bfdC3A2DF56B9b6994520E69dF43F67) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xdE2D792ca3C4d02DE3CE1cD1456d8D0990cC3fab"]
+    }
+```
+
+```diff
+    contract FuelMessagePortal (eth:0xAEB0c00D0125A8a788956ade4f4F12Ead9f65DDf) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x2C4df10a82CF077122eD99573acA6daCd76F2E67"]
+    }
+```
+
+```diff
+    contract FuelChainState (eth:0xf3D20Db1D16A4D0ad2f280A5e594FF3c7790f130) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x621850dbB9160b54002B4a25b9fC9b2F26315f7e"]
+    }
+```
+
 Generated with discovered.json: 0x4172def48b48d655805581628908aa9b9bf08462
 
 # Diff at Mon, 07 Dec 2026 10:10:48 GMT:

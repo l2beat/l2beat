@@ -112,12 +112,15 @@ export function getReachableEntries(
   return entries.filter((e) => reachableSet.has(e.address))
 }
 
+const EXCLUDED_REACHABILITY_KEYS = new Set(['$bytecodeAddresses'])
+
 function extractAddressesFromValues(
   entry: EntryParameters,
 ): ChainSpecificAddress[] {
   const addresses: ChainSpecificAddress[] = []
 
-  for (const value of Object.values(entry.values ?? {})) {
+  for (const [key, value] of Object.entries(entry.values ?? {})) {
+    if (EXCLUDED_REACHABILITY_KEYS.has(key)) continue
     addresses.push(...toAddressArray(value))
   }
 

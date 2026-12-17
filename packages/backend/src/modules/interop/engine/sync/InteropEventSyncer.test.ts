@@ -8,12 +8,17 @@ import type {
 } from '@l2beat/database'
 import type { RpcBlock, RpcReceipt, RpcTransaction } from '@l2beat/shared'
 import {
+  Address32,
   type Block,
   ChainSpecificAddress,
   EthereumAddress,
   UnixTime,
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import {
+  OpStackPlugin,
+  TransactionDeposited,
+} from '../../plugins/opstack/opstack'
 import type {
   DataRequest,
   InteropEvent,
@@ -23,7 +28,7 @@ import type {
 } from '../../plugins/types'
 import type { InteropEventStore } from '../capture/InteropEventStore'
 import { toEventSelector } from '../utils'
-import type { DerivedTxStore } from './DerivedTxStore'
+import { DerivedTxStore } from './DerivedTxStore'
 import { FollowingState } from './FollowingState'
 import {
   type BlockProcessorState,
@@ -616,6 +621,114 @@ describe(InteropEventSyncer.name, () => {
       })
     },
   )
+
+  describe('derived txs after a catch-up', () => {
+    it('captures a derived tx that landed in the caught-up range', async () => {
+      const l2TxHash = `0x${'ab'.repeat(32)}` as const
+      const sourceHash = `0x${'cd'.repeat(32)}` as const
+      const plugin = new OpStackPlugin()
+      const creatorEvent = {
+        ...TransactionDeposited.mock({
+          chain: 'base',
+          from: Address32.from(EthereumAddress.random()),
+          sourceHash,
+          l2TxHash,
+          mint: 0n,
+          value: 1n,
+          gasLimit: 0n,
+          data: '0x',
+        }),
+        plugin: plugin.name,
+      }
+      const derivedTxStore = new DerivedTxStore([plugin])
+      // The history check already ran before the L2 tx existed
+      derivedTxStore.onEventCreated(creatorEvent, true)
+
+      const saveNewEvents = mockFn().resolvesTo(undefined)
+      const updateDerivedFulfilled = mockFn().executes(
+        async (events: InteropEvent[]) =>
+          derivedTxStore.onEventsRemoved(events),
+      )
+      const getTransactionByHash = mockFn().resolvesTo(
+        makeRpcTransaction({ hash: l2TxHash, blockNumber: 12n }),
+      )
+      let syncedRange = makeSyncedRangeRecord({
+        chain: 'base',
+        toBlock: 10n,
+        toTimestamp: UnixTime(10),
+      })
+      const syncer = createSyncer({
+        chain: 'base',
+        cluster: makeCluster({ name: 'opstack', plugins: [plugin] }),
+        rpcClient: mockObject<InteropEventSyncer['rpcClient']>({
+          getBlockByNumber: mockFn().executes(async (n: bigint) =>
+            makeRpcBlock(n),
+          ),
+          getLogs: mockFn().resolvesTo([]),
+          getTransactionByHash,
+          getTransactionReceipt: mockFn().resolvesTo(makeRpcReceipt()),
+        }),
+        store: mockObject<InteropEventStore>({
+          derivedTxStore,
+          saveNewEvents,
+          updateDerivedFulfilled,
+          updateDerivedCheckedInHistory: mockFn().resolvesTo(undefined),
+        }),
+        db: mockObject<Database>({
+          transaction: mockFn().executes(async (cb) => await cb()),
+          interopPluginSyncedRange: mockObject<
+            Database['interopPluginSyncedRange']
+          >({
+            findByPluginNameAndChain: mockFn().executes(
+              async () => syncedRange,
+            ),
+            upsert: mockFn().executes(
+              async (range: InteropPluginSyncedRangeRecord) => {
+                syncedRange = range
+              },
+            ),
+          }),
+          interopPluginSyncState: mockObject<
+            Database['interopPluginSyncState']
+          >({
+            setLastError: mockFn().resolvesTo(undefined),
+            findByPluginNameAndChain: mockFn().resolvesTo(undefined),
+          }),
+        }),
+      })
+
+      await syncer.processNewestBlock(makeBlock(15), []) // detects the gap
+      expect(syncer.state.name).toEqual('catchingUp')
+      await syncer.run() // catches up to block 15
+      expect(syncer.state.name).toEqual('following')
+      await syncer.processNewestBlock(makeBlock(16), [])
+      await syncer.processNewestBlock(makeBlock(17), [])
+
+      expect(saveNewEvents.calls.flatMap((c) => c.args[0])).toEqual([
+        {
+          plugin: 'opstack',
+          eventId: expect.a(String),
+          type: 'opstack.PortalDepositFinalized',
+          expiresAt: UnixTime(12) + UnixTime.DAY,
+          ctx: {
+            chain: 'base',
+            logIndex: -1,
+            timestamp: UnixTime(12),
+            txHash: l2TxHash,
+          },
+          args: {
+            chain: 'base',
+            from: creatorEvent.args.from,
+            value: 1n,
+            sourceHash,
+          },
+        },
+      ])
+      expect(updateDerivedFulfilled).toHaveBeenCalledWith([creatorEvent])
+      expect(getTransactionByHash).toHaveBeenCalledTimes(1)
+      expect(derivedTxStore.getCount()).toEqual(0)
+    })
+  })
 
   describe(InteropEventSyncer.prototype.saveProducedInteropEvents.name, () => {
     it('saves events and updates synced range in a transaction', async () => {

@@ -1,4 +1,31 @@
-Generated with discovered.json: 0xb50d8d2c1fb7b4ccd6b79deec67a820c455581bd
+Generated with discovered.json: 0x9f2a4fd33b9935c73bfdcefe87a750f84d94e84a
+
+# Diff at Mon, 14 Dec 2026 17:52:47 GMT:
+
+- id: 2af56acf
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886442
+- current timestamp: 1796886442
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886442 (main branch discovery), not current.
+
+```diff
+    contract OffchainResolver (eth:0x77fEF66b77d6a44AeCcCCf911f9864c7b7ca392C) [cloaked/OffchainResolver] {
+    +++ description: Immutable ENS CCIP-Read resolver used by Cloaked. Every query redirects to a configurable API gateway and accepts the returned ENS record if it is unexpired and signed by the configurable signer. It does not verify that a returned payment address was derived for the named recipient.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x560232b0b57dd644e29988a4af6c80b2ccfe4712
 
 # Diff at Mon, 07 Dec 2026 10:10:32 GMT:
 

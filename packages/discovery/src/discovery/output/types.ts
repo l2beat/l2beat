@@ -137,3 +137,37 @@ export type PermissionsOutput = {
     role?: string
   }[]
 }
+
+export type AuthorityStatus = 'active' | 'none' | 'unverified'
+
+export interface AuthoritySummary {
+  status: AuthorityStatus
+  actors?: ChainSpecificAddress[]
+}
+
+export interface ContractAuthority {
+  generalUpgrade: AuthoritySummary
+  fields?: Record<string, AuthoritySummary>
+  retirement?: AuthoritySummary
+}
+
+export type MutabilityVerdict =
+  | 'upgradeable'
+  | 'replaceable'
+  | 'immutable'
+  | 'unknown'
+
+export interface ReplacementStep {
+  via: ChainSpecificAddress
+  field?: string
+  operation: 'upgrade' | 'overwrite' | 'retire'
+  actors?: ChainSpecificAddress[]
+}
+
+export interface ContractMutabilityOutput {
+  verdict: MutabilityVerdict
+  actors?: ChainSpecificAddress[]
+  replacedVia?: ReplacementStep[]
+  blockedBy?: ChainSpecificAddress[]
+  reasons?: string[]
+}

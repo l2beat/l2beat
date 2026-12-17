@@ -19,6 +19,7 @@
       "sinceTimestamp": 1619011064,
       "sinceBlock": 12283767,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "INIT_TRANSITION_STATE_ROOT": "0xcf277fb80a82478460e8988570b718f1e083ceb76f7e271a1a1497e5975f53ae"
       },
@@ -42,6 +43,9 @@
       "sinceTimestamp": 1619011215,
       "sinceBlock": 12283778,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"
+        ],
         "$immutable": true,
         "blockChallengePeriod": 450,
         "countExecuted": 1457,
@@ -72,6 +76,7 @@
       "sinceTimestamp": 1619010636,
       "sinceBlock": 12283733,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x34dFa1226F8b3E36FE597B34eEa809a2B5c0bBf9"
       },

@@ -1,8 +1,5 @@
+import { type RequestContext, runWithRequestContext } from '@l2beat/database'
 import type { NextFunction, Request, Response } from 'express'
-import {
-  type RequestContext,
-  runWithRequestContext,
-} from '../utils/requestContext'
 import { getRequestId } from './RequestIdMiddleware'
 
 export function RequestContextMiddleware() {

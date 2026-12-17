@@ -1,3 +1,210 @@
+Generated with discovered.json: 0x6a797cf7b594485a265fa85349286778bd584350
+
+# Diff at Tue, 15 Dec 2026 11:50:00 GMT:
+
+- id: 66df1abb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796919961
+- current timestamp: 1797335338
+
+## Description
+
+FastExternalBridge is a Solady ERC1967Factory proxy. Its admin in the factory is the zero address, so the implementation set on 2026-11-12 is final.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919961 (main branch discovery), not current.
+
+```diff
+    contract FastExternalBridge (eth:0x0000000000000b07ED001607f5263D85bf28Ce4C) [facet/FacetEtherBridgeShutdown] {
+    +++ description: Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.
+      proxyType:
+-        "EIP1967 proxy"
++        "ERC1967Factory proxy"
+      values.$adminProvenance:
+-        "zero"
+      values.$pastUpgrades.0:
++        ["2024-12-20T13:32:59.000Z","0xc49cbcb42ab1522fbde6dffc00542ffef5fb8f27478c5f47cbf39d8301d0cc13",["eth:0x100524b68fe88035623F1309Bb3Db9b64e924724"]]
+      values.$pastUpgrades.1:
++        ["2025-01-20T18:56:47.000Z","0x0343fc5db0f45af45200f25fe5e204bbb5b78a7ce46b8a1728a203be2c387491",["eth:0x68c56f4D88846A4Cdce966d92D92a0636baf40FE"]]
+      values.$pastUpgrades.2:
++        ["2026-11-12T20:09:47.000Z","0x4fdfcf90351732d241ac496ba9a0f2dc920dfdabffc5ba51866b7d32dbcbdacb",["eth:0x0490244C989b73952DeaF2AE075DE2E72e877570"]]
+      values.$upgradeCount:
+-        0
++        3
+      values.$factory:
++        "eth:0x0000000000006396FF2a80c067f99B3d2Ab4Df24"
+    }
+```
+
+Generated with discovered.json: 0x0940ff9008636c9e42baacd0106a960efa2c7fd3
+
+# Diff at Mon, 14 Dec 2026 17:52:52 GMT:
+
+- id: 2b634a05
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919961
+- current timestamp: 1796919961
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919961 (main branch discovery), not current.
+
+```diff
+    contract FastExternalBridge (eth:0x0000000000000b07ED001607f5263D85bf28Ce4C) [facet/FacetEtherBridgeShutdown] {
+    +++ description: Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x0490244C989b73952DeaF2AE075DE2E72e877570","eth:0x0B39aa0121f3c9D873BE01C6A54422477fa926E7","eth:0x1673540243E793B0e77C038D4a88448efF524DcE","eth:0x314d660b083675f415cCAA9c545FeedF377d1006","eth:0x70DdEe29E1f8FbF9A0c67f2726A3fdEBBa1F391d","eth:0xE4ddF79B5FbFF2A7c862c2783f9ac585842eecEb","eth:0xe4DDf79B5abFf2a7c862c2783F9ac585842eeceb"]
+    }
+```
+
+```diff
+    contract Rollup (eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE) [facet/Rollup] {
+    +++ description: Core rollup contract that manages the state of the rollup and its ZK fault proof system.
+      values.$bytecodeAddresses:
++        ["eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1"]
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v5.0.0).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FacetSafeModule (eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF) [facet/FacetSafeModule] {
+    +++ description: Module that allows the Safe to send Facet transactions.
+      values.$bytecodeAddresses:
++        ["eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"]
+    }
+```
+
+```diff
+    contract L1Bridge (eth:0x4E2eBa30a786c0643699b92234d74a71e958C08E) [facet/L1ETHBridge] {
+    +++ description: ETH bridge built on top of a Rollup contract. Deposits are forwarded to the L2 bridge as Facet transactions, which mint the L2 token. Withdrawals are proven with a Merkle proof against the L2ToL1MessagePasser storage root committed in a canonical proposal of the Rollup, and can be finalized after the withdrawal delay. Facet does not designate any single canonical bridge — multiple bridges of this kind can exist in parallel against a given Rollup, and each must be assessed independently. Note that the token received on L2 has a different ticker/symbol than the token sent on L1.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0x50ACFBEdecf4cbe350E1a86fC6f03a821772f1e5) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v5.0.0).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RollupDeprecated (eth:0x686E7d01C7BFCB563721333A007699F154C04eb4) [facet/Rollup] {
+    +++ description: Core rollup contract that manages the state of the rollup and its ZK fault proof system.
+      values.$bytecodeAddresses:
++        ["eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66"]
+    }
+```
+
+```diff
+    contract SP1VerifierGatewayDeprecated (eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66) [succinct/SP1VerifierGateway] {
+    +++ description: This contract is the router for zk proof verification. It stores the mapping between identifiers and the address of onchain verifier contracts, routing each identifier to the corresponding verifier contract.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1ETHLockbox (eth:0x8F75466D69a52EF53C7363F38834bEfC027A2909) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SP1VerifierGateway (eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1) [succinct/SP1VerifierGateway] {
+    +++ description: This contract is the router for zk proof verification. It stores the mapping between identifiers and the address of onchain verifier contracts, routing each identifier to the corresponding verifier contract.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1NoAdminEtherBridge (eth:0xaE00fb77048Af97E40b01aA812c6B4827cca1E71) [facet/L1ETHBridge] {
+    +++ description: ETH bridge built on top of a Rollup contract. Deposits are forwarded to the L2 bridge as Facet transactions, which mint the L2 token. Withdrawals are proven with a Merkle proof against the L2ToL1MessagePasser storage root committed in a canonical proposal of the Rollup, and can be finalized after the withdrawal delay. Facet does not designate any single canonical bridge — multiple bridges of this kind can exist in parallel against a given Rollup, and each must be assessed independently. Note that the token received on L2 has a different ticker/symbol than the token sent on L1.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract Facet Multisig (eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FacetSafeProxy (eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25) [facet/FacetSafeProxy] {
+    +++ description: Helper of the Safe Module that allows to send Facet transactions.
+      values.$bytecodeAddresses:
++        ["eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"]
+    }
+```
+
+```diff
+    contract L2ToL1MessagePasser (facet:0x4200000000000000000000000000000000000016) [facet/L2ToL1MessagePasser] {
+    +++ description: L2 -> L1 message passer at the OP Stack predeploy address, used by L1Bridge-style canonical bridges to relay withdrawal requests from L2 to L1.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+Generated with discovered.json: 0xd43edbeaabf7b335f4524a2a735937a6ece65db9
+
+# Diff at Thu, 10 Dec 2026 16:27:03 GMT:
+
+- id: aee68504
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1795535453
+- current timestamp: 1796919961
+
+## Description
+
+No onchain change: the FastExternalBridge proxy is now reported with the FacetEtherBridgeV6Shutdown source. The implementation is unchanged.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795535453 (main branch discovery), not current.
+
+```diff
+    contract FastExternalBridge (eth:0x0000000000000b07ED001607f5263D85bf28Ce4C) [facet/FacetEtherBridgeShutdown] {
+    +++ description: Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.
+      sourceHashes.0:
+-        "0xa37509935c83abacb0dddca1d4c9d7e5a0c6b014bae5fc0cb709a93581202cd5"
++        "0x97d9122c66a2045a07c8c163882895fb9a24992eae1d46dd20f4c59be49a275d"
+      implementationNames.eth:0x0000000000000b07ED001607f5263D85bf28Ce4C:
+-        "FacetEtherBridgeV6"
++        "FacetEtherBridgeV6Shutdown"
+    }
+```
+
 Generated with discovered.json: 0xbe9f4426b293cdce5d0d8b217b85669e7bb18a91
 
 # Diff at Mon, 07 Dec 2026 10:10:43 GMT:

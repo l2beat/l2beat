@@ -1,3 +1,261 @@
+Generated with discovered.json: 0xc3063683611e1d96b397ed90fce343ca0c449a34
+
+# Diff at Wed, 16 Dec 2026 15:27:42 GMT:
+
+- id: f4955bf4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@1df8d08a9bb92c13e2fde6b77f3e6a3ce40cc883 block: 1794829337
+- current timestamp: 1797339476
+
+## Description
+
+Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the original one was removed on-chain, so the permission to post state roots moves from `initialProposer` to `additionalProposers`.
+
+## Watched changes
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      values.additionalProposers.0:
++        "eth:0xbc6ff929C644E4293F87df0Da8387670cDDc0834"
++++ description: Verification key of the SP1 aggregation program: defines which validity proofs are accepted to finalize proposed state roots.
++++ severity: HIGH
+      values.aggregationVkey:
+-        "0x007ed65c7e2e8c98e61b66811a86adc05a182e444cee082fda55242fe9b4a56e"
++        "0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8"
++++ description: Commitment to the verification key of the SP1 range program that proves the block-range state transitions aggregated into a proposal.
++++ severity: HIGH
+      values.rangeVkeyCommitment:
+-        "0x57b7251f39bcced01bb272042859b1511b1cb42d49ac5ebe45117b32570ad872"
++        "0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
++++ severity: LOW
+      values.batcherHash:
+-        "eth:0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"
++        "eth:0x9864b02eB83f2618DA01A1c3dAF27e9e7D42CE08"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x6667961f5e9C98A76a48767522150889703Ed77D) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","description":"Allowed to post new state roots of the current layer to the host chain.","role":".initialProposer"}]
+    }
+```
+
+Generated with discovered.json: 0x100d80e55d2b289347f1427132a29a29dd80ad37
+
+# Diff at Mon, 14 Dec 2026 17:53:05 GMT:
+
+- id: cc0bd561
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794829337
+- current timestamp: 1794829337
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    contract MantleTokenProxyAdmin (eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MantleEngineeringMultisig (eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1MantleToken (eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354) [N/A] {
+    +++ description: MNT token contract: Mantle uses Mantle (MNT) as the designated gas token, allowing users pay for gas in MNT.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MantleSecurityMultisig (eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 1d.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x676A795fe6E43C17c668de16730c3F690FEB7120) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x4200000000000000000000000000000000000007","eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb"]
+    }
+```
+
+```diff
+    contract AddressManager (eth:0x6968f3F16C3e64003F02E121cf0D5CCBf5625a42) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x4200000000000000000000000000000000000010","eth:0x676A795fe6E43C17c668de16730c3F690FEB7120","eth:0xdEAddEaDdeadDEadDEADDEAddEADDEAddead1111"]
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9","eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xca35F8338054739D138884685e08b39EE2217794) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (mantle:0x09734bB3980906Bb217305EA6Bd34256feEAB105) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "mantle:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2CrossDomainMessenger (mantle:0x4200000000000000000000000000000000000007) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2StandardBridge (mantle:0x4200000000000000000000000000000000000010) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SequencerFeeVault (mantle:0x4200000000000000000000000000000000000011) [opstack/Layer2/SequencerFeeVault_mantle] {
+    +++ description: Collects the sequencer fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ToL1MessagePasser (mantle:0x4200000000000000000000000000000000000016) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ProxyAdmin (mantle:0x4200000000000000000000000000000000000018) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract BaseFeeVault (mantle:0x4200000000000000000000000000000000000019) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the EIP-1559 base fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L1FeeVault (mantle:0x420000000000000000000000000000000000001A) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the L1 data portion of the L2 transaction fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OperatorFeeVault (mantle:0x420000000000000000000000000000000000001b) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the operator fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0xcef4c294645f824204db44d7a34380561cec15b9
 
 # Diff at Mon, 07 Dec 2026 10:11:15 GMT:

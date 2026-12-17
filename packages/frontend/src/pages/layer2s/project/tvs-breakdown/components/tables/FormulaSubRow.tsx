@@ -53,6 +53,8 @@ function Formula({
     case 'balanceOfEscrow':
     case 'starknetBalanceOf':
       return <BalanceOfEscrow formula={formula} />
+    case 'ethLockboxShare':
+      return <EthLockboxShare formula={formula} />
     case 'balanceOfEscrows':
       return <BalanceOfEscrows formula={formula} />
     case 'circulatingSupply':
@@ -114,6 +116,21 @@ function BalanceOfEscrow({
     <p>
       Balance of <TokenAddressCell {...formula.addressMeta} /> in{' '}
       <TokenAddressCell {...formula.escrowAddressMeta} />
+    </p>
+  )
+}
+
+function EthLockboxShare({
+  formula,
+}: {
+  formula: Extract<
+    ProjectTvsBreakdownTokenEntry['formula'],
+    { type: 'ethLockboxShare' }
+  >
+}) {
+  return (
+    <p>
+      Share of the shared <TokenAddressCell {...formula.escrowAddressMeta} />
     </p>
   )
 }

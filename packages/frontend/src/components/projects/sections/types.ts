@@ -30,6 +30,7 @@ import type { PermissionsSectionProps } from './permissions/PermissionsSection'
 import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
+import type { PrivacyApprovedListSectionProps } from './privacy/PrivacyApprovedListSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
 import type { PrivacyExitWindowSectionProps } from './privacy/PrivacyExitWindowSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
@@ -86,6 +87,7 @@ export type SectionId =
   | 'onchain-deployments'
   | 'privacy-tvl'
   | 'privacy-anonymity-set'
+  | 'privacy-approved-list'
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
   | 'privacy-adversaries'
@@ -334,6 +336,11 @@ interface ProjectDetailsPrivacyAnonymitySetSection {
   props: ProjectDetailsProps<PrivacyAnonymitySetSectionProps>
 }
 
+interface ProjectDetailsPrivacyApprovedListSection {
+  type: 'PrivacyApprovedListSection'
+  props: ProjectDetailsProps<PrivacyApprovedListSectionProps>
+}
+
 interface ProjectDetailsPrivacyAdversariesSection {
   type: 'PrivacyAdversariesSection'
   props: ProjectDetailsProps<PrivacyAdversariesSectionProps>
@@ -408,6 +415,7 @@ export type ProjectDetailsSection = {
   | ProjectDetailsLiquidStakingYieldAndExitSection
   | ProjectDetailsPrivacyFlowsSection
   | ProjectDetailsPrivacyAnonymitySetSection
+  | ProjectDetailsPrivacyApprovedListSection
   | ProjectDetailsPrivacyAssetsBreakdownSection
   | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection

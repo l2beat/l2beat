@@ -38,12 +38,22 @@ export const lighterprover: BaseProject = {
         ZK_CATALOG_TAGS.Field.Goldilocks,
         ZK_CATALOG_TAGS.Other.CustomCircuits,
       ],
-      finalWrap: [ZK_CATALOG_TAGS.Plonk.Gnark, ZK_CATALOG_TAGS.curve.BN254],
+      // Lighter on Ethereum wraps over BLS12-381 since December 2026,
+      // Lighter on Robinhood still wraps over BN254
+      finalWrap: [
+        ZK_CATALOG_TAGS.Plonk.Gnark,
+        ZK_CATALOG_TAGS.curve['BLS12-381'],
+        ZK_CATALOG_TAGS.curve.BN254,
+      ],
     },
     proofSystemInfo: readProjectMarkdown('lighterprover', 'proofSystemInfo'),
     trustedSetups: [
       {
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BLS12_381,
+        ...TRUSTED_SETUPS.LighterFilecoinKZG,
+      },
+      {
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BN254,
         ...TRUSTED_SETUPS.AztecIgnition,
       },
     ],
@@ -59,14 +69,14 @@ export const lighterprover: BaseProject = {
     ],
     verifierHashes: [
       {
-        hash: '0xe3ea4ddb977dc02c30e2e5e0b14dc6ef54bd258ef24d50e3fb8e2f8536e040d7',
+        hash: '0x245bcf3dfc942f94be1c973e0de8b69e44b04ab479ff0fcc3b11073dbce1d98d',
         name: 'Lighter verifier',
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BLS12_381,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(
               'ethereum',
-              '0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B',
+              '0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C',
             ),
           },
         ],
@@ -74,29 +84,29 @@ export const lighterprover: BaseProject = {
         verificationSteps:
           'The sources for the verifier circuits are not published and thus the verifier cannot be independently regenerated.',
         description:
-          'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined.',
+          'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined. BLS12-381 coordinates count as two values each, _lo before _hi.',
       },
       {
         // DesertVerifier
-        hash: '0x797766e02724b2197e955be158ec81b28ca3941ded7ad9109f7d8eb33aa846a9',
+        hash: '0x550f8b8035a6199db17fedf12118194cb18577b37624772f56af5d3d14ed3a6a',
         name: 'Lighter Desert verifier',
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BLS12_381,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(
               'ethereum',
-              '0xEC6B495B02F506FD3027E9235465f3d163C06FDc',
+              '0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C',
             ),
           },
         ],
         verificationStatus: 'notVerified',
         description:
-          'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined.',
+          'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined. BLS12-381 coordinates count as two values each, _lo before _hi.',
       },
       {
         hash: '0xfad2616cae1388669be9a1a043a5eedee65413296c0bdb23ed26cb562068f94c',
         name: 'Lighter on Robinhood verifier',
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BN254,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(
@@ -115,7 +125,7 @@ export const lighterprover: BaseProject = {
         // DesertVerifier
         hash: '0xe519ae1119a83c6ad569daf26ae1d61e9bbdac185aec5fae55c1e0a7c0aa4969',
         name: 'Lighter on Robinhood Desert verifier',
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
+        proofSystem: ZK_CATALOG_TAGS.Plonk.Lighter_BN254,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(

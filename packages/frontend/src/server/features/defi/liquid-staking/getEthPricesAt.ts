@@ -1,7 +1,6 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { getLatestAtOrBefore, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
-import { getLatestAtOrBefore } from './getEthStakedAt'
 
 const MOCK_ETH_PRICE = 3_000
 /**

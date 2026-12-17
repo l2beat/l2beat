@@ -1,3 +1,64 @@
+Generated with discovered.json: 0xad4951c8fdc31e4f2f75593c8cc25df7a7b7055b
+
+# Diff at Mon, 14 Dec 2026 17:52:49 GMT:
+
+- id: 7efd3819
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1741185503
+- current timestamp: 1741185503
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1741185503 (main branch discovery), not current.
+
+```diff
+    contract DACommittee (eth:0x28780349A33eEE56bb92241bAAB8095449e24306) [starkex/Committee] {
+    +++ description: Data Availability Committee (DAC) contract verifying and storing data availability claims from DAC Members (via a multisignature check). The threshold of valid signatures is 4.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GpsFactRegistryAdapter (eth:0x3b1298395290Bb7924F0Fcc176DECF3B4879FE73) [starkex/GpsFactRegistryAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`3174901404014912024702042974619036870715605532092680335571201877913899936957`).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OrderRegistry (eth:0x518c4A79a1102eEDc987005CA8cE6B87Ca14dDf8) [starkex/OrderRegistry] {
+    +++ description: Helper contract for registering limit orders from L1.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkExchange (eth:0x5d22045DAcEAB03B158031eCB7D9d06Fad24609b) [starkex/StarkExchangeOld] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d113d154d39517D1561254D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x13D491115497d493D3d517D25390d3D4949150d5","eth:0x24b7383abA1037bABa1037B3103137BAB7323997","eth:0x29Db022dbc824b78A0dA699a77E3d177f08A1191","eth:0x2e7075626C6963496E70757420646F6573206e6F","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x494e53554646494349454E545f42414C414e4345","eth:0x4e4F545f45524332305F41535345545f54595045","eth:0x520Cf70a2D0B3dfB7386A2Bc9F800321F62a5c3a","eth:0x616374696f6E2062617463682E496e76616c6964","eth:0x6d736748617368206f7574206F662072616E6765"]
+    }
+```
+
+```diff
+    contract RhinofiAdminMultisig (eth:0xCCa5De1e10c05c50C51ac551D9182cd31aca1889) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x6b17b5fbb251f563af116ed8b76b23ee0966e3d0
 
 # Diff at Fri, 16 Oct 2026 05:36:48 GMT:

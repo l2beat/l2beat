@@ -317,7 +317,7 @@ export const base: ScalingProject = opStackL2({
       },
       {
         title: 'AggregateVerifier - source code',
-        url: 'https://etherscan.io/address/0xc08b8fFAF04Abb1d7013B74a0E57Eccbd7fa5A70#code',
+        url: 'https://etherscan.io/address/0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46#code',
       },
     ],
   },

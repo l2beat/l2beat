@@ -3,6 +3,10 @@
   "displayName": "FluidkeyEarnModule",
   "description": "Safe module used for Fluidkey auto-earn. Authorized relayers can deposit tokens into the vault selected by the Safe's configuration hash, with vault shares credited to that Safe. The module owner publishes configurations, but selecting a different hash requires a call from the Safe.",
   "category": "core",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable Safe module enabled directly on user Safes."
+  },
   "ignoreRelatives": ["wrappedNative", "NATIVE_TOKEN"],
   "fields": {
     "owner": {

@@ -1,8 +1,10 @@
-import { formatCurrency, formatNumber, UnixTime } from '@l2beat/shared-pure'
-import type {
-  LiquidStakingLatestValue,
-  LiquidStakingSummary,
-} from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import {
+  formatCurrency,
+  formatNumber,
+  type LiquidStakingLatestValue,
+  UnixTime,
+} from '@l2beat/shared-pure'
+import type { LiquidStakingSummary } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { formatRange, formatTimestamp } from '~/utils/dates'
 import {

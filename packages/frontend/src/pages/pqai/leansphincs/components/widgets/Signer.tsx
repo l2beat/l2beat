@@ -1,0 +1,229 @@
+import { formatNumberWithCommas } from '@l2beat/shared-pure'
+import { useState } from 'react'
+import {
+  MESSAGE_LEN,
+  PUB_KEY_SIZE,
+  SEED_LEN,
+  SIG_SIZE,
+} from '../../crypto/constants'
+import {
+  GRIND_TRIAL_PERMUTATIONS,
+  KEYGEN_PERMUTATIONS,
+  SIGN_FIXED_PERMUTATIONS,
+  TRIAL_PERMUTATIONS,
+} from '../../crypto/cost'
+import { frameMessage } from '../../examples'
+import { useInspected } from '../Inspected'
+import { Field, Hex, Pill, Verdict, WidgetFrame } from './ui'
+import { type Signed, useSigner } from './useSigner'
+
+const LAYERS = ['Bottom', 'Middle', 'Top'] as const
+
+function randomSeed() {
+  const seed = new Uint8Array(SEED_LEN)
+  crypto.getRandomValues(seed)
+  return seed
+}
+
+/** A standard-profile key and signature made in the reader's browser by a worker. */
+export function Signer() {
+  const { inspect } = useInspected()
+  const [text, setText] = useState('Send 1 ETH to Alice')
+  const [seed, setSeed] = useState<Uint8Array>()
+  const { state, sign, reset } = useSigner()
+  const running = state.status === 'running'
+  const signed = state.status === 'done' ? state.signed : undefined
+
+  function run() {
+    const key = seed ?? randomSeed()
+    setSeed(key)
+    sign(key, text, frameMessage(text))
+  }
+
+  function newKey() {
+    reset()
+    setSeed(undefined)
+  }
+
+  function show(result: Signed) {
+    inspect({
+      label: 'your message',
+      publicKey: result.publicKey,
+      message: result.message,
+      signature: result.signature,
+      text: result.text,
+    })
+    document
+      .getElementById('signature-map')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const signPermutations =
+    signed &&
+    SIGN_FIXED_PERMUTATIONS +
+      signed.randomizerTrials * GRIND_TRIAL_PERMUTATIONS +
+      TRIAL_PERMUTATIONS * signed.trials.reduce((s, t) => s + t, 0)
+
+  return (
+    <WidgetFrame
+      title="Make a key and sign"
+      hint="Runs the standard profile (b = 10) in your browser on this page’s implementation of formal/Scheme/Spec.lean. The signer sends nothing anywhere, but treat the key as a throwaway: it is a demo, not a wallet."
+    >
+      <div className="flex flex-col gap-3 md:flex-row md:items-end">
+        <label className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="font-semibold text-label-value-12 uppercase">
+            Your message
+          </span>
+          <input
+            type="text"
+            value={text}
+            maxLength={120}
+            onChange={(e) => setText(e.target.value)}
+            className="h-9 rounded-md border border-divider bg-surface-primary px-2.5 text-label-value-15 focus-visible:border-brand focus-visible:outline-none"
+          />
+        </label>
+        <div className="flex gap-1.5">
+          <Pill
+            variant="primary"
+            disabled={running}
+            onClick={run}
+            className="h-9 px-3"
+          >
+            {seed ? 'Sign' : 'Make a key and sign'}
+          </Pill>
+          {seed && (
+            <Pill onClick={newKey} className="h-9 px-3">
+              New key
+            </Pill>
+          )}
+        </div>
+      </div>
+      {seed && (
+        <Field
+          label="Secret seed"
+          detail="made in your browser, and the whole secret key"
+        >
+          <Hex bytes={seed} />
+        </Field>
+      )}
+      {state.status === 'running' && (
+        <div className="flex flex-col gap-2">
+          <Bar
+            label={`Public key: building the 1,024 kept top leaves + 8 surrogates, ${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations`}
+            fraction={state.keyGen}
+          />
+          <Bar
+            label="Signing: grinding R, building a FORS instance and two height-5 lower trees, and three counter searches"
+            fraction={state.sign}
+          />
+        </div>
+      )}
+      {state.status === 'error' && (
+        <Verdict ok={false}>Signing failed: {state.message}</Verdict>
+      )}
+      {signed && (
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-2 md:grid-cols-2">
+            <Field
+              label="Message"
+              detail={`Keccak-256 of “${signed.text}” || 4 zero bytes, ${MESSAGE_LEN} bytes`}
+            >
+              <Hex bytes={signed.message} />
+            </Field>
+            <Field label="Public key" detail={`${PUB_KEY_SIZE} bytes`}>
+              <Hex bytes={signed.publicKey} />
+            </Field>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-divider border-b font-medium text-[13px] uppercase">
+                  <th className="py-1.5 pr-4 font-medium">Search</th>
+                  <th className="py-1.5 text-right font-medium">Tries</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-divider border-b text-label-value-14">
+                  <td className="py-1.5 pr-4">
+                    Randomizer R (grinding into kept top leaves)
+                  </td>
+                  <td className="py-1.5 text-right tabular-nums">
+                    {formatNumberWithCommas(signed.randomizerTrials)}
+                  </td>
+                </tr>
+                {LAYERS.map((layer, i) => (
+                  <tr
+                    key={layer}
+                    className="border-divider border-b text-label-value-14 last:border-b-0"
+                  >
+                    <td className="py-1.5 pr-4">
+                      {layer} layer WOTS+C counter
+                    </td>
+                    <td className="py-1.5 text-right tabular-nums">
+                      {formatNumberWithCommas(signed.trials[i] ?? 0)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-paragraph-14 md:text-paragraph-15">
+            {signed.reusedKey
+              ? 'Reused the cached 36,990-byte top-tree state from this key. '
+              : `Key generation took ${formatSeconds(signed.keyGenMs)} (${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations). `}
+            Signing took {formatSeconds(signed.signMs)}:{' '}
+            {formatNumberWithCommas(signPermutations ?? 0)} permutations, of
+            which {formatNumberWithCommas(signed.randomizerTrials)} were
+            randomizer tries and{' '}
+            {formatNumberWithCommas(signed.trials.reduce((s, t) => s + t, 0))}{' '}
+            were counter tries.
+          </p>
+          <Verdict ok={signed.valid}>
+            {signed.valid ? (
+              <>
+                <span className="font-semibold">Valid.</span> Verified in your
+                browser.
+                {signed.repeated &&
+                  ` The same ${formatNumberWithCommas(SIG_SIZE)} bytes as the last signature: signing the same message with the same key is deterministic.`}
+              </>
+            ) : (
+              <span className="font-semibold">
+                Invalid. This is a bug in this page.
+              </span>
+            )}
+          </Verdict>
+          <div>
+            <Pill onClick={() => show(signed)}>
+              Inspect it in the map and the verifier above
+            </Pill>
+          </div>
+        </div>
+      )}
+    </WidgetFrame>
+  )
+}
+
+function formatSeconds(ms: number) {
+  return `${(ms / 1000).toFixed(2)} s`
+}
+
+function Bar({ label, fraction }: { label: string; fraction: number }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-label-value-13">{label}</span>
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuenow={Math.round(fraction * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        className="h-2 overflow-hidden rounded-full bg-surface-primary"
+      >
+        <div
+          className="h-full rounded-full bg-brand transition-[width]"
+          style={{ width: `${fraction * 100}%` }}
+        />
+      </div>
+    </div>
+  )
+}

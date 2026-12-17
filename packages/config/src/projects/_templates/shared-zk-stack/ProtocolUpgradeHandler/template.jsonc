@@ -5,6 +5,10 @@
   "category": "shared",
   "ignoreRelatives": ["ZKSYNC_ERA"],
   "canActIndependently": false,
+  "dependencies": {
+    "emergencyUpgradeBoard": "$self",
+    "securityCouncil": "$self"
+  },
   "fields": {
     "emergencyUpgradeBoard": {
       "severity": "HIGH",

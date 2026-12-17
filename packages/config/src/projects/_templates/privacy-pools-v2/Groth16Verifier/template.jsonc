@@ -2,5 +2,6 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "critical": true,
   "category": "shared",
+  "retirement": { "kind": "protocol" },
   "description": "Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded."
 }

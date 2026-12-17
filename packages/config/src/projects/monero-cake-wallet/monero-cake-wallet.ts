@@ -47,7 +47,7 @@ export const moneroCakeWallet: BaseProject = {
       ],
       socialMedia: ['https://x.com/cakewallet', 'https://x.com/monero'],
       other: [
-        'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/PRIVACY.md',
+        'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/PRIVACY.md',
         'https://changenow.io/faq/kyc-aml',
         'https://kycnot.me/service/trocador',
       ],
@@ -64,14 +64,14 @@ export const moneroCakeWallet: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'Cake_Wallet_v6.5.4-arm64-v8a.apk',
-          hash: 'f9eee98888b432df7069e8756b8a6655767e467dfb2f7f5ebb4fa0b90d4cd2b4',
+          file: 'Cake_Wallet_v6.6.1-arm64-v8a.apk',
+          hash: '66fe9e4a84655e701868d863d7b11d72c31e27572df502e6eb70d143240a60ee',
         },
       },
-      version: '6.5.4',
+      version: '6.6.1',
       source: {
         repository: 'https://github.com/cake-tech/cake_wallet',
-        commit: 'ae2765659afce6b353d20504830b81198b2fc5e2',
+        commit: 'aca188cc41874c86157f5bfa88364626188861b5',
       },
       checkedApps: [
         {
@@ -81,7 +81,7 @@ export const moneroCakeWallet: BaseProject = {
             "Routes every swap through Unstoppable's own server, which records each leg's payout and refund addresses and deposit transaction hash.",
           fix: 'Request quotes and create orders with each swap service directly.',
           source:
-            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/d6661c8d0dc02d259767f58b7cd73cabb877da18/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
+            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
         },
         {
           name: 'Coin Wallet',
@@ -90,7 +90,7 @@ export const moneroCakeWallet: BaseProject = {
             "Creates every swap on Coin Wallet's server, signed by the wallet's device key, so Coin Wallet can link the deposit and exit addresses.",
           fix: 'Create swap orders with each service directly, without the device key.',
           source:
-            'https://github.com/CoinSpace/CoinSpace/blob/d2dff4227d37e33d22856b57e9e50bf8689d8f34/web/src/lib/exchanges/BaseExchange.js#L167-L181',
+            'https://github.com/CoinSpace/CoinSpace/blob/360dd36d5712e48af97a8dd7d758b567bf76bc18/web/src/lib/exchanges/BaseExchange.js#L168-L182',
         },
         {
           name: 'Stack Wallet',

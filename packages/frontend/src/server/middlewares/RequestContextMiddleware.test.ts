@@ -1,9 +1,9 @@
 import type { AddressInfo } from 'node:net'
+import { getRequestContext, type RequestContext } from '@l2beat/database'
 import * as trpcExpress from '@trpc/server/adapters/express'
 import { expect } from 'earl'
 import express from 'express'
 import { procedure, router } from '../trpc/trpc'
-import { getRequestContext, type RequestContext } from '../utils/requestContext'
 import { RequestContextMiddleware } from './RequestContextMiddleware'
 import { RequestIdMiddleware } from './RequestIdMiddleware'
 

@@ -3,6 +3,9 @@
   "displayName": "PriceRegistry",
   "description": "USD price oracle used by CCIP OnRamps and CommitStores to value gas and tokens for fee calculation. Maintains a set of fee tokens, a set of authorized price updaters, and per-token / per-destination-chain prices written by the updaters and consumed by OnRamps for fee quoting and CommitStores for piggybacked price updates.",
   "category": "core",
+  "dependencies": {
+    "getPriceUpdaters": false
+  },
   "ignoreRelatives": ["getFeeTokens", "owner"],
   "fields": {
     "getStalenessThreshold": {

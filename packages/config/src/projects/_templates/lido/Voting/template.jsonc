@@ -2,6 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Lido DAO's Aragon token voting application. LDO holders vote on executable DAO scripts, with configurable support, quorum, vote duration, and an objection phase.",
   "category": "gov",
+  "canActIndependently": true,
   "ignoreMethods": ["canExecute", "getVote", "getVotePhase"],
   "ignoreRelatives": ["getRecoveryVault"],
   "ignoreInWatchMode": ["votesLength"],
