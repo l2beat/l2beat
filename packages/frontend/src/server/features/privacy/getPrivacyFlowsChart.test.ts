@@ -26,6 +26,13 @@ describe(getEmptyChartFrom.name, () => {
     ).toEqual(20 * UnixTime.DAY)
   })
 
+  it('starts the whole history of selected buckets when they started', () => {
+    expect(getEmptyChartFrom(null, 20 * UnixTime.DAY + 3600, 'day')).toEqual(
+      20 * UnixTime.DAY,
+    )
+    expect(getEmptyChartFrom(null, undefined, 'day')).toEqual(null)
+  })
+
   it('keeps a range start after the buckets started', () => {
     expect(
       getEmptyChartFrom(UnixTime(30 * UnixTime.DAY), 20 * UnixTime.DAY, 'day'),
