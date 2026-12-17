@@ -57,7 +57,7 @@ export function ForsAnatomy() {
   return (
     <WidgetFrame
       title="How one FORS instance signs a 32-byte message digest"
-      hint={`Uses a demo Keccak-256 digest with bytes 20–23 held fixed on one FORS instance (idx ${idx}) so only the 160 FORS leaf-selection bits in bytes 0–19 vary. Every message landing on this instance opens different leaves yet climbs to the same 16 tree roots and 18-byte FORS public key.`}
+      hint={`Uses a demo Keccak-256 digest with bytes 20–23 fixed at idx ${idx}. Each message supplies new leaf picks from bytes 0–19. Selected leaves can overlap, while the 16 tree roots and 18-byte FORS public key stay fixed. Bytes 24–31 are unused.`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Pill

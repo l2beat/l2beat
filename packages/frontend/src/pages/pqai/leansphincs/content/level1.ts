@@ -38,7 +38,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 18-byte (144-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a hash function, the best known generic quantum attack is Grover’s algorithm, which roughly halves the exponent to about $2^{72}$ sequential hash evaluations rather than breaking the scheme exponentially. leanSPHINCS proves 143 bits of single-user classical security, while quantum security is outside the current classical proof. The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
+      text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 18-byte (144-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a 144-bit hash output, the best known generic quantum preimage attack is Grover’s algorithm, which roughly halves the exponent to about $2^{72}$ sequential hash evaluations rather than breaking the scheme exponentially. leanSPHINCS proves 143 bits of single-user classical security, while quantum security is outside the current classical proof. The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
     },
     { kind: 'heading', text: 'One-way hashing' },
     {

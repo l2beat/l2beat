@@ -430,11 +430,11 @@ function HypertreeTraceSvg({
         <text x={24} y={92} className="fill-primary font-mono text-[11px]">
           leaf #{formatNumberWithCommas(topLeaf)}
         </text>
-        <text x={24} y={108} className="fill-secondary text-[10px]">
+        <text x={24} y={108} className="fill-primary text-[10px]">
           18 siblings{DOT_SEPARATOR}976 B
         </text>
         {top && (
-          <text x={24} y={124} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={124} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(top.counter)}
           </text>
         )}
@@ -578,11 +578,11 @@ function HypertreeTraceSvg({
         <text x={24} y={230} className="fill-primary font-mono text-[11px]">
           tree #{formatNumberWithCommas(middle?.key.tree ?? 0)}, leaf #{midLeaf}
         </text>
-        <text x={24} y={246} className="fill-secondary text-[10px]">
+        <text x={24} y={246} className="fill-primary text-[10px]">
           5 siblings{DOT_SEPARATOR}742 B
         </text>
         {middle && (
-          <text x={24} y={262} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={262} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(middle.counter)}
           </text>
         )}
@@ -654,11 +654,11 @@ function HypertreeTraceSvg({
           tree #{formatNumberWithCommas(bottom?.key.tree ?? fields.tree)}, leaf
           #{botLeaf}
         </text>
-        <text x={24} y={378} className="fill-secondary text-[10px]">
+        <text x={24} y={378} className="fill-primary text-[10px]">
           5 siblings{DOT_SEPARATOR}742 B
         </text>
         {bottom && (
-          <text x={24} y={394} className="fill-secondary font-mono text-[10px]">
+          <text x={24} y={394} className="fill-primary font-mono text-[10px]">
             c = {formatNumberWithCommas(bottom.counter)}
           </text>
         )}

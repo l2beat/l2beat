@@ -50,7 +50,7 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: 'After one signature on an instance, only 1 of 1,024 leaves is exposed per tree, so a random digest hits only revealed leaves with probability $(1 / 1{,}024)^{16} = 1$ in $2^{160}$. Each extra signature on the same instance exposes more leaves and raises that chance. Try it on the miniature FORS instance below:',
+      text: 'After one signature on an instance, only 1 of 1,024 leaves is exposed per tree. Conditional on landing on that instance, a random digest hits only revealed leaves with probability $(1 / 1{,}024)^{16} = 2^{-160}$. Each extra signature on the same instance exposes more leaves and raises that chance. Try it on the miniature FORS instance below:',
     },
     { kind: 'widget', widget: 'forsCover' },
     {

@@ -132,7 +132,7 @@ export const SIGNATURE_PARTS: {
     offset: topOffset,
     size: SIG_SIZE - topOffset,
     holds:
-      'The 4-byte counter, 36 chain values (648 bytes), and 18 siblings (324 bytes, of which the top 8 are surrogates in the standard profile). Signs the middle tree’s root.',
+      'The 4-byte counter, 36 chain values (648 bytes), and 18 siblings (324 bytes), with the top 8 replaced by surrogates in the standard profile. Signs the middle tree’s root.',
   },
 ]
 

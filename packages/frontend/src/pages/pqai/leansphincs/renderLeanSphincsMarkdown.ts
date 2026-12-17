@@ -105,7 +105,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
     case 'architecture':
       return block.focus === 'all'
         ? onPage(
-            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top. A single Keccak-256 call hashes 132 bytes (18-byte randomizer R, 36-byte public key, and 78-byte framed message) into a 32-byte digest. That digest picks a FORS instance of 16 trees of 1,024 leaves (3,168 bytes), signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths of heights 5, 5, and 18 (504 bytes) climbing up to the 18-byte PK.root.',
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top. A single Keccak-256 call hashes 132 bytes, combining the 18-byte randomizer R, 36-byte public key, and 78-byte framed message, into a 32-byte digest. That digest picks a FORS instance of 16 trees of 1,024 leaves (3,168 bytes), signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths of heights 5, 5, and 18 (504 bytes) climbing up to the 18-byte PK.root.',
           )
         : ''
     case 'widget':
@@ -219,7 +219,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     }
     case 'forsAnatomy':
       return onPage(
-        'an interactive diagram of one FORS instance using a demo Keccak-256 digest with bytes 20–23 held fixed on a single instance (idx 42). Bytes 0–19 vary 16 10-bit leaf indices across 16 height-10 Merkle trees. Each tree opening carries one 18-byte secret and 10 siblings, totaling 198 bytes per tree or 3,168 bytes across all 16, whose roots hash under FORS_ROOTS into that instance’s 18-byte FORS public key.',
+        'an interactive diagram of one FORS instance using a demo Keccak-256 digest with bytes 20–23 fixed at idx 42. Each message supplies 16 10-bit leaf picks from bytes 0–19 across 16 height-10 Merkle trees, while bytes 24–31 are unused. Selected leaves can overlap, and each tree opening carries one 18-byte secret and 10 siblings, totaling 198 bytes per tree or 3,168 bytes across all 16, whose roots hash under FORS_ROOTS into that instance’s fixed 18-byte FORS public key.',
       )
     case 'forsCover': {
       const { trees, leaves, height } = FORS_TOY
