@@ -6,8 +6,9 @@ import type { EthereumStakingCompaniesHistory } from '../kysely/generated/types'
 /**
  * A frame of the stake of the largest staking organisations over time, from
  * the Stakalytics attributed validator set (pintail.xyz/staking, CC BY 4.0).
- * A release has weekly frames, then one at the epoch it runs to, and
- * recomputes all of them with its latest attributions.
+ * There is a frame for the epoch Stakalytics reads the chain at each day, up
+ * to the one a release runs to, and a release recomputes all of them with
+ * its latest attributions.
  */
 export interface EthereumStakingCompaniesHistoryRecord {
   /** When the frame's epoch starts. */

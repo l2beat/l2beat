@@ -411,7 +411,7 @@ model EthereumStakingCompaniesDaily {
   companies      Json
 }
 
-/// The stake of the organisations in EthereumStakingCompaniesDaily over time, from the same Stakalytics release (pintail.xyz/staking, CC BY 4.0). One row per frame of the release: weekly, then the epoch it runs to. Each release recomputes every frame with its latest attributions, so the rows are replaced together and all come from one release.
+/// The stake of the organisations in EthereumStakingCompaniesDaily over time, from the same Stakalytics release (pintail.xyz/staking, CC BY 4.0). One row per frame: the epoch Stakalytics reads the chain at each day, 12:00:23 UTC, up to the one the release runs to. Each release recomputes every frame with its latest attributions, so the rows are replaced together and all come from one release.
 model EthereumStakingCompaniesHistory {
   /// When the frame's epoch starts.
   timestamp DateTime @id @db.Timestamp(6)
