@@ -326,7 +326,15 @@ function toSignerGroup(
   const listed = ofKind(contracts, 'signerMigration')
   return toGroup(
     listed.length,
-    listed.map((c) => `${c.name} (${c.actorType === 'eoa' ? 'EOA' : 'Safe'})`),
+    listed.map((c) => {
+      const label =
+        c.actorType === 'eoa'
+          ? 'EOA'
+          : c.actorType === 'multisig'
+            ? 'Multisig'
+            : 'Safe'
+      return `${c.name} (${label})`
+    }),
   )
 }
 

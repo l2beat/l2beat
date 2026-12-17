@@ -3060,10 +3060,10 @@ export type ProjectPostQuantumContract = {
       replacedVia: PostQuantumMechanismRef[]
     }
   | {
-      /** A Safe or an EOA that holds a permission: its signers have to move
-       *  to new keys. */
+      /** A Gnosis Safe, recognized Safe-fork multisig, or EOA that holds a
+       *  permission: its signers have to move to new keys. */
       kind: 'signerMigration'
-      actorType: 'safe' | 'eoa'
+      actorType: 'safe' | 'multisig' | 'eoa'
     }
   | {
       /** Discovery can prove neither of the above. */

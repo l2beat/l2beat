@@ -295,7 +295,9 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
     case 'signerMigration':
       return contract.actorType === 'eoa'
         ? 'Direct permissioned EOA'
-        : 'Permissioned Gnosis Safe'
+        : contract.actorType === 'multisig'
+          ? 'Permissioned multisig'
+          : 'Permissioned Gnosis Safe'
     case 'userMigration':
       return contract.blockedBy.length > 0
         ? `Pinned by ${listSome(contract.blockedBy, 3)}`

@@ -94,7 +94,7 @@ export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
     protocolUpgrade:
       'Proven upgradeable in place or replaceable through an upstream contract swap by an active authority, without requiring users to move funds.',
     signerMigration:
-      'Gnosis Safes with project permissions and externally owned accounts (EOAs) that hold permissions directly. Their signers need to migrate to new keys.',
+      'Gnosis Safes and recognized Safe-fork multisigs with project permissions, plus externally owned accounts (EOAs) that hold permissions directly. Their signers need to migrate to new keys.',
   }
 
 export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
@@ -106,7 +106,7 @@ export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
     protocolUpgrade:
       'Every affected non-signer contract is proven upgradeable in place or replaceable through an upstream contract swap, with no user fund migration required.',
     signerMigration:
-      'The review identified only permissioned Safes and direct EOA signers. An incomplete scan may have missed affected contracts.',
+      'The review identified only permissioned Safes, recognized Safe-fork multisigs, and direct EOA signers. An incomplete scan may have missed affected contracts.',
   }
 
 export const POST_QUANTUM_INCOMPLETE_SCAN_NOTE =
