@@ -49,7 +49,7 @@
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "arb1:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731698,
       "sinceBlock": 219222767,
@@ -64,12 +64,16 @@
         "nextTargets": [],
         "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
       },
       "fieldMeta": {
         "noticePeriod": {
           "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
         },
         "getMaster": { "severity": "HIGH" }
       },
@@ -393,7 +397,7 @@
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "base:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251617,
       "sinceBlock": 16731135,
@@ -408,12 +412,16 @@
         "nextTargets": [],
         "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 1
       },
       "fieldMeta": {
         "noticePeriod": {
           "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
         },
         "getMaster": { "severity": "HIGH" }
       },
@@ -702,7 +710,7 @@
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "bnb:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731965,
       "sinceBlock": 39393747,
@@ -717,12 +725,16 @@
         "nextTargets": [],
         "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
       },
       "fieldMeta": {
         "noticePeriod": {
           "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
         },
         "getMaster": { "severity": "HIGH" }
       },
@@ -1305,7 +1317,7 @@
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "eth:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731383,
       "sinceBlock": 20037302,
@@ -1321,12 +1333,16 @@
         "nextTargets": [],
         "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
       },
       "fieldMeta": {
         "noticePeriod": {
           "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
         },
         "getMaster": { "severity": "HIGH" }
       },
@@ -1384,7 +1400,7 @@
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "mantle:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251194,
       "sinceBlock": 66060441,
@@ -1399,12 +1415,16 @@
         "nextTargets": [],
         "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 1
       },
       "fieldMeta": {
         "noticePeriod": {
           "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
         },
         "getMaster": { "severity": "HIGH" }
       },
@@ -3015,7 +3035,7 @@
   },
   "usedTemplates": {
     "apex-omni/LZSyncHashBridgeV2": "0x511be2caa5510cf6a7961c2ec6ee693bd4f56295ac3214d0bbac82f93dd33c92",
-    "apex-omni/UpgradeGatekeeper": "0xf0bd4ad6039cfa5b954724b120b4b2905c269305fdb9e770c669b3586c2053b3",
+    "apex-omni/UpgradeGatekeeper": "0xd02dcc7e866a29123860346648c85900d7145b0b39cd466beb1feee03b2c02aa",
     "apex-omni/ZkLink_LZEscrow": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "apex-omni/ZkLink_main": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
@@ -3027,7 +3047,7 @@
     "ethereum": 26606165,
     "mantle": 104426047
   },
-  "permissionsConfigHash": "0x3561c4d505ce16172bc11aea0cfab1b5df01a0941d4afee9e27ed80635f0caab",
+  "permissionsConfigHash": "0xf274d6803612dc1a07318b32619afcfad65aa83ad098380f9c37f2eae84151ec",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
       "directlyReceivedPermissions": [

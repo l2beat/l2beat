@@ -158,6 +158,7 @@ describe(getPostQuantumInfo.name, () => {
         {
           ...contract(PROXY, 'NxvMultisig', ['ecrecover']),
           proxyType: 'NXV proxy',
+          template: 'NXV',
           receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
         },
         {
@@ -238,6 +239,82 @@ describe(getPostQuantumInfo.name, () => {
         primitives: ['ECDSA'],
         kind: 'signerMigration',
         actorType: 'eoa',
+      },
+    ])
+  })
+
+  it('classifies an NXV proxy as a multisig signer only when verified, matching the NXV template, permissioned, and not excluded', () => {
+    const verifiedDirect = address(20)
+    const permissionless = address(21)
+    const unverified = address(22)
+    const changedSingleton = address(23)
+    const changedNoPrecompile = address(24)
+    const excluded = address(25)
+
+    const result = getPostQuantumInfo(
+      [
+        {
+          ...contract(verifiedDirect, 'VerifiedDirectNxv', []),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          directlyReceivedPermissions: [{ permission: 'act', from: BRIDGE }],
+        },
+        {
+          ...contract(permissionless, 'PermissionlessNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+        },
+        {
+          ...contract(unverified, 'UnverifiedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          unverified: true,
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(changedSingleton, 'ChangedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(changedNoPrecompile, 'ChangedUnscannedNxv', []),
+          proxyType: 'NXV proxy',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(excluded, 'ExcludedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+      ],
+      patch({ exclude: [excluded] }),
+      verdicts([unverified, NO_CALLER], [changedSingleton, NO_CALLER]),
+    )
+
+    expect(result.contracts).toEqual([
+      {
+        address: verifiedDirect,
+        name: 'VerifiedDirectNxv',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'multisig',
+      },
+      {
+        address: unverified,
+        name: 'UnverifiedNxv',
+        primitives: ['ECDSA'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
+      },
+      {
+        address: changedSingleton,
+        name: 'ChangedNxv',
+        primitives: ['ECDSA'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
       },
     ])
   })

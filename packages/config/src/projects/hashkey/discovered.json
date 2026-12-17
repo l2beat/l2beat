@@ -203,7 +203,7 @@
       "proxyType": "EOA"
     },
     {
-      "name": "NXV",
+      "name": "Hashkey NXV ProxyAdmin Multisig",
       "address": "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f",
       "type": "Contract",
       "template": "NXV",
@@ -239,7 +239,7 @@
       }
     },
     {
-      "name": "NXV",
+      "name": "Hashkey NXV SystemConfig Multisig",
       "address": "eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696",
       "type": "Contract",
       "template": "NXV",
@@ -551,7 +551,7 @@
       "category": { "name": "Spam", "priority": -1 }
     },
     {
-      "name": "NXV",
+      "name": "Hashkey NXV Guardian Multisig",
       "address": "eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9",
       "type": "Contract",
       "template": "NXV",

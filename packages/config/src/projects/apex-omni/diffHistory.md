@@ -1,15 +1,15 @@
-Generated with discovered.json: 0x73918df19f0cf8b938130a89ceb5991e3ea46774
+Generated with discovered.json: 0xeeaf26887cfab97ae1d5015c7951a056dbeb2e19
 
-# Diff at Thu, 17 Dec 2026 09:14:16 GMT:
+# Diff at Thu, 17 Dec 2026 11:01:03 GMT:
 
-- id: 7482cad9
+- id: ca426378
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796982407
 - current timestamp: 1796982407
 
 ## Description
 
-Add UpgradeGatekeeper template with notice period and master permissions, and remove un-callable transferMastership permission from ZkLink templates.
+Add UpgradeGatekeeper template with notice period, readyForUpgrade check, and conditional master act permission, and remove un-callable transferMastership permission from ZkLink templates.
 
 ## Config/verification related changes
 
@@ -19,16 +19,22 @@ discovery. Values are for block 1796982407 (main branch discovery), not current.
 
 ```diff
     contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [apex-omni/UpgradeGatekeeper] {
-    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
+      description:
+-        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
 +++ description: Notice period in seconds read from mainContract.
       values.noticePeriod:
 +        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
       receivedPermissions:
 -        [{"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
       template:
 +        "apex-omni/UpgradeGatekeeper"
       fieldMeta:
-+        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"getMaster":{"severity":"HIGH"}}
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
       directlyReceivedPermissions:
 +        [{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
     }
@@ -59,18 +65,21 @@ discovery. Values are for block 1796982407 (main branch discovery), not current.
 
 ```diff
     contract UpgradeGatekeeper (base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD) [apex-omni/UpgradeGatekeeper] {
-    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
 +++ description: Notice period in seconds read from mainContract.
       values.noticePeriod:
 +        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
       receivedPermissions:
 -        [{"permission":"interact","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
       template:
 +        "apex-omni/UpgradeGatekeeper"
       description:
-+        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
       fieldMeta:
-+        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"getMaster":{"severity":"HIGH"}}
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
       directlyReceivedPermissions:
 +        [{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
     }
@@ -101,18 +110,21 @@ discovery. Values are for block 1796982407 (main branch discovery), not current.
 
 ```diff
     contract UpgradeGatekeeper (bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C) [apex-omni/UpgradeGatekeeper] {
-    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
 +++ description: Notice period in seconds read from mainContract.
       values.noticePeriod:
 +        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
       receivedPermissions:
 -        [{"permission":"interact","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
       template:
 +        "apex-omni/UpgradeGatekeeper"
       description:
-+        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
       fieldMeta:
-+        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"getMaster":{"severity":"HIGH"}}
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
       directlyReceivedPermissions:
 +        [{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
     }
@@ -166,16 +178,22 @@ discovery. Values are for block 1796982407 (main branch discovery), not current.
 
 ```diff
     contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [apex-omni/UpgradeGatekeeper] {
-    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
+      description:
+-        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
 +++ description: Notice period in seconds read from mainContract.
       values.noticePeriod:
 +        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
       receivedPermissions:
 -        [{"permission":"interact","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
       template:
 +        "apex-omni/UpgradeGatekeeper"
       fieldMeta:
-+        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"getMaster":{"severity":"HIGH"}}
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
       directlyReceivedPermissions:
 +        [{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
     }
@@ -183,18 +201,21 @@ discovery. Values are for block 1796982407 (main branch discovery), not current.
 
 ```diff
     contract UpgradeGatekeeper (mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059) [apex-omni/UpgradeGatekeeper] {
-    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
 +++ description: Notice period in seconds read from mainContract.
       values.noticePeriod:
 +        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
       receivedPermissions:
 -        [{"permission":"interact","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
       template:
 +        "apex-omni/UpgradeGatekeeper"
       description:
-+        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
       fieldMeta:
-+        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"getMaster":{"severity":"HIGH"}}
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
       directlyReceivedPermissions:
 +        [{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
     }

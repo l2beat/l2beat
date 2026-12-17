@@ -1,3 +1,49 @@
+Generated with discovered.json: 0x7b4ef5c9289a4403fc05c73d652725b071bfcd9d
+
+# Diff at Thu, 17 Dec 2026 11:01:04 GMT:
+
+- id: 6cd83b01
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1791965742
+- current timestamp: 1791965742
+
+## Description
+
+Assign distinct role-specific names to HashKey's three NXV multisig wallets.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791965742 (main branch discovery), not current.
+
+```diff
+    contract Hashkey NXV ProxyAdmin Multisig (eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f) [NXV] {
+    +++ description: None
+      name:
+-        "NXV"
++        "Hashkey NXV ProxyAdmin Multisig"
+    }
+```
+
+```diff
+    contract Hashkey NXV SystemConfig Multisig (eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696) [NXV] {
+    +++ description: None
+      name:
+-        "NXV"
++        "Hashkey NXV SystemConfig Multisig"
+    }
+```
+
+```diff
+    contract Hashkey NXV Guardian Multisig (eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9) [NXV] {
+    +++ description: None
+      name:
+-        "NXV"
++        "Hashkey NXV Guardian Multisig"
+    }
+```
+
 Generated with discovered.json: 0x1f2b73b02b9511757e78bf7916454c5063b62520
 
 # Diff at Mon, 14 Dec 2026 17:52:57 GMT:

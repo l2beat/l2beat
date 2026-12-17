@@ -245,6 +245,114 @@ describe('cluster permission modelling', () => {
       rmSync(root, { recursive: true, force: true })
     }
   })
+
+  it('gates apex-omni/UpgradeGatekeeper act permission on readyForUpgrade while keeping transferMastership', async () => {
+    const managed = ChainSpecificAddress.from('eth', '0x111')
+    const gatekeeper = ChainSpecificAddress.from('eth', '0x222')
+    const master = ChainSpecificAddress.from('eth', '0x333')
+    const paths = getDiscoveryPaths()
+    const templateService = new TemplateService(paths.discovery)
+
+    async function modelWith(readyForUpgrade: boolean | undefined) {
+      const root = mkdtempSync(join(tmpdir(), 'upgrade-gatekeeper-'))
+      try {
+        const discovery = output('apex-test', [
+          {
+            type: 'Contract',
+            name: 'ManagedProxy',
+            address: managed,
+            values: { $admin: gatekeeper },
+          },
+          {
+            type: 'Contract',
+            name: 'UpgradeGatekeeper',
+            address: gatekeeper,
+            template: 'apex-omni/UpgradeGatekeeper',
+            values: {
+              getMaster: master,
+              noticePeriod: 3600,
+              ...(readyForUpgrade !== undefined ? { readyForUpgrade } : {}),
+            },
+          },
+          {
+            type: 'EOA',
+            name: 'Master',
+            address: master,
+          },
+        ])
+        const dir = join(root, discovery.name)
+        mkdirSync(dir)
+        writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+        writeFileSync(
+          join(dir, 'config.jsonc'),
+          JSON.stringify({
+            name: discovery.name,
+            initialAddresses: [managed],
+          }),
+        )
+
+        const reader = new ConfigReader(root)
+        const registry = loadDiscoveriesForModelling(discovery.name, reader)
+        const model = await modelPermissions(
+          discovery.name,
+          registry,
+          reader,
+          templateService,
+          paths,
+          { debug: false },
+        )
+        combinePermissionsIntoDiscovery(
+          discovery,
+          model,
+          clusterEntries(registry),
+        )
+        return JSON.parse(
+          JSON.stringify(discovery.permissions ?? {}),
+        ) as NonNullable<typeof discovery.permissions>
+      } finally {
+        rmSync(root, { recursive: true, force: true })
+      }
+    }
+
+    const ready = await modelWith(true)
+    expect(ready[master]?.directlyReceivedPermissions).toEqual([
+      {
+        permission: 'act',
+        from: gatekeeper,
+        delay: 3600,
+        role: '.getMaster',
+      },
+    ])
+    expect(ready[master]?.receivedPermissions).toEqual([
+      {
+        permission: 'interact',
+        from: gatekeeper,
+        description: 'transfer mastership of the UpgradeGatekeeper.',
+        role: '.getMaster',
+      },
+      {
+        permission: 'upgrade',
+        from: managed,
+        role: 'admin',
+        via: [{ address: gatekeeper, delay: 3600 }],
+      },
+    ])
+    expect(ready[gatekeeper]?.receivedPermissions).toEqual(undefined)
+
+    for (const state of [false, undefined] as const) {
+      const blocked = await modelWith(state)
+      expect(blocked[master]?.directlyReceivedPermissions).toEqual(undefined)
+      expect(blocked[master]?.receivedPermissions).toEqual([
+        {
+          permission: 'interact',
+          from: gatekeeper,
+          description: 'transfer mastership of the UpgradeGatekeeper.',
+          role: '.getMaster',
+        },
+      ])
+      expect(blocked[gatekeeper]?.receivedPermissions).toEqual(undefined)
+    }
+  })
 })
 
 function output(name: string, entries: EntryParameters[]): DiscoveryOutput {
