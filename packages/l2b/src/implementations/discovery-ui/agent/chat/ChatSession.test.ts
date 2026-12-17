@@ -266,7 +266,7 @@ describe(ChatSession.name, () => {
   it('appends the sign-in hint on ACP auth error code -32000', async () => {
     const unauthenticated = FAKE_AGENT.replace(
       "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
-      "if (message.method === 'session/new') send({ id: message.id, error: { code: -32000, message: 'Gemini API key is missing or not configured.' } })",
+      "if (message.method === 'session/new') send({ id: message.id, error: { code: -32000, message: 'Not signed in' } })",
     )
     const { chat, owner } = setup(unauthenticated)
     chat.start('owner', 'gemini')
@@ -276,7 +276,7 @@ describe(ChatSession.name, () => {
       ),
     )
     const error = failed.type === 'status' ? failed.error : undefined
-    expect(error ?? '').toInclude('Gemini API key is missing')
+    expect(error ?? '').toInclude('Not signed in')
     expect(error ?? '').toInclude('GEMINI_API_KEY')
   })
 
