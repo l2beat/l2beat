@@ -1,3 +1,224 @@
+Generated with discovered.json: 0x4d3a67343a33a2edc82d50a39b0da2058e41cbd2
+
+# Diff at Thu, 17 Dec 2026 10:54:49 GMT:
+
+- id: 715f9583
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797414474
+- current timestamp: 1797414474
+
+## Description
+
+Track `E3ProgramUnregistered` removals in `Interfold.registeredE3Programs` and remove the retired `CRISPProgramV1` initial address seed so discovery tracks only the active `CRISPProgramV4` and its verified Honk ballot verifiers.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+-   Status: DELETED
+    contract OpenVmReceiptVerifier (eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b) [interfold/OpenVmReceiptVerifier]
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgram (eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28) [interfold/CRISPProgramOpenVm]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.0:
+-        "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.1:
+-        "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.2:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.3:
+-        "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28"
+      fieldMeta.registeredE3Programs.description:
+-        "E3 application contracts permanently allowlisted by governance. Registration cannot be revoked in the current implementation."
++        "E3 application contracts currently allowlisted by governance."
+    }
+```
+
+```diff
+    EOA (eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"attest that ballot inputs are available so a CRISP round can proceed.","role":".inputAvailabilitySigner"}
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3","description":"attest that ballot inputs are available so a CRISP round can proceed.","role":".inputAvailabilitySigner"}
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.24:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract MockE3Program (eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7) [interfold/MockE3Program]
+    +++ description: Permanently allowlisted test E3 application. It accepts arbitrary input and returns successful validation and output verification, so requests using it exercise the protocol proof pipeline without application-level correctness checks.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgramV2 (eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3) [interfold/CRISPProgram]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.22:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      directlyReceivedPermissions.8:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner"}
+      directlyReceivedPermissions.9:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner"}
+      directlyReceivedPermissions.10.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      directlyReceivedPermissions.10.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      directlyReceivedPermissions.28:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CrispBallotVerifier (eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgramV1 (eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f) [interfold/CRISPProgram]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.22:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AvailVectorXDataAvailabilityVerifier (eth:0x9B5088112Ae1D682782236486290120E27Eb32e3) [interfold/AvailVectorXDataAvailabilityVerifier]
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.24:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AvailVectorXDataAvailabilityVerifier (eth:0xC038C7ba5717bDa886115e5d954085bce069069E) [interfold/AvailVectorXDataAvailabilityVerifier]
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+```
+
+```diff
+-   Status: DELETED
+    contract CrispOnchainBallotVerifier (eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.23:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifierV4 (eth:0xfA711e5fc9de0088491c5021821116a0999da286) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+      description:
+-        "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token."
++        "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote."
+    }
+```
+
 Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
 
 # Diff at Wed, 16 Dec 2026 09:51:06 GMT:
