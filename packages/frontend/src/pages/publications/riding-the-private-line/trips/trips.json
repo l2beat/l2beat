@@ -1,0 +1,4912 @@
+{
+  "privacyPools": [
+    {
+      "id": "pp2-default",
+      "name": "Default trip",
+      "about": "Privacy Pools v2 · privacypools.com · Ethereum · the same deposit and withdrawal as on the advised trip, taken the way the site offers it: hosted app, your own connection, wallet connected both times. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "Drawn from the Privacy Pools v2 privacy review on ETHBEAT, which rates the advised trip. This trip is rated by the same rules with no step assumed. ETHBEAT rode it on 2026-12-10 with real funds: privacypools.com, a browser wallet, a deposit of 0.0041 ETH and a relayed withdrawal 81 minutes later. Sentences in quotation marks are the review's. The lines under \"On this trip\" and \"Skipped\" are this page's reading. An independent drawing.",
+      "question": "Can they tie the withdrawal to the deposit?",
+      "operator": {
+        "id": "ox",
+        "name": "0xbow",
+        "legend": "One operator runs all of these stops and can compare what each of them got."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Account key",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "addr",
+          "name": "Deposit address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "vk",
+          "name": "Viewing public key",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "amt",
+          "name": "Deposit amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "label",
+          "name": "Deposit label",
+          "note": "a private ID",
+          "color": "var(--chart-orange)"
+        },
+        {
+          "id": "asset",
+          "name": "Asset",
+          "note": "ppETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Withdrawal amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "WALLET CONNECTED",
+          "lanes": ["key", "ip", "addr", "vk", "amt", "label", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "SAME BROWSER",
+          "lanes": ["key", "ip", "addr", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "site2",
+        "step": "5",
+        "sealedLane": "label"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "relay"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "addr",
+          "from": "home2",
+          "to": "wallet2"
+        },
+        {
+          "lane": "vk",
+          "from": "home1",
+          "to": "ethreg"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "label",
+          "from": "home1",
+          "to": "list",
+          "goesOn": true
+        },
+        {
+          "lane": "label",
+          "from": "list",
+          "to": "pool",
+          "style": "partial",
+          "goesOn": true
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethwd"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethwd"
+        }
+      ],
+      "phases": {
+        "site": {
+          "name": "Open"
+        },
+        "deposit": {
+          "step": "3",
+          "name": "Deposit"
+        },
+        "approve": {
+          "name": "Approval"
+        },
+        "site2": {
+          "name": "Open"
+        },
+        "withdraw": {
+          "step": "6",
+          "name": "Withdraw"
+        }
+      },
+      "stops": [
+        {
+          "id": "site1",
+          "phase": "site",
+          "name": "privacypools.com",
+          "what": "page and code",
+          "host": "served by 0xbow",
+          "edge": "Vercel",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "0xbow serves the app's code on every visit, and its circuit files from artifacts.privacypools.com. Nothing pins them, so you run what is served that day.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "skipped",
+              "text": "0xbow can serve code that reads the account key.",
+              "onThisTrip": "Skipped: step 2, Load. The release bundle is pinned by its CID."
+            }
+          }
+        },
+        {
+          "id": "asp1",
+          "phase": "deposit",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Bulk feeds, the same for every visitor: once 10 to 20 s after load, then every 5 min. No request names the account.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
+              "quoted": true,
+              "onThisTrip": "On this trip: both sessions come from your own IP, so they match."
+            }
+          }
+        },
+        {
+          "id": "rpc1",
+          "phase": "deposit",
+          "name": "Alchemy",
+          "what": "chain reads",
+          "host": "eth-mainnet.g.alchemy.com",
+          "operator": "al",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "The hosted site reads the chain through Alchemy, under 0xbow's key. The deposit screen polls the connected wallet's balance every 20 s. After the deposit it also asks Alchemy's Sui testnet endpoint for the balance of your address.",
+          "watch": {
+            "networkObserver": {
+              "mark": "skipped",
+              "text": "Gets your wallet's address with your IP.",
+              "onThisTrip": "Skipped: step 1, Set up."
+            },
+            "privilegedInsider": {
+              "mark": "skipped",
+              "text": "Runs under 0xbow's key, so what it gets counts for 0xbow too.",
+              "onThisTrip": "Skipped: step 2, Load. The release bundle reads through PublicNode."
+            }
+          }
+        },
+        {
+          "id": "pn1",
+          "phase": "deposit",
+          "name": "PublicNode",
+          "what": "balance reads",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "The site also reads your wallet's balance through a public RPC, besides Alchemy.",
+          "watch": {
+            "networkObserver": {
+              "mark": "skipped",
+              "text": "Gets your wallet's address with your IP.",
+              "onThisTrip": "Skipped: step 1, Set up."
+            }
+          }
+        },
+        {
+          "id": "lifi",
+          "phase": "deposit",
+          "name": "LI.FI",
+          "what": "token list",
+          "host": "li.quest",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Seven requests at load, none with a user value.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets your IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "wrpc",
+          "phase": "deposit",
+          "name": "Browser wallet",
+          "what": "its servers",
+          "host": "chosen by the wallet",
+          "operator": "wr",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "watch": {
+            "networkObserver": {
+              "mark": "skipped",
+              "text": "Gets your address and both transactions with your IP, before they are public.",
+              "onThisTrip": "Skipped: step 1, Set up."
+            }
+          }
+        },
+        {
+          "id": "ethreg",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "registration",
+          "host": "Keystore · 2 calls",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            }
+          ],
+          "text": "Adds the account to the Keystore and publishes its viewing public key.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads which address registered."
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "Reads which address registered, and when."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "ethdep",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "deposit",
+          "host": "PoolVault · Deposited",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Deposits and withdrawals are public.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal.",
+              "quoted": true,
+              "onThisTrip": "On this trip: ppETH, one of the two pools with the most depositors."
+            },
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "A multisig can upgrade the four core contracts without delay.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "asp2",
+          "phase": "approve",
+          "name": "0xbow ASP",
+          "what": "screens, approves",
+          "host": "its postman posts the root",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Opens the label, screens the depositor and adds the label's hash to its list.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one. A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them.",
+              "quoted": true,
+              "onThisTrip": "No step covers this. The app checks the list against the chain. Its size shows nothing, since most leaves are decoys."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "approve",
+          "name": "Approved list",
+          "what": "on IPFS",
+          "host": "root in the ASPRegistry",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "label",
+              "kind": "sealed"
+            }
+          ],
+          "text": "Your label as a hash, one of ten added per update, decoys included.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads a list of hashes."
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it.",
+              "quoted": true,
+              "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
+            }
+          }
+        },
+        {
+          "id": "site2",
+          "phase": "site2",
+          "name": "privacypools.com",
+          "what": "page and code",
+          "host": "served by 0xbow",
+          "edge": "Vercel",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same site, served again. Its code can differ from what you ran for the deposit.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "skipped",
+              "text": "0xbow can serve code that reads the account key.",
+              "onThisTrip": "Skipped: step 2, Load. The release bundle is pinned by its CID."
+            }
+          }
+        },
+        {
+          "id": "asp3",
+          "phase": "withdraw",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same bulk feeds on the same five-minute grid. Signing in adds no request here.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the same IP as in the deposit session."
+            }
+          }
+        },
+        {
+          "id": "rpc2",
+          "phase": "withdraw",
+          "name": "Alchemy",
+          "what": "chain reads",
+          "host": "eth-mainnet.g.alchemy.com",
+          "operator": "al",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "You unlock the wallet, it reconnects, and the app opens on the deposit screen. Its balance polls send the wallet's address again until you switch to Withdraw. The sign-in then shows as a burst of pool reads.",
+          "watch": {
+            "networkObserver": {
+              "mark": "break",
+              "text": "Gets the deposit wallet's address in the withdrawal session, with your IP. The same session's reads can show which withdrawal it waits for.",
+              "onThisTrip": "Skipped: step 1, and the private window and account key of step 6."
+            },
+            "privilegedInsider": {
+              "mark": "skipped",
+              "text": "Runs under 0xbow's key, so what it gets counts for 0xbow too.",
+              "onThisTrip": "Skipped: step 2, Load. The release bundle reads through PublicNode."
+            }
+          }
+        },
+        {
+          "id": "wallet2",
+          "phase": "withdraw",
+          "name": "Browser wallet",
+          "what": "its servers",
+          "host": "unlocked again",
+          "operator": "wr",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "Unlocked for the withdrawal, the wallet refreshes your address's balances through its servers, from the same IP as the deposit.",
+          "watch": {
+            "networkObserver": {
+              "mark": "skipped",
+              "text": "Gets the deposit address in the withdrawal session, with your IP.",
+              "onThisTrip": "Skipped: step 1, and the account key of step 6."
+            }
+          }
+        },
+        {
+          "id": "quote",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "fee quote",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The only relayer the app offers. The quote names the recipient and the number of notes spent and created.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "The relayer sees the recipient of every exit, with the IP that asked.",
+              "quoted": true,
+              "onThisTrip": "On this trip: your own IP, the same as in the deposit session."
+            }
+          }
+        },
+        {
+          "id": "sentry",
+          "phase": "withdraw",
+          "name": "Sentry",
+          "what": "error report",
+          "host": "on by default",
+          "operator": "misc",
+          "sometimes": true,
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Sent only when a step fails, here after a refused relay: the step, the chain, the asset symbol and the wallet kind. No account.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets your IP, the time and the failing step."
+            }
+          }
+        },
+        {
+          "id": "relay",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "relays the proof",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Submits your proof and takes its fee from the withdrawn amount. No relayer can change the recipient. On this trip it refused the first two tries, since its fee had risen after the quote, and sent nothing.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "break",
+              "text": "0xbow's relayer gets the recipient from the IP that its Alchemy key logged next to the deposit wallet.",
+              "onThisTrip": "Skipped: step 1, Set up."
+            }
+          }
+        },
+        {
+          "id": "ethwd",
+          "phase": "withdraw",
+          "name": "Ethereum",
+          "what": "withdrawal",
+          "host": "PoolVault · Transacted",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The relayer pays the fresh address, minus its fee. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a common amount, after a random wait, relayed to a fresh address."
+            },
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "A multisig can upgrade the four core contracts without delay.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "wallet connected",
+          "host": "privacypools.com in your usual browser",
+          "text": "The app's code arrives from 0xbow's site on each visit. All keys derive from one signature of your wallet. Notes arrive in bulk and are decrypted here.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "PoolVault · a state tree of note commitments",
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "same browser",
+          "host": "signed in with the wallet",
+          "text": "The same browser profile, so the wallet connection is restored from its storage. The proof is built here, and the recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+          "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet.",
+          "note": "Rated as on the advised trip. This trip changes nothing onchain."
+        },
+        "chainAnalyst": {
+          "sentiment": "warning",
+          "value": "Link at risk",
+          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
+          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
+          "note": "Rated as on the advised trip. This trip changes nothing onchain."
+        },
+        "networkObserver": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
+          "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
+          "note": "On this trip Alchemy and your wallet's servers get the deposit wallet's address with your IP in both sessions. The withdrawal session's reads can show which withdrawal it waits for.",
+          "advised": "Link private"
+        },
+        "privilegedInsider": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.",
+          "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
+          "note": "On this trip 0xbow's relayer gets the recipient from the IP that its Alchemy key logged next to the deposit wallet. 0xbow also serves the code on each visit.",
+          "advised": "Link at risk"
+        },
+        "futureAdversary": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+          "more": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. Accounts created from a wallet signature reduce to that wallet's key. Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.",
+          "note": "Rated as on the advised trip. This trip changes nothing onchain."
+        }
+      },
+      "initialStop": "rpc2"
+    },
+    {
+      "id": "pp2",
+      "name": "Advised trip",
+      "about": "Privacy Pools v2 · release bundle v1.9.0 · Ethereum · one deposit and one withdrawal, with every step of the review's advice taken. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "Drawn from the Privacy Pools v2 privacy review on ETHBEAT: its promise, its five adversary cells and its advice. ETHBEAT rode this trip on 2026-12-10 with real funds: NymVPN Random, the v1.9.0 bundle, a browser wallet to deposit 0.00411 ETH, and the account key in a private window for the relayed withdrawal. On that ride the IPFS node imported the bundle before the VPN was on. The map draws the advised order. Sentences in quotation marks are the review's. The lines under \"On this trip\" are this page's reading. An independent drawing.",
+      "question": "Can they tie the withdrawal to the deposit?",
+      "operator": {
+        "id": "ox",
+        "name": "0xbow",
+        "legend": "One operator runs all of these stops and can compare what each of them got."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Account key",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "xip",
+          "name": "Exit IP",
+          "note": "a stand-in",
+          "color": "var(--secondary)",
+          "standIn": true
+        },
+        {
+          "id": "addr",
+          "name": "Deposit address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "vk",
+          "name": "Viewing public key",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "amt",
+          "name": "Deposit amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "label",
+          "name": "Deposit label",
+          "note": "a private ID",
+          "color": "var(--chart-orange)"
+        },
+        {
+          "id": "asset",
+          "name": "Asset",
+          "note": "ppETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Withdrawal amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "WALLET CONNECTED",
+          "lanes": ["key", "ip", "addr", "vk", "amt", "label", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "PRIVATE WINDOW",
+          "lanes": ["key", "ip", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "nym2",
+        "step": "5",
+        "sealedLane": "label"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "nym1",
+          "goesOn": true
+        },
+        {
+          "lane": "ip",
+          "from": "home2",
+          "to": "nym2",
+          "goesOn": true
+        },
+        {
+          "lane": "xip",
+          "from": "nym1",
+          "to": "wrpc",
+          "style": "standIn"
+        },
+        {
+          "lane": "xip",
+          "from": "nym2",
+          "to": "relay",
+          "style": "standIn"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "vk",
+          "from": "home1",
+          "to": "ethreg"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "label",
+          "from": "home1",
+          "to": "list",
+          "goesOn": true
+        },
+        {
+          "lane": "label",
+          "from": "list",
+          "to": "pool",
+          "style": "partial",
+          "goesOn": true
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethwd"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethwd"
+        }
+      ],
+      "phases": {
+        "setup": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "load": {
+          "step": "2",
+          "name": "Load"
+        },
+        "deposit": {
+          "step": "3",
+          "name": "Deposit"
+        },
+        "approve": {
+          "name": "Approval"
+        },
+        "setup2": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "withdraw": {
+          "step": "6",
+          "name": "Withdraw"
+        }
+      },
+      "stops": [
+        {
+          "id": "nym1",
+          "phase": "setup",
+          "name": "NymVPN",
+          "what": "entry gateway",
+          "host": "Random profile · all traffic",
+          "operator": "nym",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "From here on, every stop sees the exit's IP instead of yours.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry."
+            }
+          }
+        },
+        {
+          "id": "gh",
+          "phase": "load",
+          "name": "GitHub",
+          "what": "release download",
+          "host": "site.car · v1.9.0",
+          "operator": "gh",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The release bundle, one public file, fetched over the route. Imported into IPFS Desktop, the app then loads from your own machine by its hash.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Learns that a stand-in IP fetched a public file."
+            }
+          }
+        },
+        {
+          "id": "ipfsn",
+          "phase": "load",
+          "name": "IPFS network",
+          "what": "your node's peers",
+          "host": "IPFS Desktop, set up as its entry says",
+          "operator": "ipfs",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your node joins the network through the route. With the entry's settings it tells nobody what it holds. It keeps one peer ID, which its peers see in every session.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and the node's peer ID, nothing it holds."
+            }
+          }
+        },
+        {
+          "id": "asp1",
+          "phase": "deposit",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Bulk feeds, the same for every visitor: once 10 to 20 s after load, then every 5 min. No request names the account.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+            }
+          }
+        },
+        {
+          "id": "rpc1",
+          "phase": "deposit",
+          "name": "PublicNode",
+          "what": "chain reads",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "The deposit screen polls the connected wallet's balances every 20 s. After the deposit the app also asks PublicNode's Sui testnet endpoint for the balance of your address.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the wallet is connected only to deposit, and the address arrives with a stand-in IP."
+            }
+          }
+        },
+        {
+          "id": "rpcx1",
+          "phase": "deposit",
+          "name": "6 chains' RPCs",
+          "what": "pool reads",
+          "host": "Base, Optimism, BNB Chain, Arbitrum, Citrea, Robinhood",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The app reads the pools of every chain it supports at load, through public RPCs. None of the reads carries a user value.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Get a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "sentry",
+          "phase": "deposit",
+          "name": "Sentry",
+          "what": "error report",
+          "host": "on by default",
+          "operator": "misc",
+          "sometimes": true,
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Sent only when a step fails: the step, the chain, the asset symbol and the wallet kind. No account.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP, the time and the failing step."
+            }
+          }
+        },
+        {
+          "id": "wrpc",
+          "phase": "deposit",
+          "name": "Browser wallet",
+          "what": "its servers",
+          "host": "chosen by the wallet",
+          "operator": "wr",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets your address and both transactions with a stand-in IP, a block before they are public."
+            }
+          }
+        },
+        {
+          "id": "ethreg",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "registration",
+          "host": "Keystore · 2 calls",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            }
+          ],
+          "text": "Adds the account to the Keystore and publishes its viewing public key.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads which address registered."
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "Reads which address registered, and when."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "ethdep",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "deposit",
+          "host": "PoolVault · Deposited",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Deposits and withdrawals are public.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal.",
+              "quoted": true,
+              "onThisTrip": "On this trip: ppETH, one of the two pools with the most depositors."
+            },
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "A multisig can upgrade the four core contracts without delay.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "asp2",
+          "phase": "approve",
+          "name": "0xbow ASP",
+          "what": "screens, approves",
+          "host": "its postman posts the root",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Opens the label, screens the depositor and adds the label's hash to its list.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one. A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them.",
+              "quoted": true,
+              "onThisTrip": "No step covers this. The app checks the list against the chain. Its size shows nothing, since most leaves are decoys."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "approve",
+          "name": "Approved list",
+          "what": "on IPFS",
+          "host": "root in the ASPRegistry",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "label",
+              "kind": "sealed"
+            }
+          ],
+          "text": "Your label as a hash, one of ten added per update, decoys included.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads a list of hashes."
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it.",
+              "quoted": true,
+              "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
+            }
+          }
+        },
+        {
+          "id": "nym2",
+          "phase": "setup2",
+          "name": "NymVPN",
+          "what": "reconnect",
+          "host": "a new exit IP",
+          "operator": "nym",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "Reconnected before the session, so the exit session shows a different IP than the deposit session did.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry, again."
+            }
+          }
+        },
+        {
+          "id": "asp3",
+          "phase": "withdraw",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same bulk feeds on the same five-minute grid. Signing in adds no request here.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+            }
+          }
+        },
+        {
+          "id": "rpc2",
+          "phase": "withdraw",
+          "name": "PublicNode",
+          "what": "chain reads",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "A burst of pool reads shows the sign-in by its timing. None carries a user value.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "rpcx2",
+          "phase": "withdraw",
+          "name": "6 chains' RPCs",
+          "what": "pool reads",
+          "host": "the same public RPCs",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same reads in the withdrawal session, from a new exit.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Get a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "quote",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "fee quote",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The only relayer the app offers. The quote names the recipient and the number of notes spent and created. It refuses Tor exits on the app's default settings.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "The relayer sees the recipient of every exit, with the IP that asked.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a fresh address, asked for from a stand-in IP."
+            }
+          }
+        },
+        {
+          "id": "relay",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "relays the proof",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Submits your proof and takes its fee from the withdrawn amount. No relayer can change the recipient. It relayed on the first try.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+            }
+          }
+        },
+        {
+          "id": "ethwd",
+          "phase": "withdraw",
+          "name": "Ethereum",
+          "what": "withdrawal",
+          "host": "PoolVault · Transacted",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The relayer pays the fresh address, minus its fee. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "caution",
+              "text": "Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a common amount, after a random wait, relayed to a fresh address."
+            },
+            "privilegedInsider": {
+              "mark": "caution",
+              "text": "A multisig can upgrade the four core contracts without delay.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "wallet connected",
+          "host": "localhost:8080/ipfs/bafybeihu7…k6jq",
+          "text": "The app runs from your own IPFS node, so nobody serves you its code. All keys derive from one signature of your wallet. Notes arrive in bulk and are decrypted here.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "PoolVault · a state tree of note commitments",
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "private window, no wallet",
+          "host": "signed in with the account key",
+          "text": "A fresh window that never connected a wallet. The proof is built here, and the recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+          "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet."
+        },
+        "chainAnalyst": {
+          "sentiment": "warning",
+          "value": "Link at risk",
+          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
+          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address."
+        },
+        "networkObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
+          "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads."
+        },
+        "privilegedInsider": {
+          "sentiment": "warning",
+          "value": "Link at risk",
+          "short": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.",
+          "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay."
+        },
+        "futureAdversary": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+          "more": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. Accounts created from a wallet signature reduce to that wallet's key. Breaking the ASP's key the same way decrypts the data that ties each deposit to its label."
+        }
+      },
+      "initialStop": "relay"
+    },
+    {
+      "id": "pp2-ideal",
+      "name": "Ideal trip",
+      "about": "Privacy Pools v2 · Ethereum · a design, not a trip anyone can take today: the same deposit and withdrawal, with every point of the review fixed by the project. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "A design by ETHBEAT, not a live app. It redraws ETHBEAT's advised ride of 2026-12-10 for a Privacy Pools that fixes each point its review criticises. The changes are listed under each watcher. The ratings are this page's projection under the review's rules. anon-rpc (github.com/ethereum/anon-rpc) is an open standard the built-in route can build on. Sentences in quotation marks are the review's.",
+      "question": "Can they tie the withdrawal to the deposit?",
+      "projected": true,
+      "operator": {
+        "id": "ox",
+        "name": "0xbow",
+        "legend": "One operator runs all of these stops and can compare what each of them got."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Account key",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "xip",
+          "name": "Exit IP",
+          "note": "a stand-in",
+          "color": "var(--secondary)",
+          "standIn": true
+        },
+        {
+          "id": "addr",
+          "name": "Deposit address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "vk",
+          "name": "Viewing public key",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "amt",
+          "name": "Deposit amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "label",
+          "name": "Deposit label",
+          "note": "a private ID",
+          "color": "var(--chart-orange)"
+        },
+        {
+          "id": "asset",
+          "name": "Asset",
+          "note": "ppETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Withdrawal amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "WALLET CONNECTED",
+          "lanes": ["key", "ip", "addr", "vk", "amt", "label", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "NO WALLET",
+          "lanes": ["key", "ip", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "route2",
+        "sealedLane": "label"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "route1",
+          "goesOn": true
+        },
+        {
+          "lane": "ip",
+          "from": "home2",
+          "to": "route2",
+          "goesOn": true
+        },
+        {
+          "lane": "xip",
+          "from": "route1",
+          "to": "wrpc",
+          "style": "standIn"
+        },
+        {
+          "lane": "xip",
+          "from": "route2",
+          "to": "relay",
+          "style": "standIn"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "vk",
+          "from": "home1",
+          "to": "ethreg"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "asp2"
+        },
+        {
+          "lane": "label",
+          "from": "home1",
+          "to": "list",
+          "goesOn": true
+        },
+        {
+          "lane": "label",
+          "from": "list",
+          "to": "pool",
+          "style": "partial",
+          "goesOn": true
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethwd"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethwd"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethwd"
+        }
+      ],
+      "phases": {
+        "open": {
+          "name": "Open"
+        },
+        "deposit": {
+          "name": "Deposit"
+        },
+        "approve": {
+          "name": "Approval"
+        },
+        "open2": {
+          "name": "Open"
+        },
+        "withdraw": {
+          "name": "Withdraw"
+        }
+      },
+      "stops": [
+        {
+          "id": "route1",
+          "phase": "open",
+          "name": "The route",
+          "what": "entry node",
+          "host": "built into the app and the wallet",
+          "operator": "rt",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "The app and the wallet start their own route, shipped inside them. Every request after this leaves from the route's exit, with a separate route per account and per session.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry and nothing else."
+            }
+          }
+        },
+        {
+          "id": "app1",
+          "phase": "open",
+          "name": "IPFS network",
+          "what": "the app, by its hash",
+          "host": "one pinned release, served by any peer",
+          "operator": "ipfs",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The browser opens the app by the hash of a reviewed release and checks it on your machine. Any peer can serve it and none can change it.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and the hash of a public release."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Nobody serves you code of their choosing. The hash is the code."
+            }
+          }
+        },
+        {
+          "id": "asp1",
+          "phase": "deposit",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Bulk feeds, the same for every visitor: once 10 to 20 s after load, then every 5 min. No request names the account. The app checks every viewing key from these feeds against the Keystore.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP, a different one in each session, so 0xbow cannot pair the two."
+            }
+          }
+        },
+        {
+          "id": "rpc1",
+          "phase": "deposit",
+          "name": "PublicNode",
+          "what": "chain reads",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "The deposit screen polls the connected wallet's balances every 20 s. After the deposit the app also asks PublicNode's Sui testnet endpoint for the balance of your address.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the wallet is connected only to deposit, and the address arrives with a stand-in IP."
+            }
+          }
+        },
+        {
+          "id": "rpcx1",
+          "phase": "deposit",
+          "name": "6 chains' RPCs",
+          "what": "pool reads",
+          "host": "Base, Optimism, BNB Chain, Arbitrum, Citrea, Robinhood",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The app reads the pools of every chain it supports at load, through public RPCs. None of the reads carries a user value.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Get a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "sentry",
+          "phase": "deposit",
+          "name": "Sentry",
+          "what": "error report",
+          "host": "on by default",
+          "operator": "misc",
+          "sometimes": true,
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Sent only when a step fails: the step, the chain, the asset symbol and the wallet kind. No account.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP, the time and the failing step."
+            }
+          }
+        },
+        {
+          "id": "wrpc",
+          "phase": "deposit",
+          "name": "Browser wallet",
+          "what": "its servers",
+          "host": "chosen by the wallet",
+          "operator": "wr",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets your address and both transactions with a stand-in IP, a block before they are public."
+            }
+          }
+        },
+        {
+          "id": "ethreg",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "registration",
+          "host": "Keystore · 2 calls",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "vk",
+              "kind": "reads"
+            }
+          ],
+          "text": "Adds the account to the Keystore and publishes its viewing public key.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads which address registered."
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "Reads which address registered, and when."
+            },
+            "futureAdversary": {
+              "mark": "sees",
+              "text": "The published key belongs to a post-quantum scheme, so an elliptic-curve break opens no note."
+            }
+          }
+        },
+        {
+          "id": "ethdep",
+          "phase": "deposit",
+          "name": "Ethereum",
+          "what": "deposit",
+          "host": "PoolVault · Deposited",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "sealed"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Deposits and withdrawals are public.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "The app deposits common amounts only, so the amount pairs nothing."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "An upgrade of the contracts waits 30 days, so you can leave before it."
+            },
+            "futureAdversary": {
+              "mark": "sees",
+              "text": "The data for the ASP is encrypted with a post-quantum scheme."
+            }
+          }
+        },
+        {
+          "id": "asp2",
+          "phase": "approve",
+          "name": "0xbow ASP",
+          "what": "screens, approves",
+          "host": "its postman posts the root",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Opens the label, screens the depositor and adds the label's hash to its list. This is the ASP's one decision. A refused deposit leaves by ragequit, in public.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "The ASP decides once, at entry. A listed label stays listed, so no later list freezes its notes or narrows the set."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "approve",
+          "name": "Approved list",
+          "what": "on IPFS",
+          "host": "root in the ASPRegistry",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "label",
+              "kind": "sealed"
+            }
+          ],
+          "text": "Your label as a hash, one of ten added per update, decoys included.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Reads a list of hashes."
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "No payee holds a label, so an update names no deposit to anyone."
+            }
+          }
+        },
+        {
+          "id": "route2",
+          "phase": "open2",
+          "name": "The route",
+          "what": "entry node",
+          "host": "a new route for this session",
+          "operator": "rt",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "A new session gets a new route, so the withdrawal leaves from a different exit than the deposit did.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry and nothing else."
+            }
+          }
+        },
+        {
+          "id": "asp3",
+          "phase": "withdraw",
+          "name": "0xbow",
+          "what": "pool feeds",
+          "host": "api-v2.0xbow.io",
+          "edge": "Cloudflare",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same bulk feeds on the same five-minute grid. Signing in adds no request here.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP, a different one in each session, so 0xbow cannot pair the two."
+            }
+          }
+        },
+        {
+          "id": "rpc2",
+          "phase": "withdraw",
+          "name": "PublicNode",
+          "what": "chain reads",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "A burst of pool reads shows the sign-in by its timing. None carries a user value.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "rpcx2",
+          "phase": "withdraw",
+          "name": "6 chains' RPCs",
+          "what": "pool reads",
+          "host": "the same public RPCs",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same reads in the withdrawal session, from a new exit.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Get a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "quote",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "fee quote",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The quote names the recipient and the number of notes spent and created.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a fresh address, asked for from a stand-in IP."
+            }
+          }
+        },
+        {
+          "id": "relay",
+          "phase": "withdraw",
+          "name": "0xbow relayer",
+          "what": "relays the proof",
+          "host": "v2.fastrelay.xyz",
+          "edge": "Google",
+          "operator": "ox",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Submits your proof and takes its fee from the withdrawn amount. No relayer can change the recipient.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets the proof from a stand-in IP that no other session used."
+            }
+          }
+        },
+        {
+          "id": "ethwd",
+          "phase": "withdraw",
+          "name": "Ethereum",
+          "what": "withdrawal",
+          "host": "PoolVault · Transacted",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The relayer pays the fresh address, minus its fee. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "A common amount, relayed to a fresh address, among every approved deposit of its asset."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "An upgrade of the contracts waits 30 days, so you can leave before it."
+            },
+            "futureAdversary": {
+              "mark": "sees",
+              "text": "Notes are encrypted with a post-quantum scheme, so the chain keeps nothing an elliptic-curve break opens."
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "wallet connected",
+          "host": "the app, opened by its hash",
+          "text": "The app opens by its hash, so nobody serves you its code. Its keys derive from a seed of their own. The app and the wallet send every request through their route.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "label",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "PoolVault · a state tree of note commitments",
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "the app, no wallet",
+          "host": "signed in with the account key",
+          "text": "The app keeps the exit apart from the deposit. It does not reconnect the wallet and asks for no balance. The proof is built here, and the recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
+          "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet.",
+          "note": "The review's verdict today. This design changes nothing here.",
+          "advised": "Link private"
+        },
+        "chainAnalyst": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
+          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
+          "note": "Projected for this design.",
+          "advised": "Link at risk",
+          "asks": [
+            "The label is checked once, when a deposit is first spent. Later notes carry none, so no payee can date the deposit.",
+            "The app deposits and withdraws common amounts only."
+          ]
+        },
+        "networkObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
+          "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
+          "note": "Projected for this design. Today this verdict takes steps 1 and 6. Here it takes none.",
+          "advised": "Link private",
+          "asks": [
+            "A route ships inside the app and the wallet, on by default. anon-rpc is an open standard for it.",
+            "Each account and each session gets a route of its own, and nothing leaves when it fails.",
+            "The exit session never reconnects the wallet."
+          ]
+        },
+        "privilegedInsider": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.",
+          "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
+          "note": "Projected for this design.",
+          "advised": "Link at risk",
+          "asks": [
+            "The app is a pinned release, opened by its hash.",
+            "The app checks each viewing key against the Keystore.",
+            "The approved list only grows. The ASP can refuse a deposit at entry, and a listed label stays listed.",
+            "Contract upgrades wait 30 days, which makes the exit window green."
+          ]
+        },
+        "futureAdversary": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+          "more": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. Accounts created from a wallet signature reduce to that wallet's key. Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.",
+          "note": "Projected for this design. The assumption that remains: the post-quantum scheme holds.",
+          "advised": "Link exposed",
+          "asks": [
+            "Notes and the data for the ASP are encrypted with a post-quantum scheme.",
+            "Account keys derive from a seed, not from a wallet signature."
+          ]
+        }
+      },
+      "initialStop": "asp2"
+    }
+  ],
+  "railgun": [
+    {
+      "id": "railoxide-default",
+      "name": "Default trip",
+      "about": "Railgun · RailOxide v0.3.0-rc.3 · Ethereum · the same shield and unshield as on the advised trip, with the first-start setup left at its defaults: built-in Tor and public RPCs. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "Drawn from the Railgun privacy review on ETHBEAT, which rates the advised trip and names this default in its network observer cell. ETHBEAT rode this trip on 2026-12-10 with real funds in RailOxide v0.3.0-rc.3, shielding 0.0025 ETH and unshielding through a broadcaster an hour later. Sentences in quotation marks are the review's. The real IP at the GitHub download and the lines under \"On this trip\" and \"Skipped\" are this page's reading. An independent drawing.",
+      "question": "Can they tie the unshield to the shield?",
+      "operator": {
+        "id": "fdi",
+        "name": "PPoI node",
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Wallet phrase",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "zk",
+          "name": "0zk address",
+          "note": "stays unshared",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "xip",
+          "name": "Exit IP",
+          "note": "a stand-in",
+          "color": "var(--secondary)",
+          "standIn": true
+        },
+        {
+          "id": "addr",
+          "name": "Public address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "amt",
+          "name": "Shield amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "asset",
+          "name": "Token",
+          "note": "WETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "poi",
+          "name": "PPoI",
+          "note": "new notes, blinded",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Unshield amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "FIRST START",
+          "lanes": ["key", "zk", "ip", "addr", "amt", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "RELAUNCH",
+          "lanes": ["key", "zk", "ip", "addr", "poi", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "tor2",
+        "step": "3"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "zk",
+          "from": "home1"
+        },
+        {
+          "lane": "zk",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "tor1",
+          "goesOn": true
+        },
+        {
+          "lane": "ip",
+          "from": "home2",
+          "to": "tor2",
+          "goesOn": true
+        },
+        {
+          "lane": "xip",
+          "from": "tor1",
+          "to": "sub",
+          "style": "standIn"
+        },
+        {
+          "lane": "xip",
+          "from": "tor2",
+          "to": "ppoi2",
+          "style": "standIn"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "addr",
+          "from": "home2",
+          "to": "rpcd2",
+          "style": "partial"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethun"
+        },
+        {
+          "lane": "poi",
+          "from": "home2",
+          "to": "ppoi2"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethun"
+        }
+      ],
+      "phases": {
+        "load": {
+          "name": "Install"
+        },
+        "setup": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync": {
+          "name": "Sync"
+        },
+        "shield": {
+          "step": "2",
+          "name": "Shield"
+        },
+        "screen": {
+          "name": "PPoI"
+        },
+        "setup2": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync2": {
+          "name": "Sync"
+        },
+        "unshield": {
+          "step": "4",
+          "name": "Unshield"
+        }
+      },
+      "stops": [
+        {
+          "id": "gh",
+          "phase": "load",
+          "name": "GitHub",
+          "what": "release download",
+          "host": "RailOxide v0.3.0-rc.3 · flatpak",
+          "operator": "gh",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Learns that your IP fetched a public file. Tor starts one step later."
+            }
+          }
+        },
+        {
+          "id": "tor1",
+          "phase": "setup",
+          "name": "Tor",
+          "what": "guard relay",
+          "host": "built into RailOxide",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "Built-in Tor starts when the first-start setup ends. Until then the app sends nothing. From here on, every stop sees an exit relay's IP instead of yours.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry."
+            }
+          }
+        },
+        {
+          "id": "eth6",
+          "phase": "sync",
+          "name": "6 public RPCs",
+          "what": "heads and logs",
+          "host": "the default Ethereum endpoints",
+          "operator": "rp6",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Chain heads and logs for everyone, on the shared connection. No request names you.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "rpcs",
+          "phase": "sync",
+          "name": "29 public RPCs",
+          "what": "other chains' heads",
+          "host": "BSC · Polygon · Arbitrum · Base",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Chain heads of the four other chains RailOxide serves, from network start. They get an address only when you select a chain and refresh.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "squid",
+          "phase": "sync",
+          "name": "Subsquid",
+          "what": "pool history",
+          "host": "rail-squid.squids.live",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Railgun's indexer. The app asks for the whole pool by block range, not for your notes.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ipfs",
+          "phase": "sync",
+          "name": "IPFS gateways",
+          "what": "snapshots, PPoI lists",
+          "host": "ipfs.io · dweb.link · 3 more",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Signed snapshots and the PPoI lists, the same files for every user.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "RailOxide builds PPoIs from a local copy of the lists.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "ppoi0",
+          "phase": "sync",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The newest entries of the list, once the local copy is synced. No request carries an identifier.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "waku1",
+          "phase": "sync",
+          "name": "Waku fleet",
+          "what": "broadcaster fees",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The peer-to-peer network that broadcasters listen on. It gets a random peer ID and the fee topics the app follows. The traced run listed 34 broadcasters. Peer names resolve through an onion DNS resolver, or Cloudflare's over Tor.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a random peer ID."
+            }
+          }
+        },
+        {
+          "id": "rpcd",
+          "phase": "shield",
+          "name": "6 public RPCs",
+          "what": "reads that name you",
+          "host": "2 or 3 of them per read",
+          "operator": "rp6",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Each balance refresh of your public address goes to 2 or 3 of the default RPCs, over a Tor circuit of its own. So do the nonce and the shield's gas estimate, which carries the shield itself.",
+          "watch": {
+            "networkObserver": {
+              "mark": "caution",
+              "text": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them.",
+              "quoted": true,
+              "onThisTrip": "Skipped: step 1, Set up. A local node keeps these reads on your machine."
+            }
+          }
+        },
+        {
+          "id": "sub",
+          "phase": "shield",
+          "name": "6 public RPCs",
+          "what": "submits the shield",
+          "host": "the default Ethereum endpoints",
+          "operator": "rp6",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Gets the signed shield a block before everyone, from a stand-in IP.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees what is public a block later, with a stand-in IP."
+            }
+          }
+        },
+        {
+          "id": "ethsh",
+          "phase": "shield",
+          "name": "Ethereum",
+          "what": "shield",
+          "host": "RailgunSmartWallet · Shield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, token and amount are public. The note it creates is encrypted to your 0zk address.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Shields and unshields show address, token and amount.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "The candidates for an unshield are the shields of the same token.",
+              "quoted": true,
+              "onThisTrip": "On this trip: WETH, the token with the most shielders."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "screen",
+          "name": "PPoI list provider",
+          "what": "screens the shield",
+          "host": "list efc6ddb5…9e88",
+          "operator": "list",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Holds the key of the list RailOxide uses, which ppoi.fdi.network serves. It reads the public shield and lists it after one hour, or blocks it. The published node code checks only the shielding address, against a sanctions list. What the live provider runs cannot be verified.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the shield is listed. A blocked shield goes back to the address that sent it."
+            }
+          }
+        },
+        {
+          "id": "tor2",
+          "phase": "setup2",
+          "name": "Tor",
+          "what": "new circuits",
+          "host": "after a relaunch",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "A relaunch builds new circuits. New Tor session does the same and renews the Waku peer ID.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry, again."
+            }
+          }
+        },
+        {
+          "id": "sync2",
+          "phase": "sync2",
+          "name": "Sync hosts",
+          "what": "the same five",
+          "host": "as at first start",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The six Ethereum RPCs, the 29 others, Subsquid and the IPFS gateways, as at first start. None of it carries an identifier. The unshield adds gas price reads on a circuit of their own.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ppoi1",
+          "phase": "sync2",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same live tail. The traced relaunch made 6 requests.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "rpcd2",
+          "phase": "unshield",
+          "name": "6 public RPCs",
+          "what": "balance refresh",
+          "host": "only on Refresh or Auto",
+          "operator": "rp6",
+          "sometimes": true,
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            }
+          ],
+          "text": "Sent only if you press Refresh or turn on Auto on the Public tab. The read then names your public address in the session that unshields.",
+          "watch": {
+            "networkObserver": {
+              "mark": "caution",
+              "text": "An RPC that gets this read sees your address active in the session that unshields.",
+              "onThisTrip": "Skipped: step 1, Set up."
+            }
+          }
+        },
+        {
+          "id": "waku2",
+          "phase": "unshield",
+          "name": "Waku fleet",
+          "what": "carries the request",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "sealed"
+            },
+            {
+              "lane": "proof",
+              "kind": "sealed"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "sealed"
+            },
+            {
+              "lane": "wamt",
+              "kind": "sealed"
+            }
+          ],
+          "text": "The app picks a broadcaster from the fee list, at random by default. Your request crosses the fleet encrypted to that broadcaster's key, from a Waku node made for this one submission.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a sealed request."
+            }
+          }
+        },
+        {
+          "id": "bc",
+          "phase": "unshield",
+          "name": "Broadcaster",
+          "what": "relays the unshield",
+          "host": "picked at random",
+          "operator": "bc",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Sees what is public a block later. Each transaction goes to a broadcaster picked at random."
+            }
+          }
+        },
+        {
+          "id": "ethun",
+          "phase": "unshield",
+          "name": "Ethereum",
+          "what": "unshield",
+          "host": "RailgunSmartWallet · Unshield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Everything inside the pool is hidden, including which shield funds which unshield.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a common amount, after a random wait, through a broadcaster to a fresh address."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "ppoi2",
+          "phase": "unshield",
+          "name": "PPoI node",
+          "what": "the new notes' PPoI",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            }
+          ],
+          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+              "quoted": true
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "first start",
+          "host": "RailOxide, setup left at its defaults",
+          "text": "All keys derive from your phrase on this device. The first-start setup is left as it comes: built-in Tor and the public RPC presets of every chain.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "RailgunSmartWallet · one tree of note commitments",
+          "text": "A note is a private record of value in one token. A spend proves it owns a note in the tree without showing which one. The PPoI is a second proof, that the note descends from listed shields. Wallets and broadcasters check it, the contract does not. The token is the one line that crosses, because an unshield names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "relaunch",
+          "host": "the same app, unlocked again",
+          "text": "The proof and the PPoI are built here, from local notes and the local copy of the lists. The app shows recipient, amount and fee before it sends. The recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Everything inside the pool is hidden, including which shield funds which unshield.",
+          "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.",
+          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+        },
+        "chainAnalyst": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "The candidates for an unshield are the shields of the same token.",
+          "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+        },
+        "networkObserver": {
+          "sentiment": "warning",
+          "value": "Link at risk",
+          "short": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
+          "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them.",
+          "note": "On this trip public RPCs get the reads that name you, each over its own Tor circuit. Timing can still tie them.",
+          "advised": "Link private"
+        },
+        "privilegedInsider": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+          "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+        },
+        "futureAdversary": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
+          "more": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
+          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+        }
+      },
+      "initialStop": "rpcd"
+    },
+    {
+      "id": "railoxide",
+      "name": "Advised trip",
+      "about": "Railgun · RailOxide v0.3.0-rc.3 · Ethereum · one shield and one unshield, with every step of the review's advice taken. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "Drawn from the Railgun privacy review on ETHBEAT: its promise, its five adversary cells and its advice. ETHBEAT rode this trip on 2026-12-10 with real funds in RailOxide v0.3.0-rc.3, shielding 0.003 ETH and unshielding through a broadcaster an hour later. Sentences in quotation marks are the review's. The real IP at the GitHub download and the lines under \"On this trip\" are this page's reading. An independent drawing.",
+      "question": "Can they tie the unshield to the shield?",
+      "operator": {
+        "id": "fdi",
+        "name": "PPoI node",
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Wallet phrase",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "zk",
+          "name": "0zk address",
+          "note": "stays unshared",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "xip",
+          "name": "Exit IP",
+          "note": "a stand-in",
+          "color": "var(--secondary)",
+          "standIn": true
+        },
+        {
+          "id": "addr",
+          "name": "Public address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "amt",
+          "name": "Shield amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "asset",
+          "name": "Token",
+          "note": "WETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "poi",
+          "name": "PPoI",
+          "note": "new notes, blinded",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Unshield amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "FIRST START",
+          "lanes": ["key", "zk", "ip", "addr", "amt", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "RELAUNCH",
+          "lanes": ["key", "zk", "ip", "poi", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "tor2",
+        "step": "3"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "zk",
+          "from": "home1"
+        },
+        {
+          "lane": "zk",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "tor1",
+          "goesOn": true
+        },
+        {
+          "lane": "ip",
+          "from": "home2",
+          "to": "tor2",
+          "goesOn": true
+        },
+        {
+          "lane": "xip",
+          "from": "tor1",
+          "to": "sub",
+          "style": "standIn"
+        },
+        {
+          "lane": "xip",
+          "from": "tor2",
+          "to": "ppoi2",
+          "style": "standIn"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethun"
+        },
+        {
+          "lane": "poi",
+          "from": "home2",
+          "to": "ppoi2"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethun"
+        }
+      ],
+      "phases": {
+        "load": {
+          "name": "Install"
+        },
+        "setup": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync": {
+          "name": "Sync"
+        },
+        "shield": {
+          "step": "2",
+          "name": "Shield"
+        },
+        "screen": {
+          "name": "PPoI"
+        },
+        "setup2": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync2": {
+          "name": "Sync"
+        },
+        "unshield": {
+          "step": "4",
+          "name": "Unshield"
+        }
+      },
+      "stops": [
+        {
+          "id": "gh",
+          "phase": "load",
+          "name": "GitHub",
+          "what": "release download",
+          "host": "RailOxide v0.3.0-rc.3 · flatpak",
+          "operator": "gh",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Learns that your IP fetched a public file. Tor starts one step later."
+            }
+          }
+        },
+        {
+          "id": "tor1",
+          "phase": "setup",
+          "name": "Tor",
+          "what": "guard relay",
+          "host": "built into RailOxide",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "Built-in Tor starts when the first-start setup ends. Until then the app sends nothing. From here on, every stop sees an exit relay's IP instead of yours.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry."
+            }
+          }
+        },
+        {
+          "id": "pn0",
+          "phase": "sync",
+          "name": "PublicNode",
+          "what": "submit endpoint",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "One request per start, before any wallet is open.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "rpcs",
+          "phase": "sync",
+          "name": "29 public RPCs",
+          "what": "other chains' heads",
+          "host": "BSC · Polygon · Arbitrum · Base",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Chain heads of the four other chains RailOxide serves, from network start. They get an address only when you select a chain and refresh.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "squid",
+          "phase": "sync",
+          "name": "Subsquid",
+          "what": "pool history",
+          "host": "rail-squid.squids.live",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Railgun's indexer. The app asks for the whole pool by block range, not for your notes.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ipfs",
+          "phase": "sync",
+          "name": "IPFS gateways",
+          "what": "snapshots, PPoI lists",
+          "host": "ipfs.io · dweb.link · 3 more",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Signed snapshots and the PPoI lists, the same files for every user.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "RailOxide builds PPoIs from a local copy of the lists.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "ppoi0",
+          "phase": "sync",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The newest entries of the list, once the local copy is synced. No request carries an identifier.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "waku1",
+          "phase": "sync",
+          "name": "Waku fleet",
+          "what": "broadcaster fees",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The peer-to-peer network that broadcasters listen on. It gets a random peer ID and the fee topics the app follows. The traced run listed 34 broadcasters. Peer names resolve through an onion DNS resolver, or Cloudflare's over Tor.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a random peer ID."
+            }
+          }
+        },
+        {
+          "id": "sub",
+          "phase": "shield",
+          "name": "PublicNode",
+          "what": "submits the shield",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "The one public endpoint, used for submissions only. It gets the signed shield a block before everyone, from a stand-in IP.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "ethsh",
+          "phase": "shield",
+          "name": "Ethereum",
+          "what": "shield",
+          "host": "RailgunSmartWallet · Shield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, token and amount are public. The note it creates is encrypted to your 0zk address.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Shields and unshields show address, token and amount.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "The candidates for an unshield are the shields of the same token.",
+              "quoted": true,
+              "onThisTrip": "On this trip: WETH, the token with the most shielders."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "screen",
+          "name": "PPoI list provider",
+          "what": "screens the shield",
+          "host": "list efc6ddb5…9e88",
+          "operator": "list",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Holds the key of the list RailOxide uses, which ppoi.fdi.network serves. It reads the public shield and lists it after one hour, or blocks it. The published node code checks only the shielding address, against a sanctions list. What the live provider runs cannot be verified.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the shield is listed. A blocked shield goes back to the address that sent it."
+            }
+          }
+        },
+        {
+          "id": "tor2",
+          "phase": "setup2",
+          "name": "Tor",
+          "what": "new circuits",
+          "host": "after a relaunch",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "A relaunch builds new circuits. New Tor session does the same and renews the Waku peer ID.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry, again."
+            }
+          }
+        },
+        {
+          "id": "sync2",
+          "phase": "sync2",
+          "name": "Sync hosts",
+          "what": "the same four",
+          "host": "as at first start",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "PublicNode, the 29 RPCs, Subsquid and the IPFS gateways, as at first start. None of it carries an identifier.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ppoi1",
+          "phase": "sync2",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same live tail. The traced relaunch made 6 requests.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "waku2",
+          "phase": "unshield",
+          "name": "Waku fleet",
+          "what": "carries the request",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "sealed"
+            },
+            {
+              "lane": "proof",
+              "kind": "sealed"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "sealed"
+            },
+            {
+              "lane": "wamt",
+              "kind": "sealed"
+            }
+          ],
+          "text": "The app picks a broadcaster from the fee list, at random by default. Your request crosses the fleet encrypted to that broadcaster's key, from a Waku node made for this one submission.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a sealed request."
+            }
+          }
+        },
+        {
+          "id": "bc",
+          "phase": "unshield",
+          "name": "Broadcaster",
+          "what": "relays the unshield",
+          "host": "picked at random",
+          "operator": "bc",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction, and a second one relayed it.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Sees what is public a block later. Each transaction goes to a broadcaster picked at random."
+            }
+          }
+        },
+        {
+          "id": "ethun",
+          "phase": "unshield",
+          "name": "Ethereum",
+          "what": "unshield",
+          "host": "RailgunSmartWallet · Unshield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Everything inside the pool is hidden, including which shield funds which unshield.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a common amount, after a random wait, through a broadcaster to a fresh address."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "break",
+              "text": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
+              "quoted": true,
+              "onThisTrip": "No step covers this."
+            }
+          }
+        },
+        {
+          "id": "ppoi2",
+          "phase": "unshield",
+          "name": "PPoI node",
+          "what": "the new notes' PPoI",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            }
+          ],
+          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+              "quoted": true
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "first start",
+          "host": "RailOxide, with your Ethereum node at 127.0.0.1:8545",
+          "text": "All keys derive from your phrase on this device. In the first-start setup you set your own Ethereum node as the direct endpoint for reads. Balance reads, the nonce and the shield's gas estimate go there and stay on your machine. One public endpoint is kept, for submissions only.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "RailgunSmartWallet · one tree of note commitments",
+          "text": "A note is a private record of value in one token. A spend proves it owns a note in the tree without showing which one. The PPoI is a second proof, that the note descends from listed shields. Wallets and broadcasters check it, the contract does not. The token is the one line that crosses, because an unshield names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "relaunch",
+          "host": "the same app, unlocked again",
+          "text": "The proof and the PPoI are built here, from local notes and the local copy of the lists. The app shows recipient, amount and fee before it sends. The recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Everything inside the pool is hidden, including which shield funds which unshield.",
+          "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender."
+        },
+        "chainAnalyst": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "The candidates for an unshield are the shields of the same token.",
+          "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it."
+        },
+        "networkObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
+          "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them."
+        },
+        "privilegedInsider": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+          "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs."
+        },
+        "futureAdversary": {
+          "sentiment": "bad",
+          "value": "Link exposed",
+          "short": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
+          "more": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys."
+        }
+      },
+      "initialStop": "bc"
+    },
+    {
+      "id": "railoxide-ideal",
+      "name": "Ideal trip",
+      "about": "Railgun · RailOxide · Ethereum · a design, not a trip anyone can take today: the advised trip, with every point of the review fixed by the protocol. Each line is one piece of your data. Each stop is someone who receives it.",
+      "provenance": "A design by ETHBEAT, not a live protocol. It redraws ETHBEAT's advised ride of 2026-12-10 for a Railgun whose notes an elliptic-curve break cannot open and whose upgrades wait 30 days. The changes are listed under each watcher. The ratings are this page's projection under the review's rules. Sentences in quotation marks are the review's.",
+      "question": "Can they tie the unshield to the shield?",
+      "projected": true,
+      "operator": {
+        "id": "fdi",
+        "name": "PPoI node",
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+      },
+      "lanes": [
+        {
+          "id": "key",
+          "name": "Wallet phrase",
+          "note": "never leaves",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "zk",
+          "name": "0zk address",
+          "note": "stays unshared",
+          "color": "var(--positive)",
+          "private": true
+        },
+        {
+          "id": "ip",
+          "name": "Your IP",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "xip",
+          "name": "Exit IP",
+          "note": "a stand-in",
+          "color": "var(--secondary)",
+          "standIn": true
+        },
+        {
+          "id": "addr",
+          "name": "Public address",
+          "color": "var(--brand)"
+        },
+        {
+          "id": "amt",
+          "name": "Shield amount",
+          "color": "var(--chart-fuchsia)"
+        },
+        {
+          "id": "asset",
+          "name": "Token",
+          "note": "WETH",
+          "color": "var(--primary)"
+        },
+        {
+          "id": "poi",
+          "name": "PPoI",
+          "note": "new notes, blinded",
+          "color": "var(--chart-stacked-purple)"
+        },
+        {
+          "id": "proof",
+          "name": "The proof",
+          "color": "var(--chart-cyan)"
+        },
+        {
+          "id": "rcpt",
+          "name": "Recipient",
+          "note": "a fresh address",
+          "color": "var(--chart-ethereum)"
+        },
+        {
+          "id": "wamt",
+          "name": "Unshield amount",
+          "color": "var(--chart-ethereum-secondary)"
+        }
+      ],
+      "machines": [
+        {
+          "id": "home1",
+          "caption": "FIRST START",
+          "lanes": ["key", "zk", "ip", "addr", "amt", "asset"]
+        },
+        {
+          "id": "home2",
+          "caption": "RELAUNCH",
+          "lanes": ["key", "zk", "ip", "poi", "proof", "rcpt", "wamt"]
+        }
+      ],
+      "pool": {
+        "before": "tor2",
+        "step": "3"
+      },
+      "segments": [
+        {
+          "lane": "key",
+          "from": "home1"
+        },
+        {
+          "lane": "key",
+          "from": "home2"
+        },
+        {
+          "lane": "zk",
+          "from": "home1"
+        },
+        {
+          "lane": "zk",
+          "from": "home2"
+        },
+        {
+          "lane": "ip",
+          "from": "home1",
+          "to": "tor1",
+          "goesOn": true
+        },
+        {
+          "lane": "ip",
+          "from": "home2",
+          "to": "tor2",
+          "goesOn": true
+        },
+        {
+          "lane": "xip",
+          "from": "tor1",
+          "to": "sub",
+          "style": "standIn"
+        },
+        {
+          "lane": "xip",
+          "from": "tor2",
+          "to": "ppoi2",
+          "style": "standIn"
+        },
+        {
+          "lane": "addr",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "amt",
+          "from": "home1",
+          "to": "list"
+        },
+        {
+          "lane": "asset",
+          "from": "home1",
+          "to": "ethun"
+        },
+        {
+          "lane": "poi",
+          "from": "home2",
+          "to": "ppoi2"
+        },
+        {
+          "lane": "proof",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "rcpt",
+          "from": "home2",
+          "to": "ethun"
+        },
+        {
+          "lane": "wamt",
+          "from": "home2",
+          "to": "ethun"
+        }
+      ],
+      "phases": {
+        "load": {
+          "name": "Install"
+        },
+        "setup": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync": {
+          "name": "Sync"
+        },
+        "shield": {
+          "step": "2",
+          "name": "Shield"
+        },
+        "screen": {
+          "name": "PPoI"
+        },
+        "setup2": {
+          "step": "1",
+          "name": "Set up"
+        },
+        "sync2": {
+          "name": "Sync"
+        },
+        "unshield": {
+          "step": "4",
+          "name": "Unshield"
+        }
+      },
+      "stops": [
+        {
+          "id": "gh",
+          "phase": "load",
+          "name": "GitHub",
+          "what": "release download",
+          "host": "RailOxide v0.3.0-rc.3 · flatpak",
+          "operator": "gh",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Learns that your IP fetched a public file. Tor starts one step later."
+            }
+          }
+        },
+        {
+          "id": "tor1",
+          "phase": "setup",
+          "name": "Tor",
+          "what": "guard relay",
+          "host": "built into RailOxide",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "Built-in Tor starts when the first-start setup ends. Until then the app sends nothing. From here on, every stop sees an exit relay's IP instead of yours.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry."
+            }
+          }
+        },
+        {
+          "id": "pn0",
+          "phase": "sync",
+          "name": "PublicNode",
+          "what": "submit endpoint",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "One request per start, before any wallet is open.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "rpcs",
+          "phase": "sync",
+          "name": "29 public RPCs",
+          "what": "other chains' heads",
+          "host": "BSC · Polygon · Arbitrum · Base",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Chain heads of the four other chains RailOxide serves, from network start. They get an address only when you select a chain and refresh.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "squid",
+          "phase": "sync",
+          "name": "Subsquid",
+          "what": "pool history",
+          "host": "rail-squid.squids.live",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Railgun's indexer. The app asks for the whole pool by block range, not for your notes.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ipfs",
+          "phase": "sync",
+          "name": "IPFS gateways",
+          "what": "snapshots, PPoI lists",
+          "host": "ipfs.io · dweb.link · 3 more",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "Signed snapshots and the PPoI lists, the same files for every user.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "RailOxide builds PPoIs from a local copy of the lists.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "ppoi0",
+          "phase": "sync",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The newest entries of the list, once the local copy is synced. No request carries an identifier.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "waku1",
+          "phase": "sync",
+          "name": "Waku fleet",
+          "what": "broadcaster fees",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The peer-to-peer network that broadcasters listen on. It gets a random peer ID and the fee topics the app follows. The traced run listed 34 broadcasters. Peer names resolve through an onion DNS resolver, or Cloudflare's over Tor.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a random peer ID."
+            }
+          }
+        },
+        {
+          "id": "sub",
+          "phase": "shield",
+          "name": "PublicNode",
+          "what": "submits the shield",
+          "host": "ethereum-rpc.publicnode.com",
+          "operator": "pn",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "The one public endpoint, used for submissions only. It gets the signed shield a block before everyone, from a stand-in IP.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
+              "quoted": true
+            }
+          }
+        },
+        {
+          "id": "ethsh",
+          "phase": "shield",
+          "name": "Ethereum",
+          "what": "shield",
+          "host": "RailgunSmartWallet · Shield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Your address, token and amount are public. The note it creates is encrypted to your 0zk address.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Shields and unshields show address, token and amount.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "The candidates for an unshield are the shields of the same token.",
+              "quoted": true,
+              "onThisTrip": "On this trip: WETH, the token with the most shielders."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "sees",
+              "text": "The shield publishes no viewing key that an elliptic-curve break recovers."
+            }
+          }
+        },
+        {
+          "id": "list",
+          "phase": "screen",
+          "name": "PPoI list provider",
+          "what": "screens the shield",
+          "host": "list efc6ddb5…9e88",
+          "operator": "list",
+          "gets": [
+            {
+              "lane": "addr",
+              "kind": "reads"
+            },
+            {
+              "lane": "amt",
+              "kind": "reads"
+            },
+            {
+              "lane": "asset",
+              "kind": "reads"
+            }
+          ],
+          "text": "Holds the key of the list RailOxide uses, which ppoi.fdi.network serves. It reads the public shield and lists it after one hour, or blocks it. The published node code checks only the shielding address, against a sanctions list. What the live provider runs cannot be verified.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit.",
+              "quoted": true,
+              "onThisTrip": "On this trip: the shield is listed. A blocked shield goes back to the address that sent it."
+            }
+          }
+        },
+        {
+          "id": "tor2",
+          "phase": "setup2",
+          "name": "Tor",
+          "what": "new circuits",
+          "host": "after a relaunch",
+          "operator": "tor",
+          "gets": [
+            {
+              "lane": "ip",
+              "kind": "reads"
+            },
+            {
+              "lane": "xip",
+              "kind": "starts"
+            }
+          ],
+          "text": "A relaunch builds new circuits. New Tor session does the same and renews the Waku peer ID.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Sees your IP at the entry, again."
+            }
+          }
+        },
+        {
+          "id": "sync2",
+          "phase": "sync2",
+          "name": "Sync hosts",
+          "what": "the same four",
+          "host": "as at first start",
+          "operator": "misc",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "PublicNode, the 29 RPCs, Subsquid and the IPFS gateways, as at first start. None of it carries an identifier.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and nothing else."
+            }
+          }
+        },
+        {
+          "id": "ppoi1",
+          "phase": "sync2",
+          "name": "PPoI node",
+          "what": "live tail",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            }
+          ],
+          "text": "The same live tail. The traced relaunch made 6 requests.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and no identifier."
+            }
+          }
+        },
+        {
+          "id": "waku2",
+          "phase": "unshield",
+          "name": "Waku fleet",
+          "what": "carries the request",
+          "host": "*.rootedinprivacy.com",
+          "operator": "waku",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "sealed"
+            },
+            {
+              "lane": "proof",
+              "kind": "sealed"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "sealed"
+            },
+            {
+              "lane": "wamt",
+              "kind": "sealed"
+            }
+          ],
+          "text": "The app picks a broadcaster from the fee list, at random by default. Your request crosses the fleet encrypted to that broadcaster's key, from a Waku node made for this one submission.",
+          "watch": {
+            "networkObserver": {
+              "mark": "sees",
+              "text": "Gets a stand-in IP and a sealed request."
+            }
+          }
+        },
+        {
+          "id": "bc",
+          "phase": "unshield",
+          "name": "Broadcaster",
+          "what": "relays the unshield",
+          "host": "picked at random",
+          "operator": "bc",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction, and a second one relayed it.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Sees what is public a block later. Each transaction goes to a broadcaster picked at random."
+            }
+          }
+        },
+        {
+          "id": "ethun",
+          "phase": "unshield",
+          "name": "Ethereum",
+          "what": "unshield",
+          "host": "RailgunSmartWallet · Unshield",
+          "operator": "pub",
+          "gets": [
+            {
+              "lane": "asset",
+              "kind": "reads"
+            },
+            {
+              "lane": "proof",
+              "kind": "reads"
+            },
+            {
+              "lane": "rcpt",
+              "kind": "reads"
+            },
+            {
+              "lane": "wamt",
+              "kind": "reads"
+            }
+          ],
+          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "watch": {
+            "publicObserver": {
+              "mark": "sees",
+              "text": "Everything inside the pool is hidden, including which shield funds which unshield.",
+              "quoted": true
+            },
+            "chainAnalyst": {
+              "mark": "sees",
+              "text": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+              "quoted": true,
+              "onThisTrip": "On this trip: a common amount, after a random wait, through a broadcaster to a fresh address."
+            },
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+              "quoted": true,
+              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+            },
+            "futureAdversary": {
+              "mark": "sees",
+              "text": "Notes are encrypted with a post-quantum scheme, so the chain keeps nothing an elliptic-curve break opens."
+            }
+          }
+        },
+        {
+          "id": "ppoi2",
+          "phase": "unshield",
+          "name": "PPoI node",
+          "what": "the new notes' PPoI",
+          "host": "ppoi.fdi.network",
+          "operator": "fdi",
+          "gets": [
+            {
+              "lane": "xip",
+              "kind": "reads"
+            },
+            {
+              "lane": "poi",
+              "kind": "reads"
+            }
+          ],
+          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "watch": {
+            "privilegedInsider": {
+              "mark": "sees",
+              "text": "After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+              "quoted": true
+            }
+          }
+        }
+      ],
+      "places": {
+        "home1": {
+          "name": "Your machine",
+          "what": "first start",
+          "host": "RailOxide, with your Ethereum node at 127.0.0.1:8545",
+          "text": "All keys derive from your phrase on this device. In the first-start setup you set your own Ethereum node as the direct endpoint for reads. Balance reads, the nonce and the shield's gas estimate go there and stay on your machine. One public endpoint is kept, for submissions only.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        },
+        "pool": {
+          "name": "The pool",
+          "host": "RailgunSmartWallet · one tree of note commitments",
+          "text": "A note is a private record of value in one token. A spend proves it owns a note in the tree without showing which one. The PPoI is a second proof, that the note descends from listed shields. Wallets and broadcasters check it, the contract does not. The token is the one line that crosses, because an unshield names it. You wait a random time, until many others have moved funds in and out."
+        },
+        "home2": {
+          "name": "Your machine",
+          "what": "relaunch",
+          "host": "the same app, unlocked again",
+          "text": "The proof and the PPoI are built here, from local notes and the local copy of the lists. The app shows recipient, amount and fee before it sends. The recipient is an address nobody has seen.",
+          "keeps": [
+            {
+              "lane": "key",
+              "kind": "reads"
+            },
+            {
+              "lane": "zk",
+              "kind": "reads"
+            }
+          ]
+        }
+      },
+      "verdicts": {
+        "publicObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Everything inside the pool is hidden, including which shield funds which unshield.",
+          "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.",
+          "note": "The review's verdict today, on the advised trip. This design changes nothing here.",
+          "advised": "Link private"
+        },
+        "chainAnalyst": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "The candidates for an unshield are the shields of the same token.",
+          "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+          "note": "The review's verdict today, on the advised trip. This design changes nothing here.",
+          "advised": "Link private"
+        },
+        "networkObserver": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
+          "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them.",
+          "note": "The review's verdict today, with your own Ethereum node for the reads. That step stays yours in this design.",
+          "advised": "Link private"
+        },
+        "privilegedInsider": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
+          "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+          "note": "The review's verdict today, on the advised trip. The one change concerns the exit window, the time you have to leave before a change.",
+          "advised": "Link private",
+          "asks": [
+            "Upgrades wait 30 days instead of 7, which makes the exit window green."
+          ]
+        },
+        "futureAdversary": {
+          "sentiment": "good",
+          "value": "Link private",
+          "short": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
+          "more": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
+          "note": "Projected for this design. The assumption that remains: the post-quantum scheme holds.",
+          "advised": "Link exposed",
+          "asks": [
+            "Notes are encrypted with a post-quantum scheme.",
+            "Shields and transfer notes publish no viewing key that an elliptic-curve break recovers."
+          ]
+        }
+      },
+      "initialStop": "ethsh"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+---
+title: "Riding the private line"
+description: "Today we ride the private lines. Privacy Pools v2 and Railgun, with real ETH, noting down every station that got a look at us."
+publishedOn: "2026-12-17"
+authorId: l2beat_research
+tag: Research
+---
+
+Austin Griffith's Ethereum Transit Authority ([ethereumtransitauthority.com](https://ethereumtransitauthority.com)) maps every intermediary your data passes on an ordinary Ethereum transaction. Today we ride the private lines. Privacy Pools v2 and Railgun, with real ETH, noting down every station that got a look at us.
+
+The maps read like his: one line per piece of your data, one stop per party that receives it. Time runs left to right. A line that shows up on both sides of the pool is how somebody ties your exit to your entry.
+
+<!-- figure: how-to-read -->
+
+<!-- figure: privacy-pools-default -->
+
+## Who's watching
+
+We rate every privacy protocol against five adversaries: anyone reading the chain, an analyst, whoever sees your connection, the operator or insider and a future code-breaker. On the maps they sit under the lines, tapping one lights up the stops it watches.
+
+<!-- figure: watchers -->
+
+Each map has tabs. The default trip is the app the way it is handed to you. The advised trip takes every step of our review's advice. Pick "compare with" on any trip and the other one shows through as ghosts.
+
+## Privacy Pools v2, off the shelf
+
+> open privacypools.com, connect your wallet, deposit\
+> come back later, withdraw\
+> 18 stops :(
+
+0xbow runs 7 of them: the site, the feeds, the screening and the only relayer the app offers.
+
+The black line is your IP address. It is exposed at 13 stops, on both sides of the pool.
+
+The pink line is your deposit address, and it should end at the pool. It doesn't. When you come back to withdraw, your wallet reconnects, the app opens on the deposit screen and asks for your balance every 20 seconds. Alchemy gets the deposit address next to your IP, under 0xbow's API key, in the very session you withdraw in. Your wallet's own servers get it too, of course.
+
+<!-- figure: who-gets-what -->
+
+The zk proof does its job, but privacy is violated all around it. Whoever sees your connection: red. The operator: red.
+
+<!-- figure: stop-13 -->
+
+## Same trip, with advice
+
+Can users do something? Yes, seven steps of it. Three of them change a colour on the map:
+
+Turn on NymVPN (paid) with the Random profile before anything else, and reconnect it before each session. Tor (free) would be the obvious pick, but 0xbow's relayer turns Tor exits away.
+
+Let nobody serve you the app. Import the release into your own IPFS node and open it by its hash. The hash pins the code, so there is no quietly different version next time.
+
+Withdraw in a private window with the account key instead of a wallet. Let the relayer pay the gas and send to a fresh address.
+
+The result is a quieter ride. Your IP gets off at the first stop, the VPN's entry. Everyone after it sees a stand-in. The deposit address never reaches the exit side. The hosted site, Alchemy and LI.FI are off the map.
+
+Whoever sees your connection goes from red to green. The operator goes from red to yellow.
+
+<!-- figure: privacy-pools-advised -->
+
+## Why only yellow?
+
+Because no step gets rid of 0xbow. It still runs 5 of the stops, and its strongest powers don't touch the network:
+
+Its ASP can publish a new approved list at any time, and every private spend must prove against the latest one. A list without your deposit freezes every note descending from it. A list with few deposits shrinks your anonymity set.
+
+The app takes each recipient's viewing key from 0xbow's feed and never checks it against the chain. A swapped key lets 0xbow read that transfer.
+
+A multisig can upgrade the four core contracts without delay.
+
+## Railgun, through RailOxide
+
+We rate Railgun with RailOxide, the most private released open-source client we found. Tor is built in, and the devs fixed all the leaks we could identify.
+
+The default trip has 20 stops. Six public RPCs get the reads that name you, each over its own Tor circuit, so only timing ties them together.
+
+One step fixes that: run your own Ethereum node and point the reads at it. The reads that name you now stay on your machine. 18 stops, and the network observer goes green.
+
+One host comes back three times, the PPoI node. It sees a Tor exit every time and your new notes once, blinded. No operator holds a viewing key, and upgrades wait 7 days. Four of five adversaries: green.
+
+<!-- figure: railgun-advised -->
+
+## Two ways to screen
+
+Both lines screen deposits. The difference is where the bouncer stands.
+
+Privacy Pools puts him in the contract. Every private spend must prove against 0xbow's latest list, whoever writes the list holds the door. And you can get thrown out, even if you had been approved before.
+
+Railgun's contracts check nothing. The bouncer lives in the wallet: RailOxide spends only notes that carry a proof of innocence (PPoI). A list provider reads your public shield and lists it after an hour, or refuses it. A refused shield can still leave, you just broadcast that exit yourself. Some relayers also require PPoI's, even if a wallet does not.
+
+<!-- figure: screening -->
+
+## Fear the code-breaker
+
+Red on both lines, and no user steps help.
+
+In Privacy Pools v2 every account's viewing public key sits onchain, and deposit and change notes go to your own key. Once elliptic curves break, depositors and senders are exposed as well as recipients. In Railgun a break recovers every user's viewing key from onchain data alone.
+
+<!-- figure: future-adversary -->
+
+## How we would like to ride
+
+Look at the advised trip again. We ask you to wrap your whole computer in a VPN, run an IPFS node and open a private window. That is a lot of work for one withdrawal, and none of it should be yours.
+
+The Privacy Pools map has a third tab: the same trip, with every point of our review fixed by the project. All greens, and all that is left to you is to wait a while and use a fresh address. Here is what it takes.
+
+The route is built in: anon-rpc ([github.com/ethereum/anon-rpc](https://github.com/ethereum/anon-rpc)) is an open standard for exactly this: the app hands its requests to a small pinned worker, and the worker sends them through Tor or a mixnet. Privacy Pools already ships it as an option, off by default. On the ideal trip it is on, in the app and in the wallet, with a route of its own for each account and each session.
+
+The app arrives by its hash, a pinned onchain release we can reproduce from the source code.
+
+The ASP guards the entry only. It can refuse a deposit, but a listed deposit stays listed.
+
+An upgrade waits 30 days, so you can leave before it.
+
+Your deposit's label is checked once, at its first spend. Later notes carry none, so no payee can date your deposit.
+
+Notes are encrypted with a post-quantum scheme, so the chain keeps nothing to decrypt later.
+
+<!-- figure: privacy-pools-ideal -->
+
+## Mind the gap
+
+Every line has intermediaries. What matters is what each one can see, what it can do to you and whether you can still get off.
+
+<!-- figure: scoreboard -->
+
+Riders: the ideal trip is what you can ask for. Projects: it is what we look for.
+
+Privacy Pools v2 map: [ethbeat.org/publications/riding-the-private-line#privacy-pools-map](#privacy-pools-map)
+
+Railgun map: [ethbeat.org/publications/riding-the-private-line#railgun-map](#railgun-map)
+
+Every rating, with sources and the steps to stay private: [ethbeat.org/privacy](/privacy)
+
+The original: [ethereumtransitauthority.com](https://ethereumtransitauthority.com)

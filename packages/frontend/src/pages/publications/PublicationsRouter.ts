@@ -12,6 +12,8 @@ import { getPublicationsData } from './getPublicationsData'
 import { getGovernancePublicationData } from './governance/getGovernancePublicationData'
 import { getMonthlyUpdateData } from './monthly-updates/getMonthlyUpdateData'
 import { getOtherPublicationData } from './other-publications/getOtherPublicationData'
+import { getRidingThePrivateLineData } from './riding-the-private-line/getRidingThePrivateLineData'
+import { RIDING_THE_PRIVATE_LINE_ID } from './riding-the-private-line/paths'
 
 export function createPublicationsRouter(
   manifest: Manifest,
@@ -58,6 +60,12 @@ export function createPublicationsRouter(
       }
       if (otherPublication?.id === PRIVACY_METHODOLOGY_ID) {
         data = await getPrivacyMethodologyData(
+          manifest,
+          otherPublication,
+          req.originalUrl,
+        )
+      } else if (otherPublication?.id === RIDING_THE_PRIVATE_LINE_ID) {
+        data = await getRidingThePrivateLineData(
           manifest,
           otherPublication,
           req.originalUrl,
