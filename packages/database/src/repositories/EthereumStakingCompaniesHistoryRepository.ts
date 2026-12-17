@@ -49,7 +49,8 @@ function toRow(
 export class EthereumStakingCompaniesHistoryRepository extends BaseRepository {
   /**
    * Swaps every frame for those of a newer release in one transaction, so
-   * the frames a reader gets never mix two releases.
+   * the frames a reader gets never mix two releases. Frames that do not run
+   * past the stored ones are not a newer release, and are left out.
    */
   async replaceAll(
     records: EthereumStakingCompaniesHistoryRecord[],
@@ -61,6 +62,11 @@ export class EthereumStakingCompaniesHistoryRepository extends BaseRepository {
       await sql`LOCK TABLE "EthereumStakingCompaniesHistory" IN EXCLUSIVE MODE`.execute(
         this.db,
       )
+      // Checked under the lock: a writer that waited for it may hold a
+      // release older than the one stored meanwhile.
+      const stored = await this.findLatest()
+      const epoch = Math.max(...records.map((record) => record.epoch))
+      if (stored && stored.epoch >= epoch) return
       await this.db.deleteFrom('EthereumStakingCompaniesHistory').execute()
       await this.batch(rows, 1_000, async (batch) => {
         await this.db

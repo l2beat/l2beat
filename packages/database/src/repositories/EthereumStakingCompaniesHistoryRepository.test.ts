@@ -40,6 +40,15 @@ describeDatabase(EthereumStakingCompaniesHistoryRepository.name, (db) => {
     expect(await repository.getAll()).toEqual([frame(1), frame(2)])
   })
 
+  it('keeps the stored frames when the release is not newer', async () => {
+    await repository.replaceAll([frame(1), frame(2), frame(3)])
+
+    await repository.replaceAll([frame(0), frame(2)])
+    await repository.replaceAll([frame(2), frame(3)])
+
+    expect(await repository.getAll()).toEqual([frame(1), frame(2), frame(3)])
+  })
+
   it('finds the latest frame', async () => {
     expect(await repository.findLatest()).toEqual(undefined)
 
