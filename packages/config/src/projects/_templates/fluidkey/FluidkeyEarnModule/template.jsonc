@@ -4,8 +4,9 @@
   "description": "Safe module used for Fluidkey auto-earn. Authorized relayers can deposit tokens into the vault selected by the Safe's configuration hash, with vault shares credited to that Safe. The module owner publishes configurations, but selecting a different hash requires a call from the Safe.",
   "category": "core",
   "retirement": {
-    "kind": "user",
-    "reason": "Immutable Safe module enabled directly on user Safes."
+    "kind": "protocol",
+    "standalone": true,
+    "reason": "The owner can remove all authorized relayers via removeAuthorizedRelayer, disabling signature-based autoEarn calls without user migration until the owner adds a new relayer. Irreversible retirement requires transferring or renouncing ownership."
   },
   "ignoreRelatives": ["wrappedNative", "NATIVE_TOKEN"],
   "fields": {
@@ -14,6 +15,7 @@
       "permissions": [
         {
           "type": "interact",
+          "retires": true,
           "description": "publish vault configurations, manage authorized relayers, and initiate deposits into the configurations selected by enabled Safes. Changing a Safe's selected configuration hash requires a call from that Safe."
         }
       ]
