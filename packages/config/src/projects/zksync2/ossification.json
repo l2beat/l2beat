@@ -229,6 +229,22 @@
       "transaction": "0x91c65b4e1f2415b7da5290bb144f0e97c0d735999dd01fbd093a172c38483c97",
       "updateId": "11f5e2d6",
       "reason": "Matter Labs Multisig, via the EraChainAdminProxy, raised Era's execution delay on the ValidatorTimelock from 3h to 1d (ZIP-17), dating diffHistory entry 11f5e2d6 at block 26141812."
+    },
+    {
+      "timestamp": 1797430307,
+      "type": "code",
+      "contract": "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d",
+      "transaction": "0xd7638832035594c79c0069b0097936d1958757d4f390a72166f980b612796943",
+      "updateId": "978b2914",
+      "reason": "Matter Labs Multisig upgraded the EraMultisigValidator to members that sign with one-time keys. The same transaction registered 8 key pools and set the threshold to zero (ThresholdChanged event), which turned off the required approvals for batch execution until the next event."
+    },
+    {
+      "timestamp": 1797505667,
+      "type": "state",
+      "contract": "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d",
+      "transaction": "0x3820ced548027179b398becb190ea299d1651d6753df626645defab63ae561db",
+      "updateId": "978b2914",
+      "reason": "Matter Labs Multisig set the EraMultisigValidator threshold from zero back to three approvals (ThresholdChanged event), 21 hours after the upgrade to one-time keys."
     }
   ],
   "ignoredUpdates": ["bff2a528"],

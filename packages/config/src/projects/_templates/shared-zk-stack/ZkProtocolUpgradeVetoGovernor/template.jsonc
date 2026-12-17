@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "category": "gov",
+  "description": "Optimistic governor for protocol upgrades (ZIPs). Only the council governor {{COUNCIL}} can submit proposals, which pass by default after a {{votingDelay_formatted}} delay and a {{votingPeriod_formatted}} veto period. Delegated ZK tokens can veto a proposal with {{currentVetoThreshold_MTokens}}M votes. Reaching {{minorVetoExtensionThresholdPct}}% of that threshold extends the veto period once by {{votingPeriodExtension_formatted}}. The veto guardian can veto a proposal alone. The veto override role can revive any vetoed proposal within {{vetoOverrideDuration_formatted}} after the veto period ends.",
+  "ignoreInWatchMode": ["clock"],
+  "ignoreMethods": [
+    "guardianVetoed",
+    "isVetoOverridden",
+    "proposalDeadline",
+    "proposalEta",
+    "proposalNeedsQueuing",
+    "proposalProposer",
+    "proposalSnapshot",
+    "proposalVotes",
+    "quorum", // always 0, proposals pass without votes
+    "state",
+    "vetoThreshold",
+    // the inherited fraction of supply threshold is disabled in the code
+    "vetoThresholdDenominator",
+    "vetoThresholdNumerator"
+  ],
+  "fields": {
+    "owner": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract."
+        }
+      ]
+    },
+    "COUNCIL": {
+      "severity": "HIGH",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones."
+        }
+      ]
+    },
+    "vetoGuardian": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "veto protocol upgrade proposals before and during the veto period."
+        }
+      ]
+    },
+    "vetoOverrideRole": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "revive a vetoed protocol upgrade proposal within {{vetoOverrideDuration_formatted}} after its veto period ends."
+        }
+      ]
+    },
+    "timelock": { "severity": "HIGH" },
+    "currentVetoThreshold": {
+      "severity": "HIGH",
+      "handler": {
+        "type": "call",
+        "method": "vetoThreshold",
+        "args": ["{{ clock }}"]
+      }
+    },
+    "currentVetoThreshold_MTokens": {
+      "severity": "HIGH", // formatted twin of currentVetoThreshold
+      "handler": {
+        "type": "call",
+        "method": "vetoThreshold",
+        "args": ["{{ clock }}"]
+      },
+      "edit": ["format", "Undecimal24"]
+    },
+    "votingDelay": { "severity": "HIGH" },
+    "votingDelay_formatted": {
+      "severity": "HIGH",
+      "handler": { "type": "call", "method": "votingDelay", "args": [] },
+      "edit": ["format", "FormatSeconds"]
+    },
+    "votingPeriod": {
+      "severity": "HIGH",
+      "description": "Time during which token holders can vote to veto a proposal."
+    },
+    "votingPeriod_formatted": {
+      "severity": "HIGH",
+      "handler": { "type": "call", "method": "votingPeriod", "args": [] },
+      "edit": ["format", "FormatSeconds"]
+    },
+    "votingPeriodExtension": { "severity": "HIGH" },
+    "votingPeriodExtension_formatted": {
+      "severity": "HIGH",
+      "handler": {
+        "type": "call",
+        "method": "votingPeriodExtension",
+        "args": []
+      },
+      "edit": ["format", "FormatSeconds"]
+    },
+    "minorVetoExtensionThresholdPct": {
+      "severity": "HIGH",
+      "description": "Share of the veto threshold (in percent) that triggers the one-time extension of the veto period."
+    },
+    "vetoOverrideDuration": { "severity": "HIGH" },
+    "vetoOverrideDuration_formatted": {
+      "severity": "HIGH",
+      "handler": {
+        "type": "call",
+        "method": "vetoOverrideDuration",
+        "args": []
+      },
+      "edit": ["format", "FormatSeconds"]
+    },
+    "proposalCreatedCount": {
+      "handler": {
+        "type": "eventCount",
+        "topics": [
+          "0x7d84a6263ae0d98d3329bd7b46bb4e8d6f98cd35a7adb45c274c8b7fd5ebd5e0"
+        ] // ProposalCreated(uint256 proposalId, address proposer, address[] targets, uint256[] values, string[] signatures, bytes[] calldatas, uint256 voteStart, uint256 voteEnd, string description)
+      }
+    },
+    "proposalQueuedCount": {
+      "handler": {
+        "type": "eventCount",
+        "topics": [
+          "0x9a2e42fd6722813d69113e7d0079d3d940171428df7373df9c7f7617cfda2892"
+        ] // ProposalQueued(uint256 proposalId, uint256 etaSeconds)
+      }
+    },
+    "guardianVetoedProposals": {
+      "description": "Proposals vetoed by the veto guardian.",
+      "handler": {
+        "type": "event",
+        "select": "proposalId",
+        "add": { "event": "ProposalVetoedByGuardian" }
+      }
+    },
+    "vetoOverriddenProposals": {
+      "description": "Vetoed proposals revived by the veto override role.",
+      "handler": {
+        "type": "event",
+        "select": "proposalId",
+        "add": { "event": "VetoOverridden" }
+      }
+    }
+  }
+}

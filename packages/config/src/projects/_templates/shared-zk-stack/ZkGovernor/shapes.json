@@ -25,5 +25,11 @@
     "address": "zksync:0xB99860AD8B1de3376d8b4c5f4D52Efa46e413A8c",
     "chain": "zksync2",
     "blockNumber": 72971277
+  },
+  "ZkProtocolGovernor_v2.sol": {
+    "hash": "0xdd17cee0b4083592e690189b9ca4eb2ced7ac983ef6bce111c6938d4646daaca",
+    "address": "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718",
+    "chain": "zksync2",
+    "blockNumber": 73391638
   }
 }
