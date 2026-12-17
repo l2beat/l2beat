@@ -126,8 +126,20 @@ export const tacitPayParties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'If the relay refuses a spend, the page lets you submit it yourself. You need a funded wallet with no public link to your deposit.',
+      sentiment: 'good',
+      text: 'If the relay refuses, choose wallet submission on the same page. Pay gas from a wallet with no public link to your deposit.',
+      sources: [
+        { title: 'Switch to wallet submission', url: PAGE + '#L5564-L5575' },
+        {
+          title: 'Wallet submission skips the quote',
+          url: PAGE + '#L2840-L2849',
+        },
+        {
+          contract: 'TacitEvmPool',
+          title:
+            'The withdrawal proof binds the recipient independently of the sender',
+        },
+      ],
     },
     take: {
       sentiment: 'good',

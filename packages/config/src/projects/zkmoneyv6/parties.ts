@@ -112,12 +112,16 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'You can replace a missing withdrawal or refund signer by registering the approved enclave on AWS Nitro. To bypass a censoring Aztec committee yourself, you must post a bond, win selection and prove the block.',
+      sentiment: 'bad',
+      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Bypassing a censoring Aztec committee also requires a bond, selection and a block proof.',
       sources: [
         {
           contract: 'TeeRegistry',
-          title: 'One approved image for all portals',
+          title: 'Registration requires an attestation for the approved image',
+        },
+        {
+          contract: 'OxidePortal',
+          title: 'Withdrawals require a registered signer',
         },
         {
           title: 'Aztec’s bonded escape hatch',
@@ -126,8 +130,18 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     take: {
-      sentiment: 'warning',
-      text: 'Aztec Labs’ deployer can redirect future payments by changing the name resolver or approving new code for the previous deposit factory.',
+      sentiment: 'bad',
+      text: 'Every refund also requires a registered signature. If you lack one and no signer remains or can register, your funds are stuck.',
+      sources: [
+        {
+          contract: 'OxidePortal',
+          title: 'Signature checks on all three refund paths',
+        },
+        {
+          contract: 'TeeRegistry',
+          title: 'Registration of replacement signers',
+        },
+      ],
     },
   },
   codebreaker: {

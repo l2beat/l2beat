@@ -81,12 +81,13 @@ export const cloakedParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: 'For a typed name, Cloaked’s API picks the destination and the vault checks only the name.',
+      text: 'Cloaked’s API supplies the address you share. A substituted address would divert that payment.',
       sources: [
         {
-          contract: 'OffchainResolver',
           title:
-            "Name lookups return the signed answer through the payer's RPC",
+            'The app requests a new address from the payment-address endpoint',
+          url: 'https://app.clkd.xyz/_next/static/chunks/1796-4717dfdbaaa74a2a.js',
+          checked: '2026-12-16',
         },
       ],
     },
@@ -101,8 +102,15 @@ export const cloakedParties = defineParties({
       text: 'No contract role stands between an address and its key.',
     },
     take: {
-      sentiment: 'warning',
-      text: 'The resolver signer or the owner of clkd.eth can redirect a payment made by name. Sharing a fresh address bypasses both.',
+      sentiment: 'good',
+      text: 'A payment to a fresh address goes directly to that address. Neither the resolver signer nor the owner of clkd.eth can redirect it.',
+      sources: [
+        { contract: 'OffchainResolver' },
+        {
+          title: 'Address derived from the recipient’s keys',
+          url: STEALTH + 'shared/genStealthAddress.ts#L17-L58',
+        },
+      ],
     },
   },
   codebreaker: {
@@ -142,7 +150,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Share a payment link or a fresh address for each payment instead of your name.',
+    text: 'Share a fresh address for each payment. A payment link lets Cloaked choose the address for the payer. A name lets the resolver redirect the payment.',
   },
   {
     name: 'Spend',

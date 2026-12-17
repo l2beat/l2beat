@@ -36,7 +36,7 @@ export const strk20Parties = defineParties({
   app: {
     see: {
       sentiment: 'good',
-      text: 'Loading the verified Bramble release unpacked prevents automatic updates from gaining access to your viewing keys.',
+      text: 'The verified, unpacked Bramble release keeps automatic updates off. A store update could read your viewing keys.',
       sources: [
         { title: 'Bramble build instructions', url: BRAMBLE + 'BUILDING.md' },
       ],

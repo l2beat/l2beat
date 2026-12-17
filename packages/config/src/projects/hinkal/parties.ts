@@ -128,8 +128,16 @@ export function hinkalParties(v: { upgradeDelay: string }) {
         ],
       },
       take: {
-        sentiment: 'warning',
-        text: "A NEAR Intents bridge pays the deposit address Hinkal's quote returns, unchecked.",
+        sentiment: 'good',
+        text: 'For an ETH payment on Ethereum, the wallet checks the enclave’s inputs, outputs, totals and message before signing.',
+        sources: [
+          {
+            title:
+              'Hinkal Wallet 0.0.65 checks the proposed spend (ENCLAVE_PREPARE_TX)',
+            url: REFERENCE_APP.url,
+            checked: REFERENCE_APP.checked,
+          },
+        ],
       },
     },
     keyholders: {
@@ -188,6 +196,10 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Shield',
     text: 'Shield ETH, the token with the most depositors who keep funds in the pool.',
+  },
+  {
+    name: 'Pay',
+    text: 'Pay ETH directly on Ethereum. Skip scheduled sends and deposit addresses. A NEAR Intents bridge quote can direct funds to an unchecked address.',
   },
   {
     name: 'Wait',

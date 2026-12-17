@@ -42,7 +42,7 @@ export function privacyPoolsParties(multisig: string) {
     app: {
       see: {
         sentiment: 'good',
-        text: 'Loading the verified Ambire extension unpacked in both profiles prevents automatic updates from reading your private phrase.',
+        text: 'Installing the verified Ambire release unpacked in both profiles prevents automatic updates. A store update could read your private phrase.',
         sources: [
           {
             title: 'Ambire release archive and checksums',
@@ -91,8 +91,24 @@ export function privacyPoolsParties(multisig: string) {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'Ambire requests quotes from two relayers. It cannot submit directly. Independent withdrawal of Ambire notes without either relayer remains unverified.',
+        text: 'Ambire needs a relayer. The pool accepts direct withdrawals, but independent recovery and submission from an Ambire phrase remain unverified.',
         sources: [
+          {
+            contract: 'PrivacyPoolETH',
+            title: 'Direct withdrawal with a proof bound to the caller',
+          },
+          {
+            title: 'Pool history from the RPC if the snapshot fails',
+            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L94',
+          },
+          {
+            title: 'Approved list from the latest onchain IPFS reference',
+            url: KOHAKU + 'data/ipfsAsp.service.ts#L26-L51',
+          },
+          {
+            title: 'Local withdrawal proof',
+            url: KOHAKU + 'state/thunks/withdrawThunk.ts#L42-L122',
+          },
           {
             title: 'Relayer selection',
             url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
@@ -112,12 +128,16 @@ export function privacyPoolsParties(multisig: string) {
     },
     keyholders: {
       see: {
-        sentiment: 'warning',
-        text: 'An ASP postman can restrict the approved list to one real deposit, identifying its next withdrawal.',
+        sentiment: 'bad',
+        text: 'The ASP postman can link the next withdrawal to a deposit by approving only that deposit. Ambire checks that the list matches the published root. It does not count real deposits.',
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
             title: 'updateRoot: the postman sets a new root with no delay',
+          },
+          {
+            title: 'Checks on the published list',
+            url: KOHAKU + 'state/thunks/syncAspThunk.ts#L22-L57',
           },
         ],
       },

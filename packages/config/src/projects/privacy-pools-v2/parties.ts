@@ -134,9 +134,14 @@ export function privacyPoolsV2Parties(multisig: string) {
     },
     keyholders: {
       see: {
-        sentiment: 'warning',
-        text: 'The ASP postman can narrow the next spend to one real label, even in a long list.',
+        sentiment: 'bad',
+        text: 'The ASP postman can link the next spend to a deposit by approving only that deposit alongside decoys.',
         sources: [
+          { section: 'privacy-approved-list' },
+          {
+            contract: 'PoolVault',
+            title: 'Spends must use the latest approved root',
+          },
           {
             contract: 'ASPRegistry',
             title: 'updateASPRoot: the postman sets a new root with no delay',
