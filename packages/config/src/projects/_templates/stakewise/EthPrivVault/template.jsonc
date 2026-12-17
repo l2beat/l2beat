@@ -34,12 +34,8 @@
       "severity": "HIGH",
       "permissions": [
         {
-          "type": "upgrade",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry."
-        },
-        {
           "type": "interact",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay."
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
         }
       ]
     },

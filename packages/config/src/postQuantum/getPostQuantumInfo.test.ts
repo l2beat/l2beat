@@ -222,7 +222,7 @@ describe(getPostQuantumInfo.name, () => {
         name: 'NxvMultisig',
         primitives: ['ECDSA'],
         kind: 'signerMigration',
-        actorType: 'safe',
+        actorType: 'multisig',
       },
       {
         address: MULTISIG,

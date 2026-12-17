@@ -18,6 +18,10 @@
         {
           "type": "act",
           "delay": "{{noticePeriod}}"
+        },
+        {
+          "type": "interact",
+          "description": "transfer mastership of the UpgradeGatekeeper."
         }
       ]
     }

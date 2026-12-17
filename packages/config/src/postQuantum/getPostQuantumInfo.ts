@@ -118,7 +118,7 @@ export function getPostQuantumInfo(
           ...(included.get(address) ?? []),
         ]),
         kind: 'signerMigration',
-        actorType: 'safe',
+        actorType: entry.proxyType === 'gnosis safe' ? 'safe' : 'multisig',
       })
       continue
     }

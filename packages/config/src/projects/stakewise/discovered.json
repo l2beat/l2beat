@@ -102,17 +102,12 @@
         "isCollateralized": true,
         "isStateUpdateRequired": false,
         "metaVault": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
-        "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
         "subVaultsTotalAssets": "7019275926077722269864"
       },
       "fieldMeta": {
-        "metaVaultAdmin": {
-          "severity": "HIGH",
-          "description": "Admin of the parent meta vault."
-        },
         "getSubVaults": {
           "severity": "HIGH",
           "description": "Vaults this meta vault deposits into."
@@ -611,17 +606,12 @@
         "isCollateralized": true,
         "isStateUpdateRequired": false,
         "metaVault": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
-        "metaVaultAdmin": "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae",
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2222,
         "subVaultsTotalAssets": "7019275926076690711749"
       },
       "fieldMeta": {
-        "metaVaultAdmin": {
-          "severity": "HIGH",
-          "description": "Admin of the parent meta vault."
-        },
         "getSubVaults": {
           "severity": "HIGH",
           "description": "Vaults this meta vault deposits into."
@@ -4834,7 +4824,7 @@
   },
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
-    "gnosisSafeModules/RealityModule": "0xfbe5f8dc1826b76134f40330ec119844ecd8fb23aabfff64cbac3790e1f5110f",
+    "gnosisSafeModules/RealityModule": "0x6bbcd3e712c75c35c02dfdd703d6201ded47748f91adb3a3647b437821b3fba7",
     "stakewise/CuratorsRegistry": "0xae6d6fc19a90f5baead836f2abfa36a3beade79a8bbe6f5ed3620902f8e9beac",
     "stakewise/DepositDataRegistry": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "stakewise/EthFoxVault": "0x61a4843d426c3a9e12489230f451240741808a2b1dd66944c5844e59b30bcd9e",
@@ -4854,12 +4844,12 @@
     "stakewise/PriceFeed": "0xd2fc722cf8dc5fdb0cbe20902745c9c449c61558d7365e401884b07d77f233a3",
     "stakewise/RealityETH": "0xc594a3277c6f6b9af46428430fa4a17a882b9258aefddcc89d7d46e5f47d8ae1",
     "stakewise/SharedMevEscrow": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "stakewise/SubVaultsRegistry": "0x4b8ec6f787f15a672b9e56cccd3828fe05cc40dcea49d0f96131e3fcc91420d2",
+    "stakewise/SubVaultsRegistry": "0x4e9a9b57439908a1063099dd1fb5a68323346dff276003a3b32966826b534343",
     "stakewise/VaultFactory": "0xb57253ef298ddd93d314ff0fd82613b2e012f4bf9e00501a63d73cae35416264",
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0x0a9225cde919a28b1b8d238454a1d6875b0137671da4d43d4c8f5d9dd6f73ad5",
+  "permissionsConfigHash": "0x3a2f1dd3f224c961618f93d5d92d8dc50b398cbe5ecbd6a956e7b425b021f49d",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -4958,7 +4948,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -4972,43 +4962,21 @@
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
           ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin",
-          "via": [
-            { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
-          ]
         }
-      ],
-      "eoaWithUpgradePermissions": true
+      ]
     },
     "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         },
         {
           "permission": "interact",
           "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
       ]
@@ -5017,26 +4985,14 @@
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
-          "description": "add and eject sub-vaults and appoint the sub-vaults curator.",
-          "role": ".metaVaultAdmin"
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
-          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay.",
           "role": ".admin"
         },
         {
           "permission": "interact",
-          "from": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
-          "description": "add and eject sub-vaults and appoint the sub-vaults curator.",
-          "role": ".metaVaultAdmin"
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
-          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay.",
           "role": ".admin"
         },
         {
@@ -5044,30 +5000,6 @@
           "from": "eth:0x9Fc8C7F3C1ff6d0DF39EcB5870884d59777Ea2Bb",
           "description": "publish the Merkle root of osToken positions open to forced redemption and appoint the positions manager, with no delay.",
           "role": ".owner"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
-          "description": "upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".metaVaultAdmin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
-          "description": "upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".metaVaultAdmin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin"
         }
       ]
     },
@@ -5156,7 +5088,7 @@
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin",
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
@@ -5170,18 +5102,8 @@
           "via": [
             { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
           ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin",
-          "via": [
-            { "address": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222" }
-          ]
         }
-      ],
-      "eoaWithUpgradePermissions": true
+      ]
     },
     "eth:0x671D846eCd7D945011912a6fa42E6F3E39eD0569": {
       "receivedPermissions": [
@@ -5208,13 +5130,7 @@
         {
           "permission": "interact",
           "from": "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
       ]
@@ -5234,13 +5150,7 @@
         {
           "permission": "interact",
           "from": "eth:0x4AafdB911085dd7703e57951279744DD713f744d",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x4AafdB911085dd7703e57951279744DD713f744d",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
       ]
@@ -5250,24 +5160,17 @@
         {
           "permission": "interact",
           "from": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
-      ],
-      "eoaWithUpgradePermissions": true
+      ]
     },
     "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222": {
       "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         },
         {
@@ -5275,12 +5178,6 @@
           "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
           "description": "decide which addresses may deposit into and mint osToken from this vault.",
           "role": ".whitelister"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xB266274F55e784689e97b7E363B0666d92e6305B",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
-          "role": ".admin"
         }
       ]
     },
@@ -5315,17 +5212,10 @@
         {
           "permission": "interact",
           "from": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
-      ],
-      "eoaWithUpgradePermissions": true
+      ]
     },
     "eth:0xAcdC961c6DDEE379B0771d19F08dD9E5D949D7db": {
       "receivedPermissions": [
@@ -5436,13 +5326,7 @@
         {
           "permission": "interact",
           "from": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df",
-          "description": "appoint the keys manager, fee recipient and blocklist manager, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the keys manager, fee recipient and blocklist manager, and upgrade the vault to the next implementation approved by the vault registry, with no delay.",
           "role": ".admin"
         }
       ]
@@ -5482,13 +5366,7 @@
         {
           "permission": "interact",
           "from": "eth:0xAC0F906E433d58FA868F936E8A43230473652885",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, with no delay.",
-          "role": ".admin"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xAC0F906E433d58FA868F936E8A43230473652885",
-          "description": "upgrade the vault to the next implementation approved by the DAO in VaultsRegistry.",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
           "role": ".admin"
         }
       ]

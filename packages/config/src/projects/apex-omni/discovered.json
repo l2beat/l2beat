@@ -143,7 +143,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -533,7 +533,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -793,7 +793,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1022,7 +1022,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1480,7 +1480,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -3027,16 +3027,10 @@
     "ethereum": 26606165,
     "mantle": 104426047
   },
-  "permissionsConfigHash": "0xfdc92018fa36ae6e22b4aa84ebab1fc7f0542c3bc42875d30d71349320d07095",
+  "permissionsConfigHash": "0x3561c4d505ce16172bc11aea0cfab1b5df01a0941d4afee9e27ed80635f0caab",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
       "directlyReceivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
         {
           "permission": "upgrade",
           "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
@@ -3063,6 +3057,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3072,15 +3072,6 @@
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "description": "change the network governor, validator set, L1 gateway and cross-chain synchronization services.",
           "role": ".networkGovernor"
-        },
-        {
-          "permission": "interact",
-          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
-          "description": "transfer mastership.",
-          "role": ".getMaster",
-          "via": [
-            { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
-          ]
         },
         {
           "permission": "interact",
@@ -3126,12 +3117,6 @@
     "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": {
       "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
-        {
           "permission": "upgrade",
           "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
           "role": "admin"
@@ -3147,6 +3132,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3156,15 +3147,6 @@
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
           "description": "change the network governor, validator set, L1 gateway and cross-chain synchronization services.",
           "role": ".networkGovernor"
-        },
-        {
-          "permission": "interact",
-          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
-          "description": "transfer mastership.",
-          "role": ".getMaster",
-          "via": [
-            { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
-          ]
         },
         {
           "permission": "interact",
@@ -3210,12 +3192,6 @@
     "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": {
       "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
-        {
           "permission": "upgrade",
           "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
           "role": "admin"
@@ -3231,6 +3207,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3240,15 +3222,6 @@
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
           "description": "change the network governor, validator set, L1 gateway and cross-chain synchronization services.",
           "role": ".networkGovernor"
-        },
-        {
-          "permission": "interact",
-          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
-          "description": "transfer mastership.",
-          "role": ".getMaster",
-          "via": [
-            { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
-          ]
         },
         {
           "permission": "interact",
@@ -3307,18 +3280,15 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
-          "description": "transfer mastership.",
-          "role": ".getMaster",
-          "via": [
-            { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
         },
         {
           "permission": "upgrade",
@@ -3348,12 +3318,6 @@
     "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": {
       "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
-        {
           "permission": "upgrade",
           "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
           "role": ".getMaster"
@@ -3367,12 +3331,6 @@
     },
     "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": {
       "directlyReceivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
         {
           "permission": "upgrade",
           "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
@@ -3399,6 +3357,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3408,15 +3372,6 @@
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "description": "change the network governor, validator set, L1 gateway and cross-chain synchronization services.",
           "role": ".networkGovernor"
-        },
-        {
-          "permission": "interact",
-          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
-          "description": "transfer mastership.",
-          "role": ".getMaster",
-          "via": [
-            { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
-          ]
         },
         {
           "permission": "interact",
