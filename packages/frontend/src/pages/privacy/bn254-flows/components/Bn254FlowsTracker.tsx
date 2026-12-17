@@ -43,6 +43,7 @@ import { addLiveHours, addLiveValue, followHourlyData } from '../liveCharts'
 import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254AdvisoryFigures } from './Bn254AdvisoryFigures'
 import { Bn254FiguresSource } from './Bn254Number'
+import { Bn254PoolsCard } from './Bn254PoolsCard'
 import { Bn254ProtocolsTable } from './Bn254ProtocolsTable'
 import { Bn254RecentFlows } from './Bn254RecentFlows'
 
@@ -103,6 +104,17 @@ export function Bn254FlowsTracker({
             hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
           />
         </PrimaryCard>
+        {shown.protocols.map(
+          (protocol) =>
+            protocol.pools && (
+              <Bn254PoolsCard
+                key={protocol.id}
+                protocol={protocol}
+                pools={protocol.pools}
+                headingClassName={SECTION_HEADING}
+              />
+            ),
+        )}
         <PrimaryCard className="flex flex-col gap-3">
           <h2 className={SECTION_HEADING}>{BN254_FLOWS_DATA_NOTES.heading}</h2>
           {[

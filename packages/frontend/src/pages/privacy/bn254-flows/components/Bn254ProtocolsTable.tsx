@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useState } from 'react'
+import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
   Tooltip,
@@ -22,12 +22,8 @@ import {
   NOT_A_FOOTER_PROPS,
   PINNED_CELL_ATTRIBUTE,
 } from '~/components/table/utils/commonPinningStyles'
-import { ChevronIcon } from '~/icons/Chevron'
 import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stats'
-import type {
-  Bn254Pool,
-  Bn254Protocol,
-} from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { cn } from '~/utils/cn'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import {
@@ -38,19 +34,19 @@ import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
-import { Bn254FiguresSource, Bn254Number } from './Bn254Number'
+import { Bn254Number } from './Bn254Number'
 
 /**
  * The names stay put while a phone scrolls the figures sideways, so every
  * figure keeps its protocol beside it.
  */
-const PINNED_COLUMN_PROPS = {
+export const PINNED_COLUMN_PROPS = {
   style: getLeftPinnedCellStyles(0, 0, true),
   className: 'bg-surface-primary',
   ...NOT_A_FOOTER_PROPS,
 }
 
-const PINNED_HEAD_PROPS = {
+export const PINNED_HEAD_PROPS = {
   ...PINNED_COLUMN_PROPS,
   // Starts where the logos below it start.
   className: 'bg-surface-primary first:pl-3',
@@ -126,7 +122,7 @@ export function Bn254ProtocolsTable({
     >
       <TableBody>
         {protocols.map((protocol) => (
-          <ProtocolRows
+          <ProtocolRow
             key={protocol.id}
             protocol={protocol}
             isHourly={hourlyProtocolIds.includes(protocol.id)}
@@ -137,7 +133,7 @@ export function Bn254ProtocolsTable({
   )
 }
 
-function ProtocolRows({
+function ProtocolRow({
   protocol,
   isHourly,
 }: {
@@ -145,124 +141,57 @@ function ProtocolRows({
   /** Still on hourly figures while the others are live. */
   isHourly: boolean
 }) {
-  const [isExpanded, setIsExpanded] = useState(false)
-  // The pools have no live figures, so they say so beside live protocol ones.
-  const poolsAreHourly = useContext(Bn254FiguresSource) === 'live' && !isHourly
-  const { pools } = protocol
-  return (
-    <>
-      <TableRow highlightId={undefined}>
-        <TableCell {...PINNED_COLUMN_PROPS}>
-          <span className="flex items-center gap-3">
-            <TableLink href={protocol.href}>
-              <span className="flex items-center gap-2">
-                <img
-                  src={protocol.icon}
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="size-5 rounded-full"
-                />
-                <span className="flex flex-col">
-                  <span className="font-bold">{protocol.name}</span>
-                  {isHourly && (
-                    <span className="text-secondary text-xs">Hourly data</span>
-                  )}
-                </span>
-              </span>
-            </TableLink>
-            {pools && (
-              <span className="flex shrink-0 flex-col">
-                <button
-                  type="button"
-                  className="flex items-center gap-1.5 font-medium text-xs"
-                  aria-expanded={isExpanded}
-                  onClick={() => setIsExpanded((expanded) => !expanded)}
-                >
-                  {pools.length} pools
-                  <ChevronIcon
-                    className={cn(
-                      'size-2.5 shrink-0 fill-brand transition-transform duration-200',
-                      isExpanded && 'rotate-180',
-                    )}
-                  />
-                </button>
-                {poolsAreHourly && (
-                  <span className="text-secondary text-xs">Hourly data</span>
-                )}
-              </span>
-            )}
-          </span>
-        </TableCell>
-        <TableCell align="right" className="font-bold tabular-nums">
-          {protocol.valueSecured !== undefined ? (
-            <Bn254Number value={protocol.valueSecured} format={formatUsd} />
-          ) : (
-            <NoDataBadge />
-          )}
-        </TableCell>
-        <TableCell align="right" className="font-medium tabular-nums">
-          <FlowCell flows={protocol.flows}>
-            {(flows) => <NetFlow flows={flows} />}
-          </FlowCell>
-        </TableCell>
-        <TableCell align="right" className="tabular-nums">
-          <FlowCell flows={protocol.flows}>
-            {(flows) => <WithdrawnFigure flows={flows} />}
-          </FlowCell>
-        </TableCell>
-        <TableCell align="right" className="tabular-nums">
-          <FlowCell flows={protocol.flows}>
-            {(flows) => <DepositedFigure flows={flows} />}
-          </FlowCell>
-        </TableCell>
-        <TableCell align="center">
-          <ExitWindowCell protocol={protocol} />
-        </TableCell>
-      </TableRow>
-      {isExpanded &&
-        pools?.map((pool) => <PoolRow key={pool.id} pool={pool} />)}
-    </>
-  )
-}
-
-function PoolRow({ pool }: { pool: Bn254Pool }) {
   return (
     <TableRow highlightId={undefined}>
       <TableCell {...PINNED_COLUMN_PROPS}>
-        <span className="flex items-center gap-2 pl-7">
-          <img
-            src={pool.icon}
-            alt=""
-            width={16}
-            height={16}
-            className="size-4 rounded-full"
-          />
-          <span className="font-medium">{pool.label}</span>
-        </span>
+        <TableLink href={protocol.href}>
+          <span className="flex items-center gap-2">
+            <img
+              src={protocol.icon}
+              alt=""
+              width={20}
+              height={20}
+              className="size-5 rounded-full"
+            />
+            <span className="flex flex-col">
+              <span className="font-bold">{protocol.name}</span>
+              {isHourly && (
+                <span className="text-secondary text-xs">Hourly data</span>
+              )}
+            </span>
+          </span>
+        </TableLink>
       </TableCell>
-      <TableCell align="right" className="font-medium tabular-nums">
-        {pool.valueSecured !== undefined ? (
-          <Bn254Number value={pool.valueSecured} format={formatUsd} />
+      <TableCell align="right" className="font-bold tabular-nums">
+        {protocol.valueSecured !== undefined ? (
+          <Bn254Number value={protocol.valueSecured} format={formatUsd} />
         ) : (
           <NoDataBadge />
         )}
       </TableCell>
-      <TableCell align="right" className="tabular-nums">
-        <NetFlow flows={pool.flows} />
+      <TableCell align="right" className="font-medium tabular-nums">
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <NetFlow flows={flows} />}
+        </FlowCell>
       </TableCell>
       <TableCell align="right" className="tabular-nums">
-        <WithdrawnFigure flows={pool.flows} />
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <WithdrawnFigure flows={flows} />}
+        </FlowCell>
       </TableCell>
       <TableCell align="right" className="tabular-nums">
-        <DepositedFigure flows={pool.flows} />
+        <FlowCell flows={protocol.flows}>
+          {(flows) => <DepositedFigure flows={flows} />}
+        </FlowCell>
       </TableCell>
-      <TableCell />
+      <TableCell align="center">
+        <ExitWindowCell protocol={protocol} />
+      </TableCell>
     </TableRow>
   )
 }
 
-function WithdrawnFigure({ flows }: { flows: Bn254Flows }) {
+export function WithdrawnFigure({ flows }: { flows: Bn254Flows }) {
   return (
     <FlowFigure
       usd={flows.withdrawalsUsd}
@@ -272,7 +201,7 @@ function WithdrawnFigure({ flows }: { flows: Bn254Flows }) {
   )
 }
 
-function DepositedFigure({ flows }: { flows: Bn254Flows }) {
+export function DepositedFigure({ flows }: { flows: Bn254Flows }) {
   return (
     <FlowFigure
       usd={flows.depositsUsd}

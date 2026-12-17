@@ -14,9 +14,12 @@ describe(getPools.name, () => {
   it('lists tokens by the value of their pools, and pools by amount', () => {
     const pools = getPools(
       [
-        { token: {}, buckets: [pool('dai-100', 'DAI 100', '100')] },
         {
-          token: { iconUrl: 'eth.png' },
+          token: { symbol: 'DAI' },
+          buckets: [pool('dai-100', 'DAI 100', '100')],
+        },
+        {
+          token: { symbol: 'ETH', iconUrl: 'eth.png' },
           buckets: [
             pool('eth-100', 'ETH 100', '100'),
             pool('eth-0.1', 'ETH 0.1', '0.1'),
@@ -40,6 +43,8 @@ describe(getPools.name, () => {
     expect(pools?.[2]).toEqual({
       id: 'eth-100',
       label: 'ETH 100',
+      token: 'ETH',
+      amount: '100',
       icon: 'eth.png',
       valueSecured: 10,
       flows: NO_FLOWS,
@@ -51,7 +56,7 @@ describe(getPools.name, () => {
   it('lists none for a protocol with a single pool', () => {
     expect(
       getPools(
-        [{ token: {}, buckets: [pool('a', 'A 1', '1')] }],
+        [{ token: { symbol: 'A' }, buckets: [pool('a', 'A 1', '1')] }],
         new Map(),
         new Map(),
       ),
@@ -62,7 +67,7 @@ describe(getPools.name, () => {
     expect(
       getPools(
         ['ETH', 'USDC'].map((symbol) => ({
-          token: {},
+          token: { symbol },
           buckets: [{ id: symbol, type: 'pool' as const, label: symbol }],
         })),
         new Map(),

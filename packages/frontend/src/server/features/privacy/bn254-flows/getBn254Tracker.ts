@@ -48,6 +48,10 @@ export interface Bn254Pool {
   id: string
   /** The token and amount, such as "ETH 100". */
   label: string
+  /** The token's symbol, such as "ETH". */
+  token: string
+  /** The amount each deposit and withdrawal moves, such as "100". */
+  amount: string
   icon: string
   /** At the protocol's value timestamp. */
   valueSecured: number | undefined
@@ -168,7 +172,7 @@ async function getCurrentValues(projectIds: string[]) {
  */
 export function getPools(
   tokens: {
-    token: { iconUrl?: string }
+    token: { symbol: string; iconUrl?: string }
     buckets: {
       id: string
       type: 'pool' | 'denomination'
@@ -188,6 +192,8 @@ export function getPools(
           (bucket): Bn254Pool => ({
             id: bucket.id,
             label: bucket.label,
+            token: token.symbol,
+            amount: bucket.denomination ?? bucket.label,
             icon: token.iconUrl ?? TOKEN_PLACEHOLDER_ICON_URL,
             valueSecured: values.get(bucket.id),
             flows: flowsByBucket.get(bucket.id) ?? NO_FLOWS,
