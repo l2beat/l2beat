@@ -21,6 +21,7 @@ export class AcpError extends Error {
   constructor(
     message: string,
     readonly detail: string,
+    readonly code?: number,
   ) {
     super(message, { cause: { detail } })
   }
@@ -152,7 +153,11 @@ export class AcpConnection {
     this.waiters.delete(message.id)
     if (message.error !== undefined) {
       waiter?.reject(
-        new AcpError('Agent request failed', message.error.message),
+        new AcpError(
+          'Agent request failed',
+          message.error.message,
+          message.error.code,
+        ),
       )
     } else {
       waiter?.resolve(message.result)

@@ -556,7 +556,7 @@ export type ApiAgentLayout =
       notDrawn: string[]
     }
 
-export type ApiChatProvider = 'claude' | 'codex'
+export type ApiChatProvider = 'claude' | 'codex' | 'antigravity' | 'gemini'
 
 // What the chat panel draws, built from the agent's protocol messages on the
 // server.

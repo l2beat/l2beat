@@ -10,8 +10,10 @@ const DISCOUI_LABELS: Record<string, string> = {
   clear: 'Cleared its note',
 }
 
-// Claude Code names an MCP tool mcp__server__tool, Codex mcp.server.tool.
-const DISCOUI_PREFIXES = ['mcp__discoui__', 'mcp.discoui.']
+// Claude Code names an MCP tool mcp__server__tool, Codex mcp.server.tool,
+// and Gemini CLI uses mcp_server_tool or `tool (server MCP Server)`.
+const DISCOUI_PREFIXES = ['mcp__discoui__', 'mcp.discoui.', 'mcp_discoui_']
+const DISCOUI_MCP_SUFFIX = ' (discoui MCP Server)'
 
 export interface ToolLabel {
   label: string
@@ -38,6 +40,10 @@ function discoUiTool(title: string): string | undefined {
     if (title.startsWith(prefix)) {
       return title.slice(prefix.length)
     }
+  }
+  if (title.endsWith(DISCOUI_MCP_SUFFIX)) {
+    const tool = title.slice(0, -DISCOUI_MCP_SUFFIX.length).trim()
+    return tool.length > 0 ? tool : undefined
   }
   return undefined
 }

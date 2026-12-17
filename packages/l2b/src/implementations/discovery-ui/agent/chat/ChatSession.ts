@@ -8,7 +8,7 @@ import type { AgentTabs } from '../tabs'
 import { ACP_PROTOCOL_VERSION, AcpConnection, AcpError } from './acp'
 import { readConfigOptions } from './config'
 import { appendToLog, clipEvent, toChatEvents } from './events'
-import { signInHint } from './providers'
+import { missingHint, signInHint } from './providers'
 
 const newSessionSchema = z.object({ sessionId: z.string() })
 const promptResultSchema = z.object({ stopReason: z.string() })
@@ -28,6 +28,8 @@ const toolCallSchema = z.object({
 type ToolCall = z.infer<typeof toolCallSchema>
 // Permission requests come for recent calls.
 const TOOL_CALLS_KEPT_MAX = 200
+// Standard ACP JSON-RPC error code when the agent needs credentials.
+const ACP_AUTH_REQUIRED = -32000
 
 const permissionRequestSchema = z.object({
   toolCall: toolCallSchema,
@@ -273,7 +275,11 @@ export class ChatSession {
       }
       this.setStatus(chat, 'ready')
     } catch (error) {
-      this.fail(chat, messageOf(error))
+      this.fail(
+        chat,
+        messageOf(error),
+        error instanceof AcpError ? error.code : undefined,
+      )
       // A failed start leaves nothing to talk to, only a process to end.
       chat.connection.close()
     }
@@ -367,17 +373,28 @@ export class ChatSession {
       : { outcome: { outcome: 'selected', optionId } }
   }
 
-  private fail(chat: RunningChat, reason: string) {
+  private fail(chat: RunningChat, reason: string, code?: number) {
     if (chat.hasFailed) {
       return
     }
     chat.hasFailed = true
     this.cancelPermissions(chat)
     const lower = reason.toLowerCase()
-    const needsSignIn = lower.includes('auth') || lower.includes('login')
-    const error = needsSignIn
-      ? `${reason}\n${signInHint(chat.provider)}`
-      : reason
+    const needsSignIn =
+      code === ACP_AUTH_REQUIRED ||
+      lower.includes('auth') ||
+      lower.includes('login') ||
+      lower.includes('api key')
+    const isMissing =
+      lower.includes('enoent') ||
+      lower.includes('not recognized') ||
+      lower.includes('command not found')
+    const hint = needsSignIn
+      ? signInHint(chat.provider)
+      : isMissing
+        ? missingHint(chat.provider)
+        : undefined
+    const error = hint !== undefined ? `${reason}\n${hint}` : reason
     this.emit(chat, {
       type: 'status',
       status: 'failed',

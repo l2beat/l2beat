@@ -262,6 +262,46 @@ describe(ChatSession.name, () => {
       'The agent stopped, start a new chat',
     )
   })
+
+  it('appends the sign-in hint on ACP auth error code -32000', async () => {
+    const unauthenticated = FAKE_AGENT.replace(
+      "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
+      "if (message.method === 'session/new') send({ id: message.id, error: { code: -32000, message: 'Gemini API key is missing or not configured.' } })",
+    )
+    const { chat, owner } = setup(unauthenticated)
+    chat.start('owner', 'gemini')
+    const failed = await waitFor(() =>
+      chatEvents(owner).find(
+        (e) => e.type === 'status' && e.status === 'failed',
+      ),
+    )
+    const error = failed.type === 'status' ? failed.error : undefined
+    expect(error ?? '').toInclude('Gemini API key is missing')
+    expect(error ?? '').toInclude('GEMINI_API_KEY')
+  })
+
+  it('appends the missing-binary hint when antigravity fails to spawn', async () => {
+    const tabs = new AgentTabs()
+    const owner = stream()
+    tabs.connect('owner', owner)
+    const chat = new ChatSession(tabs, {
+      cwd: process.cwd(),
+      mcpUrl: 'http://localhost:0/api/agent/mcp',
+      launch: () => ({
+        command: 'nonexistent-agy-binary-for-test',
+        args: ['acp'],
+      }),
+    })
+    sessions.push(chat)
+    chat.start('owner', 'antigravity')
+    const failed = await waitFor(() =>
+      chatEvents(owner).find(
+        (e) => e.type === 'status' && e.status === 'failed',
+      ),
+    )
+    const error = failed.type === 'status' ? failed.error : undefined
+    expect(error ?? '').toInclude('L2B_ANTIGRAVITY_ACP')
+  })
 })
 
 // Every tab gets a board replay as it connects, which the chat leaves alone.
