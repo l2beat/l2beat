@@ -85,6 +85,30 @@ describe(DaIndexer.name, () => {
       expect(safeHeight).toEqual(150)
     })
 
+    it('updates sync status only of projects being indexed', async () => {
+      const configurations = [config('project-a'), config('project-b')]
+      const { indexer, syncMetadataRepository } = mockIndexer({
+        configurations,
+        blobs: [blob(100, 100_000)],
+        generatedRecords: [record('project-b', 100, 100_000)],
+      })
+
+      // a backfill of project-b: project-a is already past this range
+      const updateCallback = await indexer.multiUpdate(
+        100,
+        200,
+        toIndexerConfigurations(configurations.slice(1)),
+      )
+      await updateCallback()
+
+      expect(syncMetadataRepository.updateSyncedUntil).toHaveBeenOnlyCalledWith(
+        'dataAvailability',
+        [ProjectId('project-b')],
+        UnixTime.toEndOf(100, 'hour'),
+        200,
+      )
+    })
+
     it('caps the range at to when the batch reaches past it', async () => {
       const { indexer, blobService } = mockIndexer({
         batchSize: 150,
@@ -282,7 +306,6 @@ function mockIndexer($: {
       daProvider,
       daService,
       daLayer: DA_LAYER,
-      projectIds: configurations.map((c) => c.projectId),
       batchSize: $.batchSize ?? 100,
       parents: [],
       indexerService,
