@@ -30,16 +30,10 @@ import {
   PRIVACY_COLUMN_DESCRIPTIONS,
   PRIVACY_COLUMN_SECTION_IDS,
 } from '../../privacySummaryColumns'
-import type { PrivacyFlowsMetric } from '../../project/components/PrivacyFlowsMetricControls'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
-import {
-  formatCount,
-  formatNetCount,
-  formatNetFlow,
-  formatUsd,
-} from '../formatFigures'
+import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
 import { Bn254Number } from './Bn254Number'
 
 /**
@@ -266,23 +260,13 @@ function FlowFigure({
 }
 
 /** Green when more left than came in, following the advisory. */
-export function NetFlow({
-  flows,
-  metric = 'value',
-}: {
-  flows: Bn254Flows
-  metric?: PrivacyFlowsMetric
-}) {
-  const value =
-    metric === 'count'
-      ? flows.depositsCount - flows.withdrawalsCount
-      : flows.depositsUsd - flows.withdrawalsUsd
-  const format = metric === 'count' ? formatNetCount : formatNetFlow
-  const isZero = format(value) === format(0)
+export function NetFlow({ flows }: { flows: Bn254Flows }) {
+  const value = flows.depositsUsd - flows.withdrawalsUsd
+  const isZero = formatNetFlow(value) === formatNetFlow(0)
   return (
     <Bn254Number
       value={value}
-      format={format}
+      format={formatNetFlow}
       className={cn(!isZero && (value < 0 ? 'text-positive' : 'text-negative'))}
     />
   )
