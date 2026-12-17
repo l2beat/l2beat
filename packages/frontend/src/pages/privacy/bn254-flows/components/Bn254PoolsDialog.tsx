@@ -82,7 +82,7 @@ export function Bn254PoolsDialog({
 
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
-      <Drawer open={isOpen} onOpenChange={setIsOpen}>
+      <Drawer open={isOpen} onOpenChange={setIsOpen} autoFocus>
         <DrawerContent onCloseAutoFocus={onCloseAutoFocus}>
           <DrawerTitle className="mb-1 text-xl">{title}</DrawerTitle>
           <div className="max-h-[70dvh] overflow-y-auto">{body}</div>
