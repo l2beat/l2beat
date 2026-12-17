@@ -17,20 +17,32 @@ import {
 } from './StakalyticsClient'
 import { readEntities, summariseCompanies } from './summariseCompanies'
 import {
-  coversHistory,
+  getFrameEpochs,
   readBoxes,
-  readTreemap,
+  readIntervals,
   summariseHistory,
 } from './summariseHistory'
+import {
+  isSameStake,
+  matchesTreemap,
+  readTreemap,
+  summariseTreemap,
+} from './summariseTreemap'
 
 const DAY = UnixTime.DAY
 const SLOTS_PER_EPOCH = 32
 const VALIDATORS_FILE = 'validators.csv.gz'
 const ENTITIES_FILE = 'entities.csv'
 const BOXES_FILE = 'boxes.csv'
+const STAKE_FILE = 'stake.parquet'
+const ATTRIBUTIONS_FILE = 'attributions.parquet'
 const TREEMAP_FILE = 'treemap.parquet'
-/** It is under 1 MB; a much larger one is not the file we expect. */
-const MAX_TREEMAP_BYTES = 32 * 1024 * 1024
+/**
+ * The largest of the three is 13 MB, and its columns that we read unpack
+ * to 37 MB; a much larger one is not the file we expect.
+ */
+const MAX_HISTORY_FILE_BYTES = 128 * 1024 * 1024
+const MAX_HISTORY_UNPACKED_BYTES = 256 * 1024 * 1024
 const MEASURE = 'effective_balance_eth'
 /**
  * Between the dataset's staked ETH and our own beacon reads. A larger gap
@@ -199,10 +211,12 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
   }
 
   /**
-   * Swaps the stored history for the release's, unless it is the one stored.
-   * Its latest frame has to be the snapshot, it has to cover every week
-   * since our first day, and every frame's stake has to agree with our
-   * beacon read of the day, where we have one.
+   * Swaps the stored history for the release's, unless it is the one stored:
+   * a frame for every day since our first, summed from each validator's
+   * balance and box on that day. Its latest frame has to be the snapshot,
+   * its frame of each week that Stakalytics sums itself, for its treemap,
+   * has to be that sum, and every frame's stake has to agree with our beacon
+   * read of the day, where we have one.
    */
   private async saveHistory(
     manifest: StakalyticsManifest,
@@ -214,14 +228,41 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     const boxes = await readBoxes(
       this.$.stakalytics.readLines(manifest, BOXES_FILE),
     )
-    const stakes = await readTreemap(
-      await this.$.stakalytics.readFile(
-        manifest,
-        TREEMAP_FILE,
-        MAX_TREEMAP_BYTES,
-      ),
+    // One after the other: each is held in memory whole while it is read.
+    const stakes = await readIntervals(
+      await this.readHistoryFile(manifest, STAKE_FILE),
+      {
+        name: STAKE_FILE,
+        valueColumn: 'effective_balance_eth',
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      },
     )
-    const frames = summariseHistory(stakes, boxes)
+    const attributions = await readIntervals(
+      await this.readHistoryFile(manifest, ATTRIBUTIONS_FILE),
+      {
+        name: ATTRIBUTIONS_FILE,
+        valueColumn: 'node_id',
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      },
+    )
+    for (const [name, { rows }] of [
+      [STAKE_FILE, stakes],
+      [ATTRIBUTIONS_FILE, attributions],
+    ] as const) {
+      const expected = manifest.files.find((file) => file.name === name)?.rows
+      if (expected !== undefined && expected !== rows) {
+        throw new StakalyticsDataError(
+          'Stakalytics history differs from its manifest',
+          { name, expected, actual: rows },
+        )
+      }
+    }
+    const frames = summariseHistory(
+      stakes,
+      attributions,
+      boxes,
+      getFrameEpochs(this.$.firstDay, manifest.through_epoch),
+    )
 
     const latest = frames.at(-1)
     const companies = Object.fromEntries(
@@ -247,11 +288,18 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
       )
     }
 
-    if (!coversHistory(frames, this.$.firstDay)) {
-      throw new StakalyticsDataError('Stakalytics history is incomplete', {
-        frames: frames.length,
-        firstEpoch: frames[0].epoch,
-      })
+    const treemap = summariseTreemap(
+      await readTreemap(await this.readHistoryFile(manifest, TREEMAP_FILE), {
+        name: TREEMAP_FILE,
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      }),
+      boxes,
+    )
+    if (!matchesTreemap(frames, treemap)) {
+      throw new StakalyticsDataError(
+        'Stakalytics history differs from its treemap',
+        { frames: frames.length, treemapFrames: treemap.length },
+      )
     }
 
     const staking = await this.$.db.ethereumStakingDaily.getInRange(
@@ -282,6 +330,10 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     })
   }
 
+  private readHistoryFile(manifest: StakalyticsManifest, name: string) {
+    return this.$.stakalytics.readFile(manifest, name, MAX_HISTORY_FILE_BYTES)
+  }
+
   private async summarise(manifest: StakalyticsManifest) {
     const entities = await readEntities(
       this.$.stakalytics.readLines(manifest, ENTITIES_FILE),
@@ -309,14 +361,6 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
   override invalidate(targetHeight: number): Promise<number> {
     return Promise.resolve(targetHeight)
   }
-}
-
-/** The same organisations, each with the same ETH. */
-function isSameStake(a: Record<string, number>, b: Record<string, number>) {
-  const ids = Object.keys(a)
-  return (
-    ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id])
-  )
 }
 
 function parseTime(value: string): UnixTime {

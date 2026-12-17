@@ -1,13 +1,24 @@
 import type { EthereumStakingCompaniesHistoryRecord } from '@l2beat/database'
-import { slotStart, type UnixTime } from '@l2beat/shared-pure'
-import { parquetReadObjects } from 'hyparquet'
-import { zstdDecompressSync } from 'zlib'
+import { slotAt, slotStart, type UnixTime } from '@l2beat/shared-pure'
+import { NO_VALUE, readParquet } from './readParquet'
 import { StakalyticsDataError } from './StakalyticsClient'
 import { isAttributed, MIN_STORED_SHARE, readCsv } from './summariseCompanies'
 
 const SLOTS_PER_EPOCH = 32
-/** A release has a frame a week, then one at the epoch it runs to. */
-const EPOCHS_PER_WEEK = (7 * 24 * 60 * 60) / (SLOTS_PER_EPOCH * 12)
+/**
+ * Stakalytics reads the chain once a day, at the epochs that are this many
+ * apart from genesis on: 12:00:23 UTC.
+ */
+const EPOCHS_PER_DAY = 225
+/** The end of an interval that has none yet: after every epoch. */
+const OPEN = 0x7fffffff
+/**
+ * Of a frame's stake, in validators that the dataset gives no box at its
+ * epoch. Those are ones it attributes only from some days into their time
+ * staking, on evidence that came then, and ones that came and went between
+ * two frames of its treemap; never over 0.2% of a day's stake so far.
+ */
+const MAX_SHARE_IN_NO_BOX = 0.01
 
 /** A box of the Stakalytics treemap: validators attributed the same way. */
 export interface Box {
@@ -17,11 +28,25 @@ export interface Box {
   basis: string
 }
 
-/** The stake of a box at a frame. */
-export interface BoxStake {
+/**
+ * What the dataset says of each validator over time: a row per validator
+ * and run of epochs, from `from` up to, not including, `to`. Ordered by
+ * validator, then by epoch, with no two rows of a validator overlapping.
+ */
+export interface Intervals {
+  rows: number
+  validator: Int32Array
+  from: Int32Array
+  to: Int32Array
+  /** The validator's effective balance in ETH, or its box. */
+  value: Int32Array
+}
+
+/** The stake at an epoch, before the organisations to store are picked. */
+export interface FrameStake {
   epoch: number
-  boxId: number
-  eth: number
+  totalEth: number
+  companies: Map<string, number>
 }
 
 /**
@@ -33,104 +58,204 @@ export async function readBoxes(
 ): Promise<Map<number, Box>> {
   const boxes = new Map<number, Box>()
   for await (const row of readCsv(lines, ['box_id', 'organisation', 'basis'])) {
-    boxes.set(toCount(row.box_id, 'box_id'), {
-      organisation: row.organisation,
-      basis: row.basis,
-    })
+    const boxId = Number(row.box_id)
+    if (row.box_id === '' || !Number.isSafeInteger(boxId) || boxId < 0) {
+      throw new StakalyticsDataError('Stakalytics box has no number', {
+        boxId: row.box_id,
+      })
+    }
+    boxes.set(boxId, { organisation: row.organisation, basis: row.basis })
   }
   return boxes
 }
 
-/** Its pages unpack to about 0.5 MB today. */
-const MAX_UNPACKED_BYTES = 32 * 1024 * 1024
-
 /**
- * The treemap.parquet file: each box's stake at each frame. A file that
- * cannot be read, with its hash already checked, is one we cannot use.
+ * The stake.parquet or the attributions.parquet file: each validator's
+ * effective balance while active, or its box, over time. Both are checked
+ * for the order that summariseHistory reads them in.
  */
-export async function readTreemap(
+export async function readIntervals(
   bytes: Uint8Array,
-  maxUnpackedBytes = MAX_UNPACKED_BYTES,
-): Promise<BoxStake[]> {
-  let rows: Record<string, unknown>[]
-  let unpacked = 0
-  try {
-    rows = await parquetReadObjects({
-      // A copy: the bytes may be a view into a larger buffer.
-      file: new Uint8Array(bytes).buffer,
-      columns: ['epoch', 'node_id', 'eth'],
-      compressors: {
-        // Each page declares its length, which bounds what a corrupt one
-        // unpacks to, and all of them together have a budget of our own.
-        ZSTD: (input, outputLength) => {
-          unpacked += outputLength
-          if (unpacked > maxUnpackedBytes) {
-            throw new Error('Pages unpack to too much')
-          }
-          return zstdDecompressSync(input, { maxOutputLength: outputLength })
-        },
-      },
-    })
-  } catch (error) {
-    throw new StakalyticsDataError('Stakalytics treemap is unreadable', error)
+  options: {
+    name: string
+    valueColumn: 'effective_balance_eth' | 'node_id'
+    maxUnpackedBytes: number
+  },
+): Promise<Intervals> {
+  const { rows, columns } = await readParquet(
+    bytes,
+    ['validator_index', 'from_epoch', 'to_epoch', options.valueColumn],
+    { ...options, nullable: ['to_epoch'] },
+  )
+  const validator = columns.validator_index
+  const from = columns.from_epoch
+  const to = columns.to_epoch
+  const value = columns[options.valueColumn]
+  for (let i = 0; i < rows; i++) {
+    if (to[i] === NO_VALUE) to[i] = OPEN
+    const isOrdered =
+      i === 0 ||
+      validator[i] > validator[i - 1] ||
+      (validator[i] === validator[i - 1] && from[i] >= to[i - 1])
+    if (from[i] >= to[i] || !isOrdered) {
+      throw new StakalyticsDataError('Stakalytics intervals are out of order', {
+        name: options.name,
+        row: i,
+      })
+    }
   }
-  return rows.map((row) => ({
-    epoch: toCount(row.epoch, 'epoch'),
-    boxId: toCount(row.node_id, 'node_id'),
-    eth: toCount(row.eth, 'eth'),
-  }))
+  return { rows, validator, from, to, value }
 }
 
 /**
- * Each frame's stake by organisation, counted as the snapshot is: every
- * basis together, outside the protocols the page reads itself. Only the
- * organisations the snapshot stores are kept, those with at least
- * MIN_STORED_SHARE of the stake at the latest frame, at every frame. Oldest
- * first.
+ * The epochs the history is read at: the one Stakalytics read the chain at
+ * on each day, from the last at or before `from`, and the one the release
+ * runs to. Oldest first.
+ */
+export function getFrameEpochs(from: UnixTime, throughEpoch: number): number[] {
+  const first = Math.floor(slotAt(from) / SLOTS_PER_EPOCH / EPOCHS_PER_DAY)
+  const epochs: number[] = []
+  for (
+    let epoch = Math.max(first, 0) * EPOCHS_PER_DAY;
+    epoch < throughEpoch;
+    epoch += EPOCHS_PER_DAY
+  ) {
+    epochs.push(epoch)
+  }
+  epochs.push(throughEpoch)
+  return epochs
+}
+
+/**
+ * The stake of each organisation at each of `epochs`, which are oldest
+ * first: every validator active then, with its effective balance, under the
+ * organisation of the box it was in. Counted as the snapshot is, so a
+ * validator in no box then is nobody's, like one in a box without an
+ * organisation.
  */
 export function summariseHistory(
-  stakes: BoxStake[],
+  stakes: Intervals,
+  attributions: Intervals,
   boxes: Map<number, Box>,
+  epochs: number[],
 ): EthereumStakingCompaniesHistoryRecord[] {
-  const byEpoch = new Map<
-    number,
-    { totalEth: number; companies: Map<string, number> }
-  >()
-  for (const stake of stakes) {
-    const box = boxes.get(stake.boxId)
+  // An interval covers the frames from the first at or after its start up
+  // to the first at or after its end, so each is added where it starts and
+  // taken away where it ends, and summed over the frames afterwards.
+  const frameEpochs = Int32Array.from(epochs)
+  const total = new Float64Array(epochs.length + 1)
+  const inNoBox = new Float64Array(epochs.length + 1)
+  const organisations = new Map<string, Float64Array>()
+  /** By box. Undefined for a box that nobody is counted for. */
+  const changes = new Map<number, Float64Array | undefined>()
+
+  const changesOf = (boxId: number) => {
+    if (changes.has(boxId)) return changes.get(boxId)
+    const box = boxes.get(boxId)
     // Its stake could belong to anyone, so no frame with it can be summed.
     if (!box) {
       throw new StakalyticsDataError('Stakalytics box is not described', {
-        boxId: stake.boxId,
+        boxId,
       })
     }
-    let frame = byEpoch.get(stake.epoch)
-    if (!frame) {
-      frame = { totalEth: 0, companies: new Map() }
-      byEpoch.set(stake.epoch, frame)
-    }
-    frame.totalEth += stake.eth
+    let ofOrganisation: Float64Array | undefined
     if (isAttributed(box.organisation, box.basis)) {
-      frame.companies.set(
-        box.organisation,
-        (frame.companies.get(box.organisation) ?? 0) + stake.eth,
+      ofOrganisation = organisations.get(box.organisation)
+      if (!ofOrganisation) {
+        ofOrganisation = new Float64Array(epochs.length + 1)
+        organisations.set(box.organisation, ofOrganisation)
+      }
+    }
+    changes.set(boxId, ofOrganisation)
+    return ofOrganisation
+  }
+
+  let first = 0
+  for (let s = 0; s < stakes.rows; s++) {
+    const start = firstAtOrAfter(frameEpochs, stakes.from[s])
+    const end = firstAtOrAfter(frameEpochs, stakes.to[s])
+    if (start === end) continue
+    const validator = stakes.validator[s]
+    const eth = stakes.value[s]
+    total[start] += eth
+    total[end] -= eth
+    inNoBox[start] += eth
+    inNoBox[end] -= eth
+
+    while (
+      first < attributions.rows &&
+      attributions.validator[first] < validator
+    ) {
+      first++
+    }
+    for (
+      let a = first;
+      a < attributions.rows && attributions.validator[a] === validator;
+      a++
+    ) {
+      const boxStart = Math.max(
+        start,
+        firstAtOrAfter(frameEpochs, attributions.from[a]),
       )
+      const boxEnd = Math.min(
+        end,
+        firstAtOrAfter(frameEpochs, attributions.to[a]),
+      )
+      if (boxStart >= boxEnd) continue
+      inNoBox[boxStart] -= eth
+      inNoBox[boxEnd] += eth
+      const ofOrganisation = changesOf(attributions.value[a])
+      if (ofOrganisation) {
+        ofOrganisation[boxStart] += eth
+        ofOrganisation[boxEnd] -= eth
+      }
     }
   }
 
-  const frames = [...byEpoch].sort(([a], [b]) => a - b)
-  const latest = frames.at(-1)?.[1]
+  for (const sum of [total, inNoBox, ...organisations.values()]) {
+    for (let i = 1; i < epochs.length; i++) sum[i] += sum[i - 1]
+  }
+  for (const [i, epoch] of epochs.entries()) {
+    // More than that, and the two files are not of the same validators.
+    if (inNoBox[i] > total[i] * MAX_SHARE_IN_NO_BOX) {
+      throw new StakalyticsDataError('Stakalytics stake is in no box', {
+        epoch,
+        totalEth: total[i],
+        inNoBoxEth: inNoBox[i],
+      })
+    }
+  }
+  return toHistory(
+    epochs.map((epoch, i) => ({
+      epoch,
+      totalEth: total[i],
+      companies: new Map(
+        [...organisations].map(([organisation, sum]) => [organisation, sum[i]]),
+      ),
+    })),
+  )
+}
+
+/**
+ * The frames to store, given oldest first: with only the organisations the
+ * snapshot stores, those with at least MIN_STORED_SHARE of the stake at the
+ * latest frame, at every frame.
+ */
+export function toHistory(
+  frames: FrameStake[],
+): EthereumStakingCompaniesHistoryRecord[] {
+  const latest = frames.at(-1)
   if (!latest) {
-    throw new StakalyticsDataError('Stakalytics treemap is empty')
+    throw new StakalyticsDataError('Stakalytics history is empty')
   }
   const stored = new Set(
     [...latest.companies]
       .filter(([, eth]) => eth >= latest.totalEth * MIN_STORED_SHARE)
       .map(([id]) => id),
   )
-  return frames.map(([epoch, frame]) => ({
-    timestamp: slotStart(epoch * SLOTS_PER_EPOCH),
-    epoch,
+  return frames.map((frame) => ({
+    timestamp: slotStart(frame.epoch * SLOTS_PER_EPOCH),
+    epoch: frame.epoch,
     totalEth: frame.totalEth,
     companies: Object.fromEntries(
       [...frame.companies].filter(([id, eth]) => stored.has(id) && eth > 0),
@@ -138,39 +263,14 @@ export function summariseHistory(
   }))
 }
 
-/** A whole number that is not negative, from a CSV cell or a Parquet value. */
-function toCount(value: unknown, column: string): number {
-  const number =
-    typeof value === 'bigint' || (typeof value === 'string' && value !== '')
-      ? Number(value)
-      : value
-  if (
-    typeof number !== 'number' ||
-    !Number.isSafeInteger(number) ||
-    number < 0
-  ) {
-    throw new StakalyticsDataError('Stakalytics value is not a count', {
-      column,
-      value: String(value),
-    })
+/** The index of the first of `epochs` at or after `epoch`. */
+function firstAtOrAfter(epochs: Int32Array, epoch: number): number {
+  let low = 0
+  let high = epochs.length
+  while (low < high) {
+    const middle = (low + high) >>> 1
+    if (epochs[middle] < epoch) low = middle + 1
+    else high = middle
   }
-  return number
-}
-
-/**
- * Whether a release's history covers the days from `from` on: it starts no
- * later, and no two of its frames are over a week apart. One that does not
- * would have the chart draw a company's stake over weeks that nobody
- * measured.
- */
-export function coversHistory(
-  frames: EthereumStakingCompaniesHistoryRecord[],
-  from: UnixTime,
-): boolean {
-  const oldest = frames.at(0)
-  if (!oldest || oldest.timestamp > from) return false
-  return frames.every(
-    (frame, i) =>
-      i === 0 || frame.epoch - (frames[i - 1]?.epoch ?? 0) <= EPOCHS_PER_WEEK,
-  )
+  return low
 }

@@ -5,7 +5,7 @@ import type {
   EthereumStakingCompaniesHistoryRecord,
   EthereumStakingDailyRecord,
 } from '@l2beat/database'
-import { slotProgressAt, slotStart, UnixTime } from '@l2beat/shared-pure'
+import { slotStart, UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { mockDatabase } from '../../../test/database'
@@ -16,6 +16,13 @@ import type {
   StakalyticsManifest,
 } from './StakalyticsClient'
 import { StakingCompaniesIndexer } from './StakingCompaniesIndexer'
+import {
+  ATTRIBUTIONS,
+  epochOf,
+  STAKE,
+  TREEMAP,
+  TREEMAP_WITH_ANOTHER_STAKE,
+} from './test/fixtures'
 
 const { DAY, HOUR } = UnixTime
 const ETH = 10n ** 18n
@@ -71,7 +78,7 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(stakalytics.readLines).toHaveBeenCalledTimes(3)
   })
 
-  it('swaps the history for that of the release, once its snapshot is stored', async () => {
+  it('swaps the history for a frame of each day since the first, once the snapshot is stored', async () => {
     const { indexer, companiesHistory } = createIndexer({
       release: release(9),
       storedHistory: frame(8),
@@ -79,26 +86,18 @@ describe(StakingCompaniesIndexer.name, () => {
 
     await indexer.update(day(1), day(10))
 
-    expect(companiesHistory.replaceAll).toHaveBeenOnlyCalledWith([
-      {
-        timestamp: epochTimeOf(-5),
-        epoch: epochOf(-5),
-        totalEth: 1000,
-        companies: { bitmine: 200 },
-      },
-      {
-        timestamp: epochTimeOf(2),
-        epoch: epochOf(2),
-        totalEth: 1000,
-        companies: { bitmine: 300, coinbase: 100 },
-      },
-      {
-        timestamp: epochTimeOf(9),
-        epoch: epochOf(9),
-        totalEth: 1000,
-        companies: { bitmine: 400, coinbase: 400 },
-      },
-    ])
+    const days = Array.from({ length: 11 }, (_, i) => i - 1)
+    expect(companiesHistory.replaceAll).toHaveBeenOnlyCalledWith(
+      days.map((n) => ({
+        timestamp: epochTimeOf(n),
+        epoch: epochOf(n),
+        totalEth: n < 5 ? 900 : 1000,
+        companies: {
+          bitmine: n < 3 ? 200 : 400,
+          coinbase: n < 2 ? 100 : n < 5 ? 300 : 400,
+        },
+      })),
+    )
   })
 
   it('does nothing when the release is the one stored', async () => {
@@ -159,11 +158,10 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
   })
 
-  it('keeps the last history when the release starts after our first day', async () => {
+  it('keeps the last history when a frame is not the one of the treemap', async () => {
     const { indexer, companiesHistory } = createIndexer({
       release: release(9),
-      // A day before the first frame of the release.
-      firstDay: day(-6),
+      treemap: TREEMAP_WITH_ANOTHER_STAKE,
     })
 
     expect(await indexer.update(day(1), day(10))).toEqual(day(10))
@@ -171,10 +169,34 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
   })
 
+  it('keeps the last history when a file has other rows than the manifest says', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: { ...release(9), stakeRows: 9 },
+    })
+
+    expect(await indexer.update(day(1), day(10))).toEqual(day(10))
+
+    expect(companiesHistory.replaceAll).not.toHaveBeenCalled()
+  })
+
+  it('starts the history at the day of a first day that is one', async () => {
+    const { indexer, companiesHistory } = createIndexer({
+      release: release(9),
+      firstDay: epochTimeOf(4),
+    })
+
+    await indexer.update(day(1), day(10))
+
+    const [frames] = companiesHistory.replaceAll.calls[0]?.args ?? []
+    expect(frames?.map((frame) => frame.epoch)).toEqual(
+      [4, 5, 6, 7, 8, 9].map(epochOf),
+    )
+  })
+
   it('keeps the last history when a frame is over 2% from the beacon chain', async () => {
     const { indexer, companiesDaily, companiesHistory } = createIndexer({
       release: release(9),
-      staking: [staking(2, 1021n), staking(9, 1000n)],
+      staking: [staking(2, 919n), staking(9, 1000n)],
     })
 
     expect(await indexer.update(day(1), day(10))).toEqual(day(10))
@@ -186,7 +208,7 @@ describe(StakingCompaniesIndexer.name, () => {
   it('accepts frames within 2% of the beacon chain, and those of days without a read', async () => {
     const { indexer, companiesHistory } = createIndexer({
       release: release(9),
-      staking: [staking(2, 1019n), staking(9, 1000n)],
+      staking: [staking(2, 918n), staking(9, 1000n)],
     })
 
     await indexer.update(day(1), day(10))
@@ -340,17 +362,14 @@ interface Release {
   day: number
   measure: string
   rows: number
+  /** Of stake.parquet, by the manifest. */
+  stakeRows?: number
   /** Off by this many epochs from the release's time. */
   epochOffset?: number
 }
 
 function release(n: number): Release {
   return { day: n, measure: 'effective_balance_eth', rows: 6 }
-}
-
-/** The epoch starting around noon of day `n`. */
-function epochOf(n: number) {
-  return Math.floor(slotProgressAt(day(n) + 12 * HOUR) / 32)
 }
 
 function epochTimeOf(n: number) {
@@ -361,6 +380,7 @@ function manifest({
   day: n,
   measure,
   rows,
+  stakeRows = 8,
   epochOffset = 0,
 }: Release): StakalyticsManifest {
   return {
@@ -372,12 +392,17 @@ function manifest({
       { name: 'validators.csv.gz', sha256: 'aa', rows },
       { name: 'entities.csv', sha256: 'bb', rows: 3 },
       { name: 'boxes.csv', sha256: 'cc', rows: 5 },
-      { name: 'treemap.parquet', sha256: 'dd', rows: 10 },
+      { name: 'treemap.parquet', sha256: 'dd', rows: 14 },
+      { name: 'stake.parquet', sha256: 'ee', rows: stakeRows },
+      { name: 'attributions.parquet', sha256: 'ff', rows: 8 },
     ],
   }
 }
 
-/** 1000 ETH staked, 600 of it attributed. */
+/**
+ * 1000 ETH staked, 600 of it attributed: day 9 of the validators in the
+ * Parquet files.
+ */
 const FILES: Record<string, string[]> = {
   'validators.csv.gz': [
     'validator_index,effective_balance_eth,organisation,allocator_basis',
@@ -402,34 +427,6 @@ const FILES: Record<string, string[]> = {
     '5,,',
   ],
 }
-
-/**
- * treemap.parquet with three frames of those boxes, a week apart, written
- * with pyarrow. At epochOf(-5): 200, -, -, 800, - ETH. At epochOf(2): 300,
- * 100, -, 600, - ETH. At epochOf(9), as the validators above: 400, 200,
- * 200, 100, 100 ETH.
- */
-const TREEMAP = Buffer.from(
-  'UEFSMRUEFTAVQkwVBhUAEgAAKLUv/SAYwQAAQNkDAAAAAABn3wMAAAAAAI7lAwAAAAAAFQAV' +
-    'GBUqLBUUFRAVBhUGHAAAACi1L/0gDGEAAAIAAAAUAQIFUKkKABUEFTAVQkwVBhUAEgAAKLUv' +
-    '/SAYwQAAwINTdHwNBgDAIzdFCQ4GAMDDGhaWDgYAFQAVGBUqLBUUFRAVBhUGHAAAACi1L/0g' +
-    'DGEAAAIAAAAUAQIFUKkKABUEFVAVQEwVChUAEgAAKLUv/SAovQAAgAEABAACAAMABQAAAAAA' +
-    'AAAEVAIAAwEVABUcFS4sFRQVEBUGFQYcAAAAKLUv/SAOcQAAAgAAABQBAwUIFGghAAAVBBVg' +
-    'FVJMFQwVABIAACi1L/0gMAUBAKjIACADACwBAGQAWAIAkAEAAAAAAAAFEABiDL7RBoYFFQAV' +
-    'HBUuLBUUFRAVBhUGHAAAACi1L/0gDnEAAAIAAAAUAQMFiMYCGwAAFQQVYBVETBUMFQASAAAo' +
-    'tS/9IDDNAACQBgAYAAkAAwASAAwAAAAAAAAABVQCAAMBFQAVHBUuLBUUFRAVBhUGHAAAACi1' +
-    'L/0gDnEAAAIAAAAUAQMFiMYCGwAAFQQZbDUAGAZzY2hlbWEVCgAVBCUCGAVlcG9jaAAVBCUC' +
-    'GAR0aW1lJRRMjBIcLAAAAAAAFQQlAhgHbm9kZV9pZAAVBCUCGANldGgAFQQlAhgKdmFsaWRh' +
-    'dG9ycwAWFBkcGVwmABwVBBk1AAYQGRgFZXBvY2gVDBYUFooBFq4BJmYmCCksFQQVABUCABUA' +
-    'FRAVAgA8KQYZJgAUAAAAJgAcFQQZNQAGEBkYBHRpbWUVDBYUFooBFq4BJpQCJrYBKSwVBBUA' +
-    'FQIAFQAVEBUCADwpBhkmABQAAAAmABwVBBk1AAYQGRgHbm9kZV9pZBUMFhQWrgEWsAEmwAMm' +
-    '5AIpLBUEFQAVAgAVABUQFQIAPCkGGSYAFAAAACYAHBUEGTUABhAZGANldGgVDBYUFr4BFsIB' +
-    'JoIFJpQEKSwVBBUAFQIAFQAVEBUCADwpBhkmABQAAAAmABwVBBk1AAYQGRgKdmFsaWRhdG9y' +
-    'cxUMFhQWvgEWtAEmtgYm1gUpLBUEFQAVAgAVABUQFQIAPCkGGSYAFAAAABa+BhYUJggWggcA' +
-    'KCBwYXJxdWV0LWNwcC1hcnJvdyB2ZXJzaW9uIDI2LjAuMRlcHAAAHAAAHAAAHAAAHAAAAM8B' +
-    'AABQQVIx',
-  'base64',
-)
 
 function stored(n: number): EthereumStakingCompaniesDailyRecord {
   return {
@@ -495,6 +492,7 @@ function createIndexer({
   staking: stakingDays = [staking(release.day, 1000n)],
   readError,
   fileError,
+  treemap = TREEMAP,
   firstDay = FIRST_DAY,
 }: {
   release: Release
@@ -503,6 +501,7 @@ function createIndexer({
   staking?: EthereumStakingDailyRecord[]
   readError?: Error
   fileError?: Error
+  treemap?: Buffer
   firstDay?: UnixTime
 }) {
   const companiesDaily = mockObject<Database['ethereumStakingCompaniesDaily']>({
@@ -532,10 +531,14 @@ function createIndexer({
       if (readError) throw readError
       for (const line of FILES[name] ?? []) yield line
     }),
-    readFile: mockFn().executes(async () => {
-      if (fileError) throw fileError
-      return TREEMAP
-    }),
+    readFile: mockFn().executes(
+      async (_manifest: StakalyticsManifest, name: string) => {
+        if (fileError) throw fileError
+        if (name === 'stake.parquet') return STAKE
+        if (name === 'attributions.parquet') return ATTRIBUTIONS
+        return treemap
+      },
+    ),
   })
   const indexer = new StakingCompaniesIndexer(
     {
