@@ -70,18 +70,29 @@ describe('sections of project pages', function () {
     ).toEqual(1)
   })
 
-  it('keeps the approved list on the merged Privacy Pools v2 page', async () => {
-    const sections = await getSections('privacy-pools-v2')
-    const ids = sections.map((section) => section.props.id)
-    expect(ids).toInclude('privacy-approved-list', 'verifiers')
-    expectUnique(ids)
-  })
+  for (const [slug, extractor] of [
+    ['privacy-pools', 'privacyPoolsRootUpdated'],
+    ['privacy-pools-v2', 'privacyPoolsV2AspRootUpdated'],
+  ] as const) {
+    it(`keeps the correct approved list on the merged ${slug} page`, async () => {
+      const sections = await getSections(slug)
+      const list = sections.find((s) => s.type === 'PrivacyApprovedListSection')
+      expect(list?.props.extractor).toEqual(extractor)
+      const ids = sections.map((section) => section.props.id)
+      expect(ids).toInclude('privacy-approved-list', 'verifiers')
+      expectUnique(ids)
+    })
+  }
 
   it('lists the ZK Catalog sections on the page of a privacy protocol', async () => {
     const sections = await getSections('tornado-cash')
     const ids = sections.map((section) => section.props.id)
 
     expect(ids).toInclude('privacy-adversaries', 'verifiers')
+    const flows = sections.find((s) => s.type === 'PrivacyFlowsSection')
+    expect(
+      flows?.props.assets.some((asset) => asset.buckets.length > 1),
+    ).toEqual(true)
     // The catalog's trusted setups, which name the verifiers of each.
     expect(
       sections.find((section) => section.props.id === 'trusted-setups')?.props

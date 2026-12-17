@@ -28,9 +28,9 @@ export default defineConfig(({ command }) => {
       manifest: true,
       rolldownOptions: {
         output: {
-          // 9.5 kB keeps the unified L2 page at 50 chunks. At 10 kB,
-          // unrelated pages like L2 activity pick up another 3 kB gzipped.
-          codeSplitting: { groups: [smallSharedChunks(9_500)] },
+          // At 10 kB the L2 project page loads 50 chunks. Going to 11 kB
+          // saves one request there but adds 1.4 kB gzipped to L2 activity.
+          codeSplitting: { groups: [smallSharedChunks(10_000)] },
         },
       },
     },
