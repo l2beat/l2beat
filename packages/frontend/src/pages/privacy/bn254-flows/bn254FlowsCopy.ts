@@ -69,13 +69,23 @@ export function getFreshnessNote({
 export function getLiveFreshnessNote({
   protocols,
   tvsTimestamp,
+  flowsUntil,
   head,
   hourlyProtocolIds,
 }: LiveBn254Tracker) {
   const hourly = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
+  const withPools = getNames(
+    protocols,
+    (p) => p.pools !== undefined && !hourlyProtocolIds.includes(p.id),
+  )
   return [
     `Deposits and withdrawals counted to ${at(head.timestamp)}. Value secured is the ${at(tvsTimestamp)} hourly value, plus the deposits and minus the withdrawals since then in the tokens it counts. Later price moves are not included.`,
     ...(hourly ? [`Hourly data only: ${hourly}.`] : []),
+    ...(withPools && flowsUntil !== undefined
+      ? [
+          `The pools of ${withPools} have hourly data: deposits and withdrawals counted to ${at(flowsUntil)}, value as of ${at(tvsTimestamp)}.`,
+        ]
+      : []),
     ...getMissingValueNote(protocols),
     ...getAwaitingFlowsNote(protocols),
   ].join(' ')
