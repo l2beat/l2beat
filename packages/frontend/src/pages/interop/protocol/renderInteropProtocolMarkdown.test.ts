@@ -44,16 +44,6 @@ describe(renderInteropProtocolMarkdown.name, () => {
     )
   })
 
-  it('distinguishes bridge statistics from the network flows on a combined page', () => {
-    const markdown = renderInteropProtocolMarkdown({
-      ...PAGE,
-      chainFlows: { props: { id: 'interop-flows' } },
-    })
-    expect(markdown).toInclude(
-      'Bridge. [Network flows across protocols](https://ethbeat.org/projects/across#interop-flows)',
-    )
-  })
-
   it('counts a single transfer in the singular', () => {
     const summary = getSection(
       renderInteropProtocolMarkdown({

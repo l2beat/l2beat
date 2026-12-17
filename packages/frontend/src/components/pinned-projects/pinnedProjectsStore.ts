@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react'
 import {
+  getLegacyProjectSlug,
   getProjectPath,
   OLD_PROJECT_PATH_PREFIXES,
 } from '~/utils/project/getProjectPath'
@@ -90,8 +91,8 @@ function toProjects(value: unknown): SavedProject[] {
     )
     .map((project) => ({
       ...project,
-      href: project.href.replace(MOVED_PROJECT_PATH, (_, slug: string) =>
-        getProjectPath(slug),
+      href: project.href.replace(MOVED_PROJECT_PATH, (path, slug: string) =>
+        getProjectPath(getLegacyProjectSlug(path, slug)),
       ),
     }))
   // A project saved from two sections is one page now.

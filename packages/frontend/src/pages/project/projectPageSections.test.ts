@@ -9,7 +9,7 @@ import { createProjectRouter } from './ProjectRouter'
 // Method: build the real pages of the projects that are in two sections, on
 // mock data, and read the sections each page lists. Which projects those are
 // comes from the real project database.
-describe('sections of a project in two site sections', function () {
+describe('sections of project pages', function () {
   this.timeout(20_000)
 
   const original = { mock: env.MOCK, interopChains: env.INTEROP_CHAINS }
@@ -93,15 +93,20 @@ describe('sections of a project in two site sections', function () {
     expectUnique(ids)
   })
 
-  // The page swaps the protocol's own volume section for them, and the
-  // markdown keeps it: top chains and routes read fine as lists.
-  it('hands the flows of the chain to the page of a protocol that is a chain', async () => {
-    const props = await getProps('avalanche')
+  it('keeps Avalanche network flows separate from Avalanche Bridge', async () => {
+    const { entry } = await getProps('avalanche')
+    expect(entry.name).toEqual('Avalanche')
+    expect(
+      entry.sections.map((s: ProjectDetailsSection) => s.props.id),
+    ).toEqual(['interop-flows'])
+    expect(entry.sections[0].props.canonicalProtocolId).toEqual('avalanche')
 
-    expect(props.chainFlows.props.id).toEqual('interop-flows')
-    expect(props.chainFlows.props.title).toEqual('Avalanche network flows')
-    expect(props.chainFlows.sideNavTitle).toEqual('Network flows')
-    expect(props.chainFlows.props.aliasIds).toEqual(['interop-volume'])
+    const { projectEntry } = await getProps('avalanche-bridge')
+    expect(projectEntry.id).toEqual('avalanche')
+    expect(projectEntry.name).toEqual('Avalanche Bridge')
+    expect(
+      projectEntry.sections.map((s: ProjectDetailsSection) => s.props.id),
+    ).toInclude('interop-volume')
   })
 })
 

@@ -2,6 +2,7 @@ import express, { type Request, type Response } from 'express'
 import { getProjectPage } from '~/server/features/projects/getProjectPage'
 import { ps } from '~/server/projects'
 import {
+  getLegacyProjectSlug,
   getProjectPath,
   getProjectTvsBreakdownPath,
   OLD_PROJECT_PATH_PREFIXES as OLD,
@@ -26,7 +27,7 @@ export function createProjectRedirectsRouter() {
       options: { migration?: boolean } = {},
     ) =>
     async (req: Request<{ slug: string }>, res: Response, next: () => void) => {
-      const { slug } = req.params
+      const slug = getLegacyProjectSlug(req.path, req.params.slug)
       if (!(await getProjectPage(slug))) {
         next()
         return
@@ -59,7 +60,7 @@ export function createProjectRedirectsRouter() {
     `${OLD.interop}/:slug`,
     async (req: Request<{ slug: string }>, res, next) => {
       const project = await ps.getProject({
-        slug: req.params.slug,
+        slug: getLegacyProjectSlug(req.path, req.params.slug),
         optional: ['scalingInfo', 'interopConfig'],
       })
       // A scaling project with a canonical bridge shows its flows on its page.

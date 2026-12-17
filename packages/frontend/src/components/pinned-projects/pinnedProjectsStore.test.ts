@@ -68,6 +68,8 @@ describe(parsePinnedProjects.name, () => {
       recent: [
         saved('/defi/projects/lido'),
         saved('/interop/protocols/across'),
+        saved('/interop/protocols/avalanche'),
+        saved('/projects/avalanche'),
       ],
     }
 
@@ -82,6 +84,8 @@ describe(parsePinnedProjects.name, () => {
     expect(parsed.recent.map((p) => p.href)).toEqual([
       '/projects/lido',
       '/projects/across',
+      '/projects/avalanche-bridge',
+      '/projects/avalanche',
     ])
   })
 })

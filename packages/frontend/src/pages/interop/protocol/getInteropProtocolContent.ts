@@ -18,7 +18,7 @@ export const interopProtocolPage: ProjectPageDefinition<'InteropProtocolPage'> =
     renderMarkdown: renderInteropProtocolMarkdown,
   }
 
-export async function getInteropProtocolContent(
+async function getInteropProtocolContent(
   slug: string,
   { helpers, manifest }: ProjectPageContext,
 ): Promise<ProjectPageContent<'InteropProtocolPage'> | undefined> {
@@ -56,9 +56,9 @@ export async function getInteropProtocolContent(
   return {
     props: { projectEntry, protocolData, apiSelection },
     metadata: {
-      name: project.name,
+      name: projectEntry.name,
       description: getInteropMetadataDescription({
-        name: project.name,
+        name: projectEntry.name,
         type: project.interopConfig.type,
         description: project.interopConfig.description,
       }),

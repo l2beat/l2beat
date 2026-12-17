@@ -14,7 +14,6 @@ import { getProjectPath } from '~/utils/project/getProjectPath'
 import { chainProjectPage } from '../chain/getChainProjectContent'
 import { defiProjectPage } from '../defi/project/getDefiProjectContent'
 import { ethereumProjectPage } from '../ethereum/getEthereumProjectContent'
-import { interopChainProtocolPage } from '../interop/protocol/getInteropChainProtocolContent'
 import { interopProtocolPage } from '../interop/protocol/getInteropProtocolContent'
 import { l2PrivacyProjectPage } from '../layer2s/project/getL2PrivacyProjectContent'
 import { l2ProjectPage } from '../layer2s/project/getL2ProjectContent'
@@ -127,7 +126,6 @@ const PROJECT_PAGES: Record<ProjectPageKind, ProjectPageDefinition> = {
   layer2s: l2ProjectPage,
   layer2sPrivacy: l2PrivacyProjectPage,
   interop: interopProtocolPage,
-  interopChain: interopChainProtocolPage,
   chain: chainProjectPage,
   zkCatalog: zkCatalogProjectPage,
   privacy: privacyProjectPage,

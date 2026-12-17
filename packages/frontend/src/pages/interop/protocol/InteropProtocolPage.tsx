@@ -9,7 +9,6 @@ import { ProjectHeader } from '~/components/projects/ProjectHeader'
 import { ProjectSummaryBars } from '~/components/projects/ProjectSummaryBars'
 import type { ProjectSection } from '~/components/projects/projectSections'
 import { AboutSection } from '~/components/projects/sections/AboutSection'
-import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import type { InteropProtocolDashboardData } from '~/server/features/layer2s/interop/getInteropProtocolData'
@@ -22,12 +21,6 @@ import { InteropProtocolSummary } from './components/InteropProtocolSummary'
 
 interface Props extends AppLayoutProps {
   projectEntry: InteropProtocolEntry
-  /**
-   * For a protocol that is also a chain, like Avalanche: the chain's flows,
-   * shown in place of the protocol's own volume. They cover every protocol,
-   * this one included (its canonical bridge button picks it).
-   */
-  chainFlows?: Extract<ProjectDetailsSection, { type: 'InteropFlowsSection' }>
   projectSections: ProjectSection[]
   versionLinks?: ProjectVersionLinks
   protocolData: InteropProtocolDashboardData
@@ -38,7 +31,6 @@ interface Props extends AppLayoutProps {
 
 export function InteropProtocolPage({
   projectEntry,
-  chainFlows,
   projectSections,
   versionLinks,
   apiSelection,
@@ -52,7 +44,6 @@ export function InteropProtocolPage({
       <HydrationBoundary state={queryState}>
         <Content
           projectEntry={projectEntry}
-          chainFlows={chainFlows}
           projectSections={projectSections}
           versionLinks={versionLinks}
           apiSelection={apiSelection}
@@ -66,7 +57,6 @@ export function InteropProtocolPage({
 
 function Content({
   projectEntry,
-  chainFlows,
   projectSections,
   versionLinks,
   apiSelection,
@@ -74,21 +64,13 @@ function Content({
   selectedUpdateId,
 }: {
   projectEntry: InteropProtocolEntry
-  chainFlows?: Props['chainFlows']
   projectSections: ProjectSection[]
   versionLinks?: ProjectVersionLinks
   apiSelection: InteropSelection
   protocolData: InteropProtocolDashboardData
   selectedUpdateId?: string
 }) {
-  const sections = chainFlows
-    ? [
-        ...projectEntry.sections.filter(
-          (section) => section.type !== 'InteropVolumeSection',
-        ),
-        chainFlows,
-      ]
-    : projectEntry.sections
+  const sections = projectEntry.sections
   const navigationSections = projectDetailsToNavigationSections(sections)
   const isNavigationEmpty = navigationSections.length === 0
 
@@ -129,7 +111,6 @@ function Content({
     >
       <InteropProtocolSummary
         protocol={projectEntry}
-        hasNetworkFlows={!!chainFlows}
         apiSelection={apiSelection}
         protocolData={protocolData}
       />

@@ -27,13 +27,11 @@ import { getTransferSizeBreakdown } from '../utils/transferSizeBuckets'
 export interface InteropProtocolPageContent {
   projectEntry: InteropProtocolEntry
   protocolData: InteropProtocolDashboardData
-  chainFlows?: { props: { id: string } }
 }
 
 /** The markdown alternate of the interop protocol page, from the data the HTML page renders. */
 export function renderInteropProtocolMarkdown({
   projectEntry: entry,
-  chainFlows,
   protocolData,
 }: InteropProtocolPageContent): string {
   return renderProjectMarkdown({
@@ -48,17 +46,7 @@ export function renderInteropProtocolMarkdown({
           entry.header.warning,
         ]),
       ],
-      facts: [
-        ...(chainFlows
-          ? [
-              {
-                label: 'Scope',
-                value: `${entry.name} Bridge. [Network flows across protocols](#${chainFlows.props.id})`,
-              },
-            ]
-          : []),
-        ...getFacts(protocolData),
-      ],
+      facts: getFacts(protocolData),
       risks: [],
       description: entry.header.description,
     },

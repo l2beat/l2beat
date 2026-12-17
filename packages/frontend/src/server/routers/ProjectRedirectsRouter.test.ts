@@ -25,6 +25,11 @@ describe(createProjectRedirectsRouter.name, () => {
     ['/privacy/projects/railgun.md', '/projects/railgun.md'],
     ['/zk-catalog/sp1turbo', '/projects/sp1turbo'],
     ['/interop/protocols/across?update=abc', '/projects/across?update=abc'],
+    [
+      '/interop/protocols/avalanche?from=ethereum',
+      '/projects/avalanche-bridge?from=ethereum',
+    ],
+    ['/interop/protocols/avalanche.md', '/projects/avalanche-bridge.md'],
     ['/interop/protocols/arbitrum.md', '/projects/arbitrum.md'],
     // A scaling project's canonical bridge shows on its page.
     [

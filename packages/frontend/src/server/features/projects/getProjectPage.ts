@@ -35,7 +35,6 @@ export const PROJECT_PAGE_KINDS = {
   layer2s: ['layer2s'],
   layer2sPrivacy: ['layer2s', 'privacy'],
   interop: ['interop'],
-  interopChain: ['interop', 'chain'],
   chain: ['chain'],
   zkCatalog: ['zkCatalog'],
   privacy: ['privacy'],
@@ -118,8 +117,6 @@ export type ProjectPageEntry<P> = ProjectPage &
     | {
         kind: Exclude<ProjectPageKind, 'chain'>
         project: P
-        /** The chain whose flows the page shows, if it has the chain section. */
-        chain?: InteropChain
       }
   )
 
@@ -177,7 +174,6 @@ function resolveProjectPages<P extends PageProject>(
       ...toProjectPage(project.slug, kind, project),
       kind,
       project,
-      chain,
     })
   }
   for (const [slug, chain] of chains) {

@@ -47,10 +47,10 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
     getCropsAttestedIds(),
   ])
 
-  const chainIds = new Map(projects.map((p) => [p.slug, getChainIdTag(p)]))
+  const projectsById = new Map(projects.map((p) => [p.id, p]))
   // Rows are arrays themselves, so they are wrapped to survive flatMap.
   const projectRows = selectProjectPages(projects).flatMap((entry) => {
-    const row = toSearchIndexProject(entry, cropsAttested, chainIds)
+    const row = toSearchIndexProject(entry, cropsAttested, projectsById)
     return row ? [row] : []
   })
   const indexedIds = new Set(projectRows.map(([id]) => id))
@@ -87,18 +87,20 @@ type SearchIndexSourceProject = Project<
 /**
  * Undefined for a page the search bar does not link to.
  * `cropsAttested`: ids the current CROPS attestation names.
- * `chainIds`: the chain id tag of each project, for pages of chains alone.
+ * `projectsById`: used to look up the numeric chain ID for a standalone chain.
  */
 export function toSearchIndexProject(
   entry: ProjectPageEntry<SearchIndexSourceProject>,
   cropsAttested: ReadonlySet<string>,
-  chainIds: ReadonlyMap<string, string | undefined> = new Map(),
+  projectsById: ReadonlyMap<string, SearchIndexSourceProject> = new Map(),
 ): SearchIndexProject | undefined {
   if (entry.kind === 'chain') {
     const { slug, chain } = entry
-    const chainIdTag = chainIds.get(slug)
+    const project = projectsById.get(slug)
+    const chainIdTag = project && getChainIdTag(project)
     return [
-      slug,
+      // A standalone chain may share its data ID with a listed bridge.
+      project?.interopConfig ? `chain:${slug}` : slug,
       slug,
       chain.name,
       manifest.getUrl(`/icons/${chain.iconSlug ?? chain.id}.png`),
@@ -137,7 +139,7 @@ export function toSearchIndexProject(
       project.shortName,
       ...(project.aliases ?? []),
       project.versions?.group.name,
-      getChainIdTag(project),
+      entry.kind === 'interop' ? undefined : getChainIdTag(project),
     ].filter((tag): tag is string => !!tag),
     project.interopConfig?.name ?? null,
     project.interopConfig?.shortName ?? null,

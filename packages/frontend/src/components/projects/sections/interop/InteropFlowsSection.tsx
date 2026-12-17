@@ -35,7 +35,6 @@ export interface InteropFlowsSectionProps extends ProjectSectionProps {
   defaultSelectedChains: string[]
   defaultStatsChainId: string
   canonicalProtocolId?: string
-  networkName?: string
 }
 
 export function InteropFlowsSection({
@@ -44,7 +43,6 @@ export function InteropFlowsSection({
   defaultSelectedChains,
   defaultStatsChainId,
   canonicalProtocolId,
-  networkName,
   ...sectionProps
 }: InteropFlowsSectionProps) {
   return (
@@ -52,12 +50,6 @@ export function InteropFlowsSection({
       {...sectionProps}
       headerAccessory={<ExploreInteropButton className="max-md:hidden" />}
     >
-      {networkName && (
-        <p className="mb-4 text-paragraph-15">
-          Transfers to and from {networkName} across the selected protocols.
-          Filters apply only to this chart and its statistics.
-        </p>
-      )}
       <InteropFlowsProvider
         chains={interopChains}
         protocols={protocols}

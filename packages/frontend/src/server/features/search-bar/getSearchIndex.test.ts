@@ -153,32 +153,17 @@ describe('search bar search', () => {
     expect(result.map((entry) => entry.href)).toEqual(['/projects/arbitrum'])
   })
 
-  it('lists a chain that is also a project once, as the project', async () => {
+  it('distinguishes Avalanche from its bridge, even with a shared data ID', async () => {
     env.INTEROP_CHAINS = ['avalanche']
-    ps.getProjects = async () =>
-      [
-        {
-          ...l2Project('avalanche', 'Avalanche'),
-          scalingInfo: undefined,
-          interopConfig: { name: 'Avalanche' },
-        },
-      ] as never
-
     const result = await getSearchBarEntries('avalanche')
-
-    expect(
-      result.map((entry) => ({
-        href: entry.href,
-        category: entry.category,
-        otherKinds: entry.type === 'project' ? entry.otherKinds : undefined,
-      })),
-    ).toEqual([
-      {
-        href: '/projects/avalanche',
-        category: 'interop',
-        otherKinds: undefined,
-      },
+    expect(result.map(({ name, href }) => [name, href])).toEqual([
+      ['Avalanche', '/projects/avalanche'],
+      ['Avalanche Bridge', '/projects/avalanche-bridge'],
     ])
+    expect(new Set(result.map((entry) => entry.id)).size).toEqual(2)
+    expect(
+      (await getSearchBarEntries('43114')).map((entry) => entry.href),
+    ).toEqual(['/projects/avalanche'])
   })
 
   // Regression: "az" listed Aztec Network v5 first, as its shorter slug

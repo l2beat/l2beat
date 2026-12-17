@@ -16,8 +16,6 @@ describe(selectProjectPages.name, () => {
       [
         project('railgun', { privacyInfo: {}, zkCatalogInfo: {} }),
         project('payy', { scalingInfo: {}, privacyInfo: {} }),
-        // An interop chain, so it has the chain section too.
-        project('avalanche', { interopConfig: {} }),
         project('sp1', { zkCatalogInfo: {} }),
       ],
       EVERY_DEPLOYMENT,
@@ -32,9 +30,15 @@ describe(selectProjectPages.name, () => {
     ).toEqual({
       railgun: ['privacyZkCatalog', 'privacy+zkCatalog'],
       payy: ['layer2sPrivacy', 'layer2s+privacy'],
-      avalanche: ['interopChain', 'interop+chain'],
       sp1: ['zkCatalog', 'zkCatalog'],
     })
+  })
+
+  it('rejects a protocol taking the slug of a separate chain', () => {
+    const projects = [project('avalanche', { interopConfig: {} })]
+    expect([
+      ...findUnsupportedProjectPages(projects, EVERY_DEPLOYMENT),
+    ]).toEqual([['avalanche', ['interop', 'chain']]])
   })
 
   it('shows the bridge of a scaling project on its scaling page', () => {
@@ -134,9 +138,9 @@ describe(getProjectBreadcrumbs.name, () => {
     expect(
       getProjectBreadcrumbs({
         slug: 'avalanche',
-        kind: 'interopChain',
-        sections: ['interop', 'chain'],
-        listed: ['interop', 'chain'],
+        kind: 'chain',
+        sections: ['chain'],
+        listed: ['chain'],
       }),
     ).toEqual(['interop'])
   })

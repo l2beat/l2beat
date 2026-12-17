@@ -18,6 +18,14 @@ export const OLD_PROJECT_PATH_PREFIXES = {
   zkCatalog: '/zk-catalog',
 } as const
 
+// The old protocol slug belongs to the network at /projects/avalanche.
+export function getLegacyProjectSlug(path: string, slug: string) {
+  return slug === 'avalanche' &&
+    path.startsWith(`${OLD_PROJECT_PATH_PREFIXES.interop}/`)
+    ? 'avalanche-bridge'
+    : slug
+}
+
 export function getProjectTvsBreakdownPath(slug: string) {
   return `${getProjectPath(slug)}/tvs-breakdown` as const
 }
