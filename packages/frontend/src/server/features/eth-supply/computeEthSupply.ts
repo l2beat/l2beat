@@ -26,8 +26,9 @@ export function toSupplyDays(
     if (
       !row ||
       next?.timestamp !== row.timestamp + DAY ||
-      next.previousDayIssuance === null ||
-      next.previousDayBurn === null
+      // Not a number on a database without the flow columns yet, too
+      typeof next.previousDayIssuance !== 'number' ||
+      typeof next.previousDayBurn !== 'number'
     ) {
       if (days.length > 0) break
       continue
