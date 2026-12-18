@@ -69,9 +69,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        'Amounts are free and no wait is enforced, so amount and timing can pair a withdrawal with its deposit among 73 TAC depositors.',
+        'Amounts are free and no wait is enforced, so amount and timing can pair a withdrawal with its deposit among fewer than 1,000 TAC depositors.',
       exposureContinued:
-        'TAC is the most used asset: ETH has 38 depositors, wstETH 15 and DAI 6. The leader pays out every exit, so no wallet of the user pays gas for the receiving address.',
+        'ETH, the next most used asset, also has fewer than 1,000 depositors, wstETH and DAI fewer than 50 each. The leader pays out every exit, so no wallet of the user pays gas for the receiving address.',
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -88,8 +88,8 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sources: [
         {
           title:
-            'Refund addresses of Deposited events since the deployment, per asset: 75 for TAC, 39 for ETH, 15 for wstETH and 6 for DAI, of which 3 withdrew what they deposited',
-          checked: '2026-12-17',
+            'Depositors are the refund addresses of Deposited events, per asset',
+          checked: '2026-12-18',
           url: 'https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#events',
         },
         {
