@@ -82,16 +82,11 @@ export function addLiveHours(
       ])
     }
   }
-  const missingLiveFlows = live.protocols.some(
-    (p) => typeof p.flows === 'object' && live.hourlyProtocolIds.includes(p.id),
-  )
-  const completeThrough =
-    missingLiveFlows && live.flowsUntil !== undefined
-      ? Math.max(last, UnixTime.toStartOf(live.flowsUntil, resolution) - step)
-      : UnixTime.toStartOf(live.head.timestamp, resolution)
   return {
     chart: cutToRange(chart, live, range),
-    syncedUntil: completeThrough,
+    // Protocols without live flows are named in the notes. Shading their hours
+    // would never go away, and reads as an outage.
+    syncedUntil: UnixTime.toStartOf(live.head.timestamp, resolution),
     countedTo: live.head.timestamp,
   }
 }
