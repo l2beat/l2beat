@@ -23,6 +23,8 @@ const CHECK_SCRIPT = repoFile('scripts/check.py').href
 const REPO_README = repoFile('README.md').href
 const PR_74 = 'https://github.com/ethereum/lean-sphincs/pull/74'
 const PR_90 = 'https://github.com/ethereum/lean-sphincs/pull/90'
+const PR_113 = 'https://github.com/ethereum/lean-sphincs/pull/113'
+const PR_120 = 'https://github.com/ethereum/lean-sphincs/pull/120'
 
 export const LEVEL_7: Level = {
   id: 'level-7',
@@ -33,7 +35,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the pure EVM assembly verifier ([\`evm/src/LeanSphincs.sol\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match EIP-8141’s pinned 144-bit commit [\`e03316dff0\`](${PINNED_TREE}). Upstream \`main\` has since moved to a 160-bit parameter set in [PR #90](${PR_90}) ahead of \`hegota-devnet-1\`.`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the pure EVM assembly verifier ([\`evm/src/LeanSphincs.sol\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match EIP-8141’s pinned 144-bit commit [\`e03316dff0\`](${PINNED_TREE}). Upstream \`main\` has since moved to a 160-bit parameter set in [PR #90](${PR_90}), replaced the Solidity verifier with standalone Geas assembly (~80.9k warm gas on Prague, 80,827 to 80,905 measured) in [PR #120](${PR_120}), and added quantum random permutation model (QRPM) proofs in [PR #113](${PR_113}) ahead of \`hegota-devnet-1\`.`,
     },
     {
       kind: 'prose',
@@ -102,16 +104,16 @@ export const LEVEL_7: Level = {
           'The proofs replace `Keccak-f[1600]` with an ideal random permutation. Structural cryptanalysis of concrete Keccak is outside what the Lean proofs can rule out.',
         ],
         [
-          'Quantum attackers',
-          'Classical adversaries only. No theorem yet covers an attacker who queries the permutation in quantum superposition (QROM / QRPM).',
+          'Quantum attackers (at the pinned commit)',
+          `The pinned commit [\`e03316dff0\`](${PINNED_TREE}) proves classical adversaries only. On December 17, upstream \`main\` merged [PR #113](${PR_113}) adding single-user and multi-user SUF-CMA proofs in the quantum random permutation model (QRPM) for the 160-bit scheme, including concrete $\\le 1/2$ forgery bounds at quantum depth $q \\le 2^{40}$ with total parallel query slots $P \\cdot q \\le 2^{108}$ (standard) or $2^{107}$ (automated) for a single user, and $P \\cdot q \\le 2^{91}$ or $2^{94}$ for up to $2^{40}$ users (where multi-user $q$ also counts signing requests), assuming at most 130,687 standard or 33,981,680 automated signing requests per forged key.`,
         ],
         [
           'Multi-user pin lag and mixed-profile composition',
           `At the pinned commit [\`e03316dff0\`](${PINNED_TREE}), the multi-user theorem loses $k$ bits for $2^k$ users and assumes all users share one profile. Tighter direct multi-user theorems landed later in [PR #74](${PR_74}). [\`SECURITYMODEL.md\`](${SECURITY_MODEL.href}) sketches how mixed standard and automated users compose with 1 bit of loss, but that composition lemma is not formalized yet.`,
         ],
         [
-          'More than 340K / 32.6M signatures',
-          'The security theorems stop at 340,000 (standard) and 32,610,000 (automated) signing requests per target key. Nothing onchain enforces those limits.',
+          'More than 340K / 32.6M signatures (at the pinned 144-bit commit)',
+          'At the pinned 144-bit commit, the security theorems stop at 340,000 (standard) and 32,610,000 (automated) signing requests per target key (130,687 and 33,981,680 in the upstream 160-bit scheme). Nothing onchain enforces those limits.',
         ],
         [
           'Implementation equivalence and side channels',
