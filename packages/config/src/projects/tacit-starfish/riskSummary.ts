@@ -2,7 +2,7 @@ import { definePrivacyRisks } from '../../common/privacyRisks'
 
 export const tacitStarfishRiskSummary = definePrivacyRisks({
   stolen: [
-    'the block program has a bug, or both proof systems fail, one of which rests on a [trusted setup](#trusted-setups), allowing invalid spends or withdrawals.',
+    'the block program is broken, or both proof systems are, one of which rests on a [trusted setup](#trusted-setups), allowing invalid spends or withdrawals.',
     'Tacit, or whoever controls tacit.finance, serves a changed app, which gets the wallet key at the next visit.',
     'a user signs the Tacit v2 wallet message on another site, which can then spend their notes.',
   ],
