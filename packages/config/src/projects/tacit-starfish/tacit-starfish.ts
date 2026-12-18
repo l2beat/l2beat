@@ -328,11 +328,10 @@ export const tacitStarfish: ScalingProject = {
         securityCouncilProperlySetUp: null,
         // The Tacit Praxis ceremony behind the SP1 verifier is red.
         noRedTrustedSetups: false,
-        // Both block programs rebuild to the keys in the onchain verifiers. The
-        // Ziren verifier contract was not regenerated: its build needs the
-        // recursion output of a proven block.
+        // Both block programs rebuild to the keys in the onchain verifiers, and
+        // the Ziren verifier rebuilds from public source and a published proof.
         proverSourcePublished: true,
-        verifierContractsReproducible: false,
+        verifierContractsReproducible: true,
         programHashesReproducible: true,
       },
       stage2: {
@@ -453,11 +452,15 @@ export const tacitStarfish: ScalingProject = {
       {
         title: 'Verification Keys Generation',
         description:
-          'The keys in both verifiers cannot change after deployment. ETHBEAT rebuilt both block programs from public source and got the keys that the two verifiers use. The Ziren verifier contract itself was not regenerated, because its build needs the proof of a real block. The SP1 verifier uses a key from a ceremony run by Tacit, described in the ZK Catalog.',
+          'The keys in both verifiers cannot change after deployment. ETHBEAT rebuilt both block programs from public source and got the keys that the two verifiers use. ETHBEAT also regenerated the Ziren verifier contract from public source and a proof that Tacit published. The SP1 verifier uses a key from a ceremony run by Tacit, described in the ZK Catalog.',
         references: [
           {
             title: 'Program pins on GitHub',
             url: `${TACIT_REPOSITORY}/blob/main/contracts/starfish/programs/pins.json`,
+          },
+          {
+            title: 'Reproduction guide on GitHub',
+            url: `${TACIT_REPOSITORY}/blob/9f78cac5322710d0b896d764cec8005bb0f30778/docs/REPRODUCE-BETA.md`,
           },
         ],
       },
@@ -511,7 +514,7 @@ export const tacitStarfish: ScalingProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. Both block programs rebuild from public source to the verifiers' keys. The generated Ziren verifier was not regenerated.",
+        "Both block programs rebuild from public source to the verifiers' keys, and the generated Ziren verifier rebuilds from public source and a published proof. The served app equals the public source, and its WebAssembly core rebuilds byte for byte. The app is not a pinned build, so a user cannot check the code a later visit serves.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
@@ -539,14 +542,12 @@ export const tacitStarfish: ScalingProject = {
       ],
     },
     openSource: {
-      sentiment: 'warning',
+      sentiment: 'good',
       license: 'MIT',
       points: [
         'The contracts, the block and spend programs, both provers, the node, the leader and the app are published.',
-        'The code of every contract is verified, both block programs rebuild from public source to the keys in the onchain verifiers, and the app rebuilds from its source.',
-      ],
-      missing: [
-        'The Ziren verifier contract has not been regenerated from source, because its build needs the proof of a real block.',
+        'The code of every contract is verified, and the app rebuilds from its source.',
+        'Both block programs rebuild from public source to the keys in the onchain verifiers, and the Ziren verifier contract rebuilds from public source and a proof that Tacit published.',
       ],
       additionalConsiderations: [
         'The Ziren verifier uses helper contracts generated in Yul, which are verified on Sourcify but not on Etherscan. One more helper holds only the addresses of the others and has no code.',
@@ -577,7 +578,7 @@ export const tacitStarfish: ScalingProject = {
       missing: [
         'No audit report for Starfish is published. The project mentions outside reviews without naming the reviewers.',
         'Both proofs rely on the same block program, so one error in it passes both.',
-        'The SP1 proof uses the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. If the curve breaks, only the Ziren proof is left, and its verifier contract has not been regenerated from source.',
+        'The SP1 proof uses the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. If the curve breaks, only the Ziren proof is left.',
         'The SP1 proof also depends on a trusted setup where most contributors are known only by an Ethereum address.',
         `A multisig can replace TAC inside the chain with a new token, ${opsApproval}.`,
       ],
