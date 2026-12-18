@@ -1,4 +1,4 @@
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { IndexerConfiguration } from '../kysely/generated/types'
 
@@ -37,19 +37,15 @@ export function toRow(
 
 export class IndexerConfigurationRepository extends BaseRepository {
   /**
-   * Locks an indexer's saved configurations, then reads them. Row locks do not
-   * stop an insert, so a writer that adds configurations has to call this
-   * first too. The read is a separate statement: the locking one does not see
-   * a configuration committed while it waited.
+   * Takes the indexer's lock for the rest of the transaction, then reads its
+   * saved configurations. Every writer that adds or advances them calls this
+   * first. Row locks would not do: they stop neither an insert nor a first
+   * writer, who has no row to lock.
    */
   async lockByIndexerId(indexerId: string) {
-    await this.db
-      .selectFrom('IndexerConfiguration')
-      .select('id')
-      .where('indexerId', '=', indexerId)
-      .orderBy('id')
-      .forUpdate()
-      .execute()
+    await sql`select pg_advisory_xact_lock(hashtextextended(${'IndexerConfiguration:' + indexerId}, 0))`.execute(
+      this.db,
+    )
     return await this.getConfigurationsWithoutIndexerId(indexerId)
   }
 
