@@ -30,7 +30,6 @@ describe('sections of project pages', function () {
 
     expect(ids).toInclude(
       'privacy-adversaries',
-      'exit-window',
       'trusted-setups',
       'risk-analysis',
     )
@@ -47,7 +46,6 @@ describe('sections of project pages', function () {
       'risk-summary',
       'risk-analysis',
       'privacy-adversaries',
-      'exit-window',
       'trusted-setups',
     ])
     expect(ids.indexOf('other-considerations')).toBeLessThan(

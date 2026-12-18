@@ -45,12 +45,11 @@ interface Props {
 export interface MergedSummary {
   label: string
   /** Go after the L2 rows, so each section's fields stay together. */
-  rows: (isRosetteSelected: boolean) => ReactNode
+  rows: ReactNode
   rosette: ReactNode
 }
 
 export function ProjectL2Summary({ project, merged }: Props) {
-  const [selectedRosette, setSelectedRosette] = useState('Scaling')
   const hasTokenWarnings =
     project.header.tvs && project.header.tvs?.tokens.warnings?.length > 0
 
@@ -260,14 +259,12 @@ export function ProjectL2Summary({ project, merged }: Props) {
               </span>
             </a>
           )}
-          {merged?.rows(selectedRosette === merged.label)}
+          {merged?.rows}
         </div>
         <VerticalSeparator className="mx-6 h-[unset] self-stretch max-lg:hidden" />
 
         {merged ? (
           <RosetteSwitch
-            selected={selectedRosette}
-            onSelect={setSelectedRosette}
             views={[
               {
                 label: 'Scaling',
@@ -316,20 +313,17 @@ export function ProjectL2Summary({ project, merged }: Props) {
 
 /** One rosette at a time, for a page that merges sections with one each. */
 function RosetteSwitch({
-  selected,
-  onSelect,
   views,
 }: {
-  selected: string
-  onSelect: (label: string) => void
   views: { label: string; rosette: ReactNode }[]
 }) {
+  const [selected, setSelected] = useState(views[0]?.label)
   return (
     <div className="my-auto flex flex-col items-center gap-3 max-lg:hidden">
       <RadioGroup
         name="summaryRosette"
         value={selected}
-        onValueChange={onSelect}
+        onValueChange={setSelected}
       >
         {views.map((view) => (
           <RadioGroupItem key={view.label} value={view.label}>

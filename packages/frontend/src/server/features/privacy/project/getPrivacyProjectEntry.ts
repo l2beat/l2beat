@@ -113,8 +113,6 @@ export type PrivacySummary = Pick<
   | 'name'
   | 'href'
   | 'isUnderReview'
-  | 'exitWindow'
-  | 'reproducibility'
   | 'attributes'
   | 'trackedOn'
   | 'scalingProjects'
@@ -128,8 +126,6 @@ export function getPrivacySummary(
     name: details.name,
     href: getProjectPath(details.slug),
     isUnderReview: !!details.statuses.reviewStatus,
-    exitWindow: details.exitWindow,
-    reproducibility: details.reproducibility,
     attributes: details.attributes,
     trackedOn: details.trackedOn,
     scalingProjects: details.scalingProjects,

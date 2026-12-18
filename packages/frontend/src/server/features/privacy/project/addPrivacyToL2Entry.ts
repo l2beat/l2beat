@@ -16,7 +16,6 @@ import {
   getPrivacyApprovedListSection,
   getPrivacyAssetsBreakdownSection,
   getPrivacyDescriptionSection,
-  getPrivacyExitWindowSection,
   getPrivacyFlowsSection,
   getPrivacyTrustedSetupsSection,
   linkPrivacySources,
@@ -27,8 +26,7 @@ import {
  * page, with what only the privacy page has.
  *
  * - Privacy metric sections sit with the scaling metrics before milestones.
- * - Keep the description before the risks and the two assessments together,
- *   followed by the multi-channel privacy exit window.
+ * - Keep the description before the risks and the two assessments together.
  * - The page has one description: the scaling one if it has one.
  * - The page has one value section: the privacy page's Value Locked has the
  *   same TVS config, so links to it land on Value Secured.
@@ -51,7 +49,6 @@ export function addPrivacyToL2Entry(
   const privacyRiskSections = compact([
     { ...adversaries, props: { ...adversaries.props, title: 'Privacy risks' } },
     getPrivacyAdviceSection(privacy),
-    getPrivacyExitWindowSection(privacy, 'Privacy exit window'),
   ])
   const trustedSetupsSection = getPrivacyTrustedSetupsSection(privacy)
   const hasDescription = hasOwnDescription || !!privacy.detailedDescription

@@ -19,7 +19,6 @@ describe(projectDetailsToNavigationSections.name, () => {
       section('risk-summary', 'Risk summary'),
       section('risk-analysis', 'Scaling risks'),
       section('privacy-adversaries', 'Privacy risks'),
-      section('exit-window', 'Privacy exit window'),
       section('trusted-setups', 'Trusted setup'),
       section('da-layer', 'Data availability'),
       section('state-validation', 'State validation'),

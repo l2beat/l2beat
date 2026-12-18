@@ -3,11 +3,7 @@ import type { ProjectDetailsSection } from '~/components/projects/sections/types
 import type { PrivacySummary } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
 import { cn } from '~/utils/cn'
-import {
-  PrivacyAssessmentStat,
-  PrivacyExitWindowStat,
-  PrivacyReproducibilityStat,
-} from '../../../privacy/project/components/PrivacyProjectRiskProfile'
+import { PrivacyAssessmentStat } from '../../../privacy/project/components/PrivacyProjectRiskProfile'
 import { MOBILE_SUMMARY_ROWS } from '../../../privacy/project/components/PrivacyProjectStats'
 import {
   getPrivacySummaryStats,
@@ -17,8 +13,8 @@ import type { MergedSummary } from './L2ProjectSummary'
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds.
- * Groups the privacy risk profile (adversaries, multi-channel exit window and
- * reproducibility) and deployment/app details cleanly without extra headings.
+ * The scaling rosette covers exit window and trusted setup, and the desktop
+ * rosette switch covers the privacy rosette from `lg` up.
  */
 export function getPrivacyMergedSummary(
   privacy: PrivacySummary,
@@ -27,35 +23,23 @@ export function getPrivacyMergedSummary(
   const adversaries = getPrivacyAdversariesSummary(sections)
   return {
     label: 'Privacy',
-    rows: (isRosetteSelected) => (
+    rows: (
       <>
-        <HorizontalSeparator className="mt-4 mb-2 md:mt-5 md:mb-4" />
+        <HorizontalSeparator className="max-md:my-2 md:mt-4" />
         <div
-          className={cn('grid md:grid-cols-3 md:gap-4', MOBILE_SUMMARY_ROWS)}
+          className={cn(
+            'flex flex-col md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-4',
+            MOBILE_SUMMARY_ROWS,
+          )}
         >
           <PrivacyAssessmentStat
             adversaries={adversaries}
             href={privacy.href}
             isUnderReview={privacy.isUnderReview}
-            hideIconClassName={isRosetteSelected ? 'lg:hidden' : ''}
+            hideIconClassName="lg:hidden"
           />
-          <PrivacyExitWindowStat
-            exitWindow={privacy.exitWindow}
-            href={privacy.href}
-          />
-          <PrivacyReproducibilityStat
-            reproducibility={privacy.reproducibility}
-          />
-        </div>
-        <HorizontalSeparator className="my-2 md:my-4" />
-        <ul
-          className={cn(
-            'flex flex-col md:flex-row md:flex-wrap md:justify-between md:gap-x-6 md:gap-y-4',
-            MOBILE_SUMMARY_ROWS,
-          )}
-        >
           {getPrivacySummaryStats(privacy)}
-        </ul>
+        </div>
       </>
     ),
     rosette: (

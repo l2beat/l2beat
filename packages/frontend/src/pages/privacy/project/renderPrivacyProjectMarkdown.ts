@@ -127,25 +127,16 @@ function getFacts(entry: ProjectPrivacyEntry) {
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds
- * to the scaling one: its privacy details, adversary rosette, multi-channel
- * exit window and reproducibility.
+ * to the scaling one: its row of privacy stats and its privacy rosette.
  */
 export function getPrivacySummaryMarkdown(
   privacy: PrivacySummary,
   /** The page's own: the adversaries are among them. */
   sections: ProjectDetailsSection[],
-): { facts: ProjectFact[]; risks: RosetteValue[] } {
+): { facts: ProjectFact[]; risk: RosetteValue } {
   return {
     facts: getProtocolFacts(privacy),
-    risks: [
-      privacyRisk(getPrivacyAdversariesSummary(sections)),
-      explainedRisk(
-        'Privacy exit window',
-        privacy.exitWindow,
-        describeWalkawayTest(privacy.exitWindow.walkawayTest),
-      ),
-      explainedRisk('Reproducibility', privacy.reproducibility),
-    ],
+    risk: privacyRisk(getPrivacyAdversariesSummary(sections)),
   }
 }
 
