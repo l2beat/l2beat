@@ -1,3 +1,240 @@
+Generated with discovered.json: 0x144cd430f0c231a6e935886ced9b7ce7a08546ca
+
+# Diff at Thu, 17 Dec 2026 09:53:17 GMT:
+
+- id: 2664c353
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1794868564
+- current timestamp: 1794868564
+
+## Description
+
+Move proposer and challenger permissions from stale PermissionedDisputeGame address to DisputeGameFactory CWIA fields.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868564 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x67b2426fB1ba42c6168e53E1e40E116A4E963d60) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challengerFromDGF"}]
+    }
+```
+
+```diff
+    EOA (eth:0xf115011037999B39F0f89A40722AC8887a5f0515) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposerFromDGF"}]
+    }
+```
+
+Generated with discovered.json: 0xf659effbd580e80be7dd2f675be26fddd9fa9d72
+
+# Diff at Mon, 14 Dec 2026 17:52:44 GMT:
+
+- id: 1e8af5e8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794868564
+- current timestamp: 1794868564
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868564 (main branch discovery), not current.
+
+```diff
+    contract SystemConfig (eth:0x158Fd5715F16Ac1F2Dc959A299B383aAaf9B59EB) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AnchorStateRegistry (eth:0x38073f4D9100908e35Ca6D85595d78c4EAC3a4B1) [opstack/AnchorStateRegistry_post20] {
+    +++ description: Contains the latest confirmed state root that can be used as a starting point in a dispute game. This variant stores respectedGameType, retirementTimestamp, and disputeGameFinalityDelaySeconds locally and drops the legacy *FromGame fields, since the AggregateVerifier model does not expose vm()/weth()/absolutePrestate() on its game implementation.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DelayedWETH (eth:0x43DBdD8194B85bDc89B3888EFaD70e275A6EE18F) [opstack/DelayedWETH] {
+    +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x4d898F66327Fa050131A17ed17a39EBeCC81f0c3) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Boba Multisig (eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x6D4528d192dB72E282265D6092F4B872f9Dff69e) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000007"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x6e598cec2701FfAA3c06175dc3Af0317a749a0Dc) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OptimismPortal2 (eth:0x7B02D13904D8e6E0f0Efaf756aB14Cb0FF21eE7e) [opstack/OptimismPortal2] {
+    +++ description: The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the PermissionedDisputeGame.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111"]
+    }
+```
+
+```diff
+    contract AddressManager (eth:0x8376ac6C3f73a25Dd994E0b0669ca7ee0C02F089) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SuperchainConfig (eth:0x996ffD627901f10C80A7d4B72A12316D2e77c076) [opstack/SuperchainConfigFake_expiry] {
+    +++ description: This is NOT the shared SuperchainConfig contract of the OP stack Superchain but rather a local fork. It manages pause states for each chain connected to it, as well as a global pause state for all chains. The guardian role can pause either separately, but each pause expires after 3mo 1d if left untouched.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xA6Ad22bb0E73DEF40a24E510cFbc93807d8bf87e) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000014"]
+    }
+```
+
+```diff
+    contract MIPS (eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA) [opstack/MIPS] {
+    +++ description: The MIPS contract is used to execute the final step of the dispute game which objectively determines the winner of the dispute.
+      values.$bytecodeAddresses:
++        ["eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0xdc1664458d2f0B6090bEa60A8793A4E66c2F1c00) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000010"]
+    }
+```
+
+```diff
+    contract PermissionedDisputeGame (eth:0xe1dFFCBE4e22B813F26d2106D943C102e7cAb87e) [opstack/PermissionedDisputeGame] {
+    +++ description: Same as FaultDisputeGame, but only two permissioned addresses are designated as proposer and challenger.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852) [opstack/DisputeGameFactory_v2] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them. This variant exposes per-type reads only; the legacy array views (gameImpls[], initBonds[]) were removed in the new implementation.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x2785b1f2709435c570fb4d2e840376a817c4313a
+
+# Diff at Mon, 07 Dec 2026 10:10:24 GMT:
+
+- id: b3d433da
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794868564
+- current timestamp: 1794868564
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868564 (main branch discovery), not current.
+
+```diff
+    contract PreimageOracle (eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Boba Multisig (eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x640e0424fa3e207f09e44f26b1526fcf10a0ed7d
 
 # Diff at Mon, 16 Nov 2026 22:37:39 GMT:

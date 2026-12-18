@@ -1,3 +1,960 @@
+Generated with discovered.json: 0x55f497fc151849adcebada6af09a8cf257439340
+
+# Diff at Thu, 17 Dec 2026 13:17:39 GMT:
+
+- id: 8acf3834
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1796919129
+- current timestamp: 1797503547
+
+## Description
+
+- ZIP-21 (https://alt.vote.zknation.io/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268) activated: now zk stack has optimistic governance. The DAO cannot create proposals, and it can only veto Security Council originating proposals. Old `ZkProtocolGovernor` lost its roles.
+- ZIP-20 (https://alt.vote.zknation.io/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441) activated: Era chains could be upgraded to v34.1 with dual-proving by Airbender and Boojum. No chain has yet migrated. Used bootloader hash (the proven program) is reproduced.
+
+## Watched changes
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      receivedPermissions.11:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
+```diff
+    contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1.
+      sourceHashes.1:
+-        "0x1d92720bdf1d51f5fc897423a6e0c1a6ca645d21cd0d41c0679bd4dacc9688a2"
++        "0xb454a3fbc796e7a3f865ee308271e0ee9f91b15ffa2d17e97b860005980e4840"
+      description:
+-        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,33,0."
++        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1."
+      values.$implementation:
+-        "eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734"
++        "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7"
+      values.$pastUpgrades.8:
++        ["2026-12-16T12:09:59.000Z","0xb08f355a40f9c6287ed63386c22ab135a44f2499806a183e983ea3da6028d1d9",["eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7"]]
+      values.$upgradeCount:
+-        8
++        9
++++ description: Verifier registered for the current protocol version. Chains receive it when they apply the upgrade to this version.
++++ severity: HIGH
+      values.currentProtocolVersionVerifier:
+-        "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711"
++        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
+      values.getSemverProtocolVersion.1:
+-        33
++        34
+      values.getSemverProtocolVersion.2:
+-        0
++        1
++++ description: Hash of the diamond cut (facets and init) used for newly created chains.
++++ severity: HIGH
+      values.initialCutHash:
+-        "0x51d870a86c347912cd3999bbceb76f491e1984d0728c9faae7000009e7f20512"
++        "0x43158a109eb8aa861a1e9375901da18233f088621538f55a49fa899cff320798"
++++ description: Hash of the L2 system contracts force-deployed into newly created chains.
++++ severity: HIGH
+      values.initialForceDeploymentHash:
+-        "0x5a7a068cf085071451bc01005aebf994e7931ee14abf216b732e6d49c6225e54"
++        "0x593ba57f53875466fd5f70bbb6a17b3ce3b90f607b9ff95646ee650094d19b19"
+      values.protocolVersion:
+-        141733920768
++        146028888065
++++ description: Timestamp until which chains may still run the given protocol version (max uint256 means no deadline).
++++ severity: MEDIUM
+      values.protocolVersionDeadlines.146028888065:
++        "115792089237316195423570985008687907853269984665640564039457584007913129639935"
++++ description: Verifier registered for each protocol version (populated since v31).
++++ severity: HIGH
+      values.protocolVersionVerifiers.146028888065:
++        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
+      values.storedBatchZero:
+-        "0xe9e995f50b1f9821d8a795e04251a672743f90e46493220d53b3e1a53c576e07"
++        "0x62a9f8d4dd1ba99e1bc1bf06f2003c9202516aedccb7779a502e7d5217254db7"
++++ description: Hash of the diamond cut that chains on the given (old) protocol version must apply to upgrade. A new entry means a new upgrade was registered for all chains of this CTM.
++++ severity: HIGH
+      values.upgradeCutHashes.141733920768:
++        "0x1f9dc3cc5636f8318c61f664b58859dcc081ba3c97eddeb1f989e692b3c2e454"
+      implementationNames.eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734:
+-        "EraChainTypeManager"
+      implementationNames.eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7:
++        "EraChainTypeManager"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc3Abc9f9AA75Be8341E831482cdA0125a7B1A23e) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x310E84b3063bBC5C86ED4Bf4D25E2fc3DF1B9735"
++        "eth:0xBAEAAAAd23d2C46665B95A4Fd7A16303AFD45747"
+    }
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      directlyReceivedPermissions.15:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner"}
+      directlyReceivedPermissions.16:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner"}
+      directlyReceivedPermissions.17:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner"}
+    }
+```
+
+```diff
+    contract ProtocolTimelockController (zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714) [shared-zk-stack/TimelockController] {
+    +++ description: Timelock contract allowing the queueing of transactions with a minimum delay of 0s.
+      values.accessControl.PROPOSER_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+      values.accessControl.CANCELLER_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Canceller.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Executor.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Proposer.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor]
+    +++ description: A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E.
+```
+
+```diff
+    contract ZK Foundation Era Multisig (zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"veto protocol upgrade proposals before and during the veto period.","role":".vetoGuardian"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract EraVerifierAirbender_v34 (eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33) [shared-zk-stack/L1VerifierPlonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+```
+
+```diff
++   Status: CREATED
+    contract EraMultiProofVerifier_v34 (eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9) [shared-zk-stack/EraMultiProofVerifier]
+    +++ description: Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533 and one by eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33, unless the chain admin disabled one of the two proof systems in the diamond of the chain.
+```
+
+```diff
++   Status: CREATED
+    contract EraVerifierFflonk_v34 (eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533) [shared-zk-stack/L1VerifierFflonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+```
+
+```diff
++   Status: CREATED
+    contract ZkProtocolUpgradeVetoGovernor (zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4) [shared-zk-stack/ZkProtocolUpgradeVetoGovernor]
+    +++ description: Optimistic governor for protocol upgrades (ZIPs). Only the council governor zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc can submit proposals, which pass by default after a 1d delay and a 5d veto period. Delegated ZK tokens can veto a proposal with 630M votes. Reaching 50% of that threshold extends the veto period once by 4d. The veto guardian can veto a proposal alone. The veto override role can revive any vetoed proposal within 14d after the veto period ends.
+```
+
+```diff
++   Status: CREATED
+    contract CouncilERC20 (zksync:0x397558336796b6BD704946C4da1A7885e00a28f7) [shared-zk-stack/CouncilERC20]
+    +++ description: Non-transferable token that represents the 8 council seats with voting power in the protocol upgrade council governor. A member can hold at most 1 seat and cannot delegate it.
+```
+
+```diff
++   Status: CREATED
+    contract ZkProtocolUpgradeCouncilGovernor (zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc) [shared-zk-stack/ZkProtocolUpgradeCouncilGovernor]
+    +++ description: Governor through which the holders of council seats (zksync:0x397558336796b6BD704946C4da1A7885e00a28f7) propose and approve protocol upgrades (ZIPs). 1 seat is enough to propose. After a 1d delay, a proposal passes as soon as 2 seats vote for it within the 3d voting period. Votes against a proposal have no effect. Passed proposals are forwarded to zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4, where they can be vetoed.
+```
+
+```diff
++   Status: CREATED
+    contract SupermajorityTimelockController (zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B) [shared-zk-stack/TimelockController]
+    +++ description: Timelock contract allowing the queueing of transactions with a minimum delay of 1d.
+```
+
+```diff
++   Status: CREATED
+    contract ZkSupermajorityGovernor (zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718) [shared-zk-stack/ZkGovernor]
+    +++ description: Governance contract allowing for token voting (simple majority) with the ZK token through delegates. It controls the veto override role of the ZkProtocolUpgradeVetoGovernor, which can revive vetoed protocol upgrade proposals. At least 21M ZK tokens are necessary to start a proposal and a 1,260M quorum of voted tokens must be met to succeed.
+```
+
+## Source code changes
+
+```diff
+.../shared-zk-stack/.flat/CouncilERC20.sol         | 5043 ++++++++++++
+ .../EraChainTypeManager/EraChainTypeManager.sol    |   84 +-
+ .../.flat/EraMultiProofVerifier_v34.sol            |  420 +
+ .../.flat/EraVerifierAirbender_v34.sol             | 1716 ++++
+ .../.flat/EraVerifierFflonk_v34.sol                | 1632 ++++
+ .../.flat/SupermajorityTimelockController.sol      | 1334 ++++
+ .../.flat/ZkProtocolUpgradeCouncilGovernor.sol     | 8114 +++++++++++++++++++
+ .../.flat/ZkProtocolUpgradeVetoGovernor.sol        | 8298 ++++++++++++++++++++
+ .../ZkSupermajorityGovernor.sol}                   |  190 +-
+ 9 files changed, 26736 insertions(+), 95 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919129 (main branch discovery), not current.
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      description:
+-        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
++        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
+    }
+```
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E.
+      description:
+-        "Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed."
++        "A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E."
+      critical:
+-        true
++        {"untilTimestamp":1797425248}
+    }
+```
+
+Generated with discovered.json: 0xb656948fd9fc295ba0b08c302a842fad65846040
+
+# Diff at Mon, 14 Dec 2026 17:53:17 GMT:
+
+- id: 98d60db1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919129
+- current timestamp: 1796919129
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919129 (main branch discovery), not current.
+
+```diff
+    contract MultisigCommitter (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 3 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract ZKsyncOSChainTypeManager (eth:0x1adF137F59949c9081157D5de1e002D1C992071F) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,31,2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x8509eA34177B051110826A36621C1C52C9752CAA","eth:0xE55877fC38D774C5bDBe989899F97DAe480A2931"]
+    }
+```
+
+```diff
+    contract RollupL1DAValidator_v31 (eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x257FC0c3EB02F7ba8C0fd3eD57692A9c1ee6D29B) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SecurityCouncil (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) [shared-zk-stack/SecurityCouncil] {
+    +++ description: Custom Multisig implementation that has a general threshold of 6 but also specific thresholds for upgrade approvals (4) or soft freezes (3).
+      values.$bytecodeAddresses:
++        ["eth:0x29D2e773A31C07D375c50F0110422832bd044d08","eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"]
+    }
+```
+
+```diff
+    contract EraChainAdminProxy (eth:0x2cf3bD6a9056b39999F3883955E183F655345063) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BridgeHub (eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213) [shared-zk-stack/BridgeHub_v31] {
+    +++ description: The main registry (hub) for all the contracts in the ZK stack cluster and central entrypoint for bridge transactions. Stores important mappings like from chainId to diamond address, from chainId to parent CTM, from chainId to base token and from chainId to settlement layer. Since v31 the L2->L1 message and log inclusion proofs it offers are verified by the MessageRoot instead of each chain's diamond.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x34Ea62D4b9bBB8AD927eFB6ab31E3Ab3474aC93a) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x35eA56fd9eAd2567F339Eb9564B6940b9DD5653F) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      values.$bytecodeAddresses:
++        ["eth:0x29D2e773A31C07D375c50F0110422832bd044d08","eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1","eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c"]
+    }
+```
+
+```diff
+    contract ChainRegistrationSender (eth:0x419A453e690CEac6E57C7798a375cbB2454dd919) [shared-zk-stack/ChainRegistrationSender] {
+    +++ description: Service contract that registers one ZK stack chain on another for interop by sending an L1->L2 service transaction through the Bridgehub. Only chains settling on the same settlement layer can be registered with each other.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract ZKsyncOSDualVerifier_v31 (eth:0x433b6ff15824806c8C14EcE4a6FE1f1909F7da2F) [shared-zk-stack/ZKsyncOSDualVerifier] {
+    +++ description: A router contract for verifiers of ZKsync OS chains. Routes verification requests to the PLONK verifier of the version selected in the proof, currently eth:0x47a250D4Eb7F1bf9B4De89c31228DB0E938FF415 (version 0). The owner can add and remove verifier versions without a chain upgrade.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk_v31 (eth:0x47a250D4Eb7F1bf9B4De89c31228DB0E938FF415) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Matter Labs Multisig (eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1MessageRoot (eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD) [shared-zk-stack/MessageRoot_v31] {
+    +++ description: Stores the batch roots of all ZK stack chains and verifies the L2->L1 message, log and L1->L2 transaction status proofs used for withdrawals and failed deposit claims. Batch roots are appended by each chain while it settles on Ethereum; proofs of chains settling on a whitelisted settlement layer are verified recursively through that layer's roots. Batches produced before a chain's v31 upgrade are still verified against the chain's own diamond.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076"]
+    }
+```
+
+```diff
+    contract EraDualVerifier_v33 (eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711) [shared-zk-stack/DualVerifier] {
+    +++ description: A router contract for verifiers. Routes verification requests to eth:0x870C0A2bd4f253dd867b2239a0d8d86f87D64128 or eth:0x71ef07eB0BaFE5342f7d9513Fe7A544Dc90B8001 depending on the supplied proof type.
+      values.$bytecodeAddresses:
++        ["eth:0x71ef07eB0BaFE5342f7d9513Fe7A544Dc90B8001","eth:0x870C0A2bd4f253dd867b2239a0d8d86f87D64128"]
+    }
+```
+
+```diff
+    contract CTMDeploymentTracker (eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860) [shared-zk-stack/CTMDeploymentTracker] {
+    +++ description: Asset deployment tracker where the 'asset' is a ChainTypeManager. The registering of asset IDs for ChainTypeManagers is necessary to be able to migrate them to a given settlement layer, for example the Gateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x8829AD80E425C646DAB305381ff105169FeEcE56"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69462a81ba94D64c404575f1899a464F123497A2) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EraVerifierPlonk_v33 (eth:0x71ef07eB0BaFE5342f7d9513Fe7A544Dc90B8001) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract RollupL1DAValidator (eth:0x72213dfe8CA61B0A782970dCFebFb877778f9119) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierFflonk_v31 (eth:0x77EE31260Bed9e6879ffBb66e8ABB3EBCE0B2aBF) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract L1AssetTracker (eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc) [shared-zk-stack/L1AssetTracker] {
+    +++ description: Keeps the per-chain token balances of the L1NativeTokenVault escrow: every deposit increases and every withdrawal or failed deposit claim decreases the balance of the chain (or of its whitelisted settlement layer), and a withdrawal that exceeds it reverts. Also migrates balances between a chain and its settlement layer on chain migrations. Legacy balances are moved here from the vault token by token through the permissionless registerLegacyToken().
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD","eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB","eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x84BF0Ac41Eeb74373Ddddae8b7055Bf2bD3CE6E0) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZKsyncOSPermissionlessValidator (eth:0x8509eA34177B051110826A36621C1C52C9752CAA) [shared-zk-stack/PermissionlessValidator] {
+    +++ description: The only address allowed to commit, prove and execute batches of a chain while its Priority Mode (escape hatch) is active. Anyone can call it to settle batches of such a chain in one transaction, bypassing the ValidatorTimelock delay. In Priority Mode each batch can contain only priority (L1 queue) transactions. Anyone can activate Priority Mode once the first unprocessed priority transaction is older than 4 days. This requires a permanent rollup whose admin has permanently allowed Priority Mode.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1GenesisUpgrade (eth:0x853bEB619c14d6435b770c35642862B8e91a3d08) [shared-zk-stack/L1GenesisUpgrade] {
+    +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EraVerifierFflonk_v33 (eth:0x870C0A2bd4f253dd867b2239a0d8d86f87D64128) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ZKsyncOSL1GenesisUpgrade (eth:0x871faE53b5db4989023936f46e2b1aE161B20E15) [shared-zk-stack/L1GenesisUpgrade] {
+    +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1AssetRouter (eth:0x8829AD80E425C646DAB305381ff105169FeEcE56) [shared-zk-stack/L1AssetRouter] {
+    +++ description: Canonical central asset router for all ZK stack chains. Routes deposits and withdrawals to the respective asset handlers (like the L1NativeTokenVault); does not escrow funds itself.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x32400084C286CF3E17e7B677ea9583e60a000324","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB"]
+    }
+```
+
+```diff
+    contract ChainAdminOwnable (eth:0x933dEA2C4241B1537fDD6da277eA62841B490172) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9B8Be3278B7F0168D82059eb6BAc5991DcdfA803) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xB7aC3A79A23B148c85fba259712c5A1e7ad0ca44) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZK Foundation Multisig (eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1NativeTokenVault (eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6) [shared-zk-stack/L1NativeTokenVault_v31] {
+    +++ description: Canonical central asset escrow for all ZK stack chains. Since v31 the per-chain balance accounting that caps what each chain can withdraw is enforced by the L1AssetTracker, which the vault calls on every deposit, withdrawal and failed deposit claim.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x8829AD80E425C646DAB305381ff105169FeEcE56","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB"]
+    }
+```
+
+```diff
+    contract ZKsyncOSServerNotifier (eth:0xBfaa733261500101996A10A231794263567d52ab) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RollupDAManager_v31 (eth:0xc16161C7f704388285fE58db287F6216a350dAFA) [shared-zk-stack/RollupDAManager_v31] {
+    +++ description: Simple registry for allowed DA configurations for the 'rollup' data availability mode (can be permanently enforced with isPermanentRollup=true). A configuration pairs an L1 DA validator, usually a contract that validates that data was made available on Ethereum, with an L2 DA commitment scheme.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,33,0.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x456A572539d9D9697fFD68954A7a039682D99557","eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc3Abc9f9AA75Be8341E831482cdA0125a7B1A23e) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1Nullifier (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x32400084C286CF3E17e7B677ea9583e60a000324","eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD"]
+    }
+```
+
+```diff
+    contract L1ChainAssetHandler (eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076) [shared-zk-stack/ChainAssetHandler_v31] {
+    +++ description: Specialized asset handler for chains as assets, i.e. chain migrations between Ethereum and whitelisted settlement layers. It records the migration number and the batch intervals of each chain per settlement layer, which the MessageRoot uses to validate proofs, and gates migrations on the chain being upgraded to v31 with its base token registered in the L1AssetTracker.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract EraPermissionlessValidator (eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9) [shared-zk-stack/PermissionlessValidator] {
+    +++ description: The only address allowed to commit, prove and execute batches of a chain while its Priority Mode (escape hatch) is active. Anyone can call it to settle batches of such a chain in one transaction, bypassing the ValidatorTimelock delay. In Priority Mode each batch can contain only priority (L1 queue) transactions. Anyone can activate Priority Mode once the first unprocessed priority transaction is older than 4 days. This requires a permanent rollup whose admin has permanently allowed Priority Mode.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x085b8B6407f150D62adB1EF926F7f304600ec714","eth:0x1adF137F59949c9081157D5de1e002D1C992071F","eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213","eth:0x8829AD80E425C646DAB305381ff105169FeEcE56","eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB","eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076","eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6","eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RollupDAManager (eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45) [shared-zk-stack/RollupDAManager] {
+    +++ description: Simple registry for allowed DA address pairs for the 'rollup' data availability mode (can be permanently enforced with isPermanentRollup=true). Rollup DA address pairs (especially the L1 part) usually point to contracts that validate if data was made available on Ethereum.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xFB90Da9DC45378A1B50775Beb03aD10C7E8DC231) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkToken (zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E) [shared-zk-stack/ZkToken] {
+    +++ description: The ZK token contract on ZKsync Era. Mintable through access control roles. Used for voting in the ZK stack governance system.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract ZK Foundation Era Multisig (zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "zksync:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0xdc2c5aa64d27d95e3d36078719693670e8bfb9f6
+
+# Diff at Thu, 10 Dec 2026 16:13:14 GMT:
+
+- id: 5f06923e
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796293655
+- current timestamp: 1796919129
+
+## Description
+
+Created ZIP-21 proposal (https://cactushq.xyz/gov/zksync/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f), which allows security council pass upgrade proposals unless vetoed by the ZK token holders.
+
+Queued ZIP-20 proposal (https://cactushq.xyz/gov/zksync/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f), which upgrades zk stack chains to v34 (dual proving).
+
+## Watched changes
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.
+      values.proposalCreatedCount:
+-        21
++        22
+      values.proposalQueuedCount:
+-        19
++        20
+    }
+```
+
+Generated with discovered.json: 0xe36b3d2ec34ca65c44db1da2f58c4cba119cf99a
+
+# Diff at Mon, 07 Dec 2026 10:12:01 GMT:
+
+- id: 6473ddd0
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796293655
+- current timestamp: 1796293655
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293655 (main branch discovery), not current.
+
+```diff
+    contract MultisigCommitter (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 3 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupL1DAValidator_v31 (eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract SecurityCouncil (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) [shared-zk-stack/SecurityCouncil] {
+    +++ description: Custom Multisig implementation that has a general threshold of 6 but also specific thresholds for upgrade approvals (4) or soft freezes (3).
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x34Ea62D4b9bBB8AD927eFB6ab31E3Ab3474aC93a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x35eA56fd9eAd2567F339Eb9564B6940b9DD5653F) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk_v31 (eth:0x47a250D4Eb7F1bf9B4De89c31228DB0E938FF415) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Matter Labs Multisig (eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69462a81ba94D64c404575f1899a464F123497A2) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EraVerifierPlonk_v33 (eth:0x71ef07eB0BaFE5342f7d9513Fe7A544Dc90B8001) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract RollupL1DAValidator (eth:0x72213dfe8CA61B0A782970dCFebFb877778f9119) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierFflonk_v31 (eth:0x77EE31260Bed9e6879ffBb66e8ABB3EBCE0B2aBF) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x84BF0Ac41Eeb74373Ddddae8b7055Bf2bD3CE6E0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EraVerifierFflonk_v33 (eth:0x870C0A2bd4f253dd867b2239a0d8d86f87D64128) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9B8Be3278B7F0168D82059eb6BAc5991DcdfA803) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xB7aC3A79A23B148c85fba259712c5A1e7ad0ca44) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZK Foundation Multisig (eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc3Abc9f9AA75Be8341E831482cdA0125a7B1A23e) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1Nullifier (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xFB90Da9DC45378A1B50775Beb03aD10C7E8DC231) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x97c5c7ca970cac6ec06f8689757611a7f03bcec4
+
+# Diff at Thu, 03 Dec 2026 10:28:41 GMT:
+
+- id: 9b23dfdb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026858
+- current timestamp: 1796293655
+
+## Description
+
+Cronos zkevm upgrade announced.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.28:
++        {"chainId":388,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
 Generated with discovered.json: 0x6041b64b76c139b207c0dad759543b520a330e0a
 
 # Diff at Mon, 30 Nov 2026 09:27:03 GMT:

@@ -1,3 +1,126 @@
+Generated with discovered.json: 0xe3a13d0ab5c3b30eba38d7266ad1f0c3b0bebc74
+
+# Diff at Mon, 14 Dec 2026 23:01:34 GMT:
+
+- id: a0bad671
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@934f50394679a1b29bc972d1e45171ed2ab96d54 block: 1793982767
+- current timestamp: 1793982767
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793982767 (main branch discovery), not current.
+
+```diff
+    contract ERC20Gateway (arb1:0x107695630130919cb040B095b9b20511D6e211bB) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GatewayRouter (arb1:0x3616995dF5D07B28f2B186F1386cace9EB9Bbd20) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Bridge (arb1:0x6F4836aFD5e21EDcee9b838C5a4125829EC198d0) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Outbox (arb1:0x9f427c80C4DF962726808d4c876fc2c55474a764) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (arb1:0xA9595BEB8A32467C9d2083AafD75883DC0825cF0) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract UpgradeExecutor (arb1:0xabf2650D259213d6b3E1bC46Fc1eDb7405d48Fdf) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SafeL2 (arb1:0xD11411b0486B344D868752d44f5B871Dd3623d31) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract RollupEventInbox (arb1:0xdA3102d2f80CaD9571a9Eb3656e808e973620dBD) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SequencerInbox (arb1:0xe44B83D8a3A86994043C809E29B723a44FAEE479) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Inbox (arb1:0xeB88b89e085D6B747Dd6b9CEaf2716bdd89F1E7c) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract EdgeChallengeManager (arb1:0xedC476079a899382ff54790e943315bcBb3de7f7) [orbitstack/EdgeChallengeManager] {
+    +++ description: Contract that implements the main challenge protocol logic of the fraud proof system.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract  (edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract  (edge:0xD11411b0486B344D868752d44f5B871Dd3623d31) [N/A] {
+    +++ description: None
+      values.$safeGuard:
++        "edge:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0x1c38a6fb1ca1ca779616eabd3f78226fdd060b6a
 
 # Diff at Fri, 06 Nov 2026 16:34:57 GMT:

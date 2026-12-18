@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { writeText } from '~/components/RollingNumber'
 import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion'
-import { formatGwei, splitLeadingZeros } from '../../utils/format'
+import { formatGwei } from '~/utils/formatFee'
+import { splitLeadingZeros } from '../../utils/format'
 
 const COUNT_MS = 600
 

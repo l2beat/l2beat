@@ -76,6 +76,9 @@ export interface TrackedTxFunctionCallConfig {
   selector: string
   signature: `function ${string}`
   topics?: string[]
+  /** Other projects that track this same call, e.g. chains proposing to one
+   *  shared DisputeGameFactory. Every project sharing the call lists the others. */
+  sharedWith?: ProjectId[]
 }
 
 export interface TrackedTxTransferConfig {

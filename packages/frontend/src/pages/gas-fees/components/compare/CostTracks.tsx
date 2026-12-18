@@ -1,13 +1,14 @@
 import type { GasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStats'
 import { cn } from '~/utils/cn'
-import { compareCosts } from '../../utils/compare'
-import { formatDate, formatUsd } from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
 import {
   type LogScale,
   logPercent,
   logPosition,
   logScaleOf,
-} from '../../utils/logScale'
+} from '~/utils/logScale'
+import { compareCosts } from '../../utils/compare'
+import { formatDate } from '../../utils/format'
 import { DecadeAxis, DecadeLines, formatUsdDecade } from '../DecadeAxis'
 
 const L2_COLOR = 'var(--chart-stacked-blue)'

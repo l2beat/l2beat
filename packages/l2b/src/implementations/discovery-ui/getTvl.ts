@@ -1,10 +1,10 @@
+import type { ApiTvlResponse } from '@l2beat/discoui/api-types'
 import { getChainConfig, type IProvider } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress } from '@l2beat/shared-pure'
 import { getBalances, type Token } from '../estimateTVL'
 import { selectHeldTokens, toTokenAddresses } from './heldTokens'
 import type { ProviderCache } from './ProviderCache'
 import { type Market, type TvlCache, toUsdValue } from './TvlCache'
-import type { ApiTvlResponse } from './types'
 
 export async function getTvl(
   providerCache: ProviderCache,

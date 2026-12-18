@@ -8,6 +8,7 @@ import {
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -181,7 +182,7 @@ export const interfold: BaseProject = {
       delivery: { type: 'hosted' },
       source: {
         repository: 'https://github.com/theinterfold/the-interfold-governance',
-        commit: '870c40599fdb0e8dd73e225aa2dab44ac06477e5',
+        commit: '79c39e5c24d082b8556f15298236d98ed4cfcff4',
       },
     },
     trackedOn: ['ethereum'],
@@ -191,16 +192,30 @@ export const interfold: BaseProject = {
       description:
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The Interfold multisigs can instantly upgrade VotingEscrow and BondingRegistry, which hold locked and bonded FOLD.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The Interfold multisigs can instantly upgrade VotingEscrow, which holds the locked FOLD, and raise the exit fee to 100%.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'Interfold serves the app at each visit, and it can ask the wallet to approve or lock FOLD for another spender.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "A ballot carries no value, so the CRISP server's attestation moves no funds.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Every ballot needs a signature from Interfold's CRISP server, whose address is fixed in CRISPProgram.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

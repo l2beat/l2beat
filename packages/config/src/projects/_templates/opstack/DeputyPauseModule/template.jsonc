@@ -2,6 +2,7 @@
   "critical": true,
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Allows {{deputy}}, called the deputy pauser, to act on behalf of the {{foundationSafe}} if set as its Safe module.",
+  "retirement": { "kind": "protocol" },
   "fields": {
     "deputy": {
       "severity": "MEDIUM",

@@ -111,6 +111,7 @@ describe(getRailgunProxy.name, () => {
       type: 'Railgun proxy',
       values: {
         $admin: ADMIN.toString(),
+        $adminProvenance: 'slot',
         $implementation: IMPLEMENTATION.toString(),
         $paused: false,
         $pastUpgrades: [],
@@ -141,6 +142,21 @@ describe(getRailgunProxy.name, () => {
 
     const result = await getRailgunProxy(provider, ADDRESS)
     expect(result?.values.$admin).toEqual(OWNER.toString())
+    expect(result?.values.$adminProvenance).toEqual('ownerFallback')
+  })
+
+  it('marks provenance as zero when both admin slot and owner() are zero', async () => {
+    const provider = mockProvider({
+      implementation: IMPLEMENTATION,
+      admin: ChainSpecificAddress.ZERO('ethereum'),
+      paused: 0n,
+    })
+
+    const result = await getRailgunProxy(provider, ADDRESS)
+    expect(result?.values.$admin).toEqual(
+      ChainSpecificAddress.ZERO('ethereum').toString(),
+    )
+    expect(result?.values.$adminProvenance).toEqual('zero')
   })
 
   it('fetches past upgrades, ignoring unrelated events', async () => {

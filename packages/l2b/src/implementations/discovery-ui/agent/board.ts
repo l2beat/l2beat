@@ -1,5 +1,9 @@
+import type {
+  ApiAgentBoard,
+  ApiBoardBlock,
+  ApiBoardCell,
+} from '@l2beat/discoui/api-types'
 import { v as z } from '@l2beat/validate'
-import type { ApiAgentBoard, ApiBoardBlock, ApiBoardCell } from '../types'
 import { type AgentEntry, resolveRef } from './resolveRef'
 import { ToolError } from './toolError'
 

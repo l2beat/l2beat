@@ -4,5 +4,12 @@
   "category": "core",
   "critical": true,
   "description": "Shielded pool for one asset. Each transaction carries one Groth16 proof that deposits, transfers inside the pool or withdraws, and inserts its new notes into a Poseidon tree the proof updates. It stores every root it has held and the spent nullifiers.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable shielded pool escrowing user asset notes."
+  },
+  "dependencies": {
+    "VERIFIER": "fixed"
+  },
   "ignoreInWatchMode": ["root", "nextIndex", "head"]
 }

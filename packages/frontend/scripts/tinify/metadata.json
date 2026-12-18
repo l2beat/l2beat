@@ -467,7 +467,7 @@
   "static/images/upgrades-and-governance/op-mainnet.png": "935496940921504f97d91c58d0ec254b",
   "static/images/upgrades-and-governance/polygoncdk.png": "8c469024d5e1743f1314cad1f002f1a0",
   "static/images/upgrades-and-governance/starknet.png": "ddfb753d27214c32ab48fa515036b178",
-  "static/images/upgrades-and-governance/zkstack.png": "107cff3abd35140b9e51db7816bf3dab",
+  "static/images/upgrades-and-governance/zkstack.png": "cdb49ed4ab690eba0ccf6f1c987a3e2d",
   "static/logo.png": "483b919ec0f84ba1a4cc3cfeffa06942",
   "static/meta-images/about-us/opengraph-image.png": "91eccf950038eec7cd0619aca72b7b16",
   "static/meta-images/projects/ethereum/opengraph-image.png": "6e7bcac451d5d73ba5039ab1377385f8",
@@ -1646,5 +1646,14 @@
   "static/icons/metamask.png": "e0df92e93330c8adf083af450e025786",
   "static/icons/rabby.png": "d65ca9aed37561f5923572a851ac028a",
   "static/meta-images/gas-fees/opengraph-image.png": "3f2203988358090cf86bec583dd9ebcc",
-  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c"
+  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c",
+  "static/meta-images/privacy/bn254-flows/opengraph-image.png": "2d72154e64b7393fe0d0c8a8b01cad7b",
+  "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02",
+  "static/images/architecture/sweth-deposits.png": "38bf5b5567f2bc4adb6e77a0233dc3f4",
+  "static/images/architecture/sweth-withdrawals.png": "28b07e59537cd34bc22befe077813736",
+  "static/meta-images/defi/projects/sweth/opengraph-image.png": "ffd91f90bcd2b57674dbb40d6949265f",
+  "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
+  "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4",
+  "static/meta-images/pqai/opengraph-image.png": "3fde5650ffa09e4c3cf73e84f5f7ae0a",
+  "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa"
 }

@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xd5954cf4095a55d1ec1227a778ce198a7f85aabd
+
+# Diff at Mon, 14 Dec 2026 17:52:58 GMT:
+
+- id: d1bf4b16
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1786097827
+- current timestamp: 1786097827
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786097827 (main branch discovery), not current.
+
+```diff
+    contract CoreDepositWallet (hyperevm:0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24) [hyperliquid/CoreDepositWallet] {
+    +++ description: Manages USDC transfers between HyperEVM and HyperCore. It handles user deposits, optionally deducts a fee for new HyperCore accounts, and routes assets to specific DEXs. It also processes cross-chain withdrawals from HyperCore to external chains via Circle CCTP.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0xee46ac5e8fdba59ba75e21ace048355280569400
 
 # Diff at Fri, 12 Jun 2026 10:18:50 GMT:

@@ -2,7 +2,7 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
 import type { DaBeatStatsProvider } from '@l2beat/shared'
 import { type ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
+import { Indexer } from '../../tools/uif/Indexer'
 import {
   ManagedChildIndexer,
   type ManagedChildIndexerOptions,

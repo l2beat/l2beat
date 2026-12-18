@@ -58,6 +58,10 @@
       // Taiko depends on it only since the Shasta TaikoRisc0Verifier 0x059d... was deployed with it as immutable
       // riscoGroth16Verifier (tx 0xff70e373..., 2026-03-04); the Pacaya Risc0VerifierGateway called RiscZeroGroth16Verifier directly
       "critical": { "sinceTimestamp": 1772638115 },
+      "dependencies": {
+        // Duplicate of the template's verifier_73c457ba field (which models the active dependency).
+        "verifier": false
+      },
       "fields": {
         "verifier": {
           "handler": {
@@ -153,6 +157,15 @@
     "eth:0x8c915b5071206C6E328BC18529586c513408aB3b": {
       // RiscZeroGroth16Verifier v3.1.0 behind the active estop 0x5144..., same verifying key as 0x9538..., other control root
       "critical": { "sinceTimestamp": 1794182867 }
+    },
+    // route 0x2f34b762, added to the router by tx 0xf753a5b7...
+    "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069": {
+      // active RiscZeroVerifierEmergencyStop (selector 0x2f34b762)
+      "critical": { "sinceTimestamp": 1797030515 }
+    },
+    "eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3": {
+      // RiscZeroGroth16Verifier v3.2.0 behind the active estop 0x67eC..., listed in RISC Zero's deployment.toml, new verifying key
+      "critical": { "sinceTimestamp": 1797030515 }
     },
     // --- ossification: retired critical contracts (keep their change history; untilTimestamp = time they left the perimeter) ---
     // tier-system era (deleted in diffHistory 167b8dff, 2025-05-28)

@@ -42,25 +42,21 @@ assert(
   'The partner validator quorum is disabled: update detailedDescription.md',
 )
 
-// "A single EOA is simultaneously the admin of the Bridge proxy, the owner
-// of the Bridge, and the owner of both beacons"
+// "A single EOA is simultaneously the admin of the Bridge, BridgeValidator,
+// and CrossChainERC20Factory proxies, the owner of the Bridge, and the owner
+// of both beacons"
 const bridgeOwner = discovery.getAddressFromValue('Bridge', 'owner')
 assert(
   bridgeOwner === discovery.getAddressFromValue('Bridge', '$admin') &&
+    bridgeOwner ===
+      discovery.getAddressFromValue('BridgeValidator', '$admin') &&
+    bridgeOwner ===
+      discovery.getAddressFromValue('CrossChainERC20Factory', '$admin') &&
     bridgeOwner === discovery.getAddressFromValue('TwinBeacon', 'owner') &&
     bridgeOwner ===
       discovery.getAddressFromValue('CrossChainERC20Beacon', 'owner') &&
     discovery.isEOA(bridgeOwner),
   'The owner/upgrade-admin setup changed: update detailedDescription.md and the description',
-)
-
-// "The BridgeValidator and CrossChainERC20Factory proxies have no admin and
-// cannot be upgraded" (also backs the fixed-validator-set claim)
-const ZERO = 'base:0x0000000000000000000000000000000000000000'
-assert(
-  discovery.getContractValue('BridgeValidator', '$admin') === ZERO &&
-    discovery.getContractValue('CrossChainERC20Factory', '$admin') === ZERO,
-  'The BridgeValidator or CrossChainERC20Factory gained a proxy admin: update detailedDescription.md',
 )
 
 export const basesolbridge: BaseProject = {
@@ -71,7 +67,7 @@ export const basesolbridge: BaseProject = {
   addedAt: UnixTime(1787816042),
   discoveryInfo: getDiscoveryInfo([discovery]),
   interopConfig: {
-    description: `Base's native lock-and-mint token and message bridge between Base and Solana. Messages from Solana are verified on Base solely by signatures: ${baseThreshold}-of-${baseValidatorCount} Base validators plus ${partnerThreshold}-of-${partnerSignerCount} partner signers managed by Chainlink's CCIP governance. The bridge escrow, all wrapped tokens and all Twin accounts are upgradable by a single EOA without delay.`,
+    description: `Base's native lock-and-mint token and message bridge between Base and Solana. Messages from Solana are verified on Base solely by signatures: ${baseThreshold}-of-${baseValidatorCount} Base validators plus ${partnerThreshold}-of-${partnerSignerCount} partner signers managed by Chainlink's CCIP governance. The bridge escrow, BridgeValidator, token factory, all wrapped tokens and all Twin accounts are upgradable by a single EOA without delay.`,
     detailedDescription: readProjectMarkdown(
       'basesolbridge',
       'detailedDescription',

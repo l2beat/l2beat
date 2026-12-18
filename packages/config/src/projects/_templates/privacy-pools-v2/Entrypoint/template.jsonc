@@ -6,6 +6,20 @@
   "description": "Deposit gate of Privacy Pools v2. It checks each deposit against its asset's configuration and keeps the vetting fee.",
   "ignoreMethods": ["proxiableUUID"],
   "fields": {
+    "upgraders": {
+      "severity": "HIGH",
+      "type": "PERMISSION",
+      "description": "Accounts holding UPGRADER_ROLE in AccessRouter, authorized to upgrade Entrypoint.",
+      "handler": {
+        "type": "accessControl",
+        "address": "{{ ACCESS_ROUTER }}",
+        "roleNames": {
+          "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3": "UPGRADER_ROLE"
+        },
+        "pickRoleMembers": "UPGRADER_ROLE"
+      },
+      "permissions": [{ "type": "upgrade" }]
+    },
     "poolVault": {
       "severity": "HIGH"
     },

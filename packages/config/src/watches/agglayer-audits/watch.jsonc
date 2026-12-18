@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/agglayer/agglayer-contracts/tree/main/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "agglayer/agglayer-contracts",
+        "branch": "main",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

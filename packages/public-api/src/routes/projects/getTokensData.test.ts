@@ -118,22 +118,30 @@ describe(toTokens.name, () => {
 describe(getTokensData.name, () => {
   it('reads token values at the hour the backend syncs TVS towards', async () => {
     const syncedHour = UnixTime(1_700_003_600)
-    const getByProjectAtOrBefore = mockFn().resolvesTo([])
+    const getAtOrBefore = mockFn().resolvesTo([])
     const db = mockObject<Database>({
       syncMetadata: mockObject<Database['syncMetadata']>({
         getMaxTargetForFeature: mockFn().resolvesTo(syncedHour),
       }),
       tvsTokenValue: mockObject<Database['tvsTokenValue']>({
-        getByProjectAtOrBefore,
+        getAtOrBefore,
       }),
     })
 
-    await getTokensData(db, mockProject([]))
+    await getTokensData(db, mockProject([mockToken('ETH'), mockToken('DAI')]))
 
-    expect(getByProjectAtOrBefore).toHaveBeenOnlyCalledWith(
-      ProjectId('project'),
-      syncedHour,
-    )
+    expect(getAtOrBefore).toHaveBeenOnlyCalledWith([
+      {
+        projectId: ProjectId('project'),
+        tokenId: TokenId('ETH'),
+        timestamp: syncedHour,
+      },
+      {
+        projectId: ProjectId('project'),
+        tokenId: TokenId('DAI'),
+        timestamp: syncedHour,
+      },
+    ])
   })
 })
 

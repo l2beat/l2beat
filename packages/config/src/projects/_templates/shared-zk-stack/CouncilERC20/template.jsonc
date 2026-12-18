@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "category": "gov",
+  "description": "Non-transferable token that represents the {{totalSupply_seats}} council seats with voting power in the protocol upgrade council governor. A member can hold at most {{MAX_TOKENS_PER_MEMBER_seats}} seat and cannot delegate it.",
+  "ignoreInWatchMode": ["clock"],
+  "ignoreMethods": ["getPastTotalSupply"],
+  "fields": {
+    "owner": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "add and remove council members by minting and burning their seats."
+        }
+      ]
+    },
+    "members": {
+      // minting delegates the seat to its holder and delegation is disabled, so voting power equals the seat balance
+      "handler": {
+        "type": "event",
+        "select": "delegate",
+        "add": {
+          "event": "DelegateVotesChanged",
+          "where": ["!=", "#newVotes", 0]
+        },
+        "remove": {
+          "event": "DelegateVotesChanged",
+          "where": ["=", "#newVotes", 0]
+        },
+        "ignoreRelative": true
+      }
+    },
+    "totalSupply_seats": {
+      "handler": { "type": "call", "method": "totalSupply", "args": [] },
+      "edit": ["format", "Undecimal18"]
+    },
+    "MAX_TOKENS_PER_MEMBER": { "severity": "HIGH" },
+    "MAX_TOKENS_PER_MEMBER_seats": {
+      "severity": "HIGH", // formatted twin of MAX_TOKENS_PER_MEMBER
+      "handler": {
+        "type": "call",
+        "method": "MAX_TOKENS_PER_MEMBER",
+        "args": []
+      },
+      "edit": ["format", "Undecimal18"]
+    }
+  }
+}

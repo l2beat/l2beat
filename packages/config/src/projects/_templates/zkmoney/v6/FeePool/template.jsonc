@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "FeePool",
+  "category": "non-critical",
+  "description": "Holds the AZTEC that fee releases pay and lets listed spenders pull it within a rate cap until their expiry. A spender's reserve is protected from spenders listed later.",
+  "ignoreRelatives": ["TOKEN"],
+  "ignoreInWatchMode": ["balance", "spenders"],
+  "fields": {
+    "spenderConfigs": {
+      "description": "The fixed settings of each listed spender, watched apart from its counters.",
+      "copy": "spenders",
+      "edit": ["map", ["get", "config"]]
+    },
+    "owner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "list new spenders, each with its own rate cap, reserve and expiry, which can then pull the pooled AZTEC."
+        }
+      ]
+    }
+  }
+}

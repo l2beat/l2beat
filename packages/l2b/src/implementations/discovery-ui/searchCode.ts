@@ -1,7 +1,7 @@
+import type { ApiCodeSearchResponse } from '@l2beat/discoui/api-types'
 import type { ConfigReader } from '@l2beat/discovery'
 import { assert, type ChainSpecificAddress } from '@l2beat/shared-pure'
 import { getAllCode, getCodeFromDisk } from './getCode'
-import type { ApiCodeSearchResponse } from './types'
 
 export function searchCode(
   configReader: ConfigReader,

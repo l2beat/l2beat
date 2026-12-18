@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Weighted validator signature verification module used by the Axelar Gateway.",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "Signature verification module storing only weighted validator epoch hashes, with no user funds or persistent user state."
+  },
+  "ignoreMethods": ["hashForEpoch"],
+  "ignoreInWatchMode": ["currentEpoch"]
+}

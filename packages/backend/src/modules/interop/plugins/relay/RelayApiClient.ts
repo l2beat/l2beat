@@ -34,13 +34,12 @@ const Currency = v.object({
   decimals: v.number().optional(),
 })
 
+// Declare only the fields we read: one unexpected value in an unused field
+// (Relay sends a null amountUsd when it has no price) would stop the indexer.
 const CurrencyAmount = v.object({
   currency: Currency.optional(),
   amount: v.string().optional(),
   amountFormatted: v.string().optional(),
-  amountUsd: v.string().optional(),
-  amountUsdCurrent: v.string().optional(),
-  minimumAmount: v.string().optional(),
 })
 
 const NullableCurrencyAmount = v.union([CurrencyAmount, v.null()])

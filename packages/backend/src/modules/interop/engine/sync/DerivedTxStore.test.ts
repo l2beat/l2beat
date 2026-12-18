@@ -262,4 +262,56 @@ describe(DerivedTxStore.name, () => {
     expect(marked).toEqual([creatorEvent])
     expect(store.getHashesPendingHistoryCheck('base', ['across'])).toEqual([])
   })
+
+  it('resetHistoryCheck makes checked entries of the chain and plugins pending again', () => {
+    const CreatorEvent = createInteropEventType<{
+      chain: string
+      txHash: string
+    }>('test.CreatorEvent')
+    const makePlugin = (name: 'across' | 'wormhole') => ({
+      name,
+      capture: () => undefined,
+      getDataRequests: () => [
+        txFromEvent({
+          creatorEvent: CreatorEvent,
+          chainArg: 'chain',
+          txHashArg: 'txHash',
+        }),
+      ],
+    })
+    const pluginA = makePlugin('across')
+    const pluginB = makePlugin('wormhole')
+    const store = new DerivedTxStore([pluginA, pluginB])
+    store.onEventCreated(
+      {
+        ...CreatorEvent.mock({ chain: 'base', txHash: '0xaaa' }),
+        plugin: pluginA.name,
+      },
+      true,
+    )
+    store.onEventCreated(
+      {
+        ...CreatorEvent.mock({ chain: 'base', txHash: '0xbbb' }),
+        plugin: pluginB.name,
+      },
+      true,
+    )
+    store.onEventCreated(
+      {
+        ...CreatorEvent.mock({ chain: 'optimism', txHash: '0xccc' }),
+        plugin: pluginA.name,
+      },
+      true,
+    )
+
+    store.resetHistoryCheck('base', ['across'])
+
+    expect(store.getHashesPendingHistoryCheck('base', ['across'])).toEqual([
+      '0xaaa',
+    ])
+    expect(store.getHashesPendingHistoryCheck('base', ['wormhole'])).toEqual([])
+    expect(store.getHashesPendingHistoryCheck('optimism', ['across'])).toEqual(
+      [],
+    )
+  })
 })

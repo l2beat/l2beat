@@ -481,6 +481,7 @@ function createSyncer(
       derivedTxStore: mockObject<DerivedTxStore>({
         get: mockFn().returns([]),
         getCreatorEvents: mockFn().returns(undefined),
+        resetHistoryCheck: mockFn().returns(undefined),
       }),
     }),
     getResyncState: mockFn().resolvesTo({

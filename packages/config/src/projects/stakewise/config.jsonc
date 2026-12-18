@@ -115,6 +115,14 @@
         "positionsManager": { "permissions": [] }
       }
     },
+    // The DAO Safe's only owner. The permission model passes a threshold-1 Safe's powers on
+    // to its owners, but no one can sign for this address, so they stop at the Reality module.
+    "eth:0x000000000000000000000000000000000000dEaD": {
+      "canActIndependently": false
+    },
+    "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
+      "description": "Its only owner is the burn address, so no one can sign for it and it acts only through its module."
+    },
     "eth:0x867092A32bC16816F12Fb326EfF7A2865E1ec138": {
       "ignoreRelatives": ["token"]
     },

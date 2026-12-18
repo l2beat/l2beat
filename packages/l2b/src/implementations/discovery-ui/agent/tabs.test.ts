@@ -1,5 +1,8 @@
+import type {
+  ApiAgentBoard,
+  ApiAgentShowEvent,
+} from '@l2beat/discoui/api-types'
 import { expect } from 'earl'
-import type { ApiAgentBoard, ApiAgentShowEvent } from '../types'
 import { AgentTabs, type TabReport, type TabStream } from './tabs'
 
 describe(AgentTabs.name, () => {

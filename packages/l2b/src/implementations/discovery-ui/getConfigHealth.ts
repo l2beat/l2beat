@@ -1,10 +1,13 @@
 import type {
+  ApiConfigHealthResponse,
+  ApiHealthHint,
+} from '@l2beat/discoui/api-types'
+import type {
   ConfigHealthService,
   ConfigReader,
   HealthHint,
   TemplateService,
 } from '@l2beat/discovery'
-import type { ApiConfigHealthResponse, ApiHealthHint } from './types'
 
 export function getConfigHealth(
   configReader: ConfigReader,

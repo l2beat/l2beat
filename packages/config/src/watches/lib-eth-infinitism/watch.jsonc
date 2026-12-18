@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/eth-infinitism/account-abstraction/tree/develop/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "eth-infinitism/account-abstraction",
+        "branch": "develop",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

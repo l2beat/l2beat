@@ -57,7 +57,7 @@ export async function getProjectDaThroughputCharts(
     await Promise.all([
       getProjectDaThroughputChartData(params),
       getDaThroughputChartByProjectData(params),
-      getDaThroughputTable([params.projectId]),
+      getDaThroughputTable(),
     ])
   const projectData = params.includeL2Only
     ? throughputTable.l2OnlyData[params.projectId]
@@ -113,30 +113,10 @@ export async function getProjectDaThroughputCharts(
 
 function getMockProjectDaThroughputCharts({
   range,
-  projectId,
 }: ProjectDaThroughputChartDataParams): getProjectDaThroughputChartsData {
   const days = rangeToDays(range) ?? 730
   const to = UnixTime.toStartOf(UnixTime.now(), 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
-
-  if (projectId !== 'ethereum') {
-    return {
-      totalChart: {
-        data: [],
-        range: [from, to],
-      },
-      byProjectChart: {
-        data: [],
-      },
-      stats: {
-        pastDayAvgCapacityUtilization: 0,
-        pastDayAvgThroughputPerSecond: 0,
-        largestPoster: undefined,
-        totalPosted: 0,
-      },
-      syncedUntil: UnixTime.now(),
-    }
-  }
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {

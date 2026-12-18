@@ -144,5 +144,11 @@
     "address": "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891",
     "chain": "ethereum",
     "blockNumber": 25424438
+  },
+  "L1StandardBridge_v2_9_0": {
+    "hash": "0xddbcad6dc349e874626d52f755dc659f5b0882b7005b33aadbd4aea184c71dc6",
+    "address": "eth:0x6689Ae0CE25899a9a5eF22ddD453d56edabBA36E",
+    "chain": "ethereum",
+    "blockNumber": 26629073
   }
 }

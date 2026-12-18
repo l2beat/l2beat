@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -58,18 +59,19 @@ export const cloaked: BaseProject = {
       since: '2026-09-16',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app (app.clkd.xyz/api/version),
-      // signing vault auth.clkd.xyz/v22.
-      build: 'dpl_Ga3LL7q8rmX6p7NEF8jyPmMDHjDT',
-      checked: '2026-11-26',
+      // signing vault auth.clkd.xyz/v24.
+      build: 'dpl_AkDBJN2tL447ZjUHTpYu4o4TsNqc',
+      checked: '2026-12-16',
       checkedApps: [
         {
           name: 'Cloaked browser extension',
           icon: 'cloaked',
           finding:
-            "Tells Cloaked's server each website that asks to connect, with the address it gets, and the server lists each address's websites after its first transaction.",
-          fix: 'Keep the list of connected websites on the device and leave the website out of API calls.',
-          source: 'https://clkd.xyz/docs/api-reference',
-          checked: '2026-10-27',
+            "Sends each address it connects to an app to Alchemy, under Cloaked's key and from the user's IP.",
+          fix: "Check the address only through Cloaked's own RPC proxy, which gets the same call anyway.",
+          source:
+            'https://chromewebstore.google.com/detail/cloaked-wallet/fkmajmlmeapjaocpldkbnpigplgpelpo',
+          checked: '2026-12-16',
         },
       ],
     },
@@ -90,20 +92,34 @@ export const cloaked: BaseProject = {
       description:
         'Cloaked sends funds to one-time stealth addresses instead of mixing deposits in a shared pool.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        "Balances sit in addresses the user's keys control, and the open recovery tool exports their keys from the wallet and PIN or from the backup file saved at setup. Cloaked can spend them only with the user's key material.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'New payment-address generation, ENS resolution, address indexing, transaction construction, and relaying depend on the hosted Cloaked service.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked. The API, ENS gateway, indexer and relay are closed.',
+        'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.stealthAddresses,

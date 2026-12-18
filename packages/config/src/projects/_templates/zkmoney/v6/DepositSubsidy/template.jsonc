@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "DepositSubsidy",
+  "category": "non-critical",
+  "description": "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.",
+  "ignoreRelatives": ["TOKEN", "PRICE_FEED"],
+  "fields": {
+    "owner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance."
+        }
+      ]
+    },
+    "_$depositConfig": {
+      "description": "Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."
+    },
+    "sweepGasCeilings": {
+      "description": "Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim.",
+      "handler": {
+        "type": "event",
+        "select": ["sipaFactory", "gas"],
+        "set": { "event": "SweepGasCeilingSet" },
+        "groupBy": "sipaFactory"
+      }
+    }
+  }
+}

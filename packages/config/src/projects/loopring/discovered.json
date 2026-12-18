@@ -24,6 +24,7 @@
       "sinceBlock": 11149814,
       "values": {
         "$admin": "eth:0xDd2A08a1c1A28c1A571E098914cA10F2877D9c97",
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xB2de2bff671b03612a0Fa3340E0e0eE7e1C0a388",
         "$pastUpgrades": [
@@ -120,6 +121,7 @@
       "sinceTimestamp": 1583852946,
       "sinceBlock": 9644449,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "DAO_PERDENTAGE": 20,
         "daoAddress": "eth:0xe6FcAA61d9354dBb2320d9DcAFA9C1486Cf93907",
@@ -157,6 +159,7 @@
       "sinceTimestamp": 1615357743,
       "sinceBlock": 12009173,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "managers": [
           "eth:0x88f8Dbd3dC44c6E2e368258D3eee8EB9A07aF191",
@@ -195,6 +198,7 @@
       "sinceTimestamp": 1603946469,
       "sinceBlock": 11149533,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xDd2A08a1c1A28c1A571E098914cA10F2877D9c97",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
@@ -215,6 +219,7 @@
       "sinceTimestamp": 1603949642,
       "sinceBlock": 11149779,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "exchange": "eth:0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4",
         "owner": "eth:0x96f16FdB8Cd37C02DEeb7025C1C7618E1bB34d97",
@@ -246,6 +251,7 @@
       "sinceTimestamp": 1554948637,
       "sinceBlock": 7544036,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "decimals": 18,
         "name": "LoopringCoin V2",
@@ -277,6 +283,7 @@
       "sinceTimestamp": 1606289169,
       "sinceBlock": 11326208,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -284,6 +291,7 @@
           "eth:0x576aBC47E0Dbe79c1c950190173faE9A13f8AB98",
           "eth:0x1F28F10176F89F4E9985873B84d14e75751BB3D1"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xf45dfd6bdfe82ca616c58cff61bef38014e7194f65f8d7ba32eb9022170c8d1d",
         "getChainId": 1,
@@ -309,6 +317,7 @@
       "sinceTimestamp": 1603955371,
       "sinceBlock": 11150215,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "blockVerifierAddress": "eth:0x6150343E0F43A17519c0327c41eDd9eBE88D01ef",
         "forcedWithdrawalFee": "20000000000000000",
@@ -343,7 +352,7 @@
       "deployerAddress": "eth:0x4374D3d032B3c96785094ec9f384f07077792768",
       "sinceTimestamp": 1603946697,
       "sinceBlock": 11149548,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xec3Cc6Cf0252565b56FC7AC396017Df5b9B78a31": "FastWithdrawalAgent"
       }
@@ -361,6 +370,7 @@
       "sinceTimestamp": 1574241665,
       "sinceBlock": 8967548,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getTotalStaking": "479393582160853652075761",
         "lrcAddress": "eth:0xBBbbCA6A901c926F240b89EacB641d8Aec7AEafD",

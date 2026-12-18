@@ -2,6 +2,11 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   // HyperliquidBridge
   "description": "Single contract containing the logic for the Hyperliquid bridge. It manages deposits, withdrawals, the hot and cold validator sets, as well as the lockers, finalizers, and all the permissioned functions. The current locker threshold is {{lockerThreshold}} and the minimum validator threshold is 2/3*{{totalValidatorPower}}.",
+  "retirement": {
+    "kind": "protocol",
+    "standalone": true,
+    "reason": "Immutable validator-custodied USDC escrow. Two-thirds of hot validator power can initiate withdrawing all USDC to a new bridge contract, a finalizer executes after the 200-second dispute period (unless invalidated by the cold validator set), and lockers can pause the old bridge."
+  },
   "ignoreRelatives": ["usdcToken"],
   "fields": {
     "validatorSetUpdates": {

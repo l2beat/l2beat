@@ -1,4 +1,7 @@
-import type { ZkMoneyWithdrawalRelayerParams } from '@l2beat/config'
+import type {
+  ZkMoneyStablecoinWithdrawalRelayerParams,
+  ZkMoneyWithdrawalRelayerParams,
+} from '@l2beat/config'
 import type { ReceiptLog } from '@l2beat/shared'
 import { EthereumAddress, type Log } from '@l2beat/shared-pure'
 import type {
@@ -12,14 +15,103 @@ import {
   type TokenTransfer,
 } from './operation'
 
+/** Whom a withdrawal pays, and the tip that names its finalizer. */
+interface Payout {
+  recipient: EthereumAddress
+  tip: TokenTransfer | undefined
+}
+
+/**
+ * Reads the payout from the executor's transfers after its fee, which sum to
+ * `amount`, and from the operation's other logs.
+ */
+type PayoutLocator = (
+  transfers: TokenTransfer[],
+  amount: bigint,
+  logs: ReceiptLog[],
+) => Payout | undefined
+
 /**
  * Identifies finalizers of the standard withdrawal executor, excluding
  * recipient-linked self-finalizations per operation. Refunds do not count.
  */
-export async function extractZkMoneyWithdrawalRelayer(
+export function extractZkMoneyWithdrawalRelayer(
   portalEvent: Log,
   params: ZkMoneyWithdrawalRelayerParams,
   context: PrivacyRpcContext,
+): Promise<PrivacyRelayerActivityExtractResult | undefined> {
+  // The principal goes first, followed by a non-zero tip.
+  return extractRelayer(portalEvent, params, context, (transfers, amount) => {
+    const [principal, tip, ...rest] = transfers
+    if (
+      principal === undefined ||
+      rest.length > 0 ||
+      principal.amount + (tip?.amount ?? 0n) !== amount
+    )
+      return undefined
+    return { recipient: principal.to, tip }
+  })
+}
+
+/**
+ * Identifies finalizers of the stablecoin withdrawal executor like those of
+ * the standard one. It can first sell DAI for the recipient's gas, then pays
+ * DAI or buys USDC or USDT for the recipient, followed by a non-zero tip.
+ */
+export function extractZkMoneyStablecoinWithdrawalRelayer(
+  portalEvent: Log,
+  params: ZkMoneyStablecoinWithdrawalRelayerParams,
+  context: PrivacyRpcContext,
+): Promise<PrivacyRelayerActivityExtractResult | undefined> {
+  return extractRelayer(
+    portalEvent,
+    params,
+    context,
+    (transfers, amount, logs) => {
+      const gas = transfers[0]?.to === params.gasPair ? transfers[0] : undefined
+      const [routed, tip, ...rest] = gas ? transfers.slice(1) : transfers
+      if (routed === undefined || rest.length > 0) return undefined
+
+      const paid = (gas?.amount ?? 0n) + routed.amount + (tip?.amount ?? 0n)
+      // The USDC route's rounding dust goes out with the tip, so without a
+      // tip it stays in the executor.
+      const keepsDust =
+        routed.to === params.usdcPsm && tip === undefined && paid <= amount
+      if (paid !== amount && !keepsDust) return undefined
+
+      const recipient = findStablecoinRecipient(logs, routed, params)
+      return recipient && { recipient, tip }
+    },
+  )
+}
+
+function findStablecoinRecipient(
+  logs: ReceiptLog[],
+  routed: TokenTransfer,
+  params: ZkMoneyStablecoinWithdrawalRelayerParams,
+): EthereumAddress | undefined {
+  const bought = (token: EthereumAddress) =>
+    parseTransfers(logs, token).filter(
+      (transfer) => transfer.logIndex > routed.logIndex,
+    )
+  if (routed.to === params.usdcPsm) {
+    const usdc = bought(params.usdcAddress)
+    return usdc.length === 1 ? usdc[0]?.to : undefined
+  }
+  if (routed.to === params.usdtPool) {
+    const usdt = bought(params.usdtAddress).filter(
+      (transfer) => transfer.from === params.executorAddress,
+    )
+    return usdt.length === 1 ? usdt[0]?.to : undefined
+  }
+  return routed.to
+}
+
+async function extractRelayer(
+  portalEvent: Log,
+  params: ZkMoneyWithdrawalRelayerParams,
+  context: PrivacyRpcContext,
+  locatePayout: PayoutLocator,
 ): Promise<PrivacyRelayerActivityExtractResult | undefined> {
   const args = zkMoneyInterface.parseLog(portalEvent).args
   if (
@@ -30,23 +122,21 @@ export async function extractZkMoneyWithdrawalRelayer(
 
   const receipt = await context.receipts.get(portalEvent.transactionHash)
   const { before, after } = findOperationWindow(receipt, portalEvent)
-  // The executor transfers its fee first, if it charges one, then the
-  // principal, followed by a non-zero tip.
   const outgoing = parseTransfers(before, params.tokenAddress).filter(
     (transfer) => transfer.from === params.executorAddress,
   )
-  const [fee, ...payout] =
-    params.feeBeneficiary === undefined ? [undefined, ...outgoing] : outgoing
-  const [principal, tip] = payout
-  if (
-    (payout.length !== 1 && payout.length !== 2) ||
-    fee?.to !== params.feeBeneficiary ||
-    principal === undefined ||
-    principal.to === EthereumAddress.ZERO ||
-    (fee?.amount ?? 0n) + principal.amount + (tip?.amount ?? 0n) !==
-      BigInt(args.executionAmount.toString())
+  // The executor transfers its fee first, if it charges one.
+  const charged = params.feeBeneficiary !== undefined
+  const fee = charged ? outgoing[0] : undefined
+  if (charged && fee?.to !== params.feeBeneficiary) return undefined
+  const payout = locatePayout(
+    charged ? outgoing.slice(1) : outgoing,
+    BigInt(args.executionAmount.toString()) - (fee?.amount ?? 0n),
+    before,
   )
+  if (payout === undefined || payout.recipient === EthereumAddress.ZERO)
     return undefined
+  const { recipient, tip } = payout
 
   const finalizer = tip && resolveTipRecipient(after, tip, params)
   if (tip && finalizer === undefined) return undefined
@@ -55,7 +145,7 @@ export async function extractZkMoneyWithdrawalRelayer(
     portalEvent.transactionHash,
   )
   const submitter = EthereumAddress(transaction.from)
-  if (submitter === principal.to || finalizer === principal.to) {
+  if (submitter === recipient || finalizer === recipient) {
     return undefined
   }
 

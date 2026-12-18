@@ -34,7 +34,7 @@
     "@l2beat/shared": "workspace:*",
     "@l2beat/shared-pure": "workspace:*",
     "@l2beat/validate": "workspace:*",
-    "@mradomski/fast-solidity-parser": "0.1.6",
+    "@mradomski/fast-solidity-parser": "0.2.0",
     "chalk": "^4.1.2",
     "cmd-ts": "^0.13.0",
     "dotenv": "^16.4.5",

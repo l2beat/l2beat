@@ -1,40 +1,71 @@
-import type { ApiChatProvider } from '../../types'
+import type { ApiChatProvider } from '@l2beat/discoui/api-types'
+import path from 'path'
 
-export const CHAT_PROVIDERS = ['claude', 'codex'] as const
+export const CHAT_PROVIDERS = ['claude', 'codex', 'antigravity'] as const
 
 interface Provider {
-  // The ACP adapter, run through npx unless the environment variable names
-  // an installed one.
-  adapter: string
+  // Default command when no environment variable overrides it.
+  command: string
+  args: string[]
   adapterEnv: string
+  // Arguments added when the env override points directly at the CLI binary
+  // (matched by basename, e.g. `/path/to/agy`) rather than a dedicated ACP
+  // wrapper binary.
+  cliArgs?: { binaryNames: string[]; args: string[] }
   signIn: string
+  missing?: string
 }
 
 const PROVIDERS: Record<ApiChatProvider, Provider> = {
   claude: {
-    adapter: '@agentclientprotocol/claude-agent-acp@0.95.0',
+    command: 'npx',
+    args: ['--yes', '@agentclientprotocol/claude-agent-acp@0.95.0'],
     adapterEnv: 'L2B_CLAUDE_ACP',
     signIn: 'Run `claude` in a terminal and log in, then start a new chat.',
   },
   codex: {
-    adapter: '@agentclientprotocol/codex-acp@2.2.2',
+    command: 'npx',
+    args: ['--yes', '@agentclientprotocol/codex-acp@2.2.2'],
     adapterEnv: 'L2B_CODEX_ACP',
     signIn: 'Run `codex login` in a terminal, then start a new chat.',
   },
+  antigravity: {
+    command: 'agy',
+    args: ['acp'],
+    adapterEnv: 'L2B_ANTIGRAVITY_ACP',
+    cliArgs: { binaryNames: ['agy', 'agy.exe', 'agy.cmd'], args: ['acp'] },
+    signIn:
+      'Run `agy` (or `agy acp --login`) in a terminal and sign in, then start a new chat.',
+    missing:
+      'Install Antigravity CLI (`agy`) or set `L2B_ANTIGRAVITY_ACP` to your `agy` binary (`agy`/`agy.exe`/`agy.cmd`, launched with `acp`) or a standalone ACP binary (launched with no extra args).',
+  },
 }
 
-export function adapterCommand(provider: ApiChatProvider): {
+export function adapterCommand(
+  provider: ApiChatProvider,
+  env: NodeJS.ProcessEnv = process.env,
+): {
   command: string
   args: string[]
 } {
-  const { adapter, adapterEnv } = PROVIDERS[provider]
-  const installed = process.env[adapterEnv]
+  const entry = PROVIDERS[provider]
+  const installed = env[entry.adapterEnv]
   if (installed !== undefined && installed.length > 0) {
-    return { command: installed, args: [] }
+    const unquoted = installed.trim().replace(/^"(.*)"$/, '$1')
+    const base = path.basename(unquoted.replace(/\\/g, '/')).toLowerCase()
+    const args =
+      entry.cliArgs !== undefined && entry.cliArgs.binaryNames.includes(base)
+        ? [...entry.cliArgs.args]
+        : []
+    return { command: installed, args }
   }
-  return { command: 'npx', args: ['--yes', adapter] }
+  return { command: entry.command, args: [...entry.args] }
 }
 
 export function signInHint(provider: ApiChatProvider): string {
   return PROVIDERS[provider].signIn
+}
+
+export function missingHint(provider: ApiChatProvider): string | undefined {
+  return PROVIDERS[provider].missing
 }

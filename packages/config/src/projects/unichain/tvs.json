@@ -219,6 +219,17 @@
             "escrowAddress": "0x08bA0023eD60C7Bd040716dD13C45fA0062df5C5",
             "decimals": 18,
             "sinceTimestamp": 1753380731
+          },
+          {
+            "type": "ethLockboxShare",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x28CaC9a54B762422239Bac2698ce7aFc72280624",
+            "portalAddress": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
+            "migratedLockboxes": ["0x08bA0023eD60C7Bd040716dD13C45fA0062df5C5"],
+            "decimals": 18,
+            "sinceTimestamp": 1797259451,
+            "sinceBlock": 26629193
           }
         ]
       },

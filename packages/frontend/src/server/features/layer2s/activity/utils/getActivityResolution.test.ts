@@ -13,7 +13,7 @@ describe(getActivityResolution.name, () => {
   // Range options end 75 minutes back, so just after midnight they end on
   // the day before and start a day earlier than at noon
   for (const now of ['2026-10-27T12:00:00.000Z', '2026-10-27T00:30:00.000Z']) {
-    it(`reads hours for 1D and 7D, and days for longer ranges, at ${now}`, () => {
+    it(`reads hours for 24H and 7D, and days for longer ranges, at ${now}`, () => {
       time = install()
       time.setSystemTime(new Date(now))
 

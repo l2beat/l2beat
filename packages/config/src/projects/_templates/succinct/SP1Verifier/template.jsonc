@@ -1,5 +1,9 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "SP1Verifier",
-  "description": "Verifier contract for SP1 proofs ({{VERSION}})."
+  "description": "Verifier contract for SP1 proofs ({{VERSION}}).",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "Stateless SP1 ZK proof verifier with no user funds or persistent state."
+  }
 }

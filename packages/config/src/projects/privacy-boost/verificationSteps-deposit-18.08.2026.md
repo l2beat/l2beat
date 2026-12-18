@@ -2,6 +2,7 @@ The deposit verifier stores verification keys for 3 different batched deposit ci
 
 Helper scripts implementing all of the reproduction steps are in the
 [script archive](https://trusted-setup-hosting.ethbeat.org/privacy/privacy-boost/privacy_boost_vk_digest.zip).
+Before extracting, check that `shasum -a 256 privacy_boost_vk_digest.zip` prints `813f30f67cc40c29649301675175cfd2fc463f68b7ad5953f528039d45243f2a`.
 
 1. Download the V1 production ceremony public bundle (about 33 GB) and extract it. The archive
    used for this attestation hashes to
