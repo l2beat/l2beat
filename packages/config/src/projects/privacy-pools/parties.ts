@@ -93,38 +93,25 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'Ambire tries two relayers. You can submit a proof directly with an unlinked gas wallet. Independent recovery of the latest approved list remains unverified.',
+        sentiment: 'warning',
+        text: 'If one relayer refuses, Ambire can use the other. If both disappear, you can withdraw directly with custom software and the latest approved list.',
         sources: [
           {
             title: 'Ambire lists two relayers',
-            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L77-L80',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L74-L80',
           },
           {
-            title:
-              'Every listed relayer is asked, and one that fails is dropped',
+            title: 'The SDK drops failed quotes',
             url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L191',
           },
           {
-            title: 'Notes derive from a signature by the phrase’s key',
-            url: KOHAKU + 'account/signature-keys.ts#L128-L147',
-          },
-          {
-            title: 'Pool history from the RPC if the snapshot fails',
-            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L94',
-          },
-          {
-            contract: 'PrivacyPoolsEntrypoint',
-            title:
-              'updateRoot publishes the IPFS reference of each approved list',
-          },
-          {
-            title: 'Local withdrawal proof',
-            url: KOHAKU + 'state/thunks/withdrawThunk.ts#L42-L122',
-          },
-          {
             contract: 'PrivacyPoolETH',
-            title: 'Direct withdrawal with a proof bound to the caller',
+            title: 'withdraw pays the caller bound to the proof',
+          },
+          {
+            title: 'Reproduce a direct withdrawal and recovery of change',
+            checked: '2026-12-18',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
           },
         ],
       },
