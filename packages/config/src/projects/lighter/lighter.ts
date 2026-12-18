@@ -378,6 +378,7 @@ export const lighter: ScalingProject = {
       description:
         "Proofs wrapped over BLS12-381; trusted setup extends Filecoin's with one Lighter contribution.",
       type: 'general',
+      postQuantum: { updateId: 'de4f0be2' },
     },
     {
       title: 'Security Council redirects stolen withdrawals',
