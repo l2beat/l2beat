@@ -1,6 +1,6 @@
 Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users privately and withdraw to any address. Inside, who pays whom and how much stays hidden, and a withdrawal does not show which deposit paid it. Deposits and withdrawals show address, token and amount.
 
-The contracts have no owner, pauser or upgrader. Users trust Tacit's leader, the only party that builds and proves blocks today, to include their spends. They trust Tacit's website for the app that holds their key. A multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
+The contracts have no owner, pauser or upgrader. Users trust Tacit's leader, the only party that builds and proves blocks today, to include their spends. They trust Tacit's website for the app that holds their key. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
 
 ### Architecture
 
@@ -44,4 +44,4 @@ Each spend pays a small base fee that stays in the asset's pool, and a tip to th
 
 ### Anonymity set
 
-A withdrawal hides among the depositors of its asset. Each asset has its own pool, and a withdrawal names its asset. Caps set by the ops multisig limit how much each pool takes in. Deposits earn points, with a boost for early ones.
+A withdrawal hides among the depositors of its asset. Each asset has its own pool, and a withdrawal names its asset. Caps set by the Tacit Operations Multisig limit how much each pool takes in. Deposits earn points, with a boost for early ones.

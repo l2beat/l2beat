@@ -244,7 +244,7 @@
         "0x3f22334218420698f01cf618890424f979bf7d3020feb924b29d89055f029c6f"
       ],
       "proxyType": "immutable",
-      "description": "SP1 leg of the Starfish block proof. It accepts a block when the pinned SP1 Groth16 verifier accepts a proof of the block program under PROGRAM_VKEY.",
+      "description": "SP1 leg of the Starfish block proof. It holds the key of the block program and accepts a block when the pinned SP1 Groth16 verifier accepts a proof of that program.",
       "critical": true,
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459263,
@@ -355,7 +355,7 @@
         "0xafc5e69e5e690106a3dac98b0e10cd9ddc4bcd64897b7391d23819b8cf95d5d8"
       ],
       "proxyType": "immutable",
-      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking SEAT of TAC, and each slot of SLOT_BLOCKS Ethereum blocks draws one seat from the epoch's randomness. The house holds HOUSE_SEATS standing seats and leads every epoch without a seed.",
+      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking a fixed amount of TAC, and each slot of 50 Ethereum blocks draws one seat from the epoch's randomness. The house holds 10 standing seats, which need no stake, and leads every epoch that has no seed.",
       "ignoreInWatchMode": ["draw", "epoch", "leader"],
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459227,
@@ -448,7 +448,7 @@
       "fieldMeta": {
         "opsForwardEnabled": {
           "severity": "HIGH",
-          "description": "Whether all owners of the ops multisig together can execute a call without its delay."
+          "description": "Whether all owners of the Tacit Operations Multisig together can execute a call without its delay."
         }
       },
       "implementationNames": {
@@ -522,7 +522,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "Multisig",
+      "name": "Tacit Operations Multisig",
       "address": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
       "type": "Contract",
       "template": "tacit-starfish/Multisig",
@@ -711,6 +711,7 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "Tacit EOA",
       "address": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1397,7 +1398,7 @@
     "tacit-starfish/ZirenBlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26657380 },
-  "permissionsConfigHash": "0xc28e13fce5663e55552425318fbfc9057caec3144ab9cbf5fcdd071fd1fb691b",
+  "permissionsConfigHash": "0x30baa87d76c9b6a7a75ea5a550827395b1ff9c9dbcab279e8f9f8bc1b745cf82",
   "permissions": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": {
       "receivedPermissions": [
@@ -1414,7 +1415,7 @@
         {
           "permission": "interact",
           "from": "eth:0x000000000001c30175A9c8d3f72CD1b756FcD312",
-          "description": "lead the slots its 10 standing seats draw, give those seats up or hand them to another address.",
+          "description": "lead the slots its standing seats draw, give those seats up or hand them to another address.",
           "role": ".house"
         }
       ]
