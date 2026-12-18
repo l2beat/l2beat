@@ -10,23 +10,21 @@ Austin Griffith's Ethereum Transit Authority ([ethereumtransitauthority.com](htt
 
 The maps read like his: one line per piece of your data, one stop per party that receives it. Time runs left to right. A line that shows up on both sides of the pool is how somebody ties your exit to your entry.
 
-<!-- figure: how-to-read -->
-
-<!-- figure: privacy-pools-default -->
-
 ## Who's watching
 
 We rate every privacy protocol against five adversaries: anyone reading the chain, an analyst, whoever sees your connection, the operator or insider and a future code-breaker. On the maps they sit under the lines, tapping one lights up the stops it watches.
 
-<!-- figure: watchers -->
+The cryptography rarely gives you away. The services around it do, and across the privacy projects we review the same ones come back. The RPC provider, often Alchemy under the app's own key, gets your addresses and can group them by session or account ([Umbra](/privacy/projects/umbra), [Fluidkey](/privacy/projects/fluidkey), [Cloaked](/privacy/projects/cloaked), [Privacy Boost](/privacy/projects/privacy-boost), [zk.money](/privacy/projects/zkmoneyv6)). The hosted app decides what code you run, and what it loads comes along: Umbra's wallet library sends your wallet address to Reown on connect. Relayers pay your gas and learn what you spend ([Hinkal](/privacy/projects/hinkal), Umbra). Then there is whoever holds a key: a company with your viewing key (Cloaked, Fluidkey), an enclave that reads every transfer (Privacy Boost, zk.money), a committee that can decrypt together ([Zama](/privacy/projects/zama-confidential-tokens)), a list every private spend must prove against ([Privacy Pools](/privacy/projects/privacy-pools-v2)), or a custodian holding your funds in transit ([Zcash via NEAR Intents](/privacy/projects/zcash-near-intents)).
 
-Each map has tabs. The default trip is the app the way it is handed to you. The advised trip takes every step of our review's advice. Pick "compare with" on any trip and the other one shows through as ghosts.
+## Examples
 
-## Privacy Pools v2, off the shelf
+<!-- figure: how-to-read -->
 
-> open privacypools.com, connect your wallet, deposit\
-> come back later, withdraw\
-> 18 stops :(
+### Privacy Pools v2, off the shelf
+
+<!-- figure: privacy-pools -->
+
+Open privacypools.com, connect your wallet, deposit. Come back later, withdraw. 18 stops.
 
 0xbow runs 7 of them: the site, the feeds, the screening and the only relayer the app offers.
 
@@ -38,9 +36,7 @@ The pink line is your deposit address, and it should end at the pool. It doesn't
 
 The zk proof does its job, but privacy is violated all around it. Whoever sees your connection: red. The operator: red.
 
-<!-- figure: stop-13 -->
-
-## Same trip, with advice
+### Same trip, with advice
 
 Can users do something? Yes, seven steps of it. Three of them change a colour on the map:
 
@@ -50,13 +46,11 @@ Let nobody serve you the app. Import the release into your own IPFS node and ope
 
 Withdraw in a private window with the account key instead of a wallet. Let the relayer pay the gas and send to a fresh address.
 
-The result is a quieter ride. Your IP gets off at the first stop, the VPN's entry. Everyone after it sees a stand-in. The deposit address never reaches the exit side. The hosted site, Alchemy and LI.FI are off the map.
+The result is [a quieter ride](#privacy-pools-advised). Your IP gets off at the first stop, the VPN's entry. Everyone after it sees a stand-in. The deposit address never reaches the exit side. The hosted site, Alchemy and LI.FI are off the map.
 
 Whoever sees your connection goes from red to green. The operator goes from red to yellow.
 
-<!-- figure: privacy-pools-advised -->
-
-## Why only yellow?
+### Why only yellow?
 
 Because no step gets rid of 0xbow. It still runs 5 of the stops, and its strongest powers don't touch the network:
 
@@ -66,17 +60,17 @@ The app takes each recipient's viewing key from 0xbow's feed and never checks it
 
 A multisig can upgrade the four core contracts without delay.
 
-## Railgun, through RailOxide
+### Railgun, through RailOxide
+
+<!-- figure: railgun -->
 
 We rate Railgun with RailOxide, the most private released open-source client we found. Tor is built in, and the devs fixed all the leaks we could identify.
 
 The default trip has 20 stops. Six public RPCs get the reads that name you, each over its own Tor circuit, so only timing ties them together.
 
-One step fixes that: run your own Ethereum node and point the reads at it. The reads that name you now stay on your machine. 18 stops, and the network observer goes green.
+[One step fixes that](#railgun-advised): run your own Ethereum node and point the reads at it. The reads that name you now stay on your machine. 18 stops, and the network observer goes green.
 
 One host comes back three times, the PPoI node. It sees a Tor exit every time and your new notes once, blinded. No operator holds a viewing key, and upgrades wait 7 days. Four of five adversaries: green.
-
-<!-- figure: railgun-advised -->
 
 ## Two ways to screen
 
@@ -98,9 +92,9 @@ In Privacy Pools v2 every account's viewing public key sits onchain, and deposit
 
 ## How we would like to ride
 
-Look at the advised trip again. We ask you to wrap your whole computer in a VPN, run an IPFS node and open a private window. That is a lot of work for one withdrawal, and none of it should be yours.
+Look at [the advised trip](#privacy-pools-advised) again. We ask you to wrap your whole computer in a VPN, run an IPFS node and open a private window. That is a lot of work for one withdrawal, and none of it should be yours.
 
-The Privacy Pools map has a third tab: the same trip, with every point of our review fixed by the project. All greens, and all that is left to you is to wait a while and use a fresh address. Here is what it takes.
+The Privacy Pools map has [a third tab](#privacy-pools-ideal): the same trip, with every point of our review fixed by the project. All greens, and all that is left to you is to wait a while and use a fresh address. Here is what it takes.
 
 The route is built in: anon-rpc ([github.com/ethereum/anon-rpc](https://github.com/ethereum/anon-rpc)) is an open standard for exactly this: the app hands its requests to a small pinned worker, and the worker sends them through Tor or a mixnet. Privacy Pools already ships it as an option, off by default. On the ideal trip it is on, in the app and in the wallet, with a route of its own for each account and each session.
 
@@ -113,8 +107,6 @@ An upgrade waits 30 days, so you can leave before it.
 Your deposit's label is checked once, at its first spend. Later notes carry none, so no payee can date your deposit.
 
 Notes are encrypted with a post-quantum scheme, so the chain keeps nothing to decrypt later.
-
-<!-- figure: privacy-pools-ideal -->
 
 ## Mind the gap
 

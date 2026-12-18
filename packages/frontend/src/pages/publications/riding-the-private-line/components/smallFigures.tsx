@@ -6,7 +6,6 @@ import {
   countReceivers,
   DEFAULT_TRIP,
   getPoolIndex,
-  getReceived,
   getTrip,
   IDEAL_TRIP,
   PROTOCOL_NAMES,
@@ -15,15 +14,9 @@ import {
   TRIPS,
   WATCHERS,
 } from '../trips/trips'
-import type { WatchMark } from '../trips/types'
 import { ArticleFigure } from './ArticleFigure'
-import {
-  VERDICT_TEXT,
-  VerdictDot,
-  WATCH_MARK_LEGEND,
-  WatchMarkIcon,
-} from './marks'
-import { Eyebrow, Received } from './StopPanel'
+import { Eyebrow } from './DetailPanel'
+import { VERDICT_TEXT, VerdictDot } from './marks'
 import { TripStrip } from './TripStrip'
 
 const VERDICT_VALUE_FILL = {
@@ -35,42 +28,6 @@ const VERDICT_VALUE_FILL = {
 /** Sits on a grey figure, where the group's own track would vanish. */
 const TRACK_ON_GREY =
   'bg-surface-tertiary primary-card:bg-surface-tertiary dark:bg-surface-tertiary'
-
-export function WatchersFigure() {
-  const trip = getTrip('privacyPools', DEFAULT_TRIP)
-  return (
-    <ArticleFigure title="Five watchers on the Privacy Pools v2 default trip">
-      <TripStrip
-        hint="Tap a mark to read what that watcher learns at that stop."
-        rows={WATCHERS.map(({ id, name }) => ({
-          id,
-          trip,
-          label: name,
-          value: trip.verdicts[id].value,
-          valueClassName: VERDICT_VALUE_FILL[trip.verdicts[id].sentiment],
-          shows: { watcher: id },
-        }))}
-      />
-      <MarkLegend marks={['sees', 'skipped', 'caution', 'break']} />
-    </ArticleFigure>
-  )
-}
-
-function MarkLegend({ marks }: { marks: WatchMark[] }) {
-  return (
-    <ul className="mt-3 grid gap-x-6 gap-y-2 border-divider border-t pt-4 sm:grid-cols-2">
-      {marks.map((mark) => (
-        <li key={mark} className="flex gap-2 text-paragraph-13">
-          <WatchMarkIcon mark={mark} />
-          <span>
-            <strong>{WATCH_MARK_LEGEND[mark].label}</strong>{' '}
-            {WATCH_MARK_LEGEND[mark].text}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 /** Pick a piece of data and a trip, see who receives it on each side. */
 export function WhoGetsWhatFigure() {
@@ -178,33 +135,7 @@ export function WhoGetsWhatFigure() {
   )
 }
 
-/** Where the deposit address turns up in the withdrawal session. */
-export function StopFigure({ stopId }: { stopId: string }) {
-  const trip = getTrip('privacyPools', DEFAULT_TRIP)
-  const index = trip.stops.findIndex(({ id }) => id === stopId)
-  const stop = trip.stops[index]
-  if (!stop) return null
-  return (
-    <figure className="-mx-4 my-8 flex max-w-[720px] overflow-hidden border-divider border-y max-sm:flex-col md:mx-auto md:rounded-lg md:border-x">
-      <p className="flex shrink-0 items-baseline gap-1.5 bg-brand px-4 py-3 font-medium text-brand-ink text-label-value-14 sm:w-32 sm:flex-col sm:items-center sm:justify-center">
-        Stop
-        <span className="font-bold text-[40px] leading-none sm:text-[56px]">
-          {index + 1}
-        </span>
-        of {trip.stops.length}
-      </p>
-      <div className="flex flex-col gap-3 p-4 md:p-6">
-        <p className="text-heading-20">
-          {stop.name}
-          <span className="font-medium text-secondary"> {stop.what}</span>
-        </p>
-        <p className="text-paragraph-15">{stop.text}</p>
-        <Received label="Gets" uses={getReceived(stop)} lanes={trip.lanes} />
-      </div>
-    </figure>
-  )
-}
-
+/** The same route twice, with the check at a different station. */
 const SCREENS: {
   protocol: ProtocolId
   /** Index in STATIONS. */

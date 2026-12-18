@@ -84,13 +84,23 @@ export interface Verdict {
   advised?: string
   /** What the project would have to change, on the ideal trips. */
   asks?: string[]
+  /** The steps of the advice that work against this watcher. */
+  steps?: number[]
+}
+
+/** One step of the review's advice. Its number is its place in the list. */
+export interface AdviceStep {
+  name: string
+  /** Code is in backticks. */
+  text: string
+  /** How this trip takes the step. */
+  note?: string
 }
 
 export interface Trip {
   id: string
   name: string
   about: string
-  provenance: string
   question: string
   /** A design whose ratings are a projection, not a ride. */
   projected?: boolean
@@ -109,6 +119,7 @@ export interface Trip {
   phases: Record<string, { step?: string; name: string }>
   stops: Stop[]
   places: Record<string, Place>
+  /** The review's advice, numbered as on the map's steps. */
+  advice: AdviceStep[]
   verdicts: Record<PrivacyAdversaryId, Verdict>
-  initialStop: string
 }

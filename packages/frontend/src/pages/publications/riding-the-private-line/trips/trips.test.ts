@@ -91,7 +91,13 @@ describe('private line trips', () => {
       ).toEqual([])
       expect(Object.keys(trip.places).sort()).toEqual([...places].sort())
       expect(stops.size).toEqual(trip.stops.length)
-      expect(stops.has(trip.initialStop)).toEqual(true)
+      // Every numbered step on the map, and every step a verdict names, opens advice.
+      const steps = [
+        ...Object.values(trip.phases).map((phase) => phase.step),
+        trip.pool.step,
+        ...Object.values(trip.verdicts).flatMap((v) => v.steps ?? []),
+      ].filter((step) => step !== undefined && step !== '')
+      expect(steps.filter((step) => !trip.advice[Number(step) - 1])).toEqual([])
       expect(getPoolIndex(trip)).toBeGreaterThan(0)
     })
   }

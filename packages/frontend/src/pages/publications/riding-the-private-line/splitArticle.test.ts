@@ -6,10 +6,10 @@ import { FIGURE_IDS, splitArticle } from './splitArticle'
 describe(splitArticle.name, () => {
   it('cuts the text at the figure markers', () => {
     expect(
-      splitArticle('One.\n\n<!-- figure: watchers -->\n\n## Two\n\nThree.\n'),
+      splitArticle('One.\n\n<!-- figure: scoreboard -->\n\n## Two\n\nThree.\n'),
     ).toEqual([
       { type: 'text', content: 'One.' },
-      { type: 'figure', id: 'watchers' },
+      { type: 'figure', id: 'scoreboard' },
       { type: 'text', content: '## Two\n\nThree.' },
     ])
   })

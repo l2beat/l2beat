@@ -4,7 +4,6 @@
       "id": "pp2-default",
       "name": "Default trip",
       "about": "Privacy Pools v2 · privacypools.com · Ethereum · the same deposit and withdrawal as on the advised trip, taken the way the site offers it: hosted app, your own connection, wallet connected both times. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "Drawn from the Privacy Pools v2 privacy review on ETHBEAT, which rates the advised trip. This trip is rated by the same rules with no step assumed. ETHBEAT rode it on 2026-12-10 with real funds: privacypools.com, a browser wallet, a deposit of 0.0041 ETH and a relayed withdrawal 81 minutes later. Sentences in quotation marks are the review's. The lines under \"On this trip\" and \"Skipped\" are this page's reading. An independent drawing.",
       "question": "Can they tie the withdrawal to the deposit?",
       "operator": {
         "id": "ox",
@@ -172,6 +171,43 @@
           "name": "Withdraw"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Turn on NymVPN with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.",
+          "note": "Skipped. Every stop sees your own IP."
+        },
+        {
+          "name": "Load",
+          "text": "Install IPFS Desktop, set it up as its entry says, and use Import CAR on `site.car` from the v1.9.0 release. Open the app at `http://localhost:8080/ipfs/bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq`. A rebuild from the reviewed source gives the same CID.",
+          "note": "Skipped. The app comes from privacypools.com."
+        },
+        {
+          "name": "Deposit",
+          "text": "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount.",
+          "note": "Taken."
+        },
+        {
+          "name": "Pay",
+          "text": "Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.",
+          "note": "A side trip, not drawn. Nobody is paid on this map."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out.",
+          "note": "Taken."
+        },
+        {
+          "name": "Withdraw",
+          "text": "Sign in with the account key in a private window instead of with a wallet, and withdraw common amounts rather than everything at once. Use a relayer for the exit, so no wallet of yours pays gas for the receiving address. Send each exit to a fresh address and spend from it with a separate wallet.",
+          "note": "Half taken: a relayer, a common amount and a fresh address, but signed in with the wallet in the same browser."
+        },
+        {
+          "name": "Ragequit",
+          "text": "Ragequit only notes you deposited and never spent from.",
+          "note": "A side trip, not drawn. A ragequit is public: owner, amount and label."
+        }
+      ],
       "stops": [
         {
           "id": "site1",
@@ -409,7 +445,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal.",
+              "text": "An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit.",
               "quoted": true,
               "onThisTrip": "On this trip: ppETH, one of the two pools with the most depositors."
             },
@@ -483,7 +519,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it.",
+              "text": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before.",
               "quoted": true,
               "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
             }
@@ -720,7 +756,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset.",
+              "text": "An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit.",
               "quoted": true,
               "onThisTrip": "On this trip: a common amount, after a random wait, relayed to a fresh address."
             },
@@ -780,14 +816,16 @@
           "value": "Link private",
           "short": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
           "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet.",
-          "note": "Rated as on the advised trip. This trip changes nothing onchain."
+          "note": "Rated as on the advised trip. This trip changes nothing onchain.",
+          "steps": [6, 7]
         },
         "chainAnalyst": {
           "sentiment": "warning",
           "value": "Link at risk",
-          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
-          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
-          "note": "Rated as on the advised trip. This trip changes nothing onchain."
+          "short": "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
+          "more": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
+          "note": "Rated as on the advised trip. This trip changes nothing onchain.",
+          "steps": [3, 4, 5, 6]
         },
         "networkObserver": {
           "sentiment": "bad",
@@ -795,7 +833,8 @@
           "short": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
           "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
           "note": "On this trip Alchemy and your wallet's servers get the deposit wallet's address with your IP in both sessions. The withdrawal session's reads can show which withdrawal it waits for.",
-          "advised": "Link private"
+          "advised": "Link private",
+          "steps": [1, 6]
         },
         "privilegedInsider": {
           "sentiment": "bad",
@@ -803,7 +842,8 @@
           "short": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.",
           "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
           "note": "On this trip 0xbow's relayer gets the recipient from the IP that its Alchemy key logged next to the deposit wallet. 0xbow also serves the code on each visit.",
-          "advised": "Link at risk"
+          "advised": "Link at risk",
+          "steps": [1, 2]
         },
         "futureAdversary": {
           "sentiment": "bad",
@@ -812,14 +852,12 @@
           "more": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. Accounts created from a wallet signature reduce to that wallet's key. Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.",
           "note": "Rated as on the advised trip. This trip changes nothing onchain."
         }
-      },
-      "initialStop": "rpc2"
+      }
     },
     {
       "id": "pp2",
       "name": "Advised trip",
       "about": "Privacy Pools v2 · release bundle v1.9.0 · Ethereum · one deposit and one withdrawal, with every step of the review's advice taken. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "Drawn from the Privacy Pools v2 privacy review on ETHBEAT: its promise, its five adversary cells and its advice. ETHBEAT rode this trip on 2026-12-10 with real funds: NymVPN Random, the v1.9.0 bundle, a browser wallet to deposit 0.00411 ETH, and the account key in a private window for the relayed withdrawal. On that ride the IPFS node imported the bundle before the VPN was on. The map draws the advised order. Sentences in quotation marks are the review's. The lines under \"On this trip\" are this page's reading. An independent drawing.",
       "question": "Can they tie the withdrawal to the deposit?",
       "operator": {
         "id": "ox",
@@ -1014,6 +1052,39 @@
           "name": "Withdraw"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Turn on NymVPN with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings."
+        },
+        {
+          "name": "Load",
+          "text": "Install IPFS Desktop, set it up as its entry says, and use Import CAR on `site.car` from the v1.9.0 release. Open the app at `http://localhost:8080/ipfs/bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq`. A rebuild from the reviewed source gives the same CID.",
+          "note": "The entry: turn off providing, Bitswap serving, local discovery and router port mapping, so the node tells nobody what it holds."
+        },
+        {
+          "name": "Deposit",
+          "text": "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount."
+        },
+        {
+          "name": "Pay",
+          "text": "Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.",
+          "note": "A side trip, not drawn. Nobody is paid on this map."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out."
+        },
+        {
+          "name": "Withdraw",
+          "text": "Sign in with the account key in a private window instead of with a wallet, and withdraw common amounts rather than everything at once. Use a relayer for the exit, so no wallet of yours pays gas for the receiving address. Send each exit to a fresh address and spend from it with a separate wallet."
+        },
+        {
+          "name": "Ragequit",
+          "text": "Ragequit only notes you deposited and never spent from.",
+          "note": "A side trip, not drawn. A ragequit is public: owner, amount and label."
+        }
+      ],
       "stops": [
         {
           "id": "nym1",
@@ -1286,7 +1357,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal.",
+              "text": "An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit.",
               "quoted": true,
               "onThisTrip": "On this trip: ppETH, one of the two pools with the most depositors."
             },
@@ -1360,7 +1431,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it.",
+              "text": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before.",
               "quoted": true,
               "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
             }
@@ -1564,7 +1635,7 @@
             },
             "chainAnalyst": {
               "mark": "caution",
-              "text": "Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset.",
+              "text": "An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit.",
               "quoted": true,
               "onThisTrip": "On this trip: a common amount, after a random wait, relayed to a fresh address."
             },
@@ -1623,25 +1694,29 @@
           "sentiment": "good",
           "value": "Link private",
           "short": "A zero-knowledge proof hides which approved notes a withdrawal or transfer spends, and a transfer publishes only encrypted notes.",
-          "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet."
+          "more": "A relayed transfer pays its fee as a public withdrawal to the relayer, so transfers are visible as events. A ragequit publishes the owner, the amount, the label and the commitment, which names the transaction that created the note. Claiming a payment to an unregistered address registers that wallet.",
+          "steps": [6, 7]
         },
         "chainAnalyst": {
           "sentiment": "warning",
           "value": "Link at risk",
-          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
-          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address."
+          "short": "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
+          "more": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
+          "steps": [3, 4, 5, 6]
         },
         "networkObserver": {
           "sentiment": "good",
           "value": "Link private",
           "short": "No request names the account, so over an IP-hiding route no third party can link the user's deposit and withdrawal.",
-          "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads."
+          "more": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
+          "steps": [1, 6]
         },
         "privilegedInsider": {
           "sentiment": "warning",
           "value": "Link at risk",
           "short": "The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.",
-          "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay."
+          "more": "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
+          "steps": [1, 2]
         },
         "futureAdversary": {
           "sentiment": "bad",
@@ -1649,14 +1724,12 @@
           "short": "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
           "more": "Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. Accounts created from a wallet signature reduce to that wallet's key. Breaking the ASP's key the same way decrypts the data that ties each deposit to its label."
         }
-      },
-      "initialStop": "relay"
+      }
     },
     {
       "id": "pp2-ideal",
       "name": "Ideal trip",
       "about": "Privacy Pools v2 · Ethereum · a design, not a trip anyone can take today: the same deposit and withdrawal, with every point of the review fixed by the project. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "A design by ETHBEAT, not a live app. It redraws ETHBEAT's advised ride of 2026-12-10 for a Privacy Pools that fixes each point its review criticises. The changes are listed under each watcher. The ratings are this page's projection under the review's rules. anon-rpc (github.com/ethereum/anon-rpc) is an open standard the built-in route can build on. Sentences in quotation marks are the review's.",
       "question": "Can they tie the withdrawal to the deposit?",
       "projected": true,
       "operator": {
@@ -1843,6 +1916,43 @@
           "name": "Withdraw"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Turn on NymVPN with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.",
+          "note": "Built in. The app and the wallet route every request themselves."
+        },
+        {
+          "name": "Load",
+          "text": "Install IPFS Desktop, set it up as its entry says, and use Import CAR on `site.car` from the v1.9.0 release. Open the app at `http://localhost:8080/ipfs/bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq`. A rebuild from the reviewed source gives the same CID.",
+          "note": "Built in. The app opens by the hash of a pinned release."
+        },
+        {
+          "name": "Deposit",
+          "text": "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount.",
+          "note": "Built in. The app offers common amounts only."
+        },
+        {
+          "name": "Pay",
+          "text": "Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.",
+          "note": "A side trip, not drawn. Nobody is paid on this map."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out.",
+          "note": "Still yours. Nobody can wait for you."
+        },
+        {
+          "name": "Withdraw",
+          "text": "Sign in with the account key in a private window instead of with a wallet, and withdraw common amounts rather than everything at once. Use a relayer for the exit, so no wallet of yours pays gas for the receiving address. Send each exit to a fresh address and spend from it with a separate wallet.",
+          "note": "Half built in. The exit session never connects the wallet. The fresh address is still yours."
+        },
+        {
+          "name": "Ragequit",
+          "text": "Ragequit only notes you deposited and never spent from.",
+          "note": "A side trip, not drawn. A ragequit is public: owner, amount and label."
+        }
+      ],
       "stops": [
         {
           "id": "route1",
@@ -2416,8 +2526,8 @@
         "chainAnalyst": {
           "sentiment": "good",
           "value": "Link private",
-          "short": "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
-          "more": "The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
+          "short": "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
+          "more": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. Paying gas from the user's wallet instead of a relayer exposes its fingerprint, account implementation and fee habits, even from a fresh address.",
           "note": "Projected for this design.",
           "advised": "Link at risk",
           "asks": [
@@ -2464,8 +2574,7 @@
             "Account keys derive from a seed, not from a wallet signature."
           ]
         }
-      },
-      "initialStop": "asp2"
+      }
     }
   ],
   "railgun": [
@@ -2473,7 +2582,6 @@
       "id": "railoxide-default",
       "name": "Default trip",
       "about": "Railgun · RailOxide v0.3.0-rc.3 · Ethereum · the same shield and unshield as on the advised trip, with the first-start setup left at its defaults: built-in Tor and public RPCs. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "Drawn from the Railgun privacy review on ETHBEAT, which rates the advised trip and names this default in its network observer cell. ETHBEAT rode this trip on 2026-12-10 with real funds in RailOxide v0.3.0-rc.3, shielding 0.0025 ETH and unshielding through a broadcaster an hour later. Sentences in quotation marks are the review's. The real IP at the GitHub download and the lines under \"On this trip\" and \"Skipped\" are this page's reading. An independent drawing.",
       "question": "Can they tie the unshield to the shield?",
       "operator": {
         "id": "fdi",
@@ -2650,7 +2758,6 @@
           "name": "Install"
         },
         "setup": {
-          "step": "1",
           "name": "Set up"
         },
         "sync": {
@@ -2664,8 +2771,7 @@
           "name": "PPoI"
         },
         "setup2": {
-          "step": "1",
-          "name": "Set up"
+          "name": "Start"
         },
         "sync2": {
           "name": "Sync"
@@ -2675,6 +2781,33 @@
           "name": "Unshield"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Run `flatpak mask --user io.github.triamazikamno.RailOxide`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a local Ethereum node as the direct endpoint for reads, and keep one public endpoint for submissions.",
+          "note": "Skipped. Reads go to the default public RPCs."
+        },
+        {
+          "name": "Shield",
+          "text": "Shield a token many others shield, since an unshield hides only among shields of the same token.",
+          "note": "Taken."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out.",
+          "note": "Taken."
+        },
+        {
+          "name": "Unshield",
+          "text": "Use a broadcaster for the exit, so no wallet of yours pays gas for the receiving address. Move common amounts rather than everything at once. Send each exit to a fresh address and spend from it with a separate wallet.",
+          "note": "Taken."
+        },
+        {
+          "name": "Watch",
+          "text": "Watch governance proposals, and unshield before an upgrade you reject executes.",
+          "note": "Not a stop. A proposal executes 7 days after its vote is called, at the earliest."
+        }
+      ],
       "stops": [
         {
           "id": "gh",
@@ -3029,7 +3162,7 @@
           "id": "sync2",
           "phase": "sync2",
           "name": "Sync hosts",
-          "what": "the same five",
+          "what": "the same four",
           "host": "as at first start",
           "operator": "misc",
           "gets": [
@@ -3292,14 +3425,16 @@
           "value": "Link private",
           "short": "Everything inside the pool is hidden, including which shield funds which unshield.",
           "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.",
-          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+          "note": "Rated as on the advised trip. This trip changes only where the reads go.",
+          "steps": [4]
         },
         "chainAnalyst": {
           "sentiment": "good",
           "value": "Link private",
           "short": "The candidates for an unshield are the shields of the same token.",
           "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
-          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+          "note": "Rated as on the advised trip. This trip changes only where the reads go.",
+          "steps": [2, 3, 4]
         },
         "networkObserver": {
           "sentiment": "warning",
@@ -3307,14 +3442,16 @@
           "short": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
           "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them.",
           "note": "On this trip public RPCs get the reads that name you, each over its own Tor circuit. Timing can still tie them.",
-          "advised": "Link private"
+          "advised": "Link private",
+          "steps": [1]
         },
         "privilegedInsider": {
           "sentiment": "good",
           "value": "Link private",
           "short": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
           "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
-          "note": "Rated as on the advised trip. This trip changes only where the reads go."
+          "note": "Rated as on the advised trip. This trip changes only where the reads go.",
+          "steps": [5]
         },
         "futureAdversary": {
           "sentiment": "bad",
@@ -3323,14 +3460,12 @@
           "more": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
           "note": "Rated as on the advised trip. This trip changes only where the reads go."
         }
-      },
-      "initialStop": "rpcd"
+      }
     },
     {
       "id": "railoxide",
       "name": "Advised trip",
       "about": "Railgun · RailOxide v0.3.0-rc.3 · Ethereum · one shield and one unshield, with every step of the review's advice taken. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "Drawn from the Railgun privacy review on ETHBEAT: its promise, its five adversary cells and its advice. ETHBEAT rode this trip on 2026-12-10 with real funds in RailOxide v0.3.0-rc.3, shielding 0.003 ETH and unshielding through a broadcaster an hour later. Sentences in quotation marks are the review's. The real IP at the GitHub download and the lines under \"On this trip\" are this page's reading. An independent drawing.",
       "question": "Can they tie the unshield to the shield?",
       "operator": {
         "id": "fdi",
@@ -3515,8 +3650,7 @@
           "name": "PPoI"
         },
         "setup2": {
-          "step": "1",
-          "name": "Set up"
+          "name": "Start"
         },
         "sync2": {
           "name": "Sync"
@@ -3526,6 +3660,29 @@
           "name": "Unshield"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Run `flatpak mask --user io.github.triamazikamno.RailOxide`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a local Ethereum node as the direct endpoint for reads, and keep one public endpoint for submissions."
+        },
+        {
+          "name": "Shield",
+          "text": "Shield a token many others shield, since an unshield hides only among shields of the same token."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out."
+        },
+        {
+          "name": "Unshield",
+          "text": "Use a broadcaster for the exit, so no wallet of yours pays gas for the receiving address. Move common amounts rather than everything at once. Send each exit to a fresh address and spend from it with a separate wallet."
+        },
+        {
+          "name": "Watch",
+          "text": "Watch governance proposals, and unshield before an upgrade you reject executes.",
+          "note": "Not a stop. A proposal executes 7 days after its vote is called, at the earliest."
+        }
+      ],
       "stops": [
         {
           "id": "gh",
@@ -4081,25 +4238,29 @@
           "sentiment": "good",
           "value": "Link private",
           "short": "Everything inside the pool is hidden, including which shield funds which unshield.",
-          "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender."
+          "more": "Shields and unshields show address, token and amount. DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.",
+          "steps": [4]
         },
         "chainAnalyst": {
           "sentiment": "good",
           "value": "Link private",
           "short": "The candidates for an unshield are the shields of the same token.",
-          "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it."
+          "more": "In-pool transfers break a one-to-one match, while timing and exact amounts narrow it.",
+          "steps": [2, 3, 4]
         },
         "networkObserver": {
           "sentiment": "good",
           "value": "Link private",
           "short": "With a local node as direct endpoint for reads, RailOxide keeps Ethereum reads local and sends the rest over built-in Tor.",
-          "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them."
+          "more": "By default public RPCs get the reads that name the user, each over its own Tor circuit, so only timing ties them.",
+          "steps": [1]
         },
         "privilegedInsider": {
           "sentiment": "good",
           "value": "Link private",
           "short": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
-          "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs."
+          "more": "PPoI list providers can refuse a shield, which leaves a self-broadcast exit. RailOxide builds PPoIs from a local copy of the lists. After each transaction it sends the PPoI node only that transaction's new notes with their proofs.",
+          "steps": [5]
         },
         "futureAdversary": {
           "sentiment": "bad",
@@ -4107,14 +4268,12 @@
           "short": "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
           "more": "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys."
         }
-      },
-      "initialStop": "bc"
+      }
     },
     {
       "id": "railoxide-ideal",
       "name": "Ideal trip",
       "about": "Railgun · RailOxide · Ethereum · a design, not a trip anyone can take today: the advised trip, with every point of the review fixed by the protocol. Each line is one piece of your data. Each stop is someone who receives it.",
-      "provenance": "A design by ETHBEAT, not a live protocol. It redraws ETHBEAT's advised ride of 2026-12-10 for a Railgun whose notes an elliptic-curve break cannot open and whose upgrades wait 30 days. The changes are listed under each watcher. The ratings are this page's projection under the review's rules. Sentences in quotation marks are the review's.",
       "question": "Can they tie the unshield to the shield?",
       "projected": true,
       "operator": {
@@ -4300,8 +4459,7 @@
           "name": "PPoI"
         },
         "setup2": {
-          "step": "1",
-          "name": "Set up"
+          "name": "Start"
         },
         "sync2": {
           "name": "Sync"
@@ -4311,6 +4469,33 @@
           "name": "Unshield"
         }
       },
+      "advice": [
+        {
+          "name": "Set up",
+          "text": "Run `flatpak mask --user io.github.triamazikamno.RailOxide`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a local Ethereum node as the direct endpoint for reads, and keep one public endpoint for submissions.",
+          "note": "Still yours. Your own node keeps the reads that name you on your machine."
+        },
+        {
+          "name": "Shield",
+          "text": "Shield a token many others shield, since an unshield hides only among shields of the same token.",
+          "note": "Still yours."
+        },
+        {
+          "name": "Wait",
+          "text": "Wait a random time before exiting, and exit only after many others have moved funds in and out.",
+          "note": "Still yours. Nobody can wait for you."
+        },
+        {
+          "name": "Unshield",
+          "text": "Use a broadcaster for the exit, so no wallet of yours pays gas for the receiving address. Move common amounts rather than everything at once. Send each exit to a fresh address and spend from it with a separate wallet.",
+          "note": "Still yours."
+        },
+        {
+          "name": "Watch",
+          "text": "Watch governance proposals, and unshield before an upgrade you reject executes.",
+          "note": "Still yours, with 30 days to act instead of 7."
+        }
+      ],
       "stops": [
         {
           "id": "gh",
@@ -4905,8 +5090,7 @@
             "Shields and transfer notes publish no viewing key that an elliptic-curve break recovers."
           ]
         }
-      },
-      "initialStop": "ethsh"
+      }
     }
   ]
 }
