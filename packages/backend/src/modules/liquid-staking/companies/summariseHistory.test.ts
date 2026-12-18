@@ -71,11 +71,10 @@ describe(readIntervals.name, () => {
 describe(getFrameEpochs.name, () => {
   const time = (epoch: number) => UnixTime(slotStart(epoch * 32))
 
-  it('has the epoch of each day from the last at or before the start, then the one the release runs to', () => {
+  it('has the epoch of each day from the first at or after the start, then the one the release runs to', () => {
     const midnight = UnixTime.fromDate(new Date('2024-01-01T00:00:00Z'))
 
     expect(getFrameEpochs(midnight, epochOf(2) + 100)).toEqual([
-      epochOf(-1),
       epochOf(0),
       epochOf(1),
       epochOf(2),
@@ -87,6 +86,13 @@ describe(getFrameEpochs.name, () => {
     expect(getFrameEpochs(time(epochOf(1)), epochOf(2))).toEqual([
       epochOf(1),
       epochOf(2),
+    ])
+  })
+
+  it('leaves out the epoch of a day read just before the start', () => {
+    expect(getFrameEpochs(UnixTime(time(epochOf(1)) + 1), epochOf(3))).toEqual([
+      epochOf(2),
+      epochOf(3),
     ])
   })
 
@@ -222,6 +228,61 @@ describe(summariseHistory.name, () => {
       { bitmine: 5 },
       { bitmine: 5 },
     ])
+  })
+
+  it('follows a validator through balances and boxes that change at different epochs', () => {
+    const frames = summariseHistory(
+      intervals([
+        [0, 0, OPEN, 1_000],
+        // Five balances, the last two after a gap; the fourth is at none of
+        // the epochs.
+        [1, 0, 150, 10],
+        [1, 150, 250, 20],
+        [1, 250, 350, 30],
+        [1, 450, 470, 40],
+        [1, 470, OPEN, 40],
+        [3, 0, OPEN, 7],
+      ]),
+      intervals([
+        [0, 0, OPEN, 4],
+        // Boxes that end before, inside and after the balances they meet,
+        // and one, 3, that covers two balances.
+        [1, 0, 50, 2],
+        [1, 50, 120, 1],
+        [1, 120, 320, 3],
+        [1, 320, 400, 1],
+        [1, 400, OPEN, 2],
+        // A validator with a box and no balance.
+        [2, 0, OPEN, 1],
+        [3, 0, OPEN, 1],
+      ]),
+      boxes,
+      [100, 200, 300, 340, 400, 500],
+    )
+
+    expect(frames.map((frame) => frame.totalEth)).toEqual([
+      1_017, 1_027, 1_037, 1_037, 1_007, 1_047,
+    ])
+    expect(frames.map((frame) => frame.companies)).toEqual([
+      { bitmine: 17 },
+      { bitmine: 7, coinbase: 20 },
+      { bitmine: 7, coinbase: 30 },
+      { bitmine: 37 },
+      { bitmine: 7 },
+      { bitmine: 7, coinbase: 40 },
+    ])
+  })
+
+  it('throws a data error on an epoch without stake', () => {
+    expect(() =>
+      summariseHistory(
+        // Nothing before the second epoch.
+        intervals([[0, 150, OPEN, 100]]),
+        intervals([[0, 0, OPEN, 4]]),
+        boxes,
+        epochs,
+      ),
+    ).toThrow(StakalyticsDataError, 'Stakalytics frame has no stake')
   })
 
   it('throws a data error when over 1% of the stake at an epoch is in no box', () => {

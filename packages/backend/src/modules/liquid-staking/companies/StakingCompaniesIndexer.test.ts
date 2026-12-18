@@ -86,7 +86,7 @@ describe(StakingCompaniesIndexer.name, () => {
 
     await indexer.update(day(1), day(10))
 
-    const days = Array.from({ length: 11 }, (_, i) => i - 1)
+    const days = Array.from({ length: 10 }, (_, i) => i)
     expect(companiesHistory.replaceAll).toHaveBeenOnlyCalledWith(
       days.map((n) => ({
         timestamp: epochTimeOf(n),

@@ -1,5 +1,5 @@
 import type { EthereumStakingCompaniesHistoryRecord } from '@l2beat/database'
-import { slotAt, type UnixTime } from '@l2beat/shared-pure'
+import { slotProgressAt, type UnixTime } from '@l2beat/shared-pure'
 import { NO_VALUE, readParquet } from './readParquet'
 import { StakalyticsDataError } from './StakalyticsClient'
 import { type Box, getOrganisation, toHistory } from './stakeFrames'
@@ -74,11 +74,13 @@ export async function readIntervals(
 
 /**
  * The epochs the history is read at: the one Stakalytics read the chain at
- * on each day, from the last at or before `from`, and the one the release
+ * on each day, from the first at or after `from`, and the one the release
  * runs to. Oldest first.
  */
 export function getFrameEpochs(from: UnixTime, throughEpoch: number): number[] {
-  const first = Math.floor(slotAt(from) / SLOTS_PER_EPOCH / EPOCHS_PER_DAY)
+  const first = Math.ceil(
+    slotProgressAt(from) / SLOTS_PER_EPOCH / EPOCHS_PER_DAY,
+  )
   const epochs: number[] = []
   for (
     let epoch = Math.max(first, 0) * EPOCHS_PER_DAY;
@@ -129,6 +131,9 @@ export function summariseHistory(
     return ofOrganisation
   }
 
+  // Both are ordered by validator, then by epoch, so a box that ends before
+  // a balance starts is behind every later balance too, and the walk over
+  // the boxes only ever goes forward.
   let first = 0
   for (let s = 0; s < stakes.rows; s++) {
     const start = firstAtOrAfter(frameEpochs, stakes.from[s])
@@ -143,13 +148,17 @@ export function summariseHistory(
 
     while (
       first < attributions.rows &&
-      attributions.validator[first] < validator
+      (attributions.validator[first] < validator ||
+        (attributions.validator[first] === validator &&
+          attributions.to[first] <= stakes.from[s]))
     ) {
       first++
     }
     for (
       let a = first;
-      a < attributions.rows && attributions.validator[a] === validator;
+      a < attributions.rows &&
+      attributions.validator[a] === validator &&
+      attributions.from[a] < stakes.to[s];
       a++
     ) {
       const boxStart = Math.max(
@@ -175,6 +184,12 @@ export function summariseHistory(
     for (let i = 1; i < epochs.length; i++) sum[i] += sum[i - 1]
   }
   for (const [i, epoch] of epochs.entries()) {
+    // The chain has had stake since its first epoch.
+    if (total[i] <= 0) {
+      throw new StakalyticsDataError('Stakalytics frame has no stake', {
+        epoch,
+      })
+    }
     // More than that, and the two files are not of the same validators.
     if (inNoBox[i] > total[i] * MAX_SHARE_IN_NO_BOX) {
       throw new StakalyticsDataError('Stakalytics stake is in no box', {
