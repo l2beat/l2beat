@@ -30,7 +30,7 @@ A rule file holds what Kibana's API takes for a rule (`name`, `tags`, `rule_type
 
 Name a rule `[Area] What is wrong`, with the threshold when there is one: `[Public API] Slow responses (p95 > 3s)`. A new file goes to `rules/<area>/`.
 
-When the pull request is merged, the `Deploy alert rules` workflow creates, updates or deletes the rules whose files changed. A rule that was edited in Kibana since the repo last matched it is left alone and the workflow fails; run `pnpm pull`, commit, and make the change again. Kibana fills in settings that a file leaves out, and the workflow fails then too, after the rule is live: `pnpm pull` writes them down.
+When the pull request is merged, the `Deploy alert rules` workflow creates, updates or deletes the rules whose files changed since its last run that succeeded. A rule that was edited in Kibana since the repo last matched it is left alone and the workflow fails; run `pnpm pull`, commit, and make the change again. Kibana fills in settings that a file leaves out, and the workflow fails then too, after the rule is live: `pnpm pull` writes them down.
 
 Mutes and snoozes are not in the files. They stay in Kibana and outlive every change here.
 

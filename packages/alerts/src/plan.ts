@@ -1,9 +1,14 @@
 import type { RuleFile } from './RuleFile'
 
-export type Step =
-  | { type: 'create'; rule: RuleFile }
-  | { type: 'update'; rule: RuleFile; setEnabled: boolean }
-  | { type: 'delete'; rule: RuleFile }
+/**
+ * `update` changes everything but `enabled`, which Kibana switches with a
+ * request of its own: `setEnabled`. They are two steps, so a run that stops
+ * between them leaves a state the next run can finish.
+ */
+export type Step = {
+  type: 'create' | 'update' | 'setEnabled' | 'delete'
+  rule: RuleFile
+}
 
 export interface Conflict {
   rule: RuleFile
@@ -54,13 +59,22 @@ export function planChanges(input: {
       } else {
         plan.conflicts.push({ rule: is, reason: 'Kibana no longer has it.' })
       }
-    } else if (!isSameRule(now, is)) {
-      if (was === undefined) {
+    } else if (was === undefined) {
+      if (!isSameRule(now, is)) {
         plan.conflicts.push({
           rule: is,
           reason: 'Kibana already has a different rule with this id.',
         })
-      } else if (!isSameRule(now, was)) {
+      }
+    } else {
+      const definition = merge(
+        withoutEnabled(was),
+        withoutEnabled(is),
+        withoutEnabled(now),
+      )
+      const enabled = merge(was.enabled, is.enabled, now.enabled)
+
+      if (definition === 'edited' || enabled === 'edited') {
         plan.conflicts.push({ rule: is, reason: EDITED_IN_KIBANA })
       } else if (
         is.rule_type_id !== now.rule_type_id ||
@@ -72,11 +86,12 @@ export function planChanges(input: {
             'Kibana cannot change rule_type_id or consumer of a rule. Remove this file and add the rule under a new id.',
         })
       } else {
-        plan.steps.push({
-          type: 'update',
-          rule: is,
-          setEnabled: is.enabled !== now.enabled,
-        })
+        if (definition === 'apply') {
+          plan.steps.push({ type: 'update', rule: is })
+        }
+        if (enabled === 'apply') {
+          plan.steps.push({ type: 'setEnabled', rule: is })
+        }
       }
     }
   }
@@ -85,6 +100,26 @@ export function planChanges(input: {
 
 const EDITED_IN_KIBANA =
   'It was changed in Kibana since the repo last matched it. Run `pnpm pull` to take that change, then change the file again.'
+
+/**
+ * What to do with one part of a rule: nothing when Kibana has what the repo
+ * wants, apply it when Kibana still has what the repo had, and otherwise
+ * someone edited that part in Kibana.
+ */
+function merge(
+  was: unknown,
+  is: unknown,
+  now: unknown,
+): 'done' | 'apply' | 'edited' {
+  if (canonical(now) === canonical(is)) {
+    return 'done'
+  }
+  return canonical(now) === canonical(was) ? 'apply' : 'edited'
+}
+
+function withoutEnabled({ enabled: _, ...definition }: RuleFile) {
+  return definition
+}
 
 export function isSameRule(a: RuleFile, b: RuleFile): boolean {
   return canonical(a) === canonical(b)

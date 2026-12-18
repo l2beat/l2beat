@@ -87,16 +87,15 @@ async function apply(kibana: KibanaClient, base: string, write: boolean) {
   return ok
 }
 
-async function execute(kibana: KibanaClient, step: Step) {
-  if (step.type === 'create') {
-    await kibana.createRule(step.rule)
-  } else if (step.type === 'delete') {
-    await kibana.deleteRule(step.rule.id)
+async function execute(kibana: KibanaClient, { type, rule }: Step) {
+  if (type === 'create') {
+    await kibana.createRule(rule)
+  } else if (type === 'update') {
+    await kibana.updateRule(rule)
+  } else if (type === 'setEnabled') {
+    await kibana.setEnabled(rule.id, rule.enabled)
   } else {
-    await kibana.updateRule(step.rule)
-    if (step.setEnabled) {
-      await kibana.setEnabled(step.rule.id, step.rule.enabled)
-    }
+    await kibana.deleteRule(rule.id)
   }
 }
 
@@ -105,29 +104,38 @@ async function execute(kibana: KibanaClient, step: Step) {
  * files say.
  */
 async function verify(kibana: KibanaClient, steps: Step[]) {
-  const ids = new Set(steps.map((x) => x.rule.id))
+  // keyed by rule, so an update and its setEnabled are checked once
+  const lastSteps = new Map(steps.map((x) => [x.rule.id, x]))
   const live = new Map(
-    toRuleFiles(await kibana.listRules(), ids).map((x) => [x.id, x]),
+    toRuleFiles(await kibana.listRules(), new Set(lastSteps.keys())).map(
+      (x) => [x.id, x],
+    ),
   )
   let ok = true
-  for (const step of steps) {
-    const problem = getProblem(step, live.get(step.rule.id))
+  for (const { type, rule } of lastSteps.values()) {
+    const problem = getProblem(
+      type === 'delete' ? undefined : rule,
+      live.get(rule.id),
+    )
     if (problem !== undefined) {
       ok = false
-      console.error(`  ${step.rule.name} (${step.rule.id}): ${problem}`)
+      console.error(`  ${rule.name} (${rule.id}): ${problem}`)
     }
   }
   return ok
 }
 
-function getProblem(step: Step, live: RuleFile | undefined) {
-  if (step.type === 'delete') {
+function getProblem(
+  expected: RuleFile | undefined,
+  live: RuleFile | undefined,
+) {
+  if (expected === undefined) {
     return live && 'Kibana still has it.'
   }
   if (live === undefined) {
     return 'Kibana does not have it.'
   }
-  if (!isSameRule(live, step.rule)) {
+  if (!isSameRule(live, expected)) {
     return 'Kibana has it, but not exactly as the file says: it fills in settings that a file leaves out. Run `pnpm pull` and commit the result.'
   }
 }

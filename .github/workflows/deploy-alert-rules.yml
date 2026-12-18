@@ -1,12 +1,19 @@
 name: Deploy alert rules
 
 # Kibana runs the alert rules. This brings it in line with the rule files that
-# a push to main changed. packages/alerts/README.md explains the rules.
+# changed on main since the last run that succeeded.
+# packages/alerts/README.md explains the rules.
 #
-# No concurrency group: each run applies only its own push, and GitHub drops
-# all but the newest run waiting in a group, which would lose a push's rules.
+# One run at a time, so two pushes that change the same rule reach Kibana in
+# order. GitHub keeps only the newest run waiting in a group, which loses
+# nothing here: a run applies every change since the last success, not just
+# its own push.
+concurrency:
+  group: deploy-alert-rules
+  cancel-in-progress: false
 permissions:
   contents: read
+  actions: read
 
 on:
   push:
@@ -24,13 +31,29 @@ jobs:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
       TURBO_API: ${{ secrets.TURBO_API_RO }}
-      BEFORE: ${{ github.event.before }}
     steps:
       - name: Check out code
         uses: actions/checkout@v6
 
-      - name: Fetch the commit main was at before the push
-        run: git fetch --no-tags --depth=1 origin "$BEFORE"
+      - name: Find the commit whose rules Kibana has
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=$(gh run list --workflow deploy-alert-rules.yml --branch main \
+            --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+          base=${base:-$BEFORE}
+
+          # A rerun of an old run would walk Kibana back to that commit's rules.
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA" --jq .status)
+          if [ "$status" != ahead ] && [ "$status" != identical ]; then
+            echo "::error title=Out of date::Kibana has the rules of $base, which this commit does not contain. Rerun the newest run of this workflow instead."
+            exit 1
+          fi
+
+          git fetch --no-tags --depth=1 origin "$base"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
 
       - name: Set up pnpm and install dependencies
         uses: ./.github/actions/setup-pnpm
@@ -39,7 +62,8 @@ jobs:
         run: pnpm turbo run build --filter=@l2beat/alerts^...
 
       - name: Apply the changed rules
-        run: pnpm --filter @l2beat/alerts run apply --base "$BEFORE" --write
+        run: pnpm --filter @l2beat/alerts run apply --base "$BASE" --write
         env:
+          BASE: ${{ steps.base.outputs.sha }}
           KIBANA_URL: ${{ secrets.KIBANA_URL }}
           KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}

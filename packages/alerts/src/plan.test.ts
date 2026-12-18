@@ -39,8 +39,37 @@ describe(planChanges.name, () => {
     })
 
     expect(plan.steps).toEqual([
-      { type: 'update', rule: after, setEnabled: true },
+      { type: 'update', rule: after },
+      { type: 'setEnabled', rule: after },
     ])
+  })
+
+  it('finishes a change that stopped before the rule was switched off', () => {
+    const after = rule({ schedule: { interval: '5m' }, enabled: false })
+    const plan = planChanges({
+      before: [rule()],
+      after: [after],
+      live: [rule({ schedule: { interval: '5m' } })],
+      kibanaOnly,
+    })
+
+    expect(plan).toEqual({
+      steps: [{ type: 'setEnabled', rule: after }],
+      conflicts: [],
+    })
+  })
+
+  it('leaves alone a rule that was switched off in Kibana', () => {
+    const after = rule({ schedule: { interval: '5m' } })
+    const plan = planChanges({
+      before: [rule()],
+      after: [after],
+      live: [rule({ enabled: false })],
+      kibanaOnly,
+    })
+
+    expect(plan.steps).toEqual([])
+    expect(plan.conflicts.map((x) => x.rule)).toEqual([after])
   })
 
   it('leaves alone a rule that was edited in Kibana in the meantime', () => {
