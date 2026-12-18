@@ -112,6 +112,11 @@ export class BlockActivityIndexer extends ManagedChildIndexer {
         this.$.projectId,
         records[0].timestamp,
       )
+      // A gap must not pass for fixed by a call that may not come back
+      await this.$.db.uopsGaps.forgetCalldataFrom(
+        this.$.projectId,
+        records[0].start,
+      )
       if (deletedRows > 0 || deletedHourlyRows > 0) {
         this.logger.info('Deleted rows', { deletedRows, deletedHourlyRows })
       }

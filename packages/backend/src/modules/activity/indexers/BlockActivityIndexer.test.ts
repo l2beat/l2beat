@@ -254,6 +254,9 @@ function mockDatabaseWith(overrides: Partial<Database>) {
     countedUops: mockObject<Database['countedUops']>({
       deleteByProjectFrom: mockFn().resolvesTo(0),
     }),
+    uopsGaps: mockObject<Database['uopsGaps']>({
+      forgetCalldataFrom: mockFn().resolvesTo(0),
+    }),
     ...overrides,
   })
 }
