@@ -73,11 +73,6 @@ export function ProjectL2Summary({ project, merged }: Props) {
     >
       <div className="flex">
         <div className="w-full">
-          {merged && (
-            <h2 className="mb-3 font-semibold text-primary text-subtitle-12 uppercase">
-              Scaling
-            </h2>
-          )}
           <ProjectL2Stats project={project} columns={merged && 4} />
           <HorizontalSeparator className="mt-5 mb-4" />
           <div

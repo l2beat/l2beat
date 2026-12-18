@@ -17,8 +17,8 @@ import type { MergedSummary } from './L2ProjectSummary'
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds.
- * Keeps the privacy risk profile (adversaries, multi-channel exit window and
- * reproducibility) and deployment/app details clearly grouped under Privacy.
+ * Groups the privacy risk profile (adversaries, multi-channel exit window and
+ * reproducibility) and deployment/app details cleanly without extra headings.
  */
 export function getPrivacyMergedSummary(
   privacy: PrivacySummary,
@@ -29,10 +29,7 @@ export function getPrivacyMergedSummary(
     label: 'Privacy',
     rows: (isRosetteSelected) => (
       <>
-        <HorizontalSeparator className="mt-4 mb-3 md:mt-5 md:mb-4" />
-        <h2 className="mb-3 font-semibold text-primary text-subtitle-12 uppercase">
-          Privacy
-        </h2>
+        <HorizontalSeparator className="mt-4 mb-2 md:mt-5 md:mb-4" />
         <div
           className={cn('grid md:grid-cols-3 md:gap-4', MOBILE_SUMMARY_ROWS)}
         >

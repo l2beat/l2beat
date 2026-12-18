@@ -43,7 +43,7 @@ describe(projectDetailsToNavigationSections.name, () => {
     ])
   })
 
-  it('groups a Privacy + ZK Catalog page cleanly across overview, privacy, metrics, risks, tech and governance', () => {
+  it('groups a Privacy + ZK Catalog page cleanly across overview, metrics, risks, tech and governance', () => {
     const nav = projectDetailsToNavigationSections([
       section('detailed-description', 'Protocol description'),
       section('privacy-adversaries', 'Privacy'),
@@ -69,7 +69,6 @@ describe(projectDetailsToNavigationSections.name, () => {
         .map((item) => [item.groupTitle, item.id]),
     ).toEqual([
       ['Overview', 'detailed-description'],
-      ['Privacy', 'privacy-adversaries'],
       ['Metrics', 'privacy-tvl'],
       ['Risks', 'risk-summary'],
       ['Technology', 'trusted-setups'],

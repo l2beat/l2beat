@@ -57,10 +57,12 @@ export function projectDetailsToNavigationSections(
       navigation.some((item) => item.id === 'privacy-adversaries') &&
       !navigation.some((item) => item.id === 'risk-analysis')
 
-    addGroup('Overview', ['crops', 'detailed-description'])
-    if (privacyPage) {
-      addGroup('Privacy', ['privacy-adversaries', 'stay-private'])
-    }
+    addGroup(
+      'Overview',
+      privacyPage
+        ? ['crops', 'detailed-description', 'privacy-adversaries']
+        : ['crops', 'detailed-description'],
+    )
     addGroup('Metrics', [
       'tvs',
       'interop-flows',

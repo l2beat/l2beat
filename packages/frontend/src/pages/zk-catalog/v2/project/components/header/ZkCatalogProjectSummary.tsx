@@ -45,15 +45,18 @@ export function ProjectZkCatalogSummary({ project }: Props) {
       />
       <HorizontalSeparator className="my-4 md:hidden" />
       <TechStackSection techStack={project.header.techStack} />
-      <div className="max-md:hidden md:mt-4">
-        <TvsStat {...project.header.tvs} />
-      </div>
-      {project.header.description && (
-        <div className="max-md:hidden">
-          <HorizontalSeparator className="my-4" />
-          <AboutSection description={project.header.description} />
+      {/* One label row and one value row shared by both columns, each on a
+          common baseline, so "Value secured" lines up with "About". */}
+      <div className="grid grid-cols-[auto_1fr] grid-rows-[auto_auto] gap-x-6 gap-y-2 max-md:hidden md:mt-4">
+        <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
+          <TvsStat {...project.header.tvs} />
         </div>
-      )}
+        {project.header.description && (
+          <div className="row-span-2 grid grid-rows-subgrid items-baseline [&>*]:contents">
+            <AboutSection description={project.header.description} />
+          </div>
+        )}
+      </div>
       <HorizontalSeparator className="-mx-4 mt-4 w-[calc(100%+2rem)] md:hidden" />
       <div className="md:hidden">
         <MobileProjectLinks projectLinks={project.header.links} />
