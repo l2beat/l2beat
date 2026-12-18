@@ -85,6 +85,18 @@ describe(planChanges.name, () => {
     expect(plan.conflicts.map((x) => x.rule)).toEqual([after])
   })
 
+  it('reports a rule that differs in Kibana though its file did not change', () => {
+    const plan = planChanges({
+      before: [rule()],
+      after: [rule()],
+      live: [rule({ enabled: false })],
+      kibanaOnly,
+    })
+
+    expect(plan.steps).toEqual([])
+    expect(plan.conflicts.map((x) => x.rule)).toEqual([rule()])
+  })
+
   it('refuses a new file whose id belongs to another rule in Kibana', () => {
     const plan = planChanges({
       before: [],

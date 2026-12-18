@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { dirname, join } from 'path'
 import { parseArgs } from 'util'
-import { getChangedRules } from './changedRules'
+import { getRuleChange } from './changedRules'
 import { KibanaClient } from './KibanaClient'
 import { isSameRule, planChanges, type Step } from './plan'
 import { type KibanaRule, type RuleFile, toRuleFile } from './RuleFile'
@@ -14,10 +14,12 @@ import {
 } from './ruleFiles'
 
 const USAGE = `Usage:
-  pnpm pull                         rewrite rules/ to what Kibana has
-  pnpm apply --base <commit>        show what the rule files changed since
-                                    <commit> would change in Kibana
-  pnpm apply --base <commit> --write  make those changes`
+  pnpm pull                    rewrite rules/ to what Kibana has
+  pnpm apply [--base <commit>] show what would change in Kibana to bring it
+                               in line with the rule files. <commit> is the
+                               one whose rules Kibana was last given; without
+                               it every rule counts as new
+  pnpm apply ... --write       make those changes`
 
 main().catch((error) => {
   console.error(error)
@@ -33,7 +35,7 @@ async function main() {
 
   if (command === 'pull') {
     await pull(KibanaClient.fromEnv(process.env))
-  } else if (command === 'apply' && values.base !== undefined) {
+  } else if (command === 'apply') {
     const ok = await apply(
       KibanaClient.fromEnv(process.env),
       values.base,
@@ -47,40 +49,52 @@ async function main() {
 }
 
 /**
- * Brings Kibana in line with the rule files changed since `base`. Returns
- * false when something is left for a person to sort out.
+ * Brings Kibana in line with the rule files, given the commit whose rules it
+ * was last given. Returns false when something is left for a person to sort
+ * out.
  */
-async function apply(kibana: KibanaClient, base: string, write: boolean) {
-  const { before, after } = getChangedRules(base)
-  const touched = new Set([...before, ...after].map((x) => x.id))
+async function apply(
+  kibana: KibanaClient,
+  base: string | undefined,
+  write: boolean,
+) {
+  const { before, after } = getRuleChange(base)
+  const ids = new Set([...before, ...after].map((x) => x.id))
   const plan = planChanges({
     before,
     after,
-    live: toRuleFiles(await kibana.listRules(), touched),
+    live: toRuleFiles(await kibana.listRules(), ids),
     kibanaOnly: new Set(readKibanaOnly().map((x) => x.id)),
   })
 
   console.log(
-    `${touched.size} rules changed since ${base}: ${plan.steps.length} to ${write ? 'apply' : 'apply (dry run, pass --write to do it)'}, ${plan.conflicts.length} left alone.`,
+    `${after.length} rules, compared with ${base ?? 'no earlier commit'}: ${plan.steps.length} to ${write ? 'apply' : 'apply (dry run, pass --write to do it)'}, ${plan.conflicts.length} left alone.`,
   )
   for (const { rule, reason } of plan.conflicts) {
     console.error(`  left alone: ${rule.name} (${rule.id}). ${reason}`)
   }
 
-  let ok = plan.conflicts.length === 0
+  // A rule whose update failed must not go on to be switched on.
+  const failed = new Set<string>()
   for (const step of plan.steps) {
-    console.log(`  ${step.type}: ${step.rule.name} (${step.rule.id})`)
+    const { type, rule } = step
+    if (failed.has(rule.id)) {
+      console.error(`  skipped ${type}: ${rule.name} (${rule.id})`)
+      continue
+    }
+    console.log(`  ${type}: ${rule.name} (${rule.id})`)
     if (!write) {
       continue
     }
     try {
       await execute(kibana, step)
     } catch (error) {
-      ok = false
+      failed.add(rule.id)
       console.error('  failed:', error)
     }
   }
 
+  let ok = plan.conflicts.length === 0 && failed.size === 0
   if (write && plan.steps.length > 0) {
     ok = (await verify(kibana, plan.steps)) && ok
   }
@@ -163,7 +177,7 @@ async function pull(kibana: KibanaClient) {
     if (path === undefined) {
       path = defaultRulePath(rule.name)
       if (takenPaths.has(path)) {
-        path = path.replace(/\.json$/, `-${rule.id.slice(0, 8)}.json`)
+        path = path.replace(/\.json$/, `-${rule.id}.json`)
       }
       takenPaths.add(path)
       added++

@@ -1,45 +1,49 @@
 import { execFileSync } from 'child_process'
-import { existsSync, readFileSync } from 'fs'
-import { join } from 'path'
 import type { RuleFile } from './RuleFile'
-import { parseRule, REPO_ROOT } from './ruleFiles'
-
-const RULES = 'packages/alerts/rules'
+import { PACKAGE_DIR, parseRule, readRules } from './ruleFiles'
 
 /**
- * The rule files that differ between a commit and the working tree, as they
- * were at that commit and as they are now.
+ * Every rule as it was at a commit and as it is in the working tree.
+ *
+ * Without a commit there is no "before": every rule counts as new, which is
+ * right as long as nobody knows what Kibana was last given.
  */
-export function getChangedRules(base: string): {
+export function getRuleChange(base: string | undefined): {
   before: RuleFile[]
   after: RuleFile[]
 } {
+  const after = readRules()
+  if (base === undefined) {
+    return { before: [], after: after.map((x) => x.rule) }
+  }
+
   // --no-renames: a moved file is one removed and one added, matched by id
-  const paths = git('diff', '--name-only', '--no-renames', base, '--', RULES)
+  const changed = git(
+    'diff',
+    '--name-only',
+    '--no-renames',
+    '--relative',
+    base,
+    '--',
+    'rules',
+  )
     .split('\n')
     .filter((x) => x.endsWith('.json'))
 
-  const before: RuleFile[] = []
-  const after: RuleFile[] = []
-  for (const path of paths) {
+  const before = after
+    .filter((x) => !changed.includes(x.path))
+    .map((x) => x.rule)
+  for (const path of changed) {
     if (git('ls-tree', '--name-only', base, '--', path) !== '') {
-      before.push(parseRule(path, JSON.parse(git('show', `${base}:${path}`))))
-    }
-    if (existsSync(join(REPO_ROOT, path))) {
-      after.push(
-        parseRule(
-          path,
-          JSON.parse(readFileSync(join(REPO_ROOT, path), 'utf8')),
-        ),
-      )
+      before.push(parseRule(path, JSON.parse(git('show', `${base}:./${path}`))))
     }
   }
-  return { before, after }
+  return { before, after: after.map((x) => x.rule) }
 }
 
 function git(...args: string[]): string {
   return execFileSync('git', args, {
-    cwd: REPO_ROOT,
+    cwd: PACKAGE_DIR,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   }).trim()

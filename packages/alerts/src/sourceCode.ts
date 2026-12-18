@@ -14,31 +14,45 @@ const SOURCE = [
 
 /** The given strings that some source file has as a string literal. */
 export function findStringLiterals(strings: string[]): Set<string> {
-  const literals = new Map(
-    strings.flatMap((x) =>
-      [`'${x}'`, `"${x}"`, `\`${x}\``].map((literal) => [literal, x]),
-    ),
-  )
-  const found = gitGrep([], [...literals.keys()])
-  return new Set([...found].map((x) => literals.get(x) ?? x))
+  return search([], strings, (x) => [`'${x}'`, `"${x}"`, `\`${x}\``])
 }
 
 /** The given names that some source file has as a whole word. */
 export function findWords(words: string[]): Set<string> {
-  return gitGrep(['--word-regexp'], words)
+  return search(['--word-regexp'], words, (x) => [x])
 }
 
 /** The given strings that some source file contains anywhere. */
 export function findSubstrings(strings: string[]): Set<string> {
-  return gitGrep([], strings)
+  return search([], strings, (x) => [x])
 }
 
-function gitGrep(options: string[], patterns: string[]): Set<string> {
-  if (patterns.length === 0) {
-    return new Set()
-  }
+/**
+ * The values that the source has in one of the forms `toPatterns` gives.
+ *
+ * One search covers all of them. A value it does not report is searched for
+ * again alone: where two patterns overlap in a line, git prints only one.
+ */
+function search(
+  options: string[],
+  values: string[],
+  toPatterns: (value: string) => string[],
+): Set<string> {
+  const all = values.flatMap(toPatterns)
+  const printed = new Set(all.length === 0 ? [] : run(options, all).split('\n'))
+  return new Set(
+    values.filter((value) => {
+      const patterns = toPatterns(value)
+      return (
+        patterns.some((x) => printed.has(x)) || run(options, patterns) !== ''
+      )
+    }),
+  )
+}
+
+function run(options: string[], patterns: string[]): string {
   try {
-    const output = execFileSync(
+    return execFileSync(
       'git',
       [
         'grep',
@@ -52,11 +66,10 @@ function gitGrep(options: string[], patterns: string[]): Set<string> {
       ],
       { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 },
     )
-    return new Set(output.split('\n').filter((x) => x !== ''))
   } catch (error) {
     // git grep exits with 1 when nothing matches
     if ((error as { status?: number }).status === 1) {
-      return new Set()
+      return ''
     }
     throw error
   }

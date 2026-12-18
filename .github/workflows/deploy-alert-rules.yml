@@ -1,13 +1,12 @@
 name: Deploy alert rules
 
-# Kibana runs the alert rules. This brings it in line with the rule files that
-# changed on main since the last run that succeeded.
-# packages/alerts/README.md explains the rules.
+# Kibana runs the alert rules. This brings it in line with the rule files on
+# main, given the commit of the last run that succeeded: what Kibana was last
+# given. packages/alerts/README.md explains the rules.
 #
 # One run at a time, so two pushes that change the same rule reach Kibana in
 # order. GitHub keeps only the newest run waiting in a group, which loses
-# nothing here: a run applies every change since the last success, not just
-# its own push.
+# nothing here: a run compares every rule, not just those of its own push.
 concurrency:
   group: deploy-alert-rules
   cancel-in-progress: false
@@ -35,24 +34,26 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
-      - name: Find the commit whose rules Kibana has
+      # Before the first run that succeeds there is no such commit. Every
+      # rule then counts as new: created if Kibana lacks it, and reported if
+      # Kibana has it differently.
+      - name: Find the commit whose rules Kibana was last given
         id: base
         env:
           GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
         run: |
           base=$(gh run list --workflow deploy-alert-rules.yml --branch main \
             --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
-          base=${base:-$BEFORE}
 
-          # A rerun of an old run would walk Kibana back to that commit's rules.
-          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA" --jq .status)
-          if [ "$status" != ahead ] && [ "$status" != identical ]; then
-            echo "::error title=Out of date::Kibana has the rules of $base, which this commit does not contain. Rerun the newest run of this workflow instead."
-            exit 1
+          if [ -n "$base" ]; then
+            # A rerun of an old run would walk Kibana back to that commit's rules.
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA" --jq .status)
+            if [ "$status" != ahead ] && [ "$status" != identical ]; then
+              echo "::error title=Out of date::Kibana was last given the rules of $base, which this commit does not contain. Rerun the newest run of this workflow instead."
+              exit 1
+            fi
+            git fetch --no-tags --depth=1 origin "$base"
           fi
-
-          git fetch --no-tags --depth=1 origin "$base"
           echo "sha=$base" >> "$GITHUB_OUTPUT"
 
       - name: Set up pnpm and install dependencies
@@ -61,8 +62,8 @@ jobs:
       - name: Build dependencies
         run: pnpm turbo run build --filter=@l2beat/alerts^...
 
-      - name: Apply the changed rules
-        run: pnpm --filter @l2beat/alerts run apply --base "$BASE" --write
+      - name: Apply the rules
+        run: pnpm --filter @l2beat/alerts run apply ${BASE:+--base "$BASE"} --write
         env:
           BASE: ${{ steps.base.outputs.sha }}
           KIBANA_URL: ${{ secrets.KIBANA_URL }}

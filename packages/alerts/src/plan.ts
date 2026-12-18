@@ -22,12 +22,12 @@ export interface Plan {
 }
 
 /**
- * Decides what to change in Kibana for the rule files a change touched.
+ * Decides what to change in Kibana so that it has the rules of `after`.
  *
- * `before` and `after` are those files on each side of the change, and `live`
- * is what Kibana has. Only rules the change touched are considered, and only
- * when Kibana still has what the repo had before: a rule that someone edited
- * in Kibana in the meantime is reported and left alone.
+ * `before` is what Kibana was last given and `live` is what it has. A rule is
+ * changed only when Kibana still has what it was given: one that differs was
+ * edited there, or left half-changed by a run that failed, and is reported
+ * and left alone, whether its file changed or not.
  */
 export function planChanges(input: {
   before: RuleFile[]
@@ -63,7 +63,8 @@ export function planChanges(input: {
       if (!isSameRule(now, is)) {
         plan.conflicts.push({
           rule: is,
-          reason: 'Kibana already has a different rule with this id.',
+          reason:
+            'Kibana has a rule with this id that differs from the file. Run `pnpm pull` to take what Kibana has.',
         })
       }
     } else {
@@ -99,7 +100,7 @@ export function planChanges(input: {
 }
 
 const EDITED_IN_KIBANA =
-  'It was changed in Kibana since the repo last matched it. Run `pnpm pull` to take that change, then change the file again.'
+  'Kibana has it differently than the repo last gave it. Run `pnpm pull` to take what Kibana has, then make any change to the file again.'
 
 /**
  * What to do with one part of a rule: nothing when Kibana has what the repo

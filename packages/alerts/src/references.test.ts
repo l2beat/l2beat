@@ -50,14 +50,14 @@ describe(getReferences.name, () => {
         query: {
           language: 'kuery',
           query:
-            'service.name.keyword :LiveBlobs* and message: "Stored live blocks" and error.message.keyword : *is negative*',
+            'service.name.keyword :LiveBlobs* and message: "Stored live blocks" and message.keyword : (Heartbeat OR "Tick failed") and error.message.keyword : *is negative*',
         },
       },
     })
 
     expect(getReferences(rule, { 'view-1': 'a-*,b-*' })).toEqual({
       indices: ['a-*', 'b-*'],
-      messages: ['Stored live blocks'],
+      messages: ['Stored live blocks', 'Heartbeat', 'Tick failed'],
       services: [{ name: 'LiveBlobs', prefix: true }],
     })
   })

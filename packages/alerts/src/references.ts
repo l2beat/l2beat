@@ -108,7 +108,7 @@ function getOperands(query: string, field: string): string[] {
   for (const match of query.matchAll(start)) {
     const rest = query.slice(match.index + match[0].length)
     if (rest.startsWith('(')) {
-      operands.push(...quotedStrings(untilClosingParenthesis(rest)))
+      operands.push(...groupOperands(untilClosingParenthesis(rest)))
     } else if (rest.startsWith('"')) {
       operands.push(...quotedStrings(rest).slice(0, 1))
     } else {
@@ -137,6 +137,14 @@ function untilClosingParenthesis(text: string): string {
     }
   }
   return text
+}
+
+/** The values in `("a", "b")` or `("a" or b)`, without the words between. */
+function groupOperands(group: string): string[] {
+  return [...group.matchAll(/"(?:[^"\\]|\\.)*"|[^\s(),"]+/g)]
+    .map((x) => x[0])
+    .filter((x) => !/^(and|or|not)$/i.test(x))
+    .flatMap((x) => (x.startsWith('"') ? quotedStrings(x) : [x]))
 }
 
 function quotedStrings(text: string): string[] {
