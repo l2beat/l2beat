@@ -11,7 +11,7 @@ export const PARTY_INTRO =
   'Who can see your activity, stop you or take control?'
 
 export const PARTY_RATING =
-  'Each slice shows the highest risk you face from one party.'
+  'Each slice shows the worst rating for one role. The same operator can hold several roles.'
 
 export const PARTY_RISK = {
   good: 'Low risk',
@@ -33,7 +33,11 @@ export function getPartyBlockId(id: PartyId): string {
 }
 
 export interface PartyRosetteValue extends RosetteValue {
-  powers: Partial<Record<PartyVerb, PartySentiment>>
+  id: PartyId
+  href: string
+  powers: Partial<
+    Record<PartyVerb, { sentiment: PartySentiment; text: string }>
+  >
 }
 
 /** One rosette slice per party, explained by the sentence of its worst cell. */
@@ -44,9 +48,13 @@ export function getPartyRosetteValues(
     const deciding =
       slice.cells.find((cell) => cell.verb === slice.verb) ?? slice.cells[0]
     return {
+      id: slice.id,
       name: slice.label,
       powers: Object.fromEntries(
-        slice.cells.map(({ verb, sentiment }) => [verb, sentiment]),
+        slice.cells.map(({ verb, sentiment, text }) => [
+          verb,
+          { sentiment, text },
+        ]),
       ),
       value: slice.value,
       sentiment: slice.sentiment,

@@ -41,10 +41,12 @@ const DOCS = 'https://docs.privacypools.com/'
 
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
+    scope:
+      'Deposit ETH or USDC, pay another user and redeem the yield shares on Ethereum. The payment steps include a swap into a different pool asset.',
     public: {
       see: {
         sentiment: 'warning',
-        text: 'Recipients can compare a note’s label with approved list updates to narrow its source, often to one deposit.',
+        text: 'Anyone can narrow the possible deposits by checking which ones were approved before the payment. A recipient also sees a private label.',
         sources: [
           { section: 'privacy-approved-list' },
           { contract: 'PoolVault' },
@@ -88,17 +90,29 @@ export function privacyPoolsV2Parties(multisig: string) {
     app: {
       see: {
         sentiment: 'good',
-        text: 'Loading the rebuilt release by its IPFS hash prevents 0xbow from silently changing which secrets it reads.',
+        text: 'Loading the verified release by its IPFS hash prevents 0xbow from replacing the page.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Release hash and reproducible build',
+          },
+        ],
       },
       take: {
         sentiment: 'good',
-        text: 'The same hash fixes the signing code and proving files.',
+        text: 'The release hash fixes the code that signs payments and the files that generate proofs.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Release bundle and build recipe',
+          },
+        ],
       },
     },
     servers: {
       see: {
         sentiment: 'warning',
-        text: '0xbow can substitute a recipient’s viewing key and read that payment. Reshielding first separates its label from the original deposit.',
+        text: '0xbow can substitute a viewing key and read the recipient’s note. After a reshield, its label alone cannot identify the original deposit.',
         sources: [
           {
             title: 'Account reads come only from the local registry',
@@ -124,12 +138,39 @@ export function privacyPoolsV2Parties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: 'If 0xbow refuses, you can submit the proof yourself through the SDK. Pay gas from a wallet with no public link to your deposit.',
+        sentiment: 'UnderReview',
+        text: 'You can submit a withdrawal directly. The app fetches approved deposits from 0xbow. We have not verified recovery of a matching list without that server.',
+        sources: [
+          {
+            contract: 'PoolVault',
+            title: 'transact checks the caller against the proof',
+          },
+          {
+            title: 'Withdrawal construction',
+            url:
+              MONOREPO +
+              'packages/core-sdk/src/services/poolSessions/PoolSessionWithdraw.ts',
+          },
+          { contract: 'ASPRegistry' },
+          {
+            title: 'App uses the HTTP list provider',
+            url: WEBSITE + 'services/sdk-setup.ts#L488-L490',
+          },
+          { section: 'privacy-approved-list' },
+        ],
       },
       take: {
         sentiment: 'warning',
-        text: 'LI.FI can redirect the output of a reshield or cross-chain swap. The app checks only its own deposit.',
+        text: 'LI.FI supplies the swap instructions for a reshield. The app checks that they contain your deposit data, but LI.FI can redirect the output.',
+        sources: [
+          {
+            title: 'Checks on the quoted transaction',
+            url:
+              MONOREPO +
+              'packages/core-sdk/src/services/poolSessions/PoolSessionReshield.ts#L1120-L1144',
+          },
+          { contract: 'RelaySwaps' },
+        ],
       },
     },
     keyholders: {
@@ -150,8 +191,9 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'bad',
-        text: 'The ASP postman can withhold or revoke approval for your deposit. The admin Safe can pause spending. Both leave a public ragequit.',
+        text: 'The ASP can exclude your deposit. A vault pause also stops private spending. Both leave a public exit. An Aave reserve freeze stops new deposits.',
         sources: [
+          { section: 'upgrades-and-governance' },
           {
             contract: 'PoolVault',
             title: 'transact: only the latest ASP root is accepted',
@@ -160,7 +202,15 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       take: {
         sentiment: 'bad',
-        text: `The ${multisig} Safe can upgrade the vault or block ragequit immediately. Aave can freeze redemption of the yield shares ragequit returns.`,
+        text: `The ${multisig} Safe can upgrade the vault immediately. It can also lower the tree limit. Once the tree fills, ragequit fails. An Aave reserve pause blocks redemption of the shares you recover.`,
+        sources: [
+          {
+            contract: 'PoolVault',
+            title: 'ragequit checks the remaining tree capacity',
+          },
+          { contract: 'AccessRouter' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
     },
     codebreaker: {

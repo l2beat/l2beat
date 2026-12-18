@@ -14,6 +14,8 @@ const HANDSHAKE_REGISTRY =
   'noir-projects/noir-contracts/contracts/standard/handshake_registry_contract/src/main.nr#L75-L94'
 
 export const zkmoneyv6Parties = defineParties({
+  scope:
+    'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum.',
   public: {
     see: {
       sentiment: 'warning',
@@ -53,10 +55,19 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'good',
       text: 'The Desktop release rebuilds from public source.',
+      sources: [
+        {
+          section: 'reference-app',
+          title: 'Desktop release and build instructions',
+        },
+      ],
     },
     take: {
       sentiment: 'good',
-      text: 'It has no updater, so its code changes only when you install another release.',
+      text: 'Desktop has no automatic updater. You choose when to install a new release.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
@@ -92,19 +103,48 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'Submitting a withdrawal yourself bypasses screening. Pay gas from a wallet unlinked to your deposit. If Aztec Labs disappears, you also need your own nodes and a modified wallet to pay fees and load contract lists.',
+      sentiment: 'UnderReview',
+      text: 'You can bypass screening by submitting a withdrawal yourself. We have not verified independent fee payment and contract discovery if Aztec Labs disappears.',
+      sources: [
+        { contract: 'OxidePortal' },
+        {
+          title: 'Endpoint overrides',
+          url:
+            ZKMONEY_REPO +
+            'packages/web-wallet/src/config/endpointOverrides.ts#L18',
+        },
+        {
+          title: 'Portal and deposit factory selection',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+        },
+      ],
     },
     take: {
       sentiment: 'warning',
       text: 'Aztec Labs can redirect new deposits by changing the unsigned lists that supply the portal and deposit factory.',
+      sources: [
+        {
+          title: 'Portal and deposit factory selection',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+        },
+        {
+          title: 'Checks on fetched addresses',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L248-L256',
+        },
+      ],
     },
   },
   keyholders: {
     see: {
       sentiment: 'warning',
-      text: 'The registered enclave signers read every operation they co-sign. The registry admits only the attested image, which rebuilds.',
+      text: 'Enclaves decrypt the operations they sign. Keeping that data from the host depends on AWS Nitro isolating the code the registry accepts. The image is reproducible.',
       sources: [
+        { contract: 'TeeRegistry' },
+        { section: 'upgrades-and-governance' },
+        {
+          title: 'Reproduce the image',
+          url: 'https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/README.md#reproduce-the-enclave-image',
+        },
         {
           title: 'Wallets accept only enclaves whose keys the registry holds',
           url: `${OXIDE}yarn-project/oxide-client/src/fleet_signer.ts#L165-L191`,
@@ -131,7 +171,8 @@ export const zkmoneyv6Parties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'Every refund also requires a registered signature. If you lack one and no signer remains or can register, your funds are stuck.',
+      verdict: 'Can block exits',
+      text: 'Even a refund requires a registered signature. If signers disappear before signing and no replacement can register, the portal keeps your funds.',
       sources: [
         {
           contract: 'OxidePortal',
@@ -171,7 +212,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     take: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      'The proofs rely on the public Aztec Ignition ceremony.',
+      'The proofs rely on the Aztec Ignition ceremony. The portal also requires a registered enclave signature.',
     ),
   },
 })

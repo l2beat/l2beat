@@ -9,6 +9,8 @@ const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
 
 export const moneroCakeWalletParties = defineParties({
+  scope:
+    'Swap an Ethereum asset for XMR in Cake Wallet on Android, hold it and swap back to a fresh Ethereum address.',
   public: {
     see: {
       sentiment: 'good',
@@ -38,11 +40,25 @@ export const moneroCakeWalletParties = defineParties({
   app: {
     see: {
       sentiment: 'bad',
-      text: 'Cake Labs’ Android release holds your viewing keys. No independent rebuild confirms it matches the public source.',
+      text: 'Cake Wallet handles your viewing keys. No independent rebuild confirms the Android release matches the public source.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+      ],
     },
     take: {
       sentiment: 'bad',
-      text: 'The same release holds the seed that controls your funds.',
+      text: 'A modified Android release could copy the wallet seed and spend your funds.',
+      sources: [
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
@@ -76,12 +92,22 @@ export const moneroCakeWalletParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Cake offers several providers. If all refuse, you cannot swap between Ethereum and Monero.',
+      text: 'You can switch exchange services. If all refuse, you cannot complete the round trip.',
+      sources: [
+        {
+          title: 'Exchange providers in Cake Wallet',
+          url: CAKE + 'lib/exchange/provider/',
+        },
+      ],
     },
     take: {
       sentiment: 'warning',
-      text: 'The swap service chooses the deposit address and holds your funds until payout. If it stops, only the service can refund you.',
+      text: 'The service holds the entire swap amount until it pays or refunds you. You cannot force either outcome.',
       sources: [
+        {
+          title: 'Exchange providers in Cake Wallet',
+          url: CAKE + 'lib/exchange/provider/',
+        },
         {
           title:
             'ChangeNOW: automated AML holds, KYC through SumSub, refund minus fees',
@@ -93,15 +119,37 @@ export const moneroCakeWalletParties = defineParties({
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'Nobody holds a key into Monero.',
+      text: 'No Monero administrator holds a viewing key for your wallet.',
+      sources: [
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+        {
+          title: 'Monero transaction validation',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+        },
+      ],
     },
     stop: {
       sentiment: 'good',
-      text: 'Monero has no admin key.',
+      text: 'No administrator can pause transfers of the XMR you hold between swaps.',
+      sources: [
+        {
+          title: 'Monero transaction validation',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+        },
+      ],
     },
     take: {
       sentiment: 'good',
-      text: 'XMR between swaps sits under your own seed.',
+      text: 'Your wallet holds the keys to XMR between swaps. The exchange services have no authority over that balance.',
+      sources: [
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+      ],
     },
   },
   codebreaker: {

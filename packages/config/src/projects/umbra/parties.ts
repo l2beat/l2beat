@@ -1,6 +1,6 @@
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
-import { adviceLink, toolLink } from '../../common/privacyAdvice'
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const UMBRA =
@@ -8,6 +8,8 @@ const UMBRA =
 const ANALYSIS = 'https://arxiv.org/html/2308.01703v2'
 
 export const umbraParties = defineParties({
+  scope:
+    'Receive an ERC-20 payment at a stealth address and withdraw it on Ethereum using the hosted Umbra app.',
   public: {
     see: {
       sentiment: 'good',
@@ -46,17 +48,33 @@ export const umbraParties = defineParties({
   app: {
     see: {
       sentiment: 'bad',
-      text: 'ScopeLift, or whoever controls its Netlify site, serves the app at each visit and can change it.',
+      text: 'ScopeLift can change the hosted page to read your viewing key and identify your payments.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Viewing and spending keys in the app',
+          url:
+            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L936-L947',
+        },
+      ],
     },
     take: {
       sentiment: 'bad',
-      text: 'The served app signs withdrawals with keys it derives, without a wallet prompt.',
+      text: 'The page derives the key that signs withdrawals. A changed page can use it without a separate wallet prompt.',
+      sources: [
+        {
+          title: 'Withdrawal key and local signing',
+          url:
+            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L782-L819',
+        },
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
     see: {
-      sentiment: 'warning',
-      text: 'The hosted indexer can link scans to withdrawals. Avoiding it takes a local build, your own node and an IP-hiding route.',
+      sentiment: 'bad',
+      text: 'The hosted app queries the indexer with your registered address. Its withdrawal requests let ScopeLift associate the payments you spend with that address.',
       sources: [
         {
           title:
@@ -100,7 +118,15 @@ export const umbraParties = defineParties({
     },
     stop: {
       sentiment: 'warning',
-      text: 'If ScopeLift refuses a token withdrawal, you can export the stealth key. Fund gas from an unrelated wallet or the payment can be traced back to you.',
+      text: 'If ScopeLift refuses to relay, export the stealth key and withdraw directly. Pay gas from a wallet with no link to you.',
+      sources: [
+        { contract: 'Umbra' },
+        {
+          title: 'Withdrawal key and local signing',
+          url:
+            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L782-L819',
+        },
+      ],
     },
     take: {
       sentiment: 'warning',
@@ -117,15 +143,20 @@ export const umbraParties = defineParties({
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'Only you hold your viewing key, and the contracts are immutable.',
+      text: 'The registry publishes viewing keys in public form. Only the corresponding secret keys let recipients identify payments.',
+      sources: [{ contract: 'StealthKeyRegistry' }],
     },
     stop: {
       sentiment: 'bad',
-      text: 'The owner can raise the toll enough to stop new payments. Existing funds can still leave.',
+      text: 'The owner can set a toll that stops new payments. The toll does not apply to withdrawals.',
+      sources: [
+        { contract: 'Umbra', title: 'Toll on sends and direct withdrawals' },
+      ],
     },
     take: {
       sentiment: 'good',
-      text: 'The owner sets only the toll.',
+      text: 'The owner sets the toll on new payments and cannot spend existing balances.',
+      sources: [{ contract: 'Umbra' }],
     },
   },
   codebreaker: {
@@ -159,7 +190,7 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Build the app from the reviewed source and run it locally instead of the hosted website. Leave its indexer URL empty, point all RPC URLs and your wallet at your own ${toolLink('ethereumNode')}, and block walletconnect.org and web3modal.org with ${toolLink('ublockOrigin')}. Send all traffic through an ${adviceLink('IP-hiding route', 'routes')}, so neither the relayer nor the node's peers see your IP.`,
+    text: A.torBrowser,
 
     outside: true,
   },

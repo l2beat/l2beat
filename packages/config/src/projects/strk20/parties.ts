@@ -15,10 +15,12 @@ const POOL =
   'https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a'
 
 export const strk20Parties = defineParties({
+  scope:
+    'Deposit STRK or USDC from a Starknet address, pay an existing contact and withdraw on Starknet.',
   public: {
     see: {
       sentiment: 'warning',
-      text: 'Every token except STRK has fewer than 1,000 depositors to hide among.',
+      text: 'USDC has fewer than 1,000 depositors. STRK has a larger crowd.',
       sources: [
         { title: 'PrivacyPool contract on Voyager', url: POOL },
         {
@@ -43,8 +45,9 @@ export const strk20Parties = defineParties({
     },
     take: {
       sentiment: 'good',
-      text: 'The code handling your account key changes only when you install a new release.',
+      text: 'Loading the verified extension unpacked prevents automatic replacement of the code handling your account key.',
       sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
         {
           title: 'Bramble release archive',
           url: 'https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13',
@@ -83,11 +86,41 @@ export const strk20Parties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'You can run discovery and proving yourself. Deposits from Starknet addresses still require a prover with screening credentials.',
+      text: 'You can run discovery and proving locally. Depositing from Starknet still requires a credentialed prover to obtain the screening signature.',
+      sources: [
+        {
+          title: 'Prover configuration',
+          url: BRAMBLE + 'packages/features/privacy/src/config.ts#L106-L123',
+        },
+        {
+          title: 'How the prover authenticates screening requests',
+          url: SNP + 'proof-interceptor/src/screening-interceptor.ts#L184-L236',
+        },
+      ],
     },
     take: {
       sentiment: 'good',
-      text: 'The account signs only calls the app built, and the app rebuilds the paymaster data before signing.',
+      text: 'Bramble checks the paymaster’s reply against the calls it built. The proof checks the account signature before sending actions to the pool.',
+      sources: [
+        {
+          title: 'Signature required before emitting actions',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L197-L213',
+        },
+        {
+          title: 'Account validation and CallSet hash',
+          url: SNP + 'packages/privacy/src/utils.cairo#L385-L419',
+        },
+        {
+          title: 'Pool verifies the proven actions',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L784-L801',
+        },
+        {
+          title: 'Approval hash comparison',
+          url:
+            BRAMBLE +
+            'packages/features/privacy/src/paymaster/paymaster-typed-data.ts#L97-L150',
+        },
+      ],
     },
   },
   keyholders: {
@@ -106,14 +139,26 @@ export const strk20Parties = defineParties({
       text: 'The screener can refuse deposits from Starknet addresses. StarkWare’s sequencer can exclude any pool transaction. Users cannot force inclusion.',
       sources: [
         {
-          title: 'Deposits require a screening attestation',
-          url: SNP + 'packages/privacy/src/interface.cairo#L530-L545',
+          title: 'Deposits require a fresh screening attestation',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L858-L943',
+        },
+        {
+          title: 'Starknet inclusion and recovery',
+          url: 'https://ethbeat.org/layer2s/projects/starknet',
         },
       ],
     },
     take: {
       sentiment: 'bad',
-      text: 'Only StarkWare’s sequencer checks proofs and includes withdrawals. If it stops, nobody can exit. The governance multisig can upgrade the pool immediately.',
+      text: 'Without StarkWare’s sequencer you cannot withdraw. The governance multisig can also upgrade the pool immediately.',
+      sources: [
+        { section: 'upgrades-and-governance' },
+        {
+          title: 'Starknet inclusion and recovery',
+          url: 'https://ethbeat.org/layer2s/projects/starknet',
+        },
+        { title: 'Starknet pool', url: POOL },
+      ],
     },
   },
   codebreaker: {

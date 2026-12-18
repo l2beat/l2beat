@@ -8,6 +8,8 @@ const HOW_IT_WORKS = DOCS + 'how-it-works'
 const PRIVACY = DOCS + 'privacy'
 
 export const cloakedParties = defineParties({
+  scope:
+    'Receive a payment at a fresh Ethereum address and spend it using a passkey account. This excludes payment links and Incognito.',
   public: {
     see: {
       sentiment: 'good',
@@ -49,10 +51,20 @@ export const cloakedParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Cloaked serves a vault that derives your viewing key on each visit, including inside the extension.',
+      sources: [
+        { section: 'reference-app', title: 'Hosted vault and delivery' },
+      ],
     },
     take: {
       sentiment: 'bad',
-      text: 'A changed vault can export your spending keys at unlock.',
+      text: 'A changed vault can copy your spending keys when you unlock it.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Offline recovery of individual address keys',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+        },
+      ],
     },
   },
   servers: {
@@ -77,7 +89,14 @@ export const cloakedParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Cloaked handles new addresses, ENS lookups, payment indexing and transaction building. It can refuse quotes or relays by IP, jurisdiction or token. Its open recovery tool lets you withdraw one address at a time.',
+      text: 'Cloaked can stop issuing new addresses and relaying payments. Its recovery tool lets you spend existing payments one address at a time.',
+      sources: [
+        {
+          title: 'Offline recovery of individual address keys',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+        },
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
     take: {
       sentiment: 'warning',
@@ -95,11 +114,18 @@ export const cloakedParties = defineParties({
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'No contract role reads which account an address belongs to.',
+      text: 'The resolver plays no part when a payer uses the address directly.',
+      sources: [{ contract: 'OffchainResolver' }],
     },
     stop: {
       sentiment: 'good',
-      text: 'No contract role stands between an address and its key.',
+      text: 'You can spend an existing payment with its address key, even if Cloaked stops relaying transactions.',
+      sources: [
+        {
+          title: 'Offline recovery of individual address keys',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+        },
+      ],
     },
     take: {
       sentiment: 'good',

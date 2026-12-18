@@ -646,8 +646,7 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    it('every privacy project has a complete, sourced Sovereignty rosette', () => {
-      const problems: string[] = []
+    it('every privacy project has a complete Sovereignty rosette', () => {
       for (const { project } of privacyProjects) {
         const slices = project.parties?.slices ?? []
         expect(slices.map((s) => s.id)).toEqual([
@@ -659,19 +658,38 @@ describe('getProjects', () => {
         ])
         const cells = slices.flatMap((s) => s.cells)
         expect(cells.length).toEqual(11)
-        expect(cells.some((c) => c.sources?.length)).toEqual(true)
+      }
+    })
+
+    it('links each applicable power to evidence on privacy and DeFi pages', () => {
+      const problems: string[] = []
+      for (const project of projects) {
+        if (!project.parties) continue
+        expect(project.parties.scope.trim().length).toBeGreaterThan(0)
+        const cells = project.parties.slices.flatMap((s) =>
+          s.cells.map((cell) => ({ ...cell, role: s.id })),
+        )
         const contractNames = new Set(
           Object.values(project.contracts?.addresses ?? {})
             .flat()
             .map((c) => c.name),
         )
         for (const cell of cells) {
+          const location = `${project.id} ${cell.role} ${cell.verb}`
+          if (cell.sentiment !== 'neutral' && !cell.sources?.length) {
+            problems.push(`${location}: missing evidence`)
+          }
           for (const source of cell.sources ?? []) {
+            if (
+              'section' in source &&
+              source.section === 'reference-app' &&
+              !project.privacyInfo?.referenceApp
+            ) {
+              problems.push(`${location}: no reference app`)
+            }
             if (!('contract' in source)) continue
             if (!contractNames.has(source.contract)) {
-              problems.push(
-                `${project.id} ${cell.verb}: unknown contract ${source.contract}`,
-              )
+              problems.push(`${location}: unknown contract ${source.contract}`)
             }
           }
         }

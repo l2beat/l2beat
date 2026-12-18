@@ -382,7 +382,10 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
-  parties: privacyBoostParties(adminMultisigStats),
+  parties: privacyBoostParties(
+    adminMultisigStats,
+    formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
+  ),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

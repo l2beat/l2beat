@@ -6,6 +6,7 @@ import type { PartiesSectionProps } from '~/components/projects/sections/parties
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
 import { ADVICE, getWaitInstruction } from '~/pages/privacy/adviceUi'
+import { PRIVACY_METHODOLOGY_PATH } from '~/pages/privacy/methodology/paths'
 import {
   formatBucketLabel,
   getPrivacyAssetsTotals,
@@ -111,6 +112,8 @@ export function renderParties(
 ) {
   return joinBlocks([
     PARTY_INTRO,
+    parties.scope,
+    link('How we rate each power', PRIVACY_METHODOLOGY_PATH),
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',

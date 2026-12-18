@@ -382,6 +382,7 @@ function getSection(markdown: string, heading: string) {
 
 const low = { sentiment: 'good', text: 'No access.' } as const
 const PARTIES = defineParties({
+  scope: 'Deposit and withdraw ETH on Ethereum.',
   public: {
     see: {
       ...low,

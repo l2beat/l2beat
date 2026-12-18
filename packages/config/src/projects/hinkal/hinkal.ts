@@ -230,6 +230,7 @@ export const hinkal: BaseProject = {
     ],
   },
   parties: hinkalParties({
+    multisig: multisigStats,
     upgradeDelay: formatSeconds(timelockDelay, { fullUnit: true }),
   }),
   privacyInfo: {

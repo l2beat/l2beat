@@ -19,7 +19,13 @@ export function railgunParties(v: {
 }) {
   const notice = formatSeconds(v.upgradeDelay, { fullUnit: true })
   const sentiment = noticeSentiment(v.upgradeDelay, 'holdings')
+  const updateOrigin = {
+    title: 'Flatpak update origin',
+    url: RAILOXIDE + 'scripts/package-wallet-flatpak-release#L199-L210',
+  }
   return defineParties({
+    scope:
+      'Shield a widely used token, pay in that token and withdraw on Ethereum. The ratings exclude swaps and bridges.',
     public: {
       see: {
         sentiment: 'good',
@@ -48,24 +54,36 @@ export function railgunParties(v: {
     app: {
       see: {
         sentiment: 'good',
-        text: 'RailOxide rebuilds from public source, and masking its updates keeps the reviewed release.',
+        text: 'RailOxide rebuilds from public source. Masking automatic updates keeps the reviewed version installed.',
         sources: [
           {
-            title: 'RailOxide builds PPoIs locally',
-            url: `${RAILOXIDE}crates/wallet-ops/src/poi_contexts.rs#L116-L152`,
+            section: 'reference-app',
+            title: 'Flatpak build recipe and release hash',
           },
+          updateOrigin,
         ],
       },
       take: {
         sentiment: 'good',
-        text: "The release-key holder's next update reaches you only when you install it.",
+        text: 'With automatic updates disabled, only a release you install can replace the signing code.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+          updateOrigin,
+        ],
       },
     },
     servers: {
       see: {
         sentiment: 'good',
-        text: 'With a local node for reads, no server ties shield to unshield. Tor carries the rest.',
+        text: 'The default RPC can correlate deposits and withdrawals by timing. A local node handles reads privately. RailOxide routes other requests through Tor.',
         sources: [
+          {
+            title: 'Local proof construction',
+            url: RAILOXIDE + 'crates/wallet-ops/src/poi_contexts.rs#L116-L152',
+          },
           {
             title: 'An endpoint can bypass Tor',
             url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L831-L839`,
@@ -89,8 +107,8 @@ export function railgunParties(v: {
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: 'Bypassing the PPoI list requires custom software. If broadcasters refuse, a block builder can sponsor gas on Ethereum. Without either, you need gas from a wallet unlinked to your deposit.',
+        sentiment: 'UnderReview',
+        text: 'You can spend validated notes yourself using an unlinked gas wallet. We have not verified how to spend a new note if the PPoI service disappears.',
         sources: [
           {
             title: 'RailOxide filters spendable notes by PPoI status',
@@ -123,11 +141,16 @@ export function railgunParties(v: {
     keyholders: {
       see: {
         sentiment,
-        text: `A vote can change what the pool requires users to reveal after ${notice}. Existing notes stay encrypted.`,
+        text: `RAIL voters can require new disclosures after ${notice}. Existing notes stay encrypted.`,
+        sources: [{ section: 'upgrades-and-governance' }],
       },
       stop: {
         sentiment: 'bad',
-        text: `RAIL voters can blocklist a token's shields ${notice} after a vote call.`,
+        text: `RAIL voters can block new deposits of a token after ${notice}. A pause can also block withdrawals.`,
+        sources: [
+          { section: 'upgrades-and-governance' },
+          { contract: 'RailgunSmartWallet' },
+        ],
       },
       take: v.keySetterAuthorized
         ? {
@@ -137,8 +160,11 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL stakers can upgrade or pause the pool, replace verification keys or raise exit fees ${notice} after calling a vote.`,
-            sources: [{ section: 'upgrades-and-governance' }],
+            text: `RAIL stakers can upgrade the pool, replace verification keys or raise exit fees ${notice} after calling a vote. The contract imposes no wait to unshield.`,
+            sources: [
+              { section: 'upgrades-and-governance' },
+              { contract: 'RailgunSmartWallet', title: 'Unshield in transact' },
+            ],
           },
     },
     codebreaker: {

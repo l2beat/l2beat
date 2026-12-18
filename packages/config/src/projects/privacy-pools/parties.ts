@@ -16,11 +16,14 @@ const CIRCUITS =
 
 export function privacyPoolsParties(multisig: string) {
   return defineParties({
+    scope:
+      'Deposit ETH on Ethereum and withdraw to a fresh address after approval. A public ragequit returns funds to the depositor.',
     public: {
       see: {
         sentiment: 'good',
-        text: 'A relayed withdrawal of a common amount hides among all approved deposits of its pool.',
+        text: 'A withdrawal can come from approved deposits with enough value left to cover it.',
         sources: [
+          { section: 'privacy-approved-list' },
           { contract: 'PrivacyPoolsEntrypoint' },
           { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
           {
@@ -90,8 +93,8 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'warning',
-        text: 'If one relayer refuses, Ambire sends through the other. Without relayers, a custom script rebuilds the notes from the phrase and withdraws, privately only from a gas wallet with no link to you.',
+        sentiment: 'UnderReview',
+        text: 'Ambire tries two relayers. You can submit a proof directly with an unlinked gas wallet. Independent recovery of the latest approved list remains unverified.',
         sources: [
           {
             title: 'Ambire lists two relayers',

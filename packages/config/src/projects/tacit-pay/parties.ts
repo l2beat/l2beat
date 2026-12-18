@@ -41,6 +41,8 @@ export const TACIT_COMMIT = '389dd680cf18541eca1c0de922368fde2f5596f5'
 const TACIT = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 
 export const tacitPayParties = defineParties({
+  scope:
+    'Deposit ETH, send a private payment and withdraw on Ethereum using a local copy of anon.wei.',
   public: {
     see: {
       sentiment: 'warning',
@@ -94,8 +96,12 @@ export const tacitPayParties = defineParties({
       ],
     },
     take: {
-      sentiment: 'warning',
-      text: 'A saved copy checked against the contract fixes the spending code. The gateway can change it on every visit.',
+      sentiment: 'good',
+      text: 'The verified local copy fixes the signing code. Loading the page through a hosted gateway would let it replace that code.',
+      sources: [
+        { contract: 'TacitPay8244', title: 'html returns the fixed page' },
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
@@ -155,11 +161,13 @@ export const tacitPayParties = defineParties({
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'No contract role holds a key to any note.',
+      text: 'The pool stores note hashes and encrypted memos. No administrator has a viewing key.',
+      sources: [{ contract: 'TacitEvmPool' }],
     },
     stop: {
       sentiment: 'good',
-      text: 'The pool cannot be paused, and anyone can submit a proof.',
+      text: 'Anyone can submit a proof. The pool has no pause function.',
+      sources: [{ contract: 'TacitEvmPool' }],
     },
     take: {
       sentiment: 'good',

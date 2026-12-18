@@ -126,7 +126,7 @@ export const zkapi: BaseProject = {
   },
   display: {
     description:
-      'Anonymous access to AI models, prepaid with ETH, that hides which deposit pays for which request.',
+      'Prepay AI requests with ETH. Your prompts stay offchain. The provider reads them, and the price tier narrows down which deposit paid for each request.',
     detailedDescription: readProjectMarkdown(
       'zkapi',
       'detailedDescription',
@@ -171,7 +171,7 @@ export const zkapi: BaseProject = {
       },
     ],
   },
-  parties: zkapiParties(setup),
+  parties: zkapiParties(setup, values),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.anonymousAccess,
     referenceApp: {

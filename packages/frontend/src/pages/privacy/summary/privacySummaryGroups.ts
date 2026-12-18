@@ -36,8 +36,7 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
   {
     field: 'linkage',
     label: 'Link privacy',
-    description:
-      'Hides which deposit became which withdrawal. Both stay public.',
+    description: 'Can an observer link a public withdrawal to its deposit?',
     hiddenColumns: [COLUMNS.volume30d],
     anonymitySetType: 'deposits',
   },
@@ -45,7 +44,7 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
     field: 'recipient',
     label: 'Recipient privacy',
     description:
-      'Hides who is paid. Each payment lands at a fresh one-time address.',
+      'Can an observer identify who received a payment at a fresh address?',
     // Stealth payments have no pooled balance to track.
     hiddenColumns: [COLUMNS.tvl],
     // Stealth payments have no pool to hide in; the crowd is everyone who
@@ -55,25 +54,26 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
   {
     field: 'amount',
     label: 'Amount privacy',
-    description: 'Hides how much moves. Balances and transfers are encrypted.',
+    description: 'Can an observer tell how much was transferred?',
     // A depositor count does not measure how well an amount is hidden.
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet],
   },
   {
     field: 'anonymousAccess',
     label: 'Anonymous access',
-    description: 'Hides which payment funded a request.',
+    description:
+      'Can an observer link a request to the payment that funded it?',
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
   },
   {
     field: 'secretBallot',
     label: 'Secret ballots',
-    description: 'Hides how each voter voted.',
+    description: 'Can an observer tell how someone voted?',
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
   },
 ]
 
-/** Keeps the entries' order, so each group stays ranked by Sovereignty. */
+/** Preserves the input order within each group. */
 export function getPrivacySummaryGroups(
   entries: PrivacySummaryEntry[],
 ): PrivacySummaryGroup[] {

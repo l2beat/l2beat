@@ -11,18 +11,19 @@ const LEGEND = [
   {
     sentiment: 'good',
     label: 'Low risk',
-    description: 'You face little or no risk from this party.',
+    description:
+      'Protection may depend on the listed steps or acting before a deadline.',
   },
   {
     sentiment: 'warning',
     label: 'Limited protection',
-    description: 'You may need a fallback or have only partial protection.',
+    description: 'You may need extra work or risk losing the entire payment.',
   },
   {
     sentiment: 'bad',
     label: 'High risk',
     description:
-      'A party can expose a secret, block an action or take control of your funds or account.',
+      'Someone can learn the secret, block the action, take control or prevent recovery.',
   },
 ] as const
 const EXAMPLE_ROSETTE: RosetteValue[] = [
@@ -51,7 +52,7 @@ export function PrivacyRosetteLegend({ className }: { className?: string }) {
         <div className="lg:w-64 lg:shrink-0">
           <h2 className="font-semibold text-heading-16">Sovereignty</h2>
           <p className="mt-1 text-pretty text-label-value-13 text-secondary leading-4">
-            {PARTY_RATING} Open a rosette to see each power. A dash means it
+            {PARTY_RATING} Select a power to compare projects. A dash means it
             does not apply. A question mark means it is still under review.{' '}
             <CustomLink href={PRIVACY_METHODOLOGY_PATH}>
               Read the methodology

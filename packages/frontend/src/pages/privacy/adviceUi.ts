@@ -8,7 +8,7 @@ export const ADVICE = {
   sectionId: 'stay-private',
   title: PRIVACY_ADVICE_TITLE,
   intro:
-    'What a careful user does with the reference app, in order. The ratings assume these steps. They are not a recommendation to use this project.',
+    'The ratings assume you follow these steps with the reference app. Check the remaining risks before you start.',
   /** Marks a step that needs something the reference app does not ship. */
   outsideLabel: 'outside the app',
   drawWaitLabel: 'Draw a wait',

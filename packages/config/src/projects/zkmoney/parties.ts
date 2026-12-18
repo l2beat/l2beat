@@ -1,7 +1,5 @@
 import { defineParties, setupPower } from '../../common/parties'
-import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
-import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney-public/blob/00e54087526d6d89f1755958eb027e077184cd9a/'
@@ -13,6 +11,8 @@ const HANDSHAKE_REGISTRY =
   'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/noir-projects/noir-contracts/contracts/standard/handshake_registry_contract/src/main.nr#L82-L96'
 
 export const zkmoneyParties = defineParties({
+  scope:
+    'Desktop 0.5.0 handled DAI payments and sUSDS savings on Aztec v5. We assess recovery through 0.13.0, either to Ethereum or to Aztec v6.',
   public: {
     see: {
       sentiment: 'warning',
@@ -55,11 +55,23 @@ export const zkmoneyParties = defineParties({
   app: {
     see: {
       sentiment: 'bad',
-      text: 'Aztec Labs publishes the Desktop bundle, which nobody has rebuilt from its source.',
+      text: 'Aztec Labs distributed the Desktop wallet that reads your private notes. We could not verify the bundle against its published source.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
     take: {
       sentiment: 'bad',
-      text: 'That bundle holds your keys.',
+      text: 'Desktop chooses which payout contract your passkey authorizes. A malicious build could send the refund elsewhere.',
+      sources: [
+        {
+          title: 'Refund authorization',
+          url:
+            ZKMONEY_RELEASE +
+            'vendor/oxide/noir-projects/frozen_notes_refund/src/main.nr#L28-L137',
+        },
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
@@ -86,13 +98,34 @@ export const zkmoneyParties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'warning',
-      text: 'Even with custom nodes, Desktop needs Aztec Labs’ contract lists. Replacing that service requires modifying the app.',
+      sentiment: 'UnderReview',
+      text: 'Desktop 0.5.0 cannot refund. We have not verified an independent recovery using the frozen state without Aztec Labs’ services.',
+      sources: [
+        {
+          title: 'Recovery client',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
     },
     take: {
       sentiment: 'warning',
-      text: "The rated Desktop release cannot refund. Later releases take the payout contract from Aztec Labs' unsigned list, so a changed list can redirect the refund you start.",
+      text: 'The recovery client takes the payout contract from an unsigned list. Aztec Labs can substitute the contract you authorize for either destination.',
       sources: [
+        {
+          title: 'Choice between migration and Ethereum payout',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+        },
+        {
+          title: 'Ethereum payout contract',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L740-L778',
+        },
         {
           title: 'The payout contract comes from the fetched list',
           url: `${ZKMONEY_RELEASE}packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L691-L708`,
@@ -131,7 +164,13 @@ export const zkmoneyParties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'Only Aztec Labs’ registered signers can authorize sUSDS refunds. Without them, the funds stay locked.',
+      verdict: 'Can block exits',
+      text: 'Without a registered signature, the portal keeps your funds. Only Aztec Labs has the approved sUSDS image. DAI holders can register a replacement on AWS Nitro.',
+      sources: [
+        { contract: 'ZkMoneyPortal_sUSDS', title: 'Refund signature check' },
+        { contract: 'ZkMoneyPortal' },
+        { section: 'upgrades-and-governance' },
+      ],
     },
   },
   codebreaker: {
@@ -155,34 +194,7 @@ export const zkmoneyParties = defineParties({
     },
     take: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      'The proofs rely on the public Aztec Ignition ceremony.',
+      'The proofs rely on the Aztec Ignition ceremony. The portal also requires a registered enclave signature.',
     ),
   },
 })
-
-export const zkMoneyAdvice: PrivacyAdviceStep[] = [
-  {
-    name: 'Set up',
-    text: `Run Desktop on a system that sends all traffic through Tor and blocks UDP, such as ${toolLink('torSystems', 'Whonix')}. Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} in the endpoint settings.`,
-
-    outside: true,
-  },
-  {
-    name: 'Register',
-    text: 'Claim your name from a wallet without a public link to you, then make the first transaction after registration a deposit from that wallet.',
-  },
-  {
-    name: 'Deposit',
-    text: 'Fund each deposit address once and let it be swept. Give outside payers a deposit address your wallet created, and keep funds out of savings.',
-  },
-  {
-    name: 'Wait',
-    text: A.wait,
-
-    randomWait: true,
-  },
-  {
-    name: 'Withdraw',
-    text: `${A.commonAmounts} ${A.freshAddress}`,
-  },
-]

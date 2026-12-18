@@ -12,15 +12,19 @@ const INTERFOLD =
 export function interfoldParties(v: {
   decryptionThreshold: number
   members: number
+  safeA: string
+  safeB: string
 }) {
   return defineParties({
+    scope:
+      'Cast a private Interfold governance ballot on Ethereum before voting closes and recover the locked FOLD.',
     public: {
       see: {
         sentiment: 'warning',
         text: 'Totals per option can reveal how a voter with outsized weight voted.',
         sources: [
           {
-            contract: 'CRISPProgramV4',
+            contract: 'CRISPProgram',
             title: 'Inputs carry only a commitment to the ciphertext',
           },
           {
@@ -41,11 +45,30 @@ export function interfoldParties(v: {
     app: {
       see: {
         sentiment: 'bad',
-        text: 'Interfold, or whoever controls its governance site, serves code at each visit that can send the choice before encryption.',
+        text: 'Interfold can change the page to read your choice before encryption.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+          {
+            title: 'Ballot fields signed by the voter',
+            url:
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+          },
+        ],
       },
       take: {
         sentiment: 'warning',
-        text: 'A changed page can encrypt a different vote. Your wallet shows a commitment that conceals the choice.',
+        verdict: 'Can change vote',
+        text: 'The page can encrypt a different choice. Your wallet shows a commitment that conceals the vote.',
+        sources: [
+          {
+            title: 'Ballot fields signed by the voter',
+            url:
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+          },
+        ],
       },
     },
     servers: {
@@ -65,11 +88,28 @@ export function interfoldParties(v: {
       },
       stop: {
         sentiment: 'warning',
-        text: 'Interfold hosts both endpoints the app uses to read the chain. Using your own node requires changing the app.',
+        text: 'Both read endpoints belong to Interfold. Using your own node requires modifying the app. You still need Interfold’s ballot signature.',
+        sources: [
+          {
+            title: 'Chain read endpoints',
+            url: GOV + 'app/constants.ts#L73-L85',
+          },
+        ],
       },
       take: {
         sentiment: 'good',
-        text: 'The voter signs the encrypted ballot commitment before the server submits it. The signature moves no funds.',
+        text: 'The voter signs a commitment to the encrypted ballot. The server cannot substitute another ballot after signing.',
+        sources: [
+          {
+            title: 'Ballot fields signed by the voter',
+            url:
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+          },
+          {
+            title: 'Ballot circuit',
+            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L28-L58',
+          },
+        ],
       },
     },
     keyholders: {
@@ -94,12 +134,31 @@ export function interfoldParties(v: {
       },
       stop: {
         sentiment: 'bad',
-        text: 'Every ballot needs a signature from Interfold’s CRISP server. The contract fixes the signer.',
+        text: 'Interfold can withhold the CRISP signature a ballot needs, even if you submit it yourself.',
+        sources: [
+          {
+            title: 'Required input availability signature',
+            url:
+              CRISP +
+              'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
+          },
+          { contract: 'CRISPProgram' },
+          {
+            title: 'Ballot submission',
+            url:
+              GOV +
+              'app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202',
+          },
+        ],
       },
       take: {
         sentiment: 'bad',
-        text: 'Either Interfold multisig can upgrade VotingEscrow or raise the fee on new exit requests to the full locked amount immediately.',
-        sources: [{ section: 'upgrades-and-governance' }],
+        text: `The same people control Safe A (${v.safeA}) and Safe B (${v.safeB}). Either can upgrade the escrow immediately or charge the entire locked amount on new exit requests.`,
+        sources: [
+          { contract: 'VotingEscrow' },
+          { contract: 'VotingEscrowExitQueue' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
     },
     codebreaker: {

@@ -14,6 +14,8 @@ const WALKTHROUGH = DOCS + 'technical-documentation/technical-walkthrough/'
 const PRIVACY = 'https://www.fluidkey.com/privacy'
 
 export const fluidkeyParties = defineParties({
+  scope:
+    'Receive payments at fresh Safe addresses on Ethereum and spend them without auto-earn or Hide Trail.',
   public: {
     see: {
       sentiment: 'good',
@@ -79,7 +81,14 @@ export const fluidkeyParties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'The same code holds the spending key and can export it.',
+      text: 'A changed Fluidkey page can copy your spending key.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Derivation of the viewing and spending keys',
+          url: KIT + 'generateKeysFromSignature.ts#L11-L36',
+        },
+      ],
     },
   },
   servers: {
@@ -99,7 +108,17 @@ export const fluidkeyParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Fluidkey’s servers resolve names, generate addresses, find your Safes and submit sends. You can withdraw through the recovery app and Eternal Safe.',
+      text: 'Without Fluidkey you lose automatic address generation and payment discovery. You can recover existing Safes with SARA and spend through Eternal Safe.',
+      sources: [
+        {
+          title: 'SARA recovery tool',
+          url: SARA + '/src/components/GenerateKeysJourneyStep.tsx#L28-L90',
+        },
+        {
+          title: 'Owner and initial configuration of each Safe',
+          url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+        },
+      ],
     },
     take: {
       sentiment: 'bad',
@@ -120,11 +139,27 @@ export const fluidkeyParties = defineParties({
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'No contract role reads which account a Safe belongs to.',
+      text: 'The Safe records a one-time owner. It does not record the Fluidkey account.',
+      sources: [
+        {
+          title: 'Owner and initial configuration of each Safe',
+          url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+        },
+      ],
     },
     stop: {
       sentiment: 'good',
-      text: 'No contract role stands between a Safe and its owner.',
+      text: 'You can sign and submit a transaction from a recovered Safe without Fluidkey’s permission.',
+      sources: [
+        {
+          title: 'Owner and initial configuration of each Safe',
+          url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+        },
+        {
+          title: 'Deriving the one-time signer',
+          url: KIT + 'generateStealthPrivateKey.ts#L11-L21',
+        },
+      ],
     },
     take: {
       sentiment: 'good',

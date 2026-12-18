@@ -29,39 +29,43 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette asks who can see your private activity, stop you from using an app or take control of your funds.',
-      'We start with the privacy promise. A pool might hide which deposit funded a withdrawal while publishing both amounts. The example below isolates what each party can see. The timing estimates apply only to this example.',
+      'A pool can hide which deposit funded a withdrawal even when both amounts are public. The example below shows what each observer learns. Its timing counter measures how often two or fewer coins remain. We rate real projects by the number of plausible users.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Sovereignty'),
-      `We first identify what you want to do, on which chain, with which asset and by when. We name what must stay private. We follow one released app and one set of [privacy steps](#${PRIVACY_ADVICE_ANCHOR}) from first use through settlement and recovery. A feature is optional only if skipping it preserves the outcome and leaves no exposure behind.`,
+      `Each assessment names the action, deployment and asset. For privacy projects, we also name the secret and the [steps](#${PRIVACY_ADVICE_ANCHOR}) we assume you follow. We trace one released app through settlement. If recovery needs a different client, it must accept the state the first app leaves behind. We exclude optional features only if skipping them preserves the outcome and leaves no authority behind.`,
       'We assume ordinary Ethereum inclusion, finality and gas paid from a wallet you choose. We flag when that wallet must have no public link to you. We describe unavoidable limits of Ethereum separately. We count every dependency the design adds, including a required chain, asset or service.',
       heading(3, 'Three powers'),
       bulletList([
-        '**See** — Green means the promised secret stays hidden. Yellow means partial disclosure or protection that takes substantial effort. Red means the party can learn the secret.',
-        '**Stop** — Green means you can continue with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you cannot finish in time with the promised secret intact.',
-        '**Take** — Green means the party cannot take control. Yellow puts only the intended action at risk. Red covers existing funds, lasting authority, destruction or blocking your last exit.',
+        '**See** — Can the role learn the promised secret? Green means the secret stays hidden. Yellow means partial disclosure or protection requiring substantial effort. Red means disclosure or too few plausible users.',
+        '**Stop** — Can you still finish in time? Green means you can continue with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you lose the action or its essential privacy.',
+        '**Take** — What can you lose? Green means the role cannot take control. Yellow can cost the entire payment or change your vote. Red puts existing balances, lasting permissions or your last way out at risk.',
       ]),
-      'For Stop, try the best remaining route when one provider refuses and again when all providers in that role disappear. Use the worse result. Check that the fallbacks work together. You can run infrastructure yourself. Count only the extra effort and disclosure. A refund preserves funds but cannot complete a payment.',
-      'For Take, include whoever can decide a payout or act in your name. Count everything a normal confirmation can authorize. An independent wallet limits that power only if you can check the actual effect, including the recipient, amount and approvals.',
+      'For Stop, test one refusal and then the disappearance of every provider in that role. Use the worse result. You can run your own node. Writing software takes substantial effort. Check that the tools, data and fees are available together before the deadline. A public refund cannot complete a private payment.',
+      'For Take, ask what the party could still spend if you stopped after the next confirmation. A swap provider can keep the amount in transit even if it promises refunds. An unused allowance that reaches other funds counts as lasting authority. Give a wallet credit only for effects you can check independently before signing.',
+      'We link the evidence for each power. When a necessary step remains unverified, we mark it unreviewed. A demonstrated risk still counts even when another route remains untested.',
       heading(3, 'Reading a slice'),
-      'Each slice shows the highest risk from one party. Ties favor Take, then See, then Stop. A grey slice has no rating. In the table, a dash means the power does not apply. A question mark means the evidence is incomplete, even when another power determines the slice.',
+      'Each slice shows the highest known risk for one role. Ties favor Take, then See, then Stop. A question mark means evidence is missing. It overrides green, but a known yellow or red risk stays visible. A dash means the power does not apply.',
+      'A project can improve one power while another keeps the slice red. For example, letting users submit a ballot without a service signature removes a veto even if administrators can still upgrade the escrow.',
       heading(3, 'Time to leave'),
       'Notice is the time you have to start leaving before a party can use its power. Start at the first public warning. Subtract the time to finish an exit without help, a vote or a buyer. You need the data, tools and any required bond. An existing power or blocked exit gives zero notice.',
-      `With ${NOTICE_DAYS.yellow} days to react, see and take are at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, both become green. Leaving cannot undo past disclosure.`,
+      `With ${NOTICE_DAYS.yellow} days to react, See and Take are at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, both become green. Leaving cannot undo past disclosure. A ten-day delay with four days needed to withdraw leaves only six days to react.`,
       heading(3, 'Hiding in a crowd'),
-      'Count plausible users for the action, excluding decoys. Distinguish the crowd available today from the ability to isolate someone by changing the list. Fewer than 1,000 means at best yellow and fewer than 50 means red. Use yellow when credible estimates straddle a threshold.',
+      'Count users who could plausibly have taken this action. Filter by time, asset, amount and eligibility. Exclude decoys. Fewer than 1,000 means at best yellow and fewer than 50 means red. Use yellow when credible estimates straddle a threshold.',
+      'A measured count needs a date or block and a reproducible filter. When it is missing, report that limit alongside any independently established exposure. An operator who can isolate a user can break privacy even in a large pool.',
     ]),
     parties: joinBlocks([
-      heading(2, 'Five parties'),
+      heading(2, 'Five roles'),
       bulletList(
         PARTY_ORDER.map(
           (id) => `**${PARTIES[id].label}** — ${PARTIES[id].description}`,
         ),
       ),
       'One operator can hold several positions. Changing code belongs to App. Refusing to serve it belongs to Servers. A signature that another client can bypass belongs to Servers. One the protocol requires belongs to Keyholders.',
-      'We identify the smallest group that can act and combine roles under common control. A joint power belongs where the decisive permission lies.',
+      'Name the smallest group that can act. Check whether different committees share signers. Combine information available to the same operator across roles. Attribute a joint power to the role with the decisive permission.',
       'A provider can combine content, sessions and timing. Test what it can learn by changing inputs, too. A list keeper who can isolate one real deposit can identify the next withdrawal, however long the list looks.',
-      'Codebreaker inherits public information and reads the archive after elliptic curves, pairings and RSA break. Its take verdict follows the [trusted setup assessment](#trusted-setup). Without a trusted setup, take is grey. Bugs and future signature or proof forgery fall outside this rating. A broken proof system could still let someone withdraw funds.',
+      'Codebreaker See (Archive) asks what someone could learn from archived public data if elliptic curves, pairings and RSA broke. It includes what the public already sees.',
+      'Codebreaker Take (Trusted setup) reports [trusted setup risk](#trusted-setup). A compromised setup could allow forged proofs. Check whether a separate signature still protects the payout. A dash means there is no trusted setup. Software bugs and future signature forgery fall outside this test.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
@@ -80,7 +84,7 @@ export function getPrivacyMethodologySections() {
     // Project pages link the section once, the habits carry no anchors.
     advice: joinBlocks([
       `<h2 id="${PRIVACY_ADVICE_ANCHOR}">${PRIVACY_ADVICE_TITLE}</h2>`,
-      'Each project page gives our advice as steps that keep the privacy promise with the reference app, in the order the user takes them. Most steps follow the habits below.',
+      'The steps reduce avoidable leaks in the reference app. Read the remaining risks before depositing. A service may still identify you even after every step.',
       heading(3, 'Fresh address'),
       'Exit to an address with no history and no public link to you, and use a new one for every exit.',
       heading(3, 'Separate wallet'),
@@ -88,7 +92,7 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Relayers'),
       "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address then needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address.",
       heading(3, 'Timing and amounts'),
-      `A withdrawal right after its deposit is the easiest pair to guess, and a fixed wait is detected by an analyst. Draw the wait at random between 0 and ${ANONYMITY_SET_WINDOW_DAYS} days, the window our anonymity set counts. Every depositor of that window is then an equal candidate. On a quiet pool no wait helps, so exit only after many others have moved funds in and out. Move common amounts rather than the exact sum you deposited. Use the pool with the most depositors.`,
+      `Avoid withdrawing immediately or after a predictable delay. Vary the wait and check whether other people have deposited and withdrawn comparable amounts. We count activity over ${ANONYMITY_SET_WINDOW_DAYS} days. Waiting that long cannot hide a distinctive amount or create cover in a quiet pool.`,
       heading(3, 'Sessions'),
       "Give each step its own network session, so no service ties the steps by IP, cookie or login. Tor Browser's New Identity starts one. With an ip-hiding route covering all traffic, reconnect it for a new exit and open the app in a private window, which starts without cookies or stored site data. An app that loads every wallet it holds ties them in one session, so remove the deposit wallet before the exit.",
       heading(3, 'Wallet in Tor Browser'),
@@ -109,7 +113,7 @@ export function getPrivacyMethodologySections() {
     referenceApp: joinBlocks([
       // A raw heading, since markdown headings render without an id to link.
       `<h2 id="${PRIVACY_REFERENCE_APP_ANCHOR}">Reference app</h2>`,
-      'Each project names a reference app, the most private released app we found for the protocol. The ratings assume this app. Other apps we checked appear below it, each with one sourced finding that shows it leaks more.',
+      'We choose a released app that supports the assessed action and minimizes disclosure. Each page identifies the release and describes other clients we checked. A workaround that requires a different app gets a separate explanation.',
       'Each reference app shows how its code reaches the user and what the user can check, most checkable first.',
       bulletList(
         Object.values(DELIVERY.kinds).map(
@@ -134,7 +138,8 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) compares projects with the same privacy goal. Incomplete reviews come last. We prefer fewer red slices, then fewer yellow slices. Ties favor fewer red powers, then fewer yellow powers, before tracking coverage and value locked.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Each group starts in alphabetical order. Select See, Stop or Take to compare one power across roles. Open a rating to check the action and its evidence.',
+      'The anonymity set column measures recent activity. A particular payment may have far fewer plausible senders. One person may also control several addresses.',
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
         'Value locked measures funds in the protocol. Volume counts deposits over the last 30 days.',

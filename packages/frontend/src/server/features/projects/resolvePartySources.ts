@@ -3,6 +3,7 @@ import type {
   ProjectDetailsSection,
   SectionId,
 } from '~/components/projects/sections/types'
+import { REFERENCE_APP } from '~/pages/privacy/referenceAppUi'
 
 type PartySectionSource = Extract<PartySource, { section: string }>
 
@@ -11,7 +12,10 @@ type PartySectionSource = Extract<PartySource, { section: string }>
  * SectionId makes a rename on either side fail the typecheck instead of
  * silently dropping every link to that section.
  */
-const SOURCE_SECTION_ID: Record<PartySectionSource['section'], SectionId> = {
+const SOURCE_SECTION_ID: Record<
+  Exclude<PartySectionSource['section'], 'reference-app'>,
+  SectionId
+> = {
   'privacy-approved-list': 'privacy-approved-list',
   permissions: 'permissions',
   verifiers: 'verifiers',
@@ -41,12 +45,21 @@ export function resolvePartySources(
       const { contract, title = contract } = source
       return [{ title, url: `#${contract}` }]
     }
+    if (source.section === 'reference-app') {
+      return [
+        {
+          title: source.title ?? REFERENCE_APP.title,
+          url: `#${REFERENCE_APP.detailsId}`,
+        },
+      ]
+    }
     const id = SOURCE_SECTION_ID[source.section]
     const sectionTitle = titles.get(id)
     if (sectionTitle === undefined) return []
     return [{ title: source.title ?? sectionTitle, url: `#${id}` }]
   }
   return {
+    scope: parties.scope,
     slices: parties.slices.map((slice) => ({
       ...slice,
       cells: slice.cells.map((cell) => ({

@@ -21,6 +21,7 @@ describe(defineParties.name, () => {
   const unreviewed = { sentiment: 'UnderReview', text: 'Unknown.' } as const
   const bad = { sentiment: 'bad', text: 'Visible.' } as const
   const config = {
+    scope: 'Withdraw ETH on Ethereum.',
     public: { see: good },
     app: { see: bad, take: bad },
     servers: { see: good, stop: good, take: unreviewed },

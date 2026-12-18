@@ -1612,6 +1612,8 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
+  /** When the generic verb would misstate the effect, e.g. blocking an exit. */
+  verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
 }
@@ -1628,6 +1630,8 @@ type Visibility =
     >)
 
 export type PartiesConfig = Visibility & {
+  /** One outcome, from entry through recovery, on the assessed deployment. */
+  scope: string
   app: { take: AssessedPower }
   servers: { stop: AssessedPower; take: AssessedPower }
   keyholders: { stop: AssessedPower; take: AssessedPower }
@@ -1650,6 +1654,7 @@ export interface PartySlice {
 
 /** Sovereignty: what each of five parties can see, stop or take. Author with defineParties. */
 export interface ProjectParties {
+  scope: string
   slices: PartySlice[]
 }
 
@@ -1672,6 +1677,7 @@ export type PartySource =
   | { contract: string; title?: string }
   | {
       section:
+        | 'reference-app'
         | 'privacy-approved-list'
         | 'permissions'
         | 'verifiers'
