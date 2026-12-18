@@ -1,3 +1,29 @@
+Generated with discovered.json: 0x3291720cfc9c9cb30a212056cd9df7c97655ce97
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: b9e952d1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1797503539
+- current timestamp: 1797503539
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797503539 (main branch discovery), not current.
+
+```diff
+    contract GRVTL1TreasuryVault (eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45) [grvt/GRVTL1TreasuryVault] {
+    +++ description: Holds most of the exchange reserves of GRVT on Ethereum, which the exchange withdraws from GRVT to this vault. The funds can be allocated to whitelisted yield strategies, bridged back to the exchange on GRVT, and yield above the allocated principal is harvested to the yieldRecipient. Strategies and their allocation caps are whitelisted by the VAULT_ADMIN_ROLE.
+      values.$precompilesIncomplete:
++        true
+    }
+```
 Generated with discovered.json: 0xe375cd141b7686aec9481e9f145052fadcc4f235
 
 # Diff at Thu, 17 Dec 2026 12:44:04 GMT:

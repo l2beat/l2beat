@@ -2735,6 +2735,7 @@
           "eth:0xdfA7F7332Bfef49FB01B71f7A67C33eB12b42E8A"
         ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "$precompilesIncomplete": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -4224,6 +4225,8 @@
             ["eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "ACCUSATION_VOTE_VALIDITY_TIMELOCK": 172800,
         "accusationVoteValidity": 1800,

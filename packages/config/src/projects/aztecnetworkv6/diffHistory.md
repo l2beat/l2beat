@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xa89b72550ff323c02e0a11c3bb8eb95b2e98f9d0
+
+# Diff at Thu, 17 Dec 2026 15:16:49 GMT:
+
+- id: 4d55e968
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@383cf602c046ea7aa1d1595295f2ca56dfcdadca block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+Rerun discovery after extending precompile scanning to follow runtime DELEGATECALL/CALLCODE libraries.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      values.$precompiles:
++        ["ecrecover","kzgPointEvaluation"]
+    }
+```
 Generated with discovered.json: 0xb81d01eea86176c6d4734768b7f6a94e897e1d8a
 
 # Diff at Mon, 14 Dec 2026 17:52:43 GMT:

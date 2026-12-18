@@ -1,5 +1,8 @@
 {
-  "exclude": ["eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"],
+  "exclude": [
+    "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+    "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+  ],
   "include": [
     {
       "address": "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f",

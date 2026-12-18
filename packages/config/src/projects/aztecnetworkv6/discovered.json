@@ -711,6 +711,7 @@
           "eth:0xd8cc2cBc696Ce1950C8070571a5359642045ff22",
           "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"
         ],
+        "$precompiles": ["ecrecover", "kzgPointEvaluation"],
         "$precompilesIncomplete": true,
         "archive": "0x08d465822aa437d5f58487ab84c9297bea37c113484f71d1cdd46911da99d1c0",
         "checkBlob": true,

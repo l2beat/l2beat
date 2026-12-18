@@ -1286,6 +1286,7 @@
         ],
         "$paused": false,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "blocklistAdditionCount": 0,
         "blocklistRemovalCount": 0,
