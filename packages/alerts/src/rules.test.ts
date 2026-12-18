@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { EXTERNAL_INDICES } from './externalIndices'
+import { getOtherServices, LOG_SOURCES } from './logSources'
 import { getReferences, type RuleReferences } from './references'
 import {
   readDataViews,
@@ -7,7 +7,12 @@ import {
   readRules,
   type StoredRule,
 } from './ruleFiles'
-import { findStringLiterals, findSubstrings, findWords } from './sourceCode'
+import {
+  findStringLiterals,
+  findSubstrings,
+  findWords,
+  type Scope,
+} from './sourceCode'
 
 describe('rules', () => {
   const rules = readRules()
@@ -35,11 +40,16 @@ describe('rules', () => {
     ).toEqual([])
   })
 
-  it('say which indices they read', () => {
+  it('read indices whose source logSources.ts names', () => {
     const withoutIndex = rules
       .filter((x) => references.get(x)?.indices.length === 0)
       .map((x) => x.path)
     expect(withoutIndex).toEqual([])
+
+    const unknown = rules
+      .flatMap((x) => references.get(x)?.indices ?? [])
+      .filter((x) => !(x in LOG_SOURCES))
+    expect([...new Set(unknown)]).toEqual([])
   })
 
   // A rule finds logs by their exact message and logger name. Rename either
@@ -47,60 +57,72 @@ describe('rules', () => {
   // again, or fires forever if it watches for silence. So a rename has to
   // change the rule in the same pull request.
   describe('match logs the code still writes', function () {
-    // Searching every package takes a second or two on a busy machine.
-    this.timeout(60_000)
+    // One search per service, a second or two each on a busy machine.
+    this.timeout(120_000)
 
-    const checked = rules.filter(
-      (x) =>
-        x.rule.enabled &&
-        references.get(x)?.indices.some((i) => !EXTERNAL_INDICES.includes(i)),
-    )
-    const all = checked.map((x) => references.get(x) as RuleReferences)
+    const checked = rules
+      .map((stored) => ({
+        stored,
+        references: references.get(stored) as RuleReferences,
+      }))
+      .filter(
+        (x) =>
+          x.stored.rule.enabled &&
+          x.references.indices.some((i) => LOG_SOURCES[i] != null),
+      )
 
     it('by message', () => {
-      const messages = all.flatMap((x) => x.messages)
-      const found = findStringLiterals(messages)
-
       expectNoneMissing(
         'log message',
-        missing(checked, references, (x) =>
-          x.messages.filter((message) => !found.has(message)),
-        ),
+        missing(checked, (x) => x.messages, findStringLiterals),
       )
     })
 
     it('by logger name', () => {
-      const services = all.flatMap((x) => x.services)
-      const words = findWords(
-        services.filter((x) => !x.prefix).map((x) => x.name),
-      )
-      const prefixes = findSubstrings(
-        services.filter((x) => x.prefix).map((x) => x.name),
-      )
-
-      expectNoneMissing(
-        'logger name',
-        missing(checked, references, (x) =>
-          x.services
-            .filter((s) => !(s.prefix ? prefixes : words).has(s.name))
-            .map((s) => (s.prefix ? `${s.name}*` : s.name)),
+      expectNoneMissing('logger name', [
+        ...missing(
+          checked,
+          (x) => x.services.filter((s) => !s.prefix).map((s) => s.name),
+          findWords,
         ),
-      )
+        ...missing(
+          checked,
+          (x) => x.services.filter((s) => s.prefix).map((s) => s.name),
+          findSubstrings,
+        ),
+      ])
     })
   })
 })
 
-/** One line per rule that names something the code does not have. */
+/**
+ * One line per rule that names something its service's source does not
+ * have. Rules are searched for together when the same services write their
+ * logs.
+ */
 function missing(
-  rules: StoredRule[],
-  references: Map<StoredRule, RuleReferences>,
-  getMissing: (references: RuleReferences) => string[],
+  rules: { stored: StoredRule; references: RuleReferences }[],
+  getNames: (references: RuleReferences) => string[],
+  find: (names: string[], scope: Scope) => Set<string>,
 ): string[] {
-  return rules.flatMap((x) => {
-    const names = getMissing(references.get(x) as RuleReferences)
-    return names.length === 0
-      ? []
-      : [`${x.path}: ${names.map((n) => JSON.stringify(n)).join(', ')}`]
+  const byScope = new Map<string, typeof rules>()
+  for (const rule of rules) {
+    const key = getOtherServices(rule.references.indices).join(',')
+    byScope.set(key, [...(byScope.get(key) ?? []), rule])
+  }
+
+  return [...byScope].flatMap(([key, group]) => {
+    const without = key === '' ? [] : key.split(',')
+    const found = find(
+      group.flatMap((x) => getNames(x.references)),
+      { without },
+    )
+    return group.flatMap(({ stored, references }) => {
+      const names = getNames(references).filter((x) => !found.has(x))
+      return names.length === 0
+        ? []
+        : [`${stored.path}: ${names.map((n) => JSON.stringify(n)).join(', ')}`]
+    })
   })
 }
 
@@ -111,7 +133,7 @@ function expectNoneMissing(what: string, lines: string[]) {
         `These rules match a ${what} that no source file has any more:`,
         ...lines.map((x) => `  ${x}`),
         `If the ${what} was renamed, change the rule's query in the same pull request.`,
-        'If another repo writes these logs, add the index to src/externalIndices.ts.',
+        'The search covers the service that writes the index and the libraries: see src/logSources.ts.',
       ].join('\n'),
     )
   }

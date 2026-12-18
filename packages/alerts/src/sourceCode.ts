@@ -1,30 +1,37 @@
 import { execFileSync } from 'child_process'
 import { REPO_ROOT } from './ruleFiles'
 
-// Production source of every package. Tests are left out: a message that only
-// a test still mentions is no longer logged. So is this package, which quotes
-// log messages without writing them.
-const SOURCE = [
-  ':(glob)packages/*/src/**/*.ts',
-  ':(glob)packages/*/src/**/*.tsx',
-  ':(exclude)packages/alerts',
-  ':(exclude,glob)**/*.test.ts',
-  ':(exclude,glob)**/*.test.tsx',
-]
+/**
+ * Where to search: the production source of every package but the given
+ * ones. Tests are left out, because a message that only a test still
+ * mentions is no longer logged, and so is this package, which quotes log
+ * messages without writing them.
+ */
+export type Scope = { without: string[] }
+
+function toPathspec({ without }: Scope): string[] {
+  return [
+    ':(glob)packages/*/src/**/*.ts',
+    ':(glob)packages/*/src/**/*.tsx',
+    ':(exclude,glob)**/*.test.ts',
+    ':(exclude,glob)**/*.test.tsx',
+    ...['alerts', ...without].map((x) => `:(exclude)packages/${x}`),
+  ]
+}
 
 /** The given strings that some source file has as a string literal. */
-export function findStringLiterals(strings: string[]): Set<string> {
-  return search([], strings, (x) => [`'${x}'`, `"${x}"`, `\`${x}\``])
+export function findStringLiterals(strings: string[], scope: Scope) {
+  return search([], strings, scope, (x) => [`'${x}'`, `"${x}"`, `\`${x}\``])
 }
 
 /** The given names that some source file has as a whole word. */
-export function findWords(words: string[]): Set<string> {
-  return search(['--word-regexp'], words, (x) => [x])
+export function findWords(words: string[], scope: Scope) {
+  return search(['--word-regexp'], words, scope, (x) => [x])
 }
 
 /** The given strings that some source file contains anywhere. */
-export function findSubstrings(strings: string[]): Set<string> {
-  return search([], strings, (x) => [x])
+export function findSubstrings(strings: string[], scope: Scope) {
+  return search([], strings, scope, (x) => [x])
 }
 
 /**
@@ -36,10 +43,13 @@ export function findSubstrings(strings: string[]): Set<string> {
 function search(
   options: string[],
   values: string[],
+  scope: Scope,
   toPatterns: (value: string) => string[],
 ): Set<string> {
   const all = values.filter((x) => !x.includes('\n')).flatMap(toPatterns)
-  const printed = new Set(all.length === 0 ? [] : run(options, all).split('\n'))
+  const printed = new Set(
+    all.length === 0 ? [] : run(options, all, scope).split('\n'),
+  )
   return new Set(
     values.filter((value) => {
       // git reads a line break in a pattern as the start of another pattern
@@ -48,13 +58,14 @@ function search(
       }
       const patterns = toPatterns(value)
       return (
-        patterns.some((x) => printed.has(x)) || run(options, patterns) !== ''
+        patterns.some((x) => printed.has(x)) ||
+        run(options, patterns, scope) !== ''
       )
     }),
   )
 }
 
-function run(options: string[], patterns: string[]): string {
+function run(options: string[], patterns: string[], scope: Scope): string {
   try {
     return execFileSync(
       'git',
@@ -66,7 +77,7 @@ function run(options: string[], patterns: string[]): string {
         ...options,
         ...patterns.flatMap((x) => ['-e', x]),
         '--',
-        ...SOURCE,
+        ...toPathspec(scope),
       ],
       { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 },
     )

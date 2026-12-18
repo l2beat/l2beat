@@ -43,9 +43,11 @@ Mutes and snoozes are not in the files. They stay in Kibana and outlive every ch
 
 ## What the test checks
 
-`pnpm test` reads every rule's query for the log messages and logger names it matches (`message.keyword == "Stored live blocks"`, `service.name.keyword LIKE "LiveBlobsIndexer*"`) and looks for each in the source of all packages. A rule whose message was renamed keeps running and matches nothing: it never fires again, or fires for good if it watches for silence. So the test fails until the rule's query follows the rename in the same pull request.
+`pnpm test` reads every rule's query for the log messages and logger names it matches (`message.keyword == "Stored live blocks"`, `service.name.keyword LIKE "LiveBlobsIndexer*"`) and looks for each in the source. A rule whose message was renamed keeps running and matches nothing: it never fires again, or fires for good if it watches for silence. So the test fails until the rule's query follows the rename in the same pull request.
 
-Rules on logs that other repos write cannot be checked. Their indices are listed in `src/externalIndices.ts`.
+`src/logSources.ts` says which service writes each index. The search covers that service and the libraries, not the other services, and a new index has to be added there. Rules on logs that other repos write cannot be checked.
+
+The search finds the text as a string anywhere in that source, not only in a log call. A common word such as `Metrics` can therefore pass on a string that is no log.
 
 ## Rules that are not here
 
