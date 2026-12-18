@@ -1,3 +1,4 @@
+import type { BlockUnreadUops } from '@l2beat/database'
 import {
   ENTRY_POINT_ADDRESSES,
   isEip712,
@@ -6,6 +7,7 @@ import {
   isErc4337,
   isGnosisSafe,
   isMulticallv3,
+  LISTED_STANDARDS,
   type Method,
   type Operation,
   UOPS_METHODS,
@@ -13,7 +15,6 @@ import {
 import { assert, type Block, type Transaction } from '@l2beat/shared-pure'
 import isArray from 'lodash/isArray'
 import sum from 'lodash/sum'
-import { readBatchingMethod } from './batchingMethods'
 import type { UopsAnalyzer } from './types'
 
 /**
@@ -29,41 +30,43 @@ export interface UnreadCall {
   to: string | undefined
   selector: string
   calldata: string
-  /** For "contract": the calls or user operations in the batch */
-  entries?: number
-}
-
-/** Told what the counter counts, to find the standards it does not read */
-export interface UopsObserver {
   /**
-   * Once per block analysed, with the user operations counted and the calls
-   * it counted as one only because it does not read them
+   * For "contract": the user operations the counter would add if the
+   * contract were on its list
    */
-  onAnalyzed(block: Block, uops: number, unread: UnreadInBlock[]): void
+  missed?: number
 }
 
-export interface UnreadInBlock {
-  tx: Transaction
-  call: UnreadCall
-}
+/** Longer example calldata is not kept, as a gap only needs one to read */
+export const MAX_EXAMPLE_CALLDATA_LENGTH = 65_536
+
+const LISTED_CONTRACTS = new Set(
+  LISTED_STANDARDS.flatMap((standard) => standard.addresses),
+)
+const BATCHING_SELECTORS = new Set(
+  LISTED_STANDARDS.flatMap((standard) =>
+    standard.methods.map((method) => method.selector),
+  ),
+)
 
 export class RpcUopsAnalyzer implements UopsAnalyzer {
-  constructor(private readonly observer?: UopsObserver) {}
-
   calculateUops(rpcBlock: Block) {
-    const unread: UnreadInBlock[] = []
-    const uops = sum(
-      rpcBlock.transactions.map((tx: Transaction) =>
-        this.mapTransaction(
-          tx,
-          this.observer && ((call) => unread.push({ tx, call })),
-        ),
-      ),
+    const uops = rpcBlock.transactions.map((tx: Transaction) =>
+      this.mapTransaction(tx),
     )
-    // Told only once the whole block is analysed, so a block that fails
-    // halfway tells nothing
-    this.observer?.onAnalyzed(rpcBlock, uops, unread)
-    return uops
+    return sum(uops)
+  }
+
+  /**
+   * Only returns them: a block's unread calls are saved with its activity,
+   * as the block can still fail a check or be fetched again
+   */
+  analyze(rpcBlock: Block): { uops: number; unreadUops: BlockUnreadUops[] } {
+    const unread = new Map<string, BlockUnreadUops>()
+    const uops = rpcBlock.transactions.map((tx: Transaction) =>
+      this.mapTransaction(tx, (call) => addUnread(unread, tx, call)),
+    )
+    return { uops: sum(uops), unreadUops: [...unread.values()] }
   }
 
   mapTransaction(
@@ -91,8 +94,23 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
       )
     }
 
-    if (onUnread && tx.data && !isArray(tx.data)) {
-      reportBatching(tx.to, tx.data, onUnread)
+    if (onUnread && tx.to && tx.data && !isArray(tx.data)) {
+      const selector = tx.data.slice(0, 10)
+      // The rule has to read the batch, as a selector can be shared by chance
+      if (BATCHING_SELECTORS.has(selector) && readsCall(tx.data)) {
+        onUnread({
+          kind: 'contract',
+          to: tx.to.toLowerCase(),
+          selector,
+          calldata: tx.data,
+          // What the counter returns for a listed contract, less the one it
+          // counted
+          missed: Math.max(
+            0,
+            this.countUserOperations(tx.data, UOPS_METHODS, tx.to) - 1,
+          ),
+        })
+      }
     }
     return 1
   }
@@ -160,53 +178,59 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
   }
 }
 
-/**
- * Whether the counter reads an unread call's example today, as it does once
- * the gap is fixed, so a fixed gap stops being reported for the days before
- */
-export function readsNow(call: UnreadCall): boolean {
-  const selector = call.calldata.slice(0, 10).toLowerCase()
-  if (call.kind === 'contract') {
-    const reports: UnreadCall[] = []
-    new RpcUopsAnalyzer().mapTransaction(
-      { hash: '0x', to: call.to, data: call.calldata } as Transaction,
-      (report) => reports.push(report),
-    )
-    return !reports.some(
-      (report) => report.kind === 'contract' && report.selector === selector,
-    )
-  }
-  const method = UOPS_METHODS.find((m) => m.selector === selector)
+/** Whether the counter recognises the contract by its address */
+export function isListedContract(address: string): boolean {
+  return LISTED_CONTRACTS.has(address.toLowerCase())
+}
+
+/** The rule the counter uses for the selector: the first listed for it */
+export function findRule(selector: string): Method | undefined {
+  return UOPS_METHODS.find((method) => method.selector === selector)
+}
+
+/** Whether the rule for the call's method reads the call */
+export function readsCall(calldata: string): boolean {
   try {
-    const operations = method?.count(call.calldata as `0x${string}`)
+    const operations = findRule(calldata.slice(0, 10))?.count(calldata)
     return operations !== undefined && !operations.some(isFailedRead)
   } catch {
     return false
   }
 }
 
-/** Whether a rule reads the selector, read or not on a given call */
-export function hasRule(selector: string): boolean {
-  return UOPS_METHODS.some((method) => method.selector === selector)
-}
-
-/** Reports a batching method the counter did not read, when it is one */
-function reportBatching(
-  to: string | undefined,
-  calldata: string,
-  onUnread: (call: UnreadCall) => void,
+/** Adds a call to its gap's entry for the block */
+function addUnread(
+  unread: Map<string, BlockUnreadUops>,
+  tx: Transaction,
+  call: UnreadCall,
 ): void {
-  // A contract creation has no contract to list
-  if (!to) return
-  const batch = readBatchingMethod(calldata)
-  if (batch) {
-    onUnread({
-      kind: 'contract',
-      to: to.toLowerCase(),
-      selector: batch.selector,
-      calldata,
-      entries: batch.entries,
+  if (!tx.hash) return
+  const contract = call.kind === 'contract' ? (call.to ?? '') : ''
+  const example = {
+    exampleTxHash: tx.hash,
+    exampleAccount: call.kind === 'account' ? (call.to ?? null) : null,
+    exampleCalldata:
+      call.calldata.length <= MAX_EXAMPLE_CALLDATA_LENGTH
+        ? call.calldata
+        : null,
+  }
+  const key = `${call.kind}:${contract}:${call.selector}`
+  const stored = unread.get(key)
+  if (!stored) {
+    unread.set(key, {
+      kind: call.kind,
+      contract,
+      selector: call.selector,
+      count: 1,
+      missed: call.missed ?? 0,
+      ...example,
     })
+    return
+  }
+  stored.count++
+  stored.missed += call.missed ?? 0
+  if (stored.exampleCalldata === null && example.exampleCalldata !== null) {
+    Object.assign(stored, example)
   }
 }
 

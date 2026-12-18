@@ -1,3 +1,4 @@
+import type { BlockUnreadUops } from '@l2beat/database'
 import type { UnixTime } from '@l2beat/shared-pure'
 
 export interface ActivityBlock {
@@ -5,6 +6,11 @@ export interface ActivityBlock {
   timestamp: UnixTime
   txsCount: number
   uopsCount: number | null
+  /**
+   * The calls the UOPS counter counted as one only because it does not read
+   * them, one entry per gap. Undefined when the block was not searched
+   */
+  unreadUops?: BlockUnreadUops[]
 }
 
 export interface ActivityBlockProvider {

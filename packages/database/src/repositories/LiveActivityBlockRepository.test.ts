@@ -88,6 +88,32 @@ describeDatabase(LiveActivityBlockRepository.name, (db) => {
           await repository.getByProjectNumberRange(ProjectId('a'), 2, 4),
         ).toEqual([block('a', 2), block('a', 4)])
       })
+
+      // Why: Activity saves a block's unread calls with its counts, so they
+      // have to come back with the block, and a block searched with none
+      // found must not read as one never searched.
+      it('returns the unread calls stored with each block', async () => {
+        const unread = {
+          kind: 'account' as const,
+          contract: '',
+          selector: '0x12345678',
+          count: 2,
+          missed: 0,
+          exampleTxHash: '0xa',
+          exampleAccount: '0xaccount',
+          exampleCalldata: '0x12345678',
+        }
+        const blocks = [
+          { ...block('a', 1), unreadUops: [unread] },
+          { ...block('a', 2), unreadUops: [] },
+          block('a', 3),
+        ]
+        await repository.upsertMany(blocks)
+
+        expect(
+          await repository.getByProjectNumberRange(ProjectId('a'), 1, 3),
+        ).toEqual(blocks)
+      })
     },
   )
 

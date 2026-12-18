@@ -9,8 +9,6 @@ import { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
 import { BlockTxsCountService } from '../services/txs/BlockTxsCountService'
 import type { ActivityBlockProvider } from '../services/txs/types'
-import { RpcUopsAnalyzer } from '../services/uops/RpcUopsAnalyzer'
-import { UopsCoverageBuffer } from '../services/uops/UopsCoverageBuffer'
 import { UopsBackfillIndexer } from './UopsBackfillIndexer'
 import { UopsBackfillNotifier } from './UopsBackfillNotifier'
 import {
@@ -64,18 +62,15 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
   let project: { rpc: IRpcClient; adjustCountHash: string }
   let parent: (n: number) => string
   let timestamp: (n: number) => number
-  let coverage: UopsCoverageBuffer
   let batch: (n: number) => string | undefined
   let send: (message: string) => Promise<string>
   function runner(config = project, requests: UopsBackfillRequest[] = [range]) {
-    const liveAnalyzer = new RpcUopsAnalyzer(coverage.observer(projectId))
     const counter = new BlockTxsCountService(
       {
         projectId,
         provider: mockObject<ActivityBlockProvider>({
           getBlocks: async (from) => {
-            const block = await config.rpc.getBlockWithTransactions(from)
-            liveAnalyzer.calculateUops(block)
+            await config.rpc.getBlockWithTransactions(from)
             return []
           },
         }),
@@ -101,7 +96,6 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     )
   }
   beforeEach(async () => {
-    coverage = new UopsCoverageBuffer()
     calls = []
     batch = () => undefined
     send = async (message) => {
@@ -215,7 +209,10 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
       days: activities.map((day) => ({ ...day, uopsCount: 6 })),
       hours: hours.map((hour) => ({ ...hour, uopsCount: 3 })),
     })
-    expect(coverage.take()).toEqual({ counted: [], unread: [] })
+    // Coverage is of live counting only
+    expect(
+      await db.countedUops.getInRange(firstDay, lastDay + UnixTime.DAY),
+    ).toEqual([])
     expect(messages).toEqual([])
   })
 

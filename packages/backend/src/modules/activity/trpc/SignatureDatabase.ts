@@ -5,8 +5,15 @@ const TIMEOUT_MS = 5_000
 /** Signatures get added, so a selector with none may have one tomorrow */
 const CACHE_MS = 24 * 60 * 60 * 1000
 
+/**
+ * More than the gaps anyone opens in a day. Past it the oldest lookup goes,
+ * so the lookups a long-running backend keeps do not grow without end
+ */
+const MAX_CACHED = 1_000
+
 /** The function signatures public databases list for a selector */
 export class SignatureDatabase {
+  /** In the order they were looked up, so the oldest are the first */
   private readonly cache = new Map<
     string,
     { signatures: Promise<string[]>; expiresAt: number }
@@ -19,24 +26,23 @@ export class SignatureDatabase {
     private readonly now: () => number = Date.now,
   ) {}
 
-  /** The cached signatures, without asking the lookup service */
-  cached(selector: string): Promise<string[]> | undefined {
-    const cached = this.cache.get(selector)
-    return cached && cached.expiresAt > this.now()
-      ? cached.signatures
-      : undefined
-  }
-
   lookup(selector: string): Promise<string[]> {
     const cached = this.cache.get(selector)
     if (cached && cached.expiresAt > this.now()) {
       return cached.signatures
     }
     const signatures = this.fetchSignatures(selector)
+    // Deleted first, so a selector looked up again moves to the end
+    this.cache.delete(selector)
     this.cache.set(selector, {
       signatures,
       expiresAt: this.now() + CACHE_MS,
     })
+    if (this.cache.size > MAX_CACHED) {
+      // The first is the oldest, so no expired lookup outlives a newer one
+      const [oldest] = this.cache.keys()
+      if (oldest !== undefined) this.cache.delete(oldest)
+    }
     signatures.catch(() => this.cache.delete(selector))
     return signatures
   }

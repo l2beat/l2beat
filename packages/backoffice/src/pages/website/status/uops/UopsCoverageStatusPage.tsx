@@ -19,7 +19,7 @@ export function UopsCoverageStatusPage() {
 
   const rows = data?.rows ?? []
   const worthFixing = rows.filter((row) => row.worthFixing).length
-  const chains = new Set(rows.map((row) => row.chain)).size
+  const projects = new Set(rows.map((row) => row.projectId)).size
   const range = data
     ? `${formatDay(data.from)} to ${formatDay(data.to - 86_400)}`
     : 'the last 7 complete days'
@@ -27,7 +27,7 @@ export function UopsCoverageStatusPage() {
   return (
     <TablePageLayout
       title="UOPS coverage"
-      description={`Calls the UOPS counter counted as one in ${range} only because it does not read them: user operations sent to a smart account method no rule reads (account), and batches sent to a contract of a known standard that it does not list (contract), with the user operations they held. Click a row for the example and a draft rule. How to fix them: packages/shared/src/uops/README.md.`}
+      description={`Calls the UOPS counter counted as one in ${range} only because it does not read them: user operations sent to a smart account method no rule reads (account), and batches sent to a contract of a known standard that it does not list (contract), with the user operations they held. Open a row for the example and a draft rule. How to fix them: packages/shared/src/uops/README.md.`}
       actions={
         <Button
           variant="outline"
@@ -44,8 +44,12 @@ export function UopsCoverageStatusPage() {
           <Badge variant={worthFixing > 0 ? 'destructive' : 'secondary'}>
             {worthFixing} worth fixing
           </Badge>
-          <Badge variant="secondary">{rows.length} gaps</Badge>
-          <Badge variant="secondary">{chains} chains</Badge>
+          <Badge variant="secondary">
+            {data && data.total > rows.length
+              ? `${rows.length} largest of ${data.total} gaps`
+              : `${rows.length} gaps`}
+          </Badge>
+          <Badge variant="secondary">{projects} projects</Badge>
         </>
       }
     >

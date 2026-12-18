@@ -1,148 +1,188 @@
-import type { CountedUopsRecord, UnreadUopsRecord } from '@l2beat/database'
-import { ERC4337_methods, MULTICALL_V3 } from '@l2beat/shared/uops'
+import type {
+  CountedUopsRecord,
+  Database,
+  UopsGapKey,
+  UopsGapTotals,
+} from '@l2beat/database'
+import { MULTICALL_V3 } from '@l2beat/shared/uops'
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { expect } from 'earl'
-import { type AbiFunction, encodeFunctionData, parseAbiItem } from 'viem'
+import { expect, mockFn, mockObject } from 'earl'
+import { encodeAbiParameters, encodeFunctionData, parseAbi } from 'viem'
 import type { ActivityConfigProject } from '../../../config/Config'
-import { getUopsCoverageRange, getUopsCoverageRows } from './uopsCoverage'
+import { mockDatabase } from '../../../test/database'
+import type { SignatureDatabase } from './SignatureDatabase'
+import {
+  getUopsCoverage,
+  getUopsCoverageRange,
+  getUopsGap,
+} from './uopsCoverage'
 
-const TODAY = UnixTime.toStartOf(UnixTime.now(), 'day')
-const DAY_1 = TODAY - 2 * UnixTime.DAY
-const DAY_2 = TODAY - UnixTime.DAY
+const NOW = UnixTime.toStartOf(UnixTime.now(), 'day') + 3600
+const DAY = UnixTime.toStartOf(NOW, 'day') - UnixTime.DAY
+const BASE = ProjectId('base')
+const ADDRESS = '0x0000000000000000000000000000000000000011'
+/** ERC-7579 execute, whose rule reads a batch but fails on call type 0x02 */
+const EXECUTE = '0xe9ae5c53'
 
-describe(getUopsCoverageRows.name, () => {
-  // Why: the back office opens on the gaps that move a chain's UOPS the
+describe(getUopsCoverage.name, () => {
+  // Why: the back office opens on the gaps that move a project's UOPS the
   // most, so the share has to come from the same blocks as the gap.
-  it('sums each method over the days, as a share of what was counted', () => {
-    const rows = getUopsCoverageRows({
-      projects: [project('base', 'https://basescan.org'), project('ink')],
-      records: [
-        record({ timestamp: DAY_1, count: 3, exampleTxHash: '0x1' }),
-        record({ timestamp: DAY_2, count: 2, exampleTxHash: '0x2' }),
-        record({ chain: 'ink', selector: '0xbbbbbbbb', exampleTxHash: '0x3' }),
-      ],
-      firstSeen: [
-        {
-          chain: 'base',
-          kind: 'account',
-          contract: '',
-          selector: '0xaaaaaaaa',
-          timestamp: DAY_1 - 30 * UnixTime.DAY,
-        },
-      ],
-      counted: [counted('base', DAY_1, 60), counted('base', DAY_2, 40)],
-    })
-
-    expect(rows.map((row) => [row.chain, row.count, row.share])).toEqual([
-      ['base', 5, 0.05],
-      ['ink', 1, undefined],
-    ])
-    expect(rows[0]?.firstSeen).toEqual(DAY_1 - 30 * UnixTime.DAY)
-    expect(rows[0]?.lastSeen).toEqual(DAY_2)
-    expect(rows[0]?.example.txHash).toEqual('0x2')
-    expect(rows[0]?.example.url).toEqual('https://basescan.org/tx/0x2')
-    expect(rows[1]?.example.url).toEqual(undefined)
-  })
-
-  // Why: the generator and the copy blocks need calldata, which a day's
-  // example can lack when its call was too long to keep.
-  it('prefers an older example with calldata to a newer one without', () => {
-    const rows = getUopsCoverageRows({
-      projects: [project('base')],
-      records: [
-        record({ timestamp: DAY_1, exampleTxHash: '0x1' }),
-        record({
-          timestamp: DAY_2,
-          exampleTxHash: '0x2',
-          exampleCalldata: null,
+  it('gives each gap its share of what was counted for its project', async () => {
+    const { db } = mockCoverage({
+      gaps: [
+        gap({ selector: '0xbbbbbbbb', count: 1, exampleTxHash: '0x3' }),
+        gap({ count: 5, firstSeen: DAY - 30 * UnixTime.DAY }),
+        gap({
+          kind: 'contract',
+          contract: ADDRESS,
+          selector: '0x82ad56cb',
+          count: 2,
+          missed: 8,
         }),
+        gap({ projectId: ProjectId('ink'), count: 9 }),
       ],
-      firstSeen: [],
-      counted: [],
+      counted: [counted(DAY, 60), counted(DAY - UnixTime.DAY, 40)],
     })
 
-    expect(rows[0]?.lastSeen).toEqual(DAY_2)
-    expect(rows[0]?.example.txHash).toEqual('0x1')
-  })
-
-  // Why: an unlisted contract is worth checking for what listing it would
-  // add, and one listed since must leave the page.
-  it('shares a contract gap by what its batches held, unless listed since', () => {
-    const aggregate3Value = multicall(
-      'function aggregate3Value((address,bool,uint256,bytes)[])',
-      [[[ADDRESS, false, 0n, '0x']]],
+    const coverage = await getUopsCoverage(
+      db,
+      [project('base', 'https://basescan.org/'), project('ink')],
+      NOW,
     )
-    const rows = getUopsCoverageRows({
-      projects: [project('base')],
-      records: [
-        {
-          ...contractRecord(MULTICALL_V3, aggregate3Value),
-          exampleCalldata: null,
-        },
-        { ...contractRecord(ADDRESS, aggregate3Value), count: 2, entries: 10 },
-      ],
-      firstSeen: [],
-      counted: [counted('base', DAY_2, 100)],
-    })
 
     expect(
-      rows.map((row) => [row.contract, row.count, row.missed, row.share]),
-    ).toEqual([[ADDRESS, 2, 8, 0.08]])
+      coverage.rows.map((row) => [row.projectId, row.selector, row.share]),
+    ).toEqual([
+      ['base', '0x82ad56cb', 0.08],
+      ['base', '0xaaaaaaaa', 0.05],
+      ['base', '0xbbbbbbbb', 0.01],
+      ['ink', '0xaaaaaaaa', undefined],
+    ])
+    expect(coverage.rows[0]?.signature).toEqual(
+      'aggregate3((address,bool,bytes)[])',
+    )
+    expect(coverage.rows[1]?.firstSeen).toEqual(DAY - 30 * UnixTime.DAY)
+    expect(coverage.rows[2]?.example.url).toEqual('https://basescan.org/tx/0x3')
+    expect(coverage.rows[3]?.example.url).toEqual(undefined)
+    expect(coverage.countedSince).toEqual(DAY - UnixTime.DAY)
   })
 
-  // Why: a fix that reads some calls of a method but not others must leave
-  // the gap with the days it still misses.
-  it('leaves out only the days a fix reads', () => {
-    const execute = multicall('function execute(address,uint256,bytes)', [
-      ADDRESS,
-      0n,
-      '0x',
+  // Why: a gap stays in the tables for a week after its fix, and the page
+  // and the alerts are for what is still to do. A rule that reads only some
+  // calls of its method must leave the gap open.
+  it('leaves out a gap the counter reads today, judged by its newest example', async () => {
+    const batch = execute('0x01', [
+      { target: ADDRESS, value: 0n, callData: '0x' },
     ])
-    const selector = execute.slice(0, 10)
-    const rows = getUopsCoverageRows({
-      projects: [project('base')],
-      records: [
-        record({ timestamp: DAY_2, selector, exampleCalldata: execute }),
-        record({
-          timestamp: DAY_1,
-          selector,
-          count: 1_200,
-          exampleCalldata: `${selector}00`,
-        }),
+    const { db, findExample } = mockCoverage({
+      gaps: [
+        gap({ kind: 'contract', contract: MULTICALL_V3, selector: '0x1' }),
+        gap({ kind: 'contract', contract: ADDRESS, selector: '0x2' }),
+        gap({ selector: EXECUTE, exampleTxHash: '0xread' }),
+        gap({ projectId: ProjectId('ink'), selector: EXECUTE }),
+        gap({ selector: '0xaaaaaaaa' }),
       ],
-      firstSeen: [],
-      counted: [],
+      examples: { '0xread': batch, '0x1': `${EXECUTE}00` },
     })
 
-    expect(rows.map((row) => [row.count, row.lastSeen])).toEqual([
-      [1_200, DAY_1],
+    const { rows } = await getUopsCoverage(db, [], NOW)
+
+    expect(
+      rows.map((row) => [row.projectId, row.selector, row.ruleExists]),
+    ).toEqual([
+      ['base', '0x2', false],
+      ['ink', EXECUTE, true],
+      ['base', '0xaaaaaaaa', false],
     ])
+    // Only a method with a rule can have been fixed by one
+    expect(findExample).toHaveBeenCalledTimes(2)
   })
 
-  // Why: the counter uses only the first rule for a selector, so a gap in a
-  // method that has one needs that rule fixed, not a new one.
-  it('marks account methods a rule already reads', () => {
-    const selector = ERC4337_methods[0]?.selector ?? ''
-    const rows = getUopsCoverageRows({
-      projects: [project('base')],
-      records: [record({ selector }), record({ selector: '0xaaaaaaaa' })],
-      firstSeen: [],
-      counted: [],
+  // Why: anyone can call a batching method on any number of contracts, and
+  // the page once took every gap with its calldata.
+  it('returns the gaps that change the most UOPS, and says how many there are', async () => {
+    const { db } = mockCoverage({
+      gaps: Array.from({ length: 600 }, (_, i) =>
+        gap({ selector: `0x${i.toString(16).padStart(8, '0')}`, count: i }),
+      ),
     })
 
-    expect(rows.map((row) => [row.selector, row.ruleExists])).toEqual([
-      [selector, true],
-      ['0xaaaaaaaa', false],
+    const coverage = await getUopsCoverage(db, [], NOW)
+
+    expect(coverage.total).toEqual(600)
+    expect(coverage.rows.length).toEqual(500)
+    expect(coverage.rows[0]?.count).toEqual(599)
+  })
+})
+
+describe(getUopsGap.name, () => {
+  // Why: calldata and the signature lookup are only needed for the gap
+  // someone opens, so the list does not carry or wait for them.
+  it('drafts a rule from the calldata of the gap that was opened', async () => {
+    const calldata = encodeFunctionData({
+      abi: parseAbi([
+        'function executeMany((address to, uint256 value, bytes data)[] calls)',
+      ]),
+      args: [[{ to: ADDRESS, value: 0n, data: '0x12345678' }]],
+    })
+    const key = { projectId: BASE, kind: 'account' as const, contract: '' }
+    const { db } = mockCoverage({ gaps: [], examples: { '0x1': calldata } })
+    const signatures = mockObject<SignatureDatabase>({
+      lookup: mockFn().resolvesTo(['executeMany((address,uint256,bytes)[])']),
+    })
+
+    const result = await getUopsGap(db, [project('base')], signatures, {
+      ...key,
+      selector: calldata.slice(0, 10),
+    })
+
+    expect(result.calldata).toEqual(calldata)
+    expect(result.analysis.calls).toEqual([
+      { to: ADDRESS, selector: '0x12345678' },
     ])
+    expect(result.analysis.testEntry ?? '').toInclude('// base 0x1')
   })
 })
 
 describe(getUopsCoverageRange.name, () => {
   it('covers the last seven complete days', () => {
-    const range = getUopsCoverageRange(TODAY + 3600)
-    expect(range).toEqual({ from: TODAY - 7 * UnixTime.DAY, to: TODAY })
+    const today = UnixTime.toStartOf(NOW, 'day')
+    expect(getUopsCoverageRange(NOW)).toEqual({
+      from: today - 7 * UnixTime.DAY,
+      to: today,
+    })
   })
 })
+
+/** With each example's calldata by its transaction hash */
+function mockCoverage(stored: {
+  gaps: UopsGapTotals[]
+  counted?: CountedUopsRecord[]
+  examples?: Record<string, string>
+}) {
+  const findExample = mockFn(async (key: UopsGapKey) => {
+    const found = stored.gaps.find(
+      (g) => g.projectId === key.projectId && g.selector === key.selector,
+    )
+    const txHash = found?.exampleTxHash ?? '0x1'
+    return {
+      txHash,
+      blockNumber: 1,
+      account: null,
+      calldata: stored.examples?.[txHash] ?? null,
+    }
+  })
+  const db = mockDatabase({
+    uopsGaps: mockObject<Database['uopsGaps']>({
+      getSeenInRange: async () => stored.gaps,
+      findExample,
+    }),
+    countedUops: mockObject<Database['countedUops']>({
+      getInRange: async () => stored.counted ?? [],
+    }),
+  })
+  return { db, findExample }
+}
 
 function project(chain: string, explorerUrl?: string): ActivityConfigProject {
   return {
@@ -154,46 +194,49 @@ function project(chain: string, explorerUrl?: string): ActivityConfigProject {
   } as ActivityConfigProject
 }
 
-function record(overrides: Partial<UnreadUopsRecord>): UnreadUopsRecord {
+function gap(overrides: Partial<UopsGapTotals>): UopsGapTotals {
   return {
-    chain: 'base',
-    timestamp: DAY_2,
+    projectId: BASE,
     kind: 'account',
     contract: '',
     selector: '0xaaaaaaaa',
     count: 1,
-    entries: 0,
+    missed: 0,
+    firstSeen: DAY,
+    lastSeen: DAY,
     exampleTxHash: '0x1',
     exampleBlockNumber: 1,
-    exampleAccount: '0xaccount',
-    exampleCalldata: '0xaaaaaaaa',
+    exampleAccount: null,
     ...overrides,
   }
 }
 
-const ADDRESS = '0x00000000000000000000000000000000000000aa'
+function counted(timestamp: UnixTime, count: number): CountedUopsRecord {
+  return { projectId: BASE, timestamp, count }
+}
 
-function multicall(signature: string, args: unknown[]): string {
+/** An ERC-7579 execute call of the call type, with a batch of executions */
+function execute(
+  callType: '0x01' | '0x02',
+  executions: { target: string; value: bigint; callData: string }[],
+): string {
   return encodeFunctionData({
-    abi: [parseAbiItem(signature) as AbiFunction],
-    args,
+    abi: parseAbi(['function execute(bytes32 execMode, bytes calldata)']),
+    args: [
+      `${callType}${'0'.repeat(62)}` as `0x${string}`,
+      encodeAbiParameters(
+        [
+          {
+            type: 'tuple[]',
+            components: [
+              { name: 'target', type: 'address' },
+              { name: 'value', type: 'uint256' },
+              { name: 'callData', type: 'bytes' },
+            ],
+          },
+        ],
+        [executions as never],
+      ),
+    ],
   })
-}
-
-function contractRecord(contract: string, calldata: string): UnreadUopsRecord {
-  return record({
-    kind: 'contract',
-    contract,
-    selector: calldata.slice(0, 10),
-    exampleAccount: null,
-    exampleCalldata: calldata,
-  })
-}
-
-function counted(
-  chain: string,
-  timestamp: UnixTime,
-  count: number,
-): CountedUopsRecord {
-  return { chain, timestamp, count }
 }
