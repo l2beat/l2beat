@@ -6,6 +6,7 @@ import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { manifest } from '~/utils/Manifest'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import { pinTvsRange } from '../../layer2s/tvs/utils/pinTvsRange'
 import { getPrivacyProjects } from '../getPrivacyProjects'
@@ -86,7 +87,7 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
         id: project.id,
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
-        href: `/privacy/projects/${project.slug}`,
+        href: getProjectPath(project.slug),
         exitWindow: project.privacyInfo.exitWindow.channels.onchain,
         valueSecured: tvs?.values.get(project.id),
         flows: hasIndexedFlows(project)
