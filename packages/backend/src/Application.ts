@@ -60,11 +60,14 @@ export class Application {
     const dataAvailabilityModule = initDataAvailabilityModule(deps)
     const appStateModule = createAppStateModule()
 
+    const activityModule = initActivityModule(deps)
+
     const modulesWithTrpc = [
       appStateModule,
       interopModule,
       trackedTxsModule,
       dataAvailabilityModule,
+      activityModule,
     ]
 
     const trpcContributions = modulesWithTrpc.flatMap((module) =>
@@ -77,7 +80,7 @@ export class Application {
 
     // All-modules entrypoint
     const modules: (ApplicationModule | undefined)[] = [
-      initActivityModule(deps),
+      activityModule,
       dataAvailabilityModule,
       createUpdateMonitorModule(deps),
       createWatchMonitorModule(deps),

@@ -252,6 +252,10 @@ const navGroups: NavigationGroup[] = [
             title: 'DA tracking',
             url: '/website/status/da-tracking',
           },
+          {
+            title: 'UOPS coverage',
+            url: '/website/status/uops',
+          },
         ],
       },
     ],
