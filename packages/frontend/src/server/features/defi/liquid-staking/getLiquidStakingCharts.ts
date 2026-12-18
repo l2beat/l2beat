@@ -103,8 +103,9 @@ export interface LiquidStakingTvlChart {
   /** Oldest first. */
   days: TvlBreakdown[]
   /**
-   * The largest staking companies' stake around those days, to split the
-   * rest of the stake by; absent for one project, and when stale.
+   * The largest staking companies' stake on each of those days, to split
+   * the rest of the stake by; absent for one project, without a day, and
+   * when stale.
    */
   companiesHistory?: StakingCompaniesHistory
 }
@@ -114,15 +115,12 @@ export async function getLiquidStakingTvlChart(
   params: LiquidStakingChartsParams,
 ): Promise<LiquidStakingTvlChart> {
   const days = await getLiquidStakingTvlDays(params)
-  const first = days.at(0)
-  const last = days.at(-1)
   return {
     days,
     companiesHistory:
-      params.projectId === undefined && first && last
+      params.projectId === undefined && days.length > 0
         ? await getStakingCompaniesHistory(
-            UnixTime(first.timestamp),
-            UnixTime(last.timestamp),
+            days.map((day) => UnixTime(day.timestamp)),
           )
         : undefined,
   }

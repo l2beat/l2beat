@@ -1,4 +1,3 @@
-import { UnixTime } from '@l2beat/shared-pure'
 import type { StakingCompanyShare } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { StakingCompaniesHistory } from '~/server/features/defi/liquid-staking/getStakingCompaniesHistory'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
@@ -14,12 +13,12 @@ export interface OthersSplit {
 }
 
 /**
- * Other stakers split on each day that has them, by the day's timestamp. A
- * company's part is its share of all stake in the dataset's frame of that
- * day, applied to our stake, without the ETH behind a token of its own that
- * the chart draws as a protocol. The largest first, each cut to what is
- * still left of the other stakers, as their data and ours are not read at
- * the same moment.
+ * Other stakers split on each day that has them, by the day's timestamp.
+ * `history` is of the same days as `rows`, in their order. A company's part
+ * is its share of all stake in the dataset that day, applied to our stake,
+ * without the ETH behind a token of its own that the chart draws as a
+ * protocol. The largest first, each cut to what is still left of the other
+ * stakers, as their data and ours are not read at the same moment.
  */
 export function splitOthers(
   rows: TvlBreakdown[],
@@ -27,19 +26,15 @@ export function splitOthers(
   history: StakingCompaniesHistory,
 ): Map<number, OthersSplit> {
   const split = new Map<number, OthersSplit>()
-  const frameDays = history.timestamps.map((timestamp) =>
-    UnixTime.toStartOf(UnixTime(timestamp), 'day'),
-  )
-  for (const row of rows) {
+  for (const [day, row] of rows.entries()) {
     if (row.others === null || row.staked === null) continue
-    const frame = getFrameOf(frameDays, row.timestamp)
-    const total = history.totalEth[frame] ?? 0
+    const total = history.totalEth[day] ?? 0
     const parts: Record<string, number> = {}
     let left = row.others
     for (const company of companies) {
       const series = history.companies[company.id]
       if (!series || total <= 0) continue
-      const stake = ((series[frame] ?? 0) / total) * row.staked
+      const stake = ((series[day] ?? 0) / total) * row.staked
       const token = company.token ? (row.projects[company.token.id] ?? 0) : 0
       const part = Math.min(Math.max(stake - token, 0), left)
       parts[company.id] = part
@@ -48,18 +43,6 @@ export function splitOthers(
     split.set(row.timestamp, { companies: parts, rest: left })
   }
   return split
-}
-
-/**
- * The frame read on a day, as an index. A day without one, as the latest
- * days are until their release, has the last frame before it; a day before
- * every frame has the first.
- */
-function getFrameOf(frameDays: number[], day: number): number {
-  return Math.max(
-    frameDays.findLastIndex((frameDay) => frameDay <= day),
-    0,
-  )
 }
 
 /**

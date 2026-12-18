@@ -8,54 +8,51 @@ import {
 } from './getStakingCompanies'
 
 /**
- * The stake of the largest staking organisations at the frames of the
- * dataset, which reads the chain once a day, at noon UTC: those of a range
- * of days, oldest first.
+ * The stake of the largest staking organisations on each day of a chart, in
+ * the dataset, which reads the chain once a day, at noon UTC: a value per
+ * day, in the days' order.
  */
 export interface StakingCompaniesHistory {
-  /** Unix seconds of each frame. */
-  timestamps: number[]
-  /** All ETH staked at each frame, in the dataset. */
+  /** All ETH staked on each day, in the dataset. */
   totalEth: number[]
-  /** By organisation id, its ETH at each frame, its token's ETH included. */
+  /** By organisation id, its ETH on each day, its token's ETH included. */
   companies: Record<string, number[]>
 }
 
-/** For the days from `from` to `to`; none when there is none or it is stale. */
+/** For `days`, oldest first; none when there is none or it is stale. */
 export async function getStakingCompaniesHistory(
-  from: UnixTime,
-  to: UnixTime,
+  days: UnixTime[],
 ): Promise<StakingCompaniesHistory | undefined> {
   const frames = env.MOCK
     ? getMockFrames()
     : await getDb().ethereumStakingCompaniesHistory.getAll()
-  return toStakingCompaniesHistory(frames, from, to, UnixTime.now())
+  return toStakingCompaniesHistory(frames, days, UnixTime.now())
 }
 
 /**
- * The frames of the days from `from` to `to`, each read on its day, with
- * the last one before `from` when that day has none: a day without a frame
- * is drawn as the last one before it. Hidden on the snapshot's terms: it
- * runs to the same day, and is drawn only with the snapshot's companies.
+ * Each day's stake from the frame read on that day. A day without one, as
+ * the latest days are until their release, has the last frame before it; a
+ * day before every frame has the first. Both are oldest first. Hidden on
+ * the snapshot's terms: it runs to the same day, and is drawn only with the
+ * snapshot's companies.
  */
 export function toStakingCompaniesHistory(
   frames: EthereumStakingCompaniesHistoryRecord[],
-  from: number,
-  to: number,
+  days: number[],
   now: number,
 ): StakingCompaniesHistory | undefined {
   const latest = frames.at(-1)
   if (!latest || now - latest.timestamp > STAKING_COMPANIES_MAX_AGE) {
     return undefined
   }
-  const dayOf = (frame: EthereumStakingCompaniesHistoryRecord) =>
-    UnixTime.toStartOf(frame.timestamp, 'day')
-  const first = frames.findLastIndex((frame) => dayOf(frame) <= from)
-  const last = frames.findLastIndex((frame) => dayOf(frame) <= to)
-  const shown = frames.slice(Math.max(first, 0), Math.max(last, 0) + 1)
+  let index = 0
+  const shown = days.map((day) => {
+    // A day's frame is never before that of the day before it.
+    while (isReadBy(frames[index + 1], day)) index++
+    return frames[index] ?? latest
+  })
   const ids = new Set(shown.flatMap((frame) => Object.keys(frame.companies)))
   return {
-    timestamps: shown.map((frame) => frame.timestamp),
     totalEth: shown.map((frame) => frame.totalEth),
     companies: Object.fromEntries(
       [...ids].map((id) => [
@@ -64,6 +61,16 @@ export function toStakingCompaniesHistory(
       ]),
     ),
   }
+}
+
+/** Whether there is a frame, read on the day or before it. */
+function isReadBy(
+  frame: EthereumStakingCompaniesHistoryRecord | undefined,
+  day: number,
+): boolean {
+  return (
+    frame !== undefined && UnixTime.toStartOf(frame.timestamp, 'day') <= day
+  )
 }
 
 /**

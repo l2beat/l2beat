@@ -12,15 +12,19 @@ import {
   splitOthers,
 } from './companyLayers'
 
-const { DAY, HOUR } = UnixTime
-/** A frame read at noon of day 1, and one at noon of day 2. */
+const { DAY } = UnixTime
+/** Of day 1 and of day 2. */
 const HISTORY: StakingCompaniesHistory = {
-  timestamps: [DAY + 12 * HOUR, 2 * DAY + 12 * HOUR],
   totalEth: [1_000, 2_000],
   companies: {
     bitmine: [0, 400],
     coinbase: [300, 400],
   },
+}
+/** Of day 2 alone. */
+const DAY_2: StakingCompaniesHistory = {
+  totalEth: [2_000],
+  companies: { bitmine: [400], coinbase: [400] },
 }
 
 describe(splitOthers.name, () => {
@@ -29,7 +33,7 @@ describe(splitOthers.name, () => {
     const split = splitOthers(
       [row(2 * DAY, 2_200)],
       [company('bitmine'), company('coinbase')],
-      HISTORY,
+      DAY_2,
     )
 
     expect(split.get(2 * DAY)).toEqual({
@@ -38,7 +42,7 @@ describe(splitOthers.name, () => {
     })
   })
 
-  it('reads each day from the frame read on it', () => {
+  it("reads each day from the history's value of that day", () => {
     const split = splitOthers(
       [row(DAY, 1_500), row(2 * DAY, 2_000)],
       [company('bitmine'), company('coinbase')],
@@ -52,22 +56,11 @@ describe(splitOthers.name, () => {
     })
   })
 
-  it('reads a day without a frame from the last one before it, or from the first', () => {
-    const split = splitOthers(
-      [row(0, 1_000), row(4 * DAY, 2_000)],
-      [company('coinbase')],
-      HISTORY,
-    )
-
-    expect(split.get(0)?.companies).toEqual({ coinbase: 300 })
-    expect(split.get(4 * DAY)?.companies).toEqual({ coinbase: 400 })
-  })
-
   it('leaves out the ETH behind a token the chart draws on its own', () => {
     const split = splitOthers(
       [row(2 * DAY, 2_000, { lido: 500, cbeth: 150 })],
       [company('coinbase', 'cbeth')],
-      HISTORY,
+      DAY_2,
     )
 
     expect(split.get(2 * DAY)).toEqual({
@@ -80,7 +73,7 @@ describe(splitOthers.name, () => {
     const split = splitOthers(
       [row(2 * DAY, 2_000, { lido: 500, cbeth: 450 })],
       [company('coinbase', 'cbeth')],
-      HISTORY,
+      DAY_2,
     )
 
     expect(split.get(2 * DAY)?.companies).toEqual({ coinbase: 0 })
@@ -90,7 +83,7 @@ describe(splitOthers.name, () => {
     const split = splitOthers(
       [row(2 * DAY, 2_000, { lido: 1_500 })],
       [company('bitmine'), company('coinbase')],
-      HISTORY,
+      DAY_2,
     )
 
     expect(split.get(2 * DAY)).toEqual({
@@ -100,9 +93,23 @@ describe(splitOthers.name, () => {
   })
 
   it('leaves a company without a history with the rest', () => {
-    const split = splitOthers([row(2 * DAY, 2_000)], [company('okx')], HISTORY)
+    const split = splitOthers([row(2 * DAY, 2_000)], [company('okx')], DAY_2)
 
     expect(split.get(2 * DAY)).toEqual({ companies: {}, rest: 1_500 })
+  })
+
+  it('reads a day after a skipped one from its own place in the history', () => {
+    const split = splitOthers(
+      [toBreakdown({ ...row(DAY, 1_000), staked: null }), row(2 * DAY, 2_000)],
+      [company('bitmine'), company('coinbase')],
+      HISTORY,
+    )
+
+    expect([...split.keys()]).toEqual([2 * DAY])
+    expect(split.get(2 * DAY)?.companies).toEqual({
+      bitmine: 400,
+      coinbase: 400,
+    })
   })
 
   it('skips a day without the stake or without the other stakers', () => {
@@ -139,7 +146,7 @@ describe(getDrawnCompanies.name, () => {
 
 describe(getCompanyLayers.name, () => {
   const companies = [company('bitmine'), company('coinbase', 'cbeth')]
-  const split = splitOthers([row(2 * DAY, 2_000)], companies, HISTORY)
+  const split = splitOthers([row(2 * DAY, 2_000)], companies, DAY_2)
   const layers = getCompanyLayers(companies, split, {})
 
   it("reads each company's part and the rest from the split", () => {
