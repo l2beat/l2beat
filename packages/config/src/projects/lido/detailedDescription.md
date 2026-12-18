@@ -1,27 +1,31 @@
-Lido is Ethereum’s largest liquid staking protocol. Users deposit ETH and receive stETH, a rebasing ERC-20 whose balance equals `shares × shareRate`, so its total supply tracks the protocol’s total pooled ETH. wstETH is an immutable, adminless wrapper where 1 wstETH permanently equals one stETH share; its value changes only through the stETH contract it points to.
+When you deposit ETH, Lido gives you shares in its pooled stake. Your stETH balance equals your shares multiplied by the current share rate. Wrapping stETH fixes your wstETH balance while the amount of stETH you can redeem per token changes.
 
 ### Staking and node operators
 
-Deposited ETH is buffered in the Lido contract, then routed by the StakingRouter across {{stakingModules}} staking modules — the curated Node Operators Registry, Simple DVT, the permissionless Community Staking Module, the MaxEB Curated Module v2, and a second Community Staking Module for 0x02 (compounding) validators. Withdrawal credentials for pooled validators are set by the router to the protocol’s WithdrawalVault, not by operators, so operators can never redirect user principal. Their misbehavior can only degrade yield (socialized to stETH holders), they post a bond in the newer modules (CSM/CMv2), and their validators can be force-exited via EIP-7002.
+The StakingRouter distributes buffered ETH across {{stakingModules}} modules. Some select operators and others let anyone join by posting a bond. The router directs validator withdrawals to the protocol’s WithdrawalVault. Operators cannot redirect those withdrawals. Penalties can still reduce your balance when a bond falls short. The protocol can request validator exits through EIP-7002.
 
 ![Lido deposit flow](/images/architecture/lido-deposits.png#center)
 
-### The oracle and the EL↔CL boundary
+### Who reports balances?
 
-Because validator balances, exits and slashings live on the consensus layer, Lido bridges that boundary two ways: a {{oracleMembers}}-member oracle committee (quorum {{oracleQuorum}} of {{oracleMembers}}, the same members across all consensus instances) that reports aggregate balances and drives the daily rebase and withdrawal finalization; and trustless EIP-4788 beacon-root proofs for facts about specific validators. Each committee seat is an Execution Delegation Framework DelegationContract rather than a key: its current delegate (a hot key) submits reports through it, while the seat’s immutable owner can revoke the delegate instantly and install a new one after a {{delegationCooldownDays}}-day cooldown without a DAO vote. Only the DAO can add or remove seats. A malicious oracle quorum is bounded by the OracleReportSanityChecker, which clamps per-report rebase and consensus-layer balance change within on-chain limits — it can degrade or freeze, but principal theft is tightly bounded. If the oracle committee stops reporting, rebases and withdrawal finalization stop.
+Lido needs agreement from {{oracleQuorum}} of {{oracleMembers}} oracle members to update balances and finalize withdrawals. The OracleReportSanityChecker limits how much reported balances and the share rate can change. Beacon root proofs (EIP-4788) verify facts about individual validators. They cannot replace the committee’s aggregate report.
 
-### Deposits, DSM and withdrawals
+The DAO controls committee membership. Each seat has an owner who can revoke its reporting key immediately and replace it after {{delegationCooldownDays}} days.
 
-Deposits of pooled ETH into new validators flow only through the Deposit Security Module (stVaults deposit through the PredepositGuarantee instead): {{dsmGuardians}} guardians (quorum {{dsmQuorum}}), whose seats are DelegationContracts with the same owner and delegate model as the oracle seats, sign off on the current deposit-contract root and key set before each deposit, guarding against the [deposit-frontrunning attack](https://hackmd.io/@lido/HJfjMgW56), in which a node operator pre-registers one of its validator keys with its own withdrawal credentials so that Lido’s deposit to that key would end up under the operator’s control; any single guardian can pause deposits or unvet a module’s signing keys, and only the DAO can unpause. Withdrawals are requested into the WithdrawalQueue (minting an unstETH NFT) and can only be finalized inside the oracle report, paying the lesser of the rate at request time and the report’s share rate.
+### Deposits and withdrawals
+
+Before Lido funds new validators, {{dsmQuorum}} of {{dsmGuardians}} Deposit Security Module guardians must confirm the deposit root and validator keys. This protects against [deposit frontrunning](https://hackmd.io/@lido/HJfjMgW56). Any guardian can pause these deposits. Only the DAO can resume them.
+
+When you request a withdrawal, the queue gives you a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
 
 ![Lido withdrawal flow](/images/architecture/lido-withdrawals.png#center)
 
-### stVaults (Lido V3)
+### stVaults
 
-Isolated StakingVaults let operators mint stETH against 0x02-credential collateral, over-collateralized per tier, capped at {{vaultShareCap}}% of stETH shares per vault and a global {{externalRatioCap}}% external-ratio cap in the Lido contract. Bad debt can only be socialized to stETH holders through a role-gated committee process with an LDO objection window.
+Operators can also mint stETH against collateral in separate staking vaults. Each vault can account for up to {{vaultShareCap}}% of stETH shares. Lido caps the combined external share at {{externalRatioCap}}%. A committee can spread bad debt across stETH holders after giving LDO holders time to object.
 
-### Governance and Dual Governance
+### Dual Governance
 
-The Lido DAO can redirect the protocol by upgrading LidoLocator through the DAO Agent. Aragon Voting submits proposals to the Dual Governance timelock. Scheduling requires a {{dgSubmitDays}}-day wait. In emergency mode, the Emergency Execution Committee can skip the additional {{dgScheduleDays}}-day wait after scheduling. Until {{emergencyEnd}}, emergency committees can freeze execution or reset governance to a fallback without a veto.
+The DAO can replace contracts by upgrading LidoLocator through the DAO Agent. Aragon Voting submits proposals to the Dual Governance timelock. Scheduling requires a {{dgSubmitDays}}-day wait. In emergency mode, the Emergency Execution Committee can skip the additional {{dgScheduleDays}}-day wait after scheduling.
 
-stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, they can exit before a contested proposal executes.
+stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, they can exit before a contested proposal executes. Until {{emergencyEnd}}, emergency committees can freeze execution or switch to fallback governance without these protections.

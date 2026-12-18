@@ -49,8 +49,7 @@ export const fynd: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description:
-      "Fynd is a DEX aggregator by Propeller Heads. Its server finds a route across DEX pools and returns one transaction for an immutable router, which the user's own wallet sends.",
+    description: `Fynd finds a swap route across exchanges. Your wallet signs the transaction supplied by its server. A ${executorSetter} multisig can add new executors to the router after ${executorDelay}.`,
     detailedDescription: readProjectMarkdown('fynd', 'detailedDescription', {
       executorDelay,
       feeCalculatorDelay,

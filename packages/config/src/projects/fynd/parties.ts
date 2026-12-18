@@ -5,37 +5,49 @@
 
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
+const swapApp = {
+  title: 'Quote, approval and swap requests in the hosted app',
+  url: 'https://swap.fynd.xyz/_next/static/chunks/1halvvnmqmcc1.js',
+  checked: '2026-12-15',
+}
+
 export function fyndParties(v: {
   executorDelay: string
   executorSetter: string
 }) {
   return defineParties({
+    scope:
+      'Swap ERC-20 tokens on Ethereum through swap.fynd.xyz. We assume your wallet shows the target, token, spender and amount independently. We assume you start without outstanding router allowances.',
     public: {
       see: {
         sentiment: 'neutral',
-        text: 'Swaps are public by design.',
+        text: 'Swaps are public. The server also receives your address and trade terms for quotes you decline.',
       },
     },
     app: {
       take: {
         sentiment: 'warning',
-        text: 'The hosted page can request a different approval. Check the token, spender and amount in your wallet for both approvals and permits.',
+        text: 'The page can request a different spender or amount. Check both the token approval and any Permit2 signature before signing.',
+        sources: [swapApp, { contract: 'Permit2' }],
       },
     },
     servers: {
       stop: {
         sentiment: 'warning',
-        text: 'The quote server can refuse listed wallets or restrict tokens by region. The router itself takes calls from anyone.',
+        text: 'If Fynd refuses a quote, you can read pool prices and build a router call yourself. You must set your own minimum output.',
+        sources: [
+          { contract: 'TychoRouterV3', title: 'Public swap functions' },
+          {
+            title: 'Fynd routing server',
+            url: 'https://github.com/propeller-heads/fynd/tree/21bb963d',
+          },
+        ],
       },
       take: {
         sentiment: 'warning',
-        text: 'Fynd supplies the swap transaction. Even if you check the approval, Fynd can redirect the output through the receiver encoded in the swap.',
+        text: 'Fynd supplies the receiver and minimum output in the transaction. Checking the approval alone cannot prevent Fynd from redirecting the output.',
         sources: [
-          {
-            title: 'Fynd passes the quoted transaction to the wallet',
-            url: 'https://swap.fynd.xyz/_next/static/chunks/1halvvnmqmcc1.js',
-            checked: '2026-12-15',
-          },
+          swapApp,
           {
             contract: 'TychoRouterV3',
             title: 'Swap receiver and minimum output',
@@ -46,11 +58,15 @@ export function fyndParties(v: {
     keyholders: {
       stop: {
         sentiment: 'bad',
-        text: 'Any pauser can halt swaps immediately. The router holds no balance for you between swaps.',
+        text: 'Any pauser can halt swaps immediately. You keep tokens in your wallet, but unused approvals remain active.',
+        sources: [
+          { contract: 'TychoRouterV3', title: 'Swap pause checks' },
+          { section: 'permissions' },
+        ],
       },
       take: {
         sentiment: 'bad',
-        text: `The ${v.executorSetter} multisig can activate a new executor after ${v.executorDelay}. That executor can spend unused router approvals even if you cancelled the swap.`,
+        text: `The ${v.executorSetter} multisig can add an executor that spends unused router allowances after ${v.executorDelay}. Cancelling the swap leaves a confirmed direct approval in place.`,
         sources: [
           {
             contract: 'TychoRouterV3',

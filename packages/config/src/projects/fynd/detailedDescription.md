@@ -1,25 +1,28 @@
-Fynd finds a route for a swap across DEX pools and returns one transaction that the user's own wallet sends. Nobody holds the funds between transactions. The user trusts the app and the quote server for what that transaction says, and a multisig for which executors the router runs.
+Fynd quotes a swap across exchanges. Your wallet sends a single transaction that settles it. The server chooses the trade terms. A multisig controls which contracts can run code inside the router.
 
-### Architecture
+### From quote to settlement
 
-Fynd is a routing server built on Tycho, Propeller Heads' indexer and simulation library for DEX pools. It settles through the TychoRouterV3 contract, which has no upgrade path. For each hop the router runs an executor contract by delegatecall. A FeeCalculator contract computes the router's fees.
+1. The app sends the token pair, amount, slippage and wallet address to Fynd.
+2. The server returns the router and Permit2 addresses, input amount and transaction. It sets the route, receiver and minimum output.
+3. Your wallet authorizes spending as described below.
+4. TychoRouterV3 pulls the input, swaps it through each pool, deducts fees and pays the receiver. The transaction reverts if the output after fees falls below the encoded minimum.
 
-### Flow
+### What survives cancellation?
 
-1. The app sends token pair, amount, slippage and the wallet address to the quote server.
-2. For ERC-20 swaps, wallets without code grant Permit2 unlimited approval if needed. They sign a separate router permit for the quoted amount. Wallets with code approve the router directly for that amount.
-3. The server supplies the router and Permit2 addresses, the input amount and the transaction. The transaction encodes the route, receiver and minimum output.
-4. The wallet sends it. The router pulls the input, runs each hop, takes fees from the output and pays the receiver.
-5. The router reverts when the output after fees is below the minimum.
+Wallets without code grant Permit2 an unlimited token allowance when needed. A separate signed permit limits the router to the quoted amount. Check both spenders.
 
-### Roles
+Wallets with code approve the router directly for the quoted amount. Cancelling the swap leaves that approval in place. Revoke any unused allowance.
 
-Unpausers grant and revoke the pauser role. All other roles administer themselves. Nobody holds the general admin role. New executors become active {{executorDelay}} after approval. The executor setter can remove them immediately. A fee setter changes fee values at once and replaces the FeeCalculator after {{feeCalculatorDelay}}. Pausers halt the router, and an unpauser resumes it. A direct approval survives cancellation of the swap. Revoke unused allowances on the router.
+### Who controls execution?
+
+TychoRouterV3 has no upgrade function. It runs each swap executor in the router’s own context using delegatecall. The executor setter can remove executors immediately or add them after {{executorDelay}}.
+
+Pausers can halt the router. Unpausers resume it and control who can pause. Other roles administer themselves. Nobody holds the general admin role.
 
 ### App
 
-swap.fynd.xyz is a hosted web app whose source is not public. Fynd and Tycho are published under the source-available Fynd License. Anyone can call the router directly or run their own Fynd server.
+The hosted app at swap.fynd.xyz has no public source. The routing server uses Tycho to index and simulate trades. Both server and indexer are available under the Fynd License.
 
 ### Fees
 
-Output above the amount the quote expected goes to the fee receiver. The fee setter controls the output fee and the router’s share of each integrator fee, both capped at 100%. The swap must still meet the minimum output.
+The fee receiver collects output above the quote. The fee setter can immediately change the output fee and the router’s share of integrator fees, each up to 100%. Replacing the FeeCalculator takes {{feeCalculatorDelay}}. The minimum output still applies.
