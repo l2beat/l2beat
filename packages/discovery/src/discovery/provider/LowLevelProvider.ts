@@ -429,6 +429,13 @@ function isServerError(e: unknown): boolean {
   const parsed = topLevelEthersError.safeParse(e)
   if (parsed.success) {
     const topError = parsed.data
+    const nestedStatus =
+      topError.error && 'status' in topError.error
+        ? topError.error.status
+        : undefined
+    if (topError.status === 403 || nestedStatus === 403) {
+      return false
+    }
     let isServerError = false
     if (topError.error !== undefined && 'code' in topError.error) {
       isServerError ||= topError.error.status >= 400
