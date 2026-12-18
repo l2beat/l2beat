@@ -41,11 +41,13 @@ export class UopsRecount {
 
   constructor(private readonly $: Dependencies) {}
 
-  /** The day's recounted UOPS, or the reason nothing can be published for it */
+  /**
+   * The day's recounted UOPS with every hour of it, or the reason nothing can
+   * be published for it. The hours still stored are checked by `checkHours`.
+   */
   async run(
     row: ActivityRecord,
     rows: ActivityRecord[],
-    retained: HourlyActivityRecord[],
     allowDecrease: boolean,
   ) {
     const { db, projectId, rpc, counter, share } = this.$
@@ -134,16 +136,32 @@ export class UopsRecount {
     if (uopsCount < count) return 'Below transaction count'
     if (!allowDecrease && uopsCount < row.uopsCount)
       return 'Unexpected decrease in UOPS'
-    const published = new Map<number, Tally>()
-    for (const original of retained) {
-      const hour = hours.get(original.timestamp) ?? { count: 0, uopsCount: 0 }
-      if (hour.count !== original.count)
-        return 'Hourly transaction count differs'
-      if (hour.uopsCount < hour.count) return 'Below hourly transaction count'
-      if (!allowDecrease && hour.uopsCount < (original.uopsCount ?? 0))
-        return 'Unexpected hourly decrease in UOPS'
-      published.set(original.timestamp, hour)
-    }
-    return { uopsCount, hours: published }
+    return { uopsCount, hours }
   }
+}
+
+/**
+ * A recounted day cut down to the hours still stored, or the reason nothing
+ * can be published for it. Hours are pruned over time, so the caller passes
+ * the rows it holds locked: a reason found in an hour that is gone by then
+ * would skip the day for nothing.
+ */
+export function checkHours(
+  recounted: { uopsCount: number; hours: Map<number, Tally> },
+  retained: HourlyActivityRecord[],
+  allowDecrease: boolean,
+) {
+  const hours = new Map<number, Tally>()
+  for (const original of retained) {
+    const hour = recounted.hours.get(original.timestamp) ?? {
+      count: 0,
+      uopsCount: 0,
+    }
+    if (hour.count !== original.count) return 'Hourly transaction count differs'
+    if (hour.uopsCount < hour.count) return 'Below hourly transaction count'
+    if (!allowDecrease && hour.uopsCount < (original.uopsCount ?? 0))
+      return 'Unexpected hourly decrease in UOPS'
+    hours.set(original.timestamp, hour)
+  }
+  return { uopsCount: recounted.uopsCount, hours }
 }

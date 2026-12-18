@@ -16,7 +16,7 @@ import { UOPS_RULES_HASH } from '../services/uops/uopsRulesHash'
 import { getClosedHeight } from './ClosedDayIndexer'
 import { RpcShare } from './RpcShare'
 import type { UopsBackfillNotifier } from './UopsBackfillNotifier'
-import { UopsRecount } from './UopsRecount'
+import { checkHours, UopsRecount } from './UopsRecount'
 import { type UopsBackfillRequest, validateBackfill } from './uopsBackfills'
 
 interface Dependencies {
@@ -256,14 +256,8 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       [projectId],
       [day, day + UnixTime.DAY - 1],
     )
-    const recounted =
-      row &&
-      (await this.recount.run(
-        row,
-        rows,
-        hours,
-        requests.every((c) => c.properties.allowDecrease),
-      ))
+    const allowDecrease = requests.every((c) => c.properties.allowDecrease)
+    const recounted = row && (await this.recount.run(row, rows, allowDecrease))
 
     return async () => {
       // Another deployment can finish, cancel or add a request during the RPC calls.
@@ -313,10 +307,13 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       )
 
       this.advancing = requests
-      if (!row || typeof recounted !== 'object') {
-        // A closed day without a row will never get one.
-        this.skipReason =
-          typeof recounted === 'string' ? recounted : 'No published activity'
+      const published =
+        typeof recounted === 'object'
+          ? checkHours(recounted, retained, allowDecrease)
+          : // A closed day without a row will never get one.
+            (recounted ?? 'No published activity')
+      if (typeof published === 'string') {
+        this.skipReason = published
         // Logged before the cursor is saved, so no restart can lose the skip.
         this.logger.warn('Skipping a UOPS backfill day', {
           date: toDate(from),
@@ -326,20 +323,18 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         return from
       }
 
-      for (const hour of retained) {
-        const count = recounted.hours.get(hour.timestamp)
+      for (const [timestamp, { uopsCount }] of published.hours) {
         assert(
-          count !== undefined &&
-            (await db.hourlyActivity.updateUopsCount(
-              projectId,
-              hour.timestamp,
-              count.uopsCount,
-            )),
+          await db.hourlyActivity.updateUopsCount(
+            projectId,
+            timestamp,
+            uopsCount,
+          ),
           'Lost locked hour',
         )
       }
       assert(
-        await db.activity.updateUopsCount(projectId, day, recounted.uopsCount),
+        await db.activity.updateUopsCount(projectId, day, published.uopsCount),
         'Lost locked day',
       )
       return from

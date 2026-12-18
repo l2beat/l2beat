@@ -443,6 +443,18 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect((await published()).hours).toEqual([])
     expect((await published()).days[0].uopsCount).toEqual(2)
   })
+  // Why: a skip is final, and an hour that is gone when the day is saved
+  // has nothing left to be wrong about.
+  it('publishes a day whose failing hour was pruned during the recount', async () => {
+    await db.hourlyActivity.addMany([{ ...hours[0], count: 1, uopsCount: 0 }])
+    const worker = await start()
+    onBlock = async () => {
+      await db.hourlyActivity.deleteAll()
+    }
+    await worker.update(first, first)
+    expect((await published()).days[0].uopsCount).toEqual(2)
+    expect(messages).toEqual([])
+  })
   it('recounts overlaps once and requires all requests to allow a decrease', async () => {
     const worker = await start([
       range,

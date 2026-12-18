@@ -20,16 +20,14 @@ const row = {
   count: 500,
   uopsCount: 500,
 }
-const retained = [0, 4].map((hour) => ({
-  projectId,
-  timestamp: day + hour * UnixTime.HOUR,
-  count: hour === 4 ? 20 : 120,
-  uopsCount: hour === 4 ? 20 : 120,
-}))
+// Two blocks a minute: four full hours and ten blocks in the fifth
 const complete = {
   uopsCount: 500,
   hours: new Map(
-    retained.map((h) => [h.timestamp, { count: h.count, uopsCount: h.count }]),
+    [120, 120, 120, 120, 20].map((count, hour) => [
+      day + hour * UnixTime.HOUR,
+      { count, uopsCount: count },
+    ]),
   ),
 }
 
@@ -106,7 +104,7 @@ describe(UopsRecount.name, () => {
     onBlock = (n) => {
       if (n === at) throw new Error('RPC failed')
     }
-    await expect(recount().run(row, [row], retained, false)).toBeRejectedWith(
+    await expect(recount().run(row, [row], false)).toBeRejectedWith(
       'RPC failed',
     )
     onBlock = () => {}
@@ -117,21 +115,21 @@ describe(UopsRecount.name, () => {
   // between two deployments, so starting over would never finish it.
   it('goes on from its checkpoint after a restart', async () => {
     await interrupt(1230)
-    expect(await recount().run(row, [row], retained, false)).toEqual(complete)
+    expect(await recount().run(row, [row], false)).toEqual(complete)
     expect(calls[0]).toEqual(1200)
     expect(calls.length).toEqual(50)
   })
 
   it('starts the day over when the rules or the published row changed', async () => {
     await interrupt(1230)
-    expect(
-      await recount('other rules').run(row, [row], retained, false),
-    ).toEqual(complete)
+    expect(await recount('other rules').run(row, [row], false)).toEqual(
+      complete,
+    )
     expect(calls.length).toEqual(250)
 
     await interrupt(1230)
     const changed = { ...row, uopsCount: 499 }
-    await recount().run(changed, [changed], retained, false)
+    await recount().run(changed, [changed], false)
     expect(calls.length).toEqual(250)
   })
 
@@ -141,19 +139,19 @@ describe(UopsRecount.name, () => {
   // day without reading a block that has to link to it.
   it('saves no checkpoint after the last block of a day', async () => {
     const short = { ...row, end: 1199, count: 400, uopsCount: 400 }
-    await recount().run(short, [short], [], false)
+    await recount().run(short, [short], false)
     expect(checkpoint?.nextBlock).toEqual(1100)
   })
 
   it('drops a checkpoint the chain no longer links to', async () => {
     await interrupt(1230)
     hash = (n) => `reorged-${n}`
-    await expect(recount().run(row, [row], retained, false)).toBeRejectedWith(
+    await expect(recount().run(row, [row], false)).toBeRejectedWith(
       'Checkpoint does not link to the chain',
     )
     expect(checkpoint).toEqual(undefined)
     calls = []
-    expect(await recount().run(row, [row], retained, false)).toEqual(complete)
+    expect(await recount().run(row, [row], false)).toEqual(complete)
     expect(calls.length).toEqual(250)
   })
 })
