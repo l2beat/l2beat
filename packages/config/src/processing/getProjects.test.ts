@@ -836,25 +836,28 @@ describe('getProjects', () => {
             .flat()
             .map((c) => c.name),
         )
-        const shown = [
-          ...compliance.ladders.flatMap((ladder) =>
-            ladder.layers.flatMap((layer) =>
-              layer.rungs.flatMap((rung) =>
-                rung.powers.map((power) => ({ id: ladder.label, ...power })),
-              ),
+        const powers = compliance.ladders.flatMap((ladder) =>
+          ladder.layers.flatMap((layer) =>
+            layer.rungs.flatMap((rung) =>
+              rung.powers.map((power) => ({ id: ladder.label, ...power })),
             ),
           ),
-          ...(compliance.disclosure
-            ? [{ id: 'disclosure', ...compliance.disclosure }]
-            : []),
-        ]
-        for (const { id, text, source } of shown) {
+        )
+        for (const { id, text } of powers) {
           if (!text.endsWith('.') || /[.!?]\s/.test(text)) {
             problems.push(`${project.id} ${id}: not one sentence: ${text}`)
           }
           if (text.split(/\s+/).length > 25) {
             problems.push(`${project.id} ${id}: too long: ${text}`)
           }
+        }
+        const sourced = [
+          ...powers,
+          ...(compliance.disclosure
+            ? [{ id: 'disclosure', source: compliance.disclosure.source }]
+            : []),
+        ]
+        for (const { id, source } of sourced) {
           if ('contract' in source && !contractNames.has(source.contract)) {
             problems.push(
               `${project.id} ${id}: unknown contract ${source.contract}`,

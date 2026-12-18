@@ -19,9 +19,6 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
       url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.66',
     },
     level: 4,
-    text: "Vizor exports a viewing key that reveals the account's whole past and future activity and cannot be revoked.",
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
     source: {
       title: 'Vizor v0.0.61 release notes',
       url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.66/release_notes/v0.0.61.md',

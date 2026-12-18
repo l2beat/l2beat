@@ -36,12 +36,12 @@ const PRIVACY: Rung[] = [
     describe: () => "No one can view users' activity without their consent.",
   },
   {
-    label: 'Logged lens',
+    label: 'Logged admin view key',
     describe: (holders) =>
-      `${holders} can view users' activity without their consent, and the code records each access.`,
+      `${holders} can let someone view users' activity without their consent, and the code records each access.`,
   },
   {
-    label: 'Silent lens',
+    label: 'Admin view key',
     describe: (holders) =>
       `${holders} can view users' activity without their consent and without a record the user can check.`,
   },
@@ -49,7 +49,7 @@ const PRIVACY: Rung[] = [
 
 const FUNDS: Rung[] = [
   {
-    label: 'Nobody can stop exit',
+    label: 'Nobody can stop an exit',
     describe: () => 'No one can block or hold a withdrawal.',
   },
   {
@@ -87,7 +87,7 @@ const DISCLOSURE: PrivacyComplianceStanding[] = [
   {
     label: 'History and future',
     description:
-      "The user must reveal the account's whole past and future activity, and cannot take it back.",
+      "The user must irrevocably reveal the account's whole past and future activity.",
   },
 ]
 
@@ -159,8 +159,9 @@ function getRungs(
 }
 
 /**
- * "0xbow (ASP)" where the entity is known, "The screener key, holder not
- * identified," where it is not. An entity is named once, with all its roles.
+ * "0xbow (ASP)" where the entity is known, "The screener key (role-holding
+ * entity unknown)" where it is not. An entity is named once, with all its
+ * roles.
  */
 function nameHolders(holders: PrivacyComplianceHolder[]) {
   const entities = uniq(holders.flatMap(({ entity }) => entity ?? []))
@@ -171,7 +172,7 @@ function nameHolders(holders: PrivacyComplianceHolder[]) {
       return `${entity} (${uniq(roles.map(({ role }) => role)).join(', ')})`
     }),
     ...uniq(unnamed.map(({ role }) => role)).map(
-      (role) => `the ${role}, holder not identified,`,
+      (role) => `the ${role} (role-holding entity unknown)`,
     ),
   ]
   const subject = [names.slice(0, -1).join(', '), ...names.slice(-1)]

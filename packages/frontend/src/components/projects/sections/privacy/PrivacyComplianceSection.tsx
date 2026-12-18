@@ -9,7 +9,6 @@ import { Markdown } from '~/components/markdown/Markdown'
 import {
   COMPLIANCE,
   getComplianceLayerLabel,
-  getDisclosureChecks,
 } from '~/pages/privacy/complianceUi'
 import { cn } from '~/utils/cn'
 import { ProjectSection } from '../ProjectSection'
@@ -65,13 +64,11 @@ export function PrivacyComplianceSection({
         <Block title={COMPLIANCE.disclosureLabel}>
           {disclosure ? (
             <Standing title={disclosure.label}>
-              {disclosure.description} {disclosure.text}{' '}
-              {COMPLIANCE.disclosureTool}{' '}
+              {disclosure.description} {COMPLIANCE.disclosureTool}{' '}
               <CustomLink href={disclosure.tool.url}>
                 {disclosure.tool.name}
               </CustomLink>
-              . {getDisclosureChecks(disclosure).join('. ')}.{' '}
-              <SourceLink source={disclosure.source} />
+              . <SourceLink source={disclosure.source} />
             </Standing>
           ) : (
             <p className="text-paragraph-14 md:text-paragraph-15">

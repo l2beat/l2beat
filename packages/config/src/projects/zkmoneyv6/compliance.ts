@@ -5,7 +5,7 @@ const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/'
 export const zkMoneyV6Compliance = definePrivacyCompliance({
   description:
-    "The assessed wallet screens withdrawal recipients through Predicate, via zk.money, and stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate, and self-submitted sweeps and withdrawals skip it.\n\nThe name resolver screens deposit addresses and funders against OFAC before notifying the recipient on L2. A blocked payment leaves funds at an address unknown to the wallet. Recovery requires the recipient's own tooling to re-derive it and authorization from their L1 account. Screening happens only in these offchain services. A refused withdrawal can still go through an enclave the user runs and registers, though no public tooling for that exists yet. Aztec Labs' default resolver also learns the recipient of a payment made through a name, which a user avoids with another resolver or a deposit address from their own wallet.",
+    'The reference wallet screens withdrawal recipients through Predicate, via zk.money, and stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate. zk.money has no onchain censoring.\n\nA refused withdrawal can still go through an enclave the user runs and registers, though no public tooling for that exists yet.',
   privacy: [],
   funds: [
     {

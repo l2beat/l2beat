@@ -6,7 +6,7 @@ const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 
 export const hinkalCompliance = definePrivacyCompliance({
   description:
-    "Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors with Chainalysis. A depositor flagged later loses private transfers and can only withdraw publicly, to the address that deposited. The screening runs on Hinkal's servers, and the contracts check no addresses. The contracts accept a spend the user submits in public, but only Hinkal's SDK offers that, not the extension. Each relayed spend sends the relayer the commitments, amounts and nullifiers of its notes, and the relayer can refuse it. With the enclave key Hinkal can group the notes of each account, without the user's consent.",
+    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors with Chainalysis. The screening runs on Hinkal's servers: for the wallet services and relayers. The contracts accept any spend the user submits, but only Hinkal's SDK offers that, not the reference app. With the enclave key Hinkal can view the notes of each hinkal wallet user, without the user's consent.",
   privacy: [
     {
       rung: 1,

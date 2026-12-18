@@ -56,7 +56,7 @@ describe(definePrivacyCompliance.name, () => {
           {
             rungs: [
               {
-                label: 'Nobody can stop exit',
+                label: 'Nobody can stop an exit',
                 description: 'No one can block or hold a withdrawal.',
                 powers: [],
               },
@@ -93,7 +93,7 @@ describe(definePrivacyCompliance.name, () => {
     expect(
       layers.map((layer) => [layer.id, layer.rungs.map((rung) => rung.label)]),
     ).toEqual([
-      ['protocol', ['Nobody can stop exit']],
+      ['protocol', ['Nobody can stop an exit']],
       ['app', ['Frozen', 'Refused at entry, or public exit only']],
     ])
   })
@@ -112,7 +112,7 @@ describe(definePrivacyCompliance.name, () => {
     ]).layers
 
     expect(layer.rungs[0].description).toEqual(
-      "0xbow (ASP, relayer) and the screener key, holder not identified, can take users' funds.",
+      "0xbow (ASP, relayer) and the screener key (role-holding entity unknown) can take users' funds.",
     )
   })
 
@@ -131,7 +131,7 @@ describe(definePrivacyCompliance.name, () => {
     })
 
     expect(ladders[0].layers[0].rungs[0].description).toEqual(
-      "The auditor key, holder not identified, can view users' activity without their consent and without a record the user can check.",
+      "The auditor key (role-holding entity unknown) can view users' activity without their consent and without a record the user can check.",
     )
   })
 
@@ -143,9 +143,6 @@ describe(definePrivacyCompliance.name, () => {
       disclosure: {
         level: 2,
         tool: { name: 'The app', url: 'https://example.com/app' },
-        text: 'The app shares one account.',
-        verifiableWithoutOperator: true,
-        singleVerifier: true,
         source: { title: 'Docs', url: 'https://example.com' },
       },
     })

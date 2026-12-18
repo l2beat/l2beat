@@ -22,7 +22,7 @@ export const strk20Compliance = definePrivacyCompliance({
     {
       rung: 2,
       holders: [{ role: 'screener key' }],
-      text: 'The holder of the screener key must sign every deposit from a Starknet address, and nothing screens a withdrawal.',
+      text: 'The holder of the screener key must sign every deposit from a Starknet address, there are no screening checks at withdrawal.',
       source: {
         title: 'Deposits require a screening attestation',
         url: SNP + 'packages/privacy/src/interface.cairo#L530-L545',

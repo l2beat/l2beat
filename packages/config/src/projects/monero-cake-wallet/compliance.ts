@@ -6,9 +6,6 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
   disclosure: {
     tool: { name: 'Cake Wallet', url: 'https://cakewallet.com' },
     level: 1,
-    text: 'Cake Wallet shows a transaction key that proves one payment to one address on any Monero explorer.',
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
     source: {
       title: 'Prove a Monero payment',
       url: 'https://docs.cakewallet.com/tutorials/prove-a-monero-payment',

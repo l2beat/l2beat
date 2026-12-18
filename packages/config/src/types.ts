@@ -1743,7 +1743,7 @@ export interface PrivacyComplianceHolder {
   /**
    * The team or company that runs the role, e.g. "0xbow". Only when the
    * project's contracts, terms, docs or code name it. Omitted otherwise, and
-   * the page then says the holder is not identified.
+   * the page then says the role-holding entity is unknown.
    */
   entity?: string
 }
@@ -1791,12 +1791,6 @@ export interface PrivacyDisclosure {
   level: 1 | 2 | 3 | 4
   /** The app or tool a user makes the disclosure with, linked from the page. */
   tool: { name: string; url: string }
-  /** One short sentence naming the tool. */
-  text: string
-  /** The verifier checks the proof itself, not an operator's word. */
-  verifiableWithoutOperator: boolean
-  /** Shown to one chosen verifier, not published. */
-  singleVerifier: boolean
   source: PrivacySource
 }
 

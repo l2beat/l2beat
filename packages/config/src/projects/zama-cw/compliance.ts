@@ -9,9 +9,6 @@ export const zamaCwCompliance = definePrivacyCompliance({
   disclosure: {
     tool: { name: 'Zama SDK', url: 'https://github.com/zama-ai/sdk' },
     level: 2,
-    text: "Zama's open SDK lets a user delegate decryption of one token's balances, revocably and with an expiry.",
-    verifiableWithoutOperator: false,
-    singleVerifier: true,
     source: {
       title: 'SDK delegation',
       url: 'https://github.com/zama-ai/sdk/blob/main/docs/gitbook/src/reference/sdk/delegation.md',
@@ -20,9 +17,9 @@ export const zamaCwCompliance = definePrivacyCompliance({
   },
   privacy: [
     {
-      rung: 3,
+      rung: 2,
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
-      text: "Each token's owner, controlled by the governance multisigs, can appoint observers that decrypt all its balances and amounts.",
+      text: 'The governance multisigs can appoint observers that decrypt all balances and amounts, and each decryption is a public Zama Gateway request naming the observer.',
       source: {
         title: 'addObserver: only the owner',
         url: `${WRAPPER}#L306`,

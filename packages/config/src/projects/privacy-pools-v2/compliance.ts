@@ -7,9 +7,6 @@ export const privacyPoolsV2Compliance = definePrivacyCompliance({
   disclosure: {
     tool: { name: REFERENCE_APP.name, url: REFERENCE_APP.url },
     level: 1,
-    text: "The app exports a receipt for one note, which the verifier checks against the pool's events.",
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
     source: {
       title: 'Audit receipt',
       url: 'https://github.com/0xbow-io/privacy-pools-website-v2/blob/c7e5470e0e96ba750d6ce2e7fcf19cca9eb56f28/services/audit-receipt.ts',

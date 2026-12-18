@@ -9,9 +9,6 @@ export const tornadoCashCompliance = definePrivacyCompliance({
       url: 'https://explorer.ens.domains/tornadocash.eth/records',
     },
     level: 1,
-    text: "The app's compliance page reports one withdrawal with its deposit, which the verifier checks onchain.",
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
     source: {
       title: 'Compliance page',
       url: 'https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/pages/compliance.vue',

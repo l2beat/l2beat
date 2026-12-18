@@ -441,7 +441,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
     )
     expect(compliance).toInclude(
-      '**Funds, Protocol:** Nobody can stop exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
+      '**Funds, Protocol:** Nobody can stop an exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
     )
     expect(compliance).toInclude(
       '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
@@ -449,10 +449,10 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(compliance).toInclude(
       '- The app hides listed payments. [Scanner](https://example.com/scanner)\n- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
     )
-    expect(compliance).toInclude('**User self-disclosure:** One payment.')
     expect(compliance).toInclude(
-      'Available in [The app](https://example.com/app).',
+      '**User self-disclosure:** One payment. The user can reveal a single payment, or one withdrawal with its deposit, and nothing else. Available in [The app](https://example.com/app).\n\n',
     )
+    expect(compliance).not.toInclude('verifier')
     expect(compliance).not.toInclude('sentiment')
     expect(compliance).not.toInclude('rung')
   })
@@ -827,9 +827,6 @@ const SECTIONS: ProjectDetailsSection[] = [
         disclosure: {
           level: 1,
           tool: { name: 'The app', url: 'https://example.com/app' },
-          text: 'The app reports one withdrawal with its deposit.',
-          verifiableWithoutOperator: true,
-          singleVerifier: true,
           source: { title: 'Report', url: 'https://example.com/report' },
         },
       }),

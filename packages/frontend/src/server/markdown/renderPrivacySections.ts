@@ -32,7 +32,6 @@ import {
 import {
   COMPLIANCE,
   getComplianceLayerLabel,
-  getDisclosureChecks,
 } from '~/pages/privacy/complianceUi'
 import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
@@ -231,8 +230,7 @@ export function renderPrivacyCompliance({
     ),
     disclosure
       ? joinBlocks([
-          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${disclosure.text} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
-          bulletList(getDisclosureChecks(disclosure)),
+          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
           renderSources([disclosure.source]),
         ])
       : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
