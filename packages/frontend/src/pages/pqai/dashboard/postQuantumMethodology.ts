@@ -26,7 +26,7 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
   },
   {
     title: 'Progress',
-    body: 'A reviewer marks a project’s milestone when it is a step off the affected cryptography. The step is then listed under Progress and tagged “PQ-related” on the project’s page, along with the discovery update that shows it onchain when there is one. A step does not make a project quantum-safe. The label shown with each step is its project’s state today: “Still quantum-vulnerable” while any affected contract or signer is listed for the project, “Migrated” once none is, and “Migration unconfirmed” when none is listed but the bytecode scan could not explore all of a contract’s code.',
+    body: 'A reviewer marks a project’s milestone when it is a step off the affected cryptography. The step is then listed under Progress and tagged “PQ-related” on the project’s page, along with the discovery update that shows it onchain when there is one. A step does not make a project quantum-safe. The label shown with each step is its project’s state today: “Still quantum-vulnerable” while any affected contract or signer is listed for the project. Once none is listed, the label is “Migrated”, or “Migration unconfirmed” if the bytecode scan could not explore all of a contract’s code.',
   },
   {
     title: 'Value affected',
