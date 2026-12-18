@@ -159,7 +159,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         asset: 'exposed',
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only when deposit and withdrawal come over an IP-hiding route, on different days or circuits.',
+          note: 'Private only when deposit and withdrawal come over an IP-hiding route, on different UTC days or from different networks.',
         },
       },
       sources: [
@@ -264,7 +264,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Withdraw',
-      text: `Withdraw on a later UTC day or from another network, such as a new Tor circuit, so Tacit's node sees another client token. ${A.freshAddress} ${A.commonAmounts}`,
+      text: `Withdraw on a later UTC day than the deposit, so Tacit's node sees another client token. ${A.freshAddress} ${A.commonAmounts}`,
       against: ['publicObserver', 'chainAnalyst', 'privilegedInsider'],
     },
   ],

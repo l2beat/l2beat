@@ -36,7 +36,7 @@ Calls to the leader's node and reads of chain state travel sealed through Tacit'
 
 ### Exits
 
-A withdrawal needs a block. If the leader leaves a spend out for an hour, the app offers to post it to Ethereum, which publishes the spend with the poster's address. An hour after posting, blocks must take it in queue order. If it stays untaken for 30 days, anyone can freeze the chain. Each note then leaves through hash checks alone, after its owner publishes a key that links their spends. A queue filled ahead of the forced spend can stretch the 30 days to a year. The app covers the freeze and the claim, but not the final payout call.
+If the leader leaves a withdrawal out of its blocks for an hour, the app offers to post it to Ethereum, which publishes the spend with the poster's address. About an hour after posting, blocks must process it in queue order. A block after a 7-day stall may skip it, and the user posts it again. If it stays in the queue for 30 days, anyone can freeze the chain. Each note then leaves through hash checks alone, after its owner publishes a key that links their spends. A queue filled ahead of the forced spend can stretch the 30 days to a year. The app covers the freeze and the claim, but not the final payout call.
 
 ### Fees
 
