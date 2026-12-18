@@ -95,7 +95,7 @@ export class UopsRecount {
         if (resumed && n === first) {
           // The chain changed under the checkpoint. Skipping the day for
           // that would be final, so the next attempt starts it over.
-          await db.uopsBackfillCheckpoint.deleteByProjectId(projectId)
+          await db.uopsBackfillCheckpoint.deleteUpTo(projectId, row.end)
           throw new Error('Checkpoint does not link to the chain')
         }
         return 'Broken parent hash'
@@ -111,7 +111,9 @@ export class UopsRecount {
       hour.uopsCount += counted.uopsCount
       hours.set(timestamp, hour)
 
-      if ((n - row.start + 1) % CHECKPOINT_BLOCKS === 0) {
+      // Never after the last block: going on from a checkpoint always reads
+      // a block that has to link to it.
+      if ((n - row.start + 1) % CHECKPOINT_BLOCKS === 0 && n < row.end) {
         const state: Progress = {
           previous,
           count,

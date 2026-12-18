@@ -65,7 +65,7 @@ describe(UopsRecount.name, () => {
           upsert: async (record) => {
             checkpoint = record
           },
-          deleteByProjectId: async () => {
+          deleteUpTo: async () => {
             checkpoint = undefined
             return 1
           },
@@ -131,12 +131,20 @@ describe(UopsRecount.name, () => {
 
     await interrupt(1230)
     const changed = { ...row, uopsCount: 499 }
-    await recount('other rules').run(changed, [changed], retained, false)
+    await recount().run(changed, [changed], retained, false)
     expect(calls.length).toEqual(250)
   })
 
   // Why: a skip is final. A checkpoint the chain no longer links to says
   // nothing about the day, so the day gets a fresh attempt.
+  // Why: a checkpoint after the last block would let a restart publish the
+  // day without reading a block that has to link to it.
+  it('saves no checkpoint after the last block of a day', async () => {
+    const short = { ...row, end: 1199, count: 400, uopsCount: 400 }
+    await recount().run(short, [short], [], false)
+    expect(checkpoint?.nextBlock).toEqual(1100)
+  })
+
   it('drops a checkpoint the chain no longer links to', async () => {
     await interrupt(1230)
     hash = (n) => `reorged-${n}`

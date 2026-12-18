@@ -54,6 +54,8 @@ Add an entry to `packages/backend/src/modules/activity/backfill/uopsBackfills.ts
 
 Use a unique ID and fixed, inclusive UTC dates. Each entry covers at most 30 days. Include the deployment day if it may contain old counts. Explain any expected decrease in the PR and set `allowDecrease: true` for that entry.
 
+A new digest stops every entry that has not finished in production, because its earlier days used the old rules. In the same PR, add `cancelled: true` to each of them and declare their remaining days under new IDs.
+
 Never edit an entry once it is deployed. To stop one that has not finished, add `cancelled: true` to it. Deleting it does not cancel it: its saved request stays, and other entries wait for it on the days they share. Delete entries only after they have finished in production.
 
 ### How publication works
@@ -62,7 +64,7 @@ Each project with requests runs a `ManagedMultiIndexer` in chronological order. 
 
 A day is recounted once the live activity indexer's safe height is past the day's last block. A day before that point with no activity row is skipped.
 
-Overlapping requests share one recount and must all allow a decrease for it to pass. An entry that stopped because its rules changed still counts here until it is cancelled. A deployment publishes a day only if it declares every unfinished request that covers it. While a request of another deployment waits for the same day, it publishes nothing for that day and posts one notice. An older deployment is in this state during a rollout.
+Overlapping requests share one recount and must all allow a decrease for it to pass. A deployment publishes a day only if it runs every unfinished request that covers it. While a request it does not declare, or declares with other rules, waits for the same day, it publishes nothing for that day and posts one notice. An older deployment is in this state during a rollout. So is a deployment that changed the counting rules, until the entries that began under the old rules are cancelled: otherwise the older deployment could recount their days again, over the new counts.
 
 The indexer reads one block per RPC request at a quarter of the effective RPC rate. It reads only while live indexing is caught up and has no calls queued, and pauses for five minutes after a rate cut. A day of 43,200 blocks takes at least 9.6 hours at 300 calls per minute. Every 100 blocks the indexer saves how far the day has got in `UopsBackfillCheckpoint`, one row per project, and a restart goes on from there. Nothing is published before the whole day is counted. A checkpoint is used only for the same block range, published counts, counting rules and project adjustment, and only if the next block links to it. Otherwise the day starts over.
 
@@ -74,4 +76,4 @@ For a passing day, the indexer locks the project's requests and checks that the 
 
 Check `IndexerConfiguration` for `indexerId = 'uops_backfill::<projectId>'`. The declaration ID is in `properties`. A null `currentHeight` means no day has finished. When it reaches `maxHeight`, the entry has finished or was cancelled, which `properties` shows. Check the logs for skipped dates before treating the range as corrected.
 
-A restart goes on with the unfinished day from its last checkpoint, at most 100 blocks back. An entry cannot continue after its counting rules, project adjustment or declaration change, because the days it already published used the old ones. The backend reports this once at startup and goes on with the other entries. Set `cancelled: true` on the entry and declare the remaining days under a new ID, reviewed again. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.
+A restart goes on with the unfinished day from its last checkpoint, at most 100 blocks back. An entry cannot continue after its counting rules, project adjustment or declaration change, because the days it already published used the old ones. The backend reports this once at startup. Set `cancelled: true` on the entry and declare the remaining days under a new ID, reviewed again. Until then the days the entry covers are not published by any other entry. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.

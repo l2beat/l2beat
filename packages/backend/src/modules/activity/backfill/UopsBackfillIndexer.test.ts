@@ -282,7 +282,7 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(calls).toEqual([10, 11, 10, 11])
     expect(await cursor()).toEqual(first)
   })
-  it('keeps the cursor and rolls back earlier hour writes if an hour changes', async () => {
+  it('keeps the cursor and writes no hour if an hour changes', async () => {
     await db.hourlyActivity.updateUopsCount(projectId, firstDay, 5)
     const worker = await start()
     onBlock = async () => {
@@ -334,9 +334,7 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     onBlock = async (n) => {
       if (n === 11) newer = await start([range, forbids])
     }
-    await expect(older.update(first, first)).toBeRejectedWith(
-      /Another deployment/,
-    )
+    await expect(older.update(first, first)).toBeRejectedWith(/does not run/)
     expect(await published()).toEqual(before)
     expect(await cursor()).toEqual(null)
     expect(await cursor('additional')).toEqual(null)
@@ -373,6 +371,17 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     )
     expect((await published()).days[0].uopsCount).toEqual(99)
     expect(await cursor()).toEqual(null)
+
+    // Why: a skip is final, so one decided from rows that live indexing
+    // has since rebuilt must not be recorded either.
+    parent = () => 'wrong'
+    onBlock = async () => {
+      await db.activity.updateUopsCount(projectId, firstDay, 98)
+    }
+    await expect(worker.update(first, first)).toBeRejectedWith(
+      /Daily activity changed/,
+    )
+    expect(await cursor()).toEqual(null)
   })
   it('skips changed hourly transaction totals and publishes the next day', async () => {
     await db.hourlyActivity.addMany([{ ...hours[0], count: 1, uopsCount: 0 }])
@@ -396,54 +405,33 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(messages).toEqual([])
   })
 
-  // Why: no retry can continue a request under other rules, and failing on
-  // it would keep every later day of the project from being recounted.
-  it('reports a request whose rules changed once and goes on with the rest', async () => {
-    await (await start()).update(first, first)
-    project.adjustCountHash = 'changed'
+  // Why: a request whose rules changed is still unfinished for the older
+  // deployment that runs it. If its replacement published their shared days,
+  // the older deployment would recount them again under the old rules.
+  it('keeps the days of a request whose rules changed until it is cancelled', async () => {
+    const older = await start()
+    await older.update(first, first)
+    const before = await published()
+    project = { ...project, adjustCountHash: 'changed' }
     const replacement = { ...range, id: 'replacement', firstDay: lastDay }
-    const worker = await start([range, replacement])
+    const newer = await start([range, replacement])
     await start([range, replacement])
     expect(messages).toEqual([expect.includes('under a new ID')])
 
-    await worker.update(first + 1, first + 1)
-    expect(await cursor()).toEqual(first)
-    expect(await cursor('replacement')).toEqual(first + 1)
-    expect((await published()).days[1].uopsCount).toEqual(2)
-  })
-  // Why: a request that stopped because its rules changed is still
-  // unfinished, and it never agreed to a decrease.
-  it('lets a request it no longer runs forbid a decrease until cancelled', async () => {
-    const forbids = { ...range, allowDecrease: false }
-    await start([forbids])
-    const before = await published()
-    project.adjustCountHash = 'changed'
-    const second = { ...range, id: 'second' }
-    await (await start([forbids, second])).update(first, first)
+    await expect(newer.update(first + 1, first + 1)).toBeRejectedWith(
+      /does not run/,
+    )
     expect(await published()).toEqual(before)
-    expect(messages[1]).toMatchRegex(/decrease/)
-    expect(await cursor()).toEqual(null)
-    expect(await cursor('second')).toEqual(first)
+    expect(await cursor('replacement')).toEqual(null)
 
-    const third = { ...range, id: 'third' }
-    const worker = await start([{ ...forbids, cancelled: true }, second, third])
-    await worker.update(first, first)
-    expect((await published()).days[0].uopsCount).toEqual(2)
-  })
-
-  it('publishes a day that passed while a veto on it was lifted', async () => {
-    const forbids = { ...range, allowDecrease: false }
-    await start([forbids])
-    project.adjustCountHash = 'changed'
-    const second = { ...range, id: 'second' }
-    const worker = await start([forbids, second])
-    batch = () => threeCalls
-    onBlock = async (n) => {
-      if (n === 11) await start([{ ...forbids, cancelled: true }, second])
-    }
-    await worker.update(first, first)
-    expect((await published()).days[0].uopsCount).toEqual(6)
-    expect(await cursor('second')).toEqual(first)
+    const cancelling = await start([{ ...range, cancelled: true }, replacement])
+    await cancelling.update(first + 1, first + 1)
+    expect((await published()).days[1].uopsCount).toEqual(2)
+    expect(await cursor('replacement')).toEqual(first + 1)
+    // The older deployment has nothing left to recount
+    calls = []
+    await older.update(first + 1, first + 1)
+    expect(calls).toEqual([])
   })
 
   it('does not recreate hours pruned during the recount', async () => {

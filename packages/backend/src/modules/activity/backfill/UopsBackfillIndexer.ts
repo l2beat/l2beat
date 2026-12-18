@@ -168,7 +168,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
           (row.currentHeight === null
             ? 'Not started'
             : 'Stopped after ' + toDate(row.currentHeight)) +
-            '. The counting rules, the project adjustment or the declaration changed since it was first deployed. Declare the remaining days under a new ID and set `cancelled: true` on this one. Until then it still forbids a decrease on its days if it did when first deployed.',
+            '. The counting rules, the project adjustment or the declaration changed since it was first deployed. Set `cancelled: true` on it and declare the remaining days under a new ID. Until it is cancelled, no other entry publishes the days it covers.',
         )
       }
     }
@@ -238,7 +238,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
     const day = (from - 1) * UnixTime.DAY
     const { db, projectId } = this.$
 
-    const { requests, allowDecrease } = this.requestsFor(
+    const requests = this.requestsFor(
       from,
       await db.indexerConfiguration.getConfigurationsWithoutIndexerId(this.id),
     )
@@ -257,7 +257,13 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       [day, day + UnixTime.DAY - 1],
     )
     const recounted =
-      row && (await this.recount.run(row, rows, hours, allowDecrease))
+      row &&
+      (await this.recount.run(
+        row,
+        rows,
+        hours,
+        requests.every((c) => c.properties.allowDecrease),
+      ))
 
     return async () => {
       // Another deployment can finish, cancel or add a request during the RPC calls.
@@ -266,15 +272,46 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         await db.indexerConfiguration.lockByIndexerId(this.id),
       )
       // The day ends in this transaction: published, skipped or already done.
-      await db.uopsBackfillCheckpoint.deleteByProjectId(projectId)
-      if (now.requests.length === 0) return from
+      if (row) await db.uopsBackfillCheckpoint.deleteUpTo(projectId, row.end)
+      if (now.length === 0) return from
       assert(
-        now.requests.length === requests.length &&
-          // A day that passed without the right to decrease passes with it too.
-          (now.allowDecrease === allowDecrease ||
-            (now.allowDecrease && typeof recounted === 'object')),
+        now.length === requests.length,
         'Backfill requests changed during the recount',
       )
+
+      // Live indexing can rebuild a day during the RPC calls. What was read
+      // before them then says nothing about it, for a skip as for a count.
+      const safe = await db.indexerState.lockSafeHeight(
+        createIndexerId('activity_block_indexer', projectId),
+      )
+      const [current] = await db.activity.lockDay(projectId, day)
+      assert(
+        current?.start === row?.start &&
+          current?.end === row?.end &&
+          current?.count === row?.count &&
+          current?.uopsCount === row?.uopsCount,
+        'Daily activity changed',
+      )
+      // Hours pruned during the recount stay pruned.
+      const retained = await db.hourlyActivity.lockDay(projectId, day)
+      assert(
+        retained.every((hour) =>
+          hours.some(
+            (h) =>
+              h.timestamp === hour.timestamp &&
+              h.count === hour.count &&
+              h.uopsCount === hour.uopsCount,
+          ),
+        ),
+        'Hourly activity changed',
+      )
+      assert(
+        row
+          ? safe !== undefined && row.end < safe
+          : from <= (await getClosedHeight(db, projectId)),
+        'Activity safe height regressed',
+      )
+
       this.advancing = requests
       if (!row || typeof recounted !== 'object') {
         // A closed day without a row will never get one.
@@ -289,31 +326,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         return from
       }
 
-      const safe = await db.indexerState.lockSafeHeight(
-        createIndexerId('activity_block_indexer', projectId),
-      )
-      assert(
-        safe !== undefined && row.end < safe,
-        'Activity safe height regressed',
-      )
-      const [current] = await db.activity.lockDay(projectId, day)
-      assert(
-        current &&
-          current.start === row.start &&
-          current.end === row.end &&
-          current.count === row.count &&
-          current.uopsCount === row.uopsCount,
-        'Daily activity changed',
-      )
-      const retained = await db.hourlyActivity.lockDay(projectId, day)
       for (const hour of retained) {
-        const original = hours.find((h) => h.timestamp === hour.timestamp)
-        assert(
-          original &&
-            original.count === hour.count &&
-            original.uopsCount === hour.uopsCount,
-          'Hourly activity changed',
-        )
         const count = recounted.hours.get(hour.timestamp)
         assert(
           count !== undefined &&
@@ -336,35 +349,31 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
   /**
    * The requests to recount a day for: those of this deployment that are
    * saved as declared here and have not passed the day. Refuses the day while
-   * a request this deployment does not declare is waiting for it too. Every
-   * saved request that waits for the day can forbid a decrease, also one this
-   * deployment declares differently and so no longer runs.
+   * any other request waits for it: one this deployment does not declare, or
+   * declares with other rules. Whoever runs that one could otherwise recount
+   * the day again, over what was published here.
    */
   private requestsFor(from: number, saved: Saved[]) {
-    const own = this.options.configurations
     const waiting = saved.filter(
       (s) =>
         s.minHeight <= from &&
         (s.maxHeight === null || from <= s.maxHeight) &&
         (s.currentHeight === null || s.currentHeight < from),
     )
-    const run = own.filter((c) =>
+    const run = this.options.configurations.filter((c) =>
       waiting.some(
         (s) => s.id === c.id && s.properties === JSON.stringify(c.properties),
       ),
     )
     this.running = run
-    const foreign = waiting.filter((s) => !own.some((c) => c.id === s.id))
-    if (run.length > 0 && foreign.length > 0) {
+    const others = waiting.filter((s) => !run.some((c) => c.id === s.id))
+    if (run.length > 0 && others.length > 0) {
       throw new NotYet(
-        'Another deployment has requests for the day',
-        `${toDate(from)} is waiting. ${foreign.map(declaredId).join(', ')} also covers it and is not declared in this deployment. A newer deployment publishes the day. If the entry was deleted from the list, restore it, and set \`cancelled: true\` to stop it.`,
+        'A request this deployment does not run covers the day',
+        `${toDate(from)} is waiting. ${others.map(declaredId).join(', ')} also covers it, and this deployment does not declare it or declares it with other rules. A deployment that runs every entry publishes the day. To stop an entry, declare it with \`cancelled: true\`, restoring it first if it was deleted from the list.`,
       )
     }
-    return {
-      requests: run,
-      allowDecrease: waiting.every(allowsDecrease),
-    }
+    return run
   }
 
   private async alert(
@@ -397,13 +406,5 @@ function declaredId(saved: Saved) {
     return String(JSON.parse(saved.properties).id)
   } catch {
     return saved.id
-  }
-}
-
-function allowsDecrease(saved: Saved) {
-  try {
-    return JSON.parse(saved.properties).allowDecrease === true
-  } catch {
-    return false
   }
 }
