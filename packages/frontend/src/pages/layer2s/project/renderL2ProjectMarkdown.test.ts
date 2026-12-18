@@ -44,14 +44,17 @@ describe(renderL2ProjectMarkdown.name, () => {
     const summary = getSection(
       renderL2ProjectMarkdown(ENTRY, {
         facts: [{ label: 'Tracked on', value: 'Ethereum' }],
-        risk: { name: 'Privacy', value: 'Link privacy.' },
+        risks: [
+          { name: 'Privacy', value: 'Link privacy.' },
+          { name: 'Reproducibility', value: 'Partial (sentiment: warning).' },
+        ],
       }),
       'Summary',
     )
 
     expect(summary).toInclude(
       '- Tracked on: Ethereum',
-      '- Proposer failure: Self propose (sentiment: good)\n- Privacy: Link privacy.',
+      '- Proposer failure: Self propose (sentiment: good)\n- Privacy: Link privacy.\n- Reproducibility: Partial (sentiment: warning).',
     )
   })
 

@@ -53,37 +53,52 @@ export function projectDetailsToNavigationSections(
       const first = navigation.find((item) => ids.includes(item.id))
       if (first) first.groupTitle = title
     }
-    addGroup('Metrics', [
-      'tvs',
-      'activity',
-      'privacy-tvl',
-      'privacy-anonymity-set',
-      'privacy-flows',
-    ])
     const privacyPage =
       navigation.some((item) => item.id === 'privacy-adversaries') &&
       !navigation.some((item) => item.id === 'risk-analysis')
-    if (privacyPage)
-      addGroup('Overview', [
-        'crops',
-        'detailed-description',
-        'privacy-adversaries',
-      ])
+
+    addGroup('Overview', ['crops', 'detailed-description'])
+    if (privacyPage) {
+      addGroup('Privacy', ['privacy-adversaries', 'stay-private'])
+    }
+    addGroup('Metrics', [
+      'tvs',
+      'interop-flows',
+      'activity',
+      'onchain-costs',
+      'data-posted',
+      'liveness',
+      'privacy-tvl',
+      'privacy-anonymity-set',
+      'privacy-approved-list',
+      'privacy-flows',
+      'privacy-assets-breakdown',
+    ])
     addGroup(
       'Risks',
       privacyPage
-        ? ['risk-summary', 'exit-window', 'upgrades-and-governance']
-        : ['detailed-description', 'risk-summary', 'risk-analysis'],
+        ? ['risk-summary', 'exit-window']
+        : ['risk-summary', 'risk-analysis', 'privacy-adversaries', 'stage'],
     )
     addGroup('Technology', [
+      'trusted-setups',
       'da-layer',
       'state-derivation',
       'state-validation',
       'proof-system',
-      'trusted-setups',
       'verifiers',
+      'program-hashes',
+      'operator',
+      'sequencing',
+      'withdrawals',
+      'other-considerations',
     ])
-    addGroup('Onchain details', ['permissions', 'contracts'])
+    addGroup('Governance & onchain', [
+      'upgrades-and-governance',
+      'updates',
+      'permissions',
+      'contracts',
+    ])
   }
   return navigation
 }

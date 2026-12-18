@@ -13,6 +13,11 @@ export interface ChainProjectPageEntry {
   name: string
   slug: string
   icon: string
+  canonicalBridge?: {
+    name: string
+    slug: string
+    icon: string
+  }
   interop: ProjectInteropData['summary']
   sections: ProjectDetailsSection[]
 }
@@ -35,10 +40,23 @@ export async function getChainProjectEntry(
   )
   if (!interopData) return undefined
 
+  const canonicalProtocol = interopData.canonicalProtocolId
+    ? interopProjects.find((p) => p.id === interopData.canonicalProtocolId)
+    : undefined
+
   return {
     name: chain.name,
     slug: chain.slug,
     icon: manifest.getUrl(`/icons/${chain.iconSlug ?? chain.id}.png`),
+    canonicalBridge:
+      canonicalProtocol && canonicalProtocol.slug !== chain.slug
+        ? {
+            name:
+              canonicalProtocol.interopConfig.name ?? canonicalProtocol.name,
+            slug: canonicalProtocol.slug,
+            icon: manifest.getUrl(`/icons/${canonicalProtocol.slug}.png`),
+          }
+        : undefined,
     interop: interopData.summary,
     sections: [toFlowsSection(interopData)],
   }

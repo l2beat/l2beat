@@ -38,4 +38,42 @@ describe(mergeRiskGroups.name, () => {
       { start: 5, name: 'Privacy can be lost if', items: ['other privacy'] },
     ])
   })
+
+  it('normalizes trailing commas and periods across merged groups', () => {
+    const merged = mergeRiskGroups(
+      [
+        {
+          start: 1,
+          name: 'Funds can be stolen if',
+          items: [item('first risk,'), item('second risk.')],
+        },
+      ],
+      [
+        {
+          name: 'Funds can be stolen if',
+          items: [item('third risk.')],
+        },
+        {
+          name: 'Privacy can be lost if',
+          items: [item('first leak.'), item('second leak.')],
+        },
+      ],
+    )
+
+    expect(
+      merged.map((group) => ({
+        name: group.name,
+        items: group.items.map((item) => item.text),
+      })),
+    ).toEqual([
+      {
+        name: 'Funds can be stolen if',
+        items: ['first risk,', 'second risk,', 'third risk.'],
+      },
+      {
+        name: 'Privacy can be lost if',
+        items: ['first leak,', 'second leak.'],
+      },
+    ])
+  })
 })

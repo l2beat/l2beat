@@ -203,7 +203,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('gives the summary of a scaling project its privacy stats and rosette', () => {
+  it('gives the summary of a scaling project its privacy stats, rosette, exit window and reproducibility', () => {
     const merged = getPrivacySummaryMarkdown(ENTRY, ENTRY.sections)
 
     expect(merged.facts.map((fact) => fact.label)).toEqual([
@@ -211,7 +211,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       'Attributes',
       'Reference app',
     ])
-    expect(merged.risk.name).toEqual('Privacy')
+    expect(merged.risks.map((risk) => risk.name)).toEqual([
+      'Privacy',
+      'Privacy exit window',
+      'Reproducibility',
+    ])
   })
 
   it('keeps a multi-paragraph risk explanation inside its list item', () => {

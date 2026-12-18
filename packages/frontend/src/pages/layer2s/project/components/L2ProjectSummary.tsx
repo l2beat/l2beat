@@ -28,6 +28,7 @@ import { ProjectInteropMetrics } from '~/components/projects/ProjectInteropMetri
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
+import { ChevronIcon } from '~/icons/Chevron'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { ProjectL2Entry } from '~/server/features/layer2s/project/getL2ProjectEntry'
 import { cn } from '~/utils/cn'
@@ -44,11 +45,12 @@ interface Props {
 export interface MergedSummary {
   label: string
   /** Go after the L2 rows, so each section's fields stay together. */
-  rows: ReactNode
+  rows: (isRosetteSelected: boolean) => ReactNode
   rosette: ReactNode
 }
 
 export function ProjectL2Summary({ project, merged }: Props) {
+  const [selectedRosette, setSelectedRosette] = useState('Scaling')
   const hasTokenWarnings =
     project.header.tvs && project.header.tvs?.tokens.warnings?.length > 0
 
@@ -71,6 +73,11 @@ export function ProjectL2Summary({ project, merged }: Props) {
     >
       <div className="flex">
         <div className="w-full">
+          {merged && (
+            <h2 className="mb-3 font-semibold text-primary text-subtitle-12 uppercase">
+              Scaling
+            </h2>
+          )}
           <ProjectL2Stats project={project} columns={merged && 4} />
           <HorizontalSeparator className="mt-5 mb-4" />
           <div
@@ -242,7 +249,9 @@ export function ProjectL2Summary({ project, merged }: Props) {
               href="#risk-analysis"
               className="mt-4 flex items-center justify-between gap-2 border-divider border-t pt-3 lg:hidden"
             >
-              <span className="text-label-value-13">Scaling risks</span>
+              <span className="text-label-value-13 text-primary">
+                Scaling risks
+              </span>
               <span className="flex items-center gap-2 font-bold text-label-value-16">
                 <PizzaRosetteIcon
                   values={project.rosette.stacked ?? project.rosette.self}
@@ -252,15 +261,18 @@ export function ProjectL2Summary({ project, merged }: Props) {
                   disableSectionLinking
                 />
                 View analysis
+                <ChevronIcon className="-rotate-90 size-2.5 fill-secondary" />
               </span>
             </a>
           )}
-          {merged?.rows}
+          {merged?.rows(selectedRosette === merged.label)}
         </div>
         <VerticalSeparator className="mx-6 h-[unset] self-stretch max-lg:hidden" />
 
         {merged ? (
           <RosetteSwitch
+            selected={selectedRosette}
+            onSelect={setSelectedRosette}
             views={[
               {
                 label: 'Scaling',
@@ -309,17 +321,20 @@ export function ProjectL2Summary({ project, merged }: Props) {
 
 /** One rosette at a time, for a page that merges sections with one each. */
 function RosetteSwitch({
+  selected,
+  onSelect,
   views,
 }: {
+  selected: string
+  onSelect: (label: string) => void
   views: { label: string; rosette: ReactNode }[]
 }) {
-  const [selected, setSelected] = useState(views[0]?.label)
   return (
     <div className="my-auto flex flex-col items-center gap-3 max-lg:hidden">
       <RadioGroup
         name="summaryRosette"
         value={selected}
-        onValueChange={setSelected}
+        onValueChange={onSelect}
       >
         {views.map((view) => (
           <RadioGroupItem key={view.label} value={view.label}>

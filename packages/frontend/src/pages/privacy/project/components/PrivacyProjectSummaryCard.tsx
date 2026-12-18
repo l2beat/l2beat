@@ -4,6 +4,8 @@ import { VerticalSeparator } from '~/components/core/VerticalSeparator'
 import { PrivacyAttributeTag } from '~/components/PrivacyAttributeTag'
 import { ProjectIconList } from '~/components/ProjectIconList'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { DiscoUiLink } from '~/components/projects/links/DiscoUiLink'
+import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLinks'
 import { ProjectSummaryStat } from '~/components/projects/ProjectSummaryStat'
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
@@ -38,7 +40,7 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
     <PrimaryCard
       id="summary"
       data-role="nav-section"
-      className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0"
+      className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:py-0"
     >
       <div className="flex">
         <div className="w-full min-w-0">
@@ -108,7 +110,24 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
           </ul>
         </>
       )}
-      <HorizontalSeparator className="my-4 max-md:hidden" />
+      {entry.discoveryHref && (
+        <div className="md:hidden">
+          <HorizontalSeparator className="-mx-4 mt-4 mb-2 w-[calc(100%+2rem)]" />
+          <div className="flex items-center justify-between">
+            <a
+              className="text-link text-xs underline"
+              href={entry.discoveryHref}
+            >
+              Explore more in Discovery UI
+            </a>
+            <DiscoUiLink href={entry.discoveryHref} />
+          </div>
+        </div>
+      )}
+      <HorizontalSeparator className="max-md:-mx-4 mt-2 max-md:w-[calc(100%+2rem)] md:my-4" />
+      <div className="md:hidden">
+        <MobileProjectLinks projectLinks={entry.projectLinks} />
+      </div>
       <div className="max-md:hidden">
         <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
           {entry.badges && entry.badges.length > 0 && (
