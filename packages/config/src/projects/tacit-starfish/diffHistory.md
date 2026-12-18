@@ -1,14 +1,14 @@
-Generated with discovered.json: 0x08527cb0d1d7e8d82512af17e56fb482d25632ff
+Generated with discovered.json: 0xd0a0300879fee722ccba7e81c97c9ff18f88d769
 
-# Diff at Thu, 17 Dec 2026 14:36:54 GMT:
+# Diff at Fri, 18 Dec 2026 12:58:22 GMT:
 
 - id: 4930101f
 - author: sekuba (<29250140+sekuba@users.noreply.github.com>)
-- current timestamp: 1797518152
+- current timestamp: 1797598639
 
 ## Description
 
-Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The ops multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign.
+Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The ops multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or at once with all 5.
 
 ## Initial discovery
 

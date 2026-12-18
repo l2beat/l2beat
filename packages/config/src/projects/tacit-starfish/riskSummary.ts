@@ -8,7 +8,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
   ],
   lost: [
     'a user loses the wallet whose signature derives their keys.',
-    'the ops multisig replaces TAC inside the chain with a new token, 1 hour after 2 of its 5 owners sign.',
+    'the ops multisig replaces TAC inside the chain with a new token, which all 5 owners can do at once.',
   ],
   stopped: [
     "Tacit's leader stops landing blocks, which leaves only the public exodus, 30 days or more after a forced spend.",
@@ -31,7 +31,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which opens every account through the wallet signature that created it.',
+      text: 'elliptic-curve cryptography is broken, which opens every account whose sign-in wallet has sent a transaction.',
       see: ['futureAdversary'],
     },
   ],

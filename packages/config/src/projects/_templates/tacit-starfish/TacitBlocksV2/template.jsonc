@@ -42,7 +42,7 @@
       ]
     },
     "caps": {
-      "description": "Deposit caps packed as four 64-bit numbers in units of 1e-8 of a token: wstETH, DAI, TAC, ETH from the high bits down.",
+      "description": "Deposit caps packed as four 64-bit numbers in units of 1e-8 of a token: ETH, TAC, DAI, wstETH from the high bits down.",
       "severity": "LOW"
     },
     "disabled": {
@@ -51,7 +51,7 @@
     },
     "dropping": {
       "description": "Index plus one of the verifier scheduled to be dropped, zero for none.",
-      "severity": "HIGH"
+      "severity": "MEDIUM"
     },
     "successor": {
       "description": "Chain the governance retired this one to. Deposits stop once it is set.",
