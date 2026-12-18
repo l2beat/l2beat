@@ -894,6 +894,15 @@ export const zksync2: ScalingProject = zkStackL2({
   ],
   milestones: [
     {
+      title: 'Validator multisig moves to one-time keys',
+      url: 'https://etherscan.io/tx/0xd7638832035594c79c0069b0097936d1958757d4f390a72166f980b612796943',
+      date: '2026-12-16T00:00:00Z',
+      description:
+        'Each key approves only one batch execution, so its public key stays hidden until used. Still ECDSA.',
+      type: 'general',
+      postQuantum: { updateId: '978b2914' },
+    },
+    {
       title: 'Optimistic protocol governance',
       url: 'https://cactushq.xyz/gov/zksync/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f',
       date: '2026-12-16T00:00:00Z',
