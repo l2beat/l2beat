@@ -41,6 +41,8 @@ export function LiquidStakingTvlRail({
   layers,
   latest,
   stakingCompanies,
+  companyColors,
+  onlyOthers = false,
   unit,
   visibleKeys,
   showAllSelected,
@@ -53,6 +55,10 @@ export function LiquidStakingTvlRail({
   latest: CompleteTvlBreakdown | undefined
   /** The largest stakers outside the protocols, part of Other stakers. */
   stakingCompanies: StakingCompanies | undefined
+  /** Each company's colour in the chart, when it draws them. */
+  companyColors?: Record<string, string>
+  /** The chart draws only the other stakers, so the list leaves out the protocols. */
+  onlyOthers?: boolean
   unit: ChartUnit
   visibleKeys: string[]
   showAllSelected: boolean
@@ -76,6 +82,8 @@ export function LiquidStakingTvlRail({
   const othersOn =
     !isToggleable ||
     otherLayers.every((layer) => visibleKeys.includes(layer.key))
+  const colorOf = (company: StakingCompanyShare) =>
+    companyColors?.[company.id] ?? COMPANY_COLOR
   // Other stakers outside the companies the bar splits off.
   const restShare = Math.max(
     (latest ? (shareOf(latest.others, latest.staked) ?? 0) : 0) -
@@ -169,6 +177,7 @@ export function LiquidStakingTvlRail({
           <Heading className="mb-0">Staked ETH share</Heading>
           <button
             type="button"
+            hidden={onlyOthers}
             onClick={onToggleAll}
             className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary max-lg:hidden"
           >
@@ -181,6 +190,7 @@ export function LiquidStakingTvlRail({
             label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companySegments.length > 0 ? `, of which ${companySegments.map((company) => `${formatCompanyName(company)} ${formatPercent(company.barShare)}${company.token ? ` outside ${company.token.name}` : ''}`).join(', ')}` : ''}`}
             layers={protocolLayers}
             companies={companySegments}
+            colorOf={colorOf}
             latest={latest}
             total={latest.staked}
             totalLabel="staked ETH"
@@ -195,11 +205,17 @@ export function LiquidStakingTvlRail({
             ref={trackScrollFades}
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
-            {protocolLayers.map(renderRow)}
+            {!onlyOthers && protocolLayers.map(renderRow)}
             {companies.length > 0 && (
               // In the two-column grid the companies start a row of their
               // own, so one tall cell doesn't stretch a protocol's row.
-              <div className="md:max-lg:col-start-1 lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
+              <div
+                className={cn(
+                  'md:max-lg:col-start-1',
+                  !onlyOthers &&
+                    'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+                )}
+              >
                 {otherLayers.map(renderRow)}
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
@@ -210,7 +226,7 @@ export function LiquidStakingTvlRail({
                       key={company.id}
                       active={othersOn}
                       swatch={
-                        <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                        <Swatch style={{ backgroundColor: colorOf(company) }} />
                       }
                       label={<CompanyLabel company={company} />}
                       // The ETH its tooltip shows, from the dataset.
@@ -228,7 +244,14 @@ export function LiquidStakingTvlRail({
                   <ShareRow
                     active={othersOn}
                     swatch={
-                      <Swatch style={{ backgroundColor: OTHER_STAKED_COLOR }} />
+                      // Dashed like the layer the chart draws for it.
+                      <Swatch
+                        className={cn(companyColors && 'border border-dashed')}
+                        style={{
+                          backgroundColor: OTHER_STAKED_COLOR,
+                          borderColor: 'var(--secondary)',
+                        }}
+                      />
                     }
                     label="Rest"
                     value={
@@ -293,6 +316,7 @@ function ShareBar({
   label,
   layers,
   companies = [],
+  colorOf = () => COMPANY_COLOR,
   latest,
   total,
   totalLabel,
@@ -302,6 +326,7 @@ function ShareBar({
   layers: TvlLayer[]
   /** As shares of `total`. */
   companies?: CompanySegment[]
+  colorOf?: (company: CompanySegment) => string
   latest: CompleteTvlBreakdown
   total: number
   /** What the shares are of, e.g. "staked ETH". */
@@ -340,7 +365,7 @@ function ShareBar({
         <Segment
           key={company.id}
           share={company.barShare}
-          color={COMPANY_COLOR}
+          color={colorOf(company)}
           details={
             <StakingCompanyDetails
               company={company}

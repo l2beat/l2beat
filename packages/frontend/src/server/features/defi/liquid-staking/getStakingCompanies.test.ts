@@ -116,7 +116,7 @@ describe(toStakingCompanies.name, () => {
         inferredEth: 78,
         stakedEthShare: 0.088,
         outsideTokenShare: 0.078,
-        token: { name: 'cbETH', eth: 10, stakedEthShare: 0.01 },
+        token: { id: 'cbeth', name: 'cbETH', eth: 10, stakedEthShare: 0.01 },
       },
     ])
   })
@@ -137,7 +137,7 @@ describe(toStakingCompanies.name, () => {
         inferredEth: 0,
         stakedEthShare: 0.083,
         outsideTokenShare: 0,
-        token: { name: 'wBETH', eth: 83, stakedEthShare: 0.083 },
+        token: { id: 'wbeth', name: 'wBETH', eth: 83, stakedEthShare: 0.083 },
       },
     ])
   })

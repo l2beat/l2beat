@@ -7,7 +7,7 @@ import {
   getLiquidStakingYieldChartReads,
   type LiquidStakingCostOfExitPoint,
   type LiquidStakingYieldPoint,
-  type UnixTime,
+  UnixTime,
 } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
@@ -18,6 +18,10 @@ import {
   getLiquidStakingProjects,
   getSyncedProjectIds,
 } from './getLiquidStakingProjects'
+import {
+  getStakingCompaniesHistory,
+  type StakingCompaniesHistory,
+} from './getStakingCompaniesHistory'
 import { getTvlInEthAt, type TvlInEthProject } from './getTvlInEthAt'
 import {
   computeTvlChart,
@@ -95,11 +99,38 @@ export async function getLiquidStakingYieldChart(
   })
 }
 
+export interface LiquidStakingTvlChart {
+  /** Oldest first. */
+  days: TvlBreakdown[]
+  /**
+   * The largest staking companies' stake on each of those days, to split
+   * the rest of the stake by; absent for one project, without a day, and
+   * when stale.
+   */
+  companiesHistory?: StakingCompaniesHistory
+}
+
+/** The value locked chart, with what splits the rest of the stake. */
+export async function getLiquidStakingTvlChart(
+  params: LiquidStakingChartsParams,
+): Promise<LiquidStakingTvlChart> {
+  const days = await getLiquidStakingTvlDays(params)
+  return {
+    days,
+    companiesHistory:
+      params.projectId === undefined && days.length > 0
+        ? await getStakingCompaniesHistory(
+            days.map((day) => UnixTime(day.timestamp)),
+          )
+        : undefined,
+  }
+}
+
 /**
  * Each day split into the protocols' TVL in ETH at their own rates, the rest
  * of the stake and the rest of the supply, each as the day started.
  */
-export async function getLiquidStakingTvlChart(
+async function getLiquidStakingTvlDays(
   params: LiquidStakingChartsParams,
 ): Promise<TvlBreakdown[]> {
   const projects = await getProjects(params)
