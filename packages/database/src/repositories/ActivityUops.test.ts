@@ -121,7 +121,9 @@ describeDatabase('Activity UOPS updates', (db) => {
       key: 'b',
       nextBlock: 9,
     })
-    expect(await db.uopsBackfillCheckpoint.deleteByProjectId('base')).toEqual(1)
+    // A checkpoint past the block belongs to a later day
+    expect(await db.uopsBackfillCheckpoint.deleteUpTo('base', 8)).toEqual(0)
+    expect(await db.uopsBackfillCheckpoint.deleteUpTo('base', 9)).toEqual(1)
     expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual(
       undefined,
     )
