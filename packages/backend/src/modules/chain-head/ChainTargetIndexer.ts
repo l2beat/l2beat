@@ -9,6 +9,7 @@ import { Retries } from '../../tools/uif/Retries'
 import { ChainHead, type Header } from './ChainHead'
 
 export interface LiveBuffer {
+  readonly name?: string
   retainedFrom(): UnixTime
   checkpoint(): Promise<Header | undefined>
   // Only a contiguous block store can help locate the fork point.
@@ -74,6 +75,13 @@ export class ChainTargetIndexer extends RootIndexer {
   async commit<T>(head: ChainHead, write: () => Promise<T>): Promise<T> {
     return await this.db.transaction(async () => {
       const current = await this.db.liveChainHead.find(this.rpc.chain, true)
+      if (current?.revision !== head.revision) {
+        this.logger.warn('Chain revision conflict', {
+          tip: head.tip.number,
+          expected: head.revision,
+          current: current?.revision,
+        })
+      }
       assert(current?.revision === head.revision, 'Chain revision changed')
       return await write()
     })
@@ -173,6 +181,11 @@ export class ChainTargetIndexer extends RootIndexer {
 
     const forked = forks.size > 0
     if (behind && !forked) {
+      this.logger.warn('RPC behind stored chain head', {
+        rpcNumber: number,
+        storedNumber: previous?.number,
+        localNumber: this.head?.tip.number,
+      })
       assert(this.head, 'RPC behind stored checkpoint')
       return this.head.tip.number
     }
@@ -229,11 +242,26 @@ export class ChainTargetIndexer extends RootIndexer {
       if (height < accepted.number - 64) this.recent.delete(height)
     }
     this.head = forked ? new ChainHead(accepted, rpc, revision) : observed
+    const rewindTo = forked
+      ? Math.min(number, ...rewind.map((b) => verified.get(b) ?? 0))
+      : number
+    if (forked) {
+      const highestForked = Math.max(...[...forks].map((f) => f.number))
+      this.logger.warn('Chain fork detected', {
+        tip: accepted.number,
+        previous: previous?.number,
+        depth: Math.max(0, highestForked - rewindTo),
+        readerOnly: Boolean(readerOnly),
+        rewound: rewind.map((b) => ({
+          reader: b.name ?? 'unknown',
+          to: verified.get(b) ?? 0,
+        })),
+      })
+    }
     // A different writer repaired the buffers while this process was asleep.
     // Reset local scheduling only. The next update resumes from durable rows.
     if (switched) return 0
-    if (!forked) return number
-    return Math.min(number, ...rewind.map((b) => verified.get(b) ?? 0))
+    return rewindTo
   }
 
   /** The persisted head and sparse readers can share a contiguous history

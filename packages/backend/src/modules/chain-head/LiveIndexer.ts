@@ -24,6 +24,10 @@ export abstract class LiveIndexer extends ChildIndexer implements LiveBuffer {
     target.register(this)
   }
 
+  get name(): string {
+    return this.feature
+  }
+
   override initialize() {
     return Promise.resolve({ safeHeight: 0 })
   }

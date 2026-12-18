@@ -80,6 +80,15 @@ export class StoredBlockSource implements ActivityBlockSource {
           // the rest of the process, including the whole current read.
           const fresh = await this.$.recount(newest.number)
           if (fresh.number !== newest.number || fresh.hash !== newest.hash) {
+            this.logger.warn(
+              'Stored live activity run off chain, falling back to RPC',
+              {
+                from: run[0].number,
+                to: newest.number,
+                storedHash: newest.hash,
+                chainHash: fresh.hash,
+              },
+            )
             return []
           }
           if (

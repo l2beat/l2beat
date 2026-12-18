@@ -43,6 +43,10 @@ export class LiveActivity extends LiveIndexer {
     this.indexerId = createIndexerId(INDEXER_NAMES.LIVE_ACTIVITY, $.projectId)
   }
 
+  override get name() {
+    return this.indexerId
+  }
+
   /** Must finish before the hourly indexer reads any stored counts. */
   async prepare() {
     const { db, projectId, configHash } = this.$
