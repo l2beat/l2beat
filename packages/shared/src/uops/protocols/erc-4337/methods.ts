@@ -34,7 +34,8 @@ interface TargetCall {
   data: string
 }
 
-export const ERC4337_methods: Method[] = [
+/** The EntryPoint's own methods, read on the contracts in ENTRY_POINT_ADDRESSES */
+export const ENTRY_POINT_methods: Method[] = [
   defineMethod(
     'function handleOps(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, uint256 callGasLimit, uint256 verificationGasLimit, uint256 preVerificationGas, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, bytes paymasterAndData, bytes signature)[] calldata ops, address beneficiary)',
     ([ops]) => eachUserOperation(ops),
@@ -66,6 +67,10 @@ export const ERC4337_methods: Method[] = [
       ),
     'ERC-4337:EntryPoint0.7.0',
   ),
+]
+
+export const ERC4337_methods: Method[] = [
+  ...ENTRY_POINT_methods,
   defineMethod(
     'function executeBatch(address[] addresses, bytes[] inputs)',
     ([addresses, inputs]) => {

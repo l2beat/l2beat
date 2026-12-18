@@ -68,6 +68,7 @@ import { TvsEscrowValueRepository } from './repositories/TvsEscrowValueRepositor
 import { TvsPriceRepository } from './repositories/TvsPriceRepository'
 import { UnreadUopsRepository } from './repositories/UnreadUopsRepository'
 import { UopsBackfillCheckpointRepository } from './repositories/UopsBackfillCheckpointRepository'
+import { UopsGapRepository } from './repositories/UopsGapRepository'
 import { UpdateDiffRepository } from './repositories/UpdateDiffRepository'
 import { UpdateMessageRepository } from './repositories/UpdateMessageRepository'
 import { UpdateMonitorRepository } from './repositories/UpdateMonitorRepository'
@@ -93,6 +94,7 @@ export function createDatabase(
     unreadUops: new UnreadUopsRepository(db),
     countedUops: new CountedUopsRepository(db),
     uopsBackfillCheckpoint: new UopsBackfillCheckpointRepository(db),
+    uopsGaps: new UopsGapRepository(db),
     // #endregion
 
     // #region Interop

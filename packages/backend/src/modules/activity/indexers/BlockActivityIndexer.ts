@@ -2,6 +2,7 @@ import type { Logger } from '@l2beat/backend-tools'
 import { assert, UnixTime } from '@l2beat/shared-pure'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { ManagedChildIndexer } from '../../../tools/uif/ManagedChildIndexer'
+import { saveUopsCoverage } from '../services/uops/saveUopsCoverage'
 import { HOURLY_ACTIVITY_DAYS } from '../utils/hourlyActivity'
 import { sumPerPeriod } from '../utils/sumPerPeriod'
 import type { BlockActivityIndexerDeps } from './types'
@@ -67,6 +68,7 @@ export class BlockActivityIndexer extends ManagedChildIndexer {
         UnixTime.toEndOf(latestTimestamp, 'hour'),
         adjustedTo,
       )
+      await saveUopsCoverage(this.$.db, this.$.projectId, blocks)
     })
 
     return adjustedTo
@@ -101,6 +103,15 @@ export class BlockActivityIndexer extends ManagedChildIndexer {
           this.$.projectId,
           records[0].timestamp,
         )
+      // Counted again with the day's blocks, so it must go with them
+      await this.$.db.unreadUops.deleteByProjectFrom(
+        this.$.projectId,
+        records[0].timestamp,
+      )
+      await this.$.db.countedUops.deleteByProjectFrom(
+        this.$.projectId,
+        records[0].timestamp,
+      )
       if (deletedRows > 0 || deletedHourlyRows > 0) {
         this.logger.info('Deleted rows', { deletedRows, deletedHourlyRows })
       }

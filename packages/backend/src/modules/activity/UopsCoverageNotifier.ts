@@ -1,8 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { Database } from '@l2beat/database'
+import type { Database, UopsGapKey } from '@l2beat/database'
 import type { DiscordClient } from '@l2beat/shared'
-import { UnixTime } from '@l2beat/shared-pure'
-import { randomUUID } from 'crypto'
+import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import type {
   ActivityConfigProject,
   DeploymentEnvironment,
@@ -14,8 +13,15 @@ const BACKOFFICE_URL = 'https://backoffice.l2beat.com/website/status/uops'
 const DISCORD_MAX_LENGTH = 2000
 
 /**
- * Tells Discord, checking every hour, about the gaps in UOPS counting found since the
- * last message. Each gap is told once, which the Notification table records
+ * Longer than telling Discord takes and shorter than the hour between runs,
+ * so the next run retries a gap whose notifier stopped before sending
+ */
+const CLAIM_SECONDS = 30 * UnixTime.MINUTE
+
+/**
+ * Tells Discord, checking every hour, about the gaps in UOPS counting found
+ * since the last message. Each gap is told once, by the one notifier that
+ * claims it in UopsGap, however many backends run
  */
 export class UopsCoverageNotifier {
   constructor(
@@ -31,42 +37,28 @@ export class UopsCoverageNotifier {
     this.logger = logger.for(this)
   }
 
-  private running = false
-
   start(): void {
-    // Hourly, so blocks counted late still tell a gap the day it qualifies;
-    // the Notification table keeps each gap to one message
+    // Hourly, so blocks counted late still tell a gap the day it qualifies
     this.$.clock.onNewHour(async () => {
-      // Hours caught up after a pause fire together, and must not each read
-      // the history before any records its message
-      if (this.running) return
-      this.running = true
       try {
         await this.notify()
       } catch (error) {
         this.logger.error('Could not notify about UOPS coverage', { error })
-      } finally {
-        this.running = false
       }
     })
   }
 
   async notify(now: UnixTime = UnixTime.now()): Promise<void> {
-    const { rows: all } = await readUopsCoverage(
-      this.$.db,
-      this.$.projects,
+    const { rows } = await readUopsCoverage(this.$.db, this.$.projects, now)
+    const worthFixing = rows.filter((row) => row.worthFixing)
+    // Gaps told before, or being told by another notifier, are not returned
+    const claimed = await this.$.db.uopsGaps.claimAlerts(
+      worthFixing.map(toKey),
       now,
+      now - CLAIM_SECONDS,
     )
-    const rows = all.filter((row) => row.worthFixing)
-
-    const untold: UopsCoverageRow[] = []
-    for (const row of rows) {
-      const told = await this.$.db.notifications.getByRelatedEntityId(
-        toEntityId(row),
-      )
-      if (told.length === 0) untold.push(row)
-    }
-    if (untold.length === 0) return
+    const ids = new Set(claimed.map(toId))
+    const untold = worthFixing.filter((row) => ids.has(toId(toKey(row))))
 
     // Every gap today, in as many messages as the length limit takes, as one
     // left for tomorrow can fall below the bar first
@@ -76,24 +68,37 @@ export class UopsCoverageNotifier {
         left,
         this.$.backofficeEnvironment,
       )
-      await this.$.discord.sendMessage(message)
-      await this.$.db.notifications.insertMany(
-        told.map((row) => ({
-          id: randomUUID(),
-          channel: 'discord',
-          type: 'uops-coverage',
-          relatedEntityId: toEntityId(row),
-          timestamp: now,
-        })),
-      )
+      try {
+        await this.$.discord.sendMessage(message)
+      } catch (error) {
+        // Not sent, so the next run can claim them again
+        await this.$.db.uopsGaps.releaseAlerts(left.map(toKey))
+        throw error
+      }
+      // If this fails the gaps stay claimed, and are told again once the
+      // claim is old: a second message is better than none
+      await this.$.db.uopsGaps.markAlertsSent(told.map(toKey), now)
       left = left.slice(told.length)
     }
-    this.logger.info('Told about UOPS coverage gaps', { count: untold.length })
+    if (untold.length > 0) {
+      this.logger.info('Told about UOPS coverage gaps', {
+        count: untold.length,
+      })
+    }
   }
 }
 
-function toEntityId(row: UopsCoverageRow): string {
-  return `uops:${row.chain}:${row.kind}:${row.contract}:${row.selector}`
+function toKey(row: UopsCoverageRow): UopsGapKey {
+  return {
+    projectId: ProjectId(row.projectId),
+    kind: row.kind,
+    contract: row.contract,
+    selector: row.selector,
+  }
+}
+
+function toId(key: UopsGapKey): string {
+  return `${key.projectId}:${key.kind}:${key.contract}:${key.selector}`
 }
 
 /** The message, and the rows that fit in it */
@@ -127,7 +132,7 @@ export function formatMessage(
 }
 
 function formatRow(row: UopsCoverageRow): string {
-  const chain = row.projectId ?? row.chain
+  const chain = row.projectId
   const count = row.count.toLocaleString('en-US')
   const share =
     row.share !== undefined ? `${(row.share * 100).toFixed(1)}%` : '?'

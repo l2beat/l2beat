@@ -18,7 +18,6 @@ import {
 } from '@l2beat/shared'
 import { assert } from '@l2beat/shared-pure'
 import type { Config } from '../config'
-import { UopsCoverageBuffer } from '../modules/activity/services/uops/UopsCoverageBuffer'
 import { BlobPriceProvider } from '../modules/tracked-txs/modules/l2-costs/BlobPriceProvider'
 import { ActivityBlockProviders } from './ActivityBlockProviders'
 import { AztecBlockProviders } from './AztecBlockProviders'
@@ -35,8 +34,6 @@ export class Providers {
   logs: LogsProviders
   price: PriceProvider
   uops: UopsAnalyzers
-  /** What the UOPS counter counted and could not read, for activity to save */
-  uopsCoverage: UopsCoverageBuffer
   day: DayProviders
   circulatingSupply: CirculatingSupplyProvider
   da: DaProvider
@@ -81,8 +78,7 @@ export class Providers {
         logger.tag({ tag: 'prices' }),
       ),
     )
-    this.uopsCoverage = new UopsCoverageBuffer()
-    this.uops = new UopsAnalyzers(config.chainConfig, this.uopsCoverage)
+    this.uops = new UopsAnalyzers(config.chainConfig)
     this.activityBlock = new ActivityBlockProviders(
       this.block,
       this.aztecBlock,

@@ -1,4 +1,5 @@
 import { createColumnHelper, type TableOptions } from '@tanstack/react-table'
+import { Button } from '~/components/core/Button'
 import { ExternalLink } from '~/components/ExternalLink'
 import {
   formatDay,
@@ -10,11 +11,10 @@ import {
 const columnHelper = createColumnHelper<UopsCoverageRow>()
 
 export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
-  columnHelper.accessor((row) => row.projectId ?? row.chain, {
-    id: 'chain',
-    header: 'Chain',
+  columnHelper.accessor('projectId', {
+    header: 'Project',
     cell: ({ getValue }) => <span className="font-medium">{getValue()}</span>,
-    meta: { csvHeader: 'Chain', filter: { kind: 'select' } },
+    meta: { csvHeader: 'Project', filter: { kind: 'select' } },
   }),
   columnHelper.accessor('kind', {
     header: 'Kind',
@@ -27,7 +27,7 @@ export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
     ),
     meta: { csvHeader: 'Selector' },
   }),
-  columnHelper.accessor((row) => row.analysis.signature ?? '', {
+  columnHelper.accessor((row) => row.signature ?? '', {
     id: 'signature',
     header: 'Method',
     cell: ({ getValue }) => (
@@ -99,5 +99,21 @@ export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
       )
     },
     meta: { csvHeader: 'Example transaction' },
+  }),
+  columnHelper.display({
+    id: 'details',
+    header: () => <span className="sr-only">Details</span>,
+    // The row's own click handler opens the details: the button puts that
+    // click within reach of the keyboard
+    cell: ({ row }) => (
+      <Button
+        variant="outline"
+        size="sm"
+        aria-label={`Details of ${row.original.selector} on ${row.original.projectId}`}
+      >
+        Details
+      </Button>
+    ),
+    meta: { excludeFromCsv: true },
   }),
 ]

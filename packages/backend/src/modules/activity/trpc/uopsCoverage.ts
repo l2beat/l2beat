@@ -1,75 +1,67 @@
 import type {
   CountedUopsRecord,
   Database,
-  UnreadUopsFirstSeen,
   UnreadUopsKind,
-  UnreadUopsRecord,
+  UopsGapKey,
+  UopsGapTotals,
 } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
-import chunk from 'lodash/chunk'
 import type { ActivityConfigProject } from '../../../config/Config'
 import {
-  getBatchingSignature,
+  findRule,
   isListedContract,
-} from '../services/uops/batchingMethods'
-import { hasRule, readsNow } from '../services/uops/RpcUopsAnalyzer'
+  readsCall,
+} from '../services/uops/RpcUopsAnalyzer'
 import { analyzeUnreadCall, type UnreadCallAnalysis } from './analyzeUnreadCall'
 import type { SignatureDatabase } from './SignatureDatabase'
 
 /** Complete UTC days, so a day still being counted does not skew shares */
 export const UOPS_COVERAGE_DAYS = 7
 
-const LOOKUPS_AT_ONCE = 10
+/**
+ * The most rows the page gets, the ones that change the most UOPS, as
+ * anyone can call a batching method on any number of contracts
+ */
+const MAX_ROWS = 500
 
 export interface UopsCoverageRow {
-  chain: string
-  /** The project whose activity counts the chain */
-  projectId: string | undefined
+  /** The project whose activity counted the calls */
+  projectId: string
   kind: UnreadUopsKind
   /** The contract called, for kind "contract" */
   contract: string
+  selector: string
+  /** The method, for kind "contract", whose methods all have a rule */
+  signature: string | undefined
   /**
    * For kind "account": a rule reads the selector but failed on these calls,
    * so it is that rule that needs fixing, as the counter uses only the first
    */
   ruleExists: boolean
-  selector: string
   /** Calls counted as one over the days: user operations or transactions */
   count: number
   /**
-   * For kind "contract": the user operations the counter would add, as each
-   * batch counted as one although it held more. 0 for kind "account"
+   * For kind "contract": the user operations the counter would add if the
+   * contract were on its list. 0 for kind "account"
    */
   missed: number
   /**
-   * Of the user operations counted on the chain over the same days: the user
-   * operations sent to the method (account), or those missed (contract)
+   * Of the user operations counted for the project over the same days: the
+   * user operations sent to the method (account), or those missed (contract)
    */
   share: number | undefined
   /** See isWorthFixing */
   worthFixing: boolean
   firstSeen: UnixTime
   lastSeen: UnixTime
-  /** From the last day it was seen with calldata, or the last day */
+  /** The newest call seen, without its calldata, which getUopsGap reads */
   example: {
     txHash: string
     blockNumber: number
     /** The smart account the user operation called, for kind "account" */
     account: string | null
-    calldata: string | null
     /** On the chain's block explorer */
     url: string | undefined
-  }
-}
-
-export interface UopsCoverageAnalyzedRow extends UopsCoverageRow {
-  analysis: UnreadCallAnalysis & {
-    /** Why there is no analysis */
-    missing?:
-      | 'no example calldata'
-      | 'signature lookup failed'
-      | 'too rare to analyse'
-      | 'a rule reads it'
   }
 }
 
@@ -81,7 +73,21 @@ export interface UopsCoverage {
    * that the blocks counted since had no gaps
    */
   countedSince: UnixTime | undefined
-  rows: UopsCoverageAnalyzedRow[]
+  /** The gaps found, of which `rows` holds those that change the most UOPS */
+  total: number
+  rows: UopsCoverageRow[]
+}
+
+export interface UopsGap {
+  /** The example's calldata, unless it was too long to keep */
+  calldata: string | null
+  analysis: UnreadCallAnalysis & {
+    /** Why there is no analysis */
+    missing?:
+      | 'no example calldata'
+      | 'signature lookup failed'
+      | 'a rule reads it'
+  }
 }
 
 /** The last complete days, `to` exclusive */
@@ -96,176 +102,153 @@ export function getUopsCoverageRange(now: UnixTime): {
 export async function getUopsCoverage(
   db: Database,
   projects: ActivityConfigProject[],
-  signatures: SignatureDatabase,
   now: UnixTime = UnixTime.now(),
 ): Promise<UopsCoverage> {
-  const { rows, ...coverage } = await readUopsCoverage(db, projects, now)
-  const analyzed: UopsCoverageAnalyzedRow[] = []
-  // A few signature lookups at a time, so a cold cache does not trip the
-  // lookup service's rate limit, and only cached ones after one fails, so an
-  // outage does not hold the page up
-  let lookupFailed = false
-  for (const batch of chunk(rows, LOOKUPS_AT_ONCE)) {
-    const results = await Promise.all(
-      batch.map(async (row) => ({
-        ...row,
-        analysis: await analyze(row, signatures, !lookupFailed),
-      })),
-    )
-    lookupFailed ||= results.some(
-      (row) => row.analysis.missing === 'signature lookup failed',
-    )
-    analyzed.push(...results)
+  const coverage = await readUopsCoverage(db, projects, now)
+  return {
+    ...coverage,
+    total: coverage.rows.length,
+    rows: coverage.rows.slice(0, MAX_ROWS),
   }
-  return { ...coverage, rows: analyzed }
 }
 
 /**
- * Reads both tables in one snapshot, so a flush between the reads does not
- * count calls the shares have no denominator for
+ * Every gap of the last complete days that the counter still does not read.
+ * Reads the tables in one snapshot, so a block saved between the reads does
+ * not count calls the shares have no denominator for
  */
 export async function readUopsCoverage(
   db: Database,
   projects: ActivityConfigProject[],
   now: UnixTime = UnixTime.now(),
-): Promise<Omit<UopsCoverage, 'rows'> & { rows: UopsCoverageRow[] }> {
+): Promise<Omit<UopsCoverage, 'total'>> {
   const { from, to } = getUopsCoverageRange(now)
-  const { records, firstSeen, counted } = await db.transaction(
-    async () => ({
-      records: await db.unreadUops.getInRange(from, to),
-      firstSeen: await db.unreadUops.getFirstSeen(),
-      counted: await db.countedUops.getInRange(from, to),
-    }),
-    'repeatable read',
-  )
+  const { gaps, counted } = await db.transaction(async () => {
+    const open: UopsGapTotals[] = []
+    for (const gap of await db.uopsGaps.getSeenInRange(from, to)) {
+      if (!(await isFixed(db, gap))) open.push(gap)
+    }
+    return { gaps: open, counted: await db.countedUops.getInRange(from, to) }
+  }, 'repeatable read')
   return {
     from,
     to,
     countedSince: counted.length
       ? Math.min(...counted.map((record) => record.timestamp))
       : undefined,
-    rows: getUopsCoverageRows({ projects, records, firstSeen, counted }),
+    rows: getUopsCoverageRows({ projects, gaps, counted }),
   }
 }
 
-async function analyze(
-  row: UopsCoverageRow,
+/** The gap's example with its calldata, and a rule drafted from it */
+export async function getUopsGap(
+  db: Database,
+  projects: ActivityConfigProject[],
   signatures: SignatureDatabase,
-  /** False once a lookup failed, to read only the cache */
-  online: boolean,
-): Promise<UopsCoverageAnalyzedRow['analysis']> {
-  if (row.kind === 'contract') {
-    // A batching method we know, whose signature is in batchingMethods
-    return { signature: getBatchingSignature(row.selector), calls: [] }
+  key: UopsGapKey,
+): Promise<UopsGap> {
+  const example = await db.uopsGaps.findExample(key)
+  const calldata = example?.calldata ?? null
+  // A batching method has a rule, so only the contract is left to check
+  if (key.kind === 'contract') {
+    return { calldata, analysis: { calls: [] } }
   }
   // The rule to fix is there, so a draft of another would only mislead
-  if (row.ruleExists) {
-    return { calls: [], missing: 'a rule reads it' }
+  if (findRule(key.selector)) {
+    return { calldata, analysis: { calls: [], missing: 'a rule reads it' } }
   }
-  if (!isWorthAnalysing(row)) {
-    return { calls: [], missing: 'too rare to analyse' }
-  }
-  const calldata = row.example.calldata
-  if (!calldata) {
-    return { calls: [], missing: 'no example calldata' }
-  }
-  const lookup = online
-    ? signatures.lookup(row.selector)
-    : signatures.cached(row.selector)
-  if (!lookup) {
-    return { calls: [], missing: 'signature lookup failed' }
+  if (!example || !calldata) {
+    return { calldata, analysis: { calls: [], missing: 'no example calldata' } }
   }
   let candidates: string[]
   try {
-    candidates = await lookup
+    candidates = await signatures.lookup(key.selector)
   } catch {
-    return { calls: [], missing: 'signature lookup failed' }
+    return {
+      calldata,
+      analysis: { calls: [], missing: 'signature lookup failed' },
+    }
   }
-  return analyzeUnreadCall(candidates, calldata as `0x${string}`, {
-    chain: row.chain,
-    txHash: row.example.txHash,
-  })
+  const project = projects.find((project) => project.id === key.projectId)
+  return {
+    calldata,
+    analysis: analyzeUnreadCall(candidates, calldata as `0x${string}`, {
+      chain: project?.chainName ?? key.projectId,
+      txHash: example.txHash,
+    }),
+  }
 }
 
-/** One row per chain and method, the ones that change the most UOPS first */
+/** One row per gap, the ones that change the most UOPS first */
 export function getUopsCoverageRows({
   projects,
-  records,
-  firstSeen,
+  gaps,
   counted,
 }: {
   projects: ActivityConfigProject[]
-  records: UnreadUopsRecord[]
-  firstSeen: UnreadUopsFirstSeen[]
+  gaps: UopsGapTotals[]
   counted: CountedUopsRecord[]
 }): UopsCoverageRow[] {
-  const projectByChain = new Map<string, ActivityConfigProject>()
-  for (const project of projects) {
-    if (!projectByChain.has(project.chainName)) {
-      projectByChain.set(project.chainName, project)
-    }
-  }
-  const countedByChain = new Map<string, number>()
+  const countedByProject = new Map<string, number>()
   for (const record of counted) {
-    countedByChain.set(
-      record.chain,
-      (countedByChain.get(record.chain) ?? 0) + record.count,
+    countedByProject.set(
+      record.projectId,
+      (countedByProject.get(record.projectId) ?? 0) + record.count,
     )
   }
-  const firstSeenByKey = new Map(
-    firstSeen.map((item) => [toKey(item), item.timestamp]),
-  )
 
-  const rows = new Map<string, UopsCoverageRow>()
-  // A day whose example the counter reads today was fixed since; others
-  // still count, so a partial fix leaves the row with the days it missed.
-  // Newest first, so a row keeps the newest example, unless only an older
-  // one has calldata
-  const newestFirst = records
-    .filter((record) => !isFixed(record))
-    .sort((a, b) => b.timestamp - a.timestamp)
-  for (const record of newestFirst) {
-    const key = toKey(record)
-    const explorerUrl = projectByChain.get(record.chain)?.explorerUrl
-    const row = rows.get(key)
-    if (row) {
-      row.count += record.count
-      row.missed += missed(record)
-      if (!row.example.calldata && record.exampleCalldata) {
-        row.example = toExample(record, explorerUrl)
-      }
-      continue
-    }
-    rows.set(key, {
-      chain: record.chain,
-      projectId: projectByChain.get(record.chain)?.id.toString(),
-      kind: record.kind,
-      contract: record.contract,
-      ruleExists: record.kind === 'account' && hasRule(record.selector),
-      selector: record.selector,
-      count: record.count,
-      missed: missed(record),
+  const rows = gaps.map((gap) => {
+    const explorerUrl = projects.find(
+      (project) => project.id === gap.projectId,
+    )?.explorerUrl
+    const rule = findRule(gap.selector)
+    const total = countedByProject.get(gap.projectId)
+    const row: UopsCoverageRow = {
+      projectId: gap.projectId,
+      kind: gap.kind,
+      contract: gap.contract,
+      selector: gap.selector,
+      signature: gap.kind === 'contract' ? rule?.signature : undefined,
+      ruleExists: gap.kind === 'account' && rule !== undefined,
+      count: gap.count,
+      missed: gap.missed,
       share: undefined,
       worthFixing: false,
-      firstSeen: firstSeenByKey.get(key) ?? record.timestamp,
-      lastSeen: record.timestamp,
-      example: toExample(record, explorerUrl),
-    })
-  }
-
-  for (const row of rows.values()) {
-    const total = countedByChain.get(row.chain)
+      firstSeen: gap.firstSeen,
+      lastSeen: gap.lastSeen,
+      example: {
+        txHash: gap.exampleTxHash,
+        blockNumber: gap.exampleBlockNumber,
+        account: gap.exampleAccount,
+        url: explorerUrl
+          ? `${explorerUrl.replace(/\/$/, '')}/tx/${gap.exampleTxHash}`
+          : undefined,
+      },
+    }
     row.share = total ? affected(row) / total : undefined
     row.worthFixing = isWorthFixing(row)
-  }
-  return [...rows.values()].sort(
+    return row
+  })
+  return rows.sort(
     (a, b) => (b.share ?? 0) - (a.share ?? 0) || b.count - a.count,
   )
 }
 
-/** Each batch counted as one, so what it held beyond that was missed */
-function missed(record: UnreadUopsRecord): number {
-  return Math.max(0, record.entries - record.count)
+/**
+ * Whether the counter reads the gap today, so a fixed gap stops being
+ * reported for the days before the fix. Its example is the newest call
+ * seen, which a fix that reads only some of its calls leaves unread
+ */
+async function isFixed(db: Database, gap: UopsGapTotals): Promise<boolean> {
+  if (gap.kind === 'contract') {
+    return isListedContract(gap.contract)
+  }
+  // Only a method with a rule can be read, so only its example is fetched
+  if (!findRule(gap.selector)) {
+    return false
+  }
+  const example = await db.uopsGaps.findExample(gap)
+  return !!example?.calldata && readsCall(example.calldata)
 }
 
 /** The user operations the share is of */
@@ -273,61 +256,10 @@ function affected(row: UopsCoverageRow): number {
   return row.kind === 'contract' ? row.missed : row.count
 }
 
-/** The counter reads the day's example today, so it was fixed since */
-function isFixed(record: UnreadUopsRecord): boolean {
-  if (!record.exampleCalldata) {
-    // Too long to keep: every batching method has a rule, so a contract
-    // added to the list since is read
-    return record.kind === 'contract' && isListedContract(record.contract)
-  }
-  return readsNow({
-    kind: record.kind,
-    to:
-      record.kind === 'contract'
-        ? record.contract
-        : (record.exampleAccount ?? undefined),
-    selector: record.selector,
-    calldata: record.exampleCalldata,
-  })
-}
-
 /**
- * A tenth of the share that makes a method worth a rule, so a method on its
- * way there has a draft ready, while the long tail of rare methods costs no
- * signature lookups
- */
-function isWorthAnalysing(row: UopsCoverageRow): boolean {
-  return row.worthFixing || (row.share ?? 0) >= 0.001
-}
-
-/**
- * 1% of its chain's UOPS, the bar the README sets for a fix, with enough user
- * operations not to be noise
+ * 1% of its project's UOPS, the bar the README sets for a fix, with enough
+ * user operations not to be noise
  */
 export function isWorthFixing(row: UopsCoverageRow): boolean {
   return (row.share ?? 0) >= 0.01 && affected(row) >= 1_000
-}
-
-function toKey(item: {
-  chain: string
-  kind: string
-  contract: string
-  selector: string
-}): string {
-  return `${item.chain}:${item.kind}:${item.contract}:${item.selector}`
-}
-
-function toExample(
-  record: UnreadUopsRecord,
-  explorerUrl: string | undefined,
-): UopsCoverageRow['example'] {
-  return {
-    txHash: record.exampleTxHash,
-    blockNumber: record.exampleBlockNumber,
-    account: record.exampleAccount,
-    calldata: record.exampleCalldata,
-    url: explorerUrl
-      ? `${explorerUrl.replace(/\/$/, '')}/tx/${record.exampleTxHash}`
-      : undefined,
-  }
 }
