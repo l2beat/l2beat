@@ -1321,6 +1321,11 @@ export interface ProjectPrivacyInfo {
   quantumResistant?: true
   /** Author with definePrivacyRisks. */
   riskSummary?: PrivacyRiskGroup[]
+  /**
+   * Who can see or block funds for compliance reasons. Author with
+   * definePrivacyCompliance. Every project has it unless no funds move.
+   */
+  compliance?: ProjectPrivacyCompliance
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   /** ZK catalog project whose trusted setups are shown when this project has no own zkCatalogInfo. */
   zkCatalogId?: ProjectId
@@ -1754,6 +1759,110 @@ export type PrivacySource =
         | 'upgrades-and-governance'
       title?: string
     }
+
+/** Who holds a power: the part of the system, and who runs it if known. */
+export interface PrivacyComplianceHolder {
+  /**
+   * What the system calls the holder, read from the contracts or the app:
+   * "ASP", "relayers", "screener key". Lower case unless it is a name.
+   */
+  role: string
+  /**
+   * The team or company that runs the role, e.g. "0xbow". Only when the
+   * project's contracts, terms, docs or code name it. Omitted otherwise, and
+   * the page then says the role-holding entity is unknown.
+   */
+  entity?: string
+}
+
+/**
+ * A deployed ability to view, block or freeze, whatever it is called: admin
+ * functions, services on the reference app's path, imported checks. Code
+ * upgrades and freezes by a centralized token's issuer are out of scope.
+ * List only powers that can target a chosen user or chosen funds, and that
+ * a user of the reference app cannot avoid. One the app lets them route
+ * around belongs in the description.
+ */
+export interface PrivacyCompliancePower<Rung extends number> {
+  /**
+   * 1 is the best rung. A power there states that its layer has no power,
+   * with the evidence for that, so it stands alone and names no holder.
+   */
+  rung: Rung
+  /**
+   * 'app' when the protocol's contracts accept the action without this power,
+   * so an app that anyone could build avoids it. Such a power needs a protocol
+   * power beside it, with the evidence for what the protocol allows. Omitted
+   * for a protocol power: one the contracts or the chain enforce, or one held
+   * by an app the project cannot be used without.
+   */
+  layer?: 'app'
+  /** Named in place of "Someone" in the rung's sentence. None on rung 1. */
+  holders?: PrivacyComplianceHolder[]
+  /** One short sentence naming the power and its holder, shown under the rung. */
+  text: string
+  /** The one source that proves the power, shown as its link. */
+  source: PrivacySource
+}
+
+/**
+ * The narrowest disclosure a user can make today, with the reference app or
+ * an open third-party tool. Planned tools and exiting publicly do not count.
+ */
+export interface PrivacyDisclosure {
+  /**
+   * How much a user must reveal to prove anything at all: 1 one payment,
+   * 2 one account for a limited time or revocably, 3 the whole history,
+   * 4 the whole history and the future.
+   */
+  level: 1 | 2 | 3 | 4
+  /** The app or tool a user makes the disclosure with, linked from the page. */
+  tool: { name: string; url: string }
+  source: PrivacySource
+}
+
+/** What a project author writes. definePrivacyCompliance derives the rest. */
+export interface PrivacyComplianceConfig {
+  /** What compliance machinery exists and who runs it, in a few sentences. Markdown. */
+  description: string
+  /**
+   * Who can see users' activity without their consent: 1 no one, 2 someone
+   * whose every access the code records, 3 someone without such a record.
+   */
+  privacy: PrivacyCompliancePower<1 | 2 | 3>[]
+  /**
+   * Who can stop or take users' funds: 1 no one, 2 someone who can refuse a
+   * deposit or leave only a public exit, 3 someone who can freeze the funds,
+   * 4 someone who can take them.
+   */
+  funds: PrivacyCompliancePower<1 | 2 | 3 | 4>[]
+  /** Omitted when no tool exists. */
+  disclosure?: PrivacyDisclosure
+}
+
+/** Where a project stands: a named rung and the sentence that explains it. */
+export interface PrivacyComplianceStanding {
+  label: string
+  description: string
+}
+
+export interface PrivacyComplianceRung extends PrivacyComplianceStanding {
+  /** Empty when the layer has no power. */
+  powers: Pick<PrivacyCompliancePower<number>, 'text' | 'source'>[]
+}
+
+export interface PrivacyComplianceLayer {
+  /** Set only when the reference app adds a power the protocol does not have. */
+  id?: 'protocol' | 'app'
+  /** Every rung the layer reaches, the worst first. */
+  rungs: PrivacyComplianceRung[]
+}
+
+export interface ProjectPrivacyCompliance {
+  description: string
+  ladders: { label: string; layers: PrivacyComplianceLayer[] }[]
+  disclosure?: PrivacyDisclosure & PrivacyComplianceStanding
+}
 
 /** What a project author writes. definePrivacyAdversaries derives the rest. */
 export interface PrivacyPromise {
