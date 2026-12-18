@@ -548,14 +548,16 @@ export const tacitStarfish: ScalingProject = {
     privacy: {
       sentiment: 'warning',
       points: [
-        'Sender, recipient, asset and amount are hidden inside the chain, and an exit does not show which deposit paid for it.',
+        'Sender, recipient and amount are hidden inside the chain, and an exit does not show which deposit paid for it.',
         "Spends are proven on the user's device.",
       ],
       missing: [
         `Few users have deposited so far, and deposits are capped at ${caps}.`,
         'Amounts are free, so an unusual amount or a quick exit can link a deposit to an exit.',
+        'A block pays its leader a tip in each asset spent, so a block with a single spend shows its asset.',
         "The provider behind the user's wallet sees the deposit address online before an exit.",
-        'All keys come from one wallet signature, so an attacker who breaks elliptic curves can open every note.',
+        "Tacit's servers see the payee of a private send when they resolve its name, and can tie a deposit and a withdrawal made from one network on the same day.",
+        'All keys come from one wallet signature, so an attacker who breaks elliptic curves can open the notes of every user whose sign-in wallet has sent a transaction.',
         'A forced spend is public, and leaving a frozen chain links all past spends of the user.',
       ],
     },
