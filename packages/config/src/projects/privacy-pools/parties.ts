@@ -90,28 +90,38 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'Ambire needs a relayer. The pool accepts direct withdrawals, but independent recovery and submission from an Ambire phrase remain unverified.',
+        sentiment: 'warning',
+        text: 'If one relayer refuses, Ambire sends through the other. Without relayers, a custom script rebuilds the notes from the phrase and withdraws, privately only from a gas wallet with no link to you.',
         sources: [
           {
-            contract: 'PrivacyPoolETH',
-            title: 'Direct withdrawal with a proof bound to the caller',
+            title: 'Ambire lists two relayers',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L77-L80',
+          },
+          {
+            title:
+              'Every listed relayer is asked, and one that fails is dropped',
+            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L191',
+          },
+          {
+            title: 'Notes derive from a signature by the phrase’s key',
+            url: KOHAKU + 'account/signature-keys.ts#L128-L147',
           },
           {
             title: 'Pool history from the RPC if the snapshot fails',
             url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L94',
           },
           {
-            title: 'Approved list from the latest onchain IPFS reference',
-            url: KOHAKU + 'data/ipfsAsp.service.ts#L26-L51',
+            contract: 'PrivacyPoolsEntrypoint',
+            title:
+              'updateRoot publishes the IPFS reference of each approved list',
           },
           {
             title: 'Local withdrawal proof',
             url: KOHAKU + 'state/thunks/withdrawThunk.ts#L42-L122',
           },
           {
-            title: 'Relayer selection',
-            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
+            contract: 'PrivacyPoolETH',
+            title: 'Direct withdrawal with a proof bound to the caller',
           },
         ],
       },

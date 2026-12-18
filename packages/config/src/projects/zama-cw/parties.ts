@@ -104,13 +104,28 @@ export function zamaCwParties(v: {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'Zama can refuse screening or relay access. Zama distributes the self-hosted relay on request. Direct submission to the Gateway remains unverified.',
+        sentiment: 'warning',
+        text: 'The app sends every encrypted input and decryption through Zama’s relay and screens your address, with no setting to switch. Without Zama, your own client submits them to the Gateway and pays its fees in ETH and ZAMA.',
         sources: [
           {
-            title: 'Access to Zama’s relay and self-hosting',
-            url: 'https://docs.zama.org/protocol/sdk/guides/relayer-api-keys',
-            checked: '2026-12-02',
+            title: 'The relay address is fixed in the app',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/1fuixkinxkmy-.js',
+            checked: '2026-12-16',
+          },
+          {
+            title: 'The app screens the connected address',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/2qr3bc5e4-xfl.js',
+            checked: '2026-12-16',
+          },
+          {
+            contract: 'InputVerification',
+            title:
+              'verifyProofRequest takes inputs from any sender that pays the ZAMA fee',
+          },
+          {
+            contract: 'Decryption',
+            title:
+              'Decryption requests come from any sender that pays the ZAMA fee',
           },
         ],
       },

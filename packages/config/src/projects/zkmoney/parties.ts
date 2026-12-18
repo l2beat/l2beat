@@ -6,6 +6,9 @@ import type { PrivacyAdviceStep } from '../../types'
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney-public/blob/00e54087526d6d89f1755958eb027e077184cd9a/'
 const OXIDE = `${ZKMONEY_REPO}vendor/oxide/`
+// Desktop v0.13.0, a release that refunds.
+const ZKMONEY_RELEASE =
+  'https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/'
 const HANDSHAKE_REGISTRY =
   'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/noir-projects/noir-contracts/contracts/standard/handshake_registry_contract/src/main.nr#L82-L96'
 
@@ -87,8 +90,22 @@ export const zkmoneyParties = defineParties({
       text: 'Even with custom nodes, Desktop needs Aztec Labs’ contract lists. Replacing that service requires modifying the app.',
     },
     take: {
-      sentiment: 'UnderReview',
-      text: 'The rated Desktop release cannot refund. Whether a server can redirect refunds in later releases remains unverified.',
+      sentiment: 'warning',
+      text: "The rated Desktop release cannot refund. Later releases take the payout contract from Aztec Labs' unsigned list, so a changed list can redirect the refund you start.",
+      sources: [
+        {
+          title: 'The payout contract comes from the fetched list',
+          url: `${ZKMONEY_RELEASE}packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L691-L708`,
+        },
+        {
+          title: 'On mainnet the list is checked only for its format',
+          url: `${ZKMONEY_RELEASE}packages/core/src/oxide/index.ts#L108-L113`,
+        },
+        {
+          title: 'The passkey signs the payout contract with the refund',
+          url: `${ZKMONEY_RELEASE}vendor/oxide/noir-projects/frozen_notes_refund/src/main.nr#L28-L137`,
+        },
+      ],
     },
   },
   keyholders: {
