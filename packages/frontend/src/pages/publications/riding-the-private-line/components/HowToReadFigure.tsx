@@ -3,16 +3,16 @@ import { useElementSize } from '~/hooks/useElementSize'
 import { cn } from '~/utils/cn'
 import { DEFAULT_TRIP, getLane, getTrip } from '../trips/trips'
 import { ArticleFigure } from './ArticleFigure'
+import { Eyebrow } from './DetailPanel'
 import { GhostDot, LaneLine, MACHINE_FILL } from './LineMap'
 import {
-  getRiverPath,
+  PoolShape,
   SealedDot,
   VERDICT_FILL,
   WATCH_MARK_LEGEND,
   WatchMarkIcon,
   WatchMarkShape,
 } from './marks'
-import { Eyebrow } from './StopPanel'
 
 const STEPS: { title: string; text: string }[] = [
   {
@@ -55,8 +55,15 @@ export function HowToReadFigure() {
         ))}
       </ol>
       <p className="mt-5 text-paragraph-15">
+        Each map has tabs. The default trip is the app the way it is handed to
+        you. The advised trip takes every step of our review's advice. Pick
+        "compare with" on any trip and the other one shows through as ghosts.
+      </p>
+      <p className="mt-3 text-paragraph-15">
         On the maps, tap a stop to read what it gets and who watches it. Tap a
-        watcher to light up its stops.
+        numbered step to read that step of the review's advice, and a watcher to
+        light up its stops. The rosette above each map sums up the five verdicts
+        and links to the full review.
       </p>
       <Legend />
     </ArticleFigure>
@@ -98,10 +105,12 @@ function ExampleMap() {
           role="img"
           aria-label="Example map: your IP and your deposit address both reach Alchemy before the pool and again after it."
         >
-          <path
-            d={getRiverPath(pool.left, pool.right, 48, 132)}
-            className="fill-surface-info stroke-link"
-            strokeWidth={1.4}
+          <PoolShape
+            x={pool.left}
+            width={pool.right - pool.left}
+            top={48}
+            bottom={132}
+            ripples={[(IP_Y + ADDRESS_Y) / 2]}
           />
           {[0, machine.after].map((x) => (
             <rect
@@ -423,6 +432,61 @@ function Legend() {
             ),
             label: 'Same operator.',
             text: 'One party runs all of these stops and can compare what each one got.',
+          },
+        ]}
+      />
+      <LegendGroup
+        title="Places and steps"
+        items={[
+          {
+            icon: (
+              <LegendIcon>
+                <rect
+                  x={10}
+                  y={1}
+                  width={20}
+                  height={20}
+                  rx={7}
+                  style={{ fill: MACHINE_FILL }}
+                  className="stroke-positive"
+                  strokeWidth={2}
+                />
+              </LegendIcon>
+            ),
+            label: 'Your machine.',
+            text: 'Where every line starts. What stays here reaches nobody.',
+          },
+          {
+            icon: (
+              <LegendIcon>
+                <PoolShape x={8} width={24} top={0} bottom={22} />
+              </LegendIcon>
+            ),
+            label: 'The pool.',
+            text: 'Where deposits mix. Left of it you deposit, right of it you withdraw.',
+          },
+          {
+            icon: (
+              <LegendIcon>
+                <path
+                  d="M3 6v10M3 11H37M37 6v10"
+                  className="fill-none stroke-primary"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                />
+                <circle cx={20} cy={11} r={8.5} className="fill-primary" />
+                <text
+                  x={20}
+                  y={14.7}
+                  textAnchor="middle"
+                  className="fill-primary-invert font-bold text-[10.5px]"
+                >
+                  1
+                </text>
+              </LegendIcon>
+            ),
+            label: 'A step of the advice.',
+            text: "The stops it groups. Tap it to read that step of the review's advice.",
           },
         ]}
       />

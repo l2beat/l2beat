@@ -1,14 +1,10 @@
 export const FIGURE_IDS = [
   'how-to-read',
-  'privacy-pools-default',
-  'watchers',
+  'privacy-pools',
   'who-gets-what',
-  'stop-13',
-  'privacy-pools-advised',
-  'railgun-advised',
+  'railgun',
   'screening',
   'future-adversary',
-  'privacy-pools-ideal',
   'scoreboard',
 ] as const
 

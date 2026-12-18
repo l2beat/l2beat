@@ -12,6 +12,12 @@ export const PROTOCOL_NAMES: Record<ProtocolId, string> = {
   railgun: 'Railgun',
 }
 
+/** The privacy review each map is drawn from. */
+export const PROJECT_HREFS: Record<ProtocolId, string> = {
+  privacyPools: '/privacy/projects/privacy-pools-v2',
+  railgun: '/privacy/projects/railgun',
+}
+
 export const RIDDEN_ON = '10 December 2026'
 
 /** Order of the trips in `TRIPS`. */

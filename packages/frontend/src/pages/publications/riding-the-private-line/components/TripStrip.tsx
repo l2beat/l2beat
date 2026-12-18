@@ -5,12 +5,7 @@ import { cn } from '~/utils/cn'
 import { getLane, getPoolIndex, getReceived, receives } from '../trips/trips'
 import type { Stop, Trip } from '../trips/types'
 import { LaneLine } from './LineMap'
-import {
-  getRiverPath,
-  SealedDot,
-  svgButtonProps,
-  WatchMarkShape,
-} from './marks'
+import { PoolShape, SealedDot, svgButtonProps, WatchMarkShape } from './marks'
 
 export interface StripRow {
   id: string
@@ -115,15 +110,14 @@ function Strip({
           {text}
         </text>
       ))}
-      <path
-        d={getRiverPath(
-          pool.x,
-          pool.x + pool.width,
-          HEADER_HEIGHT - 6,
-          height - 2,
-        )}
-        className="fill-surface-info stroke-link"
-        strokeWidth={1.4}
+      <PoolShape
+        x={pool.x}
+        width={pool.width}
+        top={HEADER_HEIGHT - 6}
+        bottom={height - 2}
+        ripples={rows
+          .slice(1)
+          .map((_, i) => HEADER_HEIGHT + (i + 1) * ROW_HEIGHT + 10)}
       />
       {rows.map((row, i) => (
         <Row

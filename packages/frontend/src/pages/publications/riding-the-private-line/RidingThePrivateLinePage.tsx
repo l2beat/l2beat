@@ -7,13 +7,11 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { PublicationLayout } from '../components/PublicationLayout'
 import type { OtherPublicationEntry } from '../other-publications/utils/getOtherPublicationEntry'
 import { HowToReadFigure } from './components/HowToReadFigure'
-import { LineMapFigure } from './components/LineMapFigure'
+import { LineMapFigure, type MapView } from './components/LineMapFigure'
 import {
   FutureAdversaryFigure,
   ScoreboardFigure,
   ScreeningFigure,
-  StopFigure,
-  WatchersFigure,
   WhoGetsWhatFigure,
 } from './components/smallFigures'
 import type { ArticlePart, FigureId } from './splitArticle'
@@ -29,47 +27,56 @@ interface Props extends AppLayoutProps {
   parts: ArticlePart[]
 }
 
-/** The last section links the maps by these ids. */
+/** Each protocol's map, once. The article links to these views by their ids. */
+const PRIVACY_POOLS_VIEWS: [MapView, ...MapView[]] = [
+  {
+    id: 'privacy-pools-map',
+    trip: DEFAULT_TRIP,
+    guide:
+      'The Your IP line runs across the whole map, and the pink Deposit address line starts again after the pool. A line on both sides is what ties your exit to your entry. Tap stop 13, the first one that gets both again.',
+  },
+  {
+    id: 'privacy-pools-advised',
+    trip: ADVISED_TRIP,
+    comparison: DEFAULT_TRIP,
+    guide:
+      'This is the advised trip, with the default trip showing through. The faint stops are the ones the advice takes away, and the shaded ones are new. The Your IP line now stops at the VPN on both sides, and a dotted Exit IP line takes its place.',
+  },
+  {
+    id: 'privacy-pools-ideal',
+    trip: IDEAL_TRIP,
+    comparison: DEFAULT_TRIP,
+    guide:
+      'This one is a design and not a ride, with the default trip showing through. The Deposit address line ends before the pool, and all five watchers turn green. Those verdicts are our projection.',
+  },
+]
+
+const RAILGUN_VIEWS: [MapView, ...MapView[]] = [
+  {
+    id: 'railgun-map',
+    trip: DEFAULT_TRIP,
+    guide:
+      'On Railgun a deposit is called a shield and a withdrawal an unshield. Your IP reaches only the GitHub download and Tor itself. Every other stop that sees your connection gets a Tor exit instead. Look for the six public RPCs, which get the reads that name you.',
+  },
+  {
+    id: 'railgun-advised',
+    trip: ADVISED_TRIP,
+    comparison: DEFAULT_TRIP,
+    guide:
+      'This is the advised trip, with the default trip showing through. The faint stops are the six public Ethereum RPCs, which your own node replaces.',
+  },
+]
+
+/** Where the article places each figure. */
 const FIGURES: Record<FigureId, ReactNode> = {
   'how-to-read': <HowToReadFigure />,
-  'privacy-pools-default': (
-    <LineMapFigure
-      id="privacy-pools-map"
-      guide="The Your IP line runs across the whole map, and the pink Deposit address line starts again after the pool. A line on both sides is what ties your exit to your entry. Stop 13 is already open, the first one that gets both again."
-      protocol="privacyPools"
-      initialTrip={DEFAULT_TRIP}
-    />
+  'privacy-pools': (
+    <LineMapFigure protocol="privacyPools" views={PRIVACY_POOLS_VIEWS} />
   ),
-  watchers: <WatchersFigure />,
   'who-gets-what': <WhoGetsWhatFigure />,
-  'stop-13': <StopFigure stopId="rpc2" />,
-  'privacy-pools-advised': (
-    <LineMapFigure
-      guide="This is the advised trip, with the default trip showing through. The faint stops are the ones the advice takes away, and the shaded ones are new. The Your IP line now stops at the VPN on both sides, and a dotted Exit IP line takes its place."
-      protocol="privacyPools"
-      initialTrip={ADVISED_TRIP}
-      initialComparison={DEFAULT_TRIP}
-    />
-  ),
-  'railgun-advised': (
-    <LineMapFigure
-      id="railgun-map"
-      guide="On Railgun a deposit is called a shield and a withdrawal an unshield. This is the advised trip, with the default trip showing through. The faint stops are the six public Ethereum RPCs, which your own node replaces."
-      protocol="railgun"
-      initialTrip={ADVISED_TRIP}
-      initialComparison={DEFAULT_TRIP}
-    />
-  ),
+  railgun: <LineMapFigure protocol="railgun" views={RAILGUN_VIEWS} />,
   screening: <ScreeningFigure />,
   'future-adversary': <FutureAdversaryFigure />,
-  'privacy-pools-ideal': (
-    <LineMapFigure
-      guide="This one is a design and not a ride, with the default trip showing through. The Deposit address line ends before the pool, and all five watchers turn green. Those verdicts are our projection."
-      protocol="privacyPools"
-      initialTrip={IDEAL_TRIP}
-      initialComparison={DEFAULT_TRIP}
-    />
-  ),
   scoreboard: <ScoreboardFigure />,
 }
 

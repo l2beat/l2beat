@@ -10,7 +10,7 @@ import { type LineMapLayout, layoutLineMap } from '../trips/layoutLineMap'
 import { getReceived, WATCHERS } from '../trips/trips'
 import type { Segment, Trip } from '../trips/types'
 import {
-  getRiverPath,
+  PoolShape,
   SealedDot,
   svgButtonProps,
   VERDICT_FILL,
@@ -23,6 +23,7 @@ const WATCHER_HEIGHT = 24
 /** Room above the lanes for the slanted names. */
 const NAMES_HEIGHT = 148
 const FIRST_LANE_Y = NAMES_HEIGHT + 22
+const POOL_CAPTION_Y = FIRST_LANE_Y + 40
 
 export const MACHINE_FILL =
   'color-mix(in oklab, var(--positive) 10%, var(--surface-primary))'
@@ -31,41 +32,53 @@ interface Props {
   map: TripMap
   /** Width of the box the map scrolls in. */
   width: number
-  selected: string
+  /** A stop, a place, `step:<n>` or `watcher:<id>`; nothing is open at first. */
+  selected: string | undefined
   onSelect: (key: string) => void
   watcher: PrivacyAdversaryId | undefined
   onWatcher: (id: PrivacyAdversaryId) => void
 }
 
+/** The key of a step of the advice, as `selected` holds it. */
+export function getStepKey(step: number | string) {
+  return `step:${step}`
+}
+
+export function getWatcherKey(id: PrivacyAdversaryId) {
+  return `watcher:${id}`
+}
+
 interface Rows {
   lanes: Map<string, number>
   lastLane: number
+  phases: number
   rail: number
   watchers: Map<PrivacyAdversaryId, number>
   lastWatcher: number
-  phases: number
   height: number
 }
 
 /** The height does not depend on the width, so it can be reserved up front. */
 export function getLineMapRows(lanes: MapLane[]): Rows {
+  // The steps sit right under the lanes they group, then the operator's
+  // rail, then the watchers.
   const lastLane = FIRST_LANE_Y + (lanes.length - 1) * LANE_HEIGHT
-  const rail = lastLane + 38
-  const firstWatcher = rail + 36
+  const phases = lastLane + 42
+  const rail = phases + 54
+  const firstWatcher = rail + 42
   const lastWatcher = firstWatcher + (WATCHERS.length - 1) * WATCHER_HEIGHT
-  const phases = lastWatcher + 36
   return {
     lanes: new Map(
       lanes.map((lane, i) => [lane.id, FIRST_LANE_Y + i * LANE_HEIGHT]),
     ),
     lastLane,
+    phases,
     rail,
     watchers: new Map(
       WATCHERS.map(({ id }, i) => [id, firstWatcher + i * WATCHER_HEIGHT]),
     ),
     lastWatcher,
-    phases,
-    height: phases + 30,
+    height: lastWatcher + 22,
   }
 }
 
@@ -140,6 +153,9 @@ function MapLabels({
           </g>
         )
       })}
+      <Caps x={width - 4} y={rows.phases + 3.5} anchor="end">
+        {narrow ? 'Steps' : "The review's steps"}
+      </Caps>
       <Caps x={width - 4} y={rows.rail + 4} anchor="end">
         {trip.operator.name}
       </Caps>
@@ -157,6 +173,7 @@ function MapLabels({
             className="group cursor-pointer outline-none"
           >
             <rect
+              data-anchor={getWatcherKey(id)}
               x={2}
               y={y - 11}
               width={width - 2}
@@ -207,9 +224,6 @@ function MapLabels({
           </g>
         )
       })}
-      <Caps x={width - 4} y={rows.phases + 18} anchor="end">
-        Steps
-      </Caps>
     </svg>
   )
 }
@@ -301,7 +315,7 @@ function MapBody({
       <PlaceCaption
         x={layout.pool.x + layout.pool.width / 2 + 4}
         // High up, clear of the padlock further down.
-        y={FIRST_LANE_Y + 40}
+        y={POOL_CAPTION_Y}
         background="var(--surface-info)"
       >
         The pool
@@ -355,7 +369,13 @@ function MapBody({
         </g>
       ))}
 
-      <Phases trip={trip} rows={rows} layout={layout} />
+      <Phases
+        trip={trip}
+        rows={rows}
+        layout={layout}
+        selected={selected}
+        onSelect={onSelect}
+      />
     </svg>
   )
 }
@@ -404,6 +424,7 @@ function StopColumn({
       data-stop={key}
     >
       <rect
+        data-anchor={key}
         x={left + 1.5}
         y={bandTop}
         width={right - left - 3}
@@ -546,7 +567,7 @@ function Places({
   map: TripMap
   rows: Rows
   layout: LineMapLayout
-  selected: string
+  selected: string | undefined
   onSelect: (key: string) => void
 }) {
   const top = FIRST_LANE_Y - 16
@@ -566,6 +587,7 @@ function Places({
         className="group cursor-pointer outline-none"
       >
         <rect
+          data-anchor="pool"
           x={pool.x - 7}
           y={top - 8}
           width={pool.width + 14}
@@ -573,10 +595,12 @@ function Places({
           rx={10}
           className={highlight('pool')}
         />
-        <path
-          d={getRiverPath(pool.x, pool.x + pool.width, top, bottom)}
-          className="fill-surface-info stroke-link"
-          strokeWidth={1.4}
+        <PoolShape
+          x={pool.x}
+          width={pool.width}
+          top={top}
+          bottom={bottom}
+          ripples={getRipples(top, bottom)}
         />
       </g>
       {trip.machines.map((machine, i) => {
@@ -591,6 +615,7 @@ function Places({
             className="group cursor-pointer outline-none"
           >
             <rect
+              data-anchor={machine.id}
               x={box.x - 5}
               y={top - 8}
               width={box.width + 10}
@@ -731,16 +756,42 @@ export function LaneLine({
   )
 }
 
+/** Bold caps at 10.5px with 0.1em tracking. */
+function getPhaseNameWidth(name: string) {
+  return name.length * 8
+}
+
+/** Between the lanes, clear of the pool's caption and its ladder. */
+function getRipples(top: number, bottom: number) {
+  const ys: number[] = []
+  for (
+    let y = FIRST_LANE_Y + LANE_HEIGHT / 2;
+    y < bottom - 10;
+    y += LANE_HEIGHT
+  ) {
+    if (y < top + 34 || Math.abs(y - POOL_CAPTION_Y) < 46) continue
+    ys.push(y)
+  }
+  return ys
+}
+
+/**
+ * The trip's phases, each a brace over its stops. A numbered one is that step
+ * of the review's advice, and a tap opens it.
+ */
 function Phases({
   trip,
   rows: { phases: y },
   layout,
+  selected,
+  onSelect,
 }: {
   trip: Trip
   rows: Rows
   layout: LineMapLayout
+  selected: string | undefined
+  onSelect: (key: string) => void
 }) {
-  const inset = Math.min(layout.step * 0.36, 18)
   const groups: { id: string; from: number; to: number }[] = []
   for (const stop of trip.stops) {
     const x = layout.columns.get(stop.id)?.x ?? 0
@@ -748,12 +799,16 @@ function Phases({
     if (current?.id === stop.phase) current.to = x
     else groups.push({ id: stop.phase, from: x, to: x })
   }
+  const single = Math.max(14, Math.min(layout.step * 0.34, 20))
   const braces = [
-    ...groups.map(({ id, from, to }) => ({
-      from: from - inset,
-      to: to + inset,
-      ...(trip.phases[id] ?? { step: undefined, name: id }),
-    })),
+    ...groups.map(({ id, from, to }) => {
+      const pad = from === to ? single : 9
+      return {
+        from: from - pad,
+        to: to + pad,
+        ...(trip.phases[id] ?? { step: undefined, name: id }),
+      }
+    }),
     {
       from: layout.pool.x,
       to: layout.pool.x + layout.pool.width,
@@ -761,18 +816,81 @@ function Phases({
       name: 'Wait',
     },
   ]
-  return braces.map(({ from, to, step, name }) => (
-    <g key={from}>
-      <path
-        d={`M${from} ${y - 4}v8M${from} ${y}H${to}M${to} ${y - 4}v8`}
-        className="stroke-secondary"
-        strokeWidth={1.3}
-      />
-      <Caps x={(from + to) / 2} y={y + 18} anchor="middle">
-        {[step, name].filter(Boolean).join(' ')}
-      </Caps>
-    </g>
-  ))
+  // A name too wide for its gap drops a line, clear of its neighbour.
+  const lowered = new Set<number>()
+  let previousRight = Number.NEGATIVE_INFINITY
+  for (const [i, { from, to, name }] of [...braces.entries()].sort(
+    ([, a], [, b]) => a.from - b.from,
+  )) {
+    const centre = (from + to) / 2
+    const half = getPhaseNameWidth(name) / 2
+    if (centre - half < previousRight + 6) lowered.add(i)
+    else previousRight = centre + half
+  }
+  return braces.map(({ from, to, step, name }, i) => {
+    const centre = (from + to) / 2
+    const drop = lowered.has(i) ? 13 : 0
+    const advice = step ? trip.advice[Number(step) - 1] : undefined
+    const key = step ? getStepKey(step) : undefined
+    const brace = (
+      <>
+        <path
+          d={`M${from} ${y - 5}v10M${from} ${y}H${to}M${to} ${y - 5}v10`}
+          className="fill-none stroke-primary"
+          strokeWidth={2}
+          strokeLinecap="round"
+        />
+        {step && (
+          <>
+            <circle cx={centre} cy={y} r={8.5} className="fill-primary" />
+            <text
+              x={centre}
+              y={y + 3.7}
+              textAnchor="middle"
+              className="fill-primary-invert font-bold text-[10.5px]"
+            >
+              {step}
+            </text>
+          </>
+        )}
+        <text
+          x={centre}
+          y={y + 22 + drop}
+          textAnchor="middle"
+          className="fill-primary font-bold text-[10.5px] uppercase tracking-[0.1em]"
+        >
+          {name}
+        </text>
+      </>
+    )
+    if (!advice || !key) return <g key={from}>{brace}</g>
+    const half = Math.max((to - from) / 2, name.length * 4) + 6
+    return (
+      <g
+        key={from}
+        {...svgButtonProps(() => onSelect(key))}
+        aria-label={`Step ${step} of the review's advice: ${advice.name}`}
+        aria-pressed={selected === key}
+        className="group cursor-pointer outline-none"
+      >
+        <rect
+          data-anchor={key}
+          x={centre - half}
+          y={y - 13}
+          width={half * 2}
+          height={42 + drop}
+          rx={8}
+          className={cn(
+            'fill-transparent group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
+            selected === key
+              ? 'fill-brand/15'
+              : 'can-hover:group-hover:fill-brand/10',
+          )}
+        />
+        {brace}
+      </g>
+    )
+  })
 }
 
 export function GhostDot({ x, y }: { x: number; y: number }) {

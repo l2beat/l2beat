@@ -124,22 +124,63 @@ export function SealedDot({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** The pool's outline: straight ends, rippling sides. */
-export function getRiverPath(
-  left: number,
-  right: number,
-  top: number,
-  bottom: number,
-) {
-  const ripple = (x: number, from: number, to: number) => {
-    const count = Math.max(1, Math.round(Math.abs(to - from) / 24))
-    const step = (to - from) / count
-    return Array.from({ length: count }, (_, i) => {
-      const bend = i % 2 === 0 ? 3.5 : -3.5
-      return `Q${x + bend} ${from + step * (i + 0.5)} ${x} ${from + step * (i + 1)}`
-    }).join('')
-  }
-  return `M${left} ${top}${ripple(left, top, bottom)}L${right} ${bottom}${ripple(right, bottom, top)}Z`
+/**
+ * The pool seen from above: a rim, the water, a ladder at the top right
+ * where there is room, and ripples at the given heights.
+ */
+export function PoolShape({
+  x,
+  width,
+  top,
+  bottom,
+  ripples = [],
+}: {
+  x: number
+  width: number
+  top: number
+  bottom: number
+  ripples?: number[]
+}) {
+  const ladder = x + width - 27
+  return (
+    <g aria-hidden="true">
+      <rect
+        x={x}
+        y={top}
+        width={width}
+        height={bottom - top}
+        rx={15}
+        className="fill-surface-primary stroke-link"
+        strokeWidth={1.6}
+      />
+      <rect
+        x={x + 5}
+        y={top + 5}
+        width={width - 10}
+        height={bottom - top - 10}
+        rx={10}
+        className="fill-surface-info stroke-link"
+        strokeWidth={1}
+      />
+      {width >= 40 && (
+        <path
+          d={`M${ladder} ${top + 21}V${top - 2}a3.5 3.5 0 0 0 -7 0M${ladder + 12} ${top + 21}V${top - 2}a3.5 3.5 0 0 0 -7 0M${ladder} ${top + 9}h12M${ladder} ${top + 14.5}h12M${ladder} ${top + 20}h12`}
+          className="fill-none stroke-link"
+          strokeWidth={1.7}
+          strokeLinecap="round"
+        />
+      )}
+      {ripples.map((y, i) => (
+        <path
+          key={y}
+          d={`M${width >= 40 ? x + (i % 2 ? 12 : width - 30) : x + width / 2 - 9} ${y}q3 -3.2 6 0t6 0t6 0`}
+          className="fill-none stroke-link opacity-50"
+          strokeWidth={1.3}
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  )
 }
 
 /** Makes an SVG group work as a button. */
