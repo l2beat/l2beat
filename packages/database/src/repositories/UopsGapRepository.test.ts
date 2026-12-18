@@ -50,7 +50,6 @@ describeDatabase(UopsGapRepository.name, (db) => {
           exampleTxHash: '0xa',
           exampleBlockNumber: 1,
           exampleAccount: '0xaccount',
-          alertSentAt: null,
           count: 6,
           missed: 0,
           lastSeen: DAY + UnixTime.DAY,

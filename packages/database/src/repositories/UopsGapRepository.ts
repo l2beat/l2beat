@@ -21,7 +21,6 @@ export interface UopsGapTotals extends Omit<UopsGapRecord, 'exampleCalldata'> {
   missed: number
   /** The last of the days it was seen on */
   lastSeen: UnixTime
-  alertSentAt: UnixTime | null
 }
 
 function toRow(record: UopsGapRecord): Insertable<UopsGap> {
@@ -96,7 +95,6 @@ export class UopsGapRepository extends BaseRepository {
         'g.exampleTxHash',
         'g.exampleBlockNumber',
         'g.exampleAccount',
-        'g.alertSentAt',
         eb.fn.sum('u.count').as('count'),
         eb.fn.sum('u.missed').as('missed'),
         eb.fn.max('u.timestamp').as('lastSeen'),
@@ -110,7 +108,6 @@ export class UopsGapRepository extends BaseRepository {
       count: Number(row.count),
       missed: Number(row.missed),
       lastSeen: UnixTime.fromDate(row.lastSeen),
-      alertSentAt: row.alertSentAt && UnixTime.fromDate(row.alertSentAt),
     }))
   }
 
