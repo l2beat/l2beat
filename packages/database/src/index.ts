@@ -260,6 +260,7 @@ export type {
   UopsGapKey,
 } from './repositories/UnreadUopsRepository'
 export type {
+  UopsGapExample,
   UopsGapRecord,
   UopsGapTotals,
 } from './repositories/UopsGapRepository'

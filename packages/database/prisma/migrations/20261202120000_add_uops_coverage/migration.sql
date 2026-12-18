@@ -18,6 +18,7 @@ CREATE TABLE "UopsGap" (
     "contract" VARCHAR(42) NOT NULL,
     "selector" VARCHAR(10) NOT NULL,
     "firstSeen" TIMESTAMP(6) NOT NULL,
+    "lastSeen" TIMESTAMP(6) NOT NULL,
     "exampleTxHash" VARCHAR(66) NOT NULL,
     "exampleBlockNumber" INTEGER NOT NULL,
     "exampleAccount" VARCHAR(42),

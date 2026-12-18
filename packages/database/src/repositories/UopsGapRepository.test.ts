@@ -95,12 +95,15 @@ describeDatabase(UopsGapRepository.name, (db) => {
         }),
       ])
 
-      expect(await repository.findExample(KEY)).toEqual({
-        txHash: '0xb',
-        blockNumber: 2,
-        account: '0xaccount',
-        calldata: '0xbb',
-      })
+      expect(await repository.getExamples([KEY])).toEqual([
+        {
+          ...KEY,
+          txHash: '0xb',
+          blockNumber: 2,
+          account: '0xaccount',
+          calldata: '0xbb',
+        },
+      ])
       await db.unreadUops.addMany([day({})])
       const [seen] = await repository.getSeenInRange(DAY, DAY + UnixTime.DAY)
       expect(seen?.firstSeen).toEqual(DAY)
@@ -115,7 +118,7 @@ describeDatabase(UopsGapRepository.name, (db) => {
         gap({ exampleTxHash: '0xb', exampleCalldata: null }),
       ])
 
-      expect((await repository.findExample(KEY))?.txHash).toEqual('0xa')
+      expect((await repository.getExamples([KEY]))[0]?.txHash).toEqual('0xa')
     })
 
     // Why: the indexer writes the example on every batch, and must not
@@ -123,7 +126,7 @@ describeDatabase(UopsGapRepository.name, (db) => {
     it('leaves the alert of a stored gap as it is', async () => {
       await repository.upsertMany([gap({})])
       await repository.claimAlerts([KEY], NOW, NOW - UnixTime.HOUR)
-      await repository.markAlertsSent([KEY], NOW)
+      await repository.markAlertsSent([KEY], NOW, NOW)
 
       await repository.upsertMany([gap({ exampleTxHash: '0xb' })])
 
@@ -160,7 +163,7 @@ describeDatabase(UopsGapRepository.name, (db) => {
       const sent: UopsGapKey = { ...KEY, selector: '0xaaaaaaaa' }
       await repository.upsertMany([gap({}), gap(sent)])
       await repository.claimAlerts([KEY, sent], NOW, NOW - UnixTime.HOUR)
-      await repository.markAlertsSent([sent], NOW)
+      await repository.markAlertsSent([sent], NOW, NOW)
 
       expect(
         await repository.claimAlerts([KEY, sent], NOW + 60, NOW - 1),
@@ -178,25 +181,54 @@ describeDatabase(UopsGapRepository.name, (db) => {
       await repository.upsertMany([gap({})])
       await repository.claimAlerts([KEY], NOW, NOW - UnixTime.HOUR)
 
-      await repository.releaseAlerts([KEY])
+      await repository.releaseAlerts([KEY], NOW)
 
       expect(
         await repository.claimAlerts([KEY], NOW + 1, NOW - UnixTime.HOUR),
       ).toEqual([KEY])
     })
+
+    // Why: a notifier that stalled past its claim must not undo the claim
+    // of the one that took the gap over, or mark its unsent gap as sent.
+    it('leaves a claim another caller has taken over', async () => {
+      await repository.upsertMany([gap({})])
+      await repository.claimAlerts([KEY], NOW, NOW - UnixTime.HOUR)
+      const later = NOW + UnixTime.HOUR
+      await repository.claimAlerts([KEY], later, later - 1)
+
+      await repository.releaseAlerts([KEY], NOW)
+      await repository.markAlertsSent([KEY], NOW, later)
+
+      expect(await repository.claimAlerts([KEY], later + 1, NOW)).toEqual([])
+      expect(await repository.claimAlerts([KEY], later + 2, later + 1)).toEqual(
+        [KEY],
+      )
+    })
   })
 
   describe(UopsGapRepository.prototype.deleteUnseen.name, () => {
-    it('deletes the gaps with no day left', async () => {
+    // Why: the gap's days are pruned by a daily job while blocks are
+    // saved. Deleting by the days left let a delete that began before a
+    // sighting was committed remove the gap that sighting belongs to.
+    it('deletes the gaps last seen before the day, whatever days are left', async () => {
       const gone: UopsGapKey = { ...KEY, selector: '0xaaaaaaaa' }
-      await repository.upsertMany([gap({}), gap(gone)])
-      await db.unreadUops.addMany([day({}), day(gone)])
-      await db.unreadUops.deleteBefore(DAY + UnixTime.DAY)
-      await db.unreadUops.addMany([day({ timestamp: DAY + UnixTime.DAY })])
+      await repository.upsertMany([
+        gap({ lastSeen: DAY - UnixTime.DAY }),
+        gap({ ...gone, lastSeen: DAY - UnixTime.DAY }),
+      ])
+      await db.unreadUops.addMany([day(gone)])
+      await repository.upsertMany([gap({})])
 
-      expect(await repository.deleteUnseen()).toEqual(1)
-      expect(await repository.findExample(gone)).toEqual(undefined)
-      expect((await repository.findExample(KEY))?.txHash).toEqual('0xa')
+      expect(await repository.deleteUnseen(DAY)).toEqual(1)
+      expect(await repository.getExamples([KEY, gone])).toEqual([
+        {
+          ...KEY,
+          txHash: '0xa',
+          blockNumber: 1,
+          account: '0xaccount',
+          calldata: '0x12345678',
+        },
+      ])
     })
   })
 
@@ -235,6 +267,7 @@ describeDatabase(UopsGapRepository.name, (db) => {
     return {
       ...KEY,
       firstSeen: DAY,
+      lastSeen: DAY,
       exampleTxHash: '0xa',
       exampleBlockNumber: 1,
       exampleAccount: '0xaccount',
