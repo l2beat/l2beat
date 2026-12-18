@@ -323,6 +323,7 @@ export const tacitStarfish: ScalingProject = {
         noRedTrustedSetups: false,
         // Both block programs rebuild to the keys in the onchain verifiers, and
         // the Ziren verifier rebuilds from public source and a published proof.
+        // The SP1 verifier rebuilds from the last file of its ceremony.
         proverSourcePublished: true,
         verifierContractsReproducible: true,
         programHashesReproducible: true,
@@ -416,7 +417,7 @@ export const tacitStarfish: ScalingProject = {
     categories: [
       {
         title: 'Validity proofs',
-        description: `Ethereum accepts a block only if two proofs are valid. Ziren makes a STARK that uses only hashes. It is too large for one transaction, so the Ziren verifier checks it over several earlier transactions. SP1 makes a Groth16 proof over the BN254 curve. ${BN254_ADVISORY} If BN254 breaks, only the Ziren proof keeps invalid blocks out.\n\nBoth prove the same block program, compiled for two virtual machines, so the second proof guards against an error in a proof system but not in the program. The ${OPS_NAME} can remove the SP1 verifier with 7 days of notice. It can remove the Ziren verifier only once the chain is stuck: it has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.`,
+        description: `Ethereum accepts a block only if two proofs are valid. Ziren makes a STARK that uses only hashes. It is too large for one transaction, so the Ziren verifier checks it over several earlier transactions. SP1 makes a Groth16 proof over the BN254 curve. ${BN254_ADVISORY} If BN254 is broken, only the Ziren proof keeps invalid blocks out.\n\nBoth prove the same block program, compiled for two virtual machines. One broken proof system does not let an invalid block through, but a broken block program does. The ${OPS_NAME} can remove the SP1 verifier with 7 days of notice. It can remove the Ziren verifier only once the chain is stuck: it has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.`,
         references: [
           {
             title: 'ZirenBlockVerifier.sol on Etherscan',
@@ -434,18 +435,18 @@ export const tacitStarfish: ScalingProject = {
         risks: [
           {
             category: 'Funds can be stolen if',
-            text: 'the block program or the spend program has an error.',
+            text: 'the block program or the spend program is broken.',
           },
           {
             category: 'Funds can be stolen if',
-            text: 'both proof systems are broken, or the one left after a verifier is removed is broken. The SP1 proof relies on BN254, which the Ethereum Foundation advises treating as insecure.',
+            text: 'both proof systems are broken, or one is broken after the verifier of the other is removed. The SP1 proof relies on BN254, which the Ethereum Foundation advises treating as insecure.',
           },
         ],
       },
       {
         title: 'Verification Keys Generation',
         description:
-          'The keys of the block program are fixed in the onchain verifiers and cannot change. ETHBEAT rebuilt the program for both virtual machines from public source and got the two keys. ETHBEAT also regenerated the Ziren verifier contract from public source and a proof that Tacit published. The SP1 verifier checks the final Groth16 proof with a separate key from the Tacit Praxis ceremony, described in the ZK Catalog.',
+          'The keys of the block program are fixed in the onchain verifiers and cannot change. ETHBEAT rebuilt the program for both virtual machines from public source and got the two keys. ETHBEAT also regenerated the Ziren verifier contract from public source and a proof that Tacit published. The SP1 verifier checks the final Groth16 proof with a separate key from the Tacit Praxis ceremony, described in the ZK Catalog. ETHBEAT rebuilt that key from the final ceremony file.',
         references: [
           {
             title: 'Program pins on GitHub',

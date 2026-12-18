@@ -87,9 +87,14 @@ export const starfishprover: BaseProject = {
         sourceLink: `${TACIT_TREE}/ceremony-phase2/final`,
         proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
         knownDeployments: [{ address: SP1_VERIFIER.address }],
-        verificationStatus: 'notVerified',
+        verificationStatus: 'successful',
+        attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
+        verificationSteps: readProjectMarkdown(
+          'starfishprover',
+          'verificationSteps-0x37a97008',
+        ),
         description:
-          'SHA256 hash of the verifying key that the ceremony published. The constants in the deployed verifier equal those in the published one. The key was not rebuilt from the ceremony files.',
+          'SHA256 hash of the verifying key from the Tacit Praxis ceremony.',
       },
       {
         hash: discovery.getContractValue<string>(

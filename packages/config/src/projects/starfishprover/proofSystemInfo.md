@@ -1,6 +1,6 @@
 ## Description
 
-Tacit Starfish settles on Ethereum in blocks of private spends. Every block needs two proofs of the same block program, one made with Ziren and one with SP1 Hypercube. A break of one proof system alone does not let an invalid block through. Both proofs run the same program code, so an error in that code would pass both.
+Tacit Starfish settles on Ethereum in blocks of private spends. Every block needs two proofs of the same block program, one made with Ziren and one with SP1 Hypercube. One broken proof system does not let an invalid block through, but a broken block program does, because both proofs run the same code.
 
 ## Proof system
 
