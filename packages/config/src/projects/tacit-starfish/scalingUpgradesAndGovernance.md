@@ -3,9 +3,9 @@ No contract of Starfish can be paused or upgraded. A new version needs a new cha
 The Tacit Operations Multisig is the chain's governance, fixed when the chain was deployed. It has four powers over the chain:
 
 - **Deposit caps.** It sets how much of each asset the chain may hold, at most once per hour. Caps limit new deposits, not withdrawals.
-- **Dropping a proof system.** It can schedule the removal of one of the two verifiers, which anyone can carry out 7 days later. Without the SP1 verifier, every later block needs only the Ziren proof. The Ziren verifier can be removed only once the chain is stuck, so that users can still get out with the SP1 proof alone. Stuck means the Tacit Operations Multisig has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.
-- **Retiring the chain.** It can name a successor contract once, which ends deposits for good. Blocks and withdrawals go on, and users can move their notes to the successor privately.
-- **Replacing TAC.** It can replace TAC inside the chain once. The chain then owes every TAC balance in a new token with a fixed supply, and the TAC already deposited stays locked. This is refused while a TAC deposit is pending and after a freeze.
+- **Dropping a proof system.** It can schedule the removal of one of the two verifiers, which anyone can carry out 7 days later. Without the SP1 verifier, every later block needs only the Ziren proof. The Ziren verifier can be removed only when the chain is stuck, so that users can still get out with the SP1 proof alone. Stuck means the Tacit Operations Multisig has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.
+- **Retiring the chain.** It can name one successor contract, which ends deposits for good. Blocks and withdrawals go on, and users can move their notes to the successor privately.
+- **Replacing TAC.** It can replace TAC inside the chain one time. The chain then owes every TAC balance in a new token with a fixed supply, and the TAC already deposited stays locked. This is refused while a TAC deposit is pending and after a freeze.
 
 The Tacit Operations Multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a frozen chain.
 

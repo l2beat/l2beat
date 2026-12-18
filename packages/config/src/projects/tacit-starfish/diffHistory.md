@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x7e39b62ee05e0c80c1322d38314711ff28cd40ef
+Generated with discovered.json: 0xa3e33cde5126f8a53f4c8d619fa6af5c9d42c4af
 
-# Diff at Fri, 18 Dec 2026 18:01:27 GMT:
+# Diff at Fri, 18 Dec 2026 19:28:49 GMT:
 
 - id: 4930101f
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -8,7 +8,7 @@ Generated with discovered.json: 0x7e39b62ee05e0c80c1322d38314711ff28cd40ef
 
 ## Description
 
-Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The Tacit Operations Multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or at once with all 5.
+Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The Tacit Operations Multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or immediately with all 5.
 
 ## Initial discovery
 
@@ -93,7 +93,7 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 ```diff
 +   Status: CREATED
     contract Tacit Operations Multisig (eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2) [tacit-starfish/Multisig]
-    +++ description: Multisig that queues each call for its delay once the threshold of owners signed. All owners together can execute at once through the executor when forwarding is enabled.
+    +++ description: Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.
 ```
 
 ```diff

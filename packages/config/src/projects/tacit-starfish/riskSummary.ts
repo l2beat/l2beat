@@ -8,7 +8,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
   ],
   lost: [
     'a user loses the wallet whose signature derives their keys.',
-    'the Tacit Operations Multisig replaces TAC inside the chain with a new token, which all 5 owners can do at once.',
+    'the Tacit Operations Multisig replaces TAC inside the chain with a new token, which all 5 owners can do immediately.',
   ],
   stopped: [
     "Tacit's leader stops landing blocks, which leaves only the public exodus, 30 days or more after a forced spend.",
