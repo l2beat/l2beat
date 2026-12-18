@@ -1,6 +1,7 @@
 import type { Database } from '@l2beat/database'
-import type { Indexer, IndexerOptions, RetryStrategy } from '@l2beat/uif'
+import type { Indexer, IndexerOptions } from '../Indexer'
 import type { IndexerService } from '../IndexerService'
+import type { RetryStrategy } from '../Retries'
 import type { IndexerTags } from '../types'
 
 export interface Configuration<T> {

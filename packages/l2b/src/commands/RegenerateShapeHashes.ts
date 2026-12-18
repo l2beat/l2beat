@@ -12,8 +12,8 @@ import { HttpClient } from '@l2beat/shared'
 import {
   assert,
   ChainSpecificAddress,
-  formatJson,
   Hash256,
+  toPrettyJson,
   unique,
 } from '@l2beat/shared-pure'
 import { boolean, command, flag, option, string } from 'cmd-ts'
@@ -81,7 +81,7 @@ export const RegenerateShapeHashes = command({
         }
       }
 
-      writeFileSync(shapeFile, formatJson(shape))
+      writeFileSync(shapeFile, toPrettyJson(shape))
     }
   },
 })

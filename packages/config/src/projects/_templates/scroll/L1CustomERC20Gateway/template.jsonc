@@ -6,6 +6,8 @@
   "fields": {
     "owner": { "severity": "MEDIUM" },
     "$admin": { "severity": "MEDIUM" },
+    // only in the DepositPause shape
+    "depositPaused": { "severity": "MEDIUM" },
     // MEDIUM: a new listing changes no existing route. A remap of a listed
     // token is a reviewed event.
     "tokenMapping": {
@@ -15,8 +17,10 @@
         "type": "event",
         "select": "newL2Token",
         "groupBy": "l1Token",
-        "set": { "event": "UpdateTokenMapping" }
-      }
+        "set": { "event": "UpdateTokenMapping" },
+        "ignoreRelative": true
+      },
+      "edit": ["map_values", ["format", "ScrollAddress"]]
     },
     "counterpart": {
       "edit": ["format", "ScrollAddress"]

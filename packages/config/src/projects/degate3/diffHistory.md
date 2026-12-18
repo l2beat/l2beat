@@ -1,3 +1,94 @@
+Generated with discovered.json: 0x5a7292d353765f6399b60a541c064a455b26cbaf
+
+# Diff at Mon, 14 Dec 2026 17:52:48 GMT:
+
+- id: b832ee63
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1751034767
+- current timestamp: 1751034767
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751034767 (main branch discovery), not current.
+
+```diff
+    contract TimeLock1 (eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Multisig2 (eth:0x2028834B2c0A36A918c10937EeA71BE4f932da52) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0x54D7aE423Edb07282645e740C046B9373970a168) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Multisig1 (eth:0x7B0d44D5b2eF3A8B168FAfdcc321FAb0D9d5d08C) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LoopringV3 (eth:0x9385aCd9d78dFE854c543294770d0C94c2B07EDC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x53C8395465A84955c95159814461466053DedEDE"]
+    }
+```
+
+```diff
+    contract LoopringIOExchangeOwner (eth:0x9b93e47b7F61ad1358Bd47Cd01206708E85AE5eD) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x9C07A72177c5A05410cA338823e790876E79D73B"]
+    }
+```
+
+```diff
+    contract ExchangeV3 (eth:0x9C07A72177c5A05410cA338823e790876E79D73B) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x0a5d144ADF62e18eE222f2D05a2Bf2037ce8EeAe","eth:0x2Bf7021a3Aa041e1a8a5082DB720d0202C70A3aE","eth:0x4AD92EE2019A6A26c9E38caEDd46503BD7f79C10","eth:0x57f2BAa929EcE41D8B6FDc4c7f7b60B95522AbcB","eth:0x9FB27470d766A29Ac126CF99eE103087a4072e33"]
+    }
+```
+
+```diff
+    contract BlockVerifier (eth:0xE3B7fE3ce0fa54C5AC7F48E7ED9E52dA045bE4d6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TimeLock2 (eth:0xf2991507952d9594E71A44A54fb19f3109D213A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xcc4231a69248e30ca456dc52c89b6904331f8953
 
 # Diff at Wed, 05 Nov 2025 12:46:37 GMT:
@@ -716,7 +807,7 @@ Generated with discovered.json: 0xb3ebc1562bdf94963aedddd3799066185e0d1384
 
 exchange shutdown, added headerwarn and milestone:
 
-A system **shutdown** [was triggered](https://etherscan.io/tx/0xa3a340cfebbdbf9999e61cc3838f67d21610944704f9b2546e2fe95435134d5c#eventlog) on 2025-06-27. This irreversible action freezes the L2 state and allows users to withdraw their funds with the help of the operator. Degate announced that they [will withdraw all funds automatically](https://medium.com/degate/announcement-sunsetting-of-orderbook-f9c0d3389e51). If the operator does not cooperate, a withdrawal mode can still be activated, allowing users to withdraw their funds on their own by providing merkle proofs.
+A system **shutdown** [was triggered](https://etherscan.io/tx/0xa3a340cfebbdbf9999e61cc3838f67d21610944704f9b2546e2fe95435134d5c#eventlog) on 2025-06-26. This irreversible action freezes the L2 state and allows users to withdraw their funds with the help of the operator. Degate announced that they [will withdraw all funds automatically](https://medium.com/degate/announcement-sunsetting-of-orderbook-f9c0d3389e51). If the operator does not cooperate, a withdrawal mode can still be activated, allowing users to withdraw their funds on their own by providing merkle proofs.
 
 ## Watched changes
 

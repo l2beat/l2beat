@@ -35,7 +35,13 @@
     },
     // Role holder (the vetting address), not a rule change.
     "nomineeVetter": {
-      "severity": "MEDIUM"
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "exclude non-compliant Security Council nominees during the vetting period, and add eligible nominees without meeting the voting threshold when fewer compliant nominees remain than the cohort size."
+        }
+      ]
     },
     "securityCouncilMemberElectionGovernor": {
       "severity": "HIGH"

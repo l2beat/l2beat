@@ -2,6 +2,7 @@ import type { ProjectZkCatalogInfo } from '@l2beat/config'
 import { pluralize } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import mapValues from 'lodash/mapValues'
+import uniq from 'lodash/uniq'
 import uniqBy from 'lodash/uniqBy'
 import { ps } from '~/server/projects'
 import {
@@ -23,6 +24,7 @@ export async function getZkListSections(): Promise<LinkListSection[]> {
   return [
     {
       heading: 'Proving systems (/zk-catalog/{slug})',
+      description: getWarnings(active.map((p) => p.zkCatalogInfo)),
       links: active.map(zkLink),
     },
     ...(archived.length > 0
@@ -49,10 +51,27 @@ function zkLink(project: {
     description: withFacts(firstSentence(project.display?.description ?? ''), [
       info.creator && `by ${info.creator}`,
       info.quantumResistant && 'quantum resistant',
+      warnedTagsFact(info),
       trustedSetupsFact(info.trustedSetups),
       verifiersFact(info.verifierHashes),
     ]),
   }
+}
+
+/** The callouts the HTML page shows above its table, e.g. on BN254. */
+function getWarnings(infos: ProjectZkCatalogInfo[]) {
+  const warnings = infos.flatMap(getWarnedTags).map((tag) => tag.warning)
+  return uniq(warnings).join('\n\n')
+}
+
+function warnedTagsFact(info: ProjectZkCatalogInfo) {
+  const names = uniq(getWarnedTags(info).map((tag) => tag.name))
+  return names.length > 0 && `uses ${names.join(' / ')} (see warning)`
+}
+
+function getWarnedTags({ techStack }: ProjectZkCatalogInfo) {
+  const { zkVM = [], snark = [], finalWrap = [] } = techStack
+  return [...zkVM, ...snark, ...finalWrap].filter((tag) => tag.warning)
 }
 
 function trustedSetupsFact(

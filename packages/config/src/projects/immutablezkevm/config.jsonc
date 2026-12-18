@@ -31,6 +31,9 @@
     },
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": {
       "ignoreInWatchMode": ["nonce"]
+    },
+    "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": {
+      "proxyType": "Axelar proxy"
     }
   }
 }

@@ -2,7 +2,7 @@ import { ProjectService } from '@l2beat/config'
 import { ProjectDiscovery } from '@l2beat/config/build/discovery/ProjectDiscovery'
 import { getDiscoveryPaths } from '@l2beat/discovery'
 import { measureOssification, type OssificationHistory } from '@l2beat/shared'
-import { formatJson, ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { ProjectId, toPrettyJson, UnixTime } from '@l2beat/shared-pure'
 import { boolean, command, flag, positional, string } from 'cmd-ts'
 import { existsSync } from 'fs'
 import { join } from 'path'
@@ -28,7 +28,7 @@ export const Ossification = command({
     const output = args.history
       ? history
       : measureOssification(history, UnixTime.now())
-    console.log(formatJson(output))
+    console.log(toPrettyJson(output))
   },
 })
 

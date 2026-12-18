@@ -28,6 +28,10 @@ export async function getTvsData(
   const [records, ethPrices] = await Promise.all([
     db.tvsTokenValue.getSummedByTimestampByProjects(projectIds, from, to, {
       forSummary,
+      timestamps:
+        from !== null && resolution !== 'hour'
+          ? generateTimestamps([from, to], resolution)
+          : undefined,
       ...exclusions,
     }),
     db.tvsPrice.getPricesInRangeByPriceId(ETH_PRICE_ID, from, to),

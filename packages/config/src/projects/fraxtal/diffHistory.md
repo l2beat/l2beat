@@ -1,3 +1,289 @@
+Generated with discovered.json: 0xc4c252faaafd3bcc4a07b832bbf5bfe22d4019f6
+
+# Diff at Mon, 14 Dec 2026 17:52:54 GMT:
+
+- id: 1ea1dad3
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x11FE3be54aC01C13Dd985cE2BdD10eD77e1376cc) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1c1e6E00d003311CE9c62315c5452436E034E805"]
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x126bcc31Bc076B3d515f60FBC81FddE0B0d542Ed) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000007","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x13Fe62cB24aEa5afd179F20D362c056c3881ABcA) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Frax (prev. FXS) Token (eth:0x3432B6A60D23Ca0dFCa7761B7ab56459D9C964D0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656420616C6C6F77616E63652062656c6F77207A"]
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x34a9f273cbD847d49c3De015FC26c3E66825f8b2) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x34C0bD5877A5Ee7099D0f5688D65F4bB9158BDE2) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000010","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0x36cb65c1967A0Fb0EEE11569C51C2f2aA1Ca6f6D) [fraxtal/OptimismPortalCGT] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x4200000000000000000000000000000000000015","eth:0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27","eth:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]
+    }
+```
+
+```diff
+    contract EtherRouter (eth:0x5acAf61d339dd123e60ba450Ea38fbC49445007C) [fraxtal/EtherRouter] {
+    +++ description: ETH deposited by users via the FraxEtherMinter is forwarded to this contract and then routed further to either lending pools or AMOs.
+      values.$bytecodeAddresses:
++        ["eth:0x5E8422345238F34275888049021821E8E08CAa1f"]
+    }
+```
+
+```diff
+    contract Frax Ether Token (eth:0x5E8422345238F34275888049021821E8E08CAa1f) [fraxtal/frxETH] {
+    +++ description: frxETH token contract.
+      values.$bytecodeAddresses:
++        ["eth:0x5E8422345238F34275888049021821E8E08CAa1f"]
+    }
+```
+
+```diff
+    contract SuperchainConfig (eth:0x61ca43CB037aC9181d8Fa5CD0073dC314065Ccc4) [opstack/SuperchainConfigFake] {
+    +++ description: This is NOT the shared SuperchainConfig contract of the OP stack Superchain but rather a local fork. It manages the `PAUSED_SLOT`, a boolean value indicating whether the local chain is paused, and `GUARDIAN_SLOT`, the address of the guardian which can pause and unpause the system.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L2OutputOracle (eth:0x66CC916Ed5C6C2FA97014f7D1cD141528Ae171e4) [opstack/L2OutputOracle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. Currently only the PROPOSER address can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract frxETH Minter (eth:0x7Bc6bad540453360F744666D625fec0ee1320cA3) [fraxtal/FraxEtherMinter] {
+    +++ description: Accepts user-supplied ETH to convert it to frxETH using auxiliary contracts like the EtherRouter.
+      values.$bytecodeAddresses:
++        ["eth:0x5E8422345238F34275888049021821E8E08CAa1f","eth:0xac3E018457B222d93114458476f3E3416Abbe38F"]
+    }
+```
+
+```diff
+    contract Frax Multisig  (eth:0x8306300ffd616049FD7e4b0354a64Da835c1A81C) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FrxEthTimelock (eth:0x8412ebf45bAC1B340BbE8F318b928C466c4E39CA) [fraxtal/Timelock] {
+    +++ description: Allows for time-delayed execution of transactions. Current delay is 2d.
+      values.$bytecodeAddresses:
++        ["eth:0x616374696f6E3A2043616c6c206D75737420636F"]
+    }
+```
+
+```diff
+    contract AddressManager (eth:0x8c5D64d10394cFa070066e70Ec19E67398b4dABE) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xa9B5Fb84B7aeAF0D51C95DB04a76B1D4738D0eC5) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000014"]
+    }
+```
+
+```diff
+    contract Staked Frax Ether Token (eth:0xac3E018457B222d93114458476f3E3416Abbe38F) [fraxtal/sfrxETH] {
+    +++ description: Vault token contract (ERC-4626) for staked frxETH. The smart contract receives frxETH tokens and mints sfrxETH tokens.
+      values.$bytecodeAddresses:
++        ["eth:0x1514905394D1915497d19493d357d19052531151","eth:0x5E8422345238F34275888049021821E8E08CAa1f"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 2 (eth:0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract frxETH Minter (eth:0xbAFA44EFE7901E04E39Dad13167D089C559c1138) [fraxtal/FrxEthMinter] {
+    +++ description: Accepts user-supplied ETH and converts it to frxETH.
+      values.$bytecodeAddresses:
++        ["eth:0x5E8422345238F34275888049021821E8E08CAa1f","eth:0xac3E018457B222d93114458476f3E3416Abbe38F"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 1 (eth:0xe0d7755252873c4eF5788f7f45764E0e17610508) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0x2caf04b5da7c3e425e3164814260ca8787968d0f
+
+# Diff at Mon, 07 Dec 2026 10:10:47 GMT:
+
+- id: 14d9a555
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract Frax Ether Token (eth:0x5E8422345238F34275888049021821E8E08CAa1f) [fraxtal/frxETH] {
+    +++ description: frxETH token contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Frax Multisig  (eth:0x8306300ffd616049FD7e4b0354a64Da835c1A81C) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Staked Frax Ether Token (eth:0xac3E018457B222d93114458476f3E3416Abbe38F) [fraxtal/sfrxETH] {
+    +++ description: Vault token contract (ERC-4626) for staked frxETH. The smart contract receives frxETH tokens and mints sfrxETH tokens.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 2 (eth:0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 1 (eth:0xe0d7755252873c4eF5788f7f45764E0e17610508) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x108dec94cfdedf0255ef6a186ba50e6fe837ce3c
+
+# Diff at Mon, 07 Dec 2026 08:28:20 GMT:
+
+- id: 769ace6d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Config: removed the statement that frxETH is Fraxtal's gas token. The SystemConfig's gas paying token is 0x3432B6A60D23Ca0dFCa7761B7ab56459D9C964D0, not frxETH (0x5E8422345238F34275888049021821E8E08CAa1f).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract Frax Ether Token (eth:0x5E8422345238F34275888049021821E8E08CAa1f) [fraxtal/frxETH] {
+    +++ description: frxETH token contract.
+      description:
+-        "frxETH token contract. Fraxtal uses Frax Ether as the designated gas token, allowing users to pay for blockspace with frxETH."
++        "frxETH token contract."
+    }
+```
+
 Generated with discovered.json: 0x51840d0d01c12c92a9ea9c0bbddad31df1b653e1
 
 # Diff at Fri, 16 Oct 2026 09:37:46 GMT:

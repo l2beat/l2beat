@@ -37,6 +37,7 @@ import { goToLine } from '../goToLine'
 import { indentGuides } from '../indentGuides'
 import type { JsonSchemaConfig, JsonSupport } from '../languages/json'
 import { solidity } from '../languages/solidity'
+import { matchStrip } from '../matchStrip'
 import {
   type EditorPlugin,
   type EditorPluginClass,
@@ -270,6 +271,7 @@ export class Editor {
       EditorState.allowMultipleSelections.of(true),
       bracketMatching(),
       highlightSelectionMatches({ highlightWordAroundCursor: true }),
+      matchStrip,
       historyCompartment.of(history()),
       centeredSearch,
       goToLine,

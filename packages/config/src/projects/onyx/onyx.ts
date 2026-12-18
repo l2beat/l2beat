@@ -17,6 +17,7 @@ export const onyx: ScalingProject = orbitStackL3({
   addedAt: UnixTime(1744637831),
   archivedAt: UnixTime(1783296000), // 2026-07-06T00:00:00Z
   hostChain: ProjectId('base'),
+  blockNumberOpcodeTimeSeconds: 2, // block.number opcode on Base (the host chain) counts Base L2 blocks, which have a 2 seconds block time
   additionalBadges: [BADGES.RaaS.Conduit],
   associatedTokens: ['XCN'],
   display: {

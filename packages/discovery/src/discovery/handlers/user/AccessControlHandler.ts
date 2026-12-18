@@ -5,6 +5,11 @@ import { type providers, utils } from 'ethers'
 import type { ContractValue } from '../../output/types'
 import type { IProvider } from '../../provider/IProvider'
 import type { Handler, HandlerResult } from '../Handler'
+import {
+  generateReferenceInput,
+  getReferencedName,
+  resolveReference,
+} from '../reference'
 
 export type AccessControlHandlerDefinition = v.infer<
   typeof AccessControlHandlerDefinition
@@ -20,6 +25,7 @@ export const AccessControlHandlerDefinition = v.strictObject({
   includeEmptyRoles: v.boolean().optional(),
   pickRoleMembers: v.string().optional(),
   ignoreRelative: v.boolean().optional(),
+  address: v.string().optional(),
 })
 
 const abi = new utils.Interface([
@@ -39,6 +45,10 @@ export class AccessControlHandler implements Handler {
     readonly definition: AccessControlHandlerDefinition,
     abi: string[],
   ) {
+    const addressDependency = getReferencedName(this.definition.address)
+    if (addressDependency) {
+      this.dependencies.push(addressDependency)
+    }
     this.knownNames.set(DEFAULT_ADMIN_ROLE_BYTES, 'DEFAULT_ADMIN_ROLE')
     for (const [hash, name] of Object.entries(definition.roleNames ?? {})) {
       this.knownNames.set(hash, name)
@@ -65,8 +75,30 @@ export class AccessControlHandler implements Handler {
   async execute(
     provider: IProvider,
     address: ChainSpecificAddress,
+    previousResults: Record<string, HandlerResult | undefined> = {},
   ): Promise<HandlerResult> {
-    const unnamedRoles = await fetchAccessControl(provider, address)
+    let targetAddress = address
+    if (this.definition.address !== undefined) {
+      const referenceInput = generateReferenceInput(
+        previousResults,
+        provider,
+        address,
+      )
+      const resolved = resolveReference(this.definition.address, referenceInput)
+      assert(
+        typeof resolved === 'string',
+        `Expected address reference to resolve to string, got ${typeof resolved}`,
+      )
+      targetAddress =
+        ChainSpecificAddress.tryParse(resolved) ??
+        ChainSpecificAddress.from(ChainSpecificAddress.chain(address), resolved)
+      assert(
+        ChainSpecificAddress.chain(targetAddress) ===
+          ChainSpecificAddress.chain(address),
+        `Target address chain (${ChainSpecificAddress.chain(targetAddress)}) does not match contract chain (${ChainSpecificAddress.chain(address)})`,
+      )
+    }
+    const unnamedRoles = await fetchAccessControl(provider, targetAddress)
     if (this.definition.includeEmptyRoles) {
       for (const role of this.knownNames.keys()) {
         unnamedRoles[role] ??= {

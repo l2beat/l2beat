@@ -7,6 +7,11 @@
     "eth:0x091dF5E1284E49fA682407096aD34cfD42B95B72"
   ],
   "overrides": {
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x732F2ee98d66aC7D29AC73728610573A9cc87534": {
+      "ignoreDiscovery": true
+    },
     // Shared Karst upgrade tooling. Ignored so discovery does not follow it
     // into bare implementations; the upgrade authority is the ProxyAdmin owner.
     "eth:0x392Ec39d81fED36a42Ae8e29e9e493c0AeAa6971": {
@@ -131,67 +136,7 @@
         "untilTimestamp": 1789547003
       },
       // routes added after the Kailua path retired, not part of BOB's system
-      "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"],
-      "fields": {
-        // "verifier0Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x310fe598"]
-        //   }
-        // },
-        // "verifier1ManualREMOVED": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x50bd1769"]
-        //   }
-        // },
-        // "verifier2ManualREMOVED": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0xc101b42b"]
-        //   }
-        // },
-        // "verifier3Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0x9f39696c"]
-        //   }
-        // },
-        // "verifier4Manual": {
-        //   "handler": {
-        //     "type": "call",
-        //     "method": "getVerifier",
-        //     "args": ["0xf536085a"]
-        //   }
-        // },
-        // above verifiers seem to be unused by BOB, below is v2.2.0
-        "verifier5Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0xbb001d44"]
-          }
-        },
-        "verifier6Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0x73c457ba"]
-          }
-        },
-        "verifier7Manual": {
-          "handler": {
-            "type": "call",
-            "method": "getVerifier",
-            "args": ["0x242f9d5b"],
-            "expectRevert": true
-          }
-        }
-      }
+      "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"]
     },
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       // RISC Zero governance timelock: owner of the RiscZeroVerifierRouter used by

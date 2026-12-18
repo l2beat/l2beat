@@ -16,6 +16,7 @@
       "permissions": [
         {
           "type": "act",
+          "mutates": ["aggregator", "proposedAggregator"],
           "description": "repoint this feed to a different aggregator, swapping the price source behind it to any contract of their choosing."
         }
       ]

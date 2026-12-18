@@ -2,6 +2,14 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "critical": true,
   "description": "Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable Aztec v6 rollup contract managing validator stake, checkpoints, and L1/L2 messaging."
+  },
+  "dependencies": {
+    "getEpochProofVerifier": "fixed",
+    "constructorArgs": false
+  },
   "canActIndependently": false,
   "discoverLibraries": true,
   "ignoreMethods": [

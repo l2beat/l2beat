@@ -1,4 +1,4 @@
-import { formatJson } from '@l2beat/shared-pure'
+import { toPrettyJson } from '@l2beat/shared-pure'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
 import { toast } from 'sonner'
@@ -151,7 +151,7 @@ export function useTemplateModel({ templateId, files }: Props) {
     const stringifiedModel = model.toString()
     const toSave = model.hasComments()
       ? stringifiedModel
-      : formatJson(JSON.parse(stringifiedModel))
+      : toPrettyJson(JSON.parse(stringifiedModel))
     saveMutation.mutate(toSave)
   }
 

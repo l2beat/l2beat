@@ -62,5 +62,11 @@
     "address": "eth:0x47a250D4Eb7F1bf9B4De89c31228DB0E938FF415",
     "chain": "ethereum",
     "blockNumber": 26334746
+  },
+  "EraVerifierAirbender_v34.sol": {
+    "hash": "0x8514a007e8a8236a88d1bff04ee9f3070449864d3d0f680783e9815c0c63ee1a",
+    "address": "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33",
+    "chain": "ethereum",
+    "blockNumber": 26649481
   }
 }

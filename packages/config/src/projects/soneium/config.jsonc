@@ -27,24 +27,19 @@
     "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f": {
       "ignoreDiscovery": true
     },
-    "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0": {
-      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"]
+    // OPContractsManager 10.0.0: Ignored so discovery doesn't follow it into
+    // bare implementations; authority is the SuperchainProxyAdminOwner.
+    "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56": {
+      "ignoreDiscovery": true
     },
-    "eth:0x0ddf929eeda8949CfE77b7e7e46e426E15A2D8f1": {
+    "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0": {
+      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"],
       "fields": {
-        "proposer": {
+        "game5Proposer": {
           "permissions": [
             {
               "type": "interact",
               "description": "Allowed to post new state roots of the current layer to the host chain."
-            }
-          ]
-        },
-        "challenger": {
-          "permissions": [
-            {
-              "type": "interact",
-              "description": "Allowed to challenge or delete state roots proposed by a Proposer."
             }
           ]
         }

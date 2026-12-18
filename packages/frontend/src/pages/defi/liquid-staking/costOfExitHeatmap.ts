@@ -1,5 +1,4 @@
-import type { LiquidStakingCostOfExitPoint } from '~/server/features/defi/liquid-staking/getLiquidStakingCharts'
-import { median } from '~/utils/math'
+import { type LiquidStakingCostOfExitPoint, median } from '@l2beat/shared-pure'
 
 export interface CostOfExitBand {
   label: string

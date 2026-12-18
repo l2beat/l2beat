@@ -5,6 +5,7 @@ packages:
 # exposure to supply chain attacks in freshly published releases.
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
+  - '@mradomski/fast-solidity-parser@0.2.0'
   - '@mradomski/tinyerc55@0.1.4'
 
 overrides:

@@ -2,6 +2,7 @@ import type { Logger } from '@l2beat/backend-tools'
 import type {
   BalanceOfEscrowAmountFormula,
   BalanceOfEscrowsAmountFormula,
+  EthLockboxShareAmountFormula,
   StarknetBalanceOfAmountFormula,
   StarknetTotalSupplyAmountFormula,
   TotalSupplyAmountFormula,
@@ -13,8 +14,8 @@ import type {
   TotalSupplyProvider,
 } from '@l2beat/shared'
 import { assert, type UnixTime } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
 import type {
@@ -23,6 +24,7 @@ import type {
   TrimRemovalConfiguration,
   WipeRemovalConfiguration,
 } from '../../../tools/uif/multi/types'
+import type { EthLockboxShareProvider } from '../tools/EthLockboxShareProvider'
 import type { SyncOptimizer } from '../tools/SyncOptimizer'
 
 export type OnchainAmountConfig =
@@ -31,6 +33,7 @@ export type OnchainAmountConfig =
   | TotalSupplyAmountFormula
   | StarknetTotalSupplyAmountFormula
   | StarknetBalanceOfAmountFormula
+  | EthLockboxShareAmountFormula
 
 interface OnchainAmountIndexerDeps
   extends Omit<
@@ -43,6 +46,7 @@ interface OnchainAmountIndexerDeps
   starknetTotalSupplyProvider: StarknetTotalSupplyProvider
   starknetBalanceProvider: StarknetBalanceProvider
   balanceProvider: BalanceProvider
+  ethLockboxShareProvider: EthLockboxShareProvider
 }
 
 export class OnchainAmountIndexer extends ManagedMultiIndexer<OnchainAmountConfig> {
@@ -110,11 +114,18 @@ export class OnchainAmountIndexer extends ManagedMultiIndexer<OnchainAmountConfi
           blockNumber,
         )
 
+        const ethLockboxShareRecords = await this.fetchEthLockboxShares(
+          configurations,
+          timestamp,
+          blockNumber,
+        )
+
         const amounts = [
           ...escrowBalanceRecords,
           ...totalSupplyRecords,
           ...starknetTotalSupplyRecords,
           ...starknetBalanceRecords,
+          ...ethLockboxShareRecords,
         ]
 
         return async () => {
@@ -307,6 +318,59 @@ export class OnchainAmountIndexer extends ManagedMultiIndexer<OnchainAmountConfi
       amount,
       timestamp,
     }))
+  }
+
+  private async fetchEthLockboxShares(
+    configurations: Configuration<OnchainAmountConfig>[],
+    timestamp: number,
+    blockNumber: number,
+  ) {
+    const shares = configurations.filter(
+      (c) => c.properties.type === 'ethLockboxShare',
+    ) as Configuration<EthLockboxShareAmountFormula>[]
+
+    if (shares.length === 0) {
+      return []
+    }
+
+    this.logger.info('Fetching ETHLockbox shares', {
+      blockNumber,
+      shares: shares.length,
+    })
+
+    const records = []
+    for (const share of shares) {
+      // A share is a running sum of events, so continue from the last one saved.
+      const known = await this.getKnownShare(share.id, timestamp)
+      const amount = await this.$.ethLockboxShareProvider.getShareAfter(
+        share.properties,
+        known,
+        blockNumber,
+      )
+      records.push({ configurationId: share.id, amount, timestamp })
+    }
+
+    this.logger.info('Fetched ETHLockbox shares')
+
+    return records
+  }
+
+  private async getKnownShare(configurationId: string, timestamp: number) {
+    const previous = await this.$.db.tvsAmount.getLatestAmountBefore(
+      configurationId,
+      timestamp,
+    )
+    if (previous === undefined) return undefined
+
+    const blockNumber =
+      await this.$.db.tvsBlockTimestamp.findBlockNumberByChainAndTimestamp(
+        this.$.chain,
+        previous.timestamp,
+      )
+    // Without its block the saved share cannot be continued: count again.
+    if (blockNumber === undefined) return undefined
+
+    return { amount: previous.amount, blockNumber }
   }
 
   override async wipeData(configurations: WipeRemovalConfiguration[]) {

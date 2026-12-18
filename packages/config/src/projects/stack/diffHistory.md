@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xecd08adb699b98a3ad19945aac74504d797c41a9
+
+# Diff at Mon, 14 Dec 2026 17:53:19 GMT:
+
+- id: b734327e
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1765381225
+- current timestamp: 1765381225
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1765381225 (main branch discovery), not current.
+
+```diff
+    contract SystemConfig (base:0x52c901666Cfc8AeE9b46A3b7C101688351529B37) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OptimismPortal (base:0x752BE2A1c6DBe40884D7851CDC58c9cA54DCBD3E) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Conduit Multisig 3 (base:0x7dCe2FEE5e30EFf298cD3d9B92649f00EBDfc104) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1StandardBridge (base:0xbA256039AEdaD407692D8Deb366308BE6Bb2515C) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2OutputOracle (base:0xCC61c26901E719B73273C1484e337cBAB84369EF) [opstack/L2OutputOracle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. Currently only the PROPOSER address can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0x2171cb26a89a8f71481884878a130f008ff5494f
 
 # Diff at Fri, 16 Oct 2026 09:37:50 GMT:

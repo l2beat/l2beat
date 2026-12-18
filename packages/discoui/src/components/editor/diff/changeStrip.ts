@@ -8,7 +8,7 @@ const BOX_HEIGHT_MIN = 8
 const SNAP_DISTANCE_MAX = 4
 const SCROLL_SETTLE_MS = 150
 
-interface Band {
+export interface Band {
   top: number
   bottom: number
 }

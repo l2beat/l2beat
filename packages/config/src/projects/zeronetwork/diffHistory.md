@@ -1,3 +1,181 @@
+Generated with discovered.json: 0xb6c5b264765f44fca5221f18c5b62b1daae1d165
+
+# Diff at Thu, 17 Dec 2026 12:44:07 GMT:
+
+- id: 8570bd6c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1793715886
+- current timestamp: 1793715886
+
+## Description
+
+Regenerate permissions after modeling the ZIP-21 optimistic protocol governance on ZKsync Era.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793715886 (main branch discovery), not current.
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      directlyReceivedPermissions.15:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner"}
+      directlyReceivedPermissions.16:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner"}
+      directlyReceivedPermissions.17:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner"}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      receivedPermissions.11:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
+```diff
+    external contract (zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","description":"start (queue) upgrades.","role":".L2_PROTOCOL_GOVERNOR","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","role":".Executor"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones.","role":".COUNCIL"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B) {
+    +++ description: None
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"revive a vetoed protocol upgrade proposal within 14d after its veto period ends.","role":".vetoOverrideRole"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","description":"start (queue) upgrades.","role":".L2_PROTOCOL_GOVERNOR","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","role":".Executor"}]
+    }
+```
+
+```diff
+    external contract (zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"veto protocol upgrade proposals before and during the veto period.","role":".vetoGuardian"}
+    }
+```
+
+```diff
+    external contract (zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"revive a vetoed protocol upgrade proposal within 14d after its veto period ends.","role":".vetoOverrideRole","via":[{"address":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400}]},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400}]},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"role":".Executor"}]
+    }
+```
+
+Generated with discovered.json: 0x5406bb7ec0e088182536786f1678ed652757c0d1
+
+# Diff at Mon, 14 Dec 2026 17:53:27 GMT:
+
+- id: 5d2c8c8c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1793715886
+- current timestamp: 1793715886
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793715886 (main branch discovery), not current.
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"]
+    }
+```
+
+```diff
+    contract Zeronetwork Multisig (eth:0x2e5BE1479cF661eeD9F526b7926eA87F6A5dD6a9) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract DualVerifier (eth:0x47fC5273145E053A18C0BBF6d88F8d6d573C3d0e) [shared-zk-stack/DualVerifier] {
+    +++ description: A router contract for verifiers. Routes verification requests to eth:0x9f5C39a2790f38542065E7854b90407371923375 or eth:0xd22cA89e8991FCE568456914c616d303e3142395 depending on the supplied proof type.
+      values.$bytecodeAddresses:
++        ["eth:0x9f5C39a2790f38542065E7854b90407371923375","eth:0xd22cA89e8991FCE568456914c616d303e3142395"]
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0x9f5C39a2790f38542065E7854b90407371923375) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ZeroNetworkZkEvmAdmin (eth:0xCA8faaF5BA885fEC8C2c8CD49bADAa7589D173b3) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0x2e5BE1479cF661eeD9F526b7926eA87F6A5dD6a9 act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1VerifierPlonk (eth:0xd22cA89e8991FCE568456914c616d303e3142395) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Diamond (eth:0xdbD849acC6bA61F461CB8A41BBaeE2D673CA02d9) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x1111111111111111111111111111111111111111","eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45"]
+    }
+```
+
 Generated with discovered.json: 0xa489cada1cdecd5ba9cbe29f1c1717cf6b41ed2e
 
 # Diff at Fri, 20 Nov 2026 13:08:56 GMT:

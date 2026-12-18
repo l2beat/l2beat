@@ -5,6 +5,11 @@
       "type": "Contract",
       "project": "shared-aztec"
     },
+    "eth:0x042dF8f42790d6943F41C25C2132400fd727f452": {
+      "name": "StakingRegistry",
+      "type": "Contract",
+      "project": "shared-aztec"
+    },
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
       "name": "GovernanceProposer",
       "type": "Contract",
@@ -22,6 +27,11 @@
     },
     "eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3": {
       "name": "RewardDistributor",
+      "type": "Contract",
+      "project": "shared-aztec"
+    },
+    "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E": {
+      "name": "ATPWithdrawableStakerV2",
       "type": "Contract",
       "project": "shared-aztec"
     },

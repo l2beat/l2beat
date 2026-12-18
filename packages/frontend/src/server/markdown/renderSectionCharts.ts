@@ -8,7 +8,9 @@ import type { DefiTvlSectionProps } from '~/components/projects/sections/defi/De
 import { anomalySubtypeToLabel } from '~/components/projects/sections/liveness/anomalySubtypeToLabel'
 import type { LivenessSectionProps } from '~/components/projects/sections/liveness/LivenessSection'
 import type { PrivacyAnonymitySetSectionProps } from '~/components/projects/sections/privacy/PrivacyAnonymitySetSection'
+import type { PrivacyApprovedListSectionProps } from '~/components/projects/sections/privacy/PrivacyApprovedListSection'
 import {
+  APPROVED_LIST_COPY,
   anonymitySetCopy,
   COSTS_DESCRIPTION,
   DATA_POSTED_DESCRIPTION,
@@ -162,19 +164,46 @@ export function renderThroughputSection(
 
 /** The explanations around the two charts; the charts load in the browser. */
 export function renderPrivacyAnonymitySetSection(
-  props: Pick<PrivacyAnonymitySetSectionProps, 'id' | 'anonymitySetType'>,
+  props: Pick<
+    PrivacyAnonymitySetSectionProps,
+    'id' | 'anonymitySetType' | 'ellipticCurveBreakNote'
+  >,
   level: number,
 ) {
   const days = ANONYMITY_SET_WINDOW_DAYS
   const copy = anonymitySetCopy(props.anonymitySetType, days)
+  const historicDescription =
+    props.ellipticCurveBreakNote !== undefined
+      ? `${copy.historicDescription} ${props.ellipticCurveBreakNote}`
+      : copy.historicDescription
   return joinBlocks([
     subsection(
       level,
       `${days}-day historic anonymity set`,
-      joinBlocks([copy.historicDescription, copy.looksBackwardsNote]),
+      joinBlocks([historicDescription, copy.looksBackwardsNote]),
     ),
     subsection(level, copy.durationTitle, copy.durationDescription),
     htmlPagePointer('The interactive charts are shown', props.id),
+  ])
+}
+
+/** The explanations around the stats, chart and table, which load in the browser. */
+export function renderPrivacyApprovedListSection(
+  props: Pick<PrivacyApprovedListSectionProps, 'id' | 'extractor'>,
+  level: number,
+) {
+  const copy = APPROVED_LIST_COPY[props.extractor]
+  return joinBlocks([
+    ...copy.description,
+    subsection(
+      level,
+      copy.removalsTitle,
+      joinBlocks(compact([copy.removalsDescription, copy.sourceNote])),
+    ),
+    htmlPagePointer(
+      'The stats, the chart and the removed entries are shown',
+      props.id,
+    ),
   ])
 }
 

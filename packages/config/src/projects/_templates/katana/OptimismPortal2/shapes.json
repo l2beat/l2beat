@@ -10,5 +10,11 @@
     "address": "eth:0x3160738db14B27EAe2D0d1b622259010308f4C38",
     "chain": "ethereum",
     "blockNumber": 25926114
+  },
+  "OptimismPortal2_v6_1_0_agglayer": {
+    "hash": "0x1a2c026fbb8ff08197fb7dc57c7f387375c55b4a80d415ef81d12e9b0d6e541f",
+    "address": "eth:0x24557a6F11d346A7c69d45215ce5445F256d604C",
+    "chain": "ethereum",
+    "blockNumber": 26555077
   }
 }

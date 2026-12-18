@@ -2,9 +2,9 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
 import type { TrackedTxConfigEntry } from '@l2beat/shared'
 import { clampRangeToDay } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
 import uniq from 'lodash/uniq'
 import type { TrackedTxProject } from '../../config/Config'
+import { Indexer } from '../../tools/uif/Indexer'
 import { ManagedMultiIndexer } from '../../tools/uif/multi/ManagedMultiIndexer'
 import type {
   Configuration,

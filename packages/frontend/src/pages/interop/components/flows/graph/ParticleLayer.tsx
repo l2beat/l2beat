@@ -1,11 +1,9 @@
-import { useId } from 'react'
 import { INTEROP_PAIR_SEPARATOR } from '~/server/features/layer2s/interop/consts'
 import type { Flow } from '~/server/features/layer2s/interop/getInteropFlows'
 import type { FlowsGraphChainData } from '~/server/features/layer2s/interop/getInteropFlowsOverview'
 import { getStableFraction } from '~/utils/getStableFraction'
 import type { InteropChainWithIcon } from '../../chain-selector/types'
 import { useInteropFlows } from '../utils/InteropFlowsContext'
-import { BubbleHolesClip } from './BubbleHolesClip'
 import type { FlowsGraphLayout } from './utils/computeGraphLayout'
 import { getChainColor } from './utils/getChainColor'
 import {
@@ -48,9 +46,7 @@ interface Props {
  * the path is relative to the source and the flow group is translated there,
  * so a particle that hasn't started yet sits at the source bubble's center
  * and an idle one holds at the path end, the destination bubble's center.
- * The whole layer is clipped to everything outside the bubble discs, so
- * those parked particles never paint (icons with transparent middles would
- * otherwise show them).
+ * ChainBubblesLayer covers those endpoints behind each icon.
  *
  * Browsers don't reliably apply `begin`/`dur` changes to an animation that is
  * already running (Chrome and Safari keep the old `begin` when the new one is
@@ -73,7 +69,6 @@ export function ParticleLayer({
 }: Props) {
   const { highlightedChains } = useInteropFlows()
   const particleRadius = isSmallScreen ? 1.5 : 2
-  const clipId = `particles-clip-${useId().replace(/\W/g, '')}`
 
   const { flowsParticles } = useScaledParticleCounts(
     visibleChainIds,
@@ -83,8 +78,7 @@ export function ParticleLayer({
   )
 
   return (
-    <g pointerEvents="none" aria-hidden="true" clipPath={`url(#${clipId})`}>
-      <BubbleHolesClip id={clipId} chainIds={visibleChainIds} layout={layout} />
+    <g pointerEvents="none" aria-hidden="true">
       {flows.map((flow) => {
         const src = layout.get(flow.srcChain)
         const dst = layout.get(flow.dstChain)

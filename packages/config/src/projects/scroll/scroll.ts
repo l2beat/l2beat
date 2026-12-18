@@ -445,7 +445,7 @@ export const scroll: ScalingProject = {
         },
         {
           title: 'L1MessageQueueV2 - Etherscan proxy contract',
-          url: 'https://etherscan.io/address/0x39C36c9026ac18104839A50c61a4507ea5052ECa',
+          url: 'https://etherscan.io/address/0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a',
         },
       ],
     },

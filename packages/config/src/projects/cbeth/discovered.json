@@ -32,6 +32,7 @@
       "sinceTimestamp": 1643909067,
       "sinceBlock": 14134349,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "callerLimits": [
           {
@@ -98,6 +99,7 @@
       "sinceTimestamp": 1643910274,
       "sinceBlock": 14134435,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "callerLimits": [
           {
@@ -170,9 +172,21 @@
       "sinceBlock": 14133762,
       "values": {
         "$admin": "eth:0xEeE4Ac8A22a6b310c53d59a7d59b3E0336C19577",
+        "$bytecodeAddresses": [
+          "eth:0x20616c6c6f77616E636546696174546f6B656e3A",
+          "eth:0x2062616C616E636546696174546f6b656E3a2063",
+          "eth:0x206E6f7420746865206f7261636c654552433230",
+          "eth:0x46696174546f6B656e3a206E6577207061757365",
+          "eth:0x526573637561626C653A2063616C6c6572206973",
+          "eth:0x526573637561626c653a206e6577207265736375",
+          "eth:0x656420616C6C6F77616E63652062656c6F77207A",
+          "eth:0x7461626C653A206E657720626c61636b6C697374",
+          "eth:0x7563636565645374616B6564546f6b656E56313a"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x31724cA0C982A31fbb5C57f4217AB585271fc9a5",
         "$pastUpgrades": [],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 0,
         "blacklister": "eth:0xBE3c68821D585Cf1552214897a1c091014B1EB0a",
         "decimals": 18,

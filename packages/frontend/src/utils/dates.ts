@@ -105,6 +105,20 @@ export function formatTimestamp(
   return formatTimeAndDate(date, time, opts?.mode)
 }
 
+/** "Jan 2024" */
+export function formatMonthYear(timestamp: number): string {
+  return new Date(timestamp * 1000).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}
+
+/** The start of a UTC day, from "2026-04-22" */
+export function utcDay(date: string): UnixTime {
+  return UnixTime.fromDate(new Date(`${date}T00:00:00Z`))
+}
+
 /**
  * A chart snapshot: "3 Jun 2026" in daily data. Finer data always shows the
  * time, midnight included, so neighboring points read alike. Daily data can

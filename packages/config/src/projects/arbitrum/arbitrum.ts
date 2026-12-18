@@ -708,8 +708,8 @@ export const arbitrum: ScalingProject = orbitStackL2({
       UPGRADE_MECHANISM.ARBITRUM_DAO(
         l1TimelockDelay,
         challengeWindow * assumedBlockTime,
-        l2TimelockDelay,
         challengeGracePeriodSeconds,
+        l2TimelockDelay,
       ),
     ],
   },

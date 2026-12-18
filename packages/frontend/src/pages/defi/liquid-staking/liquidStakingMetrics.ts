@@ -1,8 +1,11 @@
-import { formatCurrency, formatNumber, UnixTime } from '@l2beat/shared-pure'
-import type {
-  LiquidStakingLatestValue,
-  LiquidStakingSummary,
-} from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import {
+  formatCurrency,
+  formatNumber,
+  type LiquidStakingLatestValue,
+  UnixTime,
+} from '@l2beat/shared-pure'
+import type { LiquidStakingSummary } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import type { StakingCompanyShare } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { formatRange, formatTimestamp } from '~/utils/dates'
 import {
@@ -10,6 +13,20 @@ import {
   type CostOfExitDescription,
 } from './costOfExitDescription'
 import { formatDays, formatYield } from './formatLiquidStaking'
+
+/** Where the largest staking companies come from, credited as its licence (CC BY 4.0) asks. */
+export const STAKALYTICS_URL = 'https://pintail.xyz/staking/'
+export const STAKALYTICS_CREDIT = 'Stakalytics (pintail.xyz/staking)'
+/** What `*` after a company's name stands for. */
+export const INFERRED_STAKE_NOTE = 'includes stake attributed by heuristics'
+
+/** "Kraken*" when part of its stake is attributed by a heuristic. */
+export function formatCompanyName(
+  company: Pick<StakingCompanyShare, 'name' | 'inferredEth'>,
+  mark = '*',
+): string {
+  return company.inferredEth > 0 ? `${company.name}${mark}` : company.name
+}
 
 /** Shown next to the metrics, in the table and on project pages. */
 export const TVL_TOOLTIP = 'Total USD value of assets locked in the protocol.'

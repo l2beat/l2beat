@@ -5,7 +5,7 @@ import {
 } from '../../common/privacyAdversaries'
 
 const CAKE =
-  'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/'
+  'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/'
 // v0.18.5.1
 const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
@@ -39,8 +39,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
           title:
             'The deposit is a plain transfer from the wallet to the address the service returned',
           url:
-            CAKE +
-            'lib/view_model/exchange/exchange_trade_view_model.dart#L205-L211',
+            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
         },
         {
           title: 'An EVM wallet has a single address',
@@ -76,7 +75,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
       exposureShort:
         'Over an IP-hiding route, Moralis, Etherscan and PublicNode get each Ethereum wallet in its own session, so none of them sees both legs.',
       exposureContinued:
-        "Built-in Tor alone lets token logos out directly, and Cake shows priced tokens anyone sends, so Moralis can see the user's IP beside the wallet.",
+        "Built-in Tor alone lets the WalletConnect relay connect directly whenever an Ethereum wallet opens, so it sees the user's IP at both legs.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -90,7 +89,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
       sources: [
         {
           title: 'Built-in Tor is off unless the user enables it',
-          url: CAKE + 'lib/store/settings_store.dart#L1627',
+          url: CAKE + 'lib/store/settings_store.dart#L1654',
         },
         {
           title:
@@ -142,7 +141,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers every Monero output key from public chain data, so every ring shows its real spend.',
+        'An elliptic-curve break recovers the private key of every Monero output from public chain data, so every ring shows its real spend.',
       exposureContinued:
         "A known address also yields its view key, and anyone learns a service's address by starting a trade. The user's XMR can then be followed from the entry service to the exit service, where amounts and timing pair it with both Ethereum legs.",
       interior: {
@@ -175,7 +174,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: A.ipHidingRoute('Cake'),
+      text: `Install the APK of the [6.6.1 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.6.1) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
       against: ['networkObserver'],
       outside: true,
     },

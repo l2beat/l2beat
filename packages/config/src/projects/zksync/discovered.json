@@ -18,6 +18,11 @@
       "sinceTimestamp": 1612680486,
       "sinceBlock": 11807778,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656e74436F756c64206e6f742070617920676173",
+          "eth:0x686f6c64206e6565647320746F20626520677265",
+          "eth:0x746174696320706172744d6574686F642063616E"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": [
@@ -26,6 +31,7 @@
           "eth:0x117Ab3A5D9eaF4F7105e30a757F150504733C3d8",
           "eth:0xA0171d83E3C5F215491FcE4C0884E91674B3C8A3"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xb6ece672e8e44cdf87193dcee0001432734caf5c8dd0d2b5ee44e98b5dbbc0f5",
         "getModules": [],
@@ -55,6 +61,10 @@
       "sinceBlock": 25021822,
       "values": {
         "$admin": "eth:0xDc7009bCAabD4069391C0aa9445D58a759fE1c7d",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"
+        ],
         "$implementation": "eth:0xfB94f8a45E81fa9f6256Ddb0EEc0735b8520CdeA",
         "$pastUpgrades": [
           [
@@ -110,6 +120,11 @@
       "sinceTimestamp": 1621970023,
       "sinceBlock": 12505303,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656e74436F756c64206e6f742070617920676173",
+          "eth:0x686f6c64206e6565647320746F20626520677265",
+          "eth:0x746174696320706172744d6574686F642063616E"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": [
@@ -120,6 +135,7 @@
           "eth:0xE7A4F2b1772603170111BC633cbCF1AcEbD60BCe",
           "eth:0xf6dcD4d7141E06B916987C3C46220f6241278a30"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x0612918ac0a704543b30ac33fe529b71be8e02810fe3dff217f7d9f5448442bc",
         "getModules": [],
@@ -159,6 +175,7 @@
       "sinceTimestamp": 1587354416,
       "sinceBlock": 9907020,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -167,6 +184,7 @@
           "eth:0xd6970196Ff8CeF3Cdd61256C1841A085EEcD3ae8",
           "eth:0x18B7ff0370456dB6b7710714D9DCC25a0A3b3016"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x8c5e6abcda42210fa2b28fcb8c59671ec835bf9c06954d07036009a0c6646557",
         "getChainId": 1,
@@ -200,6 +218,8 @@
       "sinceBlock": 10269890,
       "values": {
         "$admin": "eth:0x38A43F4330f24fe920F943409709fc9A6084C939",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x3FBc7C6c2437dE24F91b2Ca61Fc7AD3D2D62F4c8",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -226,6 +246,9 @@
       "sinceTimestamp": 1645178700,
       "sinceBlock": 14229421,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xaBEA9132b05A70803a4E85094fD0e1800777fBEF"
+        ],
         "$immutable": true,
         "governance": "eth:0x34460C0EB5074C29A9F6FE13b8e7E23A0D08aF01",
         "listingCap": 64000,
@@ -250,6 +273,7 @@
       "sinceTimestamp": 1592218707,
       "sinceBlock": 10269890,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getMaster": "eth:0xE24f4870Ab85DE8E356C5fC56138587206c70d99",
         "mainContract": "eth:0xaBEA9132b05A70803a4E85094fD0e1800777fBEF",
@@ -313,6 +337,8 @@
       "sinceBlock": 10269890,
       "values": {
         "$admin": "eth:0x38A43F4330f24fe920F943409709fc9A6084C939",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x57B09100e6160503aBDEBC76012b6c358eA4e462",
         "$pastUpgrades": [],
         "$upgradeCount": 0
@@ -345,6 +371,7 @@
       "sinceTimestamp": 1626171128,
       "sinceBlock": 12818185,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "baseURI": "",
         "name": "zkSync NFT Factory Contract",
@@ -390,6 +417,25 @@
       "sinceBlock": 10269890,
       "values": {
         "$admin": "eth:0x38A43F4330f24fe920F943409709fc9A6084C939",
+        "$bytecodeAddresses": [
+          "eth:0x19eD6cc20D44e5cF4Bb4894F50162F72402d8567",
+          "eth:0x225d3822De44E58eE935440E0c0B829C4232086e",
+          "eth:0x32f51A90f2AB658439B88CE75E891fa3ba78B21f",
+          "eth:0x38A43F4330f24fe920F943409709fc9A6084C939",
+          "eth:0x39415255619783A2E71fcF7d8f708A951d92e1b6",
+          "eth:0x399a6a13D298CF3F41a562966C1a450136Ea52C2",
+          "eth:0x4d1E3089042Ab3A93E03CA88B566b99Bd22438C6",
+          "eth:0x71E805aB236c945165b9Cd0bf95B9f2F0A0488c3",
+          "eth:0x76C6cE74EAb57254E785d1DcC3f812D274bCcB11",
+          "eth:0x9D5d6D4BaCCEDf6ECE1883456AA785dc996df607",
+          "eth:0xA093284c707e207C36E3FEf9e0B6325fd9d0e33B",
+          "eth:0xAfC2F2D803479A2AF3A72022D54cc0901a0ec0d6",
+          "eth:0xBF8ee0141203A7986142000B85f7afaBeee1279d",
+          "eth:0xFBfF3FF69D65A9103Bf4fdBf988f5271D12B3190",
+          "eth:0xa2602ea835E03fb39CeD30B43d6b6EAf6aDe1769",
+          "eth:0xe7CCD4F3feA7df88Cf9B59B30f738ec1E049231f",
+          "eth:0xee8AE1F1B4B1E1956C8Bda27eeBCE54Cf0bb5eaB"
+        ],
         "$implementation": [
           "eth:0x803B96fA3cE086A722CB6C1e2C79D304c8a263Ff",
           "eth:0xBF8ee0141203A7986142000B85f7afaBeee1279d"
@@ -603,7 +649,7 @@
       "deployerAddress": "eth:0x07F455F30e862E13E3E3D960762cB11c4F744d52",
       "sinceTimestamp": 1557156465,
       "sinceBlock": 7708066,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xAfC2F2D803479A2AF3A72022D54cc0901a0ec0d6": "Proxy"
       }
@@ -641,6 +687,7 @@
       "sinceTimestamp": 1777899983,
       "sinceBlock": 25021819,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
       },
@@ -664,9 +711,15 @@
       "sinceTimestamp": 1585581484,
       "sinceBlock": 9773819,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656e74436F756c64206e6f742070617920676173",
+          "eth:0x686f6c64206e6565647320746F20626520677265",
+          "eth:0x746174696320706172744d6574686F642063616E"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": ["eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xcd86f82218dc46b5501da06e0b96a9cf73cd8f35153e9da3a481f79b6be5ff63",
         "getModules": [],
@@ -1117,7 +1170,7 @@
   "usedBlockNumbers": { "ethereum": 25595172 },
   "permissionsConfigHash": "0x4e2a40c142dd08b05ac6ff2277f43f56fbb58c3657bbfb86de73edc6fdf6a8d3",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
@@ -1290,6 +1343,33 @@
           "permission": "interact",
           "from": "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45",
           "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
           "role": ".owner",
           "via": [
             { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
@@ -1705,6 +1785,24 @@
         },
         {
           "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
@@ -1777,6 +1875,53 @@
         }
       ]
     },
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "description": "start (queue) upgrades.",
+          "role": ".L2_PROTOCOL_GOVERNOR",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "role": ".Executor"
+        }
+      ]
+    },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
         {
@@ -1832,55 +1977,41 @@
         }
       ]
     },
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": {
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "description": "start (queue) upgrades.",
-          "role": ".L2_PROTOCOL_GOVERNOR",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "cancel queued transactions.",
-          "role": ".Canceller"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "execute transactions that are ready.",
-          "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "propose transactions.",
-          "role": ".Proposer"
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones.",
+          "role": ".COUNCIL"
         }
-      ],
+      ]
+    },
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": {
       "directlyReceivedPermissions": [
         {
-          "permission": "act",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "role": ".Executor"
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC"
         }
       ]
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "veto protocol upgrade proposals before and during the veto period.",
+          "role": ".vetoGuardian"
+        },
         {
           "permission": "interact",
           "from": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf",
@@ -1918,6 +2049,61 @@
           "delay": 259200,
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
+        }
+      ]
+    },
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "role": ".Executor"
         }
       ]
     }

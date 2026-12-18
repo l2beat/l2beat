@@ -1,4 +1,1361 @@
+Generated with discovered.json: 0x5d05bf9bfaf82ec42a459740ab462c71e25ff016
+
+# Diff at Thu, 17 Dec 2026 11:03:37 GMT:
+
+- id: d803a236
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1796919156
+- current timestamp: 1797504839
+
+## Description
+
+Fetching L2PauseController source hash from soucify now. Contract code is the same.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
++        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
+    }
+```
+
+Generated with discovered.json: 0x278cbe1ad5caf2e2d0a177c36c8d42766e01ec8a
+
+# Diff at Tue, 15 Dec 2026 16:37:51 GMT:
+
+- id: 6d9271d5
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Model ScrollOwner SECURITY_COUNCIL_NO_DELAY_ROLE act permission.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract TimelockSCEmergency (eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","role":".scNoDelay"}
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","description":"set or replace the verifier of any version.","role":".owner","via":[{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.19:
++        {"permission":"interact","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","description":"update the minimum delay message queue parameters and enforced mode parameters.","role":".owner","via":[{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.20:
++        {"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.21:
++        {"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.22:
++        {"permission":"upgrade","from":"eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.23:
++        {"permission":"upgrade","from":"eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.24:
++        {"permission":"upgrade","from":"eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.25:
++        {"permission":"upgrade","from":"eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.26:
++        {"permission":"upgrade","from":"eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.27:
++        {"permission":"upgrade","from":"eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.28:
++        {"permission":"upgrade","from":"eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.29:
++        {"permission":"upgrade","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.30:
++        {"permission":"upgrade","from":"eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.31:
++        {"permission":"upgrade","from":"eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.32:
++        {"permission":"upgrade","from":"eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.33:
++        {"permission":"upgrade","from":"eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.34:
++        {"permission":"upgrade","from":"eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.35:
++        {"permission":"upgrade","from":"eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.36:
++        {"permission":"upgrade","from":"eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+      receivedPermissions.37:
++        {"permission":"upgrade","from":"eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"},{"address":"eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44"}]}
+    }
+```
+
+Generated with discovered.json: 0x206f1714f731235f8b324f3909f4fd71e84698c0
+
+# Diff at Tue, 15 Dec 2026 12:01:03 GMT:
+
+- id: 005df48a
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@8e0a2dddca01af07540114e2475dfd1aac059cc6 block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Model ScrollOwner DEFAULT_ADMIN_ROLE as an interact permission and annotate ScrollChain verifier dependency and stateless verifier retirement.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract TimelockSCSlow (eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins"}
+    }
+```
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
++++ severity: MEDIUM
+      values.defaultAdmins:
++        ["eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd"]
+      fieldMeta.defaultAdmins:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6","description":"execute any call through the ScrollOwner, including upgrades of all core contracts, and manage its roles and access rules.","role":".defaultAdmins","via":[{"address":"eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd","delay":259200}]}
+    }
+```
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
++        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
+    }
+```
+
+Generated with discovered.json: 0x765339e3318d1454e704dbdb6d4d6913ea2aac65
+
+# Diff at Mon, 14 Dec 2026 23:36:45 GMT:
+
+- id: 867edba1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","description":"set or replace the verifier of any version.","role":".owner"}
+    }
+```
+
+Generated with discovered.json: 0x28c1a6eb3ec1fc07d7ae3d64610a49bbcbaf0895
+
+# Diff at Mon, 14 Dec 2026 17:53:15 GMT:
+
+- id: cf95775e
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract ZkEvmVerifierPostEuclid (eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582"]
+    }
+```
+
+```diff
+    contract L1USXGateway (eth:0x0353A725651535B4dE7a89893e4195470Dd31227) [scroll/L1CustomERC20Gateway] {
+    +++ description: Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0353A725651535B4dE7a89893e4195470Dd31227","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV1-1 (eth:0x03a72B00D036C479105fF98A1953b15d9c510110) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TimelockSCEmergency (eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PlonkVerifierOpenVMv2 (eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TimelockFast (eth:0x0e58939204eEDa84F796FBc86840A50af10eC4F4) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 1d. Proposals that passed their minimum delay can be executed by anyone.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (eth:0x11cd09a0c5B1dc674615783b0772a9bFD53e3A8F) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Safe (eth:0x1a37bF1Ccbf570C92FE2239FefaaAF861c2924DD) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Scroll Multisig 1 (eth:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PlonkVerifierV1 (eth:0x2293cd12e8564e8219d314b075867c2f66ac6941) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV2 (eth:0x2d6e16d8e8a0C3Bc7750E774B108Ec39Ab0C18fB) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x8759E83b6570A0bA46c3CE7eB359F354F816c9a9"]
+    }
+```
+
+```diff
+    contract PlonkVerifierPostEuclid-2 (eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TimelockSCSlow (eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Scroll Security Council Minority (eth:0x40bD67b02EBf1CFB4AdA7F60CabAc94d6aafc6eE) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1SCRGateway (eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [scroll/L1CustomERC20Gateway] {
+    +++ description: Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierPostFeynman (eth:0x4AF7f3aBd780Fbd319c4356a219100A45F85DDb5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x749fC77A1a131632a8b88e8703E489557660C75e"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0x4b289E4A5331bAFBc6cCb2F10C39B8EDceCDb247) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2293cd12e8564e8219d314b075867c2f66ac6941"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV0 (eth:0x4B8Aa8A96078689384DAb49691E9bA51F9d2F9E1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract MultipleVersionRollupVerifier (eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F) [scroll/MultipleVersionRollupVerifier] {
+    +++ description: Contract used to update the verifier and keep track of current and old versions.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1MessageQueueV2 (eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a) [scroll/L1MessageQueue] {
+    +++ description: Contains the array of queued L1 -> L2 messages, either appended using the L1ScrollMessenger or the EnforcedTxGateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B","eth:0x1111000000000000000000000000000000001111","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d","eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV0 (eth:0x585DfaD7bF4099E011D185E266907A8ab60DAD2D) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4B8Aa8A96078689384DAb49691E9bA51F9d2F9E1"]
+    }
+```
+
+```diff
+    contract L1ERC721Gateway (eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B) [scroll/L1ERC721Gateway] {
+    +++ description: Contract used to bridge ERC721 tokens from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1-1 (eth:0x63FB51C55d9605a75F8872C80De260a00fACfaA2) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x03a72B00D036C479105fF98A1953b15d9c510110"]
+    }
+```
+
+```diff
+    contract wstETHescrowLido (eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841","eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0","eth:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6","eth:0xf610A9dfB7C89644979b4A0f27063E9e7d7Cda32"]
+    }
+```
+
+```diff
+    contract DaiEscrow (eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
+    }
+```
+
+```diff
+    contract L1ScrollMessenger (eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367) [scroll/L1ScrollMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d","eth:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC","eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69C2eD64171bF5737c2B78bdF722e68a032B2825) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d) [scroll/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the proper sender.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","eth:0x8FA3b4570B4C96f8036C13b64971BA65867eEB48"]
+    }
+```
+
+```diff
+    contract PlonkVerifierGalileo (eth:0x749fC77A1a131632a8b88e8703E489557660C75e) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1WETHGateway (eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE) [scroll/L1WETHGateway] {
+    +++ description: Contract used to bridge WETH from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1bDb9b1e4815D15512081A5cc8185B1B1BdDd959","eth:0x5300000000000000000000000000000000000004","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract L1ETHGateway (eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905) [scroll/L1ETHGateway] {
+    +++ description: Contract used to bridge ETH from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract TimelockEmergency (eth:0x826714adD4dDA2b8750794A467C892c0Cd49216b) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D) [scroll/SystemConfig] {
+    +++ description: System configuration contract for Scroll, contains enforcedBatchParameters and messageQueueParameters determining permissionless mode.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PlonkVerifierV2 (eth:0x8759E83b6570A0bA46c3CE7eB359F354F816c9a9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract PlonkVerifierV2-1 (eth:0x8c1b52757b5c571ADcB5572E992679d4D48e30f7) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Safe (eth:0x8edC4EADEE120d4C51923c515e7C3241c815C2BC) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Scroll Multisig 4 (eth:0x8FA3b4570B4C96f8036C13b64971BA65867eEB48) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Safe (eth:0x9479ABfebefEea3c846163012a472b44F305b3d7) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract pufETHEscrow (eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841","eth:0x9eBf2f33526CD571f8b2ad312492cb650870CFd6","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract ScrollChain (eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556) [scroll/ScrollChain] {
+    +++ description: The main contract of the Scroll chain. Allows to post transaction data and state roots, along with proofs. Sequencing and proposing are behind a whitelist unless enforcedBatchMode is activated.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierPostFeynman (eth:0xa8d4702Aa5c09AF5dD1323E1842a43789021F485) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierPostFeynman (eth:0xb15417122fB6E853d84e498517268d33d7301e74) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6"]
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x64CCBE37c9A82D85A1F2E74649b7A42923067988","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract PauseController (eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b) [scroll/PauseController] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"]
+    }
+```
+
+```diff
+    contract L1ERC1155Gateway (eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6) [scroll/L1ERC1155Gateway] {
+    +++ description: Contract used to bridge ERC1155 tokens from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367"]
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x174d1A887e971f7d0fe5C68b328c30e0ED743160","eth:0x1BdB9b1E481554D110C81A5CC8185b1b1BDDD959","eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xDFEA658fa9BD311d6629f46BAA775580A7fF80Ad","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract Scroll Multisig 2 (eth:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZkEvmVerifierPostEuclid-2 (eth:0xc084a6De8b0F2742396572d6f110eC87ca9329bA) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xC3eA7C657884BB380B66D79C36aDCb5658b01896) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV2-1 (eth:0xCAECeE2E815e7f758c2477f900AFA14bDDce54B3) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x8c1b52757b5c571ADcB5572E992679d4D48e30f7"]
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PlonkVerifierPostEuclid (eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract L1StandardERC20Gateway (eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9) [scroll/L1StandardERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It uses a fixed token list.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0x66e5312EDeEAef6e80759A0F789e7914Fb401484","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0xC7d86908ccf644Db7C69437D5852CedBC1aD3f69","eth:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Scroll Multisig 3 (eth:0xEfc9D1096fb65c832207E5e7F13C2D1102244dbe) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B) [scroll/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4","eth:0x1BdB9b1E481554D110C81A5CC8185b1b1BDDD959","eth:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142","eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"]
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6) [scroll/L1GatewayRouter] {
+    +++ description: Main entry point for depositing ETH and ERC20 tokens, which are then forwarded to the correct gateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6E6F206761746577617920617661696C61626C65"]
+    }
+```
+
+```diff
+    contract L2ReverseCustomERC20Gateway (scr:0x0353A725651535B4dE7a89893e4195470Dd31227) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (scr:0x11cd09a0c5B1dc674615783b0772a9bFD53e3A8F) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (scr:0x1a37bF1Ccbf570C92FE2239FefaaAF861c2924DD) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Scroll Multisig 1 (scr:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (scr:0x2B2A8546Df3B23535fffd75B4e312f3C5c7B4351) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract AgoraGovernor (scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0) [N/A] {
+    +++ description: Used to propose and manage onchain governance proposals.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2USDCGateway (scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Scroll Security Council Minority (scr:0x40bD67b02EBf1CFB4AdA7F60CabAc94d6aafc6eE) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2SCRGateway (scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2GatewayRouter (scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79) [N/A] {
+    +++ description: Counterpart to the L1GatewayRouter contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ERC1155Gateway (scr:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc) [N/A] {
+    +++ description: Counterpart to the L1ERC1155Gateway contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2CustomERC20Gateway (scr:0x64CCBE37c9A82D85A1F2E74649b7A42923067988) [N/A] {
+    +++ description: Counterpart to the L1CustomERC20Gateway contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SafeL2 (scr:0x69C2eD64171bF5737c2B78bdF722e68a032B2825) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2ETHGateway (scr:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0) [N/A] {
+    +++ description: Contract of the L2ScrollMessenger contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2WETHGateway (scr:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ScrollMessenger (scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC) [N/A] {
+    +++ description: ETH is pre-minted to this contract in the genesis block and released on Scroll whenever corresponding deposits are made on Ethereum.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ERC721Gateway (scr:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582) [N/A] {
+    +++ description: Counterpart to the L1ERC721Gateway contract.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2LidoGateway (scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SafeL2 (scr:0x8edC4EADEE120d4C51923c515e7C3241c815C2BC) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (scr:0x9479ABfebefEea3c846163012a472b44F305b3d7) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2DaiGateway (scr:0xaC78dff3A87b5b534e366A93E785a0ce8fA6Cc62) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Scroll Multisig 2 (scr:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (scr:0xC3eA7C657884BB380B66D79C36aDCb5658b01896) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (scr:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: L2 counterpart of ScrollAdminMultisig.
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SCRToken (scr:0xd29687c813D741E2F938F4aC377128810E217b1b) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2GatewayRouter (scr:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A) [N/A] {
+    +++ description: Contract used to withdraw ERC20 tokens on L2 and finalize deposit the tokens from L1.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Scroll Multisig 3 (scr:0xEfc9D1096fb65c832207E5e7F13C2D1102244dbe) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "scr:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0x9809bc76a901afd8c24280f37693336b9bde6fca
+
+# Diff at Thu, 10 Dec 2026 16:22:14 GMT:
+
+- id: cf4d6708
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796294009
+- current timestamp: 1796919156
+
+## Description
+
+No onchain change: the source hash of the L2PauseController proxy changed after re-fetching its verified source. The code is identical.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796294009 (main branch discovery), not current.
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
++        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
+    }
+```
+
+Generated with discovered.json: 0xf05a61bba1fabeda8d7175bf447d7f253ec7b2b5
+
+# Diff at Mon, 07 Dec 2026 10:11:37 GMT:
+
+- id: 151895d1
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796294009
+- current timestamp: 1796294009
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796294009 (main branch discovery), not current.
+
+```diff
+    contract PlonkVerifierV1-1 (eth:0x03a72B00D036C479105fF98A1953b15d9c510110) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PlonkVerifierOpenVMv2 (eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (eth:0x11cd09a0c5B1dc674615783b0772a9bFD53e3A8F) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x1a37bF1Ccbf570C92FE2239FefaaAF861c2924DD) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Scroll Multisig 1 (eth:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV1 (eth:0x2293cd12e8564e8219d314b075867c2f66ac6941) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PlonkVerifierPostEuclid-2 (eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Scroll Security Council Minority (eth:0x40bD67b02EBf1CFB4AdA7F60CabAc94d6aafc6eE) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV0 (eth:0x4B8Aa8A96078689384DAb49691E9bA51F9d2F9E1) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69C2eD64171bF5737c2B78bdF722e68a032B2825) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d) [scroll/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the proper sender.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PlonkVerifierGalileo (eth:0x749fC77A1a131632a8b88e8703E489557660C75e) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV2 (eth:0x8759E83b6570A0bA46c3CE7eB359F354F816c9a9) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PlonkVerifierV2-1 (eth:0x8c1b52757b5c571ADcB5572E992679d4D48e30f7) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x8edC4EADEE120d4C51923c515e7C3241c815C2BC) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Scroll Multisig 4 (eth:0x8FA3b4570B4C96f8036C13b64971BA65867eEB48) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x9479ABfebefEea3c846163012a472b44F305b3d7) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Scroll Multisig 2 (eth:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xC3eA7C657884BB380B66D79C36aDCb5658b01896) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PlonkVerifierPostEuclid (eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Scroll Multisig 3 (eth:0xEfc9D1096fb65c832207E5e7F13C2D1102244dbe) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
++        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
+    }
+```
+
+Generated with discovered.json: 0xcb6f79972f1d2753ef05fef6421886249f0a34fe
+
+# Diff at Thu, 03 Dec 2026 12:34:10 GMT:
+
+- id: 874e0061
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8 block: 1795177421
+- current timestamp: 1796294009
+
+## Description
+
+Added gateways to withdraw L2-native SCR and USX tokens to L1: https://forum.scroll.io/t/scroll-dao-monthly-update-september-2026/1500. Currently only Scroll -> Ethereum direction works.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.1:
++        {"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6) [scroll/L1GatewayRouter] {
+    +++ description: Main entry point for depositing ETH and ERC20 tokens, which are then forwarded to the correct gateway.
+      values.gateways.eth:0xD26426393d9ccE416D36b3310F6D02eefF2796fB:
++        "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703"
+      values.gateways.eth:0x9dB97b5451780536dFA18C596E0ade8611e3346B:
++        "eth:0x0353A725651535B4dE7a89893e4195470Dd31227"
+    }
+```
+
+```diff
+    contract ProxyAdmin (scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"scr:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.3:
++        {"permission":"upgrade","from":"scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract L1USXGateway (eth:0x0353A725651535B4dE7a89893e4195470Dd31227) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L1SCRGateway (eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L2ReverseCustomERC20Gateway (scr:0x0353A725651535B4dE7a89893e4195470Dd31227) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract L2SCRGateway (scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [N/A]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../.flat/L1SCRGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../.flat/L1USXGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1USXGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../L2ReverseCustomERC20Gateway.sol                | 1698 ++++++++++++++++++
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++++++++++
+ .../.flat/L2SCRGateway/L2CustomERC20Gateway.sol    | 1455 ++++++++++++++++
+ .../L2SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ 8 files changed, 10237 insertions(+)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177421 (main branch discovery), not current.
+
+```diff
+    contract pufETHEscrow (eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      values.tokenMapping.eth:0xD9A442856C234a39a81a089C06451EBAa4306a72:
+-        "eth:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
++        "scr:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
 Generated with discovered.json: 0xe7f88cfe94f31f16249bba27c68d86a452986563
+
+# Diff at Thu, 03 Dec 2026 12:03:42 GMT:
+
+- id: 6f1e689c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299422
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 1 Audit Report.pdf: {"sha":"a165c2852300cb0d2878eba223d93cbf61515b35","size":1068098}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 2 Audit Report.pdf: {"sha":"acbc3918980779d39424bae3dff84f7ce71be953","size":785904}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202308 Scroll GasSwap, Multiple Verifier, Wrapped Ether and Diff Final Audit Report.pdf: {"sha":"88f2dcb6f3f083df354276a78ae942ddb0b28362","size":1039849}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll Diff Audit Report.pdf: {"sha":"95c84bbe1625066ff9283ec37b99942fd2773618","size":254099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll USDC Gateway Audit Report.pdf: {"sha":"a0339e04ec9cda0850d23f80712ee9bc5b926bce","size":369835}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 ScrollOwner and Rate Limiter Audit.pdf: {"sha":"c10aebbca2de496ee7a5cab53b3b437ab2735ebd","size":479228}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202402 Bridge Gas Optimizations Audit Report.pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Batch Token Bridge Audit-open-access.pdf: {"sha":"59a09e41323ddd9c51705c0adbeacb7c87a52951","size":189099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/EIP-4844 Support Audit-open-access.pdf: {"sha":"4ba887bd8386837cc7679a9861852b7e46ea9a00","size":209396}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 05.26.23 Zellic Audit Report.pdf: {"sha":"04e326d16a93478a92678d08b6ec1f594571335d","size":1900136}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 09.27.23 Zellic Audit Report.pdf: {"sha":"1aee0fcf89e536d50260efee1b6947542554622d","size":1744892}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - Bridge Gas Optimizations Audit Report (Feb 2024).pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll Lido Gateway - Zellic Audit Report.pdf: {"sha":"441a5755e35d6f013baa9a285c7189593d0b921c","size":795328}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll ZKTrieVerifier Audit-open-access.pdf: {"sha":"52512bf4824df0eb6c7e45fd0ed3fdfe368b1b75","size":197244}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase1-letter-of-attestation.pdf: {"sha":"a0c7deccf5748b7906af2013501fe04eedc7d516","size":127986}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase2-letter-of-attestation.pdf: {"sha":"508179b1b82df841f4b4e2fc5162e55ac8f79f27","size":128277}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase1-securityreview.pdf: {"sha":"5dcf2e2fe314da88dda291ff7ec071d1c635239b","size":1174800}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase2-securityreview.pdf: {"sha":"91d4dcc60f79738ec133a5c92595de491db1ae7c","size":1087389}
++     scroll-tech/scroll-audits:Feynman Upgrade/Feynman-Upgrade-Trails-of-Bits.pdf: {"sha":"24b01131b85888860bc7270b4214b6fdbd67da60","size":1011217}
++     scroll-tech/scroll-audits:Feynman Upgrade/Internal-Audit-Scroll-Final-Report.pdf: {"sha":"7e0780dc44a92e569ca4b2eae1d948012925a27e","size":55377}
++     scroll-tech/scroll-audits:Galileo Upgrade/Galileo_Final_Report.pdf: {"sha":"21145511df24f0cd017b84b616be443c0ff1e2a8","size":52186}
++     scroll-tech/scroll-audits:Node implementation/2023-07-scroll-zktrie-securityreview.pdf: {"sha":"c7e72c461615be7d9e3a60f9237fe04896c09659","size":1149298}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-initial-securityreview.pdf: {"sha":"928d84cf4986a57c2a858a2aaf6398f77f1a0309","size":741217}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-securityreview.pdf: {"sha":"318445a684e539898c2e0e6ff8f958fabc21070d","size":884228}
++     scroll-tech/scroll-audits:README.md: {"sha":"c5762d877c63bfc65004bf513e5c0b288f67e25b","size":3184}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-04-scroll-zkEVM-wave1-securityreview (1).pdf: {"sha":"4fbd62f32b065d87d4b410244f7be2e2096c7f37","size":1582630}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-08-scroll-zkEVM-wave2-securityreview.pdf: {"sha":"3c3192c9ab8421f4cbb1961f745da672122d73e7","size":1274268}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-09-scroll-zkEVM-wave3-securityreview.pdf: {"sha":"9d39d6e129c9c057ae4e23834b0e8ef505ef0aa2","size":1911509}
++     scroll-tech/scroll-audits:zkEVM circuits/2024-04-scroll-4844-blob-securityreview.pdf: {"sha":"5e8c5c557db7089b31b6f5980a41503ccde6454f","size":747926}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 1 - Audit Report.pdf: {"sha":"4b6a9ca3dc60d2c42405501b942e1a763f2b60d6","size":1966725}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 2 - Audit Report.pdf: {"sha":"5ab91dfa20a14652f5521be5ddeb406214a9ed81","size":2057807}
+    }
+```
 
 # Diff at Fri, 20 Nov 2026 13:08:22 GMT:
 

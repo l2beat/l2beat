@@ -12,9 +12,9 @@ import {
   type ElasticSearchTransportOptions,
 } from '@l2beat/backend-tools/elastic-search'
 import { RpcMetricsAggregator, withRpcMetricsContext } from '@l2beat/shared'
-import { Indexer } from '@l2beat/uif'
 import { Application } from './Application'
 import { getConfig } from './config'
+import { Indexer } from './tools/uif/Indexer'
 
 main().catch(() => {
   process.exit(1)

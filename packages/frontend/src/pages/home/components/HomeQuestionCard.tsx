@@ -1,28 +1,35 @@
+import { useState } from 'react'
 import { externalLinks } from '~/consts/externalLinks'
+import { useCopyToClipboard } from '~/hooks/useCopyToClipboard'
+import { useTimeout } from '~/hooks/useTimeout'
+import { CheckIcon } from '~/icons/Check'
+import { CopyIcon } from '~/icons/Copy'
 import { CustomLinkIcon } from '~/icons/Outlink'
 import { cn } from '~/utils/cn'
 import { HOME_BUTTON_CLASS, HOME_TEXT } from '../homeStyles'
 import { HomeCard } from './HomeCard'
 import { HomeCardHeader } from './HomeCardHeader'
 
-/** The page's close: the question and its answer on one row from md. */
+const CONTACT_EMAIL = 'hello@ethbeat.org'
+
+/**
+ * The page's close: public questions go to the forum (two thirds), anything
+ * else to our email (one third), copied on click. Side by side from md, a divider between them.
+ */
 export function HomeQuestionCard({ className }: { className?: string }) {
   return (
     // In ink, closing the page as the pink mandate opens it.
     <HomeCard
       className={cn(
-        'home-inverted flex flex-col gap-4 text-primary md:flex-row md:items-center md:justify-between md:gap-8',
+        'home-inverted grid grid-cols-1 gap-6 text-primary md:grid-cols-3 md:gap-0',
         className,
       )}
     >
-      <div className="flex flex-col gap-1.5">
-        <HomeCardHeader title="Have a question?" />
-        <p className={HOME_TEXT.body}>
-          Ask about our data, provide feedback on our frameworks, or request
-          research into a new project.
-        </p>
-      </div>
-      <div className="flex shrink-0 flex-wrap gap-2">
+      <QuestionPart
+        title="Have a question?"
+        description="Ask about our data, provide feedback on our frameworks, or request research into a new project."
+        className="md:col-span-2 md:pr-8"
+      >
         <a
           href={externalLinks.forum}
           target="_blank"
@@ -32,7 +39,67 @@ export function HomeQuestionCard({ className }: { className?: string }) {
           Start a discussion on the forum
           <CustomLinkIcon className="size-3 fill-current" />
         </a>
-      </div>
+      </QuestionPart>
+      <QuestionPart
+        title="Want to reach us directly?"
+        description="Comment on an assessment, propose a collaboration, or just say hello."
+        className="border-divider max-md:border-t max-md:pt-6 md:border-l md:pl-8"
+      >
+        <CopyEmailButton />
+      </QuestionPart>
     </HomeCard>
+  )
+}
+
+/** The address, copied on click, with a check for a moment after. */
+function CopyEmailButton() {
+  const copy = useCopyToClipboard()
+  const [copied, setCopied] = useState(false)
+  useTimeout(() => setCopied(false), copied ? 1400 : null)
+
+  return (
+    <button
+      type="button"
+      onClick={() => void copy(CONTACT_EMAIL).then(setCopied)}
+      aria-label={`Copy ${CONTACT_EMAIL}`}
+      className={HOME_BUTTON_CLASS}
+    >
+      {CONTACT_EMAIL}
+      {copied ? (
+        <CheckIcon className="size-3.5" strokeWidth={2} />
+      ) : (
+        <CopyIcon className="size-3 fill-current" />
+      )}
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Copied' : ''}
+      </span>
+    </button>
+  )
+}
+
+function QuestionPart({
+  title,
+  description,
+  className,
+  children,
+}: {
+  title: string
+  description: string
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn(
+        'flex flex-col items-start justify-between gap-4',
+        className,
+      )}
+    >
+      <div className="flex flex-col gap-1.5">
+        <HomeCardHeader title={title} />
+        <p className={HOME_TEXT.body}>{description}</p>
+      </div>
+      <div className="flex shrink-0">{children}</div>
+    </div>
   )
 }

@@ -13,7 +13,7 @@ import {
   toCropEntries,
 } from '~/components/garden/crops'
 import { useEntranceHold } from '~/components/garden/useEntranceHold'
-import { Moon, Sun } from '~/pages/garden/assets/GardenBackground'
+import { Moon, Sun } from '~/pages/garden/assets/CelestialBodies'
 import { cn } from '~/utils/cn'
 import { gardenVerdictText } from '../sectionCopy'
 

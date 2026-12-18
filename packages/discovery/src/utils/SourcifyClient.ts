@@ -8,7 +8,11 @@ import {
 import { v } from '@l2beat/validate'
 import { utils } from 'ethers'
 import { callWithBackoff, isPermanentHttpError } from './callWithBackoff'
-import type { ContractSource, IEtherscanClient } from './IEtherscanClient'
+import type {
+  ContractSource,
+  ContractSourceOptions,
+  IEtherscanClient,
+} from './IEtherscanClient'
 
 const DEFAULT_URL = 'https://sourcify.dev/server'
 
@@ -31,8 +35,14 @@ export class SourcifyClient implements IEtherscanClient {
     )
   }
 
-  async getContractSource(address: EthereumAddress): Promise<ContractSource> {
-    const response = await this.callWithRetries(address.toString())
+  async getContractSource(
+    address: EthereumAddress,
+    options?: ContractSourceOptions,
+  ): Promise<ContractSource> {
+    const response = await this.callWithRetries(
+      address.toString(),
+      options?.maxAttempts,
+    )
 
     if (!response) {
       return {
@@ -98,8 +108,12 @@ export class SourcifyClient implements IEtherscanClient {
     return Hash256(result.deployment.transactionHash)
   }
 
-  async callWithRetries(address: string): Promise<unknown> {
+  async callWithRetries(
+    address: string,
+    maxAttempts?: number,
+  ): Promise<unknown> {
     return await callWithBackoff(() => this.call(address), {
+      maxAttempts,
       random: Math.random,
       isPermanentError: isPermanentHttpError,
       retryCallback: (attempts, error) => {
@@ -124,6 +138,11 @@ export class SourcifyClient implements IEtherscanClient {
 
     // Not verified
     if (response.status === 404) {
+      return null
+    }
+
+    // A chain Sourcify does not know has no verified contracts there.
+    if (response.status === 400 && (await isUnsupportedChain(response))) {
       return null
     }
 
@@ -152,6 +171,15 @@ export class SourcifyClient implements IEtherscanClient {
   getBlockNumberAtOrBefore(_timestamp: UnixTime): Promise<number> {
     throw new Error(notImplementedMessage('getBlockNumberAtOrBefore'))
   }
+}
+
+async function isUnsupportedChain(response: {
+  json(): Promise<unknown>
+}): Promise<boolean> {
+  const body = SourcifyErrorSchema.safeParse(
+    await response.json().catch(() => undefined),
+  )
+  return body.success && body.data.customCode === 'unsupported_chain'
 }
 
 function toHumanReadableAbi(abi: SourcifyAbi) {
@@ -194,6 +222,8 @@ function getRootFile(
   const path = fullyQualifiedName.slice(0, fullyQualifiedName.lastIndexOf(':'))
   return path in files ? path : undefined
 }
+
+const SourcifyErrorSchema = v.object({ customCode: v.string() })
 
 const SourcifyAbiSchema = v.array(v.unknown())
 type SourcifyAbi = v.infer<typeof SourcifyAbiSchema>

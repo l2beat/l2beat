@@ -1,3 +1,391 @@
+Generated with discovered.json: 0x7479d9e503704293c86fad1a55b4fdaf6013c002
+
+# Diff at Mon, 14 Dec 2026 17:53:26 GMT:
+
+- id: 39bc2081
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1785325462
+- current timestamp: 1785325462
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785325462 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x0897316DFE7141DB1E182551c3e8077cf5dd9695) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x140C0227Cbe493A56868DDF4ea582E92ef3e9744) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract DeleteIdentitiesVerifierLookupTable (eth:0x39CcB3b670651a14da8b3835f42924f49C2C5986) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Safe (eth:0x3Ba8e8e561798e5194c898f3a2303986A7d1e901) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract RegisterIdentitiesVerifierLookupTable (eth:0x4055B6d4018e92e4d000865e61e87B57A4E5Ab49) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeleteVerifierSize100 (eth:0x43B68ccBa7FC726540768fD1537c3179283140ed) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x6BBf4f7478824482F0cE2861d003bf0Ef61CdBD6) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract RegisterVerifierSize100 (eth:0xb5f23A0c92F2f4aeE506FA3B1Cc2813820d13258) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb67ac19693fB89880Ca5873f6a890E865b259c26) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract DeleteVerifierSize10 (eth:0xCA7d6822b9c6913B1A1416cE30eF14c4e7f0bFb1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract SemaphoreVerifier (eth:0xcDBbcd1cb0B642F8E324aB29C73A967b0C80Bad5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611"]
+    }
+```
+
+```diff
+    contract RegisterVerifierSize1200 (eth:0xE44c83b9e1971A24EC698829297A0C4026B0CeF9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xF0fCdb037718E1B2b52f109Ae776713F9c1f730c) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract WorldIdIdentityManager2 (eth:0xf7134CE138832c1456F2a91D64621eE90c2bddEa) [N/A] {
+    +++ description: Does what it says: Manages identities for Worldcoin. The identityOperator can register or delete identities by submitting zk proofs.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x521e8FB3A32Ea44237DC8b1E506dd78accFDf8Bd"]
+    }
+```
+
+```diff
+    contract RegisterVerifierSize600 (eth:0xFC1c26E964F791f81a33F49D91f79456891AA1c1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0x0897316DFE7141DB1E182551c3e8077cf5dd9695) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0x140C0227Cbe493A56868DDF4ea582E92ef3e9744) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (oeth:0x3Ba8e8e561798e5194c898f3a2303986A7d1e901) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract WorldIDRouterV1 (oeth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0x59a0f98345f54bAB245A043488ECE7FCecD7B596) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0x6BBf4f7478824482F0cE2861d003bf0Ef61CdBD6) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (oeth:0x7f26A7572E8B877654eeDcBc4E573657619FA3CE) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract WorldIDIdentityManagerV2 (oeth:0x86D26Ed31556EA7694BD0cC4e674D7526f70511a) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0xb67ac19693fB89880Ca5873f6a890E865b259c26) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0xF0fCdb037718E1B2b52f109Ae776713F9c1f730c) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract GnosisSafe (oeth:0xF1d0E74D4a54aBfeA3777d89cef7f7445acd992A) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "oeth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0x22336cdf1008e96d98976a795179c490fd04e540
+
+# Diff at Mon, 07 Dec 2026 10:12:19 GMT:
+
+- id: 612c0b1a
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1785325462
+- current timestamp: 1785325462
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785325462 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x0897316DFE7141DB1E182551c3e8077cf5dd9695) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x140C0227Cbe493A56868DDF4ea582E92ef3e9744) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x3Ba8e8e561798e5194c898f3a2303986A7d1e901) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DeleteVerifierSize100 (eth:0x43B68ccBa7FC726540768fD1537c3179283140ed) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x6BBf4f7478824482F0cE2861d003bf0Ef61CdBD6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RegisterVerifierSize100 (eth:0xb5f23A0c92F2f4aeE506FA3B1Cc2813820d13258) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb67ac19693fB89880Ca5873f6a890E865b259c26) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DeleteVerifierSize10 (eth:0xCA7d6822b9c6913B1A1416cE30eF14c4e7f0bFb1) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract RegisterVerifierSize1200 (eth:0xE44c83b9e1971A24EC698829297A0C4026B0CeF9) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xF0fCdb037718E1B2b52f109Ae776713F9c1f730c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract WorldIdIdentityManager2 (eth:0xf7134CE138832c1456F2a91D64621eE90c2bddEa) [N/A] {
+    +++ description: Does what it says: Manages identities for Worldcoin. The identityOperator can register or delete identities by submitting zk proofs.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract RegisterVerifierSize600 (eth:0xFC1c26E964F791f81a33F49D91f79456891AA1c1) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
 Generated with discovered.json: 0xfca2e91a611965e6393d7027dae0dfb9121931c6
 
 # Diff at Wed, 29 Jul 2026 11:46:15 GMT:

@@ -1,3 +1,4 @@
+import type { TableReadyValue } from '@l2beat/config'
 import { ps } from '~/server/projects'
 import {
   firstSentence,
@@ -5,6 +6,7 @@ import {
   type MarkdownLink,
   withFacts,
 } from '../listPageMarkdown'
+import { withSentiment } from '../markdown'
 
 export async function getPrivacyListSections(): Promise<LinkListSection[]> {
   const projects = await ps.getProjects({
@@ -35,7 +37,7 @@ function privacyLink(project: {
   slug: string
   privacyInfo: {
     category: { label: string }
-    exitWindow: { value: string }
+    exitWindow: Pick<TableReadyValue, 'value' | 'sentiment'>
   }
   display?: { description: string }
 }): MarkdownLink {
@@ -44,7 +46,7 @@ function privacyLink(project: {
     path: `/privacy/projects/${project.slug}`,
     description: withFacts(firstSentence(project.display?.description ?? ''), [
       project.privacyInfo.category.label,
-      `exit window: ${project.privacyInfo.exitWindow.value}`,
+      `exit window: ${withSentiment(project.privacyInfo.exitWindow.value, project.privacyInfo.exitWindow.sentiment)}`,
     ]),
   }
 }

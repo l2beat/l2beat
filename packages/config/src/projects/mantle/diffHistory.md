@@ -1,4 +1,377 @@
+Generated with discovered.json: 0xc3063683611e1d96b397ed90fce343ca0c449a34
+
+# Diff at Wed, 16 Dec 2026 15:27:42 GMT:
+
+- id: f4955bf4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@1df8d08a9bb92c13e2fde6b77f3e6a3ce40cc883 block: 1794829337
+- current timestamp: 1797339476
+
+## Description
+
+Batcher rotated. OP Succinct programs upgraded to [mantle-v1.6.5](https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5); new vkeys are reproduced. A proposer was added and the original one was removed on-chain, so the permission to post state roots moves from `initialProposer` to `additionalProposers`.
+
+## Watched changes
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      values.additionalProposers.0:
++        "eth:0xbc6ff929C644E4293F87df0Da8387670cDDc0834"
++++ description: Verification key of the SP1 aggregation program: defines which validity proofs are accepted to finalize proposed state roots.
++++ severity: HIGH
+      values.aggregationVkey:
+-        "0x007ed65c7e2e8c98e61b66811a86adc05a182e444cee082fda55242fe9b4a56e"
++        "0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8"
++++ description: Commitment to the verification key of the SP1 range program that proves the block-range state transitions aggregated into a proposal.
++++ severity: HIGH
+      values.rangeVkeyCommitment:
+-        "0x57b7251f39bcced01bb272042859b1511b1cb42d49ac5ebe45117b32570ad872"
++        "0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
++++ severity: LOW
+      values.batcherHash:
+-        "eth:0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"
++        "eth:0x9864b02eB83f2618DA01A1c3dAF27e9e7D42CE08"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x6667961f5e9C98A76a48767522150889703Ed77D) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","description":"Allowed to post new state roots of the current layer to the host chain.","role":".initialProposer"}]
+    }
+```
+
+Generated with discovered.json: 0x100d80e55d2b289347f1427132a29a29dd80ad37
+
+# Diff at Mon, 14 Dec 2026 17:53:05 GMT:
+
+- id: cc0bd561
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794829337
+- current timestamp: 1794829337
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    contract MantleTokenProxyAdmin (eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MantleEngineeringMultisig (eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1MantleToken (eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354) [N/A] {
+    +++ description: MNT token contract: Mantle uses Mantle (MNT) as the designated gas token, allowing users pay for gas in MNT.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MantleSecurityMultisig (eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 1d.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x676A795fe6E43C17c668de16730c3F690FEB7120) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x4200000000000000000000000000000000000007","eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb"]
+    }
+```
+
+```diff
+    contract AddressManager (eth:0x6968f3F16C3e64003F02E121cf0D5CCBf5625a42) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x4200000000000000000000000000000000000010","eth:0x676A795fe6E43C17c668de16730c3F690FEB7120","eth:0xdEAddEaDdeadDEadDEADDEAddEADDEAddead1111"]
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9","eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481","eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354","eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xca35F8338054739D138884685e08b39EE2217794) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (mantle:0x09734bB3980906Bb217305EA6Bd34256feEAB105) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "mantle:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2CrossDomainMessenger (mantle:0x4200000000000000000000000000000000000007) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2StandardBridge (mantle:0x4200000000000000000000000000000000000010) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SequencerFeeVault (mantle:0x4200000000000000000000000000000000000011) [opstack/Layer2/SequencerFeeVault_mantle] {
+    +++ description: Collects the sequencer fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ToL1MessagePasser (mantle:0x4200000000000000000000000000000000000016) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L2ProxyAdmin (mantle:0x4200000000000000000000000000000000000018) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract BaseFeeVault (mantle:0x4200000000000000000000000000000000000019) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the EIP-1559 base fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L1FeeVault (mantle:0x420000000000000000000000000000000000001A) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the L1 data portion of the L2 transaction fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OperatorFeeVault (mantle:0x420000000000000000000000000000000000001b) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the operator fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+Generated with discovered.json: 0xcef4c294645f824204db44d7a34380561cec15b9
+
+# Diff at Mon, 07 Dec 2026 10:11:15 GMT:
+
+- id: 21aed3da
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794829337
+- current timestamp: 1794829337
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    contract MantleEngineeringMultisig (eth:0x2F44BD2a54aC3fB20cd7783cF94334069641daC9) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1MantleToken (eth:0x3c3a81e81dc49A522A592e7622A7E711c06bf354) [N/A] {
+    +++ description: MNT token contract: Mantle uses Mantle (MNT) as the designated gas token, allowing users pay for gas in MNT.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract MantleSecurityMultisig (eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x8e9f915e2c78ee1a69278375cf085dca3e2613a5
+
+# Diff at Thu, 03 Dec 2026 12:03:37 GMT:
+
+- id: f40eaa3c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299416
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     mantle-xyz/mantle-v2:docs/security-reviews/README.md: {"sha":"aecff652f180b973f2d63eae4bd1ae8f36978c2b","size":14474}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-arsia/CertiK-REP-Mantle-Network.pdf: {"sha":"3efdab19c12c6a2a7211efafbb1079481af3c93d","size":3696058}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-elysium/blocksec_mantle_mantle_v2_signed_20261026.pdf: {"sha":"d016f49220b01fcc4b411bb5bf0fc387c89f3b92","size":1231860}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-elysium/blocksec_mantle_reth_signed_20261008.pdf: {"sha":"2377cba95c1f5346c5731aa3c4caa70a36d797c4","size":1762456}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-euboea/Mantle - Zenith Audit Report.pdf: {"sha":"e4901121053f16568c8cd3748b911018fb71ff3c","size":2558550}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-euboea/Mantle Network Pre-Confirmation Transactions Audit.pdf: {"sha":"ba77ec40b3120cda028ebb46e253421a85dce775","size":158564}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-everest/Mantle Op-geth & Op-stack v1.1.1 Diff Audit Report (Feb 2025).pdf: {"sha":"80cb805adf5efb2937865c46223bd71dee9cd017","size":200668}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-everest/Sigma_Prime_Mantle_EigenDA_Integration_Security_Assessment_Report.pdf: {"sha":"f81c533e3bbd2a6b8fafe2d963dd1e9063fe750b","size":469010}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-skadi/Sherlock - Mantle Collaborative Audit Report.pdf: {"sha":"26d876b53e16b520e5b3e6c9781c4373fc9a1731","size":1414654}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/OpenZeppelin/Mantle Node, Batcher, Proposer, and Tooling Incremental Final Audit Report (March 2024).pdf: {"sha":"6bb3de47da363b77b3426c253b7ce029edb646c8","size":172180}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/OpenZeppelin/Mantle Op-Geth Audit Final Report (March 2024).pdf: {"sha":"ff08d87c85e90e82170695d1022cfc6d8ddef39b","size":206470}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/OpenZeppelin/Mantle V2 Solidity Contracts Audit Report (March 2024).pdf: {"sha":"8aa5d7b9889ebea74579d3c68dfefcfe192e4496","size":302582}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/Secure3/Mantle_V2_ Secure3 Audit Report.pdf: {"sha":"f79882a48ea99252d96c5281d9a0e389d7256053","size":5255725}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/Secure3/Mantle_V2_Public_Secure3_Audit_Report.pdf: {"sha":"7de7668461e3c25fdb885b5a8cae367fd4a8717d","size":4355573}
++     mantle-xyz/mantle-v2:docs/security-reviews/mantle-tectonic/SigmaPrime/Sigma_Prime_Mantle_L2_Rollup_V2_Security_Assessment_Report_v2_0.pdf: {"sha":"832da4fbc8a682520fa2d8bb5382908ebb8438ff","size":487134}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2020_10-Rollup-TrailOfBits.pdf: {"sha":"3bca4cfac18374d7e4fd044d7ff8ccbb93dd01f5","size":2218889}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2020_11-Dapphub-ECDSA_Wallet.pdf: {"sha":"4d82bd14753b13f93f98c353234f124e89daac19","size":459698}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2021_03-OVM_and_Rollup-OpenZeppelin.pdf: {"sha":"15990a1724902503349254ba25ba06754e4e20a9","size":696241}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2021_03-SafetyChecker-ConsenSysDiligence.pdf: {"sha":"50aa580f5a57aff692cd8e3873f4c5bf86ba2c6f","size":255493}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_05-Bedrock_Contracts-Zeppelin.pdf: {"sha":"1881887462aa99a715d440fe489f4f316b4b2ffb","size":422615}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_05-OpNode-TrailOfBits.pdf: {"sha":"ad424d08faf0edbd12a6471551475e6625687059","size":859889}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_08-Bedrock_GoLang-SigmaPrime.pdf: {"sha":"2076693d13173cf14c04c2efd7d9dae3d2bf8b0a","size":464946}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_09-Bedrock_and_Periphery-Zeppelin.pdf: {"sha":"39425807b32701dc730e441373377a7d4ad076e5","size":467635}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_10-Drippie-Spearbit.pdf: {"sha":"e6c3a5c4971b3401ec911f1d1c2661da6e6e5456","size":223757}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_11-Invariant_Testing-TrailOfBits.pdf: {"sha":"e99d3d4183b5b0883dfa54955c4e755dd96345d6","size":644901}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2022_12-DepositTransaction-RuntimeVerification.pdf: {"sha":"36d31dfb7f9c556c11c7cf64c53b53bb11a22bc6","size":703817}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2023_01-Bedrock_Updates-TrailOfBits.pdf: {"sha":"7ab5e375541e1a46bd73fda9c54775e1cabe5c01","size":903728}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2023_12_SuperchainConfigUpgrade_Trust.pdf: {"sha":"b03c4491621fe1788c73aafda4285a8600680ccb","size":1470418}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_02-MCP_L1-Cantina.pdf: {"sha":"69f4891dd7ffe78c3cf6b9b0cb15b516393527a2","size":533617}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_05-FaultProofs-Sherlock.pdf: {"sha":"ba6da27b4b26446123f40e618a0aba5f83cf7446","size":581753}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_05_SafeLivenessExtensions-Cantina.pdf: {"sha":"c1135ee4d8916dcf37466a5bc645c1ef013c4b74","size":535630}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_08_Fault-Proofs-MIPS_Cantina.pdf: {"sha":"2a60171307eaa1114d8e691b04f1813cf513b82c","size":509261}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_08_Fault-Proofs-No-MIPS_Spearbit.pdf: {"sha":"d9adce78d97be327174b21be23d6feb084852070","size":278261}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_10-Cannon-FGETFD-3DocSecurity.md: {"sha":"f157356e4905f7a3377deb1731373d3e3d98168d","size":6192}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_12-DPM-MiloTruck.pdf: {"sha":"7fc69ceaa43c7d626bee402542fd453041e9bacd","size":75406}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2024_12-DPM-RadiantLabs.pdf: {"sha":"fd222920133949c6996c0559ac9d17fd087c171f","size":258232}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_01-IRI-OffbeatLabs.pdf: {"sha":"e791d4ce84f30f1ab3f8af9311589762f48bcb9f","size":397118}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_01-MT-Cannon-Base.pdf: {"sha":"2c29f2bd8a28dc58e20e19d1dc7f943935de2cd9","size":68894}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_01-MT-Cannon-Spearbit.pdf: {"sha":"5048a3e1f4234a8ad8e30eb2e657c6756644e8ed","size":189715}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_02-Upgrade13-Spearbit.pdf: {"sha":"c838d48a979e4f6fe8ae8d116164108e027b3aa6","size":192762}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_03-Interop-Contracts-Spearbit.pdf: {"sha":"52319a645679f451bc465cfa5eb018e0aef7370c","size":207393}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_03-Interop-Portal-Wonderland.pdf: {"sha":"9525f74d7708b1df78506c6c4b5e91dd1428b65c","size":202917}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_04-Interop-Portal-Cantina.pdf: {"sha":"32d20fb0239c94646179a8313b441d2a4774d0e0","size":741381}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_04-op-program-blob-handling-aleph_v.pdf: {"sha":"710a863d819056d259a695384a9f1c4e0e18f18d","size":43204}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_05-Cannon-Go-Updates-Coinbase.pdf: {"sha":"883aad2bfc4a82979e45503aebf47132f831c0a9","size":43084}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_05-Interop-Portal-Spearbit.pdf: {"sha":"0929634d4f14589ffa5c2091e288923a87bfb148","size":186860}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_05-Upgrade16-Spearbit.pdf: {"sha":"871543a8609353c9d720d43b116a2fa356fad70e","size":187823}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_06-Cannon-3DOC.pdf: {"sha":"7251800fe6110f54e1cc665b40f0bed98da6048b","size":313588}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_06-Spearbit-Cannon-fix-review.pdf: {"sha":"2db9326a84e8ec56bd8fef3220d4783627c8ba7e","size":185786}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_07-VerifyOPCM-Spearbit.pdf: {"sha":"f275fccce9a2c008a598e77669ffb4d103cb203b","size":127500}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_09-U16a-Spearbit.pdf: {"sha":"1952120d83e895621d8c8fea0fa15e839d3e735f","size":180014}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_10-U17-Spearbit.pdf: {"sha":"3418bfe2fa29bf88a3008f3a3289b319b19a467d","size":464069}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_11-Custom-Gas-Token-Spearbit.pdf: {"sha":"75a089e7289ea423ff85bd2ae2bb295db03a1d0e","size":534749}
++     mantle-xyz/mantle-v2:docs/security-reviews/optimism/2025_11-SaferSafes-Spearbit.pdf: {"sha":"6461ee5b80a75879a7e2e1e5820da812e6e148e8","size":163271}
+    }
+```
 
 # Diff at Mon, 16 Nov 2026 11:43:34 GMT:
 

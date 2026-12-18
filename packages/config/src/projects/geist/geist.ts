@@ -61,6 +61,7 @@ export const geist: ScalingProject = orbitStackL3({
   sequencerInbox: discovery.getContract('SequencerInbox'),
   associatedTokens: ['GHST'],
   hostChain: 'base',
+  blockNumberOpcodeTimeSeconds: 2, // block.number opcode on Base (the host chain) counts Base L2 blocks, which have a 2 seconds block time
   discovery,
   customDa: AnytrustDAC({ discovery, hostChain: 'base' }),
 })

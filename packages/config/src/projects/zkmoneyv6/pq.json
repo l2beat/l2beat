@@ -1,0 +1,13 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "eth:0x13114c5C847a414D20755DBc2eCbe00cc98039DF",
+      "primitives": ["P-384"]
+    },
+    {
+      "address": "eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86",
+      "primitives": ["P-384"]
+    }
+  ]
+}

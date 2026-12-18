@@ -3,6 +3,10 @@
   "displayName": "BfvDecryptionVerifier",
   "category": "core",
   "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "circuitVerifier": "fixed"
+  },
   "fields": {
     "circuitVerifier": {
       "description": "Generated onchain verifier for the BFV threshold-decryption proof.",

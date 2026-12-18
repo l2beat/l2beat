@@ -4,6 +4,11 @@
   "import": ["../globalConfig.jsonc"],
   "initialAddresses": ["eth:0x4082C9647c098a6493fb499EaE63b5ce3259c574"],
   "overrides": {
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x98FF4cebf753cca310EC34441D949046C5f8098d": {
+      "ignoreDiscovery": true
+    },
     "eth:0x7a616b25E7c96fc4d652966d7DDAbB51dE28eCc1": {
       // AddressManager of this chain: its owner can repoint the ResolvedDelegateProxy implementations
       "critical": true
@@ -14,11 +19,9 @@
       "ignoreDiscovery": true
     },
     "eth:0x0c0105334a50Db16B51B2911C9956539753A2CF8": {
-      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"]
-    },
-    "eth:0x7326889874BBFE3fE6364BE73f0FFcDBD3dC827C": {
+      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"],
       "fields": {
-        "proposer": {
+        "proposerFromDGF": {
           "permissions": [
             {
               "type": "interact",
@@ -26,7 +29,7 @@
             }
           ]
         },
-        "challenger": {
+        "challengerFromDGF": {
           "permissions": [
             {
               "type": "interact",
