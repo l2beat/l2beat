@@ -10,6 +10,7 @@ import { scrollVerticallyToItem } from '~/utils/scrollToItem'
 export interface SectionNavigationItem {
   id: string
   title: string
+  groupTitle?: string
   subsections?: Omit<SectionNavigationItem, 'subsections'>[]
 }
 
@@ -65,7 +66,12 @@ export function SectionNavigation({
         const selected = isSectionSelected(item, visibleIds)
 
         return (
-          <Fragment key={i}>
+          <Fragment key={item.id}>
+            {item.groupTitle && (
+              <span className="mt-1 text-secondary text-subtitle-12 uppercase">
+                {item.groupTitle}
+              </span>
+            )}
             <a
               href={`#${item.id}`}
               ref={i === firstSelectedIndex ? currentMenuEntry : null}

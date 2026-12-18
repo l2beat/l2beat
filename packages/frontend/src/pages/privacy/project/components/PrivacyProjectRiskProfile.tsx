@@ -58,32 +58,28 @@ export function PrivacyProjectRiskProfile({
         className,
       )}
     >
-      <ProjectSummaryStat
-        title={PRIVACY_ASSESSMENT.title}
-        tooltip={PRIVACY_ASSESSMENT.tooltip}
-        value={
-          <PrivacyProjectRosette
-            adversaries={adversaries}
-            href={href}
-            isUnderReview={isUnderReview}
-          />
-        }
+      <PrivacyAssessmentStat
+        adversaries={adversaries}
+        href={href}
+        isUnderReview={isUnderReview}
       />
       <ProjectSummaryStat
         title="Trusted setup"
         tooltip={PRIVACY_COLUMN_DESCRIPTIONS.trustedSetup}
         value={
-          <RiskValue
-            value={trustedSetup}
-            risk={trustedSetup.risk}
-            dotOnly={trustedSetup.label === undefined}
-            // A project without a setup has no such section.
-            href={
-              trustedSetup.risk === 'None'
-                ? undefined
-                : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
-            }
-          />
+          <span className="flex flex-col gap-2 max-md:items-end">
+            <RiskValue
+              value={trustedSetup}
+              risk={trustedSetup.risk}
+              dotOnly={trustedSetup.label === undefined}
+              // A project without a setup has no such section.
+              href={
+                trustedSetup.risk === 'None'
+                  ? undefined
+                  : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
+              }
+            />
+          </span>
         }
       />
       <ProjectSummaryStat
@@ -109,6 +105,27 @@ export function PrivacyProjectRiskProfile({
         }
       />
     </div>
+  )
+}
+
+/** The privacy level, with a small rosette of the adversaries. */
+export function PrivacyAssessmentStat({
+  adversaries,
+  href,
+  isUnderReview,
+}: Pick<Props, 'adversaries' | 'href' | 'isUnderReview'>) {
+  return (
+    <ProjectSummaryStat
+      title={PRIVACY_ASSESSMENT.title}
+      tooltip={PRIVACY_ASSESSMENT.tooltip}
+      value={
+        <PrivacyProjectRosette
+          adversaries={adversaries}
+          href={href}
+          isUnderReview={isUnderReview}
+        />
+      }
+    />
   )
 }
 

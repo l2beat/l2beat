@@ -164,8 +164,10 @@ export function PrivacyProjectStats({
               />
               {/* contain-inline-size: wrap this line instead of widening the column */}
               <span className="font-medium text-paragraph-12 text-secondary leading-normal contain-inline-size">
-                across {formatCount(assetsCount ?? 0)} assets and{' '}
-                {formatCount(bucketsCount ?? 0)} buckets
+                across {formatCount(assetsCount ?? 0)}{' '}
+                {assetsCount === 1 ? 'asset' : 'assets'} and{' '}
+                {formatCount(bucketsCount ?? 0)}{' '}
+                {bucketsCount === 1 ? 'bucket' : 'buckets'}
               </span>
             </div>
           )
@@ -295,14 +297,19 @@ function SummaryValueWithChange({
   period: PercentageChangePeriod
 }) {
   return (
-    <div className="flex items-center gap-2 whitespace-nowrap">
+    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 whitespace-nowrap">
       {value}
       {change !== undefined && (
-        <PercentChange
-          value={change}
-          period={period}
-          textClassName="leading-none"
-        />
+        <span className="inline-flex items-baseline gap-1">
+          <PercentChange
+            value={change}
+            period={period}
+            textClassName="leading-none"
+          />
+          {period === '7D' && (
+            <span className="font-medium text-secondary text-xs">/ 7d</span>
+          )}
+        </span>
       )}
     </div>
   )

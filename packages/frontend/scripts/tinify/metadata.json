@@ -1655,5 +1655,7 @@
   "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
   "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4",
   "static/meta-images/pqai/opengraph-image.png": "3fde5650ffa09e4c3cf73e84f5f7ae0a",
-  "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa"
+  "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa",
+  "static/meta-images/interop/projects/avalanche-bridge/opengraph-image.png": "02e0d283ad1c423827cdb77084cc6cc2",
+  "static/icons/avalanche-bridge.png": "bced171f2ed1fee03aa8c9086fb74bf8"
 }

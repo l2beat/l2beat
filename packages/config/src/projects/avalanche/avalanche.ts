@@ -3,7 +3,9 @@ import type { BaseProject } from '../../types'
 
 export const avalanche: BaseProject = {
   id: ProjectId('avalanche'),
-  slug: 'avalanche',
+  // Keep the protocol ID used by historical interop aggregates. The chain's
+  // own page uses its chain ID, avalanche.
+  slug: 'avalanche-bridge',
   name: 'Avalanche',
   shortName: undefined,
   aliases: ['AVAX'],
@@ -22,6 +24,7 @@ export const avalanche: BaseProject = {
     badges: [],
   },
   interopConfig: {
+    name: 'Avalanche Bridge',
     description:
       'Canonical EOA-bridge between Ethereum and Avalanche without any onchain validation logic.',
     durationSplit: {

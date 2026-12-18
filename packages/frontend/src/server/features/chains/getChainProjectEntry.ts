@@ -40,19 +40,23 @@ export async function getChainProjectEntry(
     slug: chain.slug,
     icon: manifest.getUrl(`/icons/${chain.iconSlug ?? chain.id}.png`),
     interop: interopData.summary,
-    sections: [
-      {
-        type: 'InteropFlowsSection',
-        props: {
-          id: 'interop-flows',
-          title: 'Volume and flows',
-          interopChains: interopData.interopChains,
-          protocols: interopData.protocols,
-          defaultSelectedChains: interopData.defaultSelectedChains,
-          defaultStatsChainId: interopData.chainId,
-          canonicalProtocolId: interopData.canonicalProtocolId,
-        },
-      },
-    ],
+    sections: [toFlowsSection(interopData)],
+  }
+}
+
+function toFlowsSection(
+  interopData: ProjectInteropData,
+): Extract<ProjectDetailsSection, { type: 'InteropFlowsSection' }> {
+  return {
+    type: 'InteropFlowsSection',
+    props: {
+      id: 'interop-flows',
+      title: 'Volume and flows',
+      interopChains: interopData.interopChains,
+      protocols: interopData.protocols,
+      defaultSelectedChains: interopData.defaultSelectedChains,
+      defaultStatsChainId: interopData.chainId,
+      canonicalProtocolId: interopData.canonicalProtocolId,
+    },
   }
 }

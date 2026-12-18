@@ -143,7 +143,7 @@ export const payy: ScalingProject = {
       risks: [
         {
           category: 'Funds can be lost if',
-          text: 'the external data becomes unavailable.',
+          text: 'the offchain transaction data becomes unavailable. Ethereum does not verify its availability.',
           isCritical: true,
         },
       ],
@@ -180,7 +180,7 @@ export const payy: ScalingProject = {
         risks: [
           {
             category: 'Funds can be frozen if',
-            text: 'the operators fail to include withdrawals in state updates, as there is no forced exit mechanism.',
+            text: 'the operators continue processing transactions but exclude a user’s withdrawal. The user cannot force its inclusion.',
           },
         ],
       },
@@ -210,7 +210,7 @@ export const payy: ScalingProject = {
         risks: [
           {
             category: 'Funds can be stolen if',
-            text: 'the owner overwrites the state root or registers a malicious verifier.',
+            text: 'the PayyMultisig overwrites the state root without a proof or registers a malicious verifier.',
           },
         ],
         references: [],
@@ -324,7 +324,12 @@ export const payy: ScalingProject = {
     addresses: {
       ...discovery.getDiscoveredContracts(),
     },
-    risks: [CONTRACTS.UPGRADE_NO_DELAY_RISK],
+    risks: [
+      {
+        ...CONTRACTS.UPGRADE_NO_DELAY_RISK,
+        text: 'the PayyMultisig upgrades RollupV1 with malicious code. There is no upgrade delay.',
+      },
+    ],
     zkVerifiers: getVerifiers(),
   },
   permissions: {

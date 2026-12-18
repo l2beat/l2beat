@@ -29,10 +29,12 @@ const HEADLINE_FIGURE_CLASS =
 
 interface Props {
   project: ProjectL2Entry
+  /** Overrides the column count, which otherwise follows the number of stats */
+  columns?: 3 | 4
   className?: string
 }
 
-export function ProjectL2Stats({ project, className }: Props) {
+export function ProjectL2Stats({ project, columns, className }: Props) {
   const stats = compact([
     <ProjectSummaryStat
       key="tvs"
@@ -56,7 +58,8 @@ export function ProjectL2Stats({ project, className }: Props) {
               </Tooltip>
             )}
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               className={HEADLINE_FIGURE_CLASS}
               changeClassName="text-label-value-14 font-bold"
               changeContainerClassName="min-w-0"
@@ -90,7 +93,8 @@ export function ProjectL2Stats({ project, className }: Props) {
               </Tooltip>
             )}
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               change={project.header.activity.uopsWeeklyChange}
               changePeriod={project.header.activity.uopsWeeklyChangePeriod}
               className={HEADLINE_FIGURE_CLASS}
@@ -181,7 +185,7 @@ export function ProjectL2Stats({ project, className }: Props) {
     ) : undefined,
   ])
 
-  const groups = stats.length > 4 ? 4 : 3
+  const groups = columns ?? (stats.length > 4 ? 4 : 3)
   const partitioned = chunk(stats, groups)
 
   return (
