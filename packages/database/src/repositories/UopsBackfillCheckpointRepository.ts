@@ -35,10 +35,15 @@ export class UopsBackfillCheckpointRepository extends BaseRepository {
       .execute()
   }
 
-  async deleteByProjectId(projectId: string): Promise<number> {
+  /**
+   * Deletes the project's checkpoint if it lies at or before the block. One
+   * that another deployment saved for a later day stays.
+   */
+  async deleteUpTo(projectId: string, block: number): Promise<number> {
     const result = await this.db
       .deleteFrom('UopsBackfillCheckpoint')
       .where('projectId', '=', projectId)
+      .where('nextBlock', '<=', block)
       .executeTakeFirst()
     return Number(result.numDeletedRows)
   }
