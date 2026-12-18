@@ -373,6 +373,7 @@
         "house": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
         "HOUSE_SEATS": 10,
         "houseGoneFrom": 0,
+        "houseStakedSeats": 1,
         "leader": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
         "MAX_SLOT_BLOCKS": 300,
         "MIN_SLOT_BLOCKS": 5,
@@ -387,6 +388,9 @@
       "fieldMeta": {
         "seats": {
           "description": "Seats taken by locking TAC, beside the house's standing seats."
+        },
+        "houseStakedSeats": {
+          "description": "Seats the house took by locking TAC, beside its standing seats."
         }
       },
       "implementationNames": {
@@ -1382,7 +1386,7 @@
     "tacit-starfish/SP1BlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/SP1VerifierPraxis": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/TacitBlocksV2": "0x76487d05342517a8b2006d4d8bfb9507d4b36194d9c698d37e35722963cf0340",
-    "tacit-starfish/TacitSeatsV2": "0x1657e5bfcb08a6faf699c072a7507359cb2376a1705f65be0dcaa140f0ea158b",
+    "tacit-starfish/TacitSeatsV2": "0xfac2c59a39526b051bb5f9a63db320352ca95a2905909a334817a966489f5590",
     "tacit-starfish/TacitV2Boxes": "0x40d423bdd15e6ecf28d7b83718c30e2c842d0644b2f50c95db158b72de7e699c",
     "tacit-starfish/TacitV2Calls": "0xb56298bd34883c7abe6f22c4f95e72e4f7957fd1adcf84a5e0e2d5eb06936215",
     "tacit-starfish/TacitV2Hasher": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",

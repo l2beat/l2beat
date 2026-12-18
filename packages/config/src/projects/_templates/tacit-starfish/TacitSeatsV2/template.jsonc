@@ -17,6 +17,14 @@
     },
     "seats": {
       "description": "Seats taken by locking TAC, beside the house's standing seats."
+    },
+    "houseStakedSeats": {
+      "description": "Seats the house took by locking TAC, beside its standing seats.",
+      "handler": {
+        "type": "call",
+        "method": "function seatsOf(address) view returns (uint256)",
+        "args": ["{{ house }}"]
+      }
     }
   }
 }

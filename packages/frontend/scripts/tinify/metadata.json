@@ -1655,5 +1655,12 @@
   "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
   "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4",
   "static/meta-images/pqai/opengraph-image.png": "3fde5650ffa09e4c3cf73e84f5f7ae0a",
-  "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa"
+  "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa",
+  "static/icons/starfishprover.png": "11b11f719e695bdac5f363a213274937",
+  "static/icons/tacit-starfish.png": "11b11f719e695bdac5f363a213274937",
+  "static/images/architecture/tacit-starfish.png": "35600ef43f38d313e8c43dd3083c719a",
+  "static/images/upgrades-and-governance/tacit-starfish.png": "91af9b30cbfd13b2f14bd61faf9b5ab9",
+  "static/meta-images/layer2s/projects/tacit-starfish/opengraph-image.png": "3fe4fa933544c5ce02479039815a1585",
+  "static/meta-images/privacy/projects/tacit-starfish/opengraph-image.png": "ed57221fbcf62b1a647dc27f6ee0512b",
+  "static/meta-images/zk-catalog/projects/starfishprover/opengraph-image.png": "2b4036b2087b68dcbcf46f36899b48a1"
 }

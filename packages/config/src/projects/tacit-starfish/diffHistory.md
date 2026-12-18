@@ -1,9 +1,9 @@
-Generated with discovered.json: 0xd0a0300879fee722ccba7e81c97c9ff18f88d769
+Generated with discovered.json: 0x0f834ce78c59c0474360bdc9319a114b985d84d3
 
-# Diff at Fri, 18 Dec 2026 12:58:22 GMT:
+# Diff at Fri, 18 Dec 2026 14:09:08 GMT:
 
 - id: 4930101f
-- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- author: Luca Donno (<donnoh99@gmail.com>)
 - current timestamp: 1797598639
 
 ## Description
