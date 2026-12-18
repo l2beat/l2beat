@@ -98,4 +98,33 @@ describeDatabase('Activity UOPS updates', (db) => {
     await writer
     expect((await reader).map((c) => c.id)).toEqual(['b'.repeat(12)])
   })
+
+  it('keeps one checkpoint per project, the latest', async () => {
+    const checkpoint = {
+      projectId: 'base',
+      key: 'a',
+      nextBlock: 5,
+      state: '{}',
+    }
+    await db.uopsBackfillCheckpoint.upsert(checkpoint)
+    await db.uopsBackfillCheckpoint.upsert({
+      ...checkpoint,
+      projectId: 'other',
+    })
+    await db.uopsBackfillCheckpoint.upsert({
+      ...checkpoint,
+      key: 'b',
+      nextBlock: 9,
+    })
+    expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual({
+      ...checkpoint,
+      key: 'b',
+      nextBlock: 9,
+    })
+    expect(await db.uopsBackfillCheckpoint.deleteByProjectId('base')).toEqual(1)
+    expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual(
+      undefined,
+    )
+    expect(await db.uopsBackfillCheckpoint.deleteAll()).toEqual(1)
+  })
 })

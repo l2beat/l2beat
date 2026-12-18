@@ -258,6 +258,7 @@ export type {
   UnreadUopsKind,
   UnreadUopsRecord,
 } from './repositories/UnreadUopsRepository'
+export type { UopsBackfillCheckpointRecord } from './repositories/UopsBackfillCheckpointRepository'
 export type { UpdateDiffRecord } from './repositories/UpdateDiffRepository'
 export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository'
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'
