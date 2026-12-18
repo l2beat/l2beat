@@ -3324,4 +3324,28 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'common/programHashes/0x20141665fe40bce01fbcfa0a95c8a1bd750eadbe3f24e06a75571e6fd7a9dc11.md',
     ),
   },
+  '0x003051534433e158c5c285d671a3584e2eeed9a1cc2479b0dcbb7eab4bd4dcee': {
+    title: 'SP1 block program of Tacit Starfish',
+    description:
+      'Checks every spend proof in a block and computes the new notes, nullifiers, pools, deposits and exits.',
+    programUrl:
+      'https://github.com/z0r0z/tacit/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78/contracts/starfish/sp1-block/program',
+    proverSystemProject: ProjectId('starfishprover'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x003051534433e158c5c285d671a3584e2eeed9a1cc2479b0dcbb7eab4bd4dcee.md',
+    ),
+  },
+  '0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28': {
+    title: 'Ziren block program of Tacit Starfish',
+    description:
+      'The same block program, compiled for Ziren. The key is fixed in a helper contract of the onchain verifier.',
+    programUrl:
+      'https://github.com/z0r0z/tacit/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78/contracts/starfish/ziren-block/guest',
+    proverSystemProject: ProjectId('starfishprover'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28.md',
+    ),
+  },
 }

@@ -1,5 +1,4 @@
 import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -87,14 +86,9 @@ export const starfishprover: BaseProject = {
         sourceLink: `${TACIT_TREE}/ceremony-phase2/final`,
         proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
         knownDeployments: [{ address: SP1_VERIFIER.address }],
-        verificationStatus: 'successful',
-        attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'starfishprover',
-          'verificationSteps-0x37a97008',
-        ),
+        verificationStatus: 'notVerified',
         description:
-          'SHA256 hash of the verifying key from the Tacit Praxis ceremony.',
+          'SHA256 hash of the verifying key that the ceremony published. The constants in the deployed verifier equal those in the published one. The key was not rebuilt from the ceremony files.',
       },
       {
         hash: discovery.getContractValue<string>(
@@ -105,12 +99,9 @@ export const starfishprover: BaseProject = {
         sourceLink: `${TACIT_BLOB}/contracts/starfish/programs/pins.json`,
         proofSystem: ZK_CATALOG_TAGS.STARK.Ziren,
         knownDeployments: [{ address: ZIREN_VERIFIER.address }],
-        verificationStatus: 'successful',
-        attesters: [ZK_CATALOG_ATTESTERS.L2BEAT],
-        verificationSteps: readProjectMarkdown(
-          'starfishprover',
-          'verificationSteps-0x1d831543',
-        ),
+        verificationStatus: 'notVerified',
+        verificationSteps:
+          'Not regenerated. Its inputs are published: the [Ziren fork](https://github.com/z0r0z/Ziren/tree/starfish-beta) at `9dad0989406fb25943e8ffd2945a7abc8e5b321f` and the [generator](https://github.com/z0r0z/OPSuccinct/tree/49c8fdf9dcfafc6ca54eb07b13b45f1baee706a0). But the build script `contracts/starfish/programs/ziren-entry.sh` starts from the recursion output of a proven block, which is not published.',
         description:
           'Custom verifier ID: code hash of the generated verifier contract, which fixes the block program it accepts.',
       },
