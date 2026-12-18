@@ -21,6 +21,8 @@ describe('UOPS_RULES_HASH', () => {
           .update('\0')
     }
     hash.update(code(resolve(__dirname, 'RpcUopsAnalyzer.ts')))
+    // The one file the rules import from outside their folder
+    hash.update(code(resolve(shared, '../tools/BinaryReader.ts')))
     expect(hash.digest('hex')).toEqual(UOPS_RULES_HASH)
   })
 })

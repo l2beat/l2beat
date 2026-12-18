@@ -165,7 +165,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
           (row.currentHeight === null
             ? 'Not started'
             : 'Stopped after ' + toDate(row.currentHeight)) +
-            '. The counting rules, the project adjustment or the declaration changed since it was first deployed. Declare the remaining days under a new ID.',
+            '. The counting rules, the project adjustment or the declaration changed since it was first deployed. Declare the remaining days under a new ID and set `cancelled: true` on this one. Until then it still forbids a decrease on its days if it did when first deployed.',
         )
       }
     }
@@ -235,7 +235,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
     const day = (from - 1) * UnixTime.DAY
     const { db, projectId } = this.$
 
-    const requests = this.requestsFor(
+    const { requests, allowDecrease } = this.requestsFor(
       from,
       await db.indexerConfiguration.getConfigurationsWithoutIndexerId(this.id),
     )
@@ -254,13 +254,7 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       [day, day + UnixTime.DAY - 1],
     )
     const recounted =
-      row &&
-      (await this.recount.run(
-        row,
-        rows,
-        hours,
-        requests.every((c) => c.properties.allowDecrease),
-      ))
+      row && (await this.recount.run(row, rows, hours, allowDecrease))
 
     return async () => {
       // Another deployment can finish, cancel or add a request during the RPC calls.
@@ -268,9 +262,10 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         from,
         await db.indexerConfiguration.lockByIndexerId(this.id),
       )
-      if (now.length === 0) return from
+      if (now.requests.length === 0) return from
       assert(
-        now.length === requests.length,
+        now.requests.length === requests.length &&
+          now.allowDecrease === allowDecrease,
         'Backfill requests changed during the recount',
       )
       this.advancing = requests
@@ -278,6 +273,12 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         // A closed day without a row will never get one.
         this.skipReason =
           typeof recounted === 'string' ? recounted : 'No published activity'
+        // Logged before the cursor is saved, so no restart can lose the skip.
+        this.logger.warn('Skipping a UOPS backfill day', {
+          date: toDate(from),
+          reason: this.skipReason,
+          requests: requests.map((c) => c.properties.id),
+        })
         return from
       }
 
@@ -328,7 +329,9 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
   /**
    * The requests to recount a day for: those of this deployment that are
    * saved as declared here and have not passed the day. Refuses the day while
-   * a request this deployment does not declare is waiting for it too.
+   * a request this deployment does not declare is waiting for it too. Every
+   * saved request that waits for the day can forbid a decrease, also one this
+   * deployment declares differently and so no longer runs.
    */
   private requestsFor(from: number, saved: Saved[]) {
     const own = this.options.configurations
@@ -351,7 +354,10 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         `${toDate(from)} is waiting. ${foreign.map(declaredId).join(', ')} also covers it and is not declared in this deployment. A newer deployment publishes the day. If the entry was deleted from the list, restore it, and set \`cancelled: true\` to stop it.`,
       )
     }
-    return run
+    return {
+      requests: run,
+      allowDecrease: waiting.every(allowsDecrease),
+    }
   }
 
   private async alert(
@@ -384,5 +390,13 @@ function declaredId(saved: Saved) {
     return String(JSON.parse(saved.properties).id)
   } catch {
     return saved.id
+  }
+}
+
+function allowsDecrease(saved: Saved) {
+  try {
+    return JSON.parse(saved.properties).allowDecrease === true
+  } catch {
+    return false
   }
 }

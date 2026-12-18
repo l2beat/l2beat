@@ -403,6 +403,26 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(await cursor('replacement')).toEqual(first + 1)
     expect((await published()).days[1].uopsCount).toEqual(2)
   })
+  // Why: a request that stopped because its rules changed is still
+  // unfinished, and it never agreed to a decrease.
+  it('lets a request it no longer runs forbid a decrease until cancelled', async () => {
+    const forbids = { ...range, allowDecrease: false }
+    await start([forbids])
+    const before = await published()
+    project.adjustCountHash = 'changed'
+    const second = { ...range, id: 'second' }
+    await (await start([forbids, second])).update(first, first)
+    expect(await published()).toEqual(before)
+    expect(messages[1]).toMatchRegex(/decrease/)
+    expect(await cursor()).toEqual(null)
+    expect(await cursor('second')).toEqual(first)
+
+    const third = { ...range, id: 'third' }
+    const worker = await start([{ ...forbids, cancelled: true }, second, third])
+    await worker.update(first, first)
+    expect((await published()).days[0].uopsCount).toEqual(2)
+  })
+
   it('does not recreate hours pruned during the recount', async () => {
     const worker = await start()
     onBlock = async () => {

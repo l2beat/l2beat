@@ -36,6 +36,11 @@ export class RpcShare {
       if (this.nextRequest > this.now()) {
         await this.sleep(this.nextRequest - this.now())
       }
+      const sync = await this.$.db.syncMetadata.getByFeatureAndId(
+        'activity',
+        this.$.projectId,
+      )
+      // Read after the query: the queue and the rate can change during it.
       const limit = this.$.rpc.getRateLimit()
       assert(
         limit && limit.effectiveCallsPerMinute > 0,
@@ -48,10 +53,6 @@ export class RpcShare {
         await this.sleep(PAUSE_AFTER_RATE_CUT_MS)
         continue
       }
-      const sync = await this.$.db.syncMetadata.getByFeatureAndId(
-        'activity',
-        this.$.projectId,
-      )
       if (
         limit.queueLength > 0 ||
         sync?.blockTarget == null ||

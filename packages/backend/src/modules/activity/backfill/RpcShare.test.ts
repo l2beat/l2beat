@@ -10,6 +10,7 @@ describe(RpcShare.name, () => {
   let time: number
   let sleeps: number[]
   let onSleep: () => void
+  let onQuery: () => void
   let share: RpcShare
 
   beforeEach(() => {
@@ -19,16 +20,20 @@ describe(RpcShare.name, () => {
     time = 0
     sleeps = []
     onSleep = () => {}
+    onQuery = () => {}
     share = new RpcShare({
       db: mockDatabase({
         syncMetadata: mockObject<Database['syncMetadata']>({
-          getByFeatureAndId: async () => ({
-            feature: 'activity',
-            id: 'base',
-            target: 0,
-            syncedUntil: 0,
-            ...sync,
-          }),
+          getByFeatureAndId: async () => {
+            onQuery()
+            return {
+              feature: 'activity',
+              id: 'base',
+              target: 0,
+              syncedUntil: 0,
+              ...sync,
+            }
+          },
         }),
       }),
       projectId: ProjectId('base'),
@@ -69,6 +74,20 @@ describe(RpcShare.name, () => {
     await share.take()
     await share.take()
     expect(sleeps).toEqual([1000, 5 * 60_000, 2000])
+  })
+
+  it('sees a rate cut and queued calls that arrive during its query', async () => {
+    await share.take()
+    onQuery = () => {
+      limit.effectiveCallsPerMinute = 120
+      limit.queueLength = 1
+      onQuery = () => {}
+    }
+    onSleep = () => {
+      limit.queueLength = 0
+    }
+    await share.take()
+    expect(sleeps).toEqual([1000, 5 * 60_000])
   })
 
   it('refuses an RPC that reports no rate limit', async () => {
