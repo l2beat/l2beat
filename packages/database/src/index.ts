@@ -259,6 +259,7 @@ export type {
   UnreadUopsRecord,
   UopsGapKey,
 } from './repositories/UnreadUopsRepository'
+export type { UopsBackfillCheckpointRecord } from './repositories/UopsBackfillCheckpointRepository'
 export type {
   UopsGapExample,
   UopsGapRecord,

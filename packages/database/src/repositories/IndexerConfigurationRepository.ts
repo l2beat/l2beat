@@ -1,4 +1,4 @@
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { IndexerConfiguration } from '../kysely/generated/types'
 
@@ -36,6 +36,19 @@ export function toRow(
 }
 
 export class IndexerConfigurationRepository extends BaseRepository {
+  /**
+   * Takes the indexer's lock for the rest of the transaction, then reads its
+   * saved configurations. Every writer that adds or advances them calls this
+   * first. Row locks would not do: they stop neither an insert nor a first
+   * writer, who has no row to lock.
+   */
+  async lockByIndexerId(indexerId: string) {
+    await sql`select pg_advisory_xact_lock(hashtextextended(${'IndexerConfiguration:' + indexerId}, 0))`.execute(
+      this.db,
+    )
+    return await this.getConfigurationsWithoutIndexerId(indexerId)
+  }
+
   async upsertMany(record: IndexerConfigurationRecord[]): Promise<number> {
     if (record.length === 0) return 0
 
@@ -125,8 +138,9 @@ export class IndexerConfigurationRepository extends BaseRepository {
   async updateCurrentHeights(
     indexerId: string,
     currentHeight: number | null,
+    configurationIds?: string[],
   ): Promise<void> {
-    await this.db
+    let query = this.db
       .updateTable('IndexerConfiguration')
       .set('currentHeight', currentHeight)
       .where('indexerId', '=', indexerId)
@@ -143,7 +157,10 @@ export class IndexerConfigurationRepository extends BaseRepository {
           eb('currentHeight', '<', currentHeight),
         ]),
       )
-      .execute()
+    if (configurationIds) {
+      query = query.where('id', 'in', configurationIds)
+    }
+    await query.execute()
   }
 
   async deleteConfigurations(

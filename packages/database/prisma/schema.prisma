@@ -181,6 +181,18 @@ model IndexerConfiguration {
   @@index([indexerId])
 }
 
+/// How far the recount of the UTC day a project's UOPS backfill is on has
+/// got, so a restart goes on from there. One row per project: a backfill
+/// recounts one day at a time.
+model UopsBackfillCheckpoint {
+  projectId String @id @db.VarChar(255)
+  /// Hash of what the progress depends on. Another key starts the day over.
+  key       String @db.VarChar(66)
+  nextBlock Int
+  /// JSON: the last block's hash and the counts up to it
+  state     String
+}
+
 model IndexerState {
   indexerId    String    @id @db.VarChar(255)
   safeHeight   Int
