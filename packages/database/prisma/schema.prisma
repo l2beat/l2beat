@@ -56,10 +56,78 @@ model LiveActivityBlock {
   count      Int
   uopsCount  Int?
   gasUsed    BigInt
+  /// The calls in the block for UnreadUops, one entry per gap, until Activity
+  /// sums the block. Null when the block was not searched for them
+  unreadUops Json?
 
   @@id([projectId, number])
   @@index([timestamp])
   @@index([projectId, timestamp])
+}
+
+/// The calls the UOPS counter counted as one only because it does not read
+/// them, per project, UTC day and gap, so we know which standards to add.
+/// BlockActivityIndexer adds a block's calls in the transaction that saves the
+/// block's Activity, and deletes a project's days together with its Activity
+/// days, so a block is in both or in neither.
+/// kind "account": an ERC-4337 EntryPoint sent a user operation to a smart
+/// account method no rule reads, and contract is empty.
+/// kind "contract": a transaction called a batching method of a standard the
+/// counter knows by address (EntryPoint, Multicall3, Safe MultiSend) on a
+/// contract not on our list, so it counted the batch as one
+model UnreadUops {
+  projectId String   @db.VarChar(255)
+  timestamp DateTime @db.Timestamp(6)
+  kind      String   @db.VarChar(16)
+  contract  String   @db.VarChar(42)
+  selector  String   @db.VarChar(10)
+  /// The calls counted as one each: user operations or transactions
+  count     Int
+  /// For kind "contract": the user operations the counter would add if the
+  /// contract were on its list. 0 for kind "account"
+  missed    Int
+
+  @@id([projectId, timestamp, kind, contract, selector])
+  @@index([timestamp])
+}
+
+/// One row per gap, which is a project, kind, contract and selector of
+/// UnreadUops: an example call, kept apart from the daily counts as its
+/// calldata is long, and whether Discord was told about the gap
+model UopsGap {
+  projectId          String    @db.VarChar(255)
+  kind               String    @db.VarChar(16)
+  contract           String    @db.VarChar(42)
+  selector           String    @db.VarChar(10)
+  /// The UTC day of the first block it was seen in
+  firstSeen          DateTime  @db.Timestamp(6)
+  /// The UTC day of the last block it was seen in. The row is deleted by
+  /// this day alone, so a delete cannot miss a sighting saved beside it
+  lastSeen           DateTime  @db.Timestamp(6)
+  exampleTxHash      String    @db.VarChar(66)
+  exampleBlockNumber Int
+  /// The smart account the example user operation called
+  exampleAccount     String?   @db.VarChar(42)
+  /// The example's calldata, unless it is too long to keep
+  exampleCalldata    String?
+  /// When a notifier took the gap to tell Discord about it. Only that
+  /// notifier sends, unless the claim grows old with nothing sent
+  alertClaimedAt     DateTime? @db.Timestamp(6)
+  alertSentAt        DateTime? @db.Timestamp(6)
+
+  @@id([projectId, kind, contract, selector])
+}
+
+/// The user operations counted per project and UTC day in the blocks whose
+/// unread calls are in UnreadUops, for the share of what the counter could
+/// not read. Written and deleted with UnreadUops
+model CountedUops {
+  projectId String   @db.VarChar(255)
+  timestamp DateTime @db.Timestamp(6)
+  count     Int
+
+  @@id([projectId, timestamp])
+  @@index([timestamp])
 }
 
 model AggregatedL2Cost {
