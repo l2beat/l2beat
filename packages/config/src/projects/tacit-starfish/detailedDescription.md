@@ -24,11 +24,11 @@ All keys derive from one signature of the user's wallet over a fixed message. Wh
 
 ### Post-quantum design
 
-Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. The sign-in undoes this for privacy. The account key comes from a wallet signature, which an attacker who breaks elliptic curves can repeat.
+Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. The sign-in undoes this for privacy. The account key comes from a wallet signature, which an attacker who breaks elliptic curves can repeat once that wallet has sent a transaction.
 
 ### App
 
-The app is two pages on tacit.finance: a card on the Starfish page and a wallet page with the recovery tools. Tacit serves them at each visit. The served files equal the public source, and the wallet's WebAssembly core rebuilds from it byte for byte. The app has no setting for the user's own node. The card can swap ETH into another asset on the way in, through two swap contracts.
+The app is two pages on tacit.finance: a card on the Starfish page and a wallet page with the recovery tools. Tacit serves them at each visit. The served files equal the public source, and the wallet's WebAssembly core rebuilds from it byte for byte. The app has no setting for the user's own node. The card can swap ETH into another asset on the way in, through two swap contracts. It also moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain, through Tacit's relay.
 
 ### Network
 
@@ -36,7 +36,7 @@ Calls to the leader's node and reads of chain state travel sealed through Tacit'
 
 ### Exits
 
-A withdrawal needs a block. If the leader leaves a spend out for an hour, the app offers to post it to Ethereum, which publishes the spend with the poster's address. Every later block must take it. If none does for 30 days, anyone can freeze the chain. Each note then leaves through hash checks alone, after its owner publishes a key that links their spends. A queue filled ahead of the forced spend can stretch the 30 days to a year. The app covers the freeze and the claim, but not the final payout call.
+A withdrawal needs a block. If the leader leaves a spend out for an hour, the app offers to post it to Ethereum, which publishes the spend with the poster's address. An hour after posting, blocks must take it in queue order. If it stays untaken for 30 days, anyone can freeze the chain. Each note then leaves through hash checks alone, after its owner publishes a key that links their spends. A queue filled ahead of the forced spend can stretch the 30 days to a year. The app covers the freeze and the claim, but not the final payout call.
 
 ### Fees
 

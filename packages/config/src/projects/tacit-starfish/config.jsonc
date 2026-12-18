@@ -31,6 +31,9 @@
       }
     },
     "eth:0x000000000001D6c63B3B5A3013AB50215C407aFB": {
+      // BOX_IMPL is the escrow template that the verified constructor of
+      // TacitV2Calls deploys, so its code is fixed by that source. It has no
+      // verified source of its own, and the app never reaches it.
       "ignoreRelatives": ["BOX_IMPL", "$bytecodeAddresses"]
     },
     "eth:0x0000000000004a589bA6E2edA4B4f4909bba600c": {

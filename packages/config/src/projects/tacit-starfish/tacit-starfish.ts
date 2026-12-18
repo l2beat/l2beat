@@ -221,7 +221,7 @@ export const tacitStarfish: BaseProject = {
         knownDeployments: [{ address: SP1_VERIFIER.address }],
         verificationStatus: 'notVerified',
         description:
-          "The hash equals the SHA-256 of the verifying key the ceremony published. The chain of contributions behind that key was not replayed, and the block program's key was not rebuilt.",
+          'The hash equals the SHA-256 of the verifying key the ceremony published. The chain of contributions behind that key was not replayed.',
       },
       {
         hash: discovery.getContractValue<string>(
@@ -251,8 +251,8 @@ export const tacitStarfish: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_WINDOW.delay(OPS_DELAY),
-          description: `The ops multisig can replace TAC inside the chain with a new token ${formatSeconds(OPS_DELAY, { fullUnit: true })} after 2 of its 5 owners sign. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `All 5 ops multisig owners can replace TAC inside the chain with a new token at once, or 2 of them after ${formatSeconds(OPS_DELAY, { fullUnit: true })}. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
@@ -274,7 +274,7 @@ export const tacitStarfish: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. The two block programs behind the verifiers' keys and the generated Ziren verifier were not rebuilt, and two code contracts of that verifier have no verified source.",
+        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. Both block programs rebuild from public source to the verifiers' keys. The generated Ziren verifier was not regenerated, and two code contracts behind it have no verified source.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
