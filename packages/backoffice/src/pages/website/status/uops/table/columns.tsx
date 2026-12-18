@@ -1,4 +1,5 @@
 import { createColumnHelper, type TableOptions } from '@tanstack/react-table'
+import { Button } from '~/components/core/Button'
 import { ExternalLink } from '~/components/ExternalLink'
 import {
   formatDay,
@@ -98,5 +99,21 @@ export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
       )
     },
     meta: { csvHeader: 'Example transaction' },
+  }),
+  columnHelper.display({
+    id: 'details',
+    header: () => <span className="sr-only">Details</span>,
+    // The row's own click handler opens the details: the button puts that
+    // click within reach of the keyboard
+    cell: ({ row }) => (
+      <Button
+        variant="outline"
+        size="sm"
+        aria-label={`Details of ${row.original.selector} on ${row.original.projectId}`}
+      >
+        Details
+      </Button>
+    ),
+    meta: { excludeFromCsv: true },
   }),
 ]
