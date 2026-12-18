@@ -99,22 +99,31 @@ describe(BatchingAndCachingProvider.name, () => {
       )
     })
 
-    it('divides when a Nitro node caps the block range', async () => {
+    it('divides until a Nitro node accepts the block range', async () => {
       const cache = mockObject<ReorgAwareCache>({
         entry: mockFn().returns({
           read: () => undefined,
         }),
         write: mockFn().returns(undefined),
       })
+      const CAP = 1000
       const provider = mockObject<LowLevelProvider>({
-        getLogs: mockFn()
-          .throwsOnce(
-            new Error(
-              'processing response error (body="{\\"jsonrpc\\":\\"2.0\\",\\"id\\":87,\\"error\\":{\\"code\\":-32602,\\"message\\":\\"query spans 2001 blocks (0 to 2000), but only 1000 are allowed for this request; narrow the block range\\"}}")',
-            ),
-          )
-          .returnsOnce([])
-          .returnsOnce([]),
+        getLogs: mockFn().executes(
+          async (
+            _address: EthereumAddress,
+            _topics: unknown,
+            from: number,
+            to: number,
+          ) => {
+            const span = to - from + 1
+            if (span > CAP) {
+              throw new Error(
+                `processing response error (body="{\\"jsonrpc\\":\\"2.0\\",\\"id\\":87,\\"error\\":{\\"code\\":-32602,\\"message\\":\\"query spans ${span} blocks (${from} to ${to}), but only ${CAP} are allowed for this request; narrow the block range\\"}}")`,
+              )
+            }
+            return []
+          },
+        ),
       })
       const multicallClient = mockObject<MulticallClient>()
 
@@ -128,14 +137,15 @@ describe(BatchingAndCachingProvider.name, () => {
       const address = EthereumAddress.random()
       await batchingProvider.getLogs(address, ['aaaa'], 0, 2000)
 
-      expect(provider.getLogs).toHaveBeenCalledTimes(3)
-      expect(provider.getLogs).toHaveBeenNthCalledWith(
-        2,
-        address,
-        [['aaaa']],
-        0,
-        1000,
-      )
+      const accepted = provider.getLogs.calls
+        .map((call) => [call.args[2], call.args[3]] as [number, number])
+        .filter(([from, to]) => to - from + 1 <= CAP)
+        .sort((a, b) => a[0] - b[0])
+      expect(accepted).toEqual([
+        [0, 500],
+        [501, 1000],
+        [1001, 2000],
+      ])
     })
 
     it('correctly divides range of two', async () => {
