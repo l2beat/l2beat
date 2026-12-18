@@ -213,7 +213,7 @@ class FakeChain {
 
   get(number: number | 'latest') {
     const block = this.blocks.get(number === 'latest' ? this.latest : number)
-    if (!block) throw new Error(`No block ${number}`)
+    if (!block) throw new Error('No such block', { cause: { number } })
     return block
   }
 }
