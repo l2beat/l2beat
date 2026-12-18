@@ -21,8 +21,6 @@ import {
   DrawerTrigger,
 } from '../Drawer'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip/Tooltip'
-import { useChart } from './ChartContext'
-import { useLegendHint } from './ChartLegendOnboardingContext'
 import { previousChartDataClassName } from './ChartPreviousData'
 import { ChartTooltipTitle } from './ChartTooltip'
 
@@ -85,18 +83,12 @@ function ChartMilestone({
   assert(triggerMilestone)
   const milestoneIndex = allMilestones.indexOf(triggerMilestone)
   assert(milestoneIndex !== -1)
-  const { interactiveLegend } = useChart()
-  const { keepsRoom: keepsHintRoom } = useLegendHint(interactiveLegend)
 
   const common = cn(
-    'absolute bottom-5 flex items-center justify-center group-has-[.chart-legend]:bottom-[34px] max-lg:scale-75',
+    'absolute bottom-5 flex items-center justify-center group-has-[.chart-legend]:bottom-10 max-lg:scale-75',
     // A second legend row lifts the plot by 18px. The stacked variant outranks
     // the single-row one by specificity, not by stylesheet order.
-    'group-has-[.chart-legend]:group-has-[.chart-legend-secondary]:bottom-[52px]',
-    keepsHintRoom && [
-      'group-has-[.chart-legend]:bottom-[46px]',
-      'group-has-[.chart-legend]:group-has-[.chart-legend-secondary]:bottom-[64px]',
-    ],
+    'group-has-[.chart-legend]:group-has-[.chart-legend-secondary]:bottom-[58px]',
   )
   // A tooltip needs hover, so touch gets the drawer at any width.
   if (canHover !== false) {

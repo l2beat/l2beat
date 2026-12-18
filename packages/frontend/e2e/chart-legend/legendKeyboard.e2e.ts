@@ -1,24 +1,20 @@
-import { expect, type Locator, type Page, test } from 'playwright/test'
+import { expect, type Locator, test } from 'playwright/test'
 
 /**
  * Interactive legend items are toggle buttons: reachable with Tab, toggled
  * with Enter or Space like a click, and announcing whether their series is
- * shown. Checked on a chart that turns the legend onboarding off and on one
- * that keeps it.
+ * shown.
  */
 const CASES = [
   {
     name: 'Summary',
     page: '/layer2s/summary',
     legend: '.chart-legend',
-    // this chart turns the "Try clicking legend items" hint off
-    finishesOnboarding: false,
   },
   {
     name: 'Project TVS',
     page: '/layer2s/projects/arbitrum',
     legend: '#tvs .chart-legend',
-    finishesOnboarding: true,
   },
 ]
 /** A series' area; hiding the series removes it. */
@@ -28,7 +24,7 @@ const MAX_TABS = 30
 /** Charts render once their data arrives, a few seconds on a cold server. */
 const DATA_TIMEOUT = 30_000
 
-for (const { name, page: path, legend, finishesOnboarding } of CASES) {
+for (const { name, page: path, legend } of CASES) {
   test(`${name} legend items toggle with Enter and Space`, async ({ page }) => {
     await page.goto(path)
     const item = page.locator(`${legend} button[aria-pressed]`).first()
@@ -44,10 +40,8 @@ for (const { name, page: path, legend, finishesOnboarding } of CASES) {
 
     await page.keyboard.press('Enter')
     await expect(item).toHaveAttribute('aria-pressed', 'false')
-    // a hidden series dims its swatch and label, not the focus outline
     await expect(item).toHaveCSS('opacity', '1')
     await expect(chart.locator(SERIES)).toHaveCount(shown - 1)
-    expect(await finishedOnboarding(page)).toBe(finishesOnboarding)
 
     await page.keyboard.press('Space')
     await expect(item).toHaveAttribute('aria-pressed', 'true')
@@ -83,8 +77,33 @@ async function chartOf(item: Locator) {
   return chart
 }
 
-async function finishedOnboarding(page: Page) {
-  return await page.evaluate(
-    () => localStorage.getItem('has-finished-legend-onboarding') === 'true',
-  )
-}
+// On a narrow chart the last item is only partly visible. A pointer press
+// must leave it under the pointer, while Tab should reveal the whole label.
+test('a clipped legend item stays put on click and scrolls into view on Tab', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/layer2s/projects/arbitrum#tvs')
+  const strip = page
+    .locator('#tvs .chart-legend [data-role="overflow-wrapper-content"]')
+    .first()
+  const item = strip.locator('button').last()
+  await expect(item).toHaveAttribute('aria-pressed', 'true', {
+    timeout: DATA_TIMEOUT,
+  })
+  await chartOf(item)
+  // Target the swatch relative to the strip. Clicking the item through
+  // Playwright would scroll it fully into view before the press.
+  const position = await item.evaluate((e: HTMLButtonElement) => ({
+    x: e.offsetLeft + 8,
+    y: e.offsetHeight / 2,
+  }))
+  for (const pressed of ['false', 'true']) {
+    await strip.click({ position })
+    await expect(item).toHaveAttribute('aria-pressed', pressed)
+    expect(await strip.evaluate((e) => e.scrollLeft)).toBe(0)
+  }
+  await tabTo(strip, item)
+  expect(await strip.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0)
+  await expect(item).toBeInViewport({ ratio: 1 })
+})

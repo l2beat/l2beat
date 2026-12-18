@@ -12,7 +12,6 @@ import {
   isSeriesSelected,
 } from './ChartContext'
 import { ChartLegend } from './ChartLegend'
-import { useLegendHint } from './ChartLegendOnboardingContext'
 import { ChartLoader } from './ChartLoader'
 import { ChartMilestones } from './ChartMilestones'
 import { ChartNoDataSourceState } from './ChartNoDataSourceState'
@@ -51,7 +50,7 @@ export function ChartContainer<T extends { timestamp: number }>({
   legend?: boolean
   /** Rendered before the legend items, e.g. a show/hide-all toggle. */
   legendLeading?: React.ReactNode
-  /** Second legend row rendered under the main items, above any onboarding hint. */
+  /** Second legend row rendered under the main items. */
   legendSecondary?: React.ReactNode
   project?: ChartProject
   loaderClassName?: string
@@ -79,7 +78,6 @@ export function ChartContainer<T extends { timestamp: number }>({
     metaKeys.length > 0
       ? metaKeys.every((key) => !isSeriesSelected(interactiveLegend, key))
       : noDataSourceMessage !== undefined
-  const { keepsRoom: keepsHintRoom } = useLegendHint(interactiveLegend)
   return (
     <ChartContext.Provider value={{ meta, interactiveLegend }}>
       <div
@@ -134,7 +132,7 @@ export function ChartContainer<T extends { timestamp: number }>({
             animated={shouldMountChart && !!isLoading}
             className={cn(
               'absolute inset-x-0 m-auto select-none opacity-40',
-              '-translate-y-1/2 top-[calc(50%-5px)] group-has-[.chart-legend]:top-[calc(50%-18px)]',
+              '-translate-y-1/2 top-[calc(50%-5px)] group-has-[.chart-legend]:top-[calc(50%-17px)]',
               loaderClassName,
             )}
           />
@@ -151,10 +149,8 @@ export function ChartContainer<T extends { timestamp: number }>({
           <Logo
             animated={false}
             className={cn(
-              'pointer-events-none absolute right-3 bottom-12 h-8 w-20 opacity-50 group-has-[.chart-legend]:bottom-14',
-              keepsHintRoom
-                ? 'bottom-[60px] group-has-[.chart-legend-secondary]:bottom-[86px] group-has-[.chart-legend]:bottom-[68px]'
-                : 'bottom-12 group-has-[.chart-legend-secondary]:bottom-[74px] group-has-[.chart-legend]:bottom-14',
+              'pointer-events-none absolute right-3 h-8 w-20 opacity-50',
+              'bottom-12 group-has-[.chart-legend]:group-has-[.chart-legend-secondary]:bottom-20 group-has-[.chart-legend]:bottom-[62px]',
               logoClassName,
             )}
           />
@@ -164,9 +160,7 @@ export function ChartContainer<T extends { timestamp: number }>({
             project={project}
             className={cn(
               'pointer-events-none absolute left-3 opacity-50',
-              keepsHintRoom
-                ? 'bottom-[68px] group-has-[.chart-legend-secondary]:bottom-[94px] group-has-[.chart-legend]:bottom-[76px]'
-                : 'bottom-14 group-has-[.chart-legend-secondary]:bottom-[82px] group-has-[.chart-legend]:bottom-16',
+              'bottom-14 group-has-[.chart-legend]:group-has-[.chart-legend-secondary]:bottom-[88px] group-has-[.chart-legend]:bottom-[70px]',
             )}
           />
         )}

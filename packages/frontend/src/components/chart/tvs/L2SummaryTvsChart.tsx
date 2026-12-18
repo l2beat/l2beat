@@ -97,7 +97,6 @@ export function L2SummaryTvsChart({
         interactiveLegend={{
           dataKeys,
           onItemClick: toggleDataKey,
-          disableOnboarding: true,
         }}
       >
         <TimeSeriesChart

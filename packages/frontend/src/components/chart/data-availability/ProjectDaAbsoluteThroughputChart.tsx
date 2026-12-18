@@ -47,8 +47,6 @@ interface Props {
   resolution: ChartResolution
   /** For when the page already says whose data it is */
   hideProjectLogo?: boolean
-  /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
-  disableLegendOnboarding?: boolean
   blobFee?: BlobFeeLine
 }
 
@@ -67,7 +65,6 @@ export function ProjectDaAbsoluteThroughputChart({
   syncedUntil,
   resolution,
   hideProjectLogo,
-  disableLegendOnboarding,
   blobFee,
 }: Props) {
   const withBlobFee = blobFee !== undefined
@@ -142,10 +139,7 @@ export function ProjectDaAbsoluteThroughputChart({
       data={chartData}
       project={hideProjectLogo ? undefined : project}
       isLoading={isLoading}
-      interactiveLegend={{
-        ...withBlobFeeLegend(blobFee, dataKeys, toggleDataKey),
-        disableOnboarding: disableLegendOnboarding,
-      }}
+      interactiveLegend={withBlobFeeLegend(blobFee, dataKeys, toggleDataKey)}
       milestones={milestones}
       legend
     >

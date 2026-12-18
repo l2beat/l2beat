@@ -55,8 +55,6 @@ interface Props {
   }
   milestones: Milestone[]
   resolution: ChartResolution
-  /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
-  disableLegendOnboarding?: boolean
   blobFee?: BlobFeeLine
 }
 
@@ -86,7 +84,6 @@ export function DaThroughputByProjectChart({
   capacity,
   milestones,
   resolution,
-  disableLegendOnboarding,
   blobFee,
 }: Props) {
   const capacityProjectId = capacity?.projectId
@@ -348,10 +345,7 @@ export function DaThroughputByProjectChart({
       isPlaceholderData={isPlaceholderData}
       data={chartData}
       meta={legendMeta}
-      interactiveLegend={{
-        ...withBlobFeeLegend(blobFee, dataKeys, toggleDataKey),
-        disableOnboarding: disableLegendOnboarding,
-      }}
+      interactiveLegend={withBlobFeeLegend(blobFee, dataKeys, toggleDataKey)}
       isLoading={isLoading}
       project={project}
       milestones={milestones}

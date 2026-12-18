@@ -1,7 +1,6 @@
 import type { PROJECT_COUNTDOWNS } from '@l2beat/config'
 import type { UnixTime } from '@l2beat/shared-pure'
 import { CountdownsContextProvider } from '~/components/CountdownsContext'
-import { ChartLegendOnboardingProvider } from '~/components/core/chart/ChartLegendOnboardingContext'
 import { TooltipProvider } from '~/components/core/tooltip/Tooltip'
 import { L2BeatDevTools } from '~/components/dev-tools/L2BeatDevTools'
 import { TodayProvider } from '~/components/nav/TodayContext'
@@ -40,11 +39,7 @@ export function AppLayout({
         <CountdownsContextProvider countdowns={countdowns}>
           <WhatsNewItemProvider item={whatsNewItem}>
             <TodayProvider value={today}>
-              <SearchBarContextProvider>
-                <ChartLegendOnboardingProvider>
-                  {children}
-                </ChartLegendOnboardingProvider>
-              </SearchBarContextProvider>
+              <SearchBarContextProvider>{children}</SearchBarContextProvider>
             </TodayProvider>
           </WhatsNewItemProvider>
         </CountdownsContextProvider>

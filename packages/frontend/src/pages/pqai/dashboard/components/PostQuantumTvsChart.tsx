@@ -174,8 +174,6 @@ export function PostQuantumTvsChart({
             ariaLabel={`Value of affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`}
             // The total's height, legend included, so the card keeps its size.
             className={POST_QUANTUM_CHART_CLASS_NAME}
-            // Its hint's row would make the plot shorter than the one beside it.
-            disableLegendOnboarding
           />
         )}
       </div>

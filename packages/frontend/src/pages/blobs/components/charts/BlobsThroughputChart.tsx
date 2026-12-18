@@ -89,7 +89,6 @@ export function BlobsThroughputChart({
           syncedUntil={total.data?.syncedUntil}
           resolution={resolution}
           hideProjectLogo
-          disableLegendOnboarding
           blobFee={blobFee}
         />
       ) : (
@@ -109,7 +108,6 @@ export function BlobsThroughputChart({
           }}
           milestones={milestones}
           resolution={resolution}
-          disableLegendOnboarding
           blobFee={blobFee}
         />
       )}

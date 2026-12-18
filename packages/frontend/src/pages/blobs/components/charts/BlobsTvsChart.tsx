@@ -94,7 +94,6 @@ export function BlobsTvsChart({ projectIds }: { projectIds: DaTvsProjectIds }) {
         interactiveLegend={{
           dataKeys,
           onItemClick: toggleDataKey,
-          disableOnboarding: true,
         }}
         legend
       >
