@@ -18,27 +18,25 @@ export function getRuleChange(base: string | undefined): {
   }
 
   // --no-renames: a moved file is one removed and one added, matched by id
-  const changed = git(
-    'diff',
-    '--name-only',
-    '--no-renames',
-    '--relative',
-    base,
-    '--',
-    'rules',
+  const changed = new Set(
+    paths('diff', '--name-only', '--no-renames', '--relative', base),
   )
-    .split('\n')
-    .filter((x) => x.endsWith('.json'))
-
-  const before = after
-    .filter((x) => !changed.includes(x.path))
-    .map((x) => x.rule)
-  for (const path of changed) {
-    if (git('ls-tree', '--name-only', base, '--', path) !== '') {
-      before.push(parseRule(path, JSON.parse(git('show', `${base}:./${path}`))))
-    }
-  }
+  const current = new Map(after.map((x) => [x.path, x.rule]))
+  // From the commit's own list of files, so that a file git does not track
+  // yet is new and not unchanged.
+  const before = paths('ls-tree', '-r', '--name-only', base).map(
+    (path) =>
+      (!changed.has(path) && current.get(path)) ||
+      parseRule(path, JSON.parse(git('show', `${base}:./${path}`))),
+  )
   return { before, after: after.map((x) => x.rule) }
+}
+
+/** Rule file paths from a git command. -z keeps any character in a name. */
+function paths(...args: string[]): string[] {
+  return git(...args, '-z', '--', 'rules')
+    .split('\0')
+    .filter((x) => x.endsWith('.json'))
 }
 
 function git(...args: string[]): string {

@@ -37,6 +37,8 @@ When the pull request is merged, the `Deploy alert rules` workflow creates, upda
 - Kibana filled in settings that the file left out. The rule is live by then; `pnpm pull` writes them down.
 - An earlier run failed halfway. Rerun it. If the files changed since, `pnpm pull` shows what Kibana ended up with.
 
+One gap remains: Kibana cannot refuse a write over a newer version of a rule, so an edit made there in the seconds between a run's read and its write is overwritten.
+
 Mutes and snoozes are not in the files. They stay in Kibana and outlive every change here.
 
 ## What the test checks

@@ -38,10 +38,14 @@ function search(
   values: string[],
   toPatterns: (value: string) => string[],
 ): Set<string> {
-  const all = values.flatMap(toPatterns)
+  const all = values.filter((x) => !x.includes('\n')).flatMap(toPatterns)
   const printed = new Set(all.length === 0 ? [] : run(options, all).split('\n'))
   return new Set(
     values.filter((value) => {
+      // git reads a line break in a pattern as the start of another pattern
+      if (value.includes('\n')) {
+        return false
+      }
       const patterns = toPatterns(value)
       return (
         patterns.some((x) => printed.has(x)) || run(options, patterns) !== ''

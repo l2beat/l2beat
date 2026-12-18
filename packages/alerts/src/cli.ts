@@ -65,7 +65,11 @@ async function apply(
   const plan = planChanges({
     before,
     after,
-    live: toRuleFiles(live, ids),
+    // A rule listed as Kibana-only may use what a rule file cannot hold.
+    live: toRuleFiles(
+      live.filter((x) => !kibanaOnly.has(x.id)),
+      ids,
+    ),
     kibanaOnly,
   })
   // Made in Kibana and never pulled, or left by a run that failed after it
