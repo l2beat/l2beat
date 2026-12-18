@@ -37,9 +37,7 @@
     "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": "LockingInfo",
     "eth:0x735Aad08c5eF7620b6422E85613f8335Ec07b573": "EquilibriaStakingPool",
     "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": "RewardEscrowerMultisig",
-    "eth:0x5fF5316CD1C015970eEC83D34a69E504B577a5bb": "unverified_MVM_FraudVerifier",
-    // implementation unverified since the upgrades of 2026-12-17/18
-    "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": "L1CrossDomainMessenger"
+    "eth:0x5fF5316CD1C015970eEC83D34a69E504B577a5bb": "unverified_MVM_FraudVerifier"
   },
   "overrides": {
     "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": {
@@ -64,15 +62,16 @@
       "ignoreInWatchMode": ["totalLocked", "totalRewardsLiquidated"]
     },
     "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": {
-      // the template no longer matches the unverified implementation
+      // the template does not match the implementations of 2026-12-17/18
       "description": "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.",
       "category": "core",
       "ignoreMethods": ["xDomainMessageSender"],
-      // The implementation is unverified, so discovery has no ABI to call: the
-      // fields below use explicit signatures. They come from a reconstruction
-      // of its source (the verified previous implementation plus the changes),
-      // which recompiles with the same settings to the deployed runtime and
-      // creation code, metadata hash aside.
+      // Metis did not publish the source of the implementations of
+      // 2026-12-17/18. The verified source is a reconstruction (the verified
+      // previous implementation plus the changes) that recompiles with the
+      // same settings to the deployed runtime and creation code, metadata hash
+      // aside. The fields below use explicit signatures so they do not depend
+      // on its names.
       "fields": {
         // Zero, so blockMessage() and allowMessage() cannot be called: the
         // blocked messages stay blocked unless the implementation changes.

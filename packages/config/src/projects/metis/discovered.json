@@ -1,6 +1,6 @@
 {
   "name": "metis",
-  "timestamp": 1797614142,
+  "timestamp": 1797618578,
   "configHash": "0xe9c41004d16cb3e0acbe8a6e27da2590cccd62874c837fc65b5c2aafb3226db2",
   "entries": [
     {
@@ -17,7 +17,10 @@
       "name": "L1CrossDomainMessenger",
       "address": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
       "type": "Contract",
-      "unverified": true,
+      "sourceHashes": [
+        "0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7",
+        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
+      ],
       "proxyType": "resolved delegate proxy",
       "description": "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.",
       "deployerAddress": "eth:0xDD6FFC7D9a4Fb420b637747edc6456340d12d377",
@@ -108,7 +111,7 @@
       },
       "implementationNames": {
         "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": "Lib_ResolvedDelegateProxy",
-        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D": ""
+        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D": "L1CrossDomainMessenger"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1490,7 +1493,7 @@
       "values": {
         "$immutable": true,
         "decimals": 6,
-        "gasPrice": 29214497383,
+        "gasPrice": 29114082949,
         "l1BaseFee": 0,
         "minErc20BridgeCost": "500000000000000000",
         "overhead": 2750,
@@ -2041,6 +2044,44 @@
     ],
     "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": [
       "constructor(address _singleton)"
+    ],
+    "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D": [
+      "constructor()",
+      "event FailedRelayedMessage(bytes32 indexed msgHash)",
+      "event Initialized(uint8 version)",
+      "event MessageAllowed(bytes32 indexed _xDomainCalldataHash)",
+      "event MessageBlocked(bytes32 indexed _xDomainCalldataHash)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event RelayedMessage(bytes32 indexed msgHash)",
+      "event SentMessage(address indexed target, address sender, bytes message, uint256 messageNonce, uint256 gasLimit, uint256 chainId)",
+      "event Unpaused(address account)",
+      "event WithdrawalRecipientBlockChanged(address indexed recipient, bool blocked)",
+      "function allowMessage(bytes32 _xDomainCalldataHash)",
+      "function blockIncidentMessages(bytes32[14] messages)",
+      "function blockMessage(bytes32 _xDomainCalldataHash)",
+      "function blockedMessages(bytes32) view returns (bool)",
+      "function blockedWithdrawalRecipients(address) view returns (bool)",
+      "function checkIncidentState(bool applied, bytes32 runtimeCodehash, bytes32[14] messages) view",
+      "function initialize(address _libAddressManager)",
+      "function libAddressManager() view returns (address)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function relayMessage(address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
+      "function relayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
+      "function relayedMessages(bytes32) view returns (bool)",
+      "function renounceOwnership()",
+      "function replayMessage(address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
+      "function replayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
+      "function resolve(string _name) view returns (address)",
+      "function sendMessage(address _target, bytes _message, uint32 _gasLimit) payable",
+      "function sendMessageViaChainId(uint256 _chainId, address _target, bytes _message, uint32 _gasLimit) payable",
+      "function setWithdrawalRecipientBlocked(address recipient, bool blocked)",
+      "function successfulMessages(bytes32) view returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function unpause()",
+      "function xDomainMessageSender() view returns (address)"
     ],
     "eth:0x789a64284e29d2225430606D3D89a9336870BBbC": [
       "constructor(uint256 _minProposalSize, uint256 _challengePeriod)",
@@ -2620,7 +2661,7 @@
     "opstack/Layer2/L2CrossDomainMessenger": "0x6b2f3325184c69786aa4c8225442dd9b795b30aab09628af226705b0b5a30644",
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
-  "usedBlockNumbers": { "ethereum": 26658665, "metis": 23544920 },
+  "usedBlockNumbers": { "ethereum": 26659035, "metis": 23545247 },
   "permissionsConfigHash": "0x535ce20e2722a2bb1292c9bccdaa8b092d042d07829e9232c10cdd32e59ba122",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {

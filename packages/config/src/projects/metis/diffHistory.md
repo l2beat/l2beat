@@ -1,11 +1,11 @@
-Generated with discovered.json: 0x8573c9344d96400b1af08d4a0111572fa67a73bc
+Generated with discovered.json: 0x5850077e7566d2c3b8616b3c7ca8014c679857f7
 
-# Diff at Fri, 18 Dec 2026 17:16:48 GMT:
+# Diff at Fri, 18 Dec 2026 18:30:43 GMT:
 
 - id: 5b5a4479
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1767796662
-- current timestamp: 1797614142
+- current timestamp: 1797618578
 
 ## Description
 
@@ -19,7 +19,7 @@ Four StateCommitmentChain batches posted on 2026-12-15, 49581 and 49589-49591, c
 - 49590 (https://etherscan.io/tx/0x95a5783446689b6420ec1744918531618804ca35fb7769b9e99da315996938aa): posted 0x476e5755…, recomputed 0x6218f175…
 - 49591 (https://etherscan.io/tx/0x27589e606668e39093eefc6e7cc303f4d3b0d3f675d78c15f520044e056498ee): posted 0x1d0c44d8…, recomputed 0xffa7ec86…
 
-The Metis Security Council then upgraded the L1CrossDomainMessenger three times through Lib_AddressManager. The implementations are unverified; what they do comes from a reconstruction of their source, the verified previous implementation plus the changes below, which recompiles with the same settings to the deployed runtime and creation code of all three, metadata hash aside. It is published on Sourcify as a partial match for each (https://repo.sourcify.dev/1/0x1726ddeB41a42E771E716c92a99849d25E156F86, https://repo.sourcify.dev/1/0x891f3a15e880f757385575c4703890b04eB475aF, https://repo.sourcify.dev/1/0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D).
+The Metis Security Council then upgraded the L1CrossDomainMessenger three times through Lib_AddressManager. Metis has not published their source; what they do comes from a reconstruction of it, the verified previous implementation plus the changes below, which recompiles with the same settings to the deployed runtime and creation code of all three, metadata hash aside. That reconstruction is the source now verified for them on Etherscan (https://etherscan.io/address/0x1726ddeB41a42E771E716c92a99849d25E156F86#code, https://etherscan.io/address/0x891f3a15e880f757385575c4703890b04eB475aF#code, https://etherscan.io/address/0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D#code) and, as a partial match, on Sourcify (https://repo.sourcify.dev/1/0x1726ddeB41a42E771E716c92a99849d25E156F86, https://repo.sourcify.dev/1/0x891f3a15e880f757385575c4703890b04eB475aF, https://repo.sourcify.dev/1/0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D).
 - 2026-12-17 12:11 UTC, eth:0x1726ddeB41a42E771E716c92a99849d25E156F86: paused() is true from the upgrade on, until unpause() is called. While paused, deposits from the L1StandardBridge revert ("Messenger: deposits paused"), and relays revert too, through the whenNotPaused check the previous code already had. pause() and unpause() move from the messenger's owner, the zero address, to the owner of Lib_AddressManager, the Security Council (pauseAuthority).
 - 2026-12-17 16:37 UTC, eth:0x891f3a15e880f757385575c4703890b04eB475aF: the same owner of Lib_AddressManager can block or unblock any recipient of withdrawals through the L1StandardBridge (recipientBlockAuthority, blockedWithdrawalRecipients). The upgrade transaction (https://etherscan.io/tx/0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0) blocks eth:0x52425e1d… and, through a function that accepts only this exact list, 14 messages (blockedMessages): the 11 withdrawals above and 3 sent since by eth:0xA6f18e1A384787E6Af44988031bdB26E256671CB. With the messenger's owner at the zero address, they cannot be unblocked without another upgrade.
 - 2026-12-18 10:12 UTC, eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D: withdrawals proven against the four batches above revert ("Messenger: blocked SCC batch").
@@ -33,8 +33,9 @@ A deposit now reverts with "Messenger: deposits paused", and replaying the last 
     +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
       template:
 -        "metis/L1CrossDomainMessenger"
-      sourceHashes:
--        ["0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7","0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"]
+      sourceHashes.1:
+-        "0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"
++        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
       values.$bytecodeAddresses.0:
 +        "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff"
       values.$bytecodeAddresses.1:
@@ -123,9 +124,7 @@ A deposit now reverts with "Messenger: deposits paused", and replaying the last 
       implementationNames.eth:0xc1Ce5240B42AB158027095f658d530F9989b414F:
 -        "L1CrossDomainMessenger"
       implementationNames.eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D:
-+        ""
-      unverified:
-+        true
++        "L1CrossDomainMessenger"
     }
 ```
 
@@ -142,8 +141,8 @@ A deposit now reverts with "Messenger: deposits paused", and replaying the last 
 ## Source code changes
 
 ```diff
-.../L1CrossDomainMessenger.sol => /dev/null        | 4070 --------------------
- 1 file changed, 4070 deletions(-)
+.../L1CrossDomainMessenger.sol                     | 1175 ++++++++++++--------
+ 1 file changed, 711 insertions(+), 464 deletions(-)
 ```
 
 ## Config/verification related changes
