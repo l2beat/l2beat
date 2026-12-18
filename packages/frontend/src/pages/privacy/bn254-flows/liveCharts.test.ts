@@ -79,7 +79,7 @@ describe(addLiveHours.name, () => {
     }
   })
 
-  it('marks periods beyond the common cutoff as partial when a protocol lacks live flows', () => {
+  it('leaves no period shaded when a protocol lacks live flows', () => {
     const tracker = live()
     tracker.flowsUntil = SYNCED
     tracker.hourlyProtocolIds = ['a']
@@ -97,7 +97,7 @@ describe(addLiveHours.name, () => {
       SYNCED - 30 * DAY,
       SYNCED,
     ])
-    expect(result?.syncedUntil).toEqual(last)
+    expect(result?.syncedUntil).toEqual(result?.chart.at(-1)?.[0])
     expect(result?.countedTo).toEqual(HEAD)
   })
 
