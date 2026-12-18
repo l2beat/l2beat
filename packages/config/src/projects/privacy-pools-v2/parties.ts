@@ -46,7 +46,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       see: {
         sentiment: 'warning',
-        text: 'Anyone can narrow the possible deposits by checking which ones were approved before the payment. A recipient also sees a private label.',
+        text: 'The public relay fee reveals which asset you sent. A recipient can hash each note’s label and find the first approved list containing that hash.',
         sources: [
           { section: 'privacy-approved-list' },
           { contract: 'PoolVault' },
@@ -139,24 +139,26 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'You can submit a withdrawal directly. The app fetches approved deposits from 0xbow. We have not verified recovery of a matching list without that server.',
+        text: 'The app relies on 0xbow for the approved list and relaying. You can recover the list from IPFS. Restoring notes, paying and withdrawing without those servers remains unverified.',
         sources: [
           {
-            contract: 'PoolVault',
-            title: 'transact checks the caller against the proof',
+            title: 'The app uses 0xbow’s HTTP service for approved labels',
+            url: WEBSITE + 'services/sdk-setup.ts#L482-L521',
           },
           {
-            title: 'Withdrawal construction',
-            url:
-              MONOREPO +
-              'packages/core-sdk/src/services/poolSessions/PoolSessionWithdraw.ts',
+            title: 'Ethereum transfers always use the relayer',
+            url: WEBSITE + 'components/transfer-modal-provider.tsx#L552-L560',
           },
-          { contract: 'ASPRegistry' },
           {
-            title: 'App uses the HTTP list provider',
-            url: WEBSITE + 'services/sdk-setup.ts#L488-L490',
+            title: 'The withdrawal screen requests a binding fee quote',
+            url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
           },
-          { section: 'privacy-approved-list' },
+          {
+            title:
+              'Check the published list and a self-submitted ETH withdrawal',
+            checked: '2026-12-18',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
+          },
         ],
       },
       take: {
