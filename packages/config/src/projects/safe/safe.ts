@@ -75,7 +75,7 @@ export const safe: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'Anyone can create an account, and anyone can submit a transaction once enough owners have signed it.',
         "Only an account's owners, and the modules they enable, can act for it or change its rules.",
         CROP_NOTES.passesWalkawayTest(

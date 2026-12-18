@@ -1,3 +1,4 @@
+import { PARTY_ORDER } from '@l2beat/config/build/common/parties'
 import { expect } from 'earl'
 import {
   getTooltipTriggerDescription,
@@ -6,15 +7,19 @@ import {
 import { PartiesCell } from './PartiesCell'
 
 describe(PartiesCell.name, () => {
-  const values = ['Public', 'App', 'Servers', 'Keyholders', 'Codebreaker'].map(
-    (name) => ({
-      name,
-      value: `Rating for ${name}`,
-      description: `Reason for ${name}`,
-      sentiment: 'warning' as const,
-      powers: { see: 'good', stop: 'UnderReview', take: 'warning' } as const,
-    }),
-  )
+  const values = PARTY_ORDER.map((id) => ({
+    id,
+    href: '#sovereignty-' + id,
+    name: id,
+    value: `Rating for ${id}`,
+    description: `Reason for ${id}`,
+    sentiment: 'warning' as const,
+    powers: {
+      see: { sentiment: 'good', text: '' },
+      stop: { sentiment: 'UnderReview', text: '' },
+      take: { sentiment: 'warning', text: '' },
+    } as const,
+  }))
 
   function description(isUnderReview: boolean) {
     const html = renderOnServer(

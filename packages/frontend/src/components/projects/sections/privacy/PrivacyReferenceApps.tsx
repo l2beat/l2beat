@@ -33,7 +33,13 @@ const CHIPS = {
 
 // LazyHydrate replaces the offscreen HTML on the first jump from the header.
 function openLinkedApp(details: HTMLDetailsElement | null) {
-  if (details && window.location.hash === `#${details.id}`) details.open = true
+  if (!details) return
+  const open = () => {
+    if (window.location.hash === `#${details.id}`) details.open = true
+  }
+  open()
+  window.addEventListener('hashchange', open)
+  return () => window.removeEventListener('hashchange', open)
 }
 
 /** The reference app first, then the other apps checked against it. */

@@ -84,7 +84,7 @@ export const interfold: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
     yellowWarning:
-      'Early mainnet: Interfold runs with an initial set of ciphernode operators, and only a few votes have taken place. ETHBEAT does not measure the anonymity set of past votes. The rating reflects the protocol design only.',
+      'Few votes have taken place. We have not measured how many voters could have cast each ballot. Small rounds can reveal more than the totals suggest.',
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -168,6 +168,8 @@ export const interfold: BaseProject = {
     },
   ],
   parties: interfoldParties({
+    safeA: discovery.getMultisigStats('InterfoldSafeA'),
+    safeB: discovery.getMultisigStats('InterfoldSafeB'),
     decryptionThreshold: voteCommittee.decryptionThreshold,
     members: voteCommittee.members,
   }),

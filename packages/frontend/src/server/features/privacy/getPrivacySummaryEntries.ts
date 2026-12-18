@@ -15,7 +15,6 @@ import {
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
 import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
-import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { getDb } from '~/server/database'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../layer2s/tvs/get7dTvsBreakdown'
@@ -44,6 +43,7 @@ export interface PrivacySummaryEntry {
   backgroundColor: RowBackgroundColor
   category: PrivacyCategory
   promise: PrivacyPromise
+  scope: string
   parties: PartyRosetteValue[]
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
@@ -173,6 +173,7 @@ function getPrivacySummaryBaseEntry(
     }),
     category: project.privacyInfo.category,
     promise: project.privacyInfo.promise,
+    scope: project.parties.scope,
     parties: getPartyRosetteValues(project.parties),
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
@@ -207,21 +208,9 @@ function getPoolsTracked(project: PrivacyProject): number {
   )
 }
 
-/** Break Sovereignty ties by tracking coverage and TVL. */
 function comparePrivacySummaryEntries(
   a: PrivacySummaryEntry,
   b: PrivacySummaryEntry,
-): number {
-  const order = compareSovereignty(a, b)
-  if (order !== 0) return order
-
-  if (a.isTracked !== b.isTracked) {
-    return a.isTracked ? -1 : 1
-  }
-
-  if (a.hasTvl !== b.hasTvl) {
-    return a.hasTvl ? -1 : 1
-  }
-
-  return (b.totalValueLockedUsd ?? 0) - (a.totalValueLockedUsd ?? 0)
+) {
+  return a.name.localeCompare(b.name, 'en')
 }

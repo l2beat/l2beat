@@ -39,8 +39,10 @@ export const REFERENCE_APP = {
   ],
 } satisfies ProjectPrivacyReferenceApp
 
-export function hinkalParties(v: { upgradeDelay: string }) {
+export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   return defineParties({
+    scope:
+      'Deposit ETH, pay another user and withdraw ETH on Ethereum. This path skips scheduled sends, deposit addresses and bridges.',
     public: {
       see: {
         sentiment: 'warning',
@@ -74,10 +76,22 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       see: {
         sentiment: 'bad',
         text: 'Hinkal can read your notes through extension updates that Chrome installs automatically.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Hinkal Wallet extension and update channel',
+          },
+        ],
       },
       take: {
         sentiment: 'bad',
-        text: 'New code gets the recovery phrase at the next unlock.',
+        text: 'An extension update can copy your recovery phrase at the next unlock.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+        ],
       },
     },
     servers: {
@@ -155,12 +169,19 @@ export function hinkalParties(v: { upgradeDelay: string }) {
       },
       stop: {
         sentiment: 'bad',
-        text: `The multisig can remove all relayers or install a verifier that rejects every proof after ${v.upgradeDelay}. Direct submission still needs a valid proof.`,
+        text: `The ${v.multisig} Safe can install a verifier that rejects every proof after ${v.upgradeDelay}. Submitting your own transaction cannot bypass it.`,
+        sources: [
+          { section: 'upgrades-and-governance' },
+          { contract: 'Hinkal' },
+        ],
       },
       take: {
         sentiment: 'bad',
-        text: `One Safe signer can spend leftover approvals or upgrade the deposit address factory immediately. Verifier changes take ${v.upgradeDelay}.`,
-        sources: [{ section: 'upgrades-and-governance' }],
+        text: `After ${v.upgradeDelay}, the ${v.multisig} Safe can replace the verifier with one that accepts invalid withdrawals.`,
+        sources: [
+          { contract: 'Hinkal', title: 'Verifier selection' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
     },
     codebreaker: {

@@ -14,6 +14,8 @@ const WALLET_LIBRARIES =
 const DOCS = 'https://docs.near-intents.org/'
 
 export const zcashNearIntentsParties = defineParties({
+  scope:
+    'Swap an Ethereum asset for ZEC in Vizor on Linux, hold shielded ZEC and swap back to a fresh Ethereum address.',
   public: {
     see: {
       sentiment: 'good',
@@ -58,10 +60,19 @@ export const zcashNearIntentsParties = defineParties({
     see: {
       sentiment: 'good',
       text: "Vizor's Linux release rebuilds from public source.",
+      sources: [
+        {
+          section: 'reference-app',
+          title: 'Linux release and build instructions',
+        },
+      ],
     },
     take: {
       sentiment: 'good',
-      text: 'Its code changes only when you install a release by hand.',
+      text: 'You choose when to install a new release.',
+      sources: [
+        { section: 'reference-app', title: 'Reference app and build details' },
+      ],
     },
   },
   servers: {
@@ -106,26 +117,60 @@ export const zcashNearIntentsParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Every Ethereum deposit and withdrawal depends on Intents Technology processing it offchain.',
+      text: 'Intents Technology can refuse a swap in either direction. You can still spend ZEC you already hold.',
+      sources: [
+        {
+          title: 'Vizor swap service',
+          url:
+            VIZOR +
+            'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
+        },
+        {
+          title: '1Click custody and refunds',
+          url: DOCS + 'security-compliance/terms-of-service',
+          checked: '2026-10-30',
+        },
+      ],
     },
     take: {
       sentiment: 'warning',
-      text: "During a swap Intents Technology holds the funds, and the app pays the deposit address Vizor's server returns.",
+      text: 'Vizor’s server supplies the deposit address. Intents Technology holds the funds during each swap.',
+      sources: [
+        {
+          title: 'Vizor swap service',
+          url:
+            VIZOR +
+            'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
+        },
+        {
+          title: '1Click custody and refunds',
+          url: DOCS + 'security-compliance/terms-of-service',
+          checked: '2026-10-30',
+        },
+      ],
     },
   },
   keyholders: {
     see: {
       sentiment: 'good',
-      text: 'Nobody holds a key into the shielded pool.',
+      text: 'Bridge operators have no viewing key for your other shielded payments.',
+      sources: [
+        {
+          title: 'Orchard viewing keys',
+          url: 'https://zips.z.cash/protocol/protocol.pdf#concreteorchardkeyagreement',
+        },
+      ],
     },
     stop: {
       sentiment: 'bad',
       text: 'Single keys can immediately lock any Verifier account or pause all swaps. Relaying Zcash headers requires staking 1,000 NEAR and waiting seven days. The Rainbow Bridge multisig can reject applicants.',
+      sources: [{ section: 'upgrades-and-governance' }],
     },
     take: {
       sentiment: 'warning',
-      text: 'NEAR multisigs can upgrade the bridge contracts at once, which reaches funds inside a swap.',
+      text: 'NEAR multisigs can replace the bridge contracts immediately and take funds in transit. Their authority ends once you receive shielded ZEC.',
       sources: [
+        { section: 'upgrades-and-governance' },
         {
           title: 'Any account can be locked by the multisig or a locker',
           url: INTENTS + 'defuse/src/contract/accounts/force.rs#L19-L33',
@@ -139,8 +184,8 @@ export const zcashNearIntentsParties = defineParties({
   },
   codebreaker: {
     see: {
-      sentiment: 'warning',
-      text: 'An elliptic-curve break links swaps sharing a viewing key. Vizor’s Enhance swap privacy uses one-time keys whose derivation still awaits review.',
+      sentiment: 'UnderReview',
+      text: 'Breaking elliptic curves links swaps that share a viewing key. We have not established whether Vizor’s one-time keys prevent this link.',
       sources: [
         {
           title: 'Orchard key agreement on the Pallas curve',

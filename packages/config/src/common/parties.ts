@@ -30,7 +30,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     keyholders: {
       label: 'Keyholders',
       description:
-        'whoever the protocol gives authority, including voters, signers and sequencers.',
+        'people the protocol authorises to act, including voters, signers and sequencers.',
     },
     codebreaker: {
       label: 'Codebreaker',
@@ -117,13 +117,14 @@ export function defineParties(config: PartiesConfig): ProjectParties {
     )
   }
   return {
+    scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {
       const byVerb: Partial<Record<PartyVerb, PartyCell>> = config[id]
       const cells = VERB_ORDER.flatMap((verb) => {
         const cell = byVerb[verb]
         return cell ? [{ ...cell, verb }] : []
       })
-      const { sentiment, verb } = cells.reduce((a, b) => {
+      const { sentiment, verb, verdict } = cells.reduce((a, b) => {
         if (a.sentiment === b.sentiment) {
           return VERB_PRIORITY[a.verb] > VERB_PRIORITY[b.verb] ? a : b
         }
@@ -135,7 +136,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
         sentiment,
         verb:
           sentiment === 'good' || sentiment === 'neutral' ? undefined : verb,
-        value: getPartyValue(id, sentiment, verb),
+        value: verdict ?? getPartyValue(id, sentiment, verb),
         cells,
       }
     }),

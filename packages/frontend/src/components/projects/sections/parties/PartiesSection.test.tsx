@@ -9,6 +9,7 @@ import { PartiesSection } from './PartiesSection'
 
 const low = { sentiment: 'good', text: 'No access.' } as const
 const parties = defineParties({
+  scope: 'Deposit and withdraw ETH on Ethereum.',
   public: { see: low },
   app: {
     see: low,
@@ -46,7 +47,10 @@ describe(PartiesSection.name, () => {
         '<path',
         `>${slice.label}</text>`,
       )
-      expect(html).toInclude(`id="${anchor}"`)
+      expect(html).toInclude(`id="${anchor}"`, parties.scope)
+      for (const cell of slice.cells) {
+        expect(html).toInclude(`id="${anchor}-${cell.verb}"`)
+      }
     }
   })
 

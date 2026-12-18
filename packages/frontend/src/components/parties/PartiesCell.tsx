@@ -18,6 +18,7 @@ interface Props {
   isUnderReview: boolean
   iconClassName?: string
   linkClassName?: string
+  scope?: string
   values: PartyRosetteValue[]
   /** The project page. */
   href: string
@@ -26,6 +27,7 @@ interface Props {
 /** The Sovereignty rosette, linking to its section on the project page. */
 export function PartiesCell({
   values,
+  scope,
   href,
   isUnderReview,
   iconClassName,
@@ -52,7 +54,12 @@ export function PartiesCell({
         {isUnderReview ? (
           <RiskAnalysisUnderReview title={PARTIES.title} />
         ) : (
-          <PowerTable values={values} />
+          <>
+            {scope && (
+              <p className="mb-2 max-w-80 text-paragraph-13">{scope}</p>
+            )}
+            <PowerTable values={values} />
+          </>
         )}
       </TooltipContent>
     </Tooltip>
@@ -86,7 +93,7 @@ function PowerTable({ values }: { values: PartyRosetteValue[] }) {
               )}
             </th>
             {verbs.map((verb) => {
-              const risk = value.powers[verb] ?? 'neutral'
+              const risk = value.powers[verb]?.sentiment ?? 'neutral'
               return (
                 <td key={verb} className="pt-2.5 text-center">
                   <span className="sr-only">{PARTY_RISK[risk]}</span>

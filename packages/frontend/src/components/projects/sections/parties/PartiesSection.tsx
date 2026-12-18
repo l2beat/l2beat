@@ -11,6 +11,7 @@ import { GrissiniStick } from '~/components/rosette/grissini/GrissiniStick'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { SvgIcon } from '~/icons/SvgIcon'
 import { ADVICE } from '~/pages/privacy/adviceUi'
+import { PRIVACY_METHODOLOGY_PATH } from '~/pages/privacy/methodology/paths'
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import { cn } from '~/utils/cn'
 import {
@@ -46,6 +47,7 @@ export function PartiesSection({
         />
         <div className="space-y-1 text-pretty text-paragraph-15 md:text-paragraph-16">
           <p className="font-semibold">{PARTY_INTRO}</p>
+          <p>{parties.scope}</p>
           {hasAdvice && (
             <p>
               We assume you follow the{' '}
@@ -55,6 +57,12 @@ export function PartiesSection({
               {referenceApp && ' with the reference app'}.
             </p>
           )}
+          <CustomLink
+            href={PRIVACY_METHODOLOGY_PATH}
+            className="text-paragraph-13"
+          >
+            How we rate each power
+          </CustomLink>
         </div>
       </div>
       {referenceApp ? (
@@ -111,19 +119,32 @@ function Party({ slice }: { slice: PartySlice }) {
       </div>
       <ul className="mt-1 divide-y divide-divider/60 md:mx-4">
         {slice.cells.map((cell) => (
-          <Power key={cell.verb} cell={cell} />
+          <Power
+            key={cell.verb}
+            id={`${getPartyBlockId(slice.id)}-${cell.verb}`}
+            cell={cell}
+          />
         ))}
       </ul>
     </li>
   )
 }
 
-function Power({ cell }: { cell: PartySlice['cells'][number] }) {
+function Power({
+  id,
+  cell,
+}: {
+  id: string
+  cell: PartySlice['cells'][number]
+}) {
   const sources = cell.sources?.filter((source) => 'url' in source)
   const sourceCount =
     sources?.length === 1 ? '1 source' : `${sources?.length ?? 0} sources`
   return (
-    <li className="flex items-start gap-2 py-3 md:gap-4">
+    <li
+      id={id}
+      className="flex scroll-mt-section-nav-card items-start gap-2 py-3 md:gap-4"
+    >
       <span
         className="flex h-5.5 w-12 shrink-0 items-center gap-1.5 font-semibold text-label-value-12 uppercase tracking-wide md:h-6 md:w-14 md:gap-2"
         title={PARTY_RISK[cell.sentiment]}

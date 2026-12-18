@@ -126,7 +126,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Privacy Pools v2 opened to the public on 2026-10-20 after a capped beta. We are still early, so the ratings rest on the design and ignore the small anonymity set.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Only approved deposits can provide cover. We have not measured how many match each payment.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

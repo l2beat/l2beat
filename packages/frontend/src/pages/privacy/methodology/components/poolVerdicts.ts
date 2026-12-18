@@ -1,9 +1,9 @@
 import type { Lens, PoolDesign } from './poolLensScene'
 
 export const POOL_VERDICT = {
-  good: 'Private',
+  good: 'Low exposure',
   warning: 'At risk',
-  bad: 'Exposed',
+  bad: 'High exposure',
 }
 export type PoolSentiment = keyof typeof POOL_VERDICT
 
@@ -59,7 +59,7 @@ export function getPoolVerdicts(
         }
       : {
           sentiment: 'good',
-          sees: 'Every request, each through a different Tor exit, so none points back to a sender.',
+          sees: 'The server sees Tor exit addresses. This example assumes requests carry no shared identifier.',
         },
     keyholders: design.viewingKeys
       ? {
@@ -79,12 +79,12 @@ function timing(caughtShare: number): PoolVerdict {
   if (caughtShare < 0.01) {
     return {
       sentiment: 'good',
-      sees: 'Timing gives away fewer than 1 in 100 withdrawals.',
+      sees: 'Fewer than 1 in 100 withdrawals has just one or two possible deposits.',
     }
   }
   return {
     sentiment: caughtShare < 0.25 ? 'warning' : 'bad',
-    sees: `Timing gives away about ${inHundred} in 100 withdrawals because too few coins are waiting.`,
+    sees: `About ${inHundred} in 100 withdrawals have just one or two possible deposits.`,
   }
 }
 

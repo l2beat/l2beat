@@ -18,6 +18,8 @@ const APP =
 export function tornadoCashParties(governanceDelay: number) {
   const notice = formatSeconds(governanceDelay, { fullUnit: true })
   return defineParties({
+    scope:
+      'Deposit a fixed denomination on Ethereum and withdraw to a fresh address without an onchain note backup.',
     public: {
       see: {
         sentiment: 'good',
@@ -53,7 +55,11 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       take: {
         sentiment: 'good',
-        text: `Governance can change tornadocash.eth after ${notice}. The pinned hash keeps your signing code fixed.`,
+        text: `Governance can redirect tornadocash.eth after ${notice}. Loading the reviewed IPFS hash directly keeps your signing code fixed.`,
+        sources: [
+          { title: 'Build and IPFS hash verification', url: RECIPE },
+          { section: 'upgrades-and-governance' },
+        ],
       },
     },
     servers: {
@@ -82,7 +88,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       stop: {
         sentiment: 'good',
-        text: 'You can switch relayers in settings. The switch can take a minute. If all disappear, any wallet can submit, but paying gas from your deposit wallet links it to the withdrawal.',
+        text: 'You can switch relayers in settings. If all disappear, submit the withdrawal yourself. Paying gas from an address linked to your deposit breaks privacy.',
         sources: [
           {
             title: 'Choosing a registered or custom relayer',
@@ -101,16 +107,28 @@ export function tornadoCashParties(governanceDelay: number) {
       take: {
         sentiment: 'good',
         text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+        sources: [
+          {
+            title: 'Public inputs bound to the proof',
+            url: CIRCUITS + 'withdraw.circom',
+          },
+          { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' },
+        ],
       },
     },
     keyholders: {
       see: {
         sentiment: 'good',
-        text: 'The pools are immutable. No admin can change what withdrawals reveal.',
+        text: 'The deployed pools have no upgrade mechanism. No administrator can change what a withdrawal reveals.',
+        sources: [
+          { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' },
+          { contract: 'WithdrawVerifier' },
+        ],
       },
       stop: {
         sentiment: 'good',
-        text: 'The pools cannot be paused.',
+        text: 'Anyone can withdraw with a valid proof. The pools have no pause function.',
+        sources: [{ contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' }],
       },
       take: {
         sentiment: noticeSentiment(governanceDelay, 'action'),

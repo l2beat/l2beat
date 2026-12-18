@@ -10,6 +10,8 @@ const HONK_README =
 
 export function payyParties(multisig: string) {
   return defineParties({
+    scope:
+      'Payy has halted settlement. These ratings cover historical transfers and whether holders can recover USDC on Ethereum.',
     public: {
       see: {
         sentiment: 'bad',
@@ -71,7 +73,13 @@ export function payyParties(multisig: string) {
       },
       take: {
         sentiment: 'bad',
-        text: 'That app holds the spending key.',
+        text: 'The closed Payy wallet holds your spending key. A malicious update could copy it.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+        ],
       },
     },
     servers: {
@@ -104,21 +112,49 @@ export function payyParties(multisig: string) {
       },
       stop: {
         sentiment: 'bad',
-        text: "Payy's backend can block a wallet or IP from its services.",
+        text: 'The backend can deny access by wallet or IP. Switching endpoints cannot restore settlement.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+          { contract: 'RollupV1' },
+        ],
       },
       take: {
         sentiment: 'warning',
-        text: 'Payy holds the keys to payment links and ramp notes. Opening a payment link also sends its redeem secret to analytics.',
+        text: 'Payy holds keys to payment links and ramp notes. Opening a payment link also exposes its secret to analytics.',
+        sources: [
+          {
+            title: 'Payment link secret',
+            url: PAYY + 'pkg/parse-link/src/lib.rs#L50-L56',
+          },
+          {
+            title: 'Link analytics',
+            url: PAYY + 'app/packages/link/src/config/posthog.ts#L10-L18',
+          },
+        ],
       },
     },
     keyholders: {
       see: {
         sentiment: 'good',
-        text: 'Proving a batch requires note commitments and the public spend graph. Payy learns the owners through its separate registry.',
+        text: 'Batch proofs contain commitments. Payy learns note owners separately when the app reports notes to its backend.',
+        sources: [
+          {
+            title: 'Notes reported to Payy',
+            url: PAYY + 'pkg/guild-interface/src/notes/create.rs#L36-L45',
+          },
+          { contract: 'RollupV1' },
+        ],
       },
       stop: {
         sentiment: 'bad',
-        text: 'Payy’s sole prover can exclude individual payments. Settlement has halted.',
+        text: 'Only Payy can prove new batches. Settlement has halted.',
+        sources: [
+          { contract: 'RollupV1', title: 'Who can submit state updates' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
       take: {
         sentiment: 'bad',
@@ -134,8 +170,12 @@ export function payyParties(multisig: string) {
     codebreaker: {
       see: {
         sentiment: 'bad',
-        text: 'An elliptic-curve break adds nothing to the public spend graph. The graph already links notes.',
+        text: 'The public spend graph already reveals amounts along paths without splits or merges. Breaking elliptic curves leaves the note hashes intact.',
         sources: [
+          {
+            title: 'Inferring amounts from the spend graph',
+            url: 'https://sekuba.github.io/payy-graph/',
+          },
           {
             title: 'Note commitment and owner address are Poseidon hashes',
             url: PAYY + 'noir/common/src/note.nr#L8-L22',

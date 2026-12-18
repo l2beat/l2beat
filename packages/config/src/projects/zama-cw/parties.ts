@@ -18,6 +18,8 @@ export function zamaCwParties(v: {
   coprocessorSignerCount: number
 }) {
   return defineParties({
+    scope:
+      'Wrap USDC, transfer cUSDC privately and unwrap it on Ethereum. The ratings exclude swaps and yield vaults.',
     public: {
       see: {
         sentiment: 'warning',
@@ -85,6 +87,13 @@ export function zamaCwParties(v: {
       take: {
         sentiment: 'bad',
         text: 'Zama can change the amount before encryption. Your wallet signs an opaque value and cannot check how much leaves your balance.',
+        sources: [
+          {
+            section: 'reference-app',
+            title: 'Reference app and build details',
+          },
+          { contract: 'ConfidentialUSDCWrapper' },
+        ],
       },
     },
     servers: {
@@ -105,12 +114,31 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'Zama can refuse screening or relay access. Zama distributes the self-hosted relay on request. Direct submission to the Gateway remains unverified.',
+        text: 'The app requires Zama’s screening and relay. The Gateway accepts direct requests for a fee. Completing a transfer without the relay remains unverified.',
         sources: [
           {
-            title: 'Access to Zama’s relay and self-hosting',
-            url: 'https://docs.zama.org/protocol/sdk/guides/relayer-api-keys',
-            checked: '2026-12-02',
+            contract: 'ProtocolPayment',
+            title: 'ZAMA fees charged to the sender',
+          },
+          {
+            title: 'The relay address is fixed in the app',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/1fuixkinxkmy-.js',
+            checked: '2026-12-16',
+          },
+          {
+            title: 'The app screens the connected address',
+            url: 'https://app.zama.org/_next/static/immutable/chunks/2qr3bc5e4-xfl.js',
+            checked: '2026-12-16',
+          },
+          {
+            contract: 'InputVerification',
+            title:
+              'verifyProofRequest takes inputs from any sender that pays the ZAMA fee',
+          },
+          {
+            contract: 'Decryption',
+            title:
+              'Decryption requests come from any sender that pays the ZAMA fee',
           },
         ],
       },
@@ -150,11 +178,21 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'bad',
-        text: `Each encrypted input needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors. The token owner can block users. A wrapper can also enforce the underlying token’s blacklist.`,
+        text: `Encrypted inputs need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessor signatures. The cUSDC wrapper enforces USDC’s blacklist. Any Gateway pauser can halt transfers.`,
+        sources: [
+          { contract: 'ConfidentialUSDCWrapper' },
+          { contract: 'InputVerification' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
       take: {
         sentiment: 'bad',
-        text: `Governance can upgrade wrappers immediately. Any ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can release funds, and without a quorum no unwrap finishes.`,
+        text: `Governance can upgrade wrappers immediately. Any ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can authorize an incorrect payout. Without a quorum, you cannot unwrap.`,
+        sources: [
+          { contract: 'KMSVerifier' },
+          { contract: 'ConfidentialUSDCWrapper' },
+          { section: 'upgrades-and-governance' },
+        ],
       },
     },
     codebreaker: {
@@ -190,11 +228,11 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Reject the analytics prompt, so Google Analytics and Sentry receive nothing.',
+    text: 'Decline the prompt to share analytics with Google Analytics and Sentry.',
   },
   {
     name: 'Pay',
-    text: 'Pay and get paid inside the confidential token, since wraps and unwraps show their amounts. Transfer often, even zero amounts, so your balance stops matching your wraps. Skip swaps and vaults. Swap quotes disclose the amount to Zama and set the minimum payout. Vaults share balances with Merkl by default.',
+    text: 'Pay and get paid inside the confidential token, since wraps and unwraps show their amounts. Skip swaps and vaults. Swap quotes disclose the amount to Zama and set the minimum payout. Vaults share balances with Merkl by default.',
   },
   {
     name: 'Unwrap',

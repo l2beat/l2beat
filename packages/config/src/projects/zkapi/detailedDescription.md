@@ -1,14 +1,12 @@
-zkAPI lets the user prepay AI usage with ETH and chat without revealing which deposit pays for which request. Deposits and withdrawals are public, and the model provider can read the user's prompts.
-
-Users trust Open Anonymity, which runs the service and owns the vault, and the inference providers behind OpenRouter. The operator approves withdrawals and sees each request's time and budget tier. The owner can pause the vault, and expired deposits fall to its treasury. Without the operator, the user can start a {{challengePeriod}} escape while the vault is unpaused and the note active. The operator can cancel an escape from a balance the user already spent from by withholding a signed update.
+With zkAPI you deposit ETH and pay for AI requests without sending the deposit ID with each request. Deposits and withdrawals are public. Open Anonymity sees the time and budget tier of each request. The model provider can read your prompts.
 
 ### Architecture
 
 Open Anonymity verifies request proofs before issuing API keys. Its signing keys are fixed in the vault. A new key requires proof that the user's balance covers a budget of at least {{requestChargeCap}} ETH.
 
-The user's app keeps the exact balance locally. The operator receives a commitment to the user's deposit. Initially, the balance equals the deposit.
+Your app stores the balance locally. The operator receives a cryptographic commitment to the deposit.
 
-The commitment is homomorphic: the operator subtracts a known charge without reading the balance and signs the result. The app checks both and stores the new state.
+The operator can subtract a charge from the commitment and sign the result without reading the balance. The app checks the charge and signature and stores the new balance.
 
 The operator also runs the indexer and a challenger that disputes escapes from outdated balances.
 
@@ -22,7 +20,7 @@ The operator also runs the indexer and a challenger that disputes escapes from o
 
 ### Keys
 
-Losing the note secret and latest signed balance that are saved by the app loses the funds.
+Keep the note secret and latest signed balance saved by the app. You need both to recover unused ETH on your own.
 
 ### App
 
@@ -34,7 +32,9 @@ OpenRouter and the model provider can read prompts and responses and link reques
 
 ### Exits
 
-**Escape.** Without a cooperative close, the user starts an escape with their latest signed balance and finalizes it after {{challengePeriod}}. The operator can cancel it with a request proof for that balance, which publishes that request's link. While the owner pauses the vault, no one can start an escape, but one already started still finalizes.
+If Open Anonymity refuses to close your note, you can request an escape while the vault is unpaused and the note is active. Submit your latest signed balance. A later pause cannot stop a pending escape. Anyone can finalize it after {{challengePeriod}} unless the operator challenges it.
+
+A valid challenge proves you used that balance for a request. It links the request to your deposit and returns the note to active status. You need an updated signature to try again. If the note expires while active, anyone can send its balance to the treasury.
 
 ### Compliance
 

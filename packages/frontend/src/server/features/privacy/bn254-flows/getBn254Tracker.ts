@@ -40,7 +40,7 @@ function getKeyholderControl(
     ?.cells.find((c) => c.verb === 'take')
   assert(take, 'Missing Keyholders take assessment')
   return {
-    value: getPartyValue('keyholders', take.sentiment, 'take'),
+    value: take.verdict ?? getPartyValue('keyholders', take.sentiment, 'take'),
     sentiment: take.sentiment,
     description: take.text,
   }

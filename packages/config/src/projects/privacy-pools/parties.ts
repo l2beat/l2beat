@@ -16,11 +16,14 @@ const CIRCUITS =
 
 export function privacyPoolsParties(multisig: string) {
   return defineParties({
+    scope:
+      'Deposit ETH on Ethereum and withdraw to a fresh address after approval. A public ragequit returns funds to the depositor.',
     public: {
       see: {
         sentiment: 'good',
-        text: 'A relayed withdrawal of a common amount hides among all approved deposits of its pool.',
+        text: 'A withdrawal can come from approved deposits with enough value left to cover it.',
         sources: [
+          { section: 'privacy-approved-list' },
           { contract: 'PrivacyPoolsEntrypoint' },
           { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
           {
@@ -91,27 +94,37 @@ export function privacyPoolsParties(multisig: string) {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'Ambire needs a relayer. The pool accepts direct withdrawals, but independent recovery and submission from an Ambire phrase remain unverified.',
+        text: 'Ambire tries two relayers. You can submit a proof directly with an unlinked gas wallet. Independent recovery of the latest approved list remains unverified.',
         sources: [
           {
-            contract: 'PrivacyPoolETH',
-            title: 'Direct withdrawal with a proof bound to the caller',
+            title: 'Ambire lists two relayers',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L77-L80',
+          },
+          {
+            title:
+              'Every listed relayer is asked, and one that fails is dropped',
+            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L191',
+          },
+          {
+            title: 'Notes derive from a signature by the phrase’s key',
+            url: KOHAKU + 'account/signature-keys.ts#L128-L147',
           },
           {
             title: 'Pool history from the RPC if the snapshot fails',
             url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L94',
           },
           {
-            title: 'Approved list from the latest onchain IPFS reference',
-            url: KOHAKU + 'data/ipfsAsp.service.ts#L26-L51',
+            contract: 'PrivacyPoolsEntrypoint',
+            title:
+              'updateRoot publishes the IPFS reference of each approved list',
           },
           {
             title: 'Local withdrawal proof',
             url: KOHAKU + 'state/thunks/withdrawThunk.ts#L42-L122',
           },
           {
-            title: 'Relayer selection',
-            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
+            contract: 'PrivacyPoolETH',
+            title: 'Direct withdrawal with a proof bound to the caller',
           },
         ],
       },

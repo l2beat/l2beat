@@ -1,3 +1,4 @@
+import type { PartyVerb } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
@@ -7,9 +8,20 @@ import {
 import { useMemo } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
 import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
-import { PARTY_INTRO, PARTY_RATING } from '~/components/parties/partyDetails'
+import {
+  PARTY_INTRO,
+  PARTY_RATING,
+  PARTY_RISK,
+  PARTY_VERBS,
+  type PartyRosetteValue,
+} from '~/components/parties/partyDetails'
 import { BasicTable } from '~/components/table/BasicTable'
 import {
   ProjectNameCell,
@@ -22,8 +34,10 @@ import { withChangeSort } from '~/components/table/sorting/changeSortColumn'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
+import { cn } from '~/utils/cn'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { toPrivacyProjectCellProject } from '../../toPrivacyProjectCellProject'
-import { compareSovereignty } from '../compareSovereignty'
+import { getPowerRank } from '../compareSovereignty'
 import {
   PRIVACY_SUMMARY_OPTIONAL_COLUMNS as OPTIONAL_COLUMNS,
   type PrivacySummaryOptionalColumn,
@@ -41,17 +55,19 @@ function MetricCell({ children }: { children: React.ReactNode }) {
 }
 
 export function PrivacySummaryTable({
+  power,
   entries,
   hiddenColumns,
   anonymitySetTooltip,
 }: {
+  power: PartyVerb | 'all'
   entries: PrivacySummaryEntry[]
   hiddenColumns: PrivacySummaryOptionalColumn[]
   anonymitySetTooltip: string | undefined
 }) {
   const columns = useMemo(
-    () => getColumns(anonymitySetTooltip),
-    [anonymitySetTooltip],
+    () => getColumns(anonymitySetTooltip, power, entries[0]?.parties ?? []),
+    [anonymitySetTooltip, power, entries],
   )
   const table = useTable('PrivacySummaryTable', {
     data: entries,
@@ -66,17 +82,19 @@ export function PrivacySummaryTable({
         left: ['#', 'logo'],
       },
     },
-    // The server already hands the entries over in Sovereignty order; starting the
-    // table on the same column marks its arrow so the ordering is visible.
     initialState: {
-      sorting: [{ id: PARTIES.sectionId, desc: false }],
+      sorting: [{ id: 'name', desc: false }],
     },
   })
 
   return <BasicTable table={table} />
 }
 
-function getColumns(anonymitySetTooltip: string | undefined) {
+function getColumns(
+  anonymitySetTooltip: string | undefined,
+  power: PartyVerb | 'all',
+  parties: PartyRosetteValue[],
+) {
   return [
     ...getCommonProjectColumns(columnHelper, (row) => row.href),
     columnHelper.accessor('name', {
@@ -100,29 +118,33 @@ function getColumns(anonymitySetTooltip: string | undefined) {
           </ProjectNameInfoTooltip>
         )
       },
-      enableSorting: false,
+      sortDescFirst: false,
       meta: {
         cellClassName: 'pl-4',
         headClassName: 'pl-4',
       },
     }),
-    columnHelper.accessor('parties', {
-      id: PARTIES.sectionId,
-      header: PARTIES.title,
-      cell: (ctx) => (
-        <PartiesCell
-          values={ctx.getValue()}
-          href={ctx.row.original.href}
-          isUnderReview={ctx.row.original.isUnderReview}
-        />
-      ),
-      sortDescFirst: false,
-      sortingFn: (a, b) => compareSovereignty(a.original, b.original),
-      meta: {
-        align: 'center',
-        tooltip: `${PARTY_INTRO} ${PARTY_RATING}`,
-      },
-    }),
+    ...(power === 'all'
+      ? [
+          columnHelper.accessor('parties', {
+            id: PARTIES.sectionId,
+            header: PARTIES.title,
+            cell: (ctx) => (
+              <PartiesCell
+                values={ctx.getValue()}
+                scope={ctx.row.original.scope}
+                href={ctx.row.original.href}
+                isUnderReview={ctx.row.original.isUnderReview}
+              />
+            ),
+            enableSorting: false,
+            meta: {
+              align: 'center',
+              tooltip: `${PARTY_INTRO} ${PARTY_RATING}`,
+            },
+          }),
+        ]
+      : getPowerColumns(parties, power)),
     ...withChangeSort(
       columnHelper,
       columnHelper.accessor('totalValueLockedUsd', {
@@ -196,4 +218,75 @@ function getColumns(anonymitySetTooltip: string | undefined) {
       },
     ),
   ]
+}
+
+// Privacy projects share the same roles and applicable powers.
+function getPowerColumns(parties: PartyRosetteValue[], verb: PartyVerb) {
+  return parties.flatMap(({ id, name, href, powers }, index) => {
+    if (!powers[verb]) return []
+    const title =
+      id === 'codebreaker'
+        ? verb === 'take'
+          ? 'Trusted setup'
+          : 'Archive'
+        : name
+    return [
+      columnHelper.accessor(
+        (entry) =>
+          getPowerRank(
+            entry.isUnderReview
+              ? 'UnderReview'
+              : entry.parties[index]?.powers[verb]?.sentiment,
+          ),
+        {
+          id: `${verb}-${id}`,
+          header: title,
+          sortDescFirst: false,
+          sortUndefined: 'last',
+          meta: { align: 'center' },
+          cell: ({ row }) => {
+            const entry = row.original
+            const cell = entry.isUnderReview
+              ? undefined
+              : entry.parties[index]?.powers[verb]
+            const risk = cell?.sentiment ?? 'UnderReview'
+            const label = `${title}, ${PARTY_VERBS[verb]}, ${PARTY_RISK[risk]}`
+            return (
+              <Tooltip>
+                <TooltipTrigger asChild disabledOnTouch>
+                  <TableLink
+                    aria-label={label}
+                    href={`${entry.href}${href}-${verb}`}
+                    className="justify-center"
+                  >
+                    {risk === 'neutral' || risk === 'UnderReview' ? (
+                      <span className="text-secondary">
+                        {risk === 'neutral' ? '–' : '?'}
+                      </span>
+                    ) : (
+                      <span
+                        className={cn(
+                          'block size-3 rounded-xs',
+                          sentimentToOpaqueBgColor(risk),
+                        )}
+                      />
+                    )}
+                  </TableLink>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <div className="font-semibold">{label}</div>
+                  <p>{cell?.text}</p>
+                  {cell && (
+                    <p className="mt-2 text-paragraph-13 text-secondary">
+                      {entry.scope}
+                    </p>
+                  )}
+                </TooltipContent>
+              </Tooltip>
+            )
+          },
+        },
+      ),
+    ]
+  })
 }
