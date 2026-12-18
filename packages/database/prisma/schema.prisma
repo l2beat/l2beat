@@ -101,6 +101,9 @@ model UopsGap {
   selector           String    @db.VarChar(10)
   /// The UTC day of the first block it was seen in
   firstSeen          DateTime  @db.Timestamp(6)
+  /// The UTC day of the last block it was seen in. The row is deleted by
+  /// this day alone, so a delete cannot miss a sighting saved beside it
+  lastSeen           DateTime  @db.Timestamp(6)
   exampleTxHash      String    @db.VarChar(66)
   exampleBlockNumber Int
   /// The smart account the example user operation called
