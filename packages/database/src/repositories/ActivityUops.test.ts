@@ -64,7 +64,9 @@ describeDatabase('Activity UOPS updates', (db) => {
 
   // Why: a row lock does not stop an insert, and the locking statement
   // cannot see a row committed while it waited.
-  it('reads a configuration added while it waited for the lock', async () => {
+  // Why: the first writer of an indexer has no row to lock, so a row lock
+  // would let two of them through at once.
+  it('reads the first configuration, added while it waited for the lock', async () => {
     const config = (id: string) => ({
       id: id.repeat(12),
       indexerId: 'indexer',
@@ -74,7 +76,6 @@ describeDatabase('Activity UOPS updates', (db) => {
       maxHeight: 2,
     })
     await db.indexerConfiguration.insertMany([
-      config('a'),
       { ...config('c'), indexerId: 'other' },
     ])
     let locked = () => {}
@@ -95,9 +96,6 @@ describeDatabase('Activity UOPS updates', (db) => {
     await new Promise((resolve) => setTimeout(resolve, 200))
     release()
     await writer
-    expect((await reader).map((c) => c.id).sort()).toEqual([
-      'a'.repeat(12),
-      'b'.repeat(12),
-    ])
+    expect((await reader).map((c) => c.id)).toEqual(['b'.repeat(12)])
   })
 })
