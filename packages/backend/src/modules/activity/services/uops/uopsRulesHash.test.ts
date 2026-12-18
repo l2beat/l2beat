@@ -20,9 +20,16 @@ describe('UOPS_RULES_HASH', () => {
           .update(code(resolve(shared, file)))
           .update('\0')
     }
-    hash.update(code(resolve(__dirname, 'RpcUopsAnalyzer.ts')))
-    // The one file the rules import from outside their folder
-    hash.update(code(resolve(shared, '../tools/BinaryReader.ts')))
+    for (const file of [
+      resolve(__dirname, 'RpcUopsAnalyzer.ts'),
+      // The one file the rules import from outside their folder
+      resolve(shared, '../tools/BinaryReader.ts'),
+      // What a project's count adjustment does to a counted block
+      resolve(__dirname, '../../utils/assessCount.ts'),
+      resolve(__dirname, '../txs/BlockTxsCountService.ts'),
+    ]) {
+      hash.update(code(file))
+    }
     expect(hash.digest('hex')).toEqual(UOPS_RULES_HASH)
   })
 })

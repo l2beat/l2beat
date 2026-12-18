@@ -265,7 +265,9 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       if (now.requests.length === 0) return from
       assert(
         now.requests.length === requests.length &&
-          now.allowDecrease === allowDecrease,
+          // A day that passed without the right to decrease passes with it too.
+          (now.allowDecrease === allowDecrease ||
+            (now.allowDecrease && typeof recounted === 'object')),
         'Backfill requests changed during the recount',
       )
       this.advancing = requests

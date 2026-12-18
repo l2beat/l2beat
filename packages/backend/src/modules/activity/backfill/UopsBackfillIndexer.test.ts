@@ -43,6 +43,19 @@ const hours = [firstDay, lastDay].flatMap((day) =>
   })),
 )
 
+const call = {
+  target: zeroAddress,
+  allowFailure: false,
+  callData: '0x12345678',
+} as const
+const threeCalls = encodeFunctionData({
+  abi: parseAbi([
+    'function aggregate3((address target, bool allowFailure, bytes callData)[] calls)',
+  ]),
+  functionName: 'aggregate3',
+  args: [[call, call, call]],
+})
+
 describeDatabase(UopsBackfillIndexer.name, (db) => {
   let messages: string[]
   const limit = { queueLength: 0, effectiveCallsPerMinute: 1000000 }
@@ -173,19 +186,7 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     }
   }
   it('automatically corrects a missed batch without changing transactions or coverage', async () => {
-    const call = {
-      target: zeroAddress,
-      allowFailure: false,
-      callData: '0x12345678',
-    } as const
-    const data = encodeFunctionData({
-      abi: parseAbi([
-        'function aggregate3((address target, bool allowFailure, bytes callData)[] calls)',
-      ]),
-      functionName: 'aggregate3',
-      args: [[call, call, call]],
-    })
-    batch = () => data
+    batch = () => threeCalls
     const worker = await start([{ id, projectId, firstDay, lastDay }])
     expect(await worker.update(first, first + 1)).toEqual(first)
     expect(await cursor()).toEqual(first)
@@ -421,6 +422,21 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     const worker = await start([{ ...forbids, cancelled: true }, second, third])
     await worker.update(first, first)
     expect((await published()).days[0].uopsCount).toEqual(2)
+  })
+
+  it('publishes a day that passed while a veto on it was lifted', async () => {
+    const forbids = { ...range, allowDecrease: false }
+    await start([forbids])
+    project.adjustCountHash = 'changed'
+    const second = { ...range, id: 'second' }
+    const worker = await start([forbids, second])
+    batch = () => threeCalls
+    onBlock = async (n) => {
+      if (n === 11) await start([{ ...forbids, cancelled: true }, second])
+    }
+    await worker.update(first, first)
+    expect((await published()).days[0].uopsCount).toEqual(6)
+    expect(await cursor('second')).toEqual(first)
   })
 
   it('does not recreate hours pruned during the recount', async () => {

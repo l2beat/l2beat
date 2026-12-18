@@ -33,7 +33,7 @@ curl -s -H "Authorization: $BACKOFFICE_AUTH_TOKEN" \
 
 ## Correcting published UOPS
 
-When changing counting code, run the following from `packages/backend` and copy the new SHA-256 digest from the failing assertion into `src/modules/activity/services/uops/uopsRulesHash.ts`. Run the test again. The digest covers the shared rule sources, `RpcUopsAnalyzer.ts` and `tools/BinaryReader.ts` without their comments, types and formatting, and leaves out test files. A rule that imports another file from outside this folder has to add it to the test.
+When changing counting code, run the following from `packages/backend` and copy the new SHA-256 digest from the failing assertion into `src/modules/activity/services/uops/uopsRulesHash.ts`. Run the test again. The digest covers the shared rule sources, `RpcUopsAnalyzer.ts`, `tools/BinaryReader.ts` and the count adjustment code (`assessCount.ts`, `BlockTxsCountService.ts`) without their comments, types and formatting, and leaves out test files. A rule that imports another file from outside this folder has to add it to the test.
 
 ```sh
 pnpm exec mocha --no-config --node-option import=tsx src/modules/activity/services/uops/uopsRulesHash.test.ts
