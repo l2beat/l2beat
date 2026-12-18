@@ -156,6 +156,12 @@ describe(getPostQuantumInfo.name, () => {
           receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
         },
         {
+          ...contract(PROXY, 'NxvMultisig', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          receivedPermissions: [{ permission: 'interact', from: BRIDGE }],
+        },
+        {
           type: 'Contract',
           address: MULTISIG,
           name: 'SecurityCouncil',
@@ -213,6 +219,13 @@ describe(getPostQuantumInfo.name, () => {
         actorType: 'safe',
       },
       {
+        address: PROXY,
+        name: 'NxvMultisig',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'multisig',
+      },
+      {
         address: MULTISIG,
         name: 'SecurityCouncil',
         primitives: ['ECDSA'],
@@ -226,6 +239,82 @@ describe(getPostQuantumInfo.name, () => {
         primitives: ['ECDSA'],
         kind: 'signerMigration',
         actorType: 'eoa',
+      },
+    ])
+  })
+
+  it('classifies an NXV proxy as a multisig signer only when verified, matching the NXV template, permissioned, and not excluded', () => {
+    const verifiedDirect = address(20)
+    const permissionless = address(21)
+    const unverified = address(22)
+    const changedSingleton = address(23)
+    const changedNoPrecompile = address(24)
+    const excluded = address(25)
+
+    const result = getPostQuantumInfo(
+      [
+        {
+          ...contract(verifiedDirect, 'VerifiedDirectNxv', []),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          directlyReceivedPermissions: [{ permission: 'act', from: BRIDGE }],
+        },
+        {
+          ...contract(permissionless, 'PermissionlessNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+        },
+        {
+          ...contract(unverified, 'UnverifiedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          unverified: true,
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(changedSingleton, 'ChangedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(changedNoPrecompile, 'ChangedUnscannedNxv', []),
+          proxyType: 'NXV proxy',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+        {
+          ...contract(excluded, 'ExcludedNxv', ['ecrecover']),
+          proxyType: 'NXV proxy',
+          template: 'NXV',
+          receivedPermissions: [{ permission: 'upgrade', from: BRIDGE }],
+        },
+      ],
+      patch({ exclude: [excluded] }),
+      verdicts([unverified, NO_CALLER], [changedSingleton, NO_CALLER]),
+    )
+
+    expect(result.contracts).toEqual([
+      {
+        address: verifiedDirect,
+        name: 'VerifiedDirectNxv',
+        primitives: ['ECDSA'],
+        kind: 'signerMigration',
+        actorType: 'multisig',
+      },
+      {
+        address: unverified,
+        name: 'UnverifiedNxv',
+        primitives: ['ECDSA'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
+      },
+      {
+        address: changedSingleton,
+        name: 'ChangedNxv',
+        primitives: ['ECDSA'],
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['no modeled caller path'],
       },
     ])
   })
@@ -386,6 +475,53 @@ describe(getPostQuantumInfo.name, () => {
             actors: ['Board'],
           },
         ],
+      },
+    ])
+  })
+
+  it('classifies direct and inherited standalone retirement steps as protocolUpgrade', () => {
+    const standalone = ChainSpecificAddress.random()
+    const child = ChainSpecificAddress.random()
+    const validator = ChainSpecificAddress.random()
+    const retireStep = {
+      via: standalone,
+      operation: 'retire' as const,
+      actors: [validator],
+    }
+    const result = getPostQuantumInfo(
+      [
+        contract(standalone, 'HyperliquidBridge', ['ecrecover']),
+        contract(child, 'PinnedVerifier', ['bn254Pairing']),
+        { type: 'EOA', address: validator, name: 'HotValidator' },
+      ],
+      patch({}),
+      verdicts(
+        [standalone, { verdict: 'replaceable', replacedVia: [retireStep] }],
+        [child, { verdict: 'replaceable', replacedVia: [retireStep] }],
+      ),
+    )
+    const expectedRef = {
+      parentAddress: standalone,
+      parentName: 'HyperliquidBridge',
+      operation: 'retire' as const,
+      actors: ['HotValidator'],
+    }
+    expect(result.contracts).toEqual([
+      {
+        address: standalone,
+        name: 'HyperliquidBridge',
+        primitives: ['ECDSA'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [expectedRef],
+      },
+      {
+        address: child,
+        name: 'PinnedVerifier',
+        primitives: ['BN254'],
+        kind: 'protocolUpgrade',
+        mutability: 'replaceable',
+        replacedVia: [expectedRef],
       },
     ])
   })

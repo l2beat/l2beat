@@ -1,10 +1,15 @@
 {
   "name": "derivev3",
-  "timestamp": 1794850814,
-  "configHash": "0x993852e23cac6bc68424f957003b985b217afe4ac83ab038e2b735a18c6d1e54",
+  "timestamp": 1797419720,
+  "configHash": "0x1159136a7d90ead2293f5a77721003f928c527eeb0d6e9de62a6ed14987792ac",
   "entries": [
     {
       "address": "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x0a03D5B6bAb06F3dCeac6B313e23117EADc1d17f",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -22,7 +27,7 @@
         "0xdd8ec07f87f722860fc7bc13d58cdf22e5a4c9f819dde1856586684b8e0ea9d5"
       ],
       "proxyType": "immutable",
-      "description": "A timelock with access control. The current minimum delay is 4h.",
+      "description": "A timelock with access control. The current minimum delay is 1d.",
       "deployerAddress": "eth:0xA82994cc5e9D94FED2916f762e03245FcBE79f23",
       "sinceTimestamp": 1790840771,
       "sinceBlock": 26096063,
@@ -81,8 +86,8 @@
           "eth:0x87327f19d857ae3530169acEa0EDd4ab1064229E"
         ],
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
-        "getMinDelay": 14400,
-        "getMinDelayFormatted": "4h",
+        "getMinDelay": 86400,
+        "getMinDelayFormatted": "1d",
         "Proposer": ["eth:0x169a99B9958386a5D91E732Ed08B344946A92391"],
         "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
       },
@@ -128,13 +133,15 @@
           "eth:0x87327f19d857ae3530169acEa0EDd4ab1064229E"
         ],
         "$precompiles": ["ecrecover"],
-        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
         "$threshold": 3,
         "domainSeparator": "0xc7c714769d8b67af1996ebc2ac5eda9f558f39f84f65c46cb34170fdcd2de2c2",
         "getChainId": 1,
-        "GnosisSafe_modules": [],
+        "GnosisSafe_modules": [
+          "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD"
+        ],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 174,
+        "nonce": 214,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -143,7 +150,27 @@
       }
     },
     {
+      "address": "eth:0x18e756fc6c3eA8200c97C4a9B32179fA9D698000",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x192b678f988738E7F5e2641B3EF0cde603566705",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x1A169Cd7f2a7B49FaE36B474Fc53A5AbB14C7E8d",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x275065450ecB7F1b5f6919C4508029fb3Acd6aF4",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -169,6 +196,11 @@
       "implementationNames": {
         "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781": "ProxyAdmin"
       }
+    },
+    {
+      "address": "eth:0x2D067Fb91902425178bd464543D9261487E052b4",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "SpotVault",
@@ -230,11 +262,57 @@
       }
     },
     {
+      "address": "eth:0x362eA212c0E4Ea18813A416B23E4f5FA65A10e9a",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "SP1VerifierGateway",
       "address": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
       "type": "Reference",
       "targetType": "Contract",
       "targetProject": "shared-sp1"
+    },
+    {
+      "address": "eth:0x3fB19Cca01054Eb0E7Cbd7544993408672E1bc96",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "RemoveGuardModule",
+      "address": "eth:0x466ba3323793c1244563fb81383F92b056d46E75",
+      "type": "Contract",
+      "template": "derivev3/RemoveGuardModule",
+      "sourceHashes": [
+        "0x683ead0c8f2335983d28a4903822c07a747adebfb30107cafff80d330948d639"
+      ],
+      "proxyType": "immutable",
+      "description": "Safe module that can only remove the transaction guard of eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.",
+      "deployerAddress": "eth:0xde71be8feEF1fc3fF409398C056fABc9F1dEd1F6",
+      "sinceTimestamp": 1796639855,
+      "sinceBlock": 26577786,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5F8D40613d49179376a200cc808d322f4331453a",
+          "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"
+        ],
+        "$immutable": true,
+        "currentGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
+        "DELAY": 604800,
+        "delayFormatted": "7d",
+        "readyAt": 0,
+        "recoverer": "eth:0x5F8D40613d49179376a200cc808d322f4331453a",
+        "safe": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"
+      },
+      "fieldMeta": {
+        "readyAt": {
+          "severity": "MEDIUM",
+          "description": "Time from which a queued guard removal can be executed, zero when none is queued."
+        }
+      },
+      "implementationNames": {
+        "eth:0x466ba3323793c1244563fb81383F92b056d46E75": "RemoveGuardModule"
+      }
     },
     {
       "name": "ProxyAdmin",
@@ -344,12 +422,14 @@
           "eth:0x5F8D40613d49179376a200cc808d322f4331453a"
         ],
         "$precompiles": ["ecrecover"],
-        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
         "$threshold": 1,
         "domainSeparator": "0x2e9eb6561e5ec36b90ce48d58041a29bf70627c027020f7a28e1fc75865b3aa4",
-        "GnosisSafe_modules": [],
+        "GnosisSafe_modules": [
+          "eth:0x466ba3323793c1244563fb81383F92b056d46E75"
+        ],
         "multisigThreshold": "1 of 2 (50%)",
-        "nonce": 30,
+        "nonce": 54,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -376,27 +456,34 @@
         "$immutable": false,
         "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
         "$members": [
-          "eth:0x7E1fbF7631eCba68d08bC75534c0c56bb5600AD6",
-          "eth:0x1034487e0B3442ab302b8368713773abEEeF2e44",
-          "eth:0x192b678f988738E7F5e2641B3EF0cde603566705",
-          "eth:0x87327f19d857ae3530169acEa0EDd4ab1064229E",
-          "eth:0x5759C0B7e9Dd894c1c4516558eE739746CF43f4f",
-          "eth:0x5b216A8fdF0dc78807730a17EDC0374603E3666e",
+          "eth:0x2D067Fb91902425178bd464543D9261487E052b4",
+          "eth:0xCd867FCA79F8f6eBC179F6D8b12e72451170119B",
+          "eth:0xFC00f3254d05bCB5d9A000Ba033f3EE88FdEDa13",
+          "eth:0x362eA212c0E4Ea18813A416B23E4f5FA65A10e9a",
+          "eth:0xB31d598e8d5cE0140586a26fa69DB37535FafF83",
+          "eth:0x3fB19Cca01054Eb0E7Cbd7544993408672E1bc96",
           "eth:0xA0A2A7d71AB8908238aCbf73C3F6f274eE8DeEf4"
         ],
         "$precompiles": ["ecrecover"],
-        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
         "$threshold": 2,
         "domainSeparator": "0xfcd64e1db27f7d6e5172795dbedb048153220dc0ea32a4cdab13069538fe03c1",
-        "GnosisSafe_modules": [],
+        "GnosisSafe_modules": [
+          "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1"
+        ],
         "multisigThreshold": "2 of 7 (29%)",
-        "nonce": 18,
+        "nonce": 22,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
         "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8": "SafeProxy",
         "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": "Safe"
       }
+    },
+    {
+      "address": "eth:0x78471170bE963A8e503AB2ee00826C9385034064",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "WithdrawalOutbox",
@@ -558,6 +645,24 @@
             "asset": "eth:0x0000000000000000000000000000000000000000",
             "capacity": 2000000000000,
             "refillRate": 277777777
+          },
+          {
+            "recipient": "eth:0xfb1898bB5955FdD11704e397104c6a0e0725EB17",
+            "asset": "eth:0x0000000000000000000000000000000000000000",
+            "capacity": 2000000000000,
+            "refillRate": 277777777
+          },
+          {
+            "recipient": "eth:0x96E8a29B570Fc0436EEb31e5e510303AF5a2142d",
+            "asset": "eth:0x0000000000000000000000000000000000000000",
+            "capacity": 2000000000000,
+            "refillRate": 277777777
+          },
+          {
+            "recipient": "eth:0x80DCA3125961abD9D6E6B62b488Fa3c6d6cfff2E",
+            "asset": "eth:0x0000000000000000000000000000000000000000",
+            "capacity": 2000000000000,
+            "refillRate": 277777777
           }
         ],
         "deferredWithdrawalId": 5,
@@ -574,29 +679,30 @@
           "eth:0x87327f19d857ae3530169acEa0EDd4ab1064229E",
           "eth:0x5759C0B7e9Dd894c1c4516558eE739746CF43f4f",
           "eth:0x5b216A8fdF0dc78807730a17EDC0374603E3666e",
-          "eth:0xA0A2A7d71AB8908238aCbf73C3F6f274eE8DeEf4"
+          "eth:0xA0A2A7d71AB8908238aCbf73C3F6f274eE8DeEf4",
+          "eth:0x18e756fc6c3eA8200c97C4a9B32179fA9D698000"
         ],
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "staticPrices": {
           "eth:0x562a87F5652025DDE4837f13c707b0119aC67E45": 1000000,
-          "eth:0x7da2D398dddDfC946Efd2C758c4688D21887790d": 83800000000,
-          "eth:0xC1efE4c45B79250A29A5Dc66cCADc60DB0FcEEe8": 83800000000,
-          "eth:0xb901C7756a8EADeEDE3350353aceec73608ea9C4": 83800000000,
+          "eth:0x7da2D398dddDfC946Efd2C758c4688D21887790d": 52700000000,
+          "eth:0xC1efE4c45B79250A29A5Dc66cCADc60DB0FcEEe8": 52700000000,
+          "eth:0xb901C7756a8EADeEDE3350353aceec73608ea9C4": 52700000000,
           "eth:0x1Abdb2896e57047fD989af7B3Ee6B7e81830F8D2": 373000,
-          "eth:0xE201fCEfD4852f96810C069f66560dc25B2C7A55": 2690000000,
-          "eth:0x7F1FfBF00B05A280298C843f02ca293209756B49": 1500000,
-          "eth:0x8A7133556a94f74B694AC9f7908EEf53A1e612fE": 83800000000,
+          "eth:0xE201fCEfD4852f96810C069f66560dc25B2C7A55": 1600000000,
+          "eth:0x7F1FfBF00B05A280298C843f02ca293209756B49": 860000,
+          "eth:0x8A7133556a94f74B694AC9f7908EEf53A1e612fE": 52700000000,
           "eth:0x2dd469DB6ee0dBF0277F0f3021fd8a6486A751ce": 87700000,
-          "eth:0x2C1Ba2ECA0B58E8899ff2341C25f14A80458bACc": 155000000,
+          "eth:0x2C1Ba2ECA0B58E8899ff2341C25f14A80458bACc": 90600000,
           "eth:0x9FDf0d5722EF1491B5b79F96e120E9B84b73925e": 90000000,
-          "eth:0xeaF03Bb3280C609d35E7F84d24a996c7C0b74F5f": 84000000000,
-          "eth:0x76eDB76a1593d9497922675bAb765E21bc45E5A3": 119000000,
+          "eth:0xeaF03Bb3280C609d35E7F84d24a996c7C0b74F5f": 53000000000,
+          "eth:0x76eDB76a1593d9497922675bAb765E21bc45E5A3": 69000000,
           "eth:0x375804CdcF0D534FDD2657584A7c4Ff5AB14A2bb": 1250000,
           "eth:0x57B03E14d409ADC7fAb6CFc44b5886CAD2D5f02b": 1000000,
           "eth:0x028B9fFA86fc4c366e11AA8b3E71dc0502713ABF": 1000000,
           "eth:0x5E72430EC945CCc183c34e2860FFC2b5bac712c2": 1000000,
-          "eth:0xF30EE744fCfd135A135E6a4e327e01d0f697e6Ec": 2970000000,
-          "eth:0x69c7AADFfD607F74eE610f047f552CaDecabca4E": 3350000000,
+          "eth:0xF30EE744fCfd135A135E6a4e327e01d0f697e6Ec": 1780000000,
+          "eth:0x69c7AADFfD607F74eE610f047f552CaDecabca4E": 2000000000,
           "eth:0x437255054A9f5743138A4C02a414CBEc8bD08329": 4150000000,
           "eth:0xf99b94Ac3796d901837AC5d02164f6DC43661F74": 1000000,
           "eth:0xb0431da0c2293Df9f0d96C3aF9A5B8d547014608": 1000000,
@@ -669,7 +775,171 @@
       }
     },
     {
+      "name": "PhylaxMultisig",
+      "address": "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xe11de7576ff53dbc2f216729426016b32575102a9e8b0d9ec13e34766ffae943",
+        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221",
+      "sinceTimestamp": 1793805047,
+      "sinceBlock": 26342259,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": false,
+        "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+        "$members": [
+          "eth:0x78471170bE963A8e503AB2ee00826C9385034064",
+          "eth:0xD4f639806483B68BddF1a338C9d4Fa188e01241c",
+          "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221"
+        ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$threshold": 2,
+        "domainSeparator": "0xf439180bb5f0dee69efb6c8f3a85bad56e2f1f6716583a5896efa39c3553b2cf",
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "2 of 3 (67%)",
+        "nonce": 45,
+        "VERSION": "1.5.0"
+      },
+      "implementationNames": {
+        "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934": "SafeProxy",
+        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": "Safe"
+      }
+    },
+    {
+      "name": "RemoveGuardModule",
+      "address": "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD",
+      "type": "Contract",
+      "template": "derivev3/RemoveGuardModule",
+      "sourceHashes": [
+        "0x683ead0c8f2335983d28a4903822c07a747adebfb30107cafff80d330948d639"
+      ],
+      "proxyType": "immutable",
+      "description": "Safe module that can only remove the transaction guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.",
+      "deployerAddress": "eth:0xde71be8feEF1fc3fF409398C056fABc9F1dEd1F6",
+      "sinceTimestamp": 1796640095,
+      "sinceBlock": 26577806,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x169a99B9958386a5D91E732Ed08B344946A92391",
+          "eth:0x5F8D40613d49179376a200cc808d322f4331453a"
+        ],
+        "$immutable": true,
+        "currentGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
+        "DELAY": 604800,
+        "delayFormatted": "7d",
+        "readyAt": 0,
+        "recoverer": "eth:0x5F8D40613d49179376a200cc808d322f4331453a",
+        "safe": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391"
+      },
+      "fieldMeta": {
+        "readyAt": {
+          "severity": "MEDIUM",
+          "description": "Time from which a queued guard removal can be executed, zero when none is queued."
+        }
+      },
+      "implementationNames": {
+        "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD": "RemoveGuardModule"
+      }
+    },
+    {
+      "address": "eth:0xB31d598e8d5cE0140586a26fa69DB37535FafF83",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xB3A5e1E4c82a7C88BD13828e444e5Ad8E2279E3a",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "CredibleRegistry",
+      "address": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+      "type": "Contract",
+      "template": "phylax/CredibleRegistry",
+      "sourceHashes": [
+        "0x71b1a3f2513f5cb8b74981ef4085a83ac09103300c3e112c131787e269042ca8"
+      ],
+      "proxyType": "immutable",
+      "description": "Records the last block a whitelisted builder marked as credible. isCredibleBlock() returns true from the marker to the end of that block and in calls with a zero gas price. Changes to the builder set and to the delay are timelocked for at least 3d.",
+      "ignoreInWatchMode": ["lastCredibleBlock"],
+      "deployerAddress": "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221",
+      "sinceTimestamp": 1793812763,
+      "sinceBlock": 26342900,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757"
+        ],
+        "$immutable": true,
+        "builders": [
+          "eth:0x0a03D5B6bAb06F3dCeac6B313e23117EADc1d17f",
+          "eth:0x275065450ecB7F1b5f6919C4508029fb3Acd6aF4",
+          "eth:0x1A169Cd7f2a7B49FaE36B474Fc53A5AbB14C7E8d"
+        ],
+        "defaultAdmin": ["eth:0xa4556B53286206A9B50e65700C4372c9Be62b934"],
+        "guardians": ["eth:0xa4556B53286206A9B50e65700C4372c9Be62b934"],
+        "lastCredibleBlock": 26642517,
+        "MAX_TIMELOCK_DELAY": 31536000,
+        "MIN_TIMELOCK_DELAY": 259200,
+        "minTimelockDelayFormatted": "3d",
+        "timelock": "eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757",
+        "timelockDelay": 259200
+      },
+      "fieldMeta": {
+        "timelockDelay": {
+          "description": "Minimum delay of the timelock. Operations wait the longer of this and MIN_TIMELOCK_DELAY."
+        },
+        "defaultAdmin": { "severity": "HIGH" },
+        "guardians": { "severity": "MEDIUM" },
+        "builders": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70": "CredibleRegistry"
+      }
+    },
+    {
+      "name": "RemoveGuardModule",
+      "address": "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1",
+      "type": "Contract",
+      "template": "derivev3/RemoveGuardModule",
+      "sourceHashes": [
+        "0x683ead0c8f2335983d28a4903822c07a747adebfb30107cafff80d330948d639"
+      ],
+      "proxyType": "immutable",
+      "description": "Safe module that can only remove the transaction guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8. The recoverer queues the removal, which anyone can execute 7d later. The Safe or the recoverer can cancel it.",
+      "deployerAddress": "eth:0xde71be8feEF1fc3fF409398C056fABc9F1dEd1F6",
+      "sinceTimestamp": 1796639459,
+      "sinceBlock": 26577753,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5F8D40613d49179376a200cc808d322f4331453a",
+          "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8"
+        ],
+        "$immutable": true,
+        "currentGuard": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
+        "DELAY": 604800,
+        "delayFormatted": "7d",
+        "readyAt": 0,
+        "recoverer": "eth:0x5F8D40613d49179376a200cc808d322f4331453a",
+        "safe": "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8"
+      },
+      "fieldMeta": {
+        "readyAt": {
+          "severity": "MEDIUM",
+          "description": "Time from which a queued guard removal can be executed, zero when none is queued."
+        }
+      },
+      "implementationNames": {
+        "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1": "RemoveGuardModule"
+      }
+    },
+    {
+      "address": "eth:0xCd867FCA79F8f6eBC179F6D8b12e72451170119B",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -722,23 +992,23 @@
         "ACTION_MANAGER": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
         "batchSubmitter": "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E",
         "celestiaAnchorResets": 1,
-        "celestiaLastCommitment": "0xf7a7ed28b4540c1af168424fecda52162bee540194acb859d8ecb43c922c0c17",
-        "celestiaTrustedHash": "0x67411a8e4fe65a089f9c96c6a50194a93ca0a29056c57d4b83743621b89dc683",
-        "celestiaTrustedHeight": 15952279,
-        "consumedAdminAccIndex": 138,
-        "consumedPublicAccIndex": 8082,
+        "celestiaLastCommitment": "0x596cb3ad7339191c34912103c33f046007d4ed1a048c485793ff6506ceaeeb28",
+        "celestiaTrustedHash": "0xe364cdf692215a6c7eb5792a1c207ee8b8e0a40ba6935358dfede8a89d8513bb",
+        "celestiaTrustedHeight": 16856987,
+        "consumedAdminAccIndex": 225,
+        "consumedPublicAccIndex": 15412,
         "getCelestiaAnchor": {
-          "height": 15952279,
-          "headerHash": "0x67411a8e4fe65a089f9c96c6a50194a93ca0a29056c57d4b83743621b89dc683",
-          "lastCommitment": "0xf7a7ed28b4540c1af168424fecda52162bee540194acb859d8ecb43c922c0c17"
+          "height": 16856987,
+          "headerHash": "0xe364cdf692215a6c7eb5792a1c207ee8b8e0a40ba6935358dfede8a89d8513bb",
+          "lastCommitment": "0x596cb3ad7339191c34912103c33f046007d4ed1a048c485793ff6506ceaeeb28"
         },
-        "lastOpTimestamp": 1794850069,
+        "lastOpTimestamp": 1797418638,
         "MAX_DA_HEADER_AGE": 172800,
         "owner": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "programVKey": "0x00bc954fe627a8c36173e608608795425e22b4134914c7da5bd233b4718c855b",
         "rootRotations": 301,
-        "stateRoot": "0x1eccb2d488c9b0a5683279f1fcfc9c1febd9a071d1b636f7d8b6d700393e8462",
+        "stateRoot": "0x8f2933c771ac45905bf5a3b91029865bba88adb6d924840107fcc4d33a73200e",
         "submitterStallTimeout": 2419200,
         "verifier": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
         "WITHDRAWAL_OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63"
@@ -763,6 +1033,11 @@
         "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB": "TransparentUpgradeableProxy",
         "eth:0x3d35cA539242a2b5f7a08340F8b96006EdEB91CB": "VerifiableApp"
       }
+    },
+    {
+      "address": "eth:0xD4f639806483B68BddF1a338C9d4Fa188e01241c",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "ProxyAdmin",
@@ -835,16 +1110,16 @@
         "$upgradeCount": 2,
         "ADMIN_ACTION_DOMAIN": "0xa5e61ed3383fa55751f8b780f03f78fffc10dbd49f13cebc809dc09cda953ec3",
         "ADMIN_ACTION_MIN_ID": 10000,
-        "adminActionsAcc": "0x2a4bc5ff909bc9dc8c06784a33eccc382616cf6135ef2280fbadaa6666b4f149",
-        "adminHeadIndex": 138,
+        "adminActionsAcc": "0xaa2df104d5ec64479fd8d2bbd48d8f930a310c9278b2f1975c3e8eaa08806d09",
+        "adminHeadIndex": 225,
         "DEPOSIT_TO_NEW_SUBACCOUNT_TYPE": 2,
         "DEPOSIT_TYPE": 1,
         "MAX_RESERVED_ACTION_ID": 50,
         "owner": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "PUBLIC_ACTION_DOMAIN": "0xe40f88659781022c735f391b4acc350fa0730948845bed98f660e46c61c3a256",
-        "publicActionsAcc": "0x24cc57300804a6be45b12fb21ca47eaf82a626da3adea9eabbb3114735a41201",
-        "publicHeadIndex": 8086,
+        "publicActionsAcc": "0x285184d5c9c5e7f468c2640fc9ace2175f49b926aa0334b3647e9842515399be",
+        "publicHeadIndex": 15414,
         "WITHDRAWAL_FEE": 2000000000000000,
         "WITHDRAWAL_OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
         "WITHDRAWAL_TYPE": 3
@@ -852,6 +1127,38 @@
       "implementationNames": {
         "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3": "TransparentUpgradeableProxy",
         "eth:0x42Fd440db1b84E95B4Ab6A8Ec5fc3073B1c0A4E5": "OnchainActionManager"
+      }
+    },
+    {
+      "name": "CredibleSafeGuard",
+      "address": "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0",
+      "type": "Contract",
+      "template": "phylax/CredibleSafeGuard",
+      "sourceHashes": [
+        "0x1bc33eead033468abae5ff30832180c7d263dd41081cb15ef840ee922c8ce6dd"
+      ],
+      "proxyType": "immutable",
+      "description": "Transaction guard of a Safe. Owner transactions execute only in a block that a builder of eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70 marked as credible, unless no block was marked within the last 600 blocks or the registry cannot be read. It also blocks enabling modules and setting the Safe as its own fallback handler. Module transactions skip the guard.",
+      "deployerAddress": "eth:0xde71be8feEF1fc3fF409398C056fABc9F1dEd1F6",
+      "sinceTimestamp": 1795689059,
+      "sinceBlock": 26498788,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+        ],
+        "$immutable": true,
+        "credibleRegistry": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+        "failOpenBlockThreshold": 600,
+        "initialProtocolManager": "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      },
+      "fieldMeta": {
+        "initialProtocolManager": {
+          "description": "Account the Phylax StateOracle registers as the assertion manager of the guarded Safe."
+        }
+      },
+      "implementationNames": {
+        "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0": "CredibleSafeGuard"
       }
     },
     {
@@ -879,6 +1186,11 @@
     },
     {
       "address": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xFC00f3254d05bCB5d9A000Ba033f3EE88FdEDa13",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -1159,6 +1471,28 @@
       "function transferOwnership(address newOwner)",
       "function withdraw(tuple(uint64 subaccountId, address protocolAsset, uint128 maxFeeUsdE18, address recipient, uint128 amountInUnderlying, bool forceBatch) params) payable returns (uint256 actionId)"
     ],
+    "eth:0x466ba3323793c1244563fb81383F92b056d46E75": [
+      "constructor(address _safe, address _recoverer)",
+      "error RGM_AlreadyQueued()",
+      "error RGM_ExecFailed()",
+      "error RGM_GuardStillSet()",
+      "error RGM_NotQueued()",
+      "error RGM_SafeIsRecoverer()",
+      "error RGM_TooEarly()",
+      "error RGM_Unauthorized()",
+      "error RGM_ZeroAddress()",
+      "event GuardRemoved(address indexed previousGuard, address indexed executor)",
+      "event RemovalCancelled(address indexed by)",
+      "event RemovalQueued(address indexed recoverer, uint256 readyAt)",
+      "function DELAY() view returns (uint256)",
+      "function cancel()",
+      "function currentGuard() view returns (address)",
+      "function execute()",
+      "function queue()",
+      "function readyAt() view returns (uint256)",
+      "function recoverer() view returns (address)",
+      "function safe() view returns (address)"
+    ],
     "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D": [
       "constructor(address initialOwner)",
       "error OwnableInvalidOwner(address owner)",
@@ -1222,6 +1556,103 @@
       "function FACTORY() view returns (address)",
       "function NATIVE_ETH_TOKEN() view returns (address)",
       "function sweep(address token, uint256 amount)"
+    ],
+    "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD": [
+      "constructor(address _safe, address _recoverer)",
+      "error RGM_AlreadyQueued()",
+      "error RGM_ExecFailed()",
+      "error RGM_GuardStillSet()",
+      "error RGM_NotQueued()",
+      "error RGM_SafeIsRecoverer()",
+      "error RGM_TooEarly()",
+      "error RGM_Unauthorized()",
+      "error RGM_ZeroAddress()",
+      "event GuardRemoved(address indexed previousGuard, address indexed executor)",
+      "event RemovalCancelled(address indexed by)",
+      "event RemovalQueued(address indexed recoverer, uint256 readyAt)",
+      "function DELAY() view returns (uint256)",
+      "function cancel()",
+      "function currentGuard() view returns (address)",
+      "function execute()",
+      "function queue()",
+      "function readyAt() view returns (uint256)",
+      "function recoverer() view returns (address)",
+      "function safe() view returns (address)"
+    ],
+    "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70": [
+      "constructor(address admin_, address guardian_, address[] initialBuilders_)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error CallerNotTimelock()",
+      "error DelayUpdateNotLatest(bytes32 operationId, bytes32 latestOperationId)",
+      "error NoInitialBuilders()",
+      "error NoPendingOperation(bytes32 operationKey)",
+      "error OperationAlreadyPending(bytes32 operationKey)",
+      "error OpposingBuilderOperationPending(address builder, bytes32 pendingOperationKey)",
+      "error RoleManagedByTimelock(bytes32 role)",
+      "error TimelockDelayTooHigh(uint256 requestedDelay, uint256 maximumDelay)",
+      "error UnexpectedBlockTimestamp(uint256 expectedBlockTimestamp, uint256 actualBlockTimestamp)",
+      "error ZeroAdminAddress()",
+      "error ZeroBuilderAddress()",
+      "error ZeroGuardianAddress()",
+      "event BuilderDewhitelisted(address indexed builder)",
+      "event BuilderWhitelisted(address indexed builder)",
+      "event CredibleBlockMarked(uint256 indexed blockNumber, address indexed builder)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function CREDIBLE_BUILDER_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function GUARDIAN_ROLE() view returns (bytes32)",
+      "function LAST_CREDIBLE_BLOCK_SLOT() view returns (bytes32)",
+      "function MAX_TIMELOCK_DELAY() view returns (uint256)",
+      "function MIN_TIMELOCK_DELAY() view returns (uint256)",
+      "function cancelDelayUpdate(uint256 newDelay)",
+      "function cancelDewhitelistBuilder(address builder)",
+      "function cancelWhitelistBuilder(address builder)",
+      "function dewhitelistBuilder(address builder)",
+      "function executeDelayUpdate(uint256 newDelay)",
+      "function executeDewhitelistBuilder(address builder)",
+      "function executeWhitelistBuilder(address builder)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function isCredibleBlock() view returns (bool)",
+      "function lastCredibleBlock() view returns (uint256)",
+      "function markCurrentBlockCredible(uint256 expectedBlockTimestamp)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeRole(bytes32 role, address account)",
+      "function scheduleDelayUpdate(uint256 newDelay)",
+      "function scheduleDewhitelistBuilder(address builder)",
+      "function scheduleWhitelistBuilder(address builder)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function timelock() view returns (address)",
+      "function whitelistBuilder(address builder)"
+    ],
+    "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1": [
+      "constructor(address _safe, address _recoverer)",
+      "error RGM_AlreadyQueued()",
+      "error RGM_ExecFailed()",
+      "error RGM_GuardStillSet()",
+      "error RGM_NotQueued()",
+      "error RGM_SafeIsRecoverer()",
+      "error RGM_TooEarly()",
+      "error RGM_Unauthorized()",
+      "error RGM_ZeroAddress()",
+      "event GuardRemoved(address indexed previousGuard, address indexed executor)",
+      "event RemovalCancelled(address indexed by)",
+      "event RemovalQueued(address indexed recoverer, uint256 readyAt)",
+      "function DELAY() view returns (uint256)",
+      "function cancel()",
+      "function currentGuard() view returns (address)",
+      "function execute()",
+      "function queue()",
+      "function readyAt() view returns (uint256)",
+      "function recoverer() view returns (address)",
+      "function safe() view returns (address)"
     ],
     "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB": [
       "constructor(address _logic, address initialOwner, bytes _data) payable",
@@ -1350,6 +1781,23 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)"
     ],
+    "eth:0xE5E3114df218f912F0f03f9B2FAD4dB8BA7CC1F0": [
+      "constructor(address credibleRegistry_, uint256 failOpenBlockThreshold_, address initialProtocolManager_)",
+      "error ModuleEnableBlocked()",
+      "error NonCredibleBlock()",
+      "error SelfFallbackHandlerBlocked()",
+      "error ZeroCredibleRegistryAddress()",
+      "error ZeroFailOpenBlockThreshold()",
+      "error ZeroInitialProtocolManager()",
+      "function checkAfterExecution(bytes32, bool) pure",
+      "function checkTransaction(address to, uint256, bytes data, uint8, uint256, uint256, uint256, address, address, bytes, address) view",
+      "function credibleRegistry() view returns (address)",
+      "function failOpenActive() view returns (bool)",
+      "function failOpenBlockThreshold() view returns (uint256)",
+      "function initialProtocolManager() view returns (address)",
+      "function isCurrentBlockAllowed() view returns (bool)",
+      "function supportsInterface(bytes4 interfaceId) pure returns (bool)"
+    ],
     "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811": [
       "constructor(address initialOwner)",
       "error OwnableInvalidOwner(address owner)",
@@ -1453,16 +1901,19 @@
   },
   "usedTemplates": {
     "derivev3/OnchainActionManager": "0x436a9f8b87934b7c48df28440556cbf698e251dc6ee0b9dded16b687283c95bb",
+    "derivev3/RemoveGuardModule": "0xfa0cc8f4335b0f9eba2a119ccbdfc6ab6ab6b49506f7d35d7bb08fa0d2bc3f8a",
     "derivev3/SpotVault": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "derivev3/VerifiableApp": "0xaa4a11e391868729e9f6d02f766198456a063b2107ee751d420c487170e2ce58",
     "derivev3/WithdrawalOutbox": "0xcd21a4ac9334612d88f9f0f53c1bac2ac5e69ddfc32e00050e7dc3a424ae6704",
     "derivev3/WithdrawFactory": "0xf7474a0dcf4d2056c8f88d0618023b230c3595d5f052035d07b7630045256f1e",
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "global/TimelockController": "0xf7b496cbc7bea640fbf8eb44125f62bb1be686e7172cfd296168d642c8cea881",
-    "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
+    "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
+    "phylax/CredibleRegistry": "0x9919ab67ae964788e3c4a34dc3780da2083a8126b1bbdc1fd2171010aa825965",
+    "phylax/CredibleSafeGuard": "0xcf2f3003531ce5bb7c3b1cfe73ccfeb1de2ccb23299f08ca1c3b22e214e81cf6"
   },
-  "usedBlockNumbers": { "ethereum": 26429143 },
-  "permissionsConfigHash": "0xbb62609efb6774af2a6565cf14a6669a8e1062908be5bb22586ecd618316ccae",
+  "usedBlockNumbers": { "ethereum": 26642520 },
+  "permissionsConfigHash": "0xb31484ffb11151d6b51e348880e5768c9b163e9366cda641220723334868804a",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
@@ -1474,6 +1925,16 @@
           "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
           "description": "exclusively submit batches with validity proofs, until the oldest unprocessed L1 action is older than the submitter stall timeout.",
           "role": ".batchSubmitter"
+        }
+      ]
+    },
+    "eth:0x0a03D5B6bAb06F3dCeac6B313e23117EADc1d17f": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "description": "mark the current block as credible.",
+          "role": ".builders"
         }
       ]
     },
@@ -1525,7 +1986,7 @@
           "via": [
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1544,7 +2005,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1557,7 +2018,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1570,7 +2031,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1583,7 +2044,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1596,7 +2057,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1609,7 +2070,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1622,7 +2083,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1635,7 +2096,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         },
@@ -1648,7 +2109,7 @@
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
             {
               "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-              "delay": 14400
+              "delay": 86400
             }
           ]
         }
@@ -1657,8 +2118,18 @@
         {
           "permission": "act",
           "from": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
-          "delay": 14400,
+          "delay": 86400,
           "role": ".Proposer"
+        }
+      ]
+    },
+    "eth:0x18e756fc6c3eA8200c97C4a9B32179fA9D698000": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "description": "pause all withdrawal payouts. Only the owner can unpause.",
+          "role": ".pausers"
         }
       ]
     },
@@ -1684,12 +2155,124 @@
         }
       ]
     },
+    "eth:0x1A169Cd7f2a7B49FaE36B474Fc53A5AbB14C7E8d": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "description": "mark the current block as credible.",
+          "role": ".builders"
+        }
+      ]
+    },
+    "eth:0x275065450ecB7F1b5f6919C4508029fb3Acd6aF4": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "description": "mark the current block as credible.",
+          "role": ".builders"
+        }
+      ]
+    },
     "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781": {
       "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0x466ba3323793c1244563fb81383F92b056d46E75": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42",
+          "description": "approve or revoke the withdrawal outbox's allowance for any token.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "description": "register assets and their vaults, set rate limits, static prices and the minimum time between guardian refills, appoint the guardian and pausers, pause and unpause, and pay out deferred withdrawals without rate limits.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
+          "description": "replace the state root, the program verification key, the verifier and the trusted Celestia anchor, and set the batch submitter and its stall timeout.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
+          "description": "withdraw the collected withdrawal fees.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e",
+          "description": "set the bridge route per token and chain, appoint keepers, and move funds held in any withdraw escrow or in the factory to the owner.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7",
+          "role": ".GnosisSafe_modules"
         }
       ]
     },
@@ -1735,12 +2318,30 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x466ba3323793c1244563fb81383F92b056d46E75",
+          "description": "queue the removal of the transaction guard of eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7, executable by anyone after 7d, and cancel it.",
+          "role": ".recoverer"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
           "description": "register assets and their vaults, set rate limits, static prices and the minimum time between guardian refills, appoint the guardian and pausers, pause and unpause, and pay out deferred withdrawals without rate limits.",
           "role": ".owner",
           "via": [
             { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" }
           ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD",
+          "description": "queue the removal of the transaction guard of eth:0x169a99B9958386a5D91E732Ed08B344946A92391, executable by anyone after 7d, and cancel it.",
+          "role": ".recoverer"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1",
+          "description": "queue the removal of the transaction guard of eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8, executable by anyone after 7d, and cancel it.",
+          "role": ".recoverer"
         },
         {
           "permission": "interact",
@@ -1983,6 +2584,217 @@
           "permission": "upgrade",
           "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "delay": 259200,
+          "description": "add or remove builders and change the timelock delay.",
+          "role": ".defaultAdmin"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "description": "cancel scheduled builder and delay changes.",
+          "role": ".guardians"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70",
+          "description": "grant or revoke the admin and guardian roles.",
+          "role": ".defaultAdmin"
+        }
+      ]
+    },
+    "eth:0xaa7A14198b24d4D813e4A40F7aCA0f3c527783CD": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller",
+          "via": [
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+          "description": "propose transactions.",
+          "role": ".Proposer",
+          "via": [
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42",
+          "description": "approve or revoke the withdrawal outbox's allowance for any token.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "description": "register assets and their vaults, set rate limits, static prices and the minimum time between guardian refills, appoint the guardian and pausers, pause and unpause, and pay out deferred withdrawals without rate limits.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
+          "description": "replace the state root, the program verification key, the verifier and the trusted Celestia anchor, and set the batch submitter and its stall timeout.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
+          "description": "withdraw the collected withdrawal fees.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e",
+          "description": "set the bridge route per token and chain, appoint keepers, and move funds held in any withdraw escrow or in the factory to the owner.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811" },
+            { "address": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7" },
+            {
+              "address": "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78",
+              "delay": 86400
+            },
+            { "address": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x169a99B9958386a5D91E732Ed08B344946A92391",
+          "role": ".GnosisSafe_modules"
+        }
+      ]
+    },
+    "eth:0xcb6c6C3dD93CEDc9F52cd8c1EaeA55f0b3D098A1": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "description": "refill withdrawal rate limit buckets and pause withdrawals.",
+          "role": ".guardian",
+          "via": [
+            { "address": "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8",
+          "role": ".GnosisSafe_modules"
         }
       ]
     },

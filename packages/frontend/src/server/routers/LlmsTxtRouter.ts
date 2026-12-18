@@ -292,6 +292,24 @@ const PAGE_SECTIONS: LinkListSection[] = [
           ]
         : []),
       {
+        name: 'PQAI',
+        path: '/pqai.md',
+        description:
+          'Dashboard of the projects and contracts relying on quantum-vulnerable cryptography: value secured, migration paths, contract addresses, daily curve-verifying transactions.',
+      },
+      {
+        name: 'Frame transactions',
+        path: '/pqai/frame-transactions.md',
+        description:
+          'Guide to EIP-8141 frame transactions, with worked examples.',
+      },
+      {
+        name: 'leanSPHINCS',
+        path: '/pqai/leansphincs.md',
+        description:
+          'Guide to the leanSPHINCS signature scheme, level by level.',
+      },
+      {
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
         description:

@@ -19,7 +19,6 @@ describe(EtherscanClient.name, () => {
 
   const URL = 'http://example.com'
   const API_KEY = '123'
-  const MIN_TIMESTAMP = UnixTime(123)
 
   it('ethereum-like creation date', async () => {
     const ADDRESS = EthereumAddress.random()
@@ -38,13 +37,7 @@ describe(EtherscanClient.name, () => {
     const httpClient = mockObject<HttpClient>({
       fetch: mockFn().resolvesToOnce(response),
     })
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -67,13 +60,7 @@ describe(EtherscanClient.name, () => {
       fetch: mockFn().resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -87,13 +74,7 @@ describe(EtherscanClient.name, () => {
       fetch: mockFn().resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -112,13 +93,7 @@ describe(EtherscanClient.name, () => {
       fetch: mockFn().resolvesToOnce(noDataResponse).resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getBlockNumberAtOrBefore(UnixTime(1000))
     await time.runAllAsync()
@@ -144,13 +119,7 @@ describe(EtherscanClient.name, () => {
       fetch: mockFn().resolvesToOnce('randomrandom').resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -176,13 +145,7 @@ describe(EtherscanClient.name, () => {
       fetch: mockFn().resolvesToOnce(nokResponse).resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -212,13 +175,7 @@ describe(EtherscanClient.name, () => {
         .resolvesToOnce(response),
     })
 
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getContractDeploymentTx(ADDRESS)
     await time.runAllAsync()
@@ -232,13 +189,7 @@ describe(EtherscanClient.name, () => {
     const httpClient = mockObject<HttpClient>({
       fetch: mockFn().rejectsWith(error),
     })
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client
       .getContractDeploymentTx(EthereumAddress.random())
@@ -260,13 +211,7 @@ describe(EtherscanClient.name, () => {
         )
         .resolvesToOnce({ message: 'OK', result: '1234' }),
     })
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const result = client.getBlockNumberAtOrBefore(UnixTime(1000))
     await time.runAllAsync()
@@ -275,17 +220,30 @@ describe(EtherscanClient.name, () => {
     expect(httpClient.fetch).toHaveBeenCalledTimes(3)
   })
 
+  it('throws at once when etherscan has no block near the timestamp', async () => {
+    const httpClient = mockObject<HttpClient>({
+      fetch: mockFn().resolvesTo({
+        status: '1',
+        message: 'NOTOK',
+        result: 'Error! No closest block found',
+      }),
+    })
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
+
+    const result = client
+      .getBlockNumberAtOrBefore(UnixTime(1000))
+      .catch((e: Error) => e.message)
+    await time.runAllAsync()
+
+    expect(await result).toEqual('Error! No closest block found')
+    expect(httpClient.fetch).toHaveBeenCalledTimes(1)
+  })
+
   it('gives up on a failing explorer within the capped waits', async () => {
     const httpClient = mockObject<HttpClient>({
       fetch: mockFn().rejectsWith(new Error('socket hang up')),
     })
-    const client = new EtherscanClient(
-      httpClient,
-      logger,
-      URL,
-      API_KEY,
-      MIN_TIMESTAMP,
-    )
+    const client = new EtherscanClient(httpClient, logger, URL, API_KEY)
 
     const startedAtMs = Date.now()
     const result = client

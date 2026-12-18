@@ -1,3 +1,166 @@
+Generated with discovered.json: 0xd9ae7dbe34ed25e7f34cd0cc348eaaa64f262862
+
+# Diff at Wed, 16 Dec 2026 11:49:51 GMT:
+
+- id: 0758c4a0
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796160599
+- current timestamp: 1797419393
+
+## Description
+
+Five new adopters in the StateOracle, among them the Derive Guardian Multisig without assertions. Manager Safe 0x3A24 now 2/4.
+
+## Watched changes
+
+```diff
+    contract StateOracle (eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D) [phylax/StateOracle] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 75 blocks later, and a new assertion needs a proof that a registered DA verifier accepts.
+      values.adopterManagers.eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x59CA60eA092Be5848f25BB4b2aD4Ad60ade62864:
++        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
+      values.adopterManagers.eth:0x648b1bFa353F40A6f1C22Fe8d3068F3FC2547C31:
++        "eth:0x3A24d388d214514800eDCD34571516848e088285"
+      values.adopterManagers.eth:0x4219B41034b05767376Df5C7B23EC4a679969EEC:
++        "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221"
+      values.adopterManagers.eth:0x45cb75DF2EB2757dE2224C4cdCc5a274A4DE9e05:
++        "eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"
+      values.assertions.eth:0xde8F765EAf6b1b081Ed31bC3927a31F0ea2FD3e0.0:
++        "0x606221c36ea39f0852dea647e9eac9b3cfad13aa46a903cacb0f86a96806e99c"
+      values.assertions.eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8:
++        []
+      values.assertions.eth:0x59CA60eA092Be5848f25BB4b2aD4Ad60ade62864:
++        ["0x5bafc1e657a995c2a7b90d02ddfa071fda70232360c2780fd647500d67b6b608"]
+      values.assertions.eth:0x648b1bFa353F40A6f1C22Fe8d3068F3FC2547C31:
++        ["0x9b32adec631af02fbc294af58f484ee91d70fe567040663f26a31691ba076853"]
+      values.assertions.eth:0x4219B41034b05767376Df5C7B23EC4a679969EEC:
++        ["0x7661641d1c7a04f6b20830c4a570d69bc7161b23db86d212963c3ae49bcbb5fb","0x097968c19fd1cc3468767160313191f0ea71ff5851d26bf3977d809f6647bb20"]
+      values.assertions.eth:0x45cb75DF2EB2757dE2224C4cdCc5a274A4DE9e05:
++        ["0xf039363f6822db6194316b29fce6f05df2d1abf6daf93c87635379f27fef7dfd","0xe0ef21875a24f8c1add7450ca27dc47fe601f2c1716715aa5ae6e30a5b718318"]
++++ severity: MEDIUM
+      values.registrationAllowlist.3:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
++++ severity: MEDIUM
+      values.registrationAllowlist.4:
++        "eth:0x3A24d388d214514800eDCD34571516848e088285"
++++ severity: MEDIUM
+      values.registrationAllowlist.5:
++        "eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221"
++++ severity: MEDIUM
+      values.registrationAllowlist.6:
++        "eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C"
+    }
+```
+
+```diff
+    contract AdminVerifierWhitelist (eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130) [phylax/AdminVerifierWhitelist] {
+    +++ description: Admin verifier that approves a manager registration only from the account a whitelist admin assigned to that adopter. Whitelist admins can also exclude an adopter, which blocks assignments until the exclusion's releaser lifts it. Assignments are checked only at registration.
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.15:
++        {"assertionAdopter":"eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.16:
++        {"assertionAdopter":"eth:0x59CA60eA092Be5848f25BB4b2aD4Ad60ade62864","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.17:
++        {"assertionAdopter":"eth:0x648b1bFa353F40A6f1C22Fe8d3068F3FC2547C31","admin":"eth:0x3A24d388d214514800eDCD34571516848e088285"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.18:
++        {"assertionAdopter":"eth:0x4219B41034b05767376Df5C7B23EC4a679969EEC","admin":"eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.19:
++        {"assertionAdopter":"eth:0x45cb75DF2EB2757dE2224C4cdCc5a274A4DE9e05","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.20:
++        {"assertionAdopter":"eth:0xbbbbbBB520d69a9775E85b458C58c648259FAD5F","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.21:
++        {"assertionAdopter":"eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
+    }
+```
+
+```diff
+    EOA (eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers","via":[{"address":"eth:0x3A24d388d214514800eDCD34571516848e088285"}]}
+    }
+```
+
+```diff
+    EOA (eth:0x26587a64014361F4be5b8C307265ed1342583083) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers","via":[{"address":"eth:0x3A24d388d214514800eDCD34571516848e088285"}]}]
+    }
+```
+
+```diff
+    EOA (eth:0x2913e84C4a9065daB453C6746B61FD5f99ACe221) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers"}
+    }
+```
+
+```diff
+    contract Safe (eth:0x3A24d388d214514800eDCD34571516848e088285) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x3B7F2cA306882D240634e01a3Bf71BD04C194C23"
+      values.$threshold:
+-        1
++        2
+      values.multisigThreshold:
+-        "1 of 3 (33%)"
++        "2 of 4 (50%)"
+      directlyReceivedPermissions:
+-        [{"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers"}]
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers"}]
+    }
+```
+
+```diff
+    EOA (eth:0x9EAAe186f9A0314b7Db856509277F030894C1Dcc) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D","description":"add or remove the assertions of the adopters it manages and transfer that role.","role":".adopterManagers","via":[{"address":"eth:0x3A24d388d214514800eDCD34571516848e088285"}]}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Safe (eth:0x5F8D40613d49179376a200cc808d322f4331453a) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract Safe (eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5) [GnosisSafe]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../Safe.sol                                       |    0
+ .../SafeProxy.p.sol                                |    0
+ .../Safe.sol                                       | 1797 ++++++++++++++++++++
+ .../SafeProxy.p.sol                                |   28 +
+ .../Safe.sol                                       | 1797 ++++++++++++++++++++
+ .../SafeProxy.p.sol                                |   28 +
+ 6 files changed, 3650 insertions(+)
+```
+
 Generated with discovered.json: 0xcaabb61815e882f8f2d53cab0b677893c3789667
 
 # Diff at Mon, 14 Dec 2026 17:53:10 GMT:

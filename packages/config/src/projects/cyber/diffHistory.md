@@ -1,3 +1,98 @@
+Generated with discovered.json: 0x42c04867ae825fa00023d7f9082b3aac7bf56488
+
+# Diff at Thu, 17 Dec 2026 09:54:00 GMT:
+
+- id: 98367c01
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289000
+- current timestamp: 1797289000
+
+## Description
+
+Update stale PermissionedDisputeGame override address to the active contract so proposer and challenger permissions apply.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289000 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x6462d3fE96C89ECe3351673592406B0Acf5CbaD0) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x924B10d37392414b0813190F01DbaF6c3322E906","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challenger"}]
+    }
+```
+
+```diff
+    EOA (eth:0xAA0F8C544a9DBBb8737197455d7E249A1Fa899Ab) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x924B10d37392414b0813190F01DbaF6c3322E906","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposer"}]
+    }
+```
+
+Generated with discovered.json: 0xb7e4c92305684f2f5d04adc88af38c764e2358f3
+
+# Diff at Tue, 15 Dec 2026 00:26:30 GMT:
+
+- id: 02cfece6
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1794994625
+- current timestamp: 1797289000
+
+## Description
+
+Cyber Multisig 1 upgraded OptimismPortal2 on 2026-12-07 to a new implementation with the same code and shorter delays: `proofMaturityDelaySeconds` went from `7d` to `3d 12h` and `disputeGameFinalityDelaySeconds` from `3d 12h` to `0`. A resolved dispute game can now finalize withdrawals with no air gap after its resolution.
+
+https://disco.l2beat.com/diff/eth:0xe2F826324b2faf99E513D16D266c3F80aE87832B/eth:0x04d71be16EE83dd961A267a90BD9FeEaB0C412Eb
+
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
+
+## Watched changes
+
+```diff
+    contract OptimismPortal2 (eth:0x1d59bc9fcE6B8E2B1bf86D4777289FFd83D24C99) [opstack/OptimismPortal2] {
+    +++ description: The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the PermissionedDisputeGame.
+      values.$implementation:
+-        "eth:0xe2F826324b2faf99E513D16D266c3F80aE87832B"
++        "eth:0x04d71be16EE83dd961A267a90BD9FeEaB0C412Eb"
+      values.$pastUpgrades.5:
++        ["2026-12-07T06:41:35.000Z","0x5098e9422e8e931dfc18833c85a858b8760d42c01d7f93987db7737aecdf6618",["eth:0x04d71be16EE83dd961A267a90BD9FeEaB0C412Eb"]]
+      values.$upgradeCount:
+-        5
++        6
+      values.disputeGameFinalityDelaySeconds:
+-        302400
++        0
+      values.proofMaturityDelaySeconds:
+-        604800
++        302400
+      implementationNames.eth:0xe2F826324b2faf99E513D16D266c3F80aE87832B:
+-        "OptimismPortal2"
+      implementationNames.eth:0x04d71be16EE83dd961A267a90BD9FeEaB0C412Eb:
++        "OptimismPortal2"
+    }
+```
+
+```diff
+    contract SuperchainConfig (eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C) [opstack/SuperchainConfig_expiry] {
+    +++ description: Used to manage global configuration values for multiple OP Chains within a single Superchain network. The SuperchainConfig contract manages individual pause states for each chain connected to it, as well as a global pause state for all chains. The guardian role can pause either separately, but each pause expires after 3 months if left untouched.
+      values.$pastUpgrades.16:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.17:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$pastUpgrades.18:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.19:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$upgradeCount:
+-        16
++        20
+    }
+```
+
 Generated with discovered.json: 0x8f3359fa1322c2d418f648d9b782cd6afc5ac822
 
 # Diff at Mon, 14 Dec 2026 17:52:47 GMT:

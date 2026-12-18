@@ -1,15 +1,165 @@
-Generated with discovered.json: 0xa7b875d8b89501fb7c1857327a69071a0dfc5d2d
+Generated with discovered.json: 0x837610ff4d1ecaefc7eb56353c564a1ce667e46e
 
-# Diff at Wed, 16 Dec 2026 09:50:24 GMT:
+# Diff at Fri, 18 Dec 2026 14:49:16 GMT:
 
-- id: 189d0a74
+- id: ed7e087e
 - author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
-- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796304487
-- current timestamp: 1796304487
+- comparing to: main@49867c4fbf0cd764dd4b9cb4538c6a38e2b037c3 block: 1797421338
+- current timestamp: 1797421338
 
 ## Description
 
-Config: the OptimisticTokenVotingPlugin description says the veto window ends at the date set when a proposal is created, and that execution unlocks the timelock period after it. It said proposals could be vetoed within the timelock period.
+Config: clarify that the veto window ends on the date set when a proposal is created and the execution timelock starts at that date.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797421338 (main branch discovery), not current.
+
+```diff
+    contract OptimisticTokenVotingPlugin (eth:0x989E348275b659d36f8751ea1c10D146211650BE) [taiko/OptimisticTokenVotingPlugin] {
+    +++ description: An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay.
+      description:
+-        "An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay."
++        "An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay."
+    }
+```
+
+Generated with discovered.json: 0xedf6b8edbf3472c6a0593a3580df786c8f633833
+
+# Diff at Wed, 16 Dec 2026 11:50:12 GMT:
+
+- id: 642b87f7
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1796304487
+- current timestamp: 1797421338
+
+## Description
+
+New RISC Zero route for Groth16 verifier 3.2.0. Per RISC Zero's advisory GHSA-q269-jqj2-29mg, the still-routed 3.1.0 verifier accepts forged receipts until it is stopped. Until then one SGX or SP1 proof from a whitelisted prover can finalize a range.
+Pending DAO proposals: token and vault upgrades (executable 2026-12-21), Raiko2 v0.10.0 proof identities (2026-12-24), inbox requiring one SGX plus one ZK proof (2026-12-26).
+- RiscZeroGroth16Verifier: https://disco.l2beat.com/diff/eth:0x8c915b5071206C6E328BC18529586c513408aB3b/eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3
+- Safe singleton (Taiko Labs, Foundation Treasury): https://disco.l2beat.com/diff/eth:0x41675C099F32341bf84BFc5382aF534df5C7461a/eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b
+
+## Watched changes
+
+```diff
+    contract TimelockController (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 3d.
+      values.callsExecuted.23:
++        {"id":"0xf213f0b68b83b1b8d7dc72400e115a7570b1217689120af097d4b819d9acf66a","index":0,"target":"eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319","value":0,"data":"0xd0a6af302f34b7620000000000000000000000000000000000000000000000000000000000000000000000000000000067ec624d32d58ae15e867411204a2d1d7cec2069"}
+      values.callsScheduled.26:
++        {"id":"0xf213f0b68b83b1b8d7dc72400e115a7570b1217689120af097d4b819d9acf66a","index":0,"target":"eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319","value":0,"data":"0xd0a6af302f34b7620000000000000000000000000000000000000000000000000000000000000000000000000000000067ec624d32d58ae15e867411204a2d1d7cec2069","predecessor":"0x0000000000000000000000000000000000000000000000000000000000000000","delay":259200}
+    }
+```
+
+```diff
+    contract Taiko Foundation Treasury Multisig (eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da) [GnosisSafe] {
+    +++ description: None
+      sourceHashes.1:
+-        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
++        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
+      values.$implementation:
+-        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a"
++        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b"
+      values.getChainId:
+-        1
+      values.VERSION:
+-        "1.4.1"
++        "1.5.0"
+      implementationNames.eth:0x41675C099F32341bf84BFc5382aF534df5C7461a:
+-        "Safe"
+      implementationNames.eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b:
++        "Safe"
+    }
+```
+
+```diff
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
++++ severity: MEDIUM
+      values.verifier_2f34b762:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069"
+    }
+```
+
+```diff
+    contract OptimisticTokenVotingPlugin (eth:0x989E348275b659d36f8751ea1c10D146211650BE) [taiko/OptimisticTokenVotingPlugin] {
+    +++ description: An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay.
+      values.proposalCount:
+-        43
++        46
+      values.proposalIds.43:
++        "611271483437890701244523418603590557818167492651"
+      values.proposalIds.44:
++        "611374315408044741164433771088730107176256798764"
+      values.proposalIds.45:
++        "611438416439195839868430622667641303055353249837"
+    }
+```
+
+```diff
+    contract Taiko Labs (eth:0xb47fE76aC588101BFBdA9E68F66433bA51E8029a) [GnosisSafe] {
+    +++ description: None
+      sourceHashes.1:
+-        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
++        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
+      values.$implementation:
+-        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a"
++        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b"
+      values.getChainId:
+-        1
+      values.VERSION:
+-        "1.4.1"
++        "1.5.0"
+      implementationNames.eth:0x41675C099F32341bf84BFc5382aF534df5C7461a:
+-        "Safe"
+      implementationNames.eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b:
++        "Safe"
+    }
+```
+
+```diff
+    contract Multisig (eth:0xD7dA1C25E915438720692bC55eb3a7170cA90321) [taiko/Multisig] {
+    +++ description: Modular Governance contract allowing for proposing, voting on and executing proposals (e.g. for Security Council standard proposals).
++++ description: total standard proposal count.
+      values.proposalCount:
+-        30
++        31
+    }
+```
+
+```diff
+    EOA (eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412) {
+    +++ description: None
+      receivedPermissions.7:
++        {"permission":"interact","from":"eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069","description":"pause the verifier.","role":".owner"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract RiscZeroGroth16Verifier (eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3) [taiko/RiscZeroGroth16Verifier]
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 3.2.0).
+```
+
+```diff
++   Status: CREATED
+    contract RiscZeroVerifierEmergencyStop (eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069) [risc0/RiscZeroVerifierEmergencyStop]
+    +++ description: A verifier wrapper for the eth:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3 that allows pausing (emergency stop) the verifier by its owner.
+```
+
+## Source code changes
+
+```diff
+...:0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3.sol | 1780 ++++++++++++++++++++
+ ...:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069.sol |  366 ++++
+ .../Taiko Foundation Treasury Multisig/Safe.sol    | 1537 +++++++++++------
+ .../Taiko Labs/Safe.sol                            | 1537 +++++++++++------
+ 4 files changed, 4264 insertions(+), 956 deletions(-)
+```
 
 ## Config/verification related changes
 
@@ -18,11 +168,13 @@ or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1796304487 (main branch discovery), not current.
 
 ```diff
-    contract OptimisticTokenVotingPlugin (eth:0x989E348275b659d36f8751ea1c10D146211650BE) [taiko/OptimisticTokenVotingPlugin] {
-    +++ description: An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay.
-      description:
--        "An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay."
-+        "An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay."
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
++++ severity: MEDIUM
+      values.verifier_2f34b762:
++        "eth:0x0000000000000000000000000000000000000000"
+      fieldMeta.verifier_2f34b762:
++        {"severity":"MEDIUM"}
     }
 ```
 

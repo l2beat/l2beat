@@ -14,35 +14,10 @@
   },
   "overrides": {
     "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": {
-      "proxyType": "Axelar proxy",
-      "dependencies": {
-        "authModule": "fixed"
-      },
-      "fields": {
-        "governance": {
-          "permissions": [
-            {
-              "type": "upgrade",
-              "description": "upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance."
-            }
-          ]
-        }
-      }
-    },
-    // AxelarServiceGovernance executes proposals approved by Axelar's validator-governed chain.
-    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
-      "canActIndependently": true
+      "proxyType": "Axelar proxy"
     },
     "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
       "category": "non-critical"
-    },
-    "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
-      "retirement": {
-        "kind": "protocol",
-        "reason": "Signature verification module storing only weighted validator epoch hashes, with no user funds or persistent user state."
-      },
-      "ignoreMethods": ["hashForEpoch"],
-      "ignoreInWatchMode": ["currentEpoch"]
     }
   }
 }

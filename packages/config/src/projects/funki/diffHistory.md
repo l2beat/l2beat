@@ -1,3 +1,70 @@
+Generated with discovered.json: 0xe3d79d65db8f8d53efe96e9242421eac45a1d839
+
+# Diff at Thu, 17 Dec 2026 09:54:27 GMT:
+
+- id: dd1ee3c5
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289000
+- current timestamp: 1797289000
+
+## Description
+
+Update stale PermissionedDisputeGame override address to the active contract so proposer and challenger permissions apply.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289000 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x75A1A0516210b0334978015aED65828F9FC9EBB5) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challenger"}]
+    }
+```
+
+```diff
+    EOA (eth:0xC7D3aa57b99D244F13ba49bdA70c519Df56F0496) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposer"}]
+    }
+```
+
+Generated with discovered.json: 0xaa97690a847ae001eeaf3d9de7cb4207ecf0e509
+
+# Diff at Tue, 15 Dec 2026 00:25:57 GMT:
+
+- id: bbf4ff88
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1794994625
+- current timestamp: 1797289000
+
+## Description
+
+SuperchainConfig was re-initialized in Upgrade 22 (op-contracts/v10.0.0). Its implementation and guardian are unchanged.
+
+## Watched changes
+
+```diff
+    contract SuperchainConfig (eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C) [opstack/SuperchainConfig_expiry] {
+    +++ description: Used to manage global configuration values for multiple OP Chains within a single Superchain network. The SuperchainConfig contract manages individual pause states for each chain connected to it, as well as a global pause state for all chains. The guardian role can pause either separately, but each pause expires after 3 months if left untouched.
+      values.$pastUpgrades.16:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.17:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$pastUpgrades.18:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.19:
++        ["2026-12-14T14:20:11.000Z","0x493d87bb27099cbdfb79bda86eddc4facb1a0d80e70514b4698cb3233154cd17",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$upgradeCount:
+-        16
++        20
+    }
+```
+
 Generated with discovered.json: 0xd293d3d4caa6eb58a8255cd1512bde707bd8f062
 
 # Diff at Mon, 14 Dec 2026 17:52:54 GMT:

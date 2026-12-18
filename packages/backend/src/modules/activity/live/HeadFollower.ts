@@ -133,6 +133,8 @@ export class HeadFollower extends TimeLoop {
           count: block.txsCount,
           uopsCount: block.uopsCount,
           gasUsed: block.gasUsed,
+          // Saved with the block, for Activity to record when it sums it
+          ...(block.unreadUops && { unreadUops: block.unreadUops }),
         })),
       )
       this.remembered = [...(this.remembered ?? []), ...blocks].slice(

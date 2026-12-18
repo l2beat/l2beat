@@ -7,7 +7,7 @@ import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 /**
  * Moves a range that ends now along with the hourly data, keeping its length.
  * Around midnight 7D would start before the last day with a point per hour and
- * stop being live, so it starts on that day.
+ * switch to six-hour points, so it starts on that day.
  */
 export function followHourlyData(
   range: ChartRange,
@@ -24,75 +24,71 @@ export function followHourlyData(
   return [Math.max(start, firstHourlyDay), end]
 }
 
-/**
- * Continues the hourly values with the live one. Only on charts with a point
- * per hour: on longer ranges the newest minutes would not be visible.
- */
 export function addLiveValue(
   data: TvsChartByProjectsResponse | undefined,
   live: LiveBn254Tracker | undefined,
   range: ChartRange,
 ): TvsChartByProjectsResponse | undefined {
-  if (!data || !live || !showsLive(range)) return data
+  if (!data || !live || !endsNow(range)) return data
   // The live value builds on this hour, and a newer one can have other prices.
-  const hourly = data.chart.filter(([time]) => time <= live.tvsTimestamp)
-  const last = hourly.at(-1)?.[0]
-  // One hour of slack, for while the chart loads an hour that just landed.
-  if (last === undefined || last < live.tvsTimestamp - UnixTime.HOUR) {
+  const history = data.chart.filter(([time]) => time <= live.tvsTimestamp)
+  const last = history.at(-1)?.[0]
+  const step = UnixTime.periodToSeconds(rangeToResolution(range))
+  if (last === undefined || last < live.tvsTimestamp - step) {
     return data
   }
   const values = Object.fromEntries(
     live.protocols.map((p) => [p.id, p.valueSecured ?? null]),
   )
   return {
-    chart: cutToRange([...hourly, [live.head.timestamp, values]], live, range),
+    chart: cutToRange([...history, [live.head.timestamp, values]], live, range),
     syncedUntil: live.head.timestamp,
   }
 }
 
-/**
- * Continues the hours every protocol has synced with the live ones. The last
- * one is still running and ends at `countedTo`.
- */
 export function addLiveHours(
   data: PrivacyFlowsChartResponse | undefined,
   live: LiveBn254Tracker | undefined,
   range: ChartRange,
 ): (PrivacyFlowsChartResponse & { countedTo?: number }) | undefined {
   const syncedUntil = data?.syncedUntil
-  if (!data || !live || syncedUntil === undefined || !showsLive(range)) {
+  if (!data || !live || syncedUntil === undefined || !endsNow(range)) {
     return data
   }
-  const synced = data.chart.filter(([timestamp]) => timestamp <= syncedUntil)
-  const last = synced.at(-1)?.[0]
+  const chart = data.chart.filter(([timestamp]) => timestamp <= syncedUntil)
+  const last = chart.at(-1)?.[0]
   if (last === undefined) return data
-  const hours = live.flowHours.filter(({ hour }) => hour > last)
-  const runningHour = hours.at(-1)?.hour
-  if (runningHour === undefined || hours[0]?.hour !== last + UnixTime.HOUR) {
-    return data
+  const resolution = rangeToResolution(range)
+  const step = UnixTime.periodToSeconds(resolution)
+  const next = last + step
+  const hours = live.flowHours.filter(({ hour }) => hour >= next)
+  if (hours[0]?.hour !== next) return data
+
+  for (const hour of hours) {
+    const start = UnixTime.toStartOf(hour.hour, resolution)
+    const previous = chart.at(-1)
+    if (previous && previous[0] === start) {
+      previous[1] += hour.depositsCount
+      previous[2] += hour.withdrawalsCount
+      previous[3] += hour.depositsUsd
+      previous[4] += hour.withdrawalsUsd
+    } else {
+      chart.push([
+        start,
+        hour.depositsCount,
+        hour.withdrawalsCount,
+        hour.depositsUsd,
+        hour.withdrawalsUsd,
+      ])
+    }
   }
   return {
-    chart: cutToRange(
-      [
-        ...synced,
-        ...hours.map((h): PrivacyFlowsChartResponse['chart'][number] => [
-          h.hour,
-          h.depositsCount,
-          h.withdrawalsCount,
-          h.depositsUsd,
-          h.withdrawalsUsd,
-        ]),
-      ],
-      live,
-      range,
-    ),
-    syncedUntil: runningHour,
+    chart: cutToRange(chart, live, range),
+    // Protocols without live flows are named in the notes. Shading their hours
+    // would never go away, and reads as an outage.
+    syncedUntil: UnixTime.toStartOf(live.head.timestamp, resolution),
     countedTo: live.head.timestamp,
   }
-}
-
-function showsLive(range: ChartRange) {
-  return endsNow(range) && rangeToResolution(range) === 'hour'
 }
 
 /** The range controls end a past day a second before midnight, and now on a full hour. */

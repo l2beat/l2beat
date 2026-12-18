@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x466463778daf927755e0d7299c597bc6ff770189
+
+# Diff at Tue, 15 Dec 2026 23:35:53 GMT:
+
+- id: f3274b75
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@6202a2927df79ec7e6c41a8665d1b3a830839f2c block: 1796160599
+- current timestamp: 1797289629
+
+## Description
+
+VettedGate: tree root updated via Easy Track. MEV Boost Relay Allowed List: Titan Relay Regional (filtering) and Titan Relay Global (non-filtering) are now mandatory, removed and re-added by an Easy Track motion (list version 26 → 30). ResealCommittee: Member rotated.
+
+## Watched changes
+
+```diff
+    contract VettedGate (eth:0xB314D4A76C457c93150d308787939063F4Cc67E0) [lido/VettedGate] {
+    +++ description: Merkle-gated node-operator onboarding contract. Eligible addresses can create an operator using the configured bond curve, or an existing operator owner can consume a proof to claim that curve.
+      values.treeCid:
+-        "bafkreibtrmelqmb22jhbc5bnexwmfuoz3sgntv7b5ip5bvsbmftt4jevru"
++        "bafkreigoouvyhdubbauxekufkeylc2oltt2ri3areq4p6m34c4hfzbd2li"
+      values.treeRoot:
+-        "0x233e33a3d3a195e614c5dc13886e1804cd9c0b88dac909fb67e0badef44a8f38"
++        "0xf75ff12b4d1f1c2b6039e0013027e428d7d64c5b60505a49e6c7786e37a0a316"
+    }
+```
+
+```diff
+    contract MEV Boost Relay Allowed List (eth:0xF95f069F9AD107938F6ba802a3da87892298610E) [lido/MEVBoostRelayAllowedList] {
+    +++ description: Registry of MEV-Boost relay endpoints supported by Lido node operators. The list distinguishes mandatory relays from optional relays and is consumed offchain.
+      values.get_allowed_list_version:
+-        26
++        30
+      values.get_relays.6.is_mandatory:
+-        false
++        true
+      values.get_relays.7.is_mandatory:
+-        false
++        true
+    }
+```
+
+```diff
+    contract ResealCommittee (eth:0xFFe21561251c49AdccFad065C94Fb4931dF49081) [GnosisSafe] {
+    +++ description: None
+      values.$members.2:
+-        "eth:0xFe45baf0F18c207152A807c1b05926583CFE2e4b"
++        "eth:0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3"
+    }
+```
+
 Generated with discovered.json: 0x538629c6ca627bbdccbe2c2f67c21d222808ca96
 
 # Diff at Mon, 14 Dec 2026 17:53:02 GMT:

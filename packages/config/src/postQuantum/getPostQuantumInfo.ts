@@ -53,10 +53,10 @@ type Classification = ProjectPostQuantumContract extends infer C
  * each of them off it.
  *
  * The base list is every contract that calls an elliptic-curve or pairing
- * precompile, plus every Safe and EOA that holds a permission itself: a Safe
- * acts on its owners' ECDSA signatures, and an EOA's key is an ECDSA key. The
- * patch removes the ones a reviewer found not to matter and adds the ones the
- * bytecode scan cannot see.
+ * precompile, plus every Gnosis Safe, recognized Safe-fork multisig, and EOA
+ * that holds a permission itself: those multisigs act on their owners' ECDSA
+ * signatures, and an EOA's key is an ECDSA key. The patch removes the ones a
+ * reviewer found not to matter and adds the ones the bytecode scan cannot see.
  *
  * @param entries every entry of the project, with permissions attached
  * @param mutability discovery's verdict for every contract of the project's
@@ -103,21 +103,24 @@ export function getPostQuantumInfo(
     if (patch.exclude.includes(address)) continue
     const name = entry.name ?? ChainSpecificAddress.address(address)
 
-    if (entry.proxyType === 'gnosis safe') {
-      // A Safe matters to a project only through what it is allowed to do.
+    const isSafe = entry.proxyType === 'gnosis safe'
+    if (isSafe || isRecognizedSafeFork(entry)) {
+      // A Safe or recognized Safe-fork multisig matters to a project only
+      // through what it is allowed to do.
       if (!holdsPermission(entry)) continue
       result.push({
         address,
         name,
-        // A Safe acts on its owners' ECDSA signatures. That holds on every
-        // chain, so it does not wait for a bytecode scan to find the call.
+        // A Safe or recognized Safe-fork multisig acts on its owners' ECDSA
+        // signatures. That holds on every chain, so it does not wait for a
+        // bytecode scan to find the call.
         primitives: sortPrimitives([
           'ECDSA',
           ...getScannedPrimitives(entry),
           ...(included.get(address) ?? []),
         ]),
         kind: 'signerMigration',
-        actorType: 'safe',
+        actorType: isSafe ? 'safe' : 'multisig',
       })
       continue
     }
@@ -147,7 +150,8 @@ export function getPostQuantumInfo(
       // Nobody holds the key of a burn address, nor of the L2 alias of an L1
       // contract.
       if (isBurnAddress(address) || isAlias(address, addresses)) continue
-      // A Safe member is migrated with its Safe, which is listed on its own.
+      // A multisig member is migrated with its Safe or Safe-fork multisig,
+      // which is listed on its own.
       if (!holdsNonMemberPermission(entry)) continue
     }
     result.push({
@@ -175,8 +179,9 @@ export function getPostQuantumInfo(
 /**
  * The corrections of a patch that change nothing: an exclude of an address
  * that is not listed without it, and an include that adds nothing to what is
- * listed without it. A Safe that holds a permission is listed with ECDSA on
- * its own, and one that holds none is not listed even when included.
+ * listed without it. A Safe or recognized Safe-fork multisig that holds a
+ * permission is listed with ECDSA on its own, and one that holds none is not
+ * listed even when included.
  *
  * The patch only corrects the derived list, so a correction that corrects
  * nothing is a leftover: it reads as a finding of the review that is not one.
@@ -265,12 +270,18 @@ function getReplacementPaths(
 ): PostQuantumMechanismRef[] {
   const paths = new Map<string, PostQuantumMechanismRef>()
   for (const step of verdict.replacedVia ?? []) {
-    const field = step.operation === 'upgrade' ? undefined : step.field
-    const key = field === undefined ? step.via : `${step.via}.${field}`
+    const field = step.operation === 'overwrite' ? step.field : undefined
+    const isRetire = step.operation === 'retire'
+    const key = isRetire
+      ? `${step.via}::retire`
+      : field === undefined
+        ? step.via
+        : `${step.via}.${field}`
     const path = paths.get(key) ?? {
       parentAddress: step.via,
       parentName: nameOf(step.via),
       ...(field !== undefined ? { field } : {}),
+      ...(isRetire ? { operation: 'retire' as const } : {}),
       actors: [],
     }
     path.actors = unique([...path.actors, ...(step.actors ?? []).map(nameOf)])
@@ -295,6 +306,14 @@ function sortPrimitives(
   return POST_QUANTUM_PRIMITIVES.filter((p) => primitives.includes(p))
 }
 
+function isRecognizedSafeFork(entry: EntryParameters): boolean {
+  return (
+    entry.proxyType === 'NXV proxy' &&
+    entry.unverified !== true &&
+    entry.template === 'NXV'
+  )
+}
+
 function holdsPermission(entry: EntryParameters): boolean {
   return (
     (entry.receivedPermissions?.length ?? 0) > 0 ||
@@ -302,8 +321,8 @@ function holdsPermission(entry: EntryParameters): boolean {
   )
 }
 
-/** Permissions the EOA holds itself, not ones it reaches through a Safe it is
- *  a member of. */
+/** Permissions the EOA holds itself, not ones it reaches through a Safe or
+ *  Safe-fork multisig it is a member of. */
 function holdsNonMemberPermission(entry: EntryParameters): boolean {
   return [
     ...(entry.receivedPermissions ?? []).filter(

@@ -1,3 +1,4 @@
+import type { Milestone } from '@l2beat/config'
 import {
   formatCurrency,
   formatNumber,
@@ -33,10 +34,10 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
-import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
 import type { HeatmapSeries } from '../costOfExitHeatmap'
@@ -48,6 +49,8 @@ import {
   formatMetricDate,
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
+import { getProtocolMilestones } from '../liquidStakingMilestones'
+import { getProjectColors } from '../projectColors'
 import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
@@ -85,23 +88,33 @@ export const LIQUID_STAKING_RANGE_OPTIONS: {
 export function LiquidStakingCharts({
   projects,
   tvlLatest,
+  stakingCompanies,
   defaultRange,
 }: {
   projects: (LiquidStakingChartProject &
-    Pick<LiquidStakingEntry, 'risks' | 'hasTrackedExit'>)[]
+    Pick<
+      LiquidStakingEntry,
+      'risks' | 'hasTrackedExit' | 'hiddenInCharts' | 'milestones'
+    >)[]
   tvlLatest: CompleteTvlBreakdown | undefined
+  stakingCompanies: StakingCompanies | undefined
   defaultRange: ChartRange
 }) {
   const [range, setRange] = useState<ChartRange>(defaultRange)
   const projectSeries = useMemo(() => getProjectSeries(projects), [projects])
-  // As in the table, the protocols research hasn't reviewed start hidden.
-  const unreviewedKeys = useMemo(
+  // As in the table, the protocols research hasn't reviewed start hidden,
+  // and so do those their config hides.
+  const hiddenKeys = useMemo(
     () =>
       projects
-        .filter((project) => project.risks === undefined)
+        .filter(
+          (project) => project.risks === undefined || project.hiddenInCharts,
+        )
         .map((project) => project.id),
     [projects],
   )
+  // Marked with their protocol's icon, and shown while its line is.
+  const milestones = useMemo(() => getProtocolMilestones(projects), [projects])
   const heatmapSeries = useMemo(
     () =>
       projects.map(
@@ -140,13 +153,15 @@ export function LiquidStakingCharts({
           projects={projects}
           projectSeries={projectSeries}
           latest={tvlLatest}
+          stakingCompanies={stakingCompanies}
           range={range}
           rangePreset={rangePreset}
         />
         <YieldChart
           projectSeries={projectSeries}
-          hiddenKeys={unreviewedKeys}
+          hiddenKeys={hiddenKeys}
           range={range}
+          milestones={milestones}
           frame={ChartCard}
         />
         <CostOfExitHeatmapCard series={heatmapSeries} range={range} />
@@ -234,11 +249,11 @@ function useMarkStuck(
 export function getProjectSeries(
   projects: LiquidStakingChartProject[],
 ): LiquidStakingChartSeries[] {
-  const colors = generateAccessibleColors(projects.length)
-  return projects.map((project, i) => ({
+  const colorOf = getProjectColors(projects)
+  return projects.map((project) => ({
     key: project.id,
     label: <ProjectLabel project={project} />,
-    color: colors[i] ?? 'var(--secondary)',
+    color: colorOf(project.id),
   }))
 }
 
@@ -258,6 +273,7 @@ interface ChartProps {
   range: ChartRange
   /** Only this project's line, for its own page. */
   projectId?: string
+  milestones?: Milestone[]
   /** Lays out the title, description and time range around the chart. */
   frame: (props: LiquidStakingChartFrameProps) => ReactNode
 }
@@ -267,6 +283,7 @@ export function YieldChart({
   hiddenKeys,
   range,
   projectId,
+  milestones,
   frame,
 }: ChartProps) {
   const trpc = useTRPC()
@@ -334,6 +351,7 @@ export function YieldChart({
         isPlaceholderData={isPlaceholderData}
         ariaLabel="Rate-implied yield"
         hiddenKeys={hiddenKeys}
+        milestones={milestones}
         formatYAxisLabel={(value) => formatYield(value, 1)}
         formatTooltipValue={(value) => formatYield(value, 2)}
         formatTooltipDate={(timestamp) =>
@@ -350,6 +368,7 @@ export function CostOfExitChart({
   hiddenKeys,
   range,
   projectId,
+  milestones,
   description,
   frame,
 }: ChartProps & { description: string }) {
@@ -389,6 +408,7 @@ export function CostOfExitChart({
         isPlaceholderData={isPlaceholderData}
         ariaLabel="Cost of exit"
         hiddenKeys={hiddenKeys}
+        milestones={milestones}
         // Exits range from free to a year, which a linear axis flattens
         // into the floor. The axis always spans that, so every tick shows.
         yAxis={{

@@ -1,3 +1,199 @@
+Generated with discovered.json: 0x50d70b1f077d2b2b838dd6836df25bec097926c6
+
+# Diff at Thu, 17 Dec 2026 12:38:38 GMT:
+
+- id: 978b2914
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1796919141
+- current timestamp: 1797510761
+
+## Description
+
+`EraMultisigValidator` upgraded (https://disco.ethbeat.org/diff/eth:0xc954B4D51031870624f3e779Ead14C57249C111D/eth:0x68545205071116FDa0B887E91e334BA40E98376a). Now validator ms members approve batches with one-time keys instead of fixed addresses. This reduces Era quantum exposure on batch approvals since each signing pubkey is revealed only when it signs.
+
+## Watched changes
+
+```diff
+    external contract Matter Labs Multisig (eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828) {
+    +++ description: None
+      receivedPermissions.4.description:
+-        "change the members and threshold of the Validator Multisig and set the delay between batch commitment and execution."
++        "change the members and threshold of the Validator Multisig."
+    }
+```
+
+```diff
+    contract EraMultisigValidator (eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d) [shared-zk-stack/ExecutionMultisigValidatorTimelock_OneTimeKeys] {
+    +++ description: A multisig wrapper around `ValidatorTimelock` that forwards a batch execution only after 3 of its 8 members approved it. A member is a pool of one-time signing keys, registered as the Merkle root of the keys. Anyone can submit a signed approval, and each key can approve only once. The execution delay is set and enforced in the `ValidatorTimelock`.
+      template:
+-        "shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable"
++        "shared-zk-stack/ExecutionMultisigValidatorTimelock_OneTimeKeys"
+      sourceHashes.1:
+-        "0xd4d6269e74829bb11c2c10f4c282a21faebdb85c8ef7571790e37712c876c5bb"
++        "0x14a0f7a8f944807ed3dd0cd41170d69d0d32d5bf2b1f5e6efd639d9e9bad5acb"
+      description:
+-        "A multisig wrapper around `ValidatorTimelock` that requires a threshold of approvals before batch execution can proceed, provides additional security through 2FA."
++        "A multisig wrapper around `ValidatorTimelock` that forwards a batch execution only after 3 of its 8 members approved it. A member is a pool of one-time signing keys, registered as the Merkle root of the keys. Anyone can submit a signed approval, and each key can approve only once. The execution delay is set and enforced in the `ValidatorTimelock`."
+      values.$implementation:
+-        "eth:0xc954B4D51031870624f3e779Ead14C57249C111D"
++        "eth:0x68545205071116FDa0B887E91e334BA40E98376a"
+      values.$members:
+-        ["eth:0xCCEfc6dB1010af90AB0Fa0bbBd86F6D8C1627df7","eth:0x6d5Cef8F3F998C47a52e27d3e28CaEcc8AdA9693","eth:0x6D290f04A5908F0390647d9903230de3844e5cA0","eth:0xBBBCA2805c784e59E4eC2880cE63d08C08282726","eth:0xD70528Fc72fB9DAc1bE1b684ed6E3E06196f2D04","eth:0xf6f32866b8De74683563fCCd07dE7e23431d0626","eth:0x809bc2e1519641B482730330922950a4972a2227","eth:0x2400D5d69043d9BE4fF32c6F8F28047d605ad976"]
+      values.$pastUpgrades.1:
++        ["2026-12-16T14:11:47.000Z","0xd7638832035594c79c0069b0097936d1958757d4f390a72166f980b612796943",["eth:0x68545205071116FDa0B887E91e334BA40E98376a"]]
+      values.$threshold:
+-        3
+      values.$upgradeCount:
+-        1
++        2
+      values.executionDelay:
+-        10800
+      values.executionDelay_fmt:
+-        "3h"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.0:
+-        "eth:0xCCEfc6dB1010af90AB0Fa0bbBd86F6D8C1627df7"
++        "0xc7251193ac0c265b21ee7ffeb23da7d10a778426f65085d9dc5736efbb4b78c4"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.1:
+-        "eth:0x6d5Cef8F3F998C47a52e27d3e28CaEcc8AdA9693"
++        "0xa5570aa92a200c73e8f93872ba16ac8c087d6d575fe4494c8521f0bf1435f28e"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.2:
+-        "eth:0x6D290f04A5908F0390647d9903230de3844e5cA0"
++        "0x13e46e24aff6c37e6858b020e069ce944977ae98ccab399097bc3da7ca8c5ed3"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.3:
+-        "eth:0xBBBCA2805c784e59E4eC2880cE63d08C08282726"
++        "0xfa6c6e08acff7acadc328f32a31205dde832c01bdc4f9a87690425cd2d8365fe"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.4:
+-        "eth:0xD70528Fc72fB9DAc1bE1b684ed6E3E06196f2D04"
++        "0x60c0b6cba4f7b6b9c8a2850b044927ba0acf5d73fefd537386d37b1b29dddd62"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.5:
+-        "eth:0xf6f32866b8De74683563fCCd07dE7e23431d0626"
++        "0x3a850693fc9d8b31b650277a75581bdef0556f55e6f2e8370e375a8348b96136"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.6:
+-        "eth:0x809bc2e1519641B482730330922950a4972a2227"
++        "0xb98ddbc29ab27dd487881d210a09a26db64e8438f043fc07c53652e7cb4cb6f3"
++++ description: Merkle roots of the one-time key pools, one per member.
+      values.multisigMembers.7:
+-        "eth:0x2400D5d69043d9BE4fF32c6F8F28047d605ad976"
++        "0xd19f3a86e5256c2749dcc5ddf6da426cc1d9cce2f01b290456229c4f266a7355"
+      values.$precompiles:
++        ["ecrecover"]
+      values.MAX_EXECUTION_DELAY:
++        2592000
+      values.multisigMemberCount:
++        8
+      fieldMeta.executionDelay:
+-        {"severity":"HIGH"}
+      fieldMeta.executionDelay_fmt:
+-        {"severity":"HIGH"}
+      fieldMeta.$threshold:
+-        {"severity":"HIGH"}
+      fieldMeta.multisigMembers:
++        {"description":"Merkle roots of the one-time key pools, one per member."}
+      implementationNames.eth:0xc954B4D51031870624f3e779Ead14C57249C111D:
+-        "EraMultisigValidator"
+      implementationNames.eth:0x68545205071116FDa0B887E91e334BA40E98376a:
++        "EraMultisigValidator"
+    }
+```
+
+## Source code changes
+
+```diff
+.../EraMultisigValidator/EraMultisigValidator.sol  | 646 ++++++++++++++++++---
+ 1 file changed, 575 insertions(+), 71 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919141 (main branch discovery), not current.
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      directlyReceivedPermissions.15:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner"}
+      directlyReceivedPermissions.17:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner"}
+      directlyReceivedPermissions.18:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner"}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      receivedPermissions.11:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.14:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
+```diff
+    external contract (zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","description":"start (queue) upgrades.","role":".L2_PROTOCOL_GOVERNOR","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","role":".Executor"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones.","role":".COUNCIL"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B) {
+    +++ description: None
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"revive a vetoed protocol upgrade proposal within 14d after its veto period ends.","role":".vetoOverrideRole"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC"}]
+    }
+```
+
+```diff
+    external contract (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","description":"start (queue) upgrades.","role":".L2_PROTOCOL_GOVERNOR","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"}]},{"permission":"interact","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714","role":".Executor"}]
+    }
+```
+
+```diff
+    external contract (zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"veto protocol upgrade proposals before and during the veto period.","role":".vetoGuardian"}
+    }
+```
+
+```diff
+    external contract (zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"revive a vetoed protocol upgrade proposal within 14d after its veto period ends.","role":".vetoOverrideRole","via":[{"address":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400}]},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400}]},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B","delay":86400,"role":".Executor"}]
+    }
+```
+
 Generated with discovered.json: 0xe5d75ffcca220150b156a896dd7112b5ac37edf9
 
 # Diff at Tue, 15 Dec 2026 10:03:37 GMT:

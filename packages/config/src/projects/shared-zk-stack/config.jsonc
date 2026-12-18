@@ -2,6 +2,7 @@
   "$schema": "../../../../discovery/schemas/config.v2.schema.json",
   "name": "shared-zk-stack",
   "import": ["../globalConfig.jsonc"],
+  "maxAddresses": 150,
   "initialAddresses": [
     "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213", // BridgeHub
     "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45",
@@ -12,8 +13,9 @@
     // MultisigCommitter: shared ValidatorTimelock of the ZKsync OS ChainTypeManager, owned by the ProtocolUpgradeHandler since v31.
     // The ChainTypeManager template ignores validatorTimelockPostV29 (normally configured per chain) and no project tracks the ZKsync OS chains.
     "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB",
+    // v33 verifier: the EraChainTypeManager now points to the v34 one, but chains stay on v33 (no deadline) until their admin upgrades them
+    "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
 
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f",
     "zksync:0xB99860AD8B1de3376d8b4c5f4D52Efa46e413A8c"
   ],
   "names": {
@@ -29,8 +31,11 @@
     // Priority Mode validators of the two ChainTypeManagers
     "eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9": "EraPermissionlessValidator",
     "eth:0x8509eA34177B051110826A36621C1C52C9752CAA": "ZKsyncOSPermissionlessValidator",
-    // verifiers registered in the ChainTypeManagers for the current protocol versions. Versioned names: the chain
-    // projects still discover their current (older) verifiers under the unversioned names and look them up by name.
+    // verifiers registered in the ChainTypeManagers per protocol version. Versioned names: the chains that are still
+    // on older versions discover their verifiers under the unversioned names.
+    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": "EraMultiProofVerifier_v34",
+    "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533": "EraVerifierFflonk_v34",
+    "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33": "EraVerifierAirbender_v34",
     "eth:0x5d5d33b16d9e79d9d9b8196ec760e70a31a44711": "EraDualVerifier_v33",
     "eth:0xc16161C7f704388285fE58db287F6216a350dAFA": "RollupDAManager_v31",
     "eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd": "RollupL1DAValidator_v31",
@@ -44,7 +49,9 @@
     "zksync:0xdB1E46B448e68a5E35CB693a99D59f784aD115CC": "ZkTokenProxyAdmin",
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": "ZkTokenGovernor",
     "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d": "ZkTokenTimelockController",
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": "ZkProtocolGovernor",
+    // source name is ZkProtocolGovernor, onchain name is "ZKsync Supermajority Governor"
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": "ZkSupermajorityGovernor",
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": "SupermajorityTimelockController",
     "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714": "ProtocolTimelockController",
     "zksync:0xB99860AD8B1de3376d8b4c5f4D52Efa46e413A8c": "ZkGovOpsGovernor",
     "zksync:0xC9E442574958f96C026DeF9a50C3236cab17428a": "GovOpsTimelockController",
@@ -80,13 +87,65 @@
     },
 
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
-      // ZkProtocolGovernor: sole proposer/executor/canceller/admin on the ProtocolTimelockController, i.e. the canonical originator of every standard protocol upgrade (ZIP) reaching Era's L1 contracts
-      "critical": true,
-      "description": "Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least {{proposalThreshold_MTokens}}M ZK tokens are necessary to start a proposal and a {{currentQuorum_MTokens}}M quorum of voted tokens must be met to succeed."
+      // previous ZkProtocolGovernor, in which ZK token holders had to approve every protocol upgrade. ZIP-21 moved its roles on the
+      // ProtocolTimelockController to the ZkProtocolUpgradeVetoGovernor in tx 0xb997fe2bcce93fa18a904e03a93325f5cd93a73c0db6628cdf054a1a8c14d763.
+      "critical": { "untilTimestamp": 1797425248 }
+    },
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": {
+      // ZkProtocolUpgradeVetoGovernor: sole proposer/executor/canceller on the ProtocolTimelockController, i.e. the originator of every
+      // standard protocol upgrade (ZIP) reaching Era's L1 contracts, since the role handover of ZIP-21 in tx 0xb997fe2b…d763
+      "critical": { "sinceTimestamp": 1797425248 },
+      "fields": {
+        "owner": {
+          // L2 alias of the ProtocolUpgradeHandler
+          "edit": [
+            "if",
+            ["=", "zksync:0xF41EcA3047B37dc7d88849de4a4dc07937Ad6bc4"],
+            ["format", "UndoL2Alias"]
+          ]
+        }
+      }
+    },
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": {
+      // ZkProtocolUpgradeCouncilGovernor: sole proposer on the ZkProtocolUpgradeVetoGovernor
+      "critical": { "sinceTimestamp": 1797425248 },
+      "fields": {
+        "owner": {
+          // L2 alias of the ProtocolUpgradeHandler
+          "edit": [
+            "if",
+            ["=", "zksync:0xF41EcA3047B37dc7d88849de4a4dc07937Ad6bc4"],
+            ["format", "UndoL2Alias"]
+          ]
+        }
+      }
+    },
+    "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7": {
+      // CouncilERC20: its seats are the voting power in the ZkProtocolUpgradeCouncilGovernor
+      "critical": { "sinceTimestamp": 1797425248 },
+      "fields": {
+        "owner": {
+          // L2 alias of the ProtocolUpgradeHandler
+          "edit": [
+            "if",
+            ["=", "zksync:0xF41EcA3047B37dc7d88849de4a4dc07937Ad6bc4"],
+            ["format", "UndoL2Alias"]
+          ]
+        }
+      }
+    },
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": {
+      // ZkSupermajorityGovernor: can push a protocol upgrade through against a token holder or guardian veto
+      "critical": { "sinceTimestamp": 1797425248 },
+      "description": "Governance contract allowing for token voting (simple majority) with the ZK token through delegates. It controls the veto override role of the ZkProtocolUpgradeVetoGovernor, which can revive vetoed protocol upgrade proposals. At least {{proposalThreshold_MTokens}}M ZK tokens are necessary to start a proposal and a {{currentQuorum_MTokens}}M quorum of voted tokens must be met to succeed."
+    },
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": {
+      // SupermajorityTimelockController: holds the veto override role of the ZkProtocolUpgradeVetoGovernor
+      "critical": { "sinceTimestamp": 1797425248 }
     },
     "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": {
       // ZK token: its voting power controls the protocol governor, and its minter administration is controlled by token governance.
-      // Critical since token voting became binding for the shared L1 contracts: the first ProtocolUpgradeHandler (L2_PROTOCOL_GOVERNOR = timelock of the ZkProtocolGovernor) accepted ownership of BridgeHub/CTM/L1SharedBridge in tx 0x04252ef77e208a233dfe0e7a3c70a04c8c8e95364c6ec67e5dd4ca7299bad8cb. The 2024-06-10 token upgrade predates this and is not a change of the perimeter.
+      // Critical since token voting became binding for the shared L1 contracts: the first ProtocolUpgradeHandler (L2_PROTOCOL_GOVERNOR = timelock of the then ZkProtocolGovernor) accepted ownership of BridgeHub/CTM/L1SharedBridge in tx 0x04252ef77e208a233dfe0e7a3c70a04c8c8e95364c6ec67e5dd4ca7299bad8cb. The 2024-06-10 token upgrade predates this and is not a change of the perimeter.
       "critical": { "sinceTimestamp": 1726123295 },
       "fields": {
         "accessControl": {

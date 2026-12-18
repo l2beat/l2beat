@@ -1,3 +1,60 @@
+Generated with discovered.json: 0xcd35f23f78f9c26f84f34997d4e6ea22f05c5eb7
+
+# Diff at Wed, 16 Dec 2026 10:02:42 GMT:
+
+- id: b92fc6a4
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796898980
+- current timestamp: 1797415293
+
+## Description
+
+PortalFactory lists three new OxidePortals with the DAI portal's verifiers, TEE registry and rollup: AZTEC, WETH and WBTC. Each is empty. Deposit capacities are 12,000,000 AZTEC, 60 WETH and 1.6001 WBTC, transaction caps 600,000 AZTEC, 3 WETH and 0.09 WBTC.
+
+## Watched changes
+
+```diff
+    contract PortalFactory (eth:0xCeae64c7211a2208afFc4F396ADD1D46996Cd2A2) [zkmoney/v6/PortalFactory] {
+    +++ description: Deploys OxidePortals that share its TEE_REGISTRY and refund verifiers. Each portal is a separate escrow for one token and one L2 token contract, and nothing in a deployed portal refers back to the factory.
++++ description: OxidePortals deployed by this factory.
+      values.portals.3:
++        "eth:0x9A7cB6392306A15C48F0DC34475b7cA6bdE3D2E4"
++++ description: OxidePortals deployed by this factory.
+      values.portals.4:
++        "eth:0x1343b7E36E0B1aA3d6682BCB772196e24363e416"
++++ description: OxidePortals deployed by this factory.
+      values.portals.5:
++        "eth:0x0eBfB56810Fa95e8B0A4cAFe4a58fF1A630F5635"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract OxidePortal_AZTEC (eth:0x0eBfB56810Fa95e8B0A4cAFe4a58fF1A630F5635) [zkmoney/v6/OxidePortal]
+    +++ description: Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from L2_TOKEN and a signature from a TEE signer registered in the TEE_REGISTRY. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint. A refund needs a zk proof against that snapshot and a registered signer's signature.
+```
+
+```diff
++   Status: CREATED
+    contract OxidePortal_WETH (eth:0x1343b7E36E0B1aA3d6682BCB772196e24363e416) [zkmoney/v6/OxidePortal]
+    +++ description: Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from L2_TOKEN and a signature from a TEE signer registered in the TEE_REGISTRY. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint. A refund needs a zk proof against that snapshot and a registered signer's signature.
+```
+
+```diff
++   Status: CREATED
+    contract OxidePortal_WBTC (eth:0x9A7cB6392306A15C48F0DC34475b7cA6bdE3D2E4) [zkmoney/v6/OxidePortal]
+    +++ description: Escrow of zk.money on the Aztec Network. A withdrawal needs both a proven Aztec L2->L1 message from L2_TOKEN and a signature from a TEE signer registered in the TEE_REGISTRY. Once the Aztec Registry's canonical rollup is no longer ROLLUP, anyone can permanently freeze the portal, stopping deposits and fixing the refund snapshot at the last proven checkpoint. A refund needs a zk proof against that snapshot and a registered signer's signature.
+```
+
+## Source code changes
+
+```diff
+.../projects/zkmoneyv6/.flat/OxidePortal_AZTEC.sol | 4873 ++++++++++++++++++++
+ .../projects/zkmoneyv6/.flat/OxidePortal_WBTC.sol  | 4873 ++++++++++++++++++++
+ .../projects/zkmoneyv6/.flat/OxidePortal_WETH.sol  | 4873 ++++++++++++++++++++
+ 3 files changed, 14619 insertions(+)
+```
+
 Generated with discovered.json: 0x72dfa48ddd7ad68b600504d9bf50cfa6c7e2bcf6
 
 # Diff at Mon, 14 Dec 2026 17:53:29 GMT:

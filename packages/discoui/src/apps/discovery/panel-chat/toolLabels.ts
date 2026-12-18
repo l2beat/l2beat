@@ -10,8 +10,10 @@ const DISCOUI_LABELS: Record<string, string> = {
   clear: 'Cleared its note',
 }
 
-// Claude Code names an MCP tool mcp__server__tool, Codex mcp.server.tool.
+// Claude Code names an MCP tool mcp__server__tool, Codex mcp.server.tool,
+// and Antigravity sends `MCP Tool <tool>` without the server name.
 const DISCOUI_PREFIXES = ['mcp__discoui__', 'mcp.discoui.']
+const ANTIGRAVITY_MCP_PREFIX = 'MCP Tool '
 
 export interface ToolLabel {
   label: string
@@ -38,6 +40,10 @@ function discoUiTool(title: string): string | undefined {
     if (title.startsWith(prefix)) {
       return title.slice(prefix.length)
     }
+  }
+  if (title.startsWith(ANTIGRAVITY_MCP_PREFIX)) {
+    const tool = title.slice(ANTIGRAVITY_MCP_PREFIX.length)
+    return Object.hasOwn(DISCOUI_LABELS, tool) ? tool : undefined
   }
   return undefined
 }

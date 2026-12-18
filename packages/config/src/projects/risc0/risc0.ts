@@ -66,6 +66,14 @@ export const risc0: BaseProject = {
         'risc0-zkvm 3.1.0 fixes a bug that let one valid Groth16 receipt prove any claim.',
       type: 'incident',
     },
+    {
+      title: 'Under-constrained circuits allow forged receipts',
+      url: 'https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-q269-jqj2-29mg',
+      date: '2026-12-15T00:00:00Z',
+      description:
+        'risc0-zkvm 3.2.0 fixes three circuit bugs that let a prover forge receipts that v3.1.0 accepts.',
+      type: 'incident',
+    },
   ],
   zkCatalogInfo: {
     creator: 'RISC Zero',
@@ -77,6 +85,7 @@ export const risc0: BaseProject = {
         ZK_CATALOG_TAGS.Field.BabyBear,
       ],
       finalWrap: [
+        ZK_CATALOG_TAGS.Groth16.Risc0_v3_2_0,
         ZK_CATALOG_TAGS.Groth16.Risc0_v3_1_0,
         ZK_CATALOG_TAGS.curve.BN254,
         // ZK_CATALOG_TAGS.Arithmetization.R1CS,
@@ -85,6 +94,10 @@ export const risc0: BaseProject = {
     },
     proofSystemInfo: readProjectMarkdown('risc0', 'proofSystemInfo'),
     trustedSetups: [
+      {
+        proofSystem: ZK_CATALOG_TAGS.Groth16.Risc0_v3_2_0,
+        ...TRUSTED_SETUPS.Risc0Groth16_v3_2_0,
+      },
       {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Risc0_v3_1_0,
         ...TRUSTED_SETUPS.Risc0Groth16_v3_1_0,
@@ -206,6 +219,23 @@ export const risc0: BaseProject = {
       //     'Custom verifier ID: SHA256 hash of the following values abi packed together: the bytes32 value of internal pure function verifier_key_digest() of the RiscZeroGroth16Verifier.sol, bytes32 value of `control_root` and bytes32 value of `bn254_control_id` of contract constructor values. The contract code equals v3.0.0. Its Groth16 verifying key and `bn254_control_id` match risc0 v3.1.0, its `control_root` matches no release. The verifying key comes from trusted setup 2026-10-20.1, whose phase 2 has a single contribution.',
       // },
       {
+        hash: '0x92247cd0d76d60c5e24e4060de2028647c1688087b2e1e4513ebddf045551c0a',
+        name: 'RiscZero v3.2.0',
+        sourceLink: 'https://github.com/risc0/risc0/tree/v3.2.0/risc0',
+        proofSystem: ZK_CATALOG_TAGS.Groth16.Risc0_v3_2_0,
+        knownDeployments: [
+          {
+            address: ChainSpecificAddress.fromLong(
+              'ethereum',
+              '0x1C41Bfb0C782a517B68ac7aD6e737aFE3f85d7d3',
+            ),
+          },
+        ],
+        verificationStatus: 'notVerified',
+        description:
+          'Custom verifier ID: SHA256 hash of the following values abi packed together: the bytes32 value of internal pure function verifier_key_digest() of the RiscZeroGroth16Verifier.sol, bytes32 value of `control_root` and bytes32 value of `bn254_control_id` of contract constructor values. The verifying key, `control_root` and `bn254_control_id` match risc0-ethereum v3.2.0. The verifying key comes from trusted setup 2026-12-01.1, whose phase 2 has a single contribution.',
+      },
+      {
         hash: '0x88492a617f432f3c03449951b7cdaf0db75b27058a52ef935ac06c01d5d4b384',
         name: 'RiscZero v3.1.0 (control root 0xe6feef13)',
         sourceLink: 'https://github.com/risc0/risc0/tree/v3.1.0/risc0',
@@ -220,7 +250,7 @@ export const risc0: BaseProject = {
         ],
         verificationStatus: 'notVerified',
         description:
-          'Custom verifier ID: SHA256 hash of the following values abi packed together: the bytes32 value of internal pure function verifier_key_digest() of the RiscZeroGroth16Verifier.sol, bytes32 value of `control_root` and bytes32 value of `bn254_control_id` of contract constructor values. The verifying key, `control_root` and `bn254_control_id` match risc0 v3.1.0. The verifying key comes from trusted setup 2026-10-20.1, whose phase 2 has a single contribution.',
+          'Custom verifier ID: SHA256 hash of the following values abi packed together: the bytes32 value of internal pure function verifier_key_digest() of the RiscZeroGroth16Verifier.sol, bytes32 value of `control_root` and bytes32 value of `bn254_control_id` of contract constructor values. The verifying key, `control_root` and `bn254_control_id` match risc0 v3.1.0. The verifying key comes from trusted setup 2026-10-20.1, whose phase 2 has a single contribution. It accepts forged receipts (GHSA-q269-jqj2-29mg) until RISC Zero stops it.',
       },
       // {
       //   hash: '0x79325d9dc09af1afcea4dbf04db9fada7a71846045ad56daa1996bbebf9468d8',
