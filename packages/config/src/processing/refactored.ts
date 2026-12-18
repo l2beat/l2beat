@@ -64,13 +64,13 @@ import { sp1turbo } from '../projects/sp1turbo/sp1turbo'
 import { splitsv2 } from '../projects/splitsv2/splitsv2'
 import { stader } from '../projects/stader/stader'
 import { stakewise } from '../projects/stakewise/stakewise'
+import { starfishprover } from '../projects/starfishprover/starfishprover'
 import { stargate } from '../projects/stargate/stargate'
 import { stone } from '../projects/stone/stone'
 import { strk20 } from '../projects/strk20/strk20'
 import { stwo } from '../projects/stwo/stwo'
 import { sweth } from '../projects/sweth/sweth'
 import { tacitPay } from '../projects/tacit-pay/tacit-pay'
-import { tacitStarfish } from '../projects/tacit-starfish/tacit-starfish'
 import { tempo } from '../projects/tempo/tempo'
 import { tornadoCash } from '../projects/tornado-cash/tornado-cash'
 import { umbra } from '../projects/umbra/umbra'
@@ -109,6 +109,7 @@ export const refactored: BaseProject[] = [
   aztecv1prover,
   espressoprover,
   lighterprover,
+  starfishprover,
   stwo,
   barretenberg,
   zcash,
@@ -180,7 +181,6 @@ export const refactored: BaseProject[] = [
   railgun,
   strk20,
   tacitPay,
-  tacitStarfish,
   tornadoCash,
   umbra,
   zamaCw,

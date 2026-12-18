@@ -10,6 +10,11 @@
     "eth:0x000000A04402Bf4D29ba783Fd385DFA1c7cFD836",
     "eth:0x00000231f50079Db98acd691211f2C64ACaA42B2"
   ],
+  "names": {
+    "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": "Tacit Operations Multisig",
+    // The bootstrap leader in docs/DEPLOYMENTS.md of Tacit's repository
+    "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d": "Tacit EOA"
+  },
   "overrides": {
     "eth:0x0578944c0Cf5F70F360b8B6C5527669f7b804547": {
       "ignoreMethods": ["getSeq", "nonceSequenceNumber"]
@@ -20,7 +25,7 @@
     "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F": {
       "fields": {
         "opsForwardEnabled": {
-          "description": "Whether all owners of the ops multisig together can execute a call without its delay.",
+          "description": "Whether all owners of the Tacit Operations Multisig together can execute a call without its delay.",
           "severity": "HIGH",
           "handler": {
             "type": "call",
@@ -32,8 +37,8 @@
     },
     "eth:0x000000000001D6c63B3B5A3013AB50215C407aFB": {
       // BOX_IMPL is the escrow template that the verified constructor of
-      // TacitV2Calls deploys, so its code is fixed by that source. It has no
-      // verified source of its own, and the app never reaches it.
+      // TacitV2Calls deploys, so its code is fixed by that source. It is
+      // verified on Sourcify, and the app never reaches it.
       "ignoreRelatives": ["BOX_IMPL", "$bytecodeAddresses"]
     },
     "eth:0x0000000000004a589bA6E2edA4B4f4909bba600c": {

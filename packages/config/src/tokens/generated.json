@@ -6473,6 +6473,20 @@
       "supply": "zero"
     },
     {
+      "name": "Tacit Token",
+      "coingeckoId": "tacit-token",
+      "address": "0xA1313eb9f3A445606D9583bcAc3ebeB56a858279",
+      "symbol": "TAC",
+      "decimals": 18,
+      "deploymentTimestamp": 1789666667,
+      "coingeckoListingTimestamp": 1795046400,
+      "category": "other",
+      "iconUrl": "https://coin-images.coingecko.com/coins/images/102180330/large/tac-logo.png?1795054885",
+      "chainId": 1,
+      "source": "canonical",
+      "supply": "zero"
+    },
+    {
       "name": "Taiko Token",
       "coingeckoId": "taiko",
       "address": "0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800",

@@ -6,6 +6,9 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { DA_BRIDGES, DA_LAYERS, DA_MODES, RISK_VIEW } from '../../common'
+import { BADGES } from '../../common/badges'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
@@ -14,17 +17,17 @@ import {
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
-import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import { PROGRAM_HASHES } from '../../common/programHashes'
+import { getRollupStage } from '../../common/stages/getRollupStage'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
+import type { ScalingProject } from '../../internalTypes'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
-import type { BaseProject, ProjectPrivacyToken } from '../../types'
+import type { ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import {
   REFERENCE_APP,
-  TACIT_COMMIT,
   TACIT_REPOSITORY,
   tacitStarfishAdversaries,
 } from './adversaries'
@@ -41,11 +44,20 @@ const PUBLISHED_EVENT =
 const ETH = '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
 
 const CHAIN = discovery.getContract('TacitBlocksV2')
+const SEATS = discovery.getContract('TacitSeatsV2')
+const HASHER = discovery.getContract('TacitV2Hasher')
 const ZIREN_LEG = discovery.getContract('ZirenBlockVerifier')
 const ZIREN_VERIFIER = discovery.getContract('ZirenShrinkVerifier')
 const SP1_LEG = discovery.getContract('SP1BlockVerifier')
 const SP1_VERIFIER = discovery.getContract('SP1VerifierPraxis')
-const OPS = discovery.getContract('Multisig')
+const OPS_NAME = 'Tacit Operations Multisig'
+const OPS = discovery.getContract(OPS_NAME)
+const HOUSE_NAME = 'Tacit EOA'
+assert(
+  discovery.getContractValue<string>('TacitSeatsV2', 'house') ===
+    discovery.getEOA(HOUSE_NAME).address,
+  'The house of the seats must be the Tacit EOA',
+)
 assert(
   CHAIN.sinceTimestamp !== undefined,
   'The chain must have a sinceTimestamp',
@@ -59,16 +71,16 @@ assert(
     OPS.address,
   'The ops multisig must be the governance of the chain',
 )
-const OPS_DELAY = discovery.getContractValue<number>('Multisig', 'delay')
+const OPS_DELAY = discovery.getContractValue<number>(OPS_NAME, 'delay')
 assert(
   OPS_DELAY === 3600 &&
-    discovery.getContractValue<number>('Multisig', '$threshold') === 2 &&
-    discovery.getContractValue<string[]>('Multisig', '$members').length === 5 &&
+    discovery.getContractValue<number>(OPS_NAME, '$threshold') === 2 &&
+    discovery.getContractValue<string[]>(OPS_NAME, '$members').length === 5 &&
     discovery.getContractValue<boolean>(
       'TimelockExecutor',
       'opsForwardEnabled',
     ),
-  'The ops multisig must run a call 1 hour after 2 of 5 owners sign, or at once with all 5',
+  'The ops multisig must run a call 1 hour after 2 of 5 owners sign, or immediately with all 5',
 )
 const VERIFIERS = discovery.getContractValue<string[]>(
   'TacitBlocksV2',
@@ -89,10 +101,6 @@ assert(
       SP1_VERIFIER.address,
   'The two legs must check with the discovered verifiers',
 )
-const PRAXIS_VERIFIER_HASH = discovery.getContractValue<string>(
-  'SP1VerifierPraxis',
-  'VERIFIER_HASH',
-)
 assert(
   discovery.getContractValue<string>('TacitBlocksV2', 'successor') ===
     'eth:0x0000000000000000000000000000000000000000' &&
@@ -112,36 +120,427 @@ assert(
       '1000000000000000000000',
   'The texts state a 20 minute leader window, a 1 hour forced delay, 10 house seats and 1,000 TAC per seat',
 )
+assert(
+  discovery.getContractValue<string>('TacitBlocksV2', 'HASHER') ===
+    HASHER.address &&
+    discovery.getContractValue<string>('TacitBlocksV2', 'TURNS') ===
+      SEATS.address,
+  'The chain must use the discovered hasher and seats',
+)
 
-export const tacitStarfish: BaseProject = {
+const WINDOW = discovery.getContractValue<number>('TacitBlocksV2', 'WINDOW')
+const FORCE_DELAY = discovery.getContractValue<number>(
+  'TacitBlocksV2',
+  'FORCE_DELAY',
+)
+const SKIP_AFTER = discovery.getContractValue<number>(
+  'TacitBlocksV2',
+  'SKIP_AFTER',
+)
+const RECLAIM_AFTER = discovery.getContractValue<number>(
+  'TacitBlocksV2',
+  'RECLAIM_AFTER',
+)
+const SEAT_STAKE =
+  BigInt(discovery.getContractValue<string>('TacitSeatsV2', 'SEAT')) /
+  10n ** 18n
+const HOUSE_STANDING_SEATS = discovery.getContractValue<number>(
+  'TacitSeatsV2',
+  'HOUSE_SEATS',
+)
+const HOUSE_SEATS =
+  HOUSE_STANDING_SEATS +
+  discovery.getContractValue<number>('TacitSeatsV2', 'houseStakedSeats')
+const TOTAL_SEATS = discovery.getContractValue<number>('TacitSeatsV2', 'draw')
+const EXIT_DELAY = discovery.getContractValue<number>(
+  'TacitSeatsV2',
+  'EXIT_DELAY',
+)
+const OPS_THRESHOLD = discovery.getContractValue<number>(OPS_NAME, '$threshold')
+const OPS_OWNERS = discovery.getContractValue<string[]>(
+  OPS_NAME,
+  '$members',
+).length
+
+const duration = (seconds: number) => formatSeconds(seconds, { fullUnit: true })
+const leaderWindow = duration(WINDOW)
+const forceDelay = duration(FORCE_DELAY)
+const skipAfter = duration(SKIP_AFTER)
+const reclaimAfter = duration(RECLAIM_AFTER)
+const seatExitDelay = duration(EXIT_DELAY)
+const seatStake = SEAT_STAKE.toLocaleString('en-US')
+const opsApproval = `${duration(OPS_DELAY)} after ${OPS_THRESHOLD} of its ${OPS_OWNERS} owners sign, or immediately if all ${OPS_OWNERS} sign`
+
+// The commit whose block programs rebuild to the keys in the onchain verifiers.
+const TACIT_TREE = `${TACIT_REPOSITORY}/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78`
+const TACIT_BLOB = `${TACIT_REPOSITORY}/blob/5eba2ab2f3754b82d1200a87baf2e55701ed9f78`
+// The least forced-spend payment. The most, 0.01 ETH, is an internal constant.
+const forceFee =
+  discovery.getContractValue<number>('TacitBlocksV2', 'FORCE_FEE') / 1e18
+
+const etherscan = (address: ChainSpecificAddress) =>
+  `https://etherscan.io/address/${ChainSpecificAddress.address(address)}#code`
+
+const CHAIN_ADDRESS = ChainSpecificAddress.address(CHAIN.address)
+const ZIREN_VERIFIER_ADDRESS = ChainSpecificAddress.address(
+  ZIREN_VERIFIER.address,
+)
+
+export const tacitStarfish: ScalingProject = {
+  type: 'layer2',
   id: ProjectId('tacit-starfish'),
-  slug: 'tacit-starfish',
-  name: 'Tacit Starfish',
-  shortName: undefined,
+  capability: 'appchain',
   addedAt: UnixTime.fromDate(new Date('2026-12-17')),
-  discoveryInfo: getDiscoveryInfo([discovery]),
-  statuses: {
-    yellowWarning:
-      'Starfish is a capped beta. It went live on 16 December 2026, six days after a first deployment that it replaced, and no security firm has audited it.',
-    redWarning: undefined,
-    emergencyWarning: undefined,
-    reviewStatus: undefined,
-    unverifiedContracts: [],
-  },
+  ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
+  badges: [
+    BADGES.VM.AppChain,
+    BADGES.DA.EthereumCalldata,
+    BADGES.Other.Privacy,
+  ],
   display: {
+    name: 'Tacit Starfish',
+    slug: 'tacit-starfish',
     description:
       'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each proven on Ethereum by two proof systems.',
-    detailedDescription: readProjectMarkdown(
-      'tacit-starfish',
-      'detailedDescription',
-    ),
+    purposes: ['Payments', 'Privacy'],
     links: {
       websites: ['https://tacit.finance/starfish/'],
       documentation: ['https://tacit.finance/starfish/docs/'],
       repositories: [TACIT_REPOSITORY],
     },
-    badges: [],
+    liveness: {
+      explanation:
+        'Tacit Starfish is a ZK rollup that posts state diffs to Ethereum. A block is final when Ethereum accepts the transaction that posts it. That transaction checks the SP1 proof. The Ziren proof is larger, so it is checked in earlier transactions.',
+    },
   },
+  proofSystem: {
+    type: 'Validity',
+    zkCatalogIds: [ProjectId('starfishprover')],
+  },
+  dataAvailability: {
+    layer: DA_LAYERS.ETH_CALLDATA,
+    bridge: DA_BRIDGES.ENSHRINED,
+    mode: DA_MODES.STATE_DIFFS,
+  },
+  config: {
+    associatedTokens: ['TAC'],
+    escrows: [
+      discovery.getEscrowDetails({
+        address: CHAIN.address,
+        sinceTimestamp: SINCE_TIMESTAMP,
+        tokens: ['ETH', 'TAC', 'DAI', 'wstETH'],
+      }),
+    ],
+    trackedTxs: [
+      {
+        uses: [
+          { type: 'liveness', subtype: 'stateUpdates' },
+          { type: 'l2costs', subtype: 'stateUpdates' },
+        ],
+        query: {
+          formula: 'functionCall',
+          address: CHAIN_ADDRESS,
+          selector: '0x37755a56',
+          functionSignature:
+            'function land(bytes publicValues, bytes[] proofs, tuple(bytes leaves, bytes memos, bytes32[] nullifiers, bytes32[] anchors, bytes deposits, bytes exits, address[] refunds, bytes migrations, bytes migrationTotals) lists)',
+          sinceTimestamp: SINCE_TIMESTAMP,
+        },
+      },
+      {
+        uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
+        query: {
+          formula: 'functionCall',
+          address: ZIREN_VERIFIER_ADDRESS,
+          selector: '0x75f9411b',
+          functionSignature:
+            'function begin(bytes wire, bytes32 outputDigest, bytes chunk) returns (bytes recorded)',
+          sinceTimestamp: SINCE_TIMESTAMP,
+        },
+      },
+      {
+        uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
+        query: {
+          formula: 'functionCall',
+          address: ZIREN_VERIFIER_ADDRESS,
+          selector: '0xe8281a1a',
+          functionSignature:
+            'function step(uint256 index, bytes state, bytes chunk) returns (bytes next)',
+          sinceTimestamp: SINCE_TIMESTAMP,
+        },
+      },
+    ],
+    liveness: {
+      duplicateData: {
+        from: 'stateUpdates',
+        to: 'batchSubmissions',
+      },
+    },
+  },
+  riskView: {
+    stateValidation: {
+      ...RISK_VIEW.STATE_ZKP_ST,
+      value: 'Validity proofs (ST, SN)',
+      description:
+        'Every block needs two validity proofs. Ziren makes a STARK, which uses only hashes and needs no trusted setup. SP1 makes a STARK wrapped in a SNARK, which needs a trusted setup and uses BN254, a curve that the Ethereum Foundation advises treating as insecure.',
+      executionDelay: 0,
+    },
+    dataAvailability: {
+      ...RISK_VIEW.DATA_ON_CHAIN_STATE_DIFFS,
+      description:
+        'All data needed to rebuild the state is posted to Ethereum with every block: new notes, their encrypted memos, nullifiers, deposits and exits.',
+    },
+    exitWindow: {
+      ...RISK_VIEW.EXIT_WINDOW(0, 0),
+      description: `Nobody can upgrade the contracts, so ETH, DAI and wstETH need no exit window. TAC gets none: the ${OPS_NAME} can replace it inside the chain with a new token, ${opsApproval}.`,
+    },
+    sequencerFailure: {
+      ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
+      description: `A user can post a spend on Ethereum if the leader leaves it out. It is then public. Blocks must take it after it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
+    },
+    proposerFailure: {
+      ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),
+      description: `Anyone may submit a block if ${leaderWindow} have passed since the last one. A block needs a Ziren and an SP1 proof, and the code of both provers is published. If blocks stop anyway, users can force a spend through Ethereum. After it has been overdue for 30 days, anyone can freeze the chain, and users withdraw with Merkle proofs.`,
+    },
+  },
+  stage: getRollupStage(
+    {
+      stage0: {
+        callsItselfRollup: true,
+        stateRootsPostedToL1: true,
+        dataAvailabilityOnL1: true,
+        rollupNodeSourceAvailable: true,
+        stateVerificationOnL1: true,
+        fraudProofSystemAtLeast5Outsiders: null,
+      },
+      stage1: {
+        principle: false,
+        usersCanExitWithoutCooperation: true,
+        // The multisig can replace TAC without a 7 day window. The other
+        // assets have no upgrade path.
+        usersHave7DaysToExit: false,
+        securityCouncilProperlySetUp: null,
+        // The Tacit Praxis ceremony behind the SP1 verifier is red.
+        noRedTrustedSetups: false,
+        // Both block programs rebuild to the keys in the onchain verifiers, and
+        // the Ziren verifier rebuilds from public source and a published proof.
+        // The SP1 verifier rebuilds from the last file of its ceremony.
+        proverSourcePublished: true,
+        verifierContractsReproducible: true,
+        programHashesReproducible: true,
+      },
+      stage2: {
+        proofSystemOverriddenOnlyInCaseOfABug: null,
+        fraudProofSystemIsPermissionless: null,
+        delayWith30DExitWindow: false,
+      },
+    },
+    {
+      rollupNodeLink: `${TACIT_TREE}/contracts/starfish/node`,
+    },
+  ),
+  technology: {
+    dataAvailability: {
+      name: 'All data is posted to Ethereum',
+      description:
+        'Every block posts its new note commitments, encrypted memos, nullifiers, deposits and exits to Ethereum as calldata. Anyone can rebuild the note tree and the nullifier tree from Ethereum alone.',
+      references: [
+        {
+          title: 'TacitBlocksV2.sol on Etherscan',
+          url: etherscan(CHAIN.address),
+        },
+      ],
+      risks: [],
+    },
+    operator: {
+      name: 'Seat holders take turns, then anyone may submit',
+      description: `Leaders are drawn at random from seats. The leader of a turn is the only one who may submit a block in the first ${leaderWindow} after the last one. Then, or when a forced spend is overdue, anyone may submit one. Anyone can take a seat by locking ${seatStake} TAC, which comes back ${seatExitDelay} after leaving. The ${HOUSE_NAME} has ${HOUSE_SEATS} of the ${TOTAL_SEATS} seats, ${HOUSE_STANDING_SEATS} of them without a stake. In practice Tacit is the only operator. The code of both provers is published.`,
+      references: [
+        {
+          title: 'TacitSeatsV2.sol on Etherscan',
+          url: etherscan(SEATS.address),
+        },
+      ],
+      risks: [],
+    },
+    forceTransactions: {
+      name: 'Users can force spends through Ethereum',
+      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned. A forced spend is public, with the address that posted it.`,
+      references: [
+        {
+          title: 'TacitBlocksV2.sol on Etherscan',
+          url: etherscan(CHAIN.address),
+        },
+      ],
+      risks: [
+        {
+          category: 'Users can be censored if',
+          text: `the leader leaves out their spends and no block lands for ${skipAfter}. The next block may then skip the spends they forced, and they must post them again.`,
+        },
+      ],
+    },
+    exitMechanisms: [
+      {
+        name: 'Regular and forced exits',
+        description:
+          'A user sends the leader a spend that names an Ethereum address, an asset and an amount. The contract pays that address when the block lands. An exit leaves 0.1% of its value to the other holders of the asset and usually pays the leader a tip. If the leader leaves the spend out, the user can force it through Ethereum.',
+        references: [
+          {
+            title: 'TacitBlocksV2.sol on Etherscan',
+            url: etherscan(CHAIN.address),
+          },
+        ],
+        risks: [],
+      },
+      {
+        name: 'Exit without a prover',
+        description: `Anyone can freeze the chain for good when a forced spend has been overdue for 30 days and blocks have stopped for 8 days or keep skipping spends. If blocks still land but serve the queue too slowly, the wait grows by 7.5 minutes for each spend queued ahead, up to 335 more days. A chain with no forced spend never freezes. After the freeze, each user reveals two keys that identify their notes, waits 1 day, and proves each note with Merkle proofs to get paid. The user must register this exit 1 hour before revealing the keys, and can do so before the freeze. The keys cannot spend the notes, but they link all past spends of that user. A deposit that no block has taken can be returned after ${reclaimAfter}, or immediately after a freeze.`,
+        references: [
+          {
+            title: 'TacitBlocksV2.sol on Etherscan',
+            url: etherscan(CHAIN.address),
+          },
+          {
+            title: 'TacitV2Hasher.sol on Etherscan',
+            url: etherscan(HASHER.address),
+          },
+        ],
+        risks: [
+          {
+            category: 'Funds can be frozen if',
+            text: 'blocks stop. Users wait at least 30 days before they can exit without a prover, and only after one of them has forced a spend.',
+          },
+        ],
+      },
+    ],
+  },
+  stateValidation: {
+    categories: [
+      {
+        title: 'Validity proofs',
+        description: `Ethereum accepts a block only if two proofs are valid. Ziren makes a STARK that uses only hashes. It is too large for one transaction, so the Ziren verifier checks it over several earlier transactions. SP1 makes a Groth16 proof over the BN254 curve. ${BN254_ADVISORY} If BN254 is broken, only the Ziren proof keeps invalid blocks out.\n\nBoth prove the same block program, compiled for two virtual machines. One broken proof system does not let an invalid block through, but a broken block program does. The ${OPS_NAME} can remove the SP1 verifier with 7 days of notice. It can remove the Ziren verifier only when the chain is stuck: it has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.`,
+        references: [
+          {
+            title: 'ZirenBlockVerifier.sol on Etherscan',
+            url: etherscan(ZIREN_LEG.address),
+          },
+          {
+            title: 'SP1BlockVerifier.sol on Etherscan',
+            url: etherscan(SP1_LEG.address),
+          },
+          {
+            title: 'Block and spend programs on GitHub',
+            url: `${TACIT_TREE}/contracts/starfish`,
+          },
+        ],
+        risks: [
+          {
+            category: 'Funds can be stolen if',
+            text: 'the block program or the spend program is broken.',
+          },
+          {
+            category: 'Funds can be stolen if',
+            text: 'both proof systems are broken, or one is broken after the verifier of the other is removed. The SP1 proof relies on BN254, which the Ethereum Foundation advises treating as insecure.',
+          },
+        ],
+      },
+      {
+        title: 'Verification Keys Generation',
+        description:
+          'The keys of the block program are fixed in the onchain verifiers and cannot change. ETHBEAT rebuilt the program for both virtual machines from public source and got the two keys. ETHBEAT also regenerated the Ziren verifier contract from public source and a proof that Tacit published. The SP1 verifier checks the final Groth16 proof with a separate key from the Tacit Praxis ceremony, described in the ZK Catalog. ETHBEAT rebuilt that key from the final ceremony file.',
+        references: [
+          {
+            title: 'Program pins on GitHub',
+            url: `${TACIT_BLOB}/contracts/starfish/programs/pins.json`,
+          },
+          {
+            title: 'Reproduction guide on GitHub',
+            url: `${TACIT_REPOSITORY}/blob/9f78cac5322710d0b896d764cec8005bb0f30778/docs/REPRODUCE-BETA.md`,
+          },
+        ],
+      },
+    ],
+  },
+  upgradesAndGovernance: {
+    content: readProjectMarkdown(
+      'tacit-starfish',
+      'scalingUpgradesAndGovernance',
+      { opsApproval, seatStake, seatExitDelay, HOUSE_STANDING_SEATS },
+    ),
+  },
+  privacyInfo: {
+    category: PRIVACY_CATEGORIES.shieldedLedger,
+    referenceApp: REFERENCE_APP,
+    trackedOn: ['ethereum'],
+    detailedDescription: readProjectMarkdown(
+      'tacit-starfish',
+      'detailedDescription',
+    ),
+    zkCatalogId: ProjectId('starfishprover'),
+    tokens: [
+      getPrivacyToken(ETH, 1),
+      getPrivacyToken('0x6B175474E89094C44Da98b954EedeAC495271d0F', 3),
+      getPrivacyToken('0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0', 4),
+    ],
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `All 5 owners of the ${OPS_NAME} can replace TAC inside the chain with a new token immediately, or 2 of them after ${formatSeconds(OPS_DELAY, { fullUnit: true })}. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'tacit.finance serves the app at each visit and can change it at any time, and the page keeps the wallet key for 7 days.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "Tacit's RPC gateway alone resolves the .wei name a private send pays, and the app shows only the resolved address.",
+        },
+      },
+      walkawayTest: {
+        passed: false,
+        reason:
+          "Blocks need both provers, which only Tacit's leader runs, and the released app cannot finish the exodus payout.",
+      },
+    }),
+    reproducibility: {
+      ...PRIVACY_REPRODUCIBILITY.partial,
+      description:
+        "Both block programs rebuild from public source to the verifiers' keys, and the generated Ziren verifier rebuilds from public source and a published proof. The served app equals the public source, and its WebAssembly core rebuilds byte for byte. The app is not a pinned build, so a user cannot check the code a later visit serves.",
+    },
+    attributes: [
+      PRIVACY_ATTRIBUTES.zk,
+      PRIVACY_ATTRIBUTES.transfers,
+      PRIVACY_ATTRIBUTES.anyAmount,
+    ],
+    adversaries: tacitStarfishAdversaries,
+    riskSummary: tacitStarfishRiskSummary,
+    upgradesAndGovernance: {
+      content: readProjectMarkdown('tacit-starfish', 'upgradesAndGovernance'),
+    },
+  },
+  contracts: {
+    addresses: generateDiscoveryDrivenContracts([discovery]),
+    risks: [
+      {
+        category: 'Funds can be lost if',
+        text: `the ${OPS_NAME} replaces TAC inside the chain with a new token. It can do so ${opsApproval}. TAC already deposited then stays locked, and TAC holders are paid in the new token.`,
+      },
+    ],
+    programHashes: [
+      PROGRAM_HASHES(
+        discovery.getContractValue<string>('SP1BlockVerifier', 'PROGRAM_VKEY'),
+      ),
+      // Pinned in Tacit's repository. Onchain it is only split into constants in
+      // the code of the first helper contract of ZirenShrinkVerifier.
+      PROGRAM_HASHES(
+        '0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28',
+      ),
+    ],
+    zkVerifiers: [ZIREN_VERIFIER.address, SP1_VERIFIER.address],
+  },
+  permissions: discovery.getDiscoveredPermissions(),
   milestones: [
     {
       // Commit 8db7ccc13 (2026-12-16 23:26 UTC) put the wallet page on main,
@@ -167,132 +566,14 @@ export const tacitStarfish: BaseProject = {
       // TacitBlocksV2 0x…5e22d83 deployed in block 26599069, first block
       // landed in 26601064 at 16:41 UTC.
       title: 'First Starfish chain (alpha) on Ethereum',
-      url: 'https://etherscan.io/address/0x0000000000000c9e1d42cbd694a1dd3715e22d83',
+      url: 'https://etherscan.io/tx/0xd22bcd04d4e1e05f2fa1543203d34bdb15a863f14fb6b27e047dc5c6a35dd04d',
       date: '2026-12-10T00:00:00Z',
       description:
         'The first deployment lands blocks with both proofs, used only by its operator.',
       type: 'general',
     },
   ],
-  escrows: [
-    {
-      address: ChainSpecificAddress.address(CHAIN.address),
-      chain: ChainSpecificAddress.longChain(CHAIN.address),
-      sinceTimestamp: SINCE_TIMESTAMP,
-      tokens: ['ETH', 'DAI', 'wstETH'],
-    },
-  ],
-  tvsInfo: {
-    associatedTokens: [],
-    warnings: [],
-  },
-  zkCatalogInfo: {
-    creator: 'Tacit',
-    techStack: {
-      zkVM: [
-        ZK_CATALOG_TAGS.STARK.Ziren,
-        ZK_CATALOG_TAGS.STARK.Plonky3,
-        ZK_CATALOG_TAGS.Field.KoalaBear,
-      ],
-      finalWrap: [
-        ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        ZK_CATALOG_TAGS.curve.BN254,
-      ],
-    },
-    proofSystemInfo: '',
-    trustedSetups: [
-      {
-        proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        ...TRUSTED_SETUPS.TacitPraxis,
-      },
-    ],
-    projectsForTvs: [
-      {
-        projectId: ProjectId('tacit-starfish'),
-        sinceTimestamp: SINCE_TIMESTAMP,
-      },
-    ],
-    verifierHashes: [
-      {
-        hash: PRAXIS_VERIFIER_HASH,
-        name: 'SP1 Hypercube Groth16 v6.1.0, Praxis key',
-        sourceLink: `${TACIT_REPOSITORY}/tree/${TACIT_COMMIT}/ceremony-phase2/final`,
-        proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        knownDeployments: [{ address: SP1_VERIFIER.address }],
-        verificationStatus: 'notVerified',
-        description:
-          'The hash equals the SHA-256 of the verifying key the ceremony published. The chain of contributions behind that key was not replayed.',
-      },
-      {
-        hash: discovery.getContractValue<string>(
-          'ZirenBlockVerifier',
-          'SHRINK_CODEHASH',
-        ),
-        name: 'Ziren shrink verifier of the Starfish block program',
-        sourceLink: `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/contracts/starfish/programs/pins.json`,
-        proofSystem: ZK_CATALOG_TAGS.STARK.Ziren,
-        knownDeployments: [{ address: ZIREN_VERIFIER.address }],
-        verificationStatus: 'notVerified',
-        description:
-          "The hash is the code hash of the generated verifier, which fixes the block program's key. It equals the value in the repository's pins. The verifier was not regenerated.",
-      },
-    ],
-  },
-  privacyInfo: {
-    category: PRIVACY_CATEGORIES.shieldedLedger,
-    referenceApp: REFERENCE_APP,
-    trackedOn: ['ethereum'],
-    // TAC, the most used asset, has no entry in the token list yet.
-    tokens: [
-      getPrivacyToken(ETH, 1),
-      getPrivacyToken('0x6B175474E89094C44Da98b954EedeAC495271d0F', 3),
-      getPrivacyToken('0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0', 4),
-    ],
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description: `All 5 ops multisig owners can replace TAC inside the chain with a new token at once, or 2 of them after ${formatSeconds(OPS_DELAY, { fullUnit: true })}. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'tacit.finance serves the app at each visit and can change it at once, and the page keeps the wallet key for 7 days.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "Tacit's RPC gateway alone resolves the .wei name a private send pays, and the app shows only the resolved address.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "Blocks need both provers, which only Tacit's leader runs, and the released app cannot finish the exodus payout.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. Both block programs rebuild from public source to the verifiers' keys. The generated Ziren verifier was not regenerated, and two code contracts behind it have no verified source.",
-    },
-    attributes: [
-      PRIVACY_ATTRIBUTES.zk,
-      PRIVACY_ATTRIBUTES.transfers,
-      PRIVACY_ATTRIBUTES.anyAmount,
-    ],
-    adversaries: tacitStarfishAdversaries,
-    riskSummary: tacitStarfishRiskSummary,
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('tacit-starfish', 'upgradesAndGovernance'),
-    },
-  },
-  permissions: discovery.getDiscoveredPermissions(),
-  contracts: {
-    addresses: generateDiscoveryDrivenContracts([discovery]),
-    risks: [],
-    zkVerifiers: [ZIREN_VERIFIER.address, SP1_VERIFIER.address],
-  },
+  discoveryInfo: getDiscoveryInfo([discovery]),
 }
 
 // One bucket per asset: a withdrawal names its asset, so it hides only among

@@ -244,7 +244,7 @@
         "0x3f22334218420698f01cf618890424f979bf7d3020feb924b29d89055f029c6f"
       ],
       "proxyType": "immutable",
-      "description": "SP1 leg of the Starfish block proof. It accepts a block when the pinned SP1 Groth16 verifier accepts a proof of the block program under PROGRAM_VKEY.",
+      "description": "SP1 leg of the Starfish block proof. It holds the key of the block program and accepts a block when the pinned SP1 Groth16 verifier accepts a proof of that program.",
       "critical": true,
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459263,
@@ -355,7 +355,7 @@
         "0xafc5e69e5e690106a3dac98b0e10cd9ddc4bcd64897b7391d23819b8cf95d5d8"
       ],
       "proxyType": "immutable",
-      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking SEAT of TAC, and each slot of SLOT_BLOCKS Ethereum blocks draws one seat from the epoch's randomness. The house holds HOUSE_SEATS standing seats and leads every epoch without a seed.",
+      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking a fixed amount of TAC, and each slot of 50 Ethereum blocks draws one seat from the epoch's randomness. The house holds 10 standing seats, which need no stake, and leads every epoch that has no seed.",
       "ignoreInWatchMode": ["draw", "epoch", "leader"],
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459227,
@@ -373,6 +373,7 @@
         "house": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
         "HOUSE_SEATS": 10,
         "houseGoneFrom": 0,
+        "houseStakedSeats": 1,
         "leader": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
         "MAX_SLOT_BLOCKS": 300,
         "MIN_SLOT_BLOCKS": 5,
@@ -387,6 +388,9 @@
       "fieldMeta": {
         "seats": {
           "description": "Seats taken by locking TAC, beside the house's standing seats."
+        },
+        "houseStakedSeats": {
+          "description": "Seats the house took by locking TAC, beside its standing seats."
         }
       },
       "implementationNames": {
@@ -444,7 +448,7 @@
       "fieldMeta": {
         "opsForwardEnabled": {
           "severity": "HIGH",
-          "description": "Whether all owners of the ops multisig together can execute a call without its delay."
+          "description": "Whether all owners of the Tacit Operations Multisig together can execute a call without its delay."
         }
       },
       "implementationNames": {
@@ -518,7 +522,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "Multisig",
+      "name": "Tacit Operations Multisig",
       "address": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
       "type": "Contract",
       "template": "tacit-starfish/Multisig",
@@ -526,7 +530,7 @@
         "0xe5df2366ede5f0deea4a398c9d13d87aa3acc60235a36c280aebab343c788b32"
       ],
       "proxyType": "immutable",
-      "description": "Multisig that queues each call for its delay once the threshold of owners signed. All owners together can execute at once through the executor when forwarding is enabled.",
+      "description": "Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.",
       "ignoreInWatchMode": ["nonce"],
       "deployerAddress": "eth:0x1C0Aa8cCD568d90d61659F060D1bFb1e6f855A20",
       "sinceTimestamp": 1775406887,
@@ -707,6 +711,7 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "Tacit EOA",
       "address": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1382,7 +1387,7 @@
     "tacit-starfish/SP1BlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/SP1VerifierPraxis": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/TacitBlocksV2": "0x76487d05342517a8b2006d4d8bfb9507d4b36194d9c698d37e35722963cf0340",
-    "tacit-starfish/TacitSeatsV2": "0x1657e5bfcb08a6faf699c072a7507359cb2376a1705f65be0dcaa140f0ea158b",
+    "tacit-starfish/TacitSeatsV2": "0xfac2c59a39526b051bb5f9a63db320352ca95a2905909a334817a966489f5590",
     "tacit-starfish/TacitV2Boxes": "0x40d423bdd15e6ecf28d7b83718c30e2c842d0644b2f50c95db158b72de7e699c",
     "tacit-starfish/TacitV2Calls": "0xb56298bd34883c7abe6f22c4f95e72e4f7957fd1adcf84a5e0e2d5eb06936215",
     "tacit-starfish/TacitV2Hasher": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -1393,14 +1398,14 @@
     "tacit-starfish/ZirenBlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26657380 },
-  "permissionsConfigHash": "0xc28e13fce5663e55552425318fbfc9057caec3144ab9cbf5fcdd071fd1fb691b",
+  "permissionsConfigHash": "0x2b426d97fc5b023b4bc97d25ce0958175e00ccd042e94968757ae02e4d167795",
   "permissions": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x000000000000001a8f86d612db457d7c0252a282",
-          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to a successor once, which stops deposits, and replace TAC inside the chain with a new token once.",
+          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to one successor, which stops deposits, and replace TAC inside the chain with a new token one time.",
           "role": ".GOVERNANCE"
         }
       ]
@@ -1410,7 +1415,7 @@
         {
           "permission": "interact",
           "from": "eth:0x000000000001c30175A9c8d3f72CD1b756FcD312",
-          "description": "lead the slots its 10 standing seats draw, give those seats up or hand them to another address.",
+          "description": "lead the slots its standing seats draw, give those seats up or hand them to another address.",
           "role": ".house"
         }
       ]

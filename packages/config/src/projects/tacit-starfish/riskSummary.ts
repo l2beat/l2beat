@@ -2,13 +2,13 @@ import { definePrivacyRisks } from '../../common/privacyRisks'
 
 export const tacitStarfishRiskSummary = definePrivacyRisks({
   stolen: [
-    'the block program has a bug, or both proof systems fail, one of which rests on a [trusted setup](#trusted-setups), allowing invalid spends or withdrawals.',
+    'the block program is broken, or both proof systems are, one of which rests on a [trusted setup](#trusted-setups), allowing invalid spends or withdrawals.',
     'Tacit, or whoever controls tacit.finance, serves a changed app, which gets the wallet key at the next visit.',
     'a user signs the Tacit v2 wallet message on another site, which can then spend their notes.',
   ],
   lost: [
     'a user loses the wallet whose signature derives their keys.',
-    'the ops multisig replaces TAC inside the chain with a new token, which all 5 owners can do at once.',
+    'the Tacit Operations Multisig replaces TAC inside the chain with a new token, which all 5 owners can do immediately.',
   ],
   stopped: [
     "Tacit's leader stops landing blocks, which leaves only the public exodus, 30 days or more after a forced spend.",

@@ -1,14 +1,14 @@
-Generated with discovered.json: 0xd0a0300879fee722ccba7e81c97c9ff18f88d769
+Generated with discovered.json: 0xa3e33cde5126f8a53f4c8d619fa6af5c9d42c4af
 
-# Diff at Fri, 18 Dec 2026 12:58:22 GMT:
+# Diff at Fri, 18 Dec 2026 19:28:49 GMT:
 
 - id: 4930101f
-- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- author: Luca Donno (<donnoh99@gmail.com>)
 - current timestamp: 1797598639
 
 ## Description
 
-Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The ops multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or at once with all 5.
+Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The Tacit Operations Multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or immediately with all 5.
 
 ## Initial discovery
 
@@ -39,7 +39,7 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 ```diff
 +   Status: CREATED
     contract SP1BlockVerifier (eth:0x000000000000D3a9d3c6ca12d444d32e4E42681B) [tacit-starfish/SP1BlockVerifier]
-    +++ description: SP1 leg of the Starfish block proof. It accepts a block when the pinned SP1 Groth16 verifier accepts a proof of the block program under PROGRAM_VKEY.
+    +++ description: SP1 leg of the Starfish block proof. It holds the key of the block program and accepts a block when the pinned SP1 Groth16 verifier accepts a proof of that program.
 ```
 
 ```diff
@@ -63,7 +63,7 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 ```diff
 +   Status: CREATED
     contract TacitSeatsV2 (eth:0x000000000001c30175A9c8d3f72CD1b756FcD312) [tacit-starfish/TacitSeatsV2]
-    +++ description: Decides which address may land the next Starfish block first. Anyone takes a seat by locking SEAT of TAC, and each slot of SLOT_BLOCKS Ethereum blocks draws one seat from the epoch's randomness. The house holds HOUSE_SEATS standing seats and leads every epoch without a seed.
+    +++ description: Decides which address may land the next Starfish block first. Anyone takes a seat by locking a fixed amount of TAC, and each slot of 50 Ethereum blocks draws one seat from the epoch's randomness. The house holds 10 standing seats, which need no stake, and leads every epoch that has no seed.
 ```
 
 ```diff
@@ -92,8 +92,8 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 
 ```diff
 +   Status: CREATED
-    contract Multisig (eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2) [tacit-starfish/Multisig]
-    +++ description: Multisig that queues each call for its delay once the threshold of owners signed. All owners together can execute at once through the executor when forwarding is enabled.
+    contract Tacit Operations Multisig (eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2) [tacit-starfish/Multisig]
+    +++ description: Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.
 ```
 
 ```diff

@@ -2,7 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "Multisig",
   "category": "gov",
-  "description": "Multisig that queues each call for its delay once the threshold of owners signed. All owners together can execute at once through the executor when forwarding is enabled.",
+  "description": "Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.",
   "ignoreInWatchMode": ["nonce"],
   "ignoreMethods": ["getOwners", "ownerCount"],
   "fields": {
