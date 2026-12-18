@@ -1,0 +1,36 @@
+{
+  "id": "c81e4f4f-4732-4fb0-a492-2835c962dc76",
+  "name": "[Update Monitor] Project discovery failing",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Task failed\" ",
+        "language": "kuery"
+      },
+      "index": "62c03f8a-0532-47ad-a15e-6af81a0ea6a2"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "parameters.taskId.keyword",
+    "termSize": 200,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

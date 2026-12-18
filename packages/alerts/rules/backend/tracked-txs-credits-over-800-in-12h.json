@@ -1,0 +1,36 @@
+{
+  "id": "11bc878d-6497-4aba-b1d5-e5f2cc3d7327",
+  "name": "[ALERTS-TEST] [Backend] Tracked txs credits over 800 in 12h",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE labels.module.keyword == \"tracked-txs\"",
+        "| STATS execution = SUM(parameters.executionCostCredits), api_export = SUM(parameters.apiExportCostCredits)",
+        "| EVAL credits = COALESCE(execution, 0) + COALESCE(api_export, 0)",
+        "| WHERE credits >= 800"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "d3b91274-a57b-4a7c-bfad-dbce07863e33",
+  "name": "[ALERTS-TEST] [TokenDB] Error logs",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["tokens-backend-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "top",
+    "termSize": 100,
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [1],
+    "filterKuery": "log.level.keyword : \"ERROR\"",
+    "termField": "service.name.keyword"
+  }
+}

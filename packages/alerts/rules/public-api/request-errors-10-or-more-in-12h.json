@@ -1,0 +1,26 @@
+{
+  "id": "23883deb-0def-4175-9194-0e7ea2d95fed",
+  "name": "[ALERTS-TEST] [Public API] Request errors (10 or more in 12h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["public-api-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [10],
+    "filterKuery": "message: \"Error processing request\""
+  }
+}

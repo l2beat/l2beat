@@ -1,0 +1,26 @@
+{
+  "id": "8735d84d-e3c6-44c5-9745-2febeeb92ada",
+  "name": "[ALERTS-TEST] [Interop] Snapshot blocked from promotion",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*", "l2beat-tvs-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword: \"InteropPromotionService\" and (message: \"Interop snapshot blocked from promotion\" or message: \"Promotion shadow: snapshot would be blocked\")"
+  }
+}

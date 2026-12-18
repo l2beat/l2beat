@@ -1,0 +1,29 @@
+{
+  "id": "43ed0872-404e-4dde-892e-cab4930b3285",
+  "name": "[Public API] Slow responses (p95 > 3s)",
+  "enabled": true,
+  "tags": ["Public API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM public-api-* | WHERE message == \"Request processed\" AND parameters.url LIKE \"/v1/*\" AND parameters.status < 400 | STATS p95 = PERCENTILE(parameters.duration, 95), requests = COUNT(*) | WHERE requests >= 10 AND p95 > 3000"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

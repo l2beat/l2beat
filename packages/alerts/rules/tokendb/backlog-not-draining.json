@@ -1,0 +1,26 @@
+{
+  "id": "6939c47e-950a-4d65-9242-819ecff1fb5e",
+  "name": "[TokenDB] Backlog not draining",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "aggType": "max",
+    "termSize": 5,
+    "thresholdComparator": ">",
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "groupBy": "all",
+    "threshold": [2000],
+    "index": ["tokens-backend-*"],
+    "timeField": "@timestamp",
+    "aggField": "parameters.remainingPending"
+  }
+}

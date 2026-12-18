@@ -1,0 +1,26 @@
+{
+  "id": "7db14b46-8d8f-4a7c-94b7-8a0ef3b31078",
+  "name": "[ALERTS-TEST] [TokenDB] No relation ingestion run for 15m",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["tokens-backend-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name: \"TokenRelationIngestion\" and message: \"Token relation ingestion finished\""
+  }
+}

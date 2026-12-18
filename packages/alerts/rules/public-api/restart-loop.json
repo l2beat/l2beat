@@ -1,0 +1,32 @@
+{
+  "id": "5acafe84-63ac-41e9-9ce6-bc5fcfbd92f8",
+  "name": "[Public API] Restart loop",
+  "enabled": true,
+  "tags": ["Public API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "searchSource",
+    "timeField": "@timestamp",
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Started\"",
+        "language": "kuery"
+      },
+      "index": "9e231276-9f2d-44fe-ad68-087c826ebdaa"
+    },
+    "timeWindowSize": 60,
+    "timeWindowUnit": "m",
+    "threshold": [5],
+    "thresholdComparator": ">=",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "11fe1283-9e7c-461d-9396-a60ac568c725",
+  "name": "[Live blobs] Outage",
+  "enabled": true,
+  "tags": ["Live blobs"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1m"
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "service.name.keyword : \"LiveBlobsIndexer:ethereum\" and message.keyword : \"Stored live blocks\"",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "m",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

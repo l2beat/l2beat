@@ -1,0 +1,34 @@
+{
+  "id": "fb77939d-8029-43d7-b473-3ff1d838536e",
+  "name": "[Backend] Indexer stuck for 3h",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword == \"Metrics\"",
+        "  // Dune day waiters stay still for up to 4 days by design (gas-fees/days.ts settlesAt); the daily 30h rule covers them",
+        "  AND service.name.keyword NOT IN (\"GasFeesTipPayersIndexer\", \"GasFeesMempoolIndexer\")",
+        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*) BY service.name.keyword",
+        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

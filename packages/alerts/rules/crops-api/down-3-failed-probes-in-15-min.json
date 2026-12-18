@@ -1,0 +1,29 @@
+{
+  "id": "bde58616-fa96-4b3c-8c30-eaf31df55bc3",
+  "name": "[CROPS API] Down (3 failed probes in 15 min)",
+  "enabled": true,
+  "tags": ["CROPS API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-* | WHERE message == \"CROPS API probed\" AND parameters.ok == false | STATS failed = COUNT(*) | WHERE failed >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "9cdb6546-2854-4888-a51f-8a3d6820140f",
+  "name": "[Provider usage] \"Provider failed\" repeated",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "message:\"Collection finished\" and parameters.failed > 0",
+        "language": "kuery"
+      },
+      "index": "8af17dd4-3048-4a1e-82f2-b1c9d6c28ac0"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 65,
+    "timeWindowUnit": "m",
+    "threshold": [3],
+    "thresholdComparator": ">=",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

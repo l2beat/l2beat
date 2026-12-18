@@ -1,0 +1,32 @@
+{
+  "id": "752716de-1a3a-4338-9a86-a07757af9e74",
+  "name": "[Backend] TVS indexer stuck for 3h",
+  "enabled": true,
+  "tags": ["tvs"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-tvs-production*",
+        "| WHERE message.keyword == \"Metrics\" AND labels.feature.keyword == \"tvs\"",
+        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*) BY service.name.keyword",
+        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

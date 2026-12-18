@@ -1,0 +1,26 @@
+{
+  "id": "eeb44386-a47a-4346-b192-107f29293c7f",
+  "name": "[ALERTS-TEST] [Prices] No hourly snapshot for 3h",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-prices-prod-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword : \"snapshot\" and message.keyword : \"snapshot finished\""
+  }
+}
