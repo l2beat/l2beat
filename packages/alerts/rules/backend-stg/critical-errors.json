@@ -1,0 +1,60 @@
+{
+  "id": "4b8816c8-df0b-4cb7-bf83-ed1b25489be8",
+  "name": "[Backend STG] Critical errors",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "",
+        "language": "kuery"
+      },
+      "filter": [
+        {
+          "meta": {
+            "negate": false,
+            "key": "log.level.keyword",
+            "field": "log.level.keyword",
+            "params": {
+              "query": "CRITICAL"
+            },
+            "type": "phrase",
+            "disabled": false,
+            "alias": null,
+            "index": "3d752979-5ab4-43a7-99a0-9443a3f46a38"
+          },
+          "query": {
+            "match_phrase": {
+              "log.level.keyword": "CRITICAL"
+            }
+          },
+          "$state": {
+            "store": "appState"
+          }
+        }
+      ],
+      "index": "3d752979-5ab4-43a7-99a0-9443a3f46a38"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 10,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 2,
+    "aggType": "count",
+    "aggField": "parameters.delay",
+    "groupBy": "all",
+    "termSize": 200,
+    "excludeHitsFromPreviousRun": true,
+    "sourceFields": []
+  }
+}

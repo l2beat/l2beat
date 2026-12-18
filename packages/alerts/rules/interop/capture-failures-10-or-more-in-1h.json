@@ -1,0 +1,27 @@
+{
+  "id": "52fb7491-2e49-4b52-a82f-d2ecf7556bc7",
+  "name": "[ALERTS-TEST] [Interop] Capture failures (10 or more in 1h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*", "l2beat-tvs-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "top",
+    "termSize": 100,
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [10],
+    "filterKuery": "service.name.keyword: InteropBlockProcessor* and message: \"Capture failed\"",
+    "termField": "labels.chain.keyword"
+  }
+}

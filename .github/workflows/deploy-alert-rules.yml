@@ -1,0 +1,45 @@
+name: Deploy alert rules
+
+# Kibana runs the alert rules. This brings it in line with the rule files that
+# a push to main changed. packages/alerts/README.md explains the rules.
+#
+# No concurrency group: each run applies only its own push, and GitHub drops
+# all but the newest run waiting in a group, which would lose a push's rules.
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/alerts/rules/**
+
+jobs:
+  apply:
+    name: Apply to Kibana
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+      TURBO_API: ${{ secrets.TURBO_API_RO }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Fetch the commit main was at before the push
+        run: git fetch --no-tags --depth=1 origin "$BEFORE"
+
+      - name: Set up pnpm and install dependencies
+        uses: ./.github/actions/setup-pnpm
+
+      - name: Build dependencies
+        run: pnpm turbo run build --filter=@l2beat/alerts^...
+
+      - name: Apply the changed rules
+        run: pnpm --filter @l2beat/alerts run apply --base "$BEFORE" --write
+        env:
+          KIBANA_URL: ${{ secrets.KIBANA_URL }}
+          KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}

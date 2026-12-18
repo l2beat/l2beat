@@ -1,0 +1,29 @@
+{
+  "id": "2346cb9f-d905-4341-a285-e845a41ee72b",
+  "name": "[CROPS API] Cloudflare route missing (answers come through the server)",
+  "enabled": true,
+  "tags": ["CROPS API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-* | WHERE message == \"CROPS API probed\" AND parameters.redirected == true | STATS redirected = COUNT(*) | WHERE redirected >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

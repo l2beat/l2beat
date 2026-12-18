@@ -1,0 +1,27 @@
+{
+  "id": "833d45fe-a143-4097-a65d-baa2e3ef14c3",
+  "name": "[ALERTS-TEST] [Website] Error logs",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-website-prod*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "top",
+    "termSize": 100,
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [1],
+    "filterKuery": "log.level.keyword : \"ERROR\"",
+    "termField": "service.name.keyword"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "a811191c-c012-4487-8705-7f1e19ba69f8",
+  "name": "[WEBSITE] Traffic gone",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Request processed\"\n",
+        "language": "kuery"
+      },
+      "index": "055dfd6d-1826-44ff-9b5f-c41b3e44ecac"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

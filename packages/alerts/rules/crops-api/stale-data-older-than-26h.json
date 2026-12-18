@@ -1,0 +1,29 @@
+{
+  "id": "b92c3954-16ee-4720-8c4a-e2023f5c209b",
+  "name": "[CROPS API] Stale data (older than 26h)",
+  "enabled": true,
+  "tags": ["CROPS API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-* | WHERE message == \"CROPS API probed\" AND parameters.ok == true | STATS freshestAgeSeconds = MIN(parameters.ageSeconds) | WHERE freshestAgeSeconds > 93600"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

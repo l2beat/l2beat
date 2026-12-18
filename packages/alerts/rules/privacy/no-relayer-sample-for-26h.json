@@ -1,0 +1,26 @@
+{
+  "id": "700f2dda-7888-4f28-a98a-d363820c7de1",
+  "name": "[ALERTS-TEST] [Privacy] No relayer sample for 26h",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword : \"PrivacyRelayerSampler\" and message.keyword : \"Saved privacy relayer samples into DB\""
+  }
+}

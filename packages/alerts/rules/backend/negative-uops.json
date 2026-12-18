@@ -1,0 +1,35 @@
+{
+  "id": "6ce242c8-f56d-4fdd-b32b-f3fc6a26677c",
+  "name": "[Backend] Negative UOPS",
+  "enabled": true,
+  "tags": ["error"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "2h"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "error.message.keyword : *is negative*",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "h",
+    "threshold": [1],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": true,
+    "sourceFields": []
+  }
+}

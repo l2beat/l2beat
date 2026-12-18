@@ -1,0 +1,35 @@
+{
+  "id": "4a2a1dea-0666-41d7-a66d-12722e5e8986",
+  "name": "[Interop] Aggregation stalled",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "labels.module: \"interop\" and service.name.keyword: \"InteropAggregatingIndexer\" and message: \"Aggregated interop transfers saved to db\"",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

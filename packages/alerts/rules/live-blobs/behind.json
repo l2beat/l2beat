@@ -1,0 +1,33 @@
+{
+  "id": "6eb0212f-fa49-48d0-97fd-5e2a59d233b3",
+  "name": "[Live blobs] Behind",
+  "enabled": true,
+  "tags": ["Live blobs"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1m"
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "service.name.keyword : \"LiveBlobsIndexer:ethereum\" and message.keyword : \"Stored live blocks\"",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [40],
+    "thresholdComparator": ">=",
+    "size": 100,
+    "aggType": "max",
+    "aggField": "parameters.delaySeconds",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

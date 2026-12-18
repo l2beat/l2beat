@@ -1,0 +1,33 @@
+{
+  "id": "76b42a47-42e8-49ca-bca5-3543d323aa94",
+  "name": "[Provider usage] Alchemy daily burn spike",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "esqlQuery": {
+      "esql": [
+        "FROM provider-usage* | WHERE message == \"Usage\" AND parameters.provider == \"alchemy\" AND parameters.scope == \"account\" AND parameters.period.start == DATE_TRUNC(1 day, NOW()) | STATS used = MAX(parameters.usage.used), lim = MAX(parameters.usage.limit), latest = MAX(@timestamp) | EVAL hours_elapsed = GREATEST(DATE_DIFF(\"hour\", DATE_TRUNC(1 day, latest), latest), 1), burn_vs_budget = (used / hours_elapsed * 24) / (lim / 30) | WHERE hours_elapsed >= 3 AND burn_vs_budget >= 1.5"
+      ]
+    },
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "sourceFields": [],
+    "timeField": "@timestamp",
+    "excludeHitsFromPreviousRun": true
+  }
+}

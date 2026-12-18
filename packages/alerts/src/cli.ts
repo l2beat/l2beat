@@ -1,0 +1,205 @@
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
+import { dirname, join } from 'path'
+import { parseArgs } from 'util'
+import { getChangedRules } from './changedRules'
+import { KibanaClient } from './KibanaClient'
+import { isSameRule, planChanges, type Step } from './plan'
+import { type KibanaRule, type RuleFile, toRuleFile } from './RuleFile'
+import {
+  DATA_VIEWS_PATH,
+  defaultRulePath,
+  PACKAGE_DIR,
+  readKibanaOnly,
+  readRules,
+} from './ruleFiles'
+
+const USAGE = `Usage:
+  pnpm pull                         rewrite rules/ to what Kibana has
+  pnpm apply --base <commit>        show what the rule files changed since
+                                    <commit> would change in Kibana
+  pnpm apply --base <commit> --write  make those changes`
+
+main().catch((error) => {
+  console.error(error)
+  process.exit(1)
+})
+
+async function main() {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { base: { type: 'string' }, write: { type: 'boolean' } },
+  })
+  const [command] = positionals
+
+  if (command === 'pull') {
+    await pull(KibanaClient.fromEnv(process.env))
+  } else if (command === 'apply' && values.base !== undefined) {
+    const ok = await apply(
+      KibanaClient.fromEnv(process.env),
+      values.base,
+      values.write === true,
+    )
+    process.exitCode = ok ? 0 : 1
+  } else {
+    console.error(USAGE)
+    process.exitCode = 1
+  }
+}
+
+/**
+ * Brings Kibana in line with the rule files changed since `base`. Returns
+ * false when something is left for a person to sort out.
+ */
+async function apply(kibana: KibanaClient, base: string, write: boolean) {
+  const { before, after } = getChangedRules(base)
+  const touched = new Set([...before, ...after].map((x) => x.id))
+  const plan = planChanges({
+    before,
+    after,
+    live: toRuleFiles(await kibana.listRules(), touched),
+    kibanaOnly: new Set(readKibanaOnly().map((x) => x.id)),
+  })
+
+  console.log(
+    `${touched.size} rules changed since ${base}: ${plan.steps.length} to ${write ? 'apply' : 'apply (dry run, pass --write to do it)'}, ${plan.conflicts.length} left alone.`,
+  )
+  for (const { rule, reason } of plan.conflicts) {
+    console.error(`  left alone: ${rule.name} (${rule.id}). ${reason}`)
+  }
+
+  let ok = plan.conflicts.length === 0
+  for (const step of plan.steps) {
+    console.log(`  ${step.type}: ${step.rule.name} (${step.rule.id})`)
+    if (!write) {
+      continue
+    }
+    try {
+      await execute(kibana, step)
+    } catch (error) {
+      ok = false
+      console.error('  failed:', error)
+    }
+  }
+
+  if (write && plan.steps.length > 0) {
+    ok = (await verify(kibana, plan.steps)) && ok
+  }
+  return ok
+}
+
+async function execute(kibana: KibanaClient, step: Step) {
+  if (step.type === 'create') {
+    await kibana.createRule(step.rule)
+  } else if (step.type === 'delete') {
+    await kibana.deleteRule(step.rule.id)
+  } else {
+    await kibana.updateRule(step.rule)
+    if (step.setEnabled) {
+      await kibana.setEnabled(step.rule.id, step.rule.enabled)
+    }
+  }
+}
+
+/**
+ * Reads the rules back, and says which ones Kibana does not have as their
+ * files say.
+ */
+async function verify(kibana: KibanaClient, steps: Step[]) {
+  const ids = new Set(steps.map((x) => x.rule.id))
+  const live = new Map(
+    toRuleFiles(await kibana.listRules(), ids).map((x) => [x.id, x]),
+  )
+  let ok = true
+  for (const step of steps) {
+    const problem = getProblem(step, live.get(step.rule.id))
+    if (problem !== undefined) {
+      ok = false
+      console.error(`  ${step.rule.name} (${step.rule.id}): ${problem}`)
+    }
+  }
+  return ok
+}
+
+function getProblem(step: Step, live: RuleFile | undefined) {
+  if (step.type === 'delete') {
+    return live && 'Kibana still has it.'
+  }
+  if (live === undefined) {
+    return 'Kibana does not have it.'
+  }
+  if (!isSameRule(live, step.rule)) {
+    return 'Kibana has it, but not exactly as the file says: it fills in settings that a file leaves out. Run `pnpm pull` and commit the result.'
+  }
+}
+
+function toRuleFiles(rules: KibanaRule[], ids: Set<string>): RuleFile[] {
+  return rules.filter((x) => ids.has(x.id)).map(toRuleFile)
+}
+
+/** Rewrites `rules/` and `data-views.json` to what Kibana has now. */
+async function pull(kibana: KibanaClient) {
+  const kibanaOnly = new Set(readKibanaOnly().map((x) => x.id))
+  const stored = readRules()
+  const pathById = new Map(stored.map((x) => [x.rule.id, x.path]))
+  const takenPaths = new Set(stored.map((x) => x.path))
+
+  const live = (await kibana.listRules()).filter((x) => !kibanaOnly.has(x.id))
+  const allDataViews = await kibana.listDataViews()
+  const dataViews: Record<string, string> = {}
+
+  let added = 0
+  for (const kibanaRule of live) {
+    const rule = toRuleFile(kibanaRule)
+
+    let path = pathById.get(rule.id)
+    if (path === undefined) {
+      path = defaultRulePath(rule.name)
+      if (takenPaths.has(path)) {
+        path = path.replace(/\.json$/, `-${rule.id.slice(0, 8)}.json`)
+      }
+      takenPaths.add(path)
+      added++
+    }
+    writeJson(join(PACKAGE_DIR, path), rule)
+
+    const dataViewId = (
+      rule.params.searchConfiguration as { index?: unknown } | undefined
+    )?.index
+    if (typeof dataViewId === 'string') {
+      const pattern = allDataViews[dataViewId]
+      if (pattern === undefined) {
+        throw new Error('Rule reads a data view that Kibana does not list', {
+          cause: { rule: rule.name, dataViewId },
+        })
+      }
+      dataViews[dataViewId] = pattern
+    }
+  }
+
+  const liveIds = new Set(live.map((x) => x.id))
+  const removed = stored.filter((x) => !liveIds.has(x.rule.id))
+  for (const { path } of removed) {
+    rmSync(join(PACKAGE_DIR, path))
+  }
+
+  writeJson(
+    DATA_VIEWS_PATH,
+    Object.fromEntries(
+      Object.entries(dataViews).sort(([, a], [, b]) => a.localeCompare(b)),
+    ),
+  )
+
+  console.log(
+    `Wrote ${live.length} rules (${added} new), removed ${removed.length} that Kibana no longer has, left out ${kibanaOnly.size} listed in kibana-only.json.`,
+  )
+  for (const { path } of removed) {
+    console.log(`  removed ${path}`)
+  }
+}
+
+function writeJson(path: string, value: unknown) {
+  if (!existsSync(dirname(path))) {
+    mkdirSync(dirname(path), { recursive: true })
+  }
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`)
+}

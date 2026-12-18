@@ -1,0 +1,26 @@
+{
+  "id": "b4e545eb-265b-4cae-994a-11c92ab1a037",
+  "name": "[ALERTS-TEST] [Interop] Financials loop stalled for 30m",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*", "l2beat-tvs-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword : \"InteropFinancialsLoop\" and message.keyword : \"Transfers processed\""
+  }
+}

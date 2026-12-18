@@ -1,0 +1,26 @@
+{
+  "id": "85c7c1bf-74f5-4e2c-a89e-1da33989494c",
+  "name": "[ALERTS-TEST] [Watch Monitor] No watch update for 3h",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword : \"WatchMonitor\" and message.keyword : \"Watch update finished\""
+  }
+}
