@@ -1,4 +1,250 @@
-Generated with discovered.json: 0xd0b73b117a8695e34373bb734450a83b1d28242f
+Generated with discovered.json: 0x3b47603892bf519b5c5d0489e800dccf5ee34add
+
+# Diff at Wed, 16 Dec 2026 14:10:22 GMT:
+
+- id: 879828cb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@9a66f20fbd3fd9b5e29980adbc16c20da547dbc6 block: 1761895563
+- current timestamp: 1797420182
+
+## Description
+
+The only aggchainSigner, whose signature replaces state validation, is a new EOA. The aggchainManager and admin roles moved from an EOA to a 3/5 Safe.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x258862dec9a77db57b398c441390783293E2a7A1) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"replace the aggchainSigners and the signature threshold (which sign the state transitions of this aggchain), switch to the default signers of the AgglayerGateway, upgrade the aggchain to a newer rollup type of the same aggchain type registered in the AgglayerManager, set the aggchain metadata manager and transfer the aggchainManager role.","role":".aggchainManager"}
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"set the trusted sequencer address.","role":".admin"}
+    }
+```
+
+```diff
+    EOA (eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B","description":"sign state transitions (replaces state validation for this aggchain).","role":".aggchainSigners"}]
+    }
+```
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the prism Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.admin:
+-        "eth:0x258862dec9a77db57b398c441390783293E2a7A1"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
+      values.aggchainManager:
+-        "eth:0x258862dec9a77db57b398c441390783293E2a7A1"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
++++ severity: HIGH
+      values.aggchainMultisigHash:
+-        "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b"
++        "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5"
+      values.aggchainSigners.0:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.getAggchainMultisigHash:
+-        "0x56d8bc2e1eecaf68ad03aa2d252136284a839aac7cd6971d9f421cc0f415f93b"
++        "0x10c8d407b4f4b10ecaf010ad29fff8286c3d8fe5462460dafbbf4b16377f5da5"
+      values.getAggchainSignerInfos.0.url:
+-        "https://prism-sequencer.eu-north-2.gateway.fm/"
++        "https://mainnet-rpc.lumia.org"
+      values.getAggchainSignerInfos.0.addr:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.getAggchainSigners.0:
+-        "eth:0x8F2D2Da3044B0A1ea54Ee26F7fe376cD9ec4393F"
++        "eth:0xB88672D46558eFe1B900344c733AbecA979D4E42"
+      values.pendingAdmin:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Lumia Multisig (eth:0x5FE65789a7Eb447916576aF52AefF190748c08Eb) [GnosisSafe]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../projects/lumia/.flat/Lumia Multisig/Safe.sol   | 1797 ++++++++++++++++++++
+ .../lumia/.flat/Lumia Multisig/SafeProxy.p.sol     |   42 +
+ 2 files changed, 1839 insertions(+)
+```
+
+Generated with discovered.json: 0xa88997ecb51e1eb5659f0abae5131b2c95e5f6bc
+
+# Diff at Wed, 16 Dec 2026 11:45:19 GMT:
+
+- id: f7e8e24a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1761895563
+- current timestamp: 1761895563
+
+## Description
+
+Model Timelock normal delay and emergency instant execution as separate paths
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1761895563 (main branch discovery), not current.
+
+```diff
+    external contract (eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","description":"add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.","role":".addPpRouteAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.0.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","description":"upgrade the implementation of wrapped tokens deployed by the bridge.","role":".proxiedTokensManager","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.4.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","description":"manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.","role":".defaultAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.6.via.0.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC","via":[{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","description":"propose, cancel and execute transactions in the timelock and manage all access control roles.","role":".timelockAdminAC"}
+      receivedPermissions.14:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","condition":"if in emergency state"}]}
+      receivedPermissions.15:
++        {"permission":"upgrade","from":"eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","role":"admin","via":[{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]}
+      receivedPermissions.8.via.0.delay:
+-        259200
+      receivedPermissions.8.via.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.8.via.0:
++        {"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"}
+      receivedPermissions.8.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.8.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.8.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.8.delay:
+-        259200
+      receivedPermissions.8.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.8.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.9.via:
++        [{"address":"eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A"},{"address":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200}]
+      receivedPermissions.9.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.9.role:
+-        ".timelockAdminAC"
++        "admin"
+      receivedPermissions.9.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
+      receivedPermissions.9.delay:
+-        259200
+      receivedPermissions.9.from:
+-        "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF"
++        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
+      receivedPermissions.9.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.10.via.1.delay:
+-        259200
+      receivedPermissions.10.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.10.from:
+-        "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.11.via.1.condition:
+-        "(no delay if in emergency state)"
+      receivedPermissions.11.from:
+-        "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe"
++        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+      receivedPermissions.12.via.1.delay:
+-        259200
+      receivedPermissions.12.via.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      receivedPermissions.12.from:
+-        "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
++        "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+      receivedPermissions.13.via.1.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.0.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.0.delay:
+-        259200
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF","delay":259200,"role":".timelockAdminAC"}
+      directlyReceivedPermissions.1.condition:
+-        "(no delay if in emergency state)"
++        "if in emergency state"
+      directlyReceivedPermissions.1.delay:
+-        259200
+      directlyReceivedPermissions.5.condition:
+-        "(no delay if in emergency state)"
+      directlyReceivedPermissions.5.description:
+-        "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay."
++        "propose, cancel and execute transactions in the timelock and manage all access control roles."
+      directlyReceivedPermissions.5.delay:
+-        259200
+    }
+```
+
+Generated with discovered.json: 0x4c5beaed6a9a0a7ae91a3339095a551edc6cce1c
+
+# Diff at Mon, 14 Dec 2026 17:53:04 GMT:
+
+- id: bc0a3c2e
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1761895563
+- current timestamp: 1761895563
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1761895563 (main branch discovery), not current.
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x92726F7dE49300DBdb60930066bc1d0803c0740B) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the prism Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3","eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe","eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6","eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2","eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"]
+    }
+```
+
+Generated with discovered.json: 0xef3ea5e91f75491c1366e7c0975a9f318c2dc5d1
 
 # Diff at Thu, 01 Oct 2026 12:51:26 GMT:
 

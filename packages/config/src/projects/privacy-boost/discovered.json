@@ -1,6 +1,6 @@
 {
   "name": "privacy-boost",
-  "timestamp": 1794387097,
+  "timestamp": 1797414617,
   "configHash": "0x80c127acf5e73a58fefd348ef6f14d2909c9243c0ccbb49b98654dbe1c2d3726",
   "entries": [
     {
@@ -593,6 +593,7 @@
           "base:0x90d3EbF1bbE3075F41772bB6f0A54e6038C84244",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x140c99bedb3e9ce785e85d451aaf5c4f86b35b4ea3430147d19a500519a06a7f",
         "getChainId": 8453,
@@ -726,6 +727,103 @@
       }
     },
     {
+      "name": "Groth16GiftClaimVerifier",
+      "address": "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3",
+      "type": "Contract",
+      "template": "privacy-boost/Groth16GiftClaimVerifier",
+      "sourceHashes": [
+        "0xce2c8d07f23af56a21872cb5009c49e812219e39b0f9ce1a29b2feb80c9a3ba4"
+      ],
+      "proxyType": "immutable",
+      "description": "Groth16 verifier for PrivacyBoost gift settlement and public gift exit proofs. Verification keys are stored in SSTORE2 data contracts.",
+      "deployerAddress": "base:0xad1F6Ee8Bc01E78402cAc6607D8AaA239fA6C032",
+      "sinceTimestamp": 1797021907,
+      "sinceBlock": 69157657,
+      "values": {
+        "$immutable": true,
+        "g1_constants": "base:0x0000000000000000000000000000000000000000",
+        "g1_icLength": 0,
+        "g1_icX": [],
+        "g1_icY": [],
+        "g3_constants": "base:0x8A1248a8532a91a0Ce251e03DDc4C6A39e9d501F",
+        "g3_icLength": 65,
+        "g3_icX": [
+          "base:0x24DA2cb679A77d140b6a2036B3c3D6280f46b593",
+          "base:0xF342e2fD48b29cad99d2ad2D6CC5c77F31D56b66",
+          "base:0x811510f2F529915BAA2e88F46205755e7A5A1869",
+          "base:0x99EA9f5D34a368BE0898bB965a27135F0af974C9",
+          "base:0x4d0116C6B82A9F78cFEFb067f9813e81F0fDea1d",
+          "base:0x8E68BB0a3704295ac9ef180dAE7096Ed228ACD90",
+          "base:0xec1Eb0B179D58Cc6972eDD2B902dbc3C44814Ab2",
+          "base:0x187f33cD9a576f32A74F63cFb447e26919b0A4cE"
+        ],
+        "g3_icY": [
+          "base:0x4003FFE979a323570626CADB6D4f5F39e2777d84",
+          "base:0x32Fac079D77d1fe8eF953e147Ef1A981C9dBA25b",
+          "base:0x42eC2d190c56964805Dd173b18ADBdf7bf3515eD",
+          "base:0xB3858733E0fe2D4Dd42150F70D0c9E8c1f4508e0",
+          "base:0x8d387354052bf817954C05A2f6aAEFd677FB96DB",
+          "base:0xd7FF96443bE92a143bfFEa1CFef0AA928E8a1072",
+          "base:0x5e0F91d72BbBc2eC9B7532278271CB2493349F56",
+          "base:0xA75Be9ecB6d15d0Abe0AeBDB81C2F51db197A478"
+        ],
+        "owner": "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7",
+        "pendingOwner": "base:0x0000000000000000000000000000000000000000",
+        "supportedParams": [3],
+        "vkInfo": [
+          {
+            "icLen": 65,
+            "vkConstants": "base:0x8A1248a8532a91a0Ce251e03DDc4C6A39e9d501F"
+          }
+        ]
+      },
+      "fieldMeta": {
+        "supportedParams": {
+          "severity": "HIGH",
+          "description": "Registered circuit parameters (input count for forced withdrawals; batch size otherwise)."
+        },
+        "vkInfo": {
+          "severity": "HIGH",
+          "description": "Verification key pointers (IC length, SSTORE2 constants contract) per supported batch size."
+        },
+        "g1_icX": {
+          "severity": "HIGH",
+          "description": "g1 (1): SSTORE2 verification key icX pointers."
+        },
+        "g1_icY": {
+          "severity": "HIGH",
+          "description": "g1 (1): SSTORE2 verification key icY pointers."
+        },
+        "g1_constants": {
+          "severity": "HIGH",
+          "description": "g1 (1): SSTORE2 verification key constants pointer."
+        },
+        "g1_icLength": {
+          "severity": "HIGH",
+          "description": "g1 (1): verification key IC length."
+        },
+        "g3_icX": {
+          "severity": "HIGH",
+          "description": "g3 (3): SSTORE2 verification key icX pointers."
+        },
+        "g3_icY": {
+          "severity": "HIGH",
+          "description": "g3 (3): SSTORE2 verification key icY pointers."
+        },
+        "g3_constants": {
+          "severity": "HIGH",
+          "description": "g3 (3): SSTORE2 verification key constants pointer."
+        },
+        "g3_icLength": {
+          "severity": "HIGH",
+          "description": "g3 (3): verification key IC length."
+        }
+      },
+      "implementationNames": {
+        "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3": "Groth16GiftClaimVerifier"
+      }
+    },
+    {
       "name": "AuthRegistryProxyAdmin",
       "address": "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc",
       "type": "Contract",
@@ -787,6 +885,7 @@
       "sinceBlock": 50793855,
       "values": {
         "$admin": "base:0x32b0998c86d33b1b6898F486dC78D80FaA27095f",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x2D90FB53C5194E2Dd9a3dc4D4Cf71253799e555E",
         "$pastUpgrades": [
           [
@@ -1159,6 +1258,7 @@
           "base:0x90d3EbF1bbE3075F41772bB6f0A54e6038C84244",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xd5345ddce45d780c9ea6b81efb5306562e9868a24868ee6ae35c088c3c159b5c",
         "getChainId": 8453,
@@ -1193,6 +1293,7 @@
       "sinceBlock": 50793857,
       "values": {
         "$admin": "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xECBB712DC58156228187587783286B0662Bc06da",
         "$pastUpgrades": [
           [
@@ -1207,14 +1308,14 @@
         "authTreeDepth": 20,
         "currentAuthTreeNumber": 0,
         "getAllAuthTreeRoots": [
-          "11583666493873090504853922667533374024416800656331679726915993251282516543519"
+          "6810505518942303459271645474117650035745811079012747549871206538482643197914"
         ],
         "MAX_APPROVAL_LIFETIME": 2592000,
         "MAX_AUTH_TREE_NUMBER": 32767,
         "operator": "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95",
         "owner": "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7",
         "pendingOwner": "base:0x0000000000000000000000000000000000000000",
-        "registryRoot": "11583666493873090504853922667533374024416800656331679726915993251282516543519"
+        "registryRoot": "6810505518942303459271645474117650035745811079012747549871206538482643197914"
       },
       "fieldMeta": {
         "allowedRelays": {
@@ -1257,7 +1358,8 @@
       "sinceBlock": 50794242,
       "values": {
         "$admin": "base:0xd4C0599a5d9A2CcA46Ee05a03405B3ad3407b15e",
-        "$implementation": "base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935",
+        "$adminProvenance": "slot",
+        "$implementation": "base:0x42337cb784D444AA16755a7b4b82b5480Fb77572",
         "$pastUpgrades": [
           [
             "2026-09-02T19:37:11.000Z",
@@ -1273,9 +1375,14 @@
             "2026-11-10T14:54:57.000Z",
             "0x195f2ab9263ef05aa8e5a8bdf22e7f7d6ef8b9ccebd0d87ece220a0dc2bdf01c",
             ["base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935"]
+          ],
+          [
+            "2026-12-15T05:07:25.000Z",
+            "0xe617a7ab098927cf279992761e8272390991b8bde07a8a867761b1266732cd21",
+            ["base:0x42337cb784D444AA16755a7b4b82b5480Fb77572"]
           ]
         ],
-        "$upgradeCount": 3,
+        "$upgradeCount": 4,
         "allowedRelays": ["base:0x6Bd37032571F47e50f312542ae05D548B69DC9B0"],
         "authRegistry": "base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3",
         "cancelDelay": 108000,
@@ -1283,10 +1390,10 @@
         "depositVerifier": "base:0xac60252EF8dbC139e0da63cE7F2a13D25a5B627d",
         "epochVerifier": "base:0xB144eb785E2CCe17681395Cd475093C01AEeb11e",
         "forcedVerifier": "base:0x40e93d3357A5A3d249437717Da936f6141ba85cE",
-        "forcedWithdrawalDelay": 1296000,
+        "forcedWithdrawalDelay": 3024000,
         "gatewayRouteManager": "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95",
         "gateways": ["base:0x02Eb6E5779f5780A5ABB354341962d9312b7ABe6"],
-        "giftClaimVerifier": "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05",
+        "giftClaimVerifier": "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3",
         "maxBatchSize": 100,
         "maxEpochAuthStalenessBlocks": 3000,
         "maxFeeTokens": 4,
@@ -1390,7 +1497,7 @@
       },
       "implementationNames": {
         "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40": "TransparentUpgradeableProxy",
-        "base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935": "PrivacyBoost"
+        "base:0x42337cb784D444AA16755a7b4b82b5480Fb77572": "PrivacyBoost"
       }
     },
     {
@@ -1421,12 +1528,13 @@
           "base:0xB30347E816B525453468cC95C17231Ab04a0C0A9",
           "base:0xfEa8d7D07365a1A429319EF7A7a265CB4F530237"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x87251a629a537c54c34295c965f0a866c42af92b68087205dfccabc516e2cb0f",
         "getChainId": 8453,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 6,
+        "nonce": 7,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1450,6 +1558,7 @@
       "sinceBlock": 50794246,
       "values": {
         "$admin": "base:0xB32ef2884794999e1E260a3f68368A24CEF25b35",
+        "$adminProvenance": "slot",
         "$implementation": "base:0x27776Ed100A4D1C6e1479319BE6eB2e262F7CEc4",
         "$pastUpgrades": [
           [
@@ -1497,125 +1606,6 @@
       "values": { "$immutable": true },
       "implementationNames": {
         "base:0x8b72188D4A15661E0a3D232ACecCA7A26757C42D": "AuthPoseidon"
-      }
-    },
-    {
-      "name": "Groth16GiftClaimVerifier",
-      "address": "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05",
-      "type": "Contract",
-      "template": "privacy-boost/Groth16GiftClaimVerifier",
-      "sourceHashes": [
-        "0xce2c8d07f23af56a21872cb5009c49e812219e39b0f9ce1a29b2feb80c9a3ba4"
-      ],
-      "proxyType": "immutable",
-      "description": "Groth16 verifier for PrivacyBoost gift settlement and public gift exit proofs. Verification keys are stored in SSTORE2 data contracts.",
-      "deployerAddress": "base:0x1Dc2f144BAe8a493F736a0c678A64D887943Cb3d",
-      "sinceTimestamp": 1790176491,
-      "sinceBlock": 51693572,
-      "values": {
-        "$immutable": true,
-        "g1_constants": "base:0x7B3903f4AABea18d82029669F26b86EF567Acf56",
-        "g1_icLength": 51,
-        "g1_icX": [
-          "base:0x05Fdc4782a4af1026D132C9A48fE212A84bc3473",
-          "base:0x5D35E47EC2dA58ed33Fb6C8deE11553E7562bFC4",
-          "base:0x4F842a2E7C2b1425bB984e9852aBAd84f6B45AAf",
-          "base:0xfC10AB6156fFB727F157dE3B2D44F064fC8e0e9b",
-          "base:0x040CC5b68D567222f327052EB93050d71AaB90b1",
-          "base:0x5F6d03213158679154877f685108022f6611519c",
-          "base:0xe33aDd031f121245279CC3309FDa9093C64b67C7",
-          "base:0xe64eab0965bcF18D80a1A5A3fedcA4Fe3a261c14"
-        ],
-        "g1_icY": [
-          "base:0xf6eB2fbcdE594f35A874Dc5d781a2296bA73678D",
-          "base:0xB9F38f3E59aAC5789D9182fd659f54693B65C20D",
-          "base:0xC5d7680eBbAaAa9263d0c4519E1e8068BFdCF11e",
-          "base:0x0a322a0d84DFDaE4B97577F698dc154AFc4C40E7",
-          "base:0xf0f14aebDBBdB2D5d06BB73B3c96F9155278e3E2",
-          "base:0x1A8FeadE28c351f4e1fA277416d86F512b5209Ca",
-          "base:0xAe5989E62430c646423409095d38720CAe0A860f",
-          "base:0xf331b9e6444D308AaF0225D4F12A4F0201128071"
-        ],
-        "g3_constants": "base:0x8A1248a8532a91a0Ce251e03DDc4C6A39e9d501F",
-        "g3_icLength": 65,
-        "g3_icX": [
-          "base:0x24DA2cb679A77d140b6a2036B3c3D6280f46b593",
-          "base:0xF342e2fD48b29cad99d2ad2D6CC5c77F31D56b66",
-          "base:0x811510f2F529915BAA2e88F46205755e7A5A1869",
-          "base:0x99EA9f5D34a368BE0898bB965a27135F0af974C9",
-          "base:0x4d0116C6B82A9F78cFEFb067f9813e81F0fDea1d",
-          "base:0x8E68BB0a3704295ac9ef180dAE7096Ed228ACD90",
-          "base:0xec1Eb0B179D58Cc6972eDD2B902dbc3C44814Ab2",
-          "base:0x187f33cD9a576f32A74F63cFb447e26919b0A4cE"
-        ],
-        "g3_icY": [
-          "base:0x4003FFE979a323570626CADB6D4f5F39e2777d84",
-          "base:0x32Fac079D77d1fe8eF953e147Ef1A981C9dBA25b",
-          "base:0x42eC2d190c56964805Dd173b18ADBdf7bf3515eD",
-          "base:0xB3858733E0fe2D4Dd42150F70D0c9E8c1f4508e0",
-          "base:0x8d387354052bf817954C05A2f6aAEFd677FB96DB",
-          "base:0xd7FF96443bE92a143bfFEa1CFef0AA928E8a1072",
-          "base:0x5e0F91d72BbBc2eC9B7532278271CB2493349F56",
-          "base:0xA75Be9ecB6d15d0Abe0AeBDB81C2F51db197A478"
-        ],
-        "owner": "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7",
-        "pendingOwner": "base:0x0000000000000000000000000000000000000000",
-        "supportedParams": [1, 3],
-        "vkInfo": [
-          {
-            "icLen": 51,
-            "vkConstants": "base:0x7B3903f4AABea18d82029669F26b86EF567Acf56"
-          },
-          {
-            "icLen": 65,
-            "vkConstants": "base:0x8A1248a8532a91a0Ce251e03DDc4C6A39e9d501F"
-          }
-        ]
-      },
-      "fieldMeta": {
-        "supportedParams": {
-          "severity": "HIGH",
-          "description": "Registered circuit parameters (input count for forced withdrawals; batch size otherwise)."
-        },
-        "vkInfo": {
-          "severity": "HIGH",
-          "description": "Verification key pointers (IC length, SSTORE2 constants contract) per supported batch size."
-        },
-        "g1_icX": {
-          "severity": "HIGH",
-          "description": "g1 (1): SSTORE2 verification key icX pointers."
-        },
-        "g1_icY": {
-          "severity": "HIGH",
-          "description": "g1 (1): SSTORE2 verification key icY pointers."
-        },
-        "g1_constants": {
-          "severity": "HIGH",
-          "description": "g1 (1): SSTORE2 verification key constants pointer."
-        },
-        "g1_icLength": {
-          "severity": "HIGH",
-          "description": "g1 (1): verification key IC length."
-        },
-        "g3_icX": {
-          "severity": "HIGH",
-          "description": "g3 (3): SSTORE2 verification key icX pointers."
-        },
-        "g3_icY": {
-          "severity": "HIGH",
-          "description": "g3 (3): SSTORE2 verification key icY pointers."
-        },
-        "g3_constants": {
-          "severity": "HIGH",
-          "description": "g3 (3): SSTORE2 verification key constants pointer."
-        },
-        "g3_icLength": {
-          "severity": "HIGH",
-          "description": "g3 (3): verification key IC length."
-        }
-      },
-      "implementationNames": {
-        "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05": "Groth16GiftClaimVerifier"
       }
     },
     {
@@ -2376,6 +2366,35 @@
       "function transferOwnership(address newOwner)",
       "function verifyPortalDeposit(uint32 batchSize, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
     ],
+    "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3": [
+      "constructor(address initialOwner)",
+      "error EmptyICSources()",
+      "error ICSourceMismatch()",
+      "error InvalidICLength()",
+      "error InvalidICSource()",
+      "error InvalidParam()",
+      "error InvalidPublicInputLength()",
+      "error InvalidVKConstants()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error PrecompileCallFailed()",
+      "error ProofInvalid()",
+      "error PublicInputNotInField()",
+      "error VerifyingKeyNotFound()",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function acceptOwnership()",
+      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
+      "function hasVerifyingKey(uint32 batchSize) view returns (bool)",
+      "function isSupported(uint32 circuitParam) view returns (bool supported)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
+      "function renounceOwnership()",
+      "function supportedParams(uint256) view returns (uint32)",
+      "function transferOwnership(address newOwner)",
+      "function verifyGiftClaim(uint32 batchSize, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
+    ],
     "base:0x27776Ed100A4D1C6e1479319BE6eB2e262F7CEc4": [
       "constructor()",
       "error AlreadyAuditor()",
@@ -2546,160 +2565,7 @@
     "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95": [
       "constructor(address _singleton)"
     ],
-    "base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3": [
-      "constructor(address _logic, address initialOwner, bytes _data) payable",
-      "error AddressEmptyCode(address target)",
-      "error ERC1967InvalidAdmin(address admin)",
-      "error ERC1967InvalidImplementation(address implementation)",
-      "error ERC1967NonPayable()",
-      "error FailedCall()",
-      "error ProxyDeniedAdminAccess()",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)"
-    ],
-    "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40": [
-      "constructor(address _logic, address initialOwner, bytes _data) payable",
-      "error AddressEmptyCode(address target)",
-      "error ERC1967InvalidAdmin(address admin)",
-      "error ERC1967InvalidImplementation(address implementation)",
-      "error ERC1967NonPayable()",
-      "error FailedCall()",
-      "error ProxyDeniedAdminAccess()",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)"
-    ],
-    "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7": [
-      "constructor(address _singleton)"
-    ],
-    "base:0x7Bb891f7D7c78A8d6770cb273aBC603A148824b6": [
-      "constructor(address _logic, address initialOwner, bytes _data) payable",
-      "error AddressEmptyCode(address target)",
-      "error ERC1967InvalidAdmin(address admin)",
-      "error ERC1967InvalidImplementation(address implementation)",
-      "error ERC1967NonPayable()",
-      "error FailedCall()",
-      "error ProxyDeniedAdminAccess()",
-      "event AdminChanged(address previousAdmin, address newAdmin)",
-      "event Upgraded(address indexed implementation)"
-    ],
-    "base:0x8b72188D4A15661E0a3D232ACecCA7A26757C42D": [
-      "error InvalidAuthPathLength()",
-      "error InvalidBatchWidth()",
-      "error InvalidHashLength()",
-      "function hash(uint256 len, uint256 a0, uint256 a1, uint256 a2, uint256 a3, uint256 a4) pure returns (uint256)",
-      "function hashAuthPath(uint256 leaf, uint256 index, uint256 depth, uint256[20] siblings) pure returns (uint256[20] parents)",
-      "function hashSpendApprovalBatch(uint256[] commitments) pure returns (uint256)"
-    ],
-    "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05": [
-      "constructor(address initialOwner)",
-      "error EmptyICSources()",
-      "error ICSourceMismatch()",
-      "error InvalidICLength()",
-      "error InvalidICSource()",
-      "error InvalidParam()",
-      "error InvalidPublicInputLength()",
-      "error InvalidVKConstants()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error PrecompileCallFailed()",
-      "error ProofInvalid()",
-      "error PublicInputNotInField()",
-      "error VerifyingKeyNotFound()",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function acceptOwnership()",
-      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
-      "function hasVerifyingKey(uint32 batchSize) view returns (bool)",
-      "function isSupported(uint32 circuitParam) view returns (bool supported)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
-      "function renounceOwnership()",
-      "function supportedParams(uint256) view returns (uint32)",
-      "function transferOwnership(address newOwner)",
-      "function verifyGiftClaim(uint32 batchSize, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
-    ],
-    "base:0xac60252EF8dbC139e0da63cE7F2a13D25a5B627d": [
-      "constructor(address initialOwner)",
-      "error EmptyICSources()",
-      "error ICSourceMismatch()",
-      "error InvalidICLength()",
-      "error InvalidICSource()",
-      "error InvalidParam()",
-      "error InvalidPublicInputLength()",
-      "error InvalidVKConstants()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error PrecompileCallFailed()",
-      "error ProofInvalid()",
-      "error PublicInputNotInField()",
-      "error VerifyingKeyNotFound()",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function acceptOwnership()",
-      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
-      "function isSupported(uint32 circuitParam) view returns (bool supported)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
-      "function renounceOwnership()",
-      "function supportedParams(uint256) view returns (uint32)",
-      "function transferOwnership(address newOwner)",
-      "function verifyDeposit(uint32 batchSize, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
-    ],
-    "base:0xB144eb785E2CCe17681395Cd475093C01AEeb11e": [
-      "constructor(address initialOwner)",
-      "error EmptyICSources()",
-      "error ICSourceMismatch()",
-      "error InvalidICLength()",
-      "error InvalidICSource()",
-      "error InvalidParam()",
-      "error InvalidPublicInputLength()",
-      "error InvalidVKConstants()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error PrecompileCallFailed()",
-      "error ProofInvalid()",
-      "error PublicInputNotInField()",
-      "error VerifyingKeyNotFound()",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function acceptOwnership()",
-      "function getEpochVKInfo(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer) view returns (uint256 icLen, address vkConstants)",
-      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
-      "function isSupported(uint32 circuitParam) view returns (bool supported)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function registerEpochVK(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
-      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
-      "function renounceOwnership()",
-      "function supportedParams(uint256) view returns (uint32)",
-      "function transferOwnership(address newOwner)",
-      "function verifyEpoch(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
-    ],
-    "base:0xB32ef2884794999e1E260a3f68368A24CEF25b35": [
-      "constructor(address initialOwner)",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
-      "function owner() view returns (address)",
-      "function renounceOwnership()",
-      "function transferOwnership(address newOwner)",
-      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
-    ],
-    "base:0xd4C0599a5d9A2CcA46Ee05a03405B3ad3407b15e": [
-      "constructor(address initialOwner)",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
-      "function owner() view returns (address)",
-      "function renounceOwnership()",
-      "function transferOwnership(address newOwner)",
-      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
-    ],
-    "base:0xde12DDBAC342Aaa4494aB65304B3D7717C411935": [
+    "base:0x42337cb784D444AA16755a7b4b82b5480Fb77572": [
       "constructor(address tokenRegistry_, address authRegistry_, uint32 maxBatchSize_, uint32 maxInputsPerTransfer_, uint32 maxOutputsPerTransfer_, uint32 maxFeeTokens_, uint256 cancelDelay_, uint256 forcedWithdrawalDelay_, uint32 maxForcedInputs_, uint64 maxEpochAuthStalenessBlocks_, uint64 maxForcedWithdrawalAuthStalenessBlocks_, uint8 merkleDepth_)",
       "error AuthLeafNotActive()",
       "error CancelTooEarly()",
@@ -2903,6 +2769,130 @@
       "function treeRootHistoryCursor(uint256 treeNum) view returns (uint256 cursor)",
       "function withdrawFeeBps() view returns (uint16)"
     ],
+    "base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3": [
+      "constructor(address _logic, address initialOwner, bytes _data) payable",
+      "error AddressEmptyCode(address target)",
+      "error ERC1967InvalidAdmin(address admin)",
+      "error ERC1967InvalidImplementation(address implementation)",
+      "error ERC1967NonPayable()",
+      "error FailedCall()",
+      "error ProxyDeniedAdminAccess()",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)"
+    ],
+    "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40": [
+      "constructor(address _logic, address initialOwner, bytes _data) payable",
+      "error AddressEmptyCode(address target)",
+      "error ERC1967InvalidAdmin(address admin)",
+      "error ERC1967InvalidImplementation(address implementation)",
+      "error ERC1967NonPayable()",
+      "error FailedCall()",
+      "error ProxyDeniedAdminAccess()",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)"
+    ],
+    "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7": [
+      "constructor(address _singleton)"
+    ],
+    "base:0x7Bb891f7D7c78A8d6770cb273aBC603A148824b6": [
+      "constructor(address _logic, address initialOwner, bytes _data) payable",
+      "error AddressEmptyCode(address target)",
+      "error ERC1967InvalidAdmin(address admin)",
+      "error ERC1967InvalidImplementation(address implementation)",
+      "error ERC1967NonPayable()",
+      "error FailedCall()",
+      "error ProxyDeniedAdminAccess()",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event Upgraded(address indexed implementation)"
+    ],
+    "base:0x8b72188D4A15661E0a3D232ACecCA7A26757C42D": [
+      "error InvalidAuthPathLength()",
+      "error InvalidBatchWidth()",
+      "error InvalidHashLength()",
+      "function hash(uint256 len, uint256 a0, uint256 a1, uint256 a2, uint256 a3, uint256 a4) pure returns (uint256)",
+      "function hashAuthPath(uint256 leaf, uint256 index, uint256 depth, uint256[20] siblings) pure returns (uint256[20] parents)",
+      "function hashSpendApprovalBatch(uint256[] commitments) pure returns (uint256)"
+    ],
+    "base:0xac60252EF8dbC139e0da63cE7F2a13D25a5B627d": [
+      "constructor(address initialOwner)",
+      "error EmptyICSources()",
+      "error ICSourceMismatch()",
+      "error InvalidICLength()",
+      "error InvalidICSource()",
+      "error InvalidParam()",
+      "error InvalidPublicInputLength()",
+      "error InvalidVKConstants()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error PrecompileCallFailed()",
+      "error ProofInvalid()",
+      "error PublicInputNotInField()",
+      "error VerifyingKeyNotFound()",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function acceptOwnership()",
+      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
+      "function isSupported(uint32 circuitParam) view returns (bool supported)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
+      "function renounceOwnership()",
+      "function supportedParams(uint256) view returns (uint32)",
+      "function transferOwnership(address newOwner)",
+      "function verifyDeposit(uint32 batchSize, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
+    ],
+    "base:0xB144eb785E2CCe17681395Cd475093C01AEeb11e": [
+      "constructor(address initialOwner)",
+      "error EmptyICSources()",
+      "error ICSourceMismatch()",
+      "error InvalidICLength()",
+      "error InvalidICSource()",
+      "error InvalidParam()",
+      "error InvalidPublicInputLength()",
+      "error InvalidVKConstants()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error PrecompileCallFailed()",
+      "error ProofInvalid()",
+      "error PublicInputNotInField()",
+      "error VerifyingKeyNotFound()",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function acceptOwnership()",
+      "function getEpochVKInfo(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer) view returns (uint256 icLen, address vkConstants)",
+      "function getVKInfo(uint32 param) view returns (uint256 icLen, address vkConstants)",
+      "function isSupported(uint32 circuitParam) view returns (bool supported)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function registerEpochVK(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
+      "function registerVK(uint32 param, address[] icxSources_, address[] icySources_, address vkConstants_, uint256 icLen_)",
+      "function renounceOwnership()",
+      "function supportedParams(uint256) view returns (uint32)",
+      "function transferOwnership(address newOwner)",
+      "function verifyEpoch(uint32 maxTransfers, uint32 maxInputsPerTransfer, uint32 maxOutputsPerTransfer, uint256[8] proof, uint256[] publicInputs) view returns (bool)"
+    ],
+    "base:0xB32ef2884794999e1E260a3f68368A24CEF25b35": [
+      "constructor(address initialOwner)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function transferOwnership(address newOwner)",
+      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
+    ],
+    "base:0xd4C0599a5d9A2CcA46Ee05a03405B3ad3407b15e": [
+      "constructor(address initialOwner)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function transferOwnership(address newOwner)",
+      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
+    ],
     "base:0xECBB712DC58156228187587783286B0662Bc06da": [
       "constructor(uint8 authTreeDepth_)",
       "error AccountAlreadyExists()",
@@ -3025,8 +3015,8 @@
     "privacy-boost/PrivacyBoost_v2": "0xfa919fb7deac56c5265566b40b691108381cf867ebde39c52ba2780bdf80dfbc",
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
-  "usedBlockNumbers": { "base": 55983611 },
-  "permissionsConfigHash": "0x3b93d53f79aabf8ef4ffe4c49d657c059d1d5fb2e157be3c5f3f6abbdfe63a8e",
+  "usedBlockNumbers": { "base": 71121211 },
+  "permissionsConfigHash": "0x326a37c60a45be3c96ec45ccaed627caa53af0272d4392f5f01eb3d223f32a35",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {
       "directlyReceivedPermissions": [
@@ -3106,6 +3096,12 @@
         },
         {
           "permission": "interact",
+          "from": "base:0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3",
+          "description": "register and replace the Groth16 verification keys used to validate gift settlement and public gift exit proofs.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "base:0x3A0bea3a715881793cFD698dDEBcF03784f0bE03",
           "description": "register new ERC-20 tokens to be accepted by the PrivacyBoost pool.",
           "role": ".owner"
@@ -3132,12 +3128,6 @@
           "permission": "interact",
           "from": "base:0x7Bb891f7D7c78A8d6770cb273aBC603A148824b6",
           "description": "manage the list of registered auditors and set the auditLogger address of the AuditGateway.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05",
-          "description": "register and replace the Groth16 verification keys used to validate gift settlement and public gift exit proofs.",
           "role": ".owner"
         },
         {

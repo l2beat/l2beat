@@ -253,6 +253,14 @@
       "transaction": "0xeeb1233f11885e9c521ca60edd4bc6e82e212e37e1b484df08a053ffbb4ae950",
       "updateId": "560b3731",
       "reason": "Denim upgrade: the aliased Base ProxyAdmin owner upgraded the L2ToL1MessagePasser predeploy through the L2 ProxyAdmin in a deposit transaction. This first recorded upgrade replaced an implementation that was already initialized at genesis (reviewed: a real code change, not an initialization)."
+    },
+    {
+      "timestamp": 1796662955,
+      "type": "state",
+      "contract": "eth:0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e",
+      "transaction": "0x488747a22b807ffb211791bafd50ae81f4ce4664ca54134575e70403b7e4ebdf",
+      "updateId": "a20cf5fd",
+      "reason": "Set game type 621 to AggregateVerifier 0x25bc6CC6B8731D038d87c5Ca1cB707f16F927f46, the same code with the base/base v1.5.7 TEE image hash and SP1 range and aggregation vkeys."
     }
   ]
 }

@@ -16,6 +16,9 @@
   ],
   "ignoreInWatchMode": ["getRootHash", "m_index"],
   "ignoreRelatives": ["accessControl"],
+  "dependencies": {
+    "externalActionRegistrations": false
+  },
   "fields": {
     "owner": {
       "severity": "HIGH",
@@ -24,6 +27,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["verifiers"],
           "description": "register, replace or remove the Groth16 verifiers that every private transaction is checked against."
         }
       ]
@@ -122,6 +126,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["externalActions"],
           "description": "register or replace the external action contract for any externalActionId, which receives shielded funds during external transactions."
         },
         {
@@ -145,6 +150,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["hinkalHelper"],
           "description": "replace the HinkalHelper, which validates every transaction and builds the public inputs of its proof."
         },
         {

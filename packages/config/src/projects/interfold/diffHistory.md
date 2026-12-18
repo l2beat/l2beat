@@ -1,3 +1,1707 @@
+Generated with discovered.json: 0x4d3a67343a33a2edc82d50a39b0da2058e41cbd2
+
+# Diff at Thu, 17 Dec 2026 10:54:49 GMT:
+
+- id: 715f9583
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797414474
+- current timestamp: 1797414474
+
+## Description
+
+Track `E3ProgramUnregistered` removals in `Interfold.registeredE3Programs` and remove the retired `CRISPProgramV1` initial address seed so discovery tracks only the active `CRISPProgramV4` and its verified Honk ballot verifiers.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+-   Status: DELETED
+    contract OpenVmReceiptVerifier (eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b) [interfold/OpenVmReceiptVerifier]
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgram (eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28) [interfold/CRISPProgramOpenVm]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.0:
+-        "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.1:
+-        "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.2:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.3:
+-        "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28"
+      fieldMeta.registeredE3Programs.description:
+-        "E3 application contracts permanently allowlisted by governance. Registration cannot be revoked in the current implementation."
++        "E3 application contracts currently allowlisted by governance."
+    }
+```
+
+```diff
+    EOA (eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"attest that ballot inputs are available so a CRISP round can proceed.","role":".inputAvailabilitySigner"}
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3","description":"attest that ballot inputs are available so a CRISP round can proceed.","role":".inputAvailabilitySigner"}
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.24:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract MockE3Program (eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7) [interfold/MockE3Program]
+    +++ description: Permanently allowlisted test E3 application. It accepts arbitrary input and returns successful validation and output verification, so requests using it exercise the protocol proof pipeline without application-level correctness checks.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgramV2 (eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3) [interfold/CRISPProgram]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.22:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      directlyReceivedPermissions.8:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner"}
+      directlyReceivedPermissions.9:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner"}
+      directlyReceivedPermissions.10.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      directlyReceivedPermissions.10.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      directlyReceivedPermissions.28:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CrispBallotVerifier (eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+```
+
+```diff
+-   Status: DELETED
+    contract CRISPProgramV1 (eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f) [interfold/CRISPProgram]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.22:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AvailVectorXDataAvailabilityVerifier (eth:0x9B5088112Ae1D682782236486290120E27Eb32e3) [interfold/AvailVectorXDataAvailabilityVerifier]
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.24:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AvailVectorXDataAvailabilityVerifier (eth:0xC038C7ba5717bDa886115e5d954085bce069069E) [interfold/AvailVectorXDataAvailabilityVerifier]
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+```
+
+```diff
+-   Status: DELETED
+    contract CrispOnchainBallotVerifier (eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.4.description:
+-        "set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail."
++        "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+      receivedPermissions.4.from:
+-        "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3"
++        "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715"
+      receivedPermissions.23:
+-        {"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifierV4 (eth:0xfA711e5fc9de0088491c5021821116a0999da286) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+      description:
+-        "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token."
++        "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote."
+    }
+```
+
+Generated with discovered.json: 0x058a28feea1a789f32d4dc2a98ec2caf8b74eaf8
+
+# Diff at Wed, 16 Dec 2026 09:51:06 GMT:
+
+- id: 0c4a1e91
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796891485
+- current timestamp: 1797414474
+
+## Description
+
+Ciphernodes 0x5946…c3a6 and 0x86Ab…e2a1 are deregistered with zero bond and zero tickets. 42 ciphernodes remain registered.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x59461947EC279863138fae477C35B0c551A5c3a6) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+```diff
+    EOA (eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+Generated with discovered.json: 0x5c25a381ab34322c8fb8859355731a3faf043a04
+
+# Diff at Tue, 15 Dec 2026 09:22:54 GMT:
+
+- id: e2eac527
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@0ae9ff3075f104990f0a909efecf3b411863d765 block: 1796891485
+- current timestamp: 1796891485
+
+## Description
+
+Remove retired OpenVmBfvCiphertextVerifier (0x6cD258) from initialAddresses after Interfold switched to 0x42d101 and annotate verifier mutability.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796891485 (main branch discovery), not current.
+
+```diff
+-   Status: DELETED
+    contract OpenVmBfvCiphertextVerifier (eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1) [interfold/OpenVmBfvCiphertextVerifier]
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+```
+
+Generated with discovered.json: 0x6e5304740de4dba059aa7e7f14834e64e60c110d
+
+# Diff at Mon, 14 Dec 2026 17:52:59 GMT:
+
+- id: f55a2567
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796891485
+- current timestamp: 1796891485
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796891485 (main branch discovery), not current.
+
+```diff
+    contract BondedVotes (eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E) [interfold/BondedVotes] {
+    +++ description: Voting-power adapter used by PublicTokenVoting. It counts voting-escrow power, FOLD bonded to ciphernode operators, and eligible vesting-locked wallet FOLD while using FOLD total supply as the quorum denominator.
+      values.$bytecodeAddresses:
++        ["eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12","eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc","eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963","eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904"]
+    }
+```
+
+```diff
+    contract VotingEscrowGaugeVoter (eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0) [interfold/VotingEscrowGaugeVoter] {
+    +++ description: Upgradeable, currently paused gauge-voting plugin connected to VotingEscrow. It can update voting state used by escrow lock operations but is not the Interfold governance proposal-voting plugin.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x41d565fcC636805E3addDa99714067cB020F09Aa"]
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0x2C1CedbFff0d17bE601C5CDf62322f3B39CE3a84","eth:0xc53a6EE329B8A4b29F31BE85D09a1771548205E7"]
+    }
+```
+
+```diff
+    contract OpenVmReceiptVerifier (eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b) [interfold/OpenVmReceiptVerifier] {
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+      values.$bytecodeAddresses:
++        ["eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"]
+    }
+```
+
+```diff
+    contract BondingRegistry (eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F) [interfold/BondingRegistry] {
+    +++ description: Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) and identity policy to future committees.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0cF4CeA18dfa8ac7C40B9aAdAe8026985ce363Df","eth:0x17536f96A9d755ed7224Cbdf201C2799D5e6D001","eth:0x63771BC6D6627800016a6fce806796ec3181073B","eth:0x791dA48E4F36a17a5dFC9f2393affe7aC9E4d83A","eth:0xC0e0483c62B5BE8607E89A1697A696C90D56F1A1"]
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x1401edcD846d173822E007404F880d91F898FE53) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0x3bBE23562f1798694904744418e79e9ab9727B59","eth:0xB6D3D079c08E4434e07aae74259e98CCa825FddB"]
+    }
+```
+
+```diff
+    contract CrispTokenVoting (eth:0x16bcC751c778B81902bD9B071135696F951D186a) [interfold/CrispVoting] {
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x5a2C6560F9Fc908f78F39091cbcD793F797c7f3b"]
+    }
+```
+
+```diff
+    contract E3RefundManager (eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e) [interfold/E3RefundManager] {
+    +++ description: Upgradeable accounting contract that snapshots the refund policy for each E3 and distributes request fees and routed slashed funds between the requester, honest committee members, protocol treasury and reserve.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x36F7F988fFf030d46321b856757B24912af8ac77"]
+    }
+```
+
+```diff
+    contract CRISPProgram (eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28) [interfold/CRISPProgramOpenVm] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$bytecodeAddresses:
++        ["eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7","eth:0x41e219d7dfeBA8DabE3F7F871633f15AD5FaDc50","eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0","eth:0x9B5088112Ae1D682782236486290120E27Eb32e3","eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8"]
+    }
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2dA6acdF4c3cF1b0fe9596c20B0f8f9b4399c511","eth:0x4331da8Cf0DfD9932cD91f0b1aCA0F7B1E4b85C7"]
+    }
+```
+
+```diff
+    contract BfvDecryptionVerifier (eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577) [interfold/BfvDecryptionVerifier] {
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454","eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0x11ec295F3905a929132feFd1D57d43446B09ccaa","eth:0x3D1d1B5B8a9d1229Ec8dade284E1B0BE1F5E8eEc"]
+    }
+```
+
+```diff
+    contract BfvDecryptionVerifierRouter (eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702) [interfold/BfvDecryptionVerifierRouter] {
+    +++ description: Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x7562426F64696573437573746f6d50726F706F73","eth:0xCB895791C84484530d9fC9f68652b9bCC9D5288d"]
+    }
+```
+
+```diff
+    contract OpenVmBfvCiphertextVerifier (eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E) [interfold/OpenVmBfvCiphertextVerifier] {
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+      values.$bytecodeAddresses:
++        ["eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330"]
+    }
+```
+
+```diff
+    contract MockE3Program (eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7) [interfold/MockE3Program] {
+    +++ description: Permanently allowlisted test E3 application. It accepts arbitrary input and returns successful validation and output verification, so requests using it exercise the protocol proof pipeline without application-level correctness checks.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0xc48aDEA52Fce436843E8d609b41Af536Fc4CD6c1","eth:0xc53a6EE329B8A4b29F31BE85D09a1771548205E7"]
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0x3D1d1B5B8a9d1229Ec8dade284E1B0BE1F5E8eEc","eth:0x6cF71AD9412856B4BEEaF7198D84Fc3f60B6c872"]
+    }
+```
+
+```diff
+    contract CRISPProgramV2 (eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$bytecodeAddresses:
++        ["eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7","eth:0x41e219d7dfeBA8DabE3F7F871633f15AD5FaDc50","eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3","eth:0xC038C7ba5717bDa886115e5d954085bce069069E","eth:0xccEC1b15De4d07ac8b5Df7E0d5d626954111955C","eth:0xe359cE6DA6aD159600F65dF7bdd7a4e035Ef344E"]
+    }
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract AragonExecutor (eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4) [interfold/AragonExecutor] {
+    +++ description: Immutable Aragon action executor used as a delegatecall target by PublicTokenVoting. It executes proposal action batches in the calling plugin's context.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BfvPkVerifier (eth:0x59f80609cC8246d204672e3868a085BFB598b1dd) [interfold/BfvPkVerifier] {
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+      values.$bytecodeAddresses:
++        ["eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564"]
+    }
+```
+
+```diff
+    contract CrispBallotVerifierV4 (eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+      values.$bytecodeAddresses:
++        ["eth:0x6496932af0252f4b8A17B7eE8adc48EEDBc64f42","eth:0xc422f464113AD26658487cAabA0F18d2dc551bBA"]
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
+    }
+```
+
+```diff
+    contract OpenVmBfvCiphertextVerifier (eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1) [interfold/OpenVmBfvCiphertextVerifier] {
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+      values.$bytecodeAddresses:
++        ["eth:0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b"]
+    }
+```
+
+```diff
+    contract BondedVotes (eth:0x6Cd2976AD3d908E503c6D93A5E010392E25DcFB6) [interfold/BondedVotes] {
+    +++ description: Voting-power adapter used by PublicTokenVoting. It counts voting-escrow power, FOLD bonded to ciphernode operators, and eligible vesting-locked wallet FOLD while using FOLD total supply as the quorum denominator.
+      values.$bytecodeAddresses:
++        ["eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12","eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc","eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963","eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904"]
+    }
+```
+
+```diff
+    contract BfvPkVerifier (eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251) [interfold/BfvPkVerifier] {
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+      values.$bytecodeAddresses:
++        ["eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3"]
+    }
+```
+
+```diff
+    contract CrispBallotVerifier (eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+      values.$bytecodeAddresses:
++        ["eth:0x4B32C8C00Dded128533A5138d981CEBB278C7DEF","eth:0x6ccb43589b010446a5efFc4015acb4E60118aF50"]
+    }
+```
+
+```diff
+    contract VotingEscrow (eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12) [interfold/VotingEscrow] {
+    +++ description: veFOLD escrow that custodies locked FOLD, issues lock NFTs and calculates the voting power consumed by BondedVotes through EscrowVotesAdapter.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x201d4c1cd48F2fC1297eEa56B14A29a039164a91","eth:0x89203EDb30c2eCF12612E709afB87C85a170dA0a"]
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4) [interfold/SlashingManager] {
+    +++ description: Policy and evidence router for ciphernode penalties, appeals and bans. Slashing is effective only for reasons with an enabled policy and through a manager authorized by the BondingRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x09E5b1B964Bd523aA121b20Ba6a7D40305A84BB8","eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4","eth:0xc3C69BB8fe3d512eCC4Cf759cc79239F7b179B0F","eth:0xdfA7F7332Bfef49FB01B71f7A67C33eB12b42E8A"]
+    }
+```
+
+```diff
+    contract OpenVmHalo2Verifier (eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904) [interfold/OpenVmHalo2Verifier] {
+    +++ description: Immutable Halo2 verifier generated by the OpenVM 2.0 SDK. It checks the final proof of an OpenVM execution against the app executable and VM commitments passed by the caller.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProtocolProposalCondition (eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140) [interfold/SPPRuleCondition] {
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BfvDecryptionVerifier (eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F) [interfold/BfvDecryptionVerifier] {
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19","eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7"]
+    }
+```
+
+```diff
+    contract VotingEscrowExitQueue (eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f) [interfold/VotingEscrowExitQueue] {
+    +++ description: Queue applying cooldowns and optional fees to withdrawals from VotingEscrow.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x037c00ba58D4d2A4870017aeaD7f79A0D23A294f"]
+    }
+```
+
+```diff
+    contract CRISPProgramV1 (eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$bytecodeAddresses:
++        ["eth:0x02eA2e73238fBA4df9dC608a7339B960291238b0","eth:0x0FA7688B795f61956E7bB423820a0FdACAb9AC8C","eth:0x739C1A7e585B2d16daD97Be7Cf79511bD318B7fe","eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f"]
+    }
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EscrowVotesAdapter (eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc) [interfold/EscrowVotesAdapter] {
+    +++ description: Upgradeable IVotes adapter that exposes voting power from veFOLD locks. BondedVotes uses it as its primary voting-power source.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xB67C1ABaC78686c67b91bBd1032813D86047104B"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x9393573a9EF85c9A37d91E32702a340084A48b6E) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AvailVectorXDataAvailabilityVerifier (eth:0x9B5088112Ae1D682782236486290120E27Eb32e3) [interfold/AvailVectorXDataAvailabilityVerifier] {
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+      values.$bytecodeAddresses:
++        ["eth:0x02993cdC11213985b9B13224f3aF289F03bf298d","eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a"]
+    }
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x7562426F64696573437573746f6d50726F706F73","eth:0xCB895791C84484530d9fC9f68652b9bCC9D5288d"]
+    }
+```
+
+```diff
+    contract NodeReleaseRegistry (eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A) [interfold/NodeReleaseRegistry] {
+    +++ description: Registry of ciphernode software releases. Operators self-attest the release they run; staying eligible for new E3 committees requires an attestation matching the exact governance-set protocol version and at least the required node generation. Raising the requirement instantly invalidates every operator's cached eligibility until they re-attest.
+      values.$bytecodeAddresses:
++        ["eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7"]
+    }
+```
+
+```diff
+    contract VotingEscrowGovCore (eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
+    }
+```
+
+```diff
+    contract CRISPProgramV4 (eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9) [interfold/CRISPProgramOpenVm] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$bytecodeAddresses:
++        ["eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7","eth:0x41e219d7dfeBA8DabE3F7F871633f15AD5FaDc50","eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6","eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D","eth:0xfA711e5fc9de0088491c5021821116a0999da286"]
+    }
+```
+
+```diff
+    contract AvailVectorXDataAvailabilityVerifier (eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D) [interfold/AvailVectorXDataAvailabilityVerifier] {
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+      values.$bytecodeAddresses:
++        ["eth:0x02993cdC11213985b9B13224f3aF289F03bf298d","eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a"]
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$bytecodeAddresses:
++        ["eth:0xB6D3D079c08E4434e07aae74259e98CCa825FddB","eth:0xB8646390818Db9DA35c739Cf68005a428aD821Ac"]
+    }
+```
+
+```diff
+    contract OpenVmReceiptVerifier (eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330) [interfold/OpenVmReceiptVerifier] {
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+      values.$bytecodeAddresses:
++        ["eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xB3985D7fF844FA0F5E0aaC5feb5DD8BE15e88580) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AvailVectorXDataAvailabilityVerifier (eth:0xC038C7ba5717bDa886115e5d954085bce069069E) [interfold/AvailVectorXDataAvailabilityVerifier] {
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+      values.$bytecodeAddresses:
++        ["eth:0x02993cdC11213985b9B13224f3aF289F03bf298d","eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a"]
+    }
+```
+
+```diff
+    contract InterfoldTicketToken (eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D) [interfold/InterfoldTicketToken] {
+    +++ description: Non-transferable ERC-20 Votes wrapper for sUSDS used as ciphernode ticket collateral. Only the configured BondingRegistry can deposit, mint, burn, withdraw or pay out the underlying asset.
+      values.$bytecodeAddresses:
++        ["eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"]
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifier (eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+      values.$bytecodeAddresses:
++        ["eth:0x24D3Aa74649f596b181260770C6444d79eCa0ED0","eth:0xa1E7c66794080eD2236B3696867AAE415dcc730a"]
+    }
+```
+
+```diff
+    contract RandomnessProvider (eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00) [interfold/ChainlinkVrfRandomnessProvider] {
+    +++ description: Supplies committee-sortition entropy as a Chainlink VRF v2.5 subscription consumer. Only its fixed requester (the CiphernodeRegistry) can request randomness, each E3 can be served exactly once, and requests revert while the funding subscription balance is below the configured minimum. All VRF parameters are immutable.
+      values.$bytecodeAddresses:
++        ["eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7"]
+    }
+```
+
+```diff
+    contract CiphernodeRegistry (eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7) [interfold/CiphernodeRegistry] {
+    +++ description: Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3333333C0A88F9BE4fd23ed0536F9B6c427e3B93","eth:0x4eA73A731E63D1FB139b98865dc4b79d76bCD592","eth:0x7dEBe75898305e82d06dB9537Fc941f04CE246Ae"]
+    }
+```
+
+```diff
+    contract VotingEscrowClock (eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166) [interfold/VotingEscrowClock] {
+    +++ description: Timestamp clock defining veFOLD epochs, checkpoint cadence and gauge-voting windows.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xEC0162045B44C5506954E3A04dbbcdfe39f64f21"]
+    }
+```
+
+```diff
+    contract PublicProposalCondition (eth:0xD0C2A1f94f7c584f0BF5588a519E82AD71dC1EC2) [interfold/SPPRuleCondition] {
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BfvPkVerifierRouter (eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136) [interfold/BfvPkVerifierRouter] {
+    +++ description: Immutable router for BFV distributed-key-generation proofs. It forwards each proof to the per-committee-size BfvPkVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BondedCheckpoints (eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963) [interfold/BondedCheckpoints] {
+    +++ description: Voting-power checkpoint store updated exclusively by the BondingRegistry so FOLD bonded to ciphernode operators remains visible to governance snapshots.
+      values.$bytecodeAddresses:
++        ["eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F"]
+    }
+```
+
+```diff
+    contract VotingEscrowMultisig (eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
+    }
+```
+
+```diff
+    contract VotingEscrowMemberCondition (eth:0xde423A95f7955CcA8848e0eDCA773F6A2FBA2d76) [interfold/ListedCheckCondition] {
+    +++ description: Immutable Aragon condition on the voting-escrow multisig's public proposal grant. When the multisig is configured as only-listed, it restricts proposal creators to current listed members. The associated Multisig address is embedded immutably in bytecode.
+      values.$bytecodeAddresses:
++        ["eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C"]
+    }
+```
+
+```diff
+    contract FOLD (eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904) [interfold/InterfoldToken] {
+    +++ description: Fixed-cap FOLD governance and ciphernode-bond token. Minting and pre-TGE transfer controls are disabled after the one-way TGE transition, while lock-policy administration can continue until the immutable lock cutoff.
+      values.$bytecodeAddresses:
++        ["eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904"]
+    }
+```
+
+```diff
+    contract DkgFoldAttestationVerifier (eth:0xE5657c0756B772B600D6c73eDbF046f32129c770) [interfold/DkgFoldAttestationVerifier] {
+    +++ description: Immutable verifier for EIP-712 attestations that bind selected ciphernode operator keys to the party commitments folded into an E3 distributed-key-generation proof.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BfvDecryptionVerifier (eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4) [interfold/BfvDecryptionVerifier] {
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9","eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7"]
+    }
+```
+
+```diff
+    contract VotingPowerCurve (eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9) [interfold/VotingPowerCurve] {
+    +++ description: Curve that converts veFOLD lock amount and duration into voting power.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x59417A78C133a6Fddf8a3b5e751378aF8d42e249"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xf1511Fc32abf7Bd3a3213ddCF08C07259b53972b) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract VotingEscrowLockNFT (eth:0xF3eeE0f5E721b8c0073C8d85bf26A3d6EC293A0E) [interfold/VotingEscrowLockNFT] {
+    +++ description: ERC-721 whose tokens represent individual veFOLD lock positions.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x5F8a4394415a7630e715B8eb6F84b73c6172881a","eth:0x95A53aa925FDd6f1733830EbB7A586B33CbD4355"]
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifierV4 (eth:0xfA711e5fc9de0088491c5021821116a0999da286) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.
+      values.$bytecodeAddresses:
++        ["eth:0x150cCd157Ae3410Eb7D8108D618CF23c25A7688C","eth:0x55Fc4163363eD4D7Ad2771033e567d74A07cc48D"]
+    }
+```
+
+```diff
+    contract PublicTokenVoting (eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC) [interfold/TokenVoting] {
+    +++ description: Upgradeable Aragon majority-voting plugin used as the voting body in Interfold's public staged proposal path. Voting power comes from the immutable BondedVotes adapter.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xbbc277951D93e866700471f71616b2c9D304E6F6"]
+    }
+```
+
+```diff
+    contract BfvPkVerifier (eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6) [interfold/BfvPkVerifier] {
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+      values.$bytecodeAddresses:
++        ["eth:0x1401edcD846d173822E007404F880d91F898FE53"]
+    }
+```
+
+Generated with discovered.json: 0x3791aabee565e9249af9b1d24667d418f0301895
+
+# Diff at Thu, 10 Dec 2026 08:32:35 GMT:
+
+- id: 3c3fc028
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@4fc000e3d52eb449886a8e879adf49c23ee71455 block: 1796203928
+- current timestamp: 1796891485
+
+## Description
+
+BondingRegistry upgrades to an implementation with an identity policy: governance can require each bond owner to hold a credential in an identity registry before it counts for sortition. The policy names registry 0xB74a…C86c and is off. Interfold Protocol Proposals move to a new staged processor with the same stages and a new CRISP voting plugin, which runs on CRISPProgramV4 with BFV parameter set 3 instead of CRISPProgram with set 2. Proposal creation passes the condition 0xd012…325b, which admits any address while the minimum proposer voting power is 0. E3 requests reopen.
+
+## Watched changes
+
+```diff
+    contract BondingRegistry (eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F) [interfold/BondingRegistry] {
+    +++ description: Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) and identity policy to future committees.
+      sourceHashes.1:
+-        "0x80851d52a1fd2a24e68aaf0931069f80c737f25dcfb52c3a02aec5a6d6b3f155"
++        "0x8a0ef245de3ef2cfae9a4710c97a9c4e8eaac08b5c118ca3269d7e133bb7342c"
+      values.$implementation:
+-        "eth:0x3Bb4420311fe1AD580a6971B0731Cf1825b914db"
++        "eth:0x4F75D539Dd18292EDa06f56237E921C94092E193"
+      values.$pastUpgrades.5:
++        ["2026-12-03T06:31:47.000Z","0x8610eb7a25a5184e63cd4b5313229118f205ddefdc71cfac83125fee8ed5bccb",["eth:0x4F75D539Dd18292EDa06f56237E921C94092E193"]]
+      values.$upgradeCount:
+-        5
++        6
++++ description: Latest identity policy for future committees. When required, a bond owner counts toward committee sortition only while the identity registry holds a current credential for it, and each credential binds one person or document to one owner.
+      values.identityPolicy:
++        {"registry":"eth:0xB74a1895466e14A060687c1920B5c4316Ff5C86c","required":false}
+      errors:
+-        {"identityPolicy":"Processing error occurred."}
+      implementationNames.eth:0x3Bb4420311fe1AD580a6971B0731Cf1825b914db:
+-        "BondingRegistry"
+      implementationNames.eth:0x4F75D539Dd18292EDa06f56237E921C94092E193:
++        "BondingRegistry"
+    }
+```
+
+```diff
+    contract CrispTokenVoting (eth:0x16bcC751c778B81902bD9B071135696F951D186a) [interfold/CrispVoting] {
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+      values.getCurrentTargetConfig.target:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4"
+      values.getCurrentTargetConfig.operation:
+-        0
++        1
+      values.getTargetConfig.target:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++        "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4"
+      values.getTargetConfig.operation:
+-        0
++        1
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change multisig plugin target execution configuration.","role":".multisigTargetConfigAdmins"}]
+    }
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
++++ description: Whether new E3 requests are disabled.
+      values.requestsPaused:
+-        true
++        false
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
++++ description: Index of the stage configuration used by newly created proposals. Existing proposals retain their earlier snapshot.
+      values.getCurrentConfigIndex:
+-        0
++        1
++++ description: Latest proposal-stage configuration reconstructed from events, including voting bodies, approval and veto thresholds, timing windows, and edit/cancel flags.
+      values.currentStages:
++        [[[["eth:0x16bcC751c778B81902bD9B071135696F951D186a",false,true,1]],1296000,0,432000,1,0,false,false],[[["eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593",true,false,1]],432000,0,0,1,0,false,false]]
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","description":"replace collateral assets and protocol dependencies; change bond, ticket, eligibility and exit parameters; set the committee-admission cooldown or pause admissions to future committees; authorize slashing managers and reward distributors; clear bans from old managers; withdraw slashed funds; and replace the slashed-funds treasury.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e","description":"change the work-allocation split, coordinator and treasury without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","description":"pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change multisig plugin target execution configuration.","role":".multisigTargetConfigAdmins","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change multisig plugin target execution configuration.","role":".multisigTargetConfigAdmins"},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change support, participation, duration, proposer-power and minimum-approval requirements for future votes.","role":".tokenVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"grant and revoke permissions in this contract.","role":".daoRootHolders","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"open a CRISP token vote using the caller-supplied proposal payload.","role":".crispVotingProposalCreators"},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect calls made by the Admin plugin to another executor or target.","role":".adminTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed proposal actions to another executor or target.","role":".sppTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed vote actions to another executor or target.","role":".tokenVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to proposal transactions.","role":".sppTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate public creation of staged proposals.","role":".conditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future public proposals.","role":".sppStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4","description":"create or disable slash policies, grant or revoke evidence slashers, resolve appeals, close E3 assignments and propose, confirm or remove operator bans.","role":".governanceMembers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4","description":"replace the coordinator, bonding registry, ciphernode registry and refund manager, and grant or revoke governance membership. A transfer of the default-admin role itself has the configured delay.","role":".defaultAdmins","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f","description":"set census roots and replace the application RISC Zero verifier or guest image ID immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A","description":"raise the required ciphernode protocol version and node generation, which instantly invalidates every operator's cached eligibility until they attest the new release. The requirement can only increase, and only while new E3 requests are paused and no E3s or committees are active.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change cooldowns and exit fees and upgrade the voting-escrow exit queue.","role":".exitQueueAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change multisig plugin settings.","role":".multisigSettingsAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change multisig plugin target execution configuration.","role":".multisigTargetConfigAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change transfer whitelist settings and upgrade the voting-lock NFT.","role":".lockAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change voting epochs and upgrade the voting-escrow Clock.","role":".clockAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"change voting-power curve parameters and upgrade the Curve implementation.","role":".curveAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"complete queued voting-escrow withdrawals.","role":".exitQueueWithdrawers","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"grant and revoke permissions in this contract.","role":".daoRootHolders","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"grant and revoke permissions in this contract.","role":".veDaoRootHolders","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"manage gauge metadata and the voting-power update hook.","role":".gaugeAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"pause and unpause voting-escrow operations.","role":".votingEscrowPausers","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"pause the escrow voting-power adapter, manage delegation settings and upgrade its implementation.","role":".votesAdapterAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"replace voting-power dependencies, change minimum deposits and split rules, and upgrade VotingEscrow.","role":".votingEscrowAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"sweep unaccounted tokens and NFTs from VotingEscrow.","role":".votingEscrowSweepers","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"update delegated voting power through the escrow voting adapter.","role":".delegationTokenManagers","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D","description":"schedule and activate a registry replacement after one day when all ticket liabilities are zero, and rescue ERC-20s other than the underlying sUSDS.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00","description":"replace the Chainlink VRF coordinator that delivers the sortition entropy.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"replace the coordinator, bonding, slashing and randomness-provider dependencies; add or remove ciphernodes; change the sortition window and randomness timeout; and update the DKG verifier and accusation-vote validity parameters. DKG-verifier replacement and risk-reducing accusation-window changes use a two-day propose/commit delay, while other changes are immediate. Randomness settings can only change while new requests are paused and no committees are outstanding.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F","role":"admin","via":[{"address":"eth:0xf1511Fc32abf7Bd3a3213ddCF08C07259b53972b"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e","role":"admin","via":[{"address":"eth:0x9393573a9EF85c9A37d91E32702a340084A48b6E"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715","role":"admin","via":[{"address":"eth:0xB3985D7fF844FA0F5E0aaC5feb5DD8BE15e88580"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"upgrade this contract's implementation.","role":".daoUpgraders","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","description":"upgrade this contract's implementation.","role":".daoUpgraders","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".clockAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".curveAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".exitQueueAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".gaugeUpgraders","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".lockAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".veDaoUpgraders","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".votesAdapterAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B","role":".votingEscrowAdmins","via":[{"address":"eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]},{"permission":"upgrade","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","role":"admin","via":[{"address":"eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7"},{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"execute arbitrary calls from this contract.","role":".daoExecutors"}]
+    }
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.7:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.41:
+-        {"permissionId":"0x8c433a4cd6b51969eca37f974940894297b9fcf4b282a213fea5cd8f85289c90","where":"eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3","who":"eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF","condition":"eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.43:
+-        {"permissionId":"0xbf04b4486c9663d805744005c3da000eda93de6e3308a4a7a812eb565327b78d","where":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","who":"eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.43:
++        {"permissionId":"0x568cc693d84eb1901f8bcecba154cbdef23ca3cf67efc0a0b698528a06c660f7","where":"eth:0x16bcC751c778B81902bD9B071135696F951D186a","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.44:
++        {"permissionId":"0x2cf8b99554b63927353c04c2e1cee7fe05352aeb3c52d2576a2f7fd7fb8e180a","where":"eth:0x16bcC751c778B81902bD9B071135696F951D186a","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.45:
++        {"permissionId":"0x4707e94b25cfce1a7c363508fbb838c35864388ad77284b248282b9746982b9b","where":"eth:0x16bcC751c778B81902bD9B071135696F951D186a","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.46:
++        {"permissionId":"0x6f36f8bf0398781285f5a40c489dbf3268ce3e205aba87f21e49e6805391b5a1","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.47:
++        {"permissionId":"0xf281525e53675515a6ba7cc7bea8a81e649b3608423ee2d73be1752cea887889","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.48:
++        {"permissionId":"0x06d294bc8cbad2e393408b20dd019a772661f60b8d633e56761157cb1ec85f8c","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.49:
++        {"permissionId":"0x568cc693d84eb1901f8bcecba154cbdef23ca3cf67efc0a0b698528a06c660f7","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.50:
++        {"permissionId":"0x4707e94b25cfce1a7c363508fbb838c35864388ad77284b248282b9746982b9b","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.51:
++        {"permissionId":"0x8c433a4cd6b51969eca37f974940894297b9fcf4b282a213fea5cd8f85289c90","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF","condition":"eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.52:
++        {"permissionId":"0xb014ce248804cab6a144581acce1eeb70ce5d54f08433b989d73bb0ccee3d3f9","where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.53:
++        {"permissionId":"0xbf04b4486c9663d805744005c3da000eda93de6e3308a4a7a812eb565327b78d","where":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","who":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","condition":"eth:0x0000000000000000000000000000000000000002"}
++++ description: Active Aragon grants reconstructed from Granted and Revoked events. The permissionId, target contract (where), grantee (who), and optional condition are preserved.
++++ severity: HIGH
+      values.$activePermissions.54:
++        {"permissionId":"0xd3d98e95f3486fc234d80c098cf0d2a0a3fb187833d7e9cc930f8c4f8335a0e7","where":"eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","condition":"eth:0x0000000000000000000000000000000000000002"}
+      values.$activePermissions.45.who:
+-        "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3"
++        "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed"
+      values.$activePermissions.45.where:
+-        "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c"
++        "eth:0x16bcC751c778B81902bD9B071135696F951D186a"
++++ description: Current grantees allowed to open votes in the CRISP token-voting plugin.
+      values.crispVotingProposalCreators.0:
++        "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed"
++++ description: Current grantees of the settings-update permission (id 0x2cf8b995...) on the CRISP token-voting plugin.
+      values.crispVotingSettingsManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to redirect the CRISP token-voting plugin's execution target.
+      values.crispVotingTargetManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees of EXECUTE_PERMISSION on this contract, reconstructed from grant and revoke events.
++++ severity: HIGH
+      values.daoExecutors.2:
+-        "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3"
++        "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed"
++++ description: Current grantees allowed to advance Interfold Protocol Proposals whose stage conditions have passed.
+      values.ippAdvancers.0:
++        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to replace the IPP proposal-creation condition rules.
+      values.ippConditionRuleManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to execute an Interfold Protocol Proposal after its stages have passed.
+      values.ippExecutors.0:
++        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to create Interfold Protocol Proposals. Conditional grants remain visible in $activePermissions.
+      values.ippProposalCreators.0:
++        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to replace the Interfold Protocol Proposal (IPP) staged process.
+      values.ippStageManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to redirect the IPP processor's execution target.
+      values.ippTargetManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to replace the IPP processor's trusted meta-transaction forwarder.
+      values.ippTrustedForwarderManagers.0:
++        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current multisig target-configuration grantees derived from Aragon grant/revoke events.
++++ severity: HIGH
+      values.multisigTargetConfigAdmins.7:
++        {"where":"eth:0x16bcC751c778B81902bD9B071135696F951D186a","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}
++++ description: Current multisig target-configuration grantees derived from Aragon grant/revoke events.
++++ severity: HIGH
+      values.multisigTargetConfigAdmins.8:
++        {"where":"eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed","who":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}
++++ description: Multisig plugins with public proposal creation configured through Aragon grant/revoke events.
++++ severity: LOW
+      values.publicProposalCreators.1:
+-        "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3"
++        "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed"
++++ description: Multisig plugins with public proposal execution configured through Aragon grant/revoke events.
++++ severity: LOW
+      values.publicProposalExecutors.4:
++        "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed"
+      directlyReceivedPermissions.13:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers"}
+      directlyReceivedPermissions.16:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers"}
+      directlyReceivedPermissions.17:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers"}
+      directlyReceivedPermissions.20:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers"}
+      directlyReceivedPermissions.22:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers"}
+      directlyReceivedPermissions.24:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers"}
+    }
+```
+
+```diff
+    contract ProtocolProposalCondition (eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140) [interfold/SPPRuleCondition] {
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
++++ description: Current ordered rule program evaluated for public proposal creation.
+      values.getRules.0:
++        {"id":202,"op":1,"value":"1187881179049185998143240722424336081240016761435","permissionId":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+    }
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.7:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.20:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    EOA (eth:0x9EC16384b956D7B2A71284711FD32d156e6b33c6) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7","description":"be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.","role":".registeredCiphernodes"}]
+    }
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.15:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.17:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.19:
++        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+## Source code changes
+
+```diff
+.../BondingRegistry/BondingRegistry.sol            | 1597 ++++++++++++++++++--
+ 1 file changed, 1500 insertions(+), 97 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203928 (main branch discovery), not current.
+
+```diff
+    contract BondingRegistry (eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F) [interfold/BondingRegistry] {
+    +++ description: Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) and identity policy to future committees.
+      description:
+-        "Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) to future committees."
++        "Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) and identity policy to future committees."
+      fieldMeta.identityPolicy:
++        {"description":"Latest identity policy for future committees. When required, a bond owner counts toward committee sortition only while the identity registry holds a current credential for it, and each credential binds one person or document to one owner.","type":"RISK_PARAMETER"}
+      errors:
++        {"identityPolicy":"Processing error occurred."}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ProtocolProposalCondition (eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115) [interfold/SPPRuleCondition]
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.7:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.10:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.14:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
++++ description: Current grantees allowed to open votes in the CRISP token-voting plugin.
+      values.crispVotingProposalCreators.0:
+-        "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3"
++++ description: Current grantees of the settings-update permission (id 0x2cf8b995...) on the CRISP token-voting plugin.
+      values.crispVotingSettingsManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to redirect the CRISP token-voting plugin's execution target.
+      values.crispVotingTargetManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to advance Interfold Protocol Proposals whose stage conditions have passed.
+      values.ippAdvancers.0:
+-        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to replace the IPP proposal-creation condition rules.
+      values.ippConditionRuleManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to execute an Interfold Protocol Proposal after its stages have passed.
+      values.ippExecutors.0:
+-        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to create Interfold Protocol Proposals. Conditional grants remain visible in $activePermissions.
+      values.ippProposalCreators.0:
+-        "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF"
++++ description: Current grantees allowed to replace the Interfold Protocol Proposal (IPP) staged process.
+      values.ippStageManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to redirect the IPP processor's execution target.
+      values.ippTargetManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
++++ description: Current grantees allowed to replace the IPP processor's trusted meta-transaction forwarder.
+      values.ippTrustedForwarderManagers.0:
+-        "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"
+      directlyReceivedPermissions.13:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers"}
+      directlyReceivedPermissions.16:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers"}
+      directlyReceivedPermissions.17:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers"}
+      directlyReceivedPermissions.20:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers"}
+      directlyReceivedPermissions.22:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers"}
+      directlyReceivedPermissions.24:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers"}
+    }
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.7:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.10:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.14:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.8:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.12:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.13:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.16:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.18:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.20:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ProtocolProposalProcessor (eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3) [interfold/StagedProposalProcessor]
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+```
+
+```diff
+-   Status: DELETED
+    contract CrispTokenVoting (eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c) [interfold/CrispVoting]
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      receivedPermissions.8:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"change the settings of the CRISP token-voting plugin used as the IPP voting stage, including the committee size of future votes.","role":".crispVotingSettingsManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.11:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed CRISP vote actions to another executor or target.","role":".crispVotingTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.12:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"redirect passed Interfold Protocol Proposal actions to another executor or target.","role":".ippTargetManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.15:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the address trusted to append the effective caller to IPP proposal transactions.","role":".ippTrustedForwarderManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.17:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the rules that gate creation of Interfold Protocol Proposals.","role":".ippConditionRuleManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+      receivedPermissions.19:
+-        {"permission":"interact","from":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e","description":"replace the stages, bodies, thresholds and timing rules for future Interfold Protocol Proposals.","role":".ippStageManagers","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract CrispTokenVoting (eth:0x16bcC751c778B81902bD9B071135696F951D186a) [interfold/CrispVoting]
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+```
+
+```diff
++   Status: CREATED
+    contract ProtocolProposalProcessor (eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed) [interfold/StagedProposalProcessor]
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+```
+
+```diff
++   Status: CREATED
+    contract ProtocolProposalCondition (eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140) [interfold/SPPRuleCondition]
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+```
+
+Generated with discovered.json: 0x9cbcb6a418b3bbd27451eb277f9aa2af7da4c4e2
+
+# Diff at Mon, 07 Dec 2026 10:11:02 GMT:
+
+- id: b3bdec44
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796203928
+- current timestamp: 1796203928
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203928 (main branch discovery), not current.
+
+```diff
+    contract VotingEscrowGaugeVoter (eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0) [interfold/VotingEscrowGaugeVoter] {
+    +++ description: Upgradeable, currently paused gauge-voting plugin connected to VotingEscrow. It can update voting state used by escrow lock operations but is not the Interfold governance proposal-voting plugin.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x1401edcD846d173822E007404F880d91F898FE53) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract CRISPProgram (eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28) [interfold/CRISPProgramOpenVm] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract ProtocolProposalCondition (eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115) [interfold/SPPRuleCondition] {
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract DkgAggregatorVerifier (eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564) [interfold/DkgAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract CRISPProgramV2 (eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CrispBallotVerifierV4 (eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CrispBallotVerifier (eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract VotingEscrow (eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12) [interfold/VotingEscrow] {
+    +++ description: veFOLD escrow that custodies locked FOLD, issues lock NFTs and calculates the voting power consumed by BondedVotes through EscrowVotesAdapter.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4) [interfold/SlashingManager] {
+    +++ description: Policy and evidence router for ciphernode penalties, appeals and bans. Slashing is effective only for reasons with an enabled policy and through a manager authorized by the BondingRegistry.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract OpenVmHalo2Verifier (eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904) [interfold/OpenVmHalo2Verifier] {
+    +++ description: Immutable Halo2 verifier generated by the OpenVM 2.0 SDK. It checks the final proof of an OpenVM execution against the app executable and VM commitments passed by the caller.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract VotingEscrowExitQueue (eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f) [interfold/VotingEscrowExitQueue] {
+    +++ description: Queue applying cooldowns and optional fees to withdrawals from VotingEscrow.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CRISPProgramV1 (eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f) [interfold/CRISPProgram] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that a RISC Zero tally is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EscrowVotesAdapter (eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc) [interfold/EscrowVotesAdapter] {
+    +++ description: Upgradeable IVotes adapter that exposes voting power from veFOLD locks. BondedVotes uses it as its primary voting-power source.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract VotingEscrowGovCore (eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CRISPProgramV4 (eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9) [interfold/CRISPProgramOpenVm] {
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DecryptionAggregatorVerifier (eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454) [interfold/DecryptionAggregatorVerifier] {
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract InterfoldTicketToken (eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D) [interfold/InterfoldTicketToken] {
+    +++ description: Non-transferable ERC-20 Votes wrapper for sUSDS used as ciphernode ticket collateral. Only the configured BondingRegistry can deposit, mint, burn, withdraw or pay out the underlying asset.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifier (eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract VotingEscrowClock (eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166) [interfold/VotingEscrowClock] {
+    +++ description: Timestamp clock defining veFOLD epochs, checkpoint cadence and gauge-voting windows.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract PublicProposalCondition (eth:0xD0C2A1f94f7c584f0BF5588a519E82AD71dC1EC2) [interfold/SPPRuleCondition] {
+    +++ description: Aragon condition attached to the public CREATE_PROPOSAL permission. Its mutable rule program determines which callers and proposal calls qualify for the otherwise-public grant.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract VotingEscrowMultisig (eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract FOLD (eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904) [interfold/InterfoldToken] {
+    +++ description: Fixed-cap FOLD governance and ciphernode-bond token. Minting and pre-TGE transfer controls are disabled after the one-way TGE transition, while lock-policy administration can continue until the immutable lock cutoff.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DkgFoldAttestationVerifier (eth:0xE5657c0756B772B600D6c73eDbF046f32129c770) [interfold/DkgFoldAttestationVerifier] {
+    +++ description: Immutable verifier for EIP-712 attestations that bind selected ciphernode operator keys to the party commitments folded into an E3 distributed-key-generation proof.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract VotingPowerCurve (eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9) [interfold/VotingPowerCurve] {
+    +++ description: Curve that converts veFOLD lock amount and duration into voting power.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CrispTokenVoting (eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c) [interfold/CrispVoting] {
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract VotingEscrowLockNFT (eth:0xF3eeE0f5E721b8c0073C8d85bf26A3d6EC293A0E) [interfold/VotingEscrowLockNFT] {
+    +++ description: ERC-721 whose tokens represent individual veFOLD lock positions.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract CrispOnchainBallotVerifierV4 (eth:0xfA711e5fc9de0088491c5021821116a0999da286) [N/A] {
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PublicTokenVoting (eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC) [interfold/TokenVoting] {
+    +++ description: Upgradeable Aragon majority-voting plugin used as the voting body in Interfold's public staged proposal path. Voting power comes from the immutable BondedVotes adapter.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0x07997d3e3c555e5ae6dc0c981afe66e1e2855357
 
 # Diff at Wed, 02 Dec 2026 09:34:13 GMT:

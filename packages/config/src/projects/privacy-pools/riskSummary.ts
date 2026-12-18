@@ -20,16 +20,16 @@ export const privacyPoolsRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: '0xbow pairs the IP of a deposit session with the session waiting for a withdrawal across its website, ASP feeds and relayer.',
+      text: '0xbow pairs the IP of a deposit session with the session waiting for a withdrawal across its ASP feed and relayer.',
       see: ['privilegedInsider'],
     },
     {
-      text: 'both relayers the website lists refuse a withdrawal, so the user must self-relay or find a relayer elsewhere.',
+      text: 'both relayers Ambire lists refuse a withdrawal, which leaves its Kohaku paymaster route, marked onchain, or a public ragequit.',
       see: ['chainAnalyst'],
     },
     {
-      text: 'a user withdraws signed in with a wallet on the default RPC, so Alchemy ties the wallet to the withdrawal by timing.',
-      see: ['networkObserver'],
+      text: "the private account opens in the depositing profile or before the ASP approves the deposit, so Ambire's RPC gets both sides.",
+      see: ['privilegedInsider'],
     },
   ],
 })

@@ -68,8 +68,12 @@ export const pageLoaders = {
     (await import('./chain/ChainProjectPage')).ChainProjectPage,
   BlobsPage: async () => (await import('./blobs/BlobsPage')).BlobsPage,
   GasFeesPage: async () => (await import('./gas-fees/GasFeesPage')).GasFeesPage,
+  OverpayPage: async () =>
+    (await import('./gas-fees/overpay/OverpayPage')).OverpayPage,
   PrivacySummaryPage: async () =>
     (await import('./privacy/summary/PrivacySummaryPage')).PrivacySummaryPage,
+  Bn254FlowsPage: async () =>
+    (await import('./privacy/bn254-flows/Bn254FlowsPage')).Bn254FlowsPage,
   PrivacyArchivedPage: async () =>
     (await import('./privacy/archived/PrivacyArchivedPage'))
       .PrivacyArchivedPage,
@@ -91,6 +95,12 @@ export const pageLoaders = {
     (await import('./governance/GovernancePage')).GovernancePage,
   NativeRollupsPage: async () =>
     (await import('./native-rollups/NativeRollupsPage')).NativeRollupsPage,
+  PqaiPage: async () => (await import('./pqai/PqaiPage')).PqaiPage,
+  FrameTransactionsPage: async () =>
+    (await import('./pqai/frame-transactions/FrameTransactionsPage'))
+      .FrameTransactionsPage,
+  LeanSphincsPage: async () =>
+    (await import('./pqai/leansphincs/LeanSphincsPage')).LeanSphincsPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,

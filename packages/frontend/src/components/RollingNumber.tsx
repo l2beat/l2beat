@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion'
 import { cn } from '~/utils/cn'
 
@@ -21,9 +21,10 @@ export function RollingNumber({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const shown = useRef(value)
+  // Puts the number in the server's HTML. It never changes, so React leaves the counted text alone
+  const [initialText] = useState(() => format(value))
   const reducedMotion = usePrefersReducedMotion()
 
-  // before paint, so the first value never shows blank
   useLayoutEffect(() => {
     const element = ref.current
     if (!element) return
@@ -42,14 +43,19 @@ export function RollingNumber({
     const start = performance.now()
     let frame = requestAnimationFrame(function step(now) {
       const t = Math.min(1, (now - start) / ROLL_MS)
-      shown.current = from + (value - from) * (1 - (1 - t) ** 3)
+      // The exact value at the end: the sum can land a cent short
+      shown.current = t < 1 ? from + (value - from) * (1 - (1 - t) ** 3) : value
       writeText(element, format(shown.current))
       if (t < 1) frame = requestAnimationFrame(step)
     })
     return () => cancelAnimationFrame(frame)
   }, [value, format, reducedMotion])
 
-  return <span ref={ref} className={cn('tabular-nums', className)} />
+  return (
+    <span ref={ref} className={cn('tabular-nums', className)}>
+      {initialText}
+    </span>
+  )
 }
 
 /**

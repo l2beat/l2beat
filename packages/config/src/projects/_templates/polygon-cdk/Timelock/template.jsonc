@@ -5,6 +5,9 @@
   // the upgrade authority path of the Agglayer core contracts (via the SharedProxyAdmin).
   "critical": true,
   "description": "A timelock with access control. In the case of an activated emergency state in the {{polygonZkEVM}}, all transactions through this timelock are immediately executable. The current minimum delay is {{getMinDelayFormatted}}.",
+  "dependencies": {
+    "scheduledTransactionsDecoded": false
+  },
   "ignoreMethods": [
     "CANCELLER_ROLE",
     "DEFAULT_ADMIN_ROLE",
@@ -26,14 +29,16 @@
       "permissions": [
         {
           "type": "interact",
-          "delay": "{{getMinDelay}}",
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "condition": "(no delay if in emergency state)"
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles."
         },
         {
           "type": "act",
-          "delay": "{{getMinDelay}}",
-          "condition": "(no delay if in emergency state)"
+          "delay": "{{getMinDelay}}"
+        },
+        {
+          "type": "act",
+          "delay": 0,
+          "condition": "if in emergency state"
         }
       ]
     },

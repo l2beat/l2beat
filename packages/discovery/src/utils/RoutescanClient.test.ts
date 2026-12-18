@@ -24,7 +24,7 @@ describe(RoutescanClient.name, () => {
     const httpClient = mockObject<HttpClient>({
       fetch: mockFn().rejectsWith(error),
     })
-    const client = new RoutescanClient(httpClient, Logger.SILENT, URL, 0)
+    const client = new RoutescanClient(httpClient, Logger.SILENT, URL)
 
     const result = client
       .callWithRetries('contract', 'getsourcecode', {})
@@ -46,7 +46,7 @@ describe(RoutescanClient.name, () => {
         )
         .resolvesToOnce({ message: 'OK', result: 'value' }),
     })
-    const client = new RoutescanClient(httpClient, Logger.SILENT, URL, 0)
+    const client = new RoutescanClient(httpClient, Logger.SILENT, URL)
 
     const result = client.callWithRetries('contract', 'getsourcecode', {})
     await time.runAllAsync()

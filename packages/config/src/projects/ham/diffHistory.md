@@ -1,3 +1,94 @@
+Generated with discovered.json: 0xfaa6b401021b38c2a9476aca2967728876a0193a
+
+# Diff at Mon, 14 Dec 2026 17:52:56 GMT:
+
+- id: d0271ccb
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1758875696
+- current timestamp: 1758875696
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758875696 (main branch discovery), not current.
+
+```diff
+    contract HamMultisig1 (base:0x211A8defcF685E0Ef5Ed8eEf0c43dc1B0ba56aEA) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L2OutputOracle (base:0x38893659CF2b4b3E02B2dC93fe9A55Ea155a3daF) [opstack/L2OutputOracle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. Currently only the PROPOSER address can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (base:0x3c69dcFF018766c72449cd460Cc7AF8863056a43) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (base:0x80292D35789462aeD1D694899f1FaAE184Fe3E5b) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Caldera Multisig 2 (base:0x87Ef0aB1189F76eBCaEe736A5EB8F639a8cF156d) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1StandardBridge (base:0x936c137699230c4732d534c7E968cC7cEAa6Cf45) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SystemConfig (base:0xad22377De22537e4e6bd192AeBCa524a79B0d3Fd) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract OptimismPortal (base:0xdD83c537B35d98776913D7ab60EBaA5c28F9dD01) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SuperchainConfig (base:0xFC57b0947C079073A1C5Fe61887Eb3495972EE72) [opstack/SuperchainConfigFake] {
+    +++ description: This is NOT the shared SuperchainConfig contract of the OP stack Superchain but rather a local fork. It manages the `PAUSED_SLOT`, a boolean value indicating whether the local chain is paused, and `GUARDIAN_SLOT`, the address of the guardian which can pause and unpause the system.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0x6d83d2cfb1079262fd702f887e46b124b9264c61
 
 # Diff at Fri, 16 Oct 2026 09:37:47 GMT:

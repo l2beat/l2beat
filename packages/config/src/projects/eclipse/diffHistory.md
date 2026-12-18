@@ -1,3 +1,141 @@
+Generated with discovered.json: 0x4cbd7191982e52d4bd2aaef39c1b5d11aeded5f6
+
+# Diff at Mon, 14 Dec 2026 17:52:50 GMT:
+
+- id: f28c4c98
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794986370
+- current timestamp: 1794986370
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986370 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Eclipse Multisig (eth:0x4720342419C1D316B948690d12C86D5b485C64E0) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract CanonicalBridgeV3 (eth:0x504392F02ee64D6B51aD3bCf7999E69EBe28b30a) [eclipse/CanonicalBridge] {
+    +++ description: Entry point to deposit and withdraw ETH. There is no canonical messaging system. Deposited funds are sent to a Treasury contract and withdrawals must be authorized by a permissioned actor.
+      values.$bytecodeAddresses:
++        ["eth:0x2B08D7cF7EafF0f5f6623d9fB09b080726D4be11","eth:0x867A8FcD5Bb6774d4d37fb342D669A35FF789a51","eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644"]
+    }
+```
+
+```diff
+    contract Eclipse Multisig 2 (eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EtherBridge (eth:0x83cB71D80078bf670b3EfeC6AD9E5E6407cD0fd1) [eclipse/EtherBridge] {
+    +++ description: (Deprecated) Entrypoint for depositing assets. This contract calls the Mailbox contract for each deposit. In practice this path is not used for deposits.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x338017E0f208b4EAF8Cd4BbDc8bdabEFd0e39bE9"]
+    }
+```
+
+```diff
+    contract Mailbox (eth:0xb23B2492f7A9631104A5877F7FFA00633660968d) [eclipse/Mailbox] {
+    +++ description: (Deprecated) Mailbox contract for L1 -> L2 messaging. There is no canonical way to send messages back.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x4ceF0fA54dC06CE0eA198DAb2F57D28A9deE712B","eth:0x65737320746F2072656D6f76652f7265766F6B65"]
+    }
+```
+
+```diff
+    contract Upgrader0to1 (eth:0xD02f545d57536BC1E8F12D867731F006AacE71E3) [eclipse/Upgrader0to1] {
+    +++ description: This contract was used for an upgrade an still retains its permissions and permissioned actors.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Treasury (eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644) [eclipse/Treasury] {
+    +++ description: Permissioned escrow for assets bridged to Eclipse. There is no canonical messaging and users need to trust the bridge operators to process deposits and authorize withdrawals.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xF1F7a359C3f33EE8A66bdCbf4c897D25Caf90978"]
+    }
+```
+
+Generated with discovered.json: 0x229c16d3f172be5cdfefc0901121959dc980be74
+
+# Diff at Mon, 07 Dec 2026 10:10:37 GMT:
+
+- id: 37fb4a67
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794986370
+- current timestamp: 1794986370
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986370 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Eclipse Multisig (eth:0x4720342419C1D316B948690d12C86D5b485C64E0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Eclipse Multisig 2 (eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe18a8726d592d3b39efd10699aad9256f2e5d33d
 
 # Diff at Wed, 18 Nov 2026 08:06:29 GMT:

@@ -1,4 +1,5 @@
 import type { ZkCatalogTag } from '../types'
+import { BN254_ADVISORY } from './bn254Advisory'
 
 export type ZkCatalogTagType =
   (typeof ZkCatalogTagType)[keyof typeof ZkCatalogTagType]
@@ -157,6 +158,20 @@ export const zkCatalogTags = [
       'Matter Labs Rust implementation of Plonk proving system, originally developed for ZKsync Lite (old ZKsync).',
   },
   {
+    id: 'Lighter_BLS12_381',
+    type: ZkCatalogTagType.Plonk,
+    name: 'Lighter BLS12-381',
+    description:
+      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum since December 2026.",
+  },
+  {
+    id: 'Lighter_BN254',
+    type: ZkCatalogTagType.Plonk,
+    name: 'Lighter BN254',
+    description:
+      "Lighter's gnark Plonk final wrap over BN254, used by Lighter on Robinhood Chain.",
+  },
+  {
     id: 'linea',
     type: ZkCatalogTagType.Plonk,
     name: 'Linea',
@@ -247,6 +262,13 @@ export const zkCatalogTags = [
       "RISC Zero's Groth16 final wrap circuit for risc0 v3.1.0, proven with snarkjs.",
   },
   {
+    id: 'Risc0_v3_2_0',
+    type: ZkCatalogTagType.Groth16,
+    name: 'Risc0 v3.2.0',
+    description:
+      "RISC Zero's Groth16 final wrap circuit for risc0 v3.2.0, proven with snarkjs.",
+  },
+  {
     id: 'Snarkjs',
     type: ZkCatalogTagType.Groth16,
     name: 'Snarkjs',
@@ -273,7 +295,8 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.curve,
     name: 'BN254',
     description:
-      'BN254, aka BN256, aka alt_bn128 pairing-friendly 254-bit prime field Weierstrass elliptic curve.',
+      "BN254, aka BN256, aka alt_bn128 pairing-friendly 254-bit prime field Weierstrass elliptic curve. It is the curve of Ethereum's pairing precompile (EIP-197).",
+    warning: `${BN254_ADVISORY} Anyone who can break the curve can forge proofs that a BN254 verifier accepts.`,
   },
   {
     id: 'BW6-761',
@@ -288,6 +311,13 @@ export const zkCatalogTags = [
     name: 'BLS12-377',
     description:
       'Pairing-friendly 377-bit prime field Weierstrass elliptic curve.',
+  },
+  {
+    id: 'BLS12-381',
+    type: ZkCatalogTagType.curve,
+    name: 'BLS12-381',
+    description:
+      'Pairing-friendly 381-bit prime field Weierstrass elliptic curve with a 255-bit scalar field. Ethereum supports its operations natively through the EIP-2537 precompiles.',
   },
   {
     id: 'Grumpkin',

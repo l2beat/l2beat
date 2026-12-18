@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "UpgradeGatekeeper",
+  "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
+  "canActIndependently": false,
+  "fields": {
+    "noticePeriod": {
+      "handler": {
+        "type": "call",
+        "address": "{{mainContract}}",
+        "method": "function getNoticePeriod() view returns (uint256)",
+        "args": []
+      },
+      "description": "Notice period in seconds read from mainContract."
+    },
+    "readyForUpgrade": {
+      "handler": {
+        "type": "call",
+        "address": "{{mainContract}}",
+        "method": "function isReadyForUpgrade() view returns (bool)",
+        "args": []
+      },
+      "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+    },
+    "getMaster": {
+      "severity": "HIGH",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "transfer mastership of the UpgradeGatekeeper."
+        }
+      ]
+    }
+  }
+}

@@ -1,19 +1,5 @@
-import { formatCurrency, formatNumber } from '@l2beat/shared-pure'
+import { formatNumber } from '@l2beat/shared-pure'
 import { formatTimestamp } from '~/utils/dates'
-import { trimTrailingZeros } from '~/utils/trimTrailingZeros'
-
-/** "$20.3M" from a dollar up, two significant digits below: "$0.0027", "$0.10" */
-export function formatUsd(value: number): string {
-  if (value >= 1) return formatCurrency(value, 'usd', { decimals: 1 })
-  return `$${formatSignificant(value, 2)}`
-}
-
-/** "0.0000047", "0.03", "1.5", "2": two significant digits, no trailing zeros */
-export function formatGwei(value: number): string {
-  if (value >= 100) return Math.round(value).toLocaleString('en-US')
-  // Not through Number: a slow tip of 0.00000001 gwei would come back as "1e-8"
-  return trimTrailingZeros(formatSignificant(value, 2))
-}
 
 /** The leading zeros of a small tip, to be dimmed, and the digits after */
 export function splitLeadingZeros(text: string): [string, string] {
@@ -75,10 +61,4 @@ export function formatMissingDays(
   chains: { name: string; days: number }[],
 ): string {
   return `Days without data: ${chains.map((c) => `${c.name} ${c.days}`).join(', ')}`
-}
-
-function formatSignificant(value: number, digits: number): string {
-  if (value === 0) return '0'
-  const decimals = Math.max(0, digits - 1 - Math.floor(Math.log10(value)))
-  return value.toFixed(Math.min(decimals, 20))
 }

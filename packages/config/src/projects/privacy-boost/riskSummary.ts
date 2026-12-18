@@ -38,7 +38,7 @@ export const privacyBoostRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "elliptic-curve cryptography is broken, which decrypts every note through the enclave's long-lived public key.",
+      text: "elliptic-curve cryptography is broken, which decrypts transfer and direct-deposit notes through the enclave's key and recovers EOA owners' keys from their registrations.",
       see: ['futureAdversary'],
     },
   ],

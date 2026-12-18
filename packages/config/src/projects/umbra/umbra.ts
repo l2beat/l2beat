@@ -4,6 +4,7 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -145,16 +146,30 @@ export const umbra: BaseProject = {
       event: STEALTH_KEY_CHANGED_EVENT,
       extractor: 'umbraStealthKeyChanged',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The contracts are immutable. The toll applies only to new payments, so recipients can always withdraw what they received.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The contracts are immutable, and the owner sets only the toll on new payments.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The relayer cannot change recipient, token or fee, which the stealth key signs.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
+      ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The contracts, the umbra-js library and the frontend are open source and build locally. The indexer and the relayer API behind the hosted app are closed.',
+        'The contracts, the umbra-js library and the frontend are open source and build locally. The hosted app is not a pinned build, so a user cannot check the code it serves.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.anyAmount,
@@ -175,7 +190,7 @@ export const umbra: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         CROP_NOTES.passesWalkawayTest(
           'nobody can stop a recipient from claiming a payment already sent to them, and withdrawals can always be self-relayed.',
         ),

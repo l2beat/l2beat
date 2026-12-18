@@ -100,10 +100,12 @@ function getProtocolRoutes(
       }
     case 'stakewise':
       return {
-        routes: ['waiting in the redemption queue, which earns nothing'],
+        routes: ['waiting in the redemption queue'],
         queued: true,
         notes: [],
       }
+    case 'sweth':
+      return { routes: [QUEUE], queued: true, notes: [] }
     case 'rate':
       return {
         routes: [],

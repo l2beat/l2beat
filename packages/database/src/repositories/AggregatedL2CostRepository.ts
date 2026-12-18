@@ -45,6 +45,12 @@ export interface SummedL2CostRecord {
   overheadGasUsd: number
 }
 
+export interface ProjectSummedL2CostRecord
+  extends Omit<SummedL2CostRecord, 'timestamp'> {
+  projectId: ProjectId
+  firstTimestamp: UnixTime
+}
+
 const BUCKET_INTERVALS: Record<UnixTimePeriod, string> = {
   minute: '1 minute',
   hour: '1 hour',
@@ -236,6 +242,61 @@ export class AggregatedL2CostRepository extends BaseRepository {
     return rows.map((row) => ({
       ...row,
       timestamp: UnixTime.fromDate(row.timestamp),
+      lastTimestamp: UnixTime.fromDate(row.lastTimestamp),
+      calldataGas: notNull(row.calldataGas),
+      calldataGasEth: notNull(row.calldataGasEth),
+      calldataGasUsd: notNull(row.calldataGasUsd),
+      computeGas: notNull(row.computeGas),
+      computeGasEth: notNull(row.computeGasEth),
+      computeGasUsd: notNull(row.computeGasUsd),
+      overheadGas: notNull(row.overheadGas),
+      overheadGasEth: notNull(row.overheadGasEth),
+      overheadGasUsd: notNull(row.overheadGasUsd),
+    }))
+  }
+
+  async getSummedPerProjectInTimeRange(
+    projectIds: ProjectId[],
+    timeRange: [UnixTime | null, UnixTime],
+  ): Promise<ProjectSummedL2CostRecord[]> {
+    if (projectIds.length === 0) return []
+    const [from, to] = timeRange
+    let query = this.db
+      .selectFrom('AggregatedL2Cost')
+      .select((eb) => [
+        'projectId',
+        eb.fn.min('timestamp').as('firstTimestamp'),
+        eb.fn.max('timestamp').as('lastTimestamp'),
+        sumAsDouble('blobsGas').as('blobsGas'),
+        sumAsDouble('blobsGasEth').as('blobsGasEth'),
+        sumAsDouble('blobsGasUsd').as('blobsGasUsd'),
+        sumAsDouble('calldataGas').as('calldataGas'),
+        sumAsDouble('calldataGasEth').as('calldataGasEth'),
+        sumAsDouble('calldataGasUsd').as('calldataGasUsd'),
+        sumAsDouble('computeGas').as('computeGas'),
+        sumAsDouble('computeGasEth').as('computeGasEth'),
+        sumAsDouble('computeGasUsd').as('computeGasUsd'),
+        sumAsDouble('overheadGas').as('overheadGas'),
+        sumAsDouble('overheadGasEth').as('overheadGasEth'),
+        sumAsDouble('overheadGasUsd').as('overheadGasUsd'),
+      ])
+      .where(
+        'projectId',
+        'in',
+        projectIds.map((p) => p.toString()),
+      )
+      .where('timestamp', '<', UnixTime.toDate(to))
+      .groupBy('projectId')
+
+    if (from !== null) {
+      query = query.where('timestamp', '>=', UnixTime.toDate(from))
+    }
+
+    const rows = await query.execute()
+    return rows.map((row) => ({
+      ...row,
+      projectId: ProjectId(row.projectId),
+      firstTimestamp: UnixTime.fromDate(row.firstTimestamp),
       lastTimestamp: UnixTime.fromDate(row.lastTimestamp),
       calldataGas: notNull(row.calldataGas),
       calldataGasEth: notNull(row.calldataGasEth),

@@ -29,6 +29,14 @@ const editorTheme = EditorView.theme(
       { backgroundColor: 'var(--color-coffee-700)' },
     '.cm-activeLine': { backgroundColor: 'var(--editor-active-line)' },
     '.cm-selectionMatch': { backgroundColor: 'var(--editor-selection-match)' },
+    '.cm-match-strip': {
+      position: 'absolute',
+      top: '0',
+      right: '0',
+      width: '12px',
+      pointerEvents: 'none',
+      zIndex: '2',
+    },
     '&.cm-focused .cm-matchingBracket': {
       backgroundColor: 'var(--editor-bracket-match)',
       outline: '1px solid var(--color-coffee-600)',

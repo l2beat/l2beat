@@ -3,6 +3,13 @@
   "displayName": "cTornado",
   "critical": true,
   "category": "core",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable Tornado Cash pool escrowing user cToken deposits."
+  },
+  "dependencies": {
+    "verifier": "fixed"
+  },
   "ignoreMethods": ["filledSubtrees", "roots", "zeros"],
   "fields": {
     "denomination": {

@@ -20,6 +20,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["daPairs"],
           "description": "manage allowed rollup DA configurations (allowed to be used by rollups in permanent rollup mode)."
         }
       ]

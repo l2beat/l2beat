@@ -34,7 +34,7 @@ export const strk20RiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "elliptic-curve cryptography is broken, which opens the auditor key and with it every user's history.",
+      text: "elliptic-curve cryptography is broken, which recovers every user's viewing key from the pool's storage and with it their history.",
       see: ['futureAdversary'],
     },
   ],

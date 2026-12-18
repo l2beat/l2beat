@@ -34,7 +34,7 @@ model Activity {
   @@id([projectId, timestamp])
 }
 
-/// Activity per hour, kept for the last two weeks for the 1D and 7D charts
+/// Activity per hour, kept for the last two weeks for the 24H and 7D charts
 model HourlyActivity {
   projectId String   @db.VarChar(255)
   timestamp DateTime @db.Timestamp(6)
@@ -220,6 +220,7 @@ model AggregatedLiveness {
 
   @@id([timestamp, projectId, subtype])
   @@index([projectId])
+  @@index([projectId, subtype, timestamp])
 }
 
 model Anomaly {
@@ -394,12 +395,32 @@ model EthereumStakingDaily {
   builderBlockCount Int
 }
 
-/// ETH in existence as each UTC day starts, from CoinGecko: its market cap over its price.
+/// The organisations staking the most ETH outside the protocols whose validators we read ourselves, from the Stakalytics attributed validator set (pintail.xyz/staking, CC BY 4.0). One row per day the dataset runs to.
+model EthereumStakingCompaniesDaily {
+  /// Start of the UTC day of epochTimestamp.
+  timestamp      DateTime @id @db.Timestamp(6)
+  /// The beacon epoch the dataset runs to.
+  epoch          Int
+  /// When that epoch starts.
+  epochTimestamp DateTime @db.Timestamp(6)
+  /// Effective balance of every active validator in the dataset, in ETH.
+  totalEth       Float
+  /// Of it, in ETH, what is attributed from contracts or recorded evidence to an organisation other than the protocols we read ourselves. Stake attributed by a heuristic is left out.
+  attributedEth  Float
+  /// [{ id, name, kind, eth, validators, inferredEth, inferredValidators }] per organisation with at least 0.1% of totalEth in eth and inferredEth together, the largest first. eth and validators are attributed from contracts or recorded evidence, inferredEth and inferredValidators by a heuristic.
+  companies      Json
+}
+
+/// ETH in existence as each UTC day starts, computed: ultrasound.money's supply on the first day (SUPPLY_ANCHOR in EthereumSupplyIndexer), plus issuance and less burn since. A row also keeps the previous day's flows.
 model EthereumSupplyDaily {
   /// Start of the day.
-  timestamp DateTime @id @db.Timestamp(6)
+  timestamp           DateTime @id @db.Timestamp(6)
   /// In ETH; a known supply on the first day, plus issuance and less burn since.
-  supply    Float
+  supply              Float
+  /// What validators earned over the previous day, net of penalties, in ETH: the change in their balances and pending deposits, plus withdrawals, less the deposits credited (from EthereumStakingDaily). Null on the anchor row.
+  previousDayIssuance Float?
+  /// Base fees plus blob fees burned in the previous day's blocks, in ETH, from Dune's ethereum.blocks. Null on the anchor row.
+  previousDayBurn     Float?
 }
 
 model TokenMetadata {
@@ -501,6 +522,33 @@ model PrivacyRelayerSample {
 
   @@id([configurationId, timestamp])
   @@index([projectId, timestamp])
+}
+
+/// A list an association set provider posted to its registry, as the difference to the last verified one
+model PrivacyApprovedListUpdate {
+  configurationId String   @db.Char(12)
+  projectId       String   @db.VarChar(255)
+  chain           String   @db.VarChar(32)
+  timestamp       DateTime @db.Timestamp(6)
+  blockNumber     Int
+  txHash          String   @db.VarChar(66)
+  logIndex        Int
+  root            String   @db.VarChar(66)
+  cid             String   @db.VarChar(255)
+  /// verified: the file rebuilds the root. unavailable: it could not be read from IPFS. mismatch: it is no list or rebuilds another root
+  status          String   @db.VarChar(16)
+  /// Leaves in the list, null unless verified
+  entries         Int?
+  /// Leaves the list has and the last verified list did not
+  added           String[] @db.VarChar(66)
+  /// Leaves the last verified list had and the list does not
+  removed         String[] @db.VarChar(66)
+  /// Those of added that an earlier update had removed
+  returned        String[] @db.VarChar(66)
+
+  @@id([configurationId, txHash, logIndex])
+  @@index([projectId, timestamp])
+  @@index([configurationId, timestamp])
 }
 
 model UpdateDiff {
@@ -947,6 +995,7 @@ model AggregatedInteropToken {
 
   @@id([timestamp, srcChain, dstChain, bridgeType, id, abstractTokenId])
   @@index([timestamp, srcChain, dstChain, id, bridgeType])
+  @@index([abstractTokenId, timestamp(sort: Desc)])
 }
 
 model AggregatedInteropDeployedToken {
@@ -1182,4 +1231,23 @@ model GasFeesTipPayersDaily {
   /// The other transactions: tips from 2.5 gwei, to the forwarder, or from the fee recipient.
   nonOrdinaryTxCount Int?
   nonOrdinaryTipEth  Float?
+}
+
+/// Transactions on Ethereum in one UTC day, and how many of them verified
+/// elliptic-curve or RSA cryptography in a precompile.
+model CurveVerifyingTxsDaily {
+  /// Start of the day.
+  timestamp                  DateTime @id @db.Timestamp(6)
+  /// complete: Dune had every block of the day and all of each block's transactions and traces.
+  /// missing: it never did; every column below is null.
+  status                     String   @db.VarChar(16)
+  /// All transactions of the day.
+  transactions               Int?
+  /// Of transactions, those with at least one call from inside the EVM, that did not
+  /// itself fail, to ecrecover, BN254, BLS12-381, KZG point evaluation, P-256, or
+  /// modexp on a curve-field or RSA-size modulus.
+  curveVerifyingTransactions Int?
+  /// The day's first and last block numbers.
+  firstBlock                 Int?
+  lastBlock                  Int?
 }

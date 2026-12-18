@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator.",
+  "canActIndependently": true,
+  "fields": {
+    "operator": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "execute approved proposals immediately via executeOperatorProposal without waiting for the timelock, or transfer operatorship."
+        }
+      ]
+    }
+  }
+}

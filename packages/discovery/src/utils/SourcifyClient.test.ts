@@ -44,6 +44,23 @@ describe(SourcifyClient.name, () => {
 
       expect(source.rootFile).toEqual(undefined)
     })
+
+    it('returns an unverified source on a chain sourcify does not support', async () => {
+      const httpClient = mockObject<HttpClient>({
+        fetchRaw: mockFn().resolvesToOnce({
+          ...httpResponse(400, 'Bad Request'),
+          json: async () => ({
+            customCode: 'unsupported_chain',
+            message: 'Chain 4162 not found',
+          }),
+        }),
+      })
+      const client = new SourcifyClient(httpClient, 4162)
+
+      const source = await client.getContractSource(EthereumAddress.random())
+
+      expect(source.isVerified).toEqual(false)
+    })
   })
 
   // Methodology: time is faked, so the retry waits pass without sleeping.

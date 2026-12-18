@@ -56,5 +56,11 @@
     "address": "eth:0x8470d6B3fd71B5fE3906B4ea04498d18F721eDe9",
     "chain": "ethereum",
     "blockNumber": 25753515
+  },
+  "EraVerifierFflonk_v34.sol": {
+    "hash": "0xc8b6dbccbd0ec25f646cf9e65cd2af27af3a38c715f1a2776be93ae979f71dca",
+    "address": "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533",
+    "chain": "ethereum",
+    "blockNumber": 26649481
   }
 }

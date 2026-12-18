@@ -1,0 +1,1374 @@
+{
+  "latest block number": {
+    "calls": ["eth_blockNumber([])"],
+    "requests": 1,
+    "value": 100
+  },
+  "block header": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "value": {
+      "timestamp": 1200,
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000063",
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "number": 100,
+      "gasUsed": 21000,
+      "parentBeaconBlockRoot": "0x0606060606060606060606060606060606060606060606060606060606060606",
+      "miner": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "baseFeePerGas": {
+        "$bigint": "1000000000"
+      },
+      "withdrawals": [
+        {
+          "amount": {
+            "$bigint": "3"
+          }
+        }
+      ]
+    }
+  },
+  "block header with Avalanche settledHeight": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "value": {
+      "timestamp": 1200,
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000063",
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "number": 100,
+      "gasUsed": 21000,
+      "parentBeaconBlockRoot": "0x0606060606060606060606060606060606060606060606060606060606060606",
+      "settledHeight": 98,
+      "miner": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "baseFeePerGas": {
+        "$bigint": "1000000000"
+      },
+      "withdrawals": [
+        {
+          "amount": {
+            "$bigint": "3"
+          }
+        }
+      ]
+    }
+  },
+  "block header of a pre-London, pre-Shanghai block": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "value": {
+      "timestamp": 1200,
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000063",
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "number": 100,
+      "gasUsed": 21000,
+      "miner": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+    }
+  },
+  "block with transactions of every kind": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",true])"],
+    "requests": 1,
+    "value": {
+      "timestamp": 1200,
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000063",
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "number": 100,
+      "gasUsed": 21000,
+      "parentBeaconBlockRoot": "0x0606060606060606060606060606060606060606060606060606060606060606",
+      "miner": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "baseFeePerGas": {
+        "$bigint": "1000000000"
+      },
+      "withdrawals": [
+        {
+          "amount": {
+            "$bigint": "3"
+          }
+        }
+      ],
+      "transactions": [
+        {
+          "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {
+            "$bigint": "1000000000000000000"
+          },
+          "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "to": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "data": "0x1234",
+          "type": "2",
+          "blockNumber": 100
+        },
+        {
+          "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "value": {
+            "$bigint": "0"
+          },
+          "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "data": "0x1234",
+          "type": "0",
+          "blockNumber": 100
+        },
+        {
+          "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {
+            "$bigint": "1000000000000000000"
+          },
+          "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "to": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "data": "0x1234",
+          "type": "3",
+          "blobVersionedHashes": [
+            "0x0109090909090909090909090909090909090909090909090909090909090909"
+          ],
+          "blockNumber": 100
+        },
+        {
+          "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {
+            "$bigint": "1000000000000000000"
+          },
+          "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "to": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "data": "0x1234",
+          "type": "126",
+          "blockNumber": 100
+        },
+        {
+          "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {
+            "$bigint": "1000000000000000000"
+          },
+          "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "to": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "data": "0x1234",
+          "type": "255",
+          "blockNumber": 100
+        }
+      ]
+    }
+  },
+  "block timestamp": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "value": 1200
+  },
+  "block parent beacon root": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "value": "0x0606060606060606060606060606060606060606060606060606060606060606"
+  },
+  "block timestamps in a batch": {
+    "calls": [
+      "eth_getBlockByNumber([\"0x1\",false])",
+      "eth_getBlockByNumber([\"0x2\",false])",
+      "eth_getBlockByNumber([\"0x3\",false])"
+    ],
+    "requests": 1,
+    "value": {
+      "$map": [[1, 12], [2, 24], [3, 36]]
+    }
+  },
+  "transaction": {
+    "calls": [
+      "eth_getTransactionByHash([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": {
+        "$bigint": "1000000000000000000"
+      },
+      "from": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "to": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "data": "0x1234",
+      "type": "3",
+      "blobVersionedHashes": [
+        "0x0109090909090909090909090909090909090909090909090909090909090909"
+      ],
+      "blockNumber": 100
+    }
+  },
+  "receipt": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "gasUsed": {
+        "$bigint": "21000"
+      },
+      "effectiveGasPrice": {
+        "$bigint": "1000000000"
+      },
+      "status": 1,
+      "logs": [
+        {
+          "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "topics": [
+            "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "logIndex": 2
+        }
+      ]
+    }
+  },
+  "receipt with a null effective gas price, as zetachain answers": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "gasUsed": {
+        "$bigint": "21000"
+      },
+      "status": 1,
+      "logs": [
+        {
+          "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "topics": [
+            "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "logIndex": 2
+        }
+      ]
+    }
+  },
+  "receipts in a batch": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 1,
+    "value": [
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      },
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "block receipts": {
+    "calls": ["eth_getBlockReceipts([\"0x64\"])"],
+    "requests": 1,
+    "value": [
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      },
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "balance": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "logs": {
+    "calls": [
+      "eth_getLogs([{\"address\":[\"0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\"],\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\",\"topics\":[[\"0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"],null]}])"
+    ],
+    "requests": 1,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1,
+        "blockTimestamp": 100
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 2,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 2
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 3,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 3
+      }
+    ]
+  },
+  "logs over a range the RPC splits": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0x96\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x97\",\"toBlock\":\"0xc8\"}])"
+    ],
+    "requests": 3,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 100,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 2
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 151,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000097",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 4
+      }
+    ]
+  },
+  "logs over the limit, refused with HTTP 429": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\"}])"
+    ],
+    "requests": 2,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 150,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000096",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 3
+      }
+    ]
+  },
+  "fee history without rewards": {
+    "calls": ["eth_feeHistory([\"0x2\",\"0x64\",[]])"],
+    "requests": 1,
+    "value": {
+      "baseFeePerGas": [
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "2"
+        },
+        {
+          "$bigint": "3"
+        }
+      ],
+      "gasUsedRatio": [0.5, 0.6],
+      "baseFeePerBlobGas": [
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "1"
+        }
+      ],
+      "blobGasUsedRatio": [0.1, 0.2],
+      "oldestBlock": 99
+    }
+  },
+  "fee history with rewards": {
+    "calls": ["eth_feeHistory([\"0x2\",\"0x64\",[50]])"],
+    "requests": 1,
+    "value": {
+      "baseFeePerGas": [
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "2"
+        },
+        {
+          "$bigint": "3"
+        }
+      ],
+      "gasUsedRatio": [0.5, 0.6],
+      "baseFeePerBlobGas": [
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "1"
+        },
+        {
+          "$bigint": "1"
+        }
+      ],
+      "blobGasUsedRatio": [0.1, 0.2],
+      "oldestBlock": 99,
+      "reward": [
+        [
+          {
+            "$bigint": "1"
+          }
+        ],
+        [
+          {
+            "$bigint": "2"
+          }
+        ]
+      ]
+    }
+  },
+  "eth_call": {
+    "calls": [
+      "eth_call([{\"input\":\"0x12345678\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": "0x000000000000000000000000000000000000000000000000000000000000002a"
+  },
+  "eth_call answered with no data": {
+    "calls": [
+      "eth_call([{\"input\":\"0x12345678\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"latest\"])"
+    ],
+    "requests": 1,
+    "value": "0x"
+  },
+  "multicall in batches": {
+    "calls": [
+      "eth_call([{\"input\":\"0x0102\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x03\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])"
+    ],
+    "requests": 2,
+    "value": [
+      {
+        "success": true,
+        "data": "0x0102"
+      },
+      {
+        "success": true,
+        "data": "0x03"
+      }
+    ]
+  },
+  "whether multicall is deployed": {
+    "calls": [],
+    "requests": 0,
+    "value": [false, true]
+  },
+  "a call that fails once, then is answered": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])",
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 2,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a call answered after an HTTP 503": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])",
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 2,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a call answered after an HTTP 429": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])",
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 2,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a block the RPC has not got": {
+    "calls": ["eth_getBlockByNumber([\"0x64\",false])"],
+    "requests": 1,
+    "fails": true,
+    "notFound": true
+  },
+  "block receipts of a block the RPC has not got": {
+    "calls": ["eth_getBlockReceipts([\"0x64\"])"],
+    "requests": 1,
+    "fails": true,
+    "notFound": true
+  },
+  "receipts of which the RPC has not got one": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 1,
+    "fails": true,
+    "notFound": true
+  },
+  "a transaction the RPC has not got": {
+    "calls": [
+      "eth_getTransactionByHash([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "fails": true,
+    "notFound": false
+  },
+  "a receipt the RPC has not got": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "fails": true,
+    "notFound": false
+  },
+  "logs of a single block over the RPC limit": {
+    "calls": ["eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0x64\"}])"],
+    "requests": 1,
+    "fails": true,
+    "notFound": false
+  },
+  "a reverted eth_call": {
+    "calls": [
+      "eth_call([{\"input\":\"0x12345678\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x64\"])",
+      "eth_call([{\"input\":\"0x12345678\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x64\"])"
+    ],
+    "requests": 2,
+    "fails": true,
+    "notFound": false
+  },
+  "multicall before its deployment": {
+    "calls": [],
+    "requests": 0,
+    "fails": true,
+    "notFound": false
+  },
+  "multicall with none configured": {
+    "calls": [],
+    "requests": 0,
+    "fails": true,
+    "notFound": false
+  },
+  "a call that keeps failing": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])",
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 2,
+    "fails": true,
+    "notFound": false
+  },
+  "block header of block 0": {
+    "calls": ["eth_getBlockByNumber([\"0x0\",false])"],
+    "requests": 1,
+    "value": {
+      "timestamp": 0,
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "number": 0,
+      "gasUsed": 21000,
+      "parentBeaconBlockRoot": "0x0606060606060606060606060606060606060606060606060606060606060606",
+      "miner": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "baseFeePerGas": {
+        "$bigint": "1000000000"
+      },
+      "withdrawals": [
+        {
+          "amount": {
+            "$bigint": "3"
+          }
+        }
+      ]
+    }
+  },
+  "logs from block 0": {
+    "calls": ["eth_getLogs([{\"fromBlock\":\"0x0\",\"toBlock\":\"0x64\"}])"],
+    "requests": 1,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 0,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 0
+      }
+    ]
+  },
+  "a result sent with \"error\": null": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "receipts in a batch sent with \"error\": null": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 1,
+    "value": [
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      },
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "a result sent without jsonrpc": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "logs over a range the RPC splits, with the limit sent without jsonrpc": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x1f4\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1f5\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x2bc\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x2bd\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x64\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x65\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x12c\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x12d\",\"toBlock\":\"0x190\"}])"
+    ],
+    "requests": 15,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 101,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 3
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 201,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 5
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 301,
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000012d",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 0
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 401,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000191",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 2
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 501,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000001f5",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 4
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 601,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000259",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 6
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 701,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000002bd",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      }
+    ]
+  },
+  "a result sent without an id": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a result sent with another id": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "logs over a range the RPC splits, with the limit sent with a null id": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x64\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x65\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x1f4\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1f5\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x12c\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x12d\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x2bc\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x2bd\",\"toBlock\":\"0x320\"}])"
+    ],
+    "requests": 15,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 101,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 3
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 201,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 5
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 301,
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000012d",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 0
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 401,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000191",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 2
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 501,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000001f5",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 4
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 601,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000259",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 6
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 701,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000002bd",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      }
+    ]
+  },
+  "a result sent with an id of another type": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a receipt with no type, as Optimism before Bedrock answers": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "gasUsed": {
+        "$bigint": "21000"
+      },
+      "effectiveGasPrice": {
+        "$bigint": "1000000000"
+      },
+      "status": 1,
+      "logs": [
+        {
+          "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "topics": [
+            "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "logIndex": 2
+        }
+      ]
+    }
+  },
+  "a receipt with an empty root, as Lightlink answers": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])"
+    ],
+    "requests": 1,
+    "value": {
+      "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+      "gasUsed": {
+        "$bigint": "21000"
+      },
+      "effectiveGasPrice": {
+        "$bigint": "1000000000"
+      },
+      "status": 1,
+      "logs": [
+        {
+          "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "topics": [
+            "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "logIndex": 2
+        }
+      ]
+    }
+  },
+  "logs refused with a body that only mentions the limit": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x64\",\"toBlock\":\"0xc8\"}])"
+    ],
+    "requests": 2,
+    "fails": true,
+    "notFound": false
+  },
+  "a batch answered with a malformed member": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 1,
+    "fails": true,
+    "notFound": false
+  },
+  "a call answered after a body that is not JSON": {
+    "calls": [
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])",
+      "eth_getBalance([\"0xA1A1a1a1A1A1A1A1A1a1a1a1a1a1A1A1a1A1a1a1\",\"0x64\"])"
+    ],
+    "requests": 2,
+    "value": {
+      "$bigint": "123"
+    }
+  },
+  "a batch answered after a body that is not JSON": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])",
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 2,
+    "value": [
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      },
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "a batch in which the RPC fails one call": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 1,
+    "fails": true,
+    "notFound": false
+  },
+  "multicall in 8 batches while every 5th request is refused": {
+    "calls": [
+      "eth_call([{\"input\":\"0x0102\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0304\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0506\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0708\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x090a\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0b0c\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0d0e\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x0f10\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])",
+      "eth_call([{\"input\":\"0x090a\",\"to\":\"0xb2b2b2b2b2B2b2B2B2b2b2B2B2b2B2B2b2b2b2b2\"},\"0x5dc\"])"
+    ],
+    "requests": 9,
+    "value": [
+      {
+        "success": true,
+        "data": "0x0102"
+      },
+      {
+        "success": true,
+        "data": "0x0304"
+      },
+      {
+        "success": true,
+        "data": "0x0506"
+      },
+      {
+        "success": true,
+        "data": "0x0708"
+      },
+      {
+        "success": true,
+        "data": "0x090a"
+      },
+      {
+        "success": true,
+        "data": "0x0b0c"
+      },
+      {
+        "success": true,
+        "data": "0x0d0e"
+      },
+      {
+        "success": true,
+        "data": "0x0f10"
+      }
+    ]
+  },
+  "logs over a range the RPC splits while every 5th request is refused": {
+    "calls": [
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1\",\"toBlock\":\"0x64\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x65\",\"toBlock\":\"0xc8\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x191\",\"toBlock\":\"0x1f4\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x1f5\",\"toBlock\":\"0x258\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x259\",\"toBlock\":\"0x2bc\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x2bd\",\"toBlock\":\"0x320\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x190\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0xc9\",\"toBlock\":\"0x12c\"}])",
+      "eth_getLogs([{\"fromBlock\":\"0x12d\",\"toBlock\":\"0x190\"}])"
+    ],
+    "requests": 18,
+    "value": [
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 1,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 101,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000065",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 3
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 201,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000000c9",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 5
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 301,
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000012d",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 0
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 401,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000191",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 2
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 501,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000001f5",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 4
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 601,
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000259",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 6
+      },
+      {
+        "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "topics": [
+          "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        ],
+        "blockNumber": 701,
+        "blockHash": "0x00000000000000000000000000000000000000000000000000000000000002bd",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "logIndex": 1
+      }
+    ]
+  },
+  "receipts in a batch refused once": {
+    "calls": [
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])",
+      "eth_getTransactionReceipt([\"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"])",
+      "eth_getTransactionReceipt([\"0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"])"
+    ],
+    "requests": 2,
+    "value": [
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      },
+      {
+        "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "gasUsed": {
+          "$bigint": "21000"
+        },
+        "effectiveGasPrice": {
+          "$bigint": "1000000000"
+        },
+        "status": 1,
+        "logs": [
+          {
+            "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "topics": [
+              "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ],
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "logIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "block timestamps in a batch refused once": {
+    "calls": [
+      "eth_getBlockByNumber([\"0x1\",false])",
+      "eth_getBlockByNumber([\"0x2\",false])",
+      "eth_getBlockByNumber([\"0x3\",false])",
+      "eth_getBlockByNumber([\"0x1\",false])",
+      "eth_getBlockByNumber([\"0x2\",false])",
+      "eth_getBlockByNumber([\"0x3\",false])"
+    ],
+    "requests": 2,
+    "value": {
+      "$map": [[1, 12], [2, 24], [3, 36]]
+    }
+  }
+}

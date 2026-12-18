@@ -1,3 +1,369 @@
+Generated with discovered.json: 0x493dd49f57cc13af59414b26f9ce632159cce07e
+
+# Diff at Mon, 14 Dec 2026 17:53:06 GMT:
+
+- id: b13dce15
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796304235
+- current timestamp: 1796304235
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304235 (main branch discovery), not current.
+
+```diff
+    contract L1Staking (eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7) [morph/L1Staking] {
+    +++ description: Staking registry of the L2 sequencer set. It relays staker additions and removals to the L2 Staking contract through the messenger, which determines the L2 block-producing sequencer set. The Rollup does not reference it: L1 batch submission and slashing are authorized through the Submitter contract, so the stake, challenge-deposit and reward parameters here are not enforced by the Rollup.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5300000000000000000000000000000000000015","eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304"]
+    }
+```
+
+```diff
+    contract L1ETHGateway (eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68) [morph/L1ETHGateway] {
+    +++ description: Contract used to bridge ETH from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0x2C8314f5AADa5D7a9D32eeFebFc43aCCAbe1b289) [morph/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xe34c91815d7fc18A9e2148bcD4241d0a5848b693"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x31110622D6CA24c9FF307d6ae1715F16E47F16A0) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1MessageQueueWithGasPriceOracle (eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF) [morph/L1MessageQueueWithGasPriceOracle] {
+    +++ description: Contains the array of queued L1 -> L2 messages, either appended using the L1Messenger or the EnforcedTxGateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60","eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304","eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7"]
+    }
+```
+
+```diff
+    contract L1StandardERC20Gateway (eth:0x44c28f61A5C2Dd24Fc71D7Df8E85e18af4ab2Bd8) [morph/L1StandardERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It uses a fixed token list.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x542675E90E269F20ecbb9e0095d4751ac155B530) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 0s.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6082B6819Cc1D8aA0F3194971a2A116679F7C209"]
+    }
+```
+
+```diff
+    contract MultipleVersionRollupVerifier (eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1) [morph/MultipleVersionRollupVerifier] {
+    +++ description: Used to update the verifier and keep track of current and old versions. Routes to a registered verifier by batch index, so that every batch is verified by the latest verifier that is enabled for this batch.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a) [morph/L1GatewayRouter] {
+    +++ description: Main entrypoint for depositing ETH and ERC20 tokens, which are then forwarded to the correct escrow.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Rollup (eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60) [morph/Rollup] {
+    +++ description: The main contract of the Morph rollup. Allows to post transaction data and state roots and implements the proof system. Sequencing and proposing are permissioned to the active submitters registered and staked in the Submitter contract. If the EnforcedTxGateway is not paused, any submitter must include at least one L1 -> L2 message in their proposal if the oldest message is > 7d old. If the submitters are censoring or down for more than 7d, users can permissionlessly propose and prove via `commitBatchWithProof()`.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0D2Dcc6deE4E4Cac6E840C4C2e8c6D040d0C2e6D","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x34b73b30B634B2103732bb903B32b934b334B2b9","eth:0x616c726561647920696e206368616c6c656e6765"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8654061457582c867B77A3a9f4ca714dFc84Ec17) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0x9774CE99E8Ab3f13582bC6c2Bd2832e5A25C4624) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xA534BAdd09b4C62B7B1C32C41dF310AA17b52ef1) [morph/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens with custom L2 representations from L1 to L2. It allows to change the token mappings.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
+    }
+```
+
+```diff
+    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7) [morph/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the L1 sender. Currently paused: false.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1USDCGatewayLegacy (eth:0xc9045350712A1DCC3A74Eca18Bc985424Bbe7535) [morph/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1199E23C0baE9710cCd9F645FA57794e5D469D06","eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5300000000000000000000000000000000000007"]
+    }
+```
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Submitter (eth:0xf2d50000C994565A4742059802fdbb0BEE1CBef6) [morph/Submitter] {
+    +++ description: Registry and ETH staking contract for the accounts allowed to commit transaction batches and propose state roots to the Rollup. The owner whitelists submitters, who are active only while registered, not withdrawing and staked at or above the minimum. When a submitter's batch is successfully challenged, the Rollup slashes the submitter's whole stake through this contract: the configured reward share is forwarded to the Rollup for the challenger and the remainder accrues to the owner. Stake withdrawals are claimable only once the batch committed at withdrawal time is finalized.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0xFF31F579F723e0493D969B46095FE718ebf4401A) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Whitelist (eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984) [morph/Whitelist] {
+    +++ description: Generic whitelist. Currently used to whitelist addresses that can send or relay messages to/from L2 without paying for L2 gas.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x5e274507658d2e4d94ee34648e5e1599fbc24565
+
+# Diff at Mon, 07 Dec 2026 10:11:18 GMT:
+
+- id: e3f2eaa5
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796304235
+- current timestamp: 1796304235
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304235 (main branch discovery), not current.
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0x9774CE99E8Ab3f13582bC6c2Bd2832e5A25C4624) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7) [morph/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the L1 sender. Currently paused: false.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0xFF31F579F723e0493D969B46095FE718ebf4401A) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+Generated with discovered.json: 0x10b7caea6ceb4a8387b4d836b35aeaf30911b249
+
+# Diff at Thu, 03 Dec 2026 13:30:19 GMT:
+
+- id: 2b4ba3b1
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1793703220
+- current timestamp: 1796304235
+
+## Description
+
+L1CrossDomainMessenger upgrade ([diff](https://disco.l2beat.com/diff/eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9/eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B)): a token bucket now limits the ETH that `proveAndRelayMessage` releases. It is enabled with a capacity of 200 ETH and a refill of 200 ETH per day, while the messenger holds about 4295 ETH. All ETH withdrawals share the bucket. A relay reverts until the bucket covers it, and a message carrying more than the capacity cannot be relayed. Messages without ETH (ERC-20 withdrawals) are not limited.
+
+New role `rateLimitAdmin`, held by Morph Multisig 2 (3 of 5). It can only tighten the limit, down to zero, which blocks all ETH withdrawals. Only the owner, Morph Multisig 1 (4 of 6), can loosen or disable it.
+
+Config: new template shape, rate limiter fields and the `rateLimitAdmin` permission. Research: exit mechanism and milestone.
+
+## Watched changes
+
+```diff
+    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.6:
++        {"permission":"interact","from":"eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304","description":"tighten the ETH rate limit: enable it or lower its capacity and refill rate, down to zero, which blocks every L2 -> L1 message that carries ETH.","role":".rateLimitAdmin"}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      sourceHashes.1:
+-        "0xa9970d78ff281a8a07d08c5be88cdd0c2ec926c46e6f34509a67a27df762ffdf"
++        "0x71cc358742162069e05184710bc9770b5c466597c285af28d957be8bda2edc60"
+      values.$implementation:
+-        "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9"
++        "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B"
+      values.$pastUpgrades.3:
++        ["2026-12-01T03:19:35.000Z","0x59209a0960aebba56f3333e90425151d029433990f6d35ef6fc321bdf661c39a",["eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B"]]
+      values.$upgradeCount:
+-        3
++        4
++++ description: Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts.
++++ severity: MEDIUM
+      values.currentETHRateLimiterState:
++        {"isEnabled":true,"capacity":"200000000000000000000","rate":2314814814814814}
++++ severity: MEDIUM
+      values.rateLimitAdmin:
++        "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377"
+      implementationNames.eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B:
++        "L1CrossDomainMessenger"
+    }
+```
+
+## Source code changes
+
+```diff
+.../L1CrossDomainMessenger.sol                     | 275 +++++++++++++++++++--
+ 1 file changed, 258 insertions(+), 17 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703220 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      description:
+-        "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender."
++        "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter."
+      fieldMeta.rateLimitAdmin:
++        {"severity":"MEDIUM"}
+      fieldMeta.currentETHRateLimiterState:
++        {"severity":"MEDIUM","description":"Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts."}
+    }
+```
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.6.description:
+-        "set critical configs and contract references and pause/unpause."
++        "set critical configs and contract references, pause/unpause, set or disable the ETH rate limit and appoint the rate limit admin."
+    }
+```
+
 Generated with discovered.json: 0x794989a55c66b35d494062149d27b8c3679e9afa
 
 # Diff at Thu, 05 Nov 2026 08:58:39 GMT:

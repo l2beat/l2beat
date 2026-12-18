@@ -64,6 +64,30 @@ describe(selectPrivacyAnonymitySetChartRange.name, () => {
 
     expect(result).toEqual({ ...snapshot, history: [] })
   })
+
+  it('filters ellipticCurveBreak history along with current history', () => {
+    const snapshot: PrivacyAnonymitySetChartResponse = {
+      ...makeSnapshot(),
+      ellipticCurveBreak: {
+        history: [
+          [DAY_1, 1],
+          [DAY_2, 1],
+          [DAY_3, 2],
+        ],
+        holdingDuration: [[7, 2]],
+      },
+    }
+
+    const result = selectPrivacyAnonymitySetChartRange(snapshot, [DAY_2, DAY_3])
+
+    expect(result.ellipticCurveBreak).toEqual({
+      history: [
+        [DAY_2, 1],
+        [DAY_3, 2],
+      ],
+      holdingDuration: [[7, 2]],
+    })
+  })
 })
 
 describe(orderAnonymitySetSeriesByCurrentSize.name, () => {
@@ -79,6 +103,13 @@ describe(orderAnonymitySetSeriesByCurrentSize.name, () => {
         [DAY_2, 5, 40, 90],
       ],
       holdingDuration: [[7, 6, 41, 91]],
+      ellipticCurveBreak: {
+        history: [
+          [DAY_1, 20, 4, 1],
+          [DAY_2, 2, 16, 36],
+        ],
+        holdingDuration: [[7, 3, 17, 37]],
+      },
     }
 
     const result = orderAnonymitySetSeriesByCurrentSize(snapshot)
@@ -91,6 +122,13 @@ describe(orderAnonymitySetSeriesByCurrentSize.name, () => {
         [DAY_2, 90, 40, 5],
       ],
       holdingDuration: [[7, 91, 41, 6]],
+      ellipticCurveBreak: {
+        history: [
+          [DAY_1, 1, 4, 20],
+          [DAY_2, 36, 16, 2],
+        ],
+        holdingDuration: [[7, 37, 17, 3]],
+      },
     })
   })
 
@@ -162,5 +200,5 @@ function makeSnapshot(): PrivacyAnonymitySetChartResponse {
 function makeSeries(
   id: string,
 ): PrivacyAnonymitySetChartResponse['series'][number] {
-  return { id, label: id, minimumAmount: '1' }
+  return { id, label: id, compactLabel: id, minimumAmount: '1' }
 }

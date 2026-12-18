@@ -12,6 +12,7 @@ import type { Manifest } from '~/utils/Manifest'
 import { optionToRange } from '~/utils/range/range'
 import { DEFAULT_METRIC } from './utils/metricLabels'
 import { DEFAULT_CHART_RANGE, DEFAULT_TABLE_RANGE } from './utils/ranges'
+import { getWalletIcons } from './walletIcons'
 
 export async function getGasFeesData(
   manifest: Manifest,
@@ -57,11 +58,7 @@ export async function getGasFeesData(
         upgrades: getGasFeesUpgrades(ethereum?.milestones ?? []),
         tipping,
         stats,
-        walletIcons: {
-          Ambire: manifest.getUrl('/icons/ambire.png'),
-          MetaMask: manifest.getUrl('/icons/metamask.png'),
-          Rabby: manifest.getUrl('/icons/rabby.png'),
-        },
+        walletIcons: getWalletIcons(manifest),
         chartRange,
         tableRange,
         queryState: helpers.dehydrate(),

@@ -28,7 +28,7 @@ export const tacitPayRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which opens every note derived from a wallet that signed in and sent a transaction.',
+      text: 'elliptic-curve cryptography is broken, which opens every note of an account created from a wallet signature or with a published Tacit address.',
       see: ['futureAdversary'],
     },
   ],

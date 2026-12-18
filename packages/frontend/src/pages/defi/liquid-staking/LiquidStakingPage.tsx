@@ -8,6 +8,7 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import type { ChartRange } from '~/utils/range/range'
 import { LiquidStakingCharts } from './components/LiquidStakingCharts'
@@ -16,6 +17,7 @@ import { LiquidStakingTable } from './components/LiquidStakingTable'
 interface Props extends AppLayoutProps {
   entries: LiquidStakingEntry[]
   tvlLatest: CompleteTvlBreakdown | undefined
+  stakingCompanies: StakingCompanies | undefined
   defaultChartRange: ChartRange
   queryState: DehydratedState
 }
@@ -23,6 +25,7 @@ interface Props extends AppLayoutProps {
 export function LiquidStakingPage({
   entries,
   tvlLatest,
+  stakingCompanies,
   defaultChartRange,
   queryState,
   ...props
@@ -37,6 +40,7 @@ export function LiquidStakingPage({
           <LiquidStakingCharts
             projects={entries.filter((entry) => entry.isTracked)}
             tvlLatest={tvlLatest}
+            stakingCompanies={stakingCompanies}
             defaultRange={defaultChartRange}
           />
           <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">

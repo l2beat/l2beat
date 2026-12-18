@@ -570,18 +570,6 @@
       }
     }
   ],
-  "giwa": [
-    {
-      "id": "aec88081895f",
-      "config": {
-        "daLayer": "ethereum",
-        "type": "ethereum",
-        "inbox": "0x00b4148589a62ec7ca2c46722940e4dd79306c8d",
-        "sequencers": ["0x0f3498258819bece3f47661b3e331bd36c1cf857"],
-        "sinceBlock": 26063366
-      }
-    }
-  ],
   "gwei-blogposts": [
     {
       "id": "1ec920a86fd0",
@@ -878,9 +866,20 @@
       "config": {
         "type": "ethereum",
         "daLayer": "ethereum",
+        "sinceBlock": 19434945,
+        "untilBlock": 26597044,
         "inbox": "0xFFEEDDCcBbAA0000000000000000000000000000",
-        "sequencers": ["0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"],
-        "sinceBlock": 19434945
+        "sequencers": ["0x2f40D796917ffB642bD2e2bdD2C762A5e40fd749"]
+      }
+    },
+    {
+      "id": "ab5f22046f91",
+      "config": {
+        "type": "ethereum",
+        "daLayer": "ethereum",
+        "inbox": "0xFFEEDDCcBbAA0000000000000000000000000000",
+        "sequencers": ["0x9864b02eB83f2618DA01A1c3dAF27e9e7D42CE08"],
+        "sinceBlock": 26597044
       }
     }
   ],
@@ -1168,6 +1167,32 @@
       }
     }
   ],
+  "opstack-9134": [
+    {
+      "id": "91960cfe137d",
+      "config": {
+        "daLayer": "ethereum",
+        "type": "ethereum",
+        "inbox": "0x00b4148589a62ec7ca2c46722940e4dd79306c8d",
+        "sequencers": [
+          "0x09953a0e002951bb1fa74bbd6bab78f8a02bc323",
+          "0x72bb4597b91cfbee430d7033de6610861a421b67"
+        ],
+        "sinceBlock": 26620147
+      }
+    },
+    {
+      "id": "aec88081895f",
+      "config": {
+        "daLayer": "ethereum",
+        "type": "ethereum",
+        "inbox": "0x00b4148589a62ec7ca2c46722940e4dd79306c8d",
+        "sequencers": ["0x0f3498258819bece3f47661b3e331bd36c1cf857"],
+        "sinceBlock": 26063331,
+        "untilBlock": 26067332
+      }
+    }
+  ],
   "optimism": [
     {
       "id": "0c9493d06a93",
@@ -1428,12 +1453,13 @@
       "config": {
         "type": "ethereum",
         "daLayer": "ethereum",
+        "sinceBlock": 26362912,
+        "untilBlock": 26543095,
         "inbox": "0x2e5110cF18678Ec99818bFAa849B8C881744b776",
         "sequencers": [
           "0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B",
           "0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
-        ],
-        "sinceBlock": 26362912
+        ]
       }
     }
   ],

@@ -10,7 +10,7 @@ const MCP_PATH = '/mcp'
 // JSON response, which every protocol version since 2025-03-26 allows.
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26']
 
-const INSTRUCTIONS = [
+export const MCP_INSTRUCTIONS = [
   "DiscoUI is ETHBEAT's discovery UI, open in the researcher's browser. You point at contracts and code there with `show`; the researcher pages through your steps.",
   'Read discovery data and code with your own tools: discovered.json, config.jsonc and the .flat sources in packages/config/src/projects/<project>/.',
   `DiscoUI shows each source behind a ${FLATTENER_NOTE_LINE_COUNT}-line note, so its line numbers are the .flat file's plus ${FLATTENER_NOTE_LINE_COUNT}. show prints DiscoUI's; cite those to the researcher.`,
@@ -128,7 +128,7 @@ async function answer(
         : PROTOCOL_VERSIONS[0],
       capabilities: { tools: {} },
       serverInfo: { name: 'discoui', version: '1.0.0' },
-      instructions: INSTRUCTIONS,
+      instructions: MCP_INSTRUCTIONS,
     }
   }
   if (method === 'ping') {

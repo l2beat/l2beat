@@ -1,3 +1,321 @@
+Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a
+
+# Diff at Mon, 14 Dec 2026 17:53:05 GMT:
+
+- id: 23897a6c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1767796662
+- current timestamp: 1767796662
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x4200000000000000000000000000000000000007"]
+    }
+```
+
+```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-SCC-batches (eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9) [metis/ChainStorageContainer-SCC-batches] {
+    +++ description: Storage container for SCC batches.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3) [metis/DisputeGameFactory_Metis] {
+    +++ description: Factory contract for creating dispute games. Unlike in standard OP Stack chains, games are not created to propose state roots. Instead, games are created on demand by the permissioned `GameCreator` only should a dispute arise.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x918778e825747a892b17C66fe7D24C618262867d","eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"]
+    }
+```
+
+```diff
+    contract MetisConfig (eth:0x2aA4E192994757c5fAB87Ba13812B89564EA57Ff) [metis/MetisConfig] {
+    +++ description: Contract used to manage configuration of global Metis values.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FaultProofLockingPool (eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb) [metis/FaultProofLockingPool] {
+    +++ description: The FaultProofLockingPool is a contract that allows sequencers to lock their funds for a certain period of time. The contract is used in the Metis protocol to ensure that sequencers have enough funds to cover the potential losses from disputes. It currently has a balance of 0 METIS.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-CTC-batches (eth:0x38473Feb3A6366757A249dB2cA4fBB2C663416B7) [metis/ChainStorageContainer-CTC-batches] {
+    +++ description: Storage container for CTC batches.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FaultDisputeGame (eth:0x388DEfE576077257074F77c727aA5F2e3B815E21) [metis/FaultDisputeGame] {
+    +++ description: Contract for handling fault disputes (should games be created). Successfully disputed batches are marked as disputed to the StateCommitmentChain.
+      values.$bytecodeAddresses:
++        ["eth:0x918778e825747a892b17C66fe7D24C618262867d","eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057","eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b) [metis/L1StandardBridge] {
+    +++ description: Main entry point for users depositing ERC20 tokens and ETH that do not require custom gateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x420000000000000000000000000000000000000A","eth:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000"]
+    }
+```
+
+```diff
+    contract Metis Multisig (eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21) [GnosisSafe] {
+    +++ description: Can pause, censor, instantly upgrade the bridge and upgrade other critical contracts in the system.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MVM_ProposerRegistry (eth:0x5669d0C8C28B7E2c3d10eD246bEb042bDdd12E18) [metis/MVM_ProposerRegistry] {
+    +++ description: The Proposer Registry contains the addresses of the current active proposers for the chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CanonicalTransactionChain (eth:0x56a76bcC92361f6DF8D75476feD8843EdC70e1C9) [metis/CanonicalTransactionChain] {
+    +++ description: The Canonical Transaction Chain (CTC) contract is an append-only log of transactions which must be applied to the OVM state. Given that transactions batch hashes are sent to an EOA address, it allows any account to enqueue() a transaction, which the Sequencer must eventually append to the rollup state.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111"]
+    }
+```
+
+```diff
+    contract BondManager (eth:0x595801b85628ec6979C420988b8843A40F850528) [metis/BondManager] {
+    +++ description: The Bond Manager contract will handle deposits in the form of an ERC20 token from bonded Proposers. It will also handle the accounting of gas costs spent by a Verifier during the course of a challenge. In the event of a successful challenge, the faulty Proposer's bond will be slashed, and the Verifier's gas costs will be refunded. Current mock implementation allows only OVM_Proposer to propose new state roots. No slashing is implemented.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RewardEscrowerMultisig (eth:0x62478E4eeb4070fE399866aB05e821AB97200947) [GnosisSafe] {
+    +++ description: Escrows staking rewards for Sequencers.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x789a64284e29d2225430606D3D89a9336870BBbC) [metis/PreimageOracle] {
+    +++ description: Oracle for providing preimages.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MVM_DiscountOracle (eth:0x7f6B0b7589febc40419a8646EFf9801b87397063) [metis/MVM_DiscountOracle] {
+    +++ description: Oracle specifying user fees for sending L1 -> Metis messages and other parameters for cross-chain communication.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MVM_InboxSenderManager (eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0) [metis/MVM_InboxSenderManager] {
+    +++ description: Container contract for designated sequencer addresses.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Lib_AddressManager (eth:0x918778e825747a892b17C66fe7D24C618262867d) [metis/Lib_AddressManager] {
+    +++ description: Contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Metis Token (eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e) [metis/METISToken] {
+    +++ description: Metis token contract.
+      values.$bytecodeAddresses:
++        ["eth:0x20616c6C6f77616e6365526F6c65733A20616363","eth:0x45524332303a207472616E7366657220616d6F75","eth:0x656420616C6C6F77616E63652062656c6F77207A"]
+    }
+```
+
+```diff
+    contract StateCommitmentChain (eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6) [metis/MVM_StateCommitmentChain] {
+    +++ description: The State Commitment Chain (SCC) stores a list of proposed state roots in a linked ChainStorageContainer contract. Only a permissioned state root proposer (MVM_Proposer) can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-CTC-queue (eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57) [metis/ChainStorageContainer-CTC-queue] {
+    +++ description: Storage container for CTC queue.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Metis Security Council Minority (eth:0xAd07701EE9348d2B9e7De061883C10574c543279) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MIPS (eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057) [metis/MIPS] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x789a64284e29d2225430606D3D89a9336870BBbC"]
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DelayedWMetis (eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738) [metis/DelayedWMetis] {
+    +++ description: Delayed wrapped Metis token contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"]
+    }
+```
+
+Generated with discovered.json: 0x0488b0a9f41c5cfb337a53b4f02bc0ec2338b9b9
+
+# Diff at Mon, 07 Dec 2026 10:11:17 GMT:
+
+- id: 460e43ac
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1767796662
+- current timestamp: 1767796662
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract Metis Multisig (eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21) [GnosisSafe] {
+    +++ description: Can pause, censor, instantly upgrade the bridge and upgrade other critical contracts in the system.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RewardEscrowerMultisig (eth:0x62478E4eeb4070fE399866aB05e821AB97200947) [GnosisSafe] {
+    +++ description: Escrows staking rewards for Sequencers.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x789a64284e29d2225430606D3D89a9336870BBbC) [metis/PreimageOracle] {
+    +++ description: Oracle for providing preimages.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Metis Security Council Minority (eth:0xAd07701EE9348d2B9e7De061883C10574c543279) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x49dc691de717846d4a0cb8da1049beb0adbb8256
 
 # Diff at Tue, 20 Oct 2026 07:51:36 GMT:
