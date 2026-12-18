@@ -58,11 +58,12 @@ describeDatabase(EthereumStakingCompaniesHistoryRepository.name, (db) => {
   })
 })
 
-function frame(week: number): EthereumStakingCompaniesHistoryRecord {
+/** The frame of a day: read at noon, 225 epochs after the one before. */
+function frame(day: number): EthereumStakingCompaniesHistoryRecord {
   return {
-    timestamp: UnixTime(week * 7 * UnixTime.DAY + 12 * UnixTime.HOUR + 23),
-    epoch: week * 1_575,
-    totalEth: 44_392_198 + week,
-    companies: week === 1 ? {} : { bitmine: 5_385_709, coinbase: 4_753_424 },
+    timestamp: UnixTime(day * UnixTime.DAY + 12 * UnixTime.HOUR + 23),
+    epoch: day * 225,
+    totalEth: 44_392_198 + day,
+    companies: day === 1 ? {} : { bitmine: 5_385_709, coinbase: 4_753_424 },
   }
 }
