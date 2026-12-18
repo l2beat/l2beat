@@ -511,7 +511,7 @@ export const tacitStarfish: ScalingProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'Both block programs rebuild to their published keys. The Ziren verifier rebuilds from source and a published proof. The SP1 key rebuilds from the final ceremony file. The app matches its source and its WebAssembly core rebuilds byte for byte. Tacit can serve different code on the next visit.',
+        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. Both block programs rebuild from public source to the verifiers' keys. The generated Ziren verifier was not regenerated.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
@@ -543,11 +543,13 @@ export const tacitStarfish: ScalingProject = {
       license: 'MIT',
       points: [
         'The contracts, the block and spend programs, both provers, the node, the leader and the app are published.',
-        'Both block programs rebuild from public source to the keys in the onchain verifiers.',
+        'The code of every contract is verified, both block programs rebuild from public source to the keys in the onchain verifiers, and the app rebuilds from its source.',
       ],
       missing: [
         'The Ziren verifier contract has not been regenerated from source, because its build needs the proof of a real block.',
-        'Two small contracts behind the Ziren verifier have no verified source. One holds a list of addresses, and the code of the other is fixed by the verified contract that created it.',
+      ],
+      additionalConsiderations: [
+        'The Ziren verifier uses helper contracts generated in Yul, which are verified on Sourcify but not on Etherscan. One more helper holds only the addresses of the others and has no code.',
       ],
     },
     privacy: {
