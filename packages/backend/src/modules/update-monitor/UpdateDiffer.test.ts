@@ -462,6 +462,130 @@ describe(UpdateDiffer.name, () => {
         },
       ])
     })
+
+    it('detects ultimateUpgraderChange on unknownControl.receivedPermissions changes', () => {
+      const updateDiffer = new UpdateDiffer(
+        mockObject<ConfigReader>(),
+        mockObject<Database>({}),
+        mockObject<DiscoveryOutputCache>(),
+        Logger.SILENT,
+      )
+      const timestamp = UnixTime.now()
+      const address = ChainSpecificAddress.random()
+      const diff: DiscoveryDiff = {
+        address,
+        addressType: 'Contract',
+        diff: [
+          {
+            key: 'unknownControl',
+            after: JSON.stringify({
+              reasons: ['unmodelled'],
+              receivedPermissions: [{ permission: 'upgrade', from: 'eth:0x1' }],
+              canUpgrade: true,
+            }),
+          },
+        ],
+      }
+
+      const result = updateDiffer.getUpdateDiffs(
+        [diff],
+        [],
+        [],
+        PROJECT_A,
+        timestamp,
+        123,
+        456,
+      )
+
+      expect(result).toEqual([
+        {
+          address,
+          type: 'ultimateUpgraderChange',
+          projectId: PROJECT_A,
+          timestamp,
+          diffBaseTimestamp: 123,
+          diffHeadTimestamp: 456,
+        },
+      ])
+    })
+
+    it('detects ultimateUpgraderChange on in-place unknownControl.receivedPermissions nested field changes using previous index', () => {
+      const updateDiffer = new UpdateDiffer(
+        mockObject<ConfigReader>(),
+        mockObject<Database>({}),
+        mockObject<DiscoveryOutputCache>(),
+        Logger.SILENT,
+      )
+      const timestamp = UnixTime.now()
+      const address = ChainSpecificAddress.random()
+      const fromA = ChainSpecificAddress.random()
+      const fromB = ChainSpecificAddress.random()
+      const diff: DiscoveryDiff = {
+        address,
+        addressType: 'Contract',
+        diff: [
+          {
+            key: 'unknownControl.receivedPermissions.1.delay',
+            before: '86400',
+            after: '0',
+          },
+        ],
+      }
+
+      const previousContracts: EntryParameters[] = [
+        {
+          type: 'Contract',
+          name: 'Controller',
+          address,
+          unknownControl: {
+            reasons: ['unmodelled'],
+            receivedPermissions: [
+              { permission: 'interact', from: fromA },
+              { permission: 'upgrade', from: fromB, delay: 86400 },
+            ],
+            canUpgrade: true,
+          },
+        },
+      ]
+      // Simulate an extra interact permission inserted earlier so latest[1] is no longer upgrade
+      const latestContracts: EntryParameters[] = [
+        {
+          type: 'Contract',
+          name: 'Controller',
+          address,
+          unknownControl: {
+            reasons: ['unmodelled'],
+            receivedPermissions: [
+              { permission: 'interact', from: fromA },
+              { permission: 'interact', from: fromB },
+              { permission: 'upgrade', from: fromB, delay: 0 },
+            ],
+            canUpgrade: true,
+          },
+        },
+      ]
+
+      const result = updateDiffer.getUpdateDiffs(
+        [diff],
+        previousContracts,
+        latestContracts,
+        PROJECT_A,
+        timestamp,
+        123,
+        456,
+      )
+
+      expect(result).toEqual([
+        {
+          address,
+          type: 'ultimateUpgraderChange',
+          projectId: PROJECT_A,
+          timestamp,
+          diffBaseTimestamp: 123,
+          diffHeadTimestamp: 456,
+        },
+      ])
+    })
   })
 
   describe(UpdateDiffer.prototype.getOnDiskDiscovery.name, () => {
