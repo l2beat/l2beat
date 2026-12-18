@@ -1,9 +1,9 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
 import { type ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { RootIndexer } from '../../../tools/uif/indexers/RootIndexer'
 import type { Clock } from '../../../tools/Clock'
 import { createIndexerId } from '../../../tools/uif/indexerIdentity'
+import { RootIndexer } from '../../../tools/uif/indexers/RootIndexer'
 
 /**
  * Reports the days the live activity indexer has finished, so a recount is

@@ -119,11 +119,14 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
       logger,
     )
     this.id = createIndexerId(this.options.name, $.projectId)
-    this.recount = new UopsRecount(
-      $.rpc,
-      $.counter,
-      new RpcShare({ db: $.db, projectId: $.projectId, rpc: $.rpc }),
-    )
+    this.recount = new UopsRecount({
+      db: $.db,
+      projectId: $.projectId,
+      rpc: $.rpc,
+      counter: $.counter,
+      share: new RpcShare({ db: $.db, projectId: $.projectId, rpc: $.rpc }),
+      rulesHash: `${UOPS_RULES_HASH}:${$.adjustCountHash}`,
+    })
   }
 
   override async initialize() {
@@ -262,6 +265,8 @@ export class UopsBackfillIndexer extends ManagedMultiIndexer<Properties> {
         from,
         await db.indexerConfiguration.lockByIndexerId(this.id),
       )
+      // The day ends in this transaction: published, skipped or already done.
+      await db.uopsBackfillCheckpoint.deleteByProjectId(projectId)
       if (now.requests.length === 0) return from
       assert(
         now.requests.length === requests.length &&

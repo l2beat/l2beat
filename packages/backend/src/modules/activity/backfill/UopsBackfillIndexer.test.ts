@@ -164,6 +164,7 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     await db.indexerState.deleteAll()
     await db.syncMetadata.deleteAll()
     await db.indexerConfiguration.deleteAll()
+    await db.uopsBackfillCheckpoint.deleteAll()
     _TEST_ONLY_resetUniqueIds()
     await db.notifications.deleteAll()
   })
@@ -188,9 +189,15 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
   it('automatically corrects a missed batch without changing transactions or coverage', async () => {
     batch = () => threeCalls
     const worker = await start([{ id, projectId, firstDay, lastDay }])
+    const stale = { projectId, key: 'stale', nextBlock: 11, state: '{}' }
+    await db.uopsBackfillCheckpoint.upsert(stale)
     expect(await worker.update(first, first + 1)).toEqual(first)
     expect(await cursor()).toEqual(first)
     expect(calls).toEqual([10, 11])
+    // The checkpoint goes with the day it was for
+    expect(await db.uopsBackfillCheckpoint.findByProjectId(projectId)).toEqual(
+      undefined,
+    )
 
     // Restart with the same declaration.
     const next = runner(project, [{ id, projectId, firstDay, lastDay }])
