@@ -1,3 +1,117 @@
+Generated with discovered.json: 0x7f7ad9cb41295a072c41dc2e3c424b0fe84bab71
+
+# Diff at Fri, 18 Dec 2026 15:47:45 GMT:
+
+- id: 26a60f04
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1788261539
+- current timestamp: 1797608727
+
+## Description
+
+The node with forwarder eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6 and signing key eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF is replaced in both feeds it served: ETH/USD and rETH/ETH each get the forwarder and signing key of another node already serving other feeds (setConfig, config counts 9 and 3). The old forwarder leaves discovery.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x52b6D55A50118914BF8B7DbE0225258F92C89C0B) {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"}
+    }
+```
+
+```diff
+    contract Chainlink_ETH_USD_Aggregator (eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5) [ChainlinkOCR2Aggregator] {
+    +++ description: A Chainlink OCR2 aggregator producing a price feed. Each update is the median of a report signed by a quorum (f+1) of its signers and relayed onchain by one of its transmitters, accepted only within a fixed min/max band. A colluding signer quorum can move the reported price anywhere within that band, while a transmitter only relays an already-signed report. Its owner sets the signer and transmitter sets and the quorum size, so it controls who can report the price.
+      values.getTransmitters.1:
+-        "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6"
++        "eth:0xE62Efa5462961055757C63931a15601545E4d273"
+      values.latestConfigDetails.configCount:
+-        8
++        9
+      values.latestConfigDetails.blockNumber:
+-        25557130
++        26654040
+      values.latestConfigDetails.configDigest:
+-        "0x0001e754045b2e3624f54e63b92d76f6f94eda08059db3ae9ed57b8b245f1750"
++        "0x000131c7ed861bf24f5ec297a9bde56fb1bd7c4e677927e400f917412f81e0a7"
+      values.latestConfigDigestAndEpoch.configDigest:
+-        "0x0001e754045b2e3624f54e63b92d76f6f94eda08059db3ae9ed57b8b245f1750"
++        "0x000131c7ed861bf24f5ec297a9bde56fb1bd7c4e677927e400f917412f81e0a7"
+      values.ocrConfig.configCount:
+-        8
++        9
+      values.ocrConfig.signers.1:
+-        "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF"
++        "eth:0x52b6D55A50118914BF8B7DbE0225258F92C89C0B"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ChainlinkAuthorizedForwarder (eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6) [ChainlinkAuthorizedForwarder]
+    +++ description: A Chainlink authorized forwarder that an oracle node uses to submit its signed reports onchain. It relays calls from its own authorized sender keys to a fixed target and holds no funds or price logic of its own.
+```
+
+```diff
+    contract Chainlink_rETH_ETH_Aggregator (eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d) [ChainlinkOCR2Aggregator] {
+    +++ description: A Chainlink OCR2 aggregator producing a price feed. Each update is the median of a report signed by a quorum (f+1) of its signers and relayed onchain by one of its transmitters, accepted only within a fixed min/max band. A colluding signer quorum can move the reported price anywhere within that band, while a transmitter only relays an already-signed report. Its owner sets the signer and transmitter sets and the quorum size, so it controls who can report the price.
+      values.getTransmitters.5:
+-        "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6"
++        "eth:0xF38326579519377178725A741C35999E8051e907"
+      values.latestConfigDetails.configCount:
+-        2
++        3
+      values.latestConfigDetails.blockNumber:
+-        22033822
++        26654063
+      values.latestConfigDetails.configDigest:
+-        "0x00019e55be9064246f399af0a3d969ce600228fc619c23c923eb8c0468d1834c"
++        "0x00017ebc571f5e44ceb6207ae354d954a4fb77f7f8523a5d75dd02277894abb6"
+      values.latestConfigDigestAndEpoch.configDigest:
+-        "0x00019e55be9064246f399af0a3d969ce600228fc619c23c923eb8c0468d1834c"
++        "0x00017ebc571f5e44ceb6207ae354d954a4fb77f7f8523a5d75dd02277894abb6"
+      values.ocrConfig.configCount:
+-        2
++        3
+      values.ocrConfig.signers.5:
+-        "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF"
++        "eth:0xf4B2220EFFc3955b627E52389673418324F5d1CA"
+    }
+```
+
+```diff
+    contract ChainlinkAuthorizedForwarder (eth:0xE62Efa5462961055757C63931a15601545E4d273) [ChainlinkAuthorizedForwarder] {
+    +++ description: A Chainlink authorized forwarder that an oracle node uses to submit its signed reports onchain. It relays calls from its own authorized sender keys to a fixed target and holds no funds or price logic of its own.
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"}
+    }
+```
+
+```diff
+    contract ChainlinkAuthorizedForwarder (eth:0xF38326579519377178725A741C35999E8051e907) [ChainlinkAuthorizedForwarder] {
+    +++ description: A Chainlink authorized forwarder that an oracle node uses to submit its signed reports onchain. It relays calls from its own authorized sender keys to a fixed target and holds no funds or price logic of its own.
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"}
+    }
+```
+
+```diff
+    EOA (eth:0xf4B2220EFFc3955b627E52389673418324F5d1CA) {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"}
+    }
+```
+
+## Source code changes
+
+```diff
+.../dev/null                                       | 468 ---------------------
+ 1 file changed, 468 deletions(-)
+```
+
 Generated with discovered.json: 0x4b9a0507af94ada33f39a85e535945b63701bfbe
 
 # Diff at Mon, 14 Dec 2026 17:52:46 GMT:

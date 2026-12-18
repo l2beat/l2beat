@@ -16,12 +16,37 @@ const formatPips = (pips: number): string => `${pips / 10000}%`
 const formatUni = (amount: string): string =>
   (BigInt(amount) / 10n ** 18n).toLocaleString('en-US')
 
+// The V4FeePolicy delegates each hook's protocol fee to the ruleset
+// governance assigned to it; address(0) keys hookless pools and address(1)
+// hooked pools with a static LP fee and no custom accounting.
+const rulesets = discovery.getContractValue<Record<string, string>>(
+  'V4FeePolicy',
+  'rulesets',
+)
+const ZERO_ADDRESS = 'eth:0x0000000000000000000000000000000000000000'
+const NATIVE_MATH_POOL_SENTINEL =
+  'eth:0x0000000000000000000000000000000000000001'
+const hookRulesetCount = Object.entries(rulesets).filter(
+  ([hook, ruleset]) =>
+    hook !== ZERO_ADDRESS &&
+    hook !== NATIVE_MATH_POOL_SENTINEL &&
+    ruleset !== ZERO_ADDRESS,
+).length
+
+// The prose describes hookless pools as priced on the static curve.
+if (
+  rulesets[ZERO_ADDRESS] !==
+  discovery.getContract('V4StaticCurveRuleset').address
+) {
+  throw new Error('Hookless pools use another ruleset: update the description')
+}
+
 // Piecewise-linear schedule for hookless pools: buckets ascend by LP-fee
 // floor; within a bucket the per-direction fee is
 // alphaPips + betaPips * (lpFee - lpFeeFloor) / 1e6.
 type FeeBucket = { lpFeeFloor: number; alphaPips: number; betaPips: number }
 const feeBuckets = discovery.getContractValue<FeeBucket[]>(
-  'V4FeePolicy',
+  'V4StaticCurveRuleset',
   'feeBucket',
 )
 const bucketFee = (lpFee: number): number => {
@@ -42,18 +67,16 @@ if (saturationBucket === undefined) {
   throw new Error('Fee schedule no longer saturates: update the description')
 }
 
-// The prose claims hooked pools currently pay no protocol fee by default.
-// That holds only while the unclassified default is zero and hooked pools are
-// excluded from the bucket schedule; fail loudly rather than misdescribe.
+// The prose claims hooked pools without a ruleset pay no protocol fee unless
+// their hook declares one. That holds only while the default fee is zero and
+// no ruleset covers native-math hooked pools; fail loudly rather than
+// misdescribe.
 const defaultFee = discovery.getContractValue<number>(
   'V4FeePolicy',
   'defaultFee',
 )
-const hookedNativeMathFeeOn = discovery.getContractValue<boolean>(
-  'V4FeePolicy',
-  'isHookedNativeMathFeeOn',
-)
-if (defaultFee !== 0 || hookedNativeMathFeeOn) {
+const nativeMathRuleset = rulesets[NATIVE_MATH_POOL_SENTINEL] ?? ZERO_ADDRESS
+if (defaultFee !== 0 || nativeMathRuleset !== ZERO_ADDRESS) {
   throw new Error(
     'Hooked pools are no longer fee-free by default: update the description',
   )
@@ -109,6 +132,7 @@ export const uniswapv4: BaseProject = {
         feeExample005: formatPips(bucketFee(500)),
         feeExample03: formatPips(bucketFee(3000)),
         feeSaturationTier: formatPips(saturationBucket.lpFeeFloor),
+        hookRulesetCount: hookRulesetCount.toLocaleString('en-US'),
         hookedPoolFee: 'no protocol fee',
       },
     ),

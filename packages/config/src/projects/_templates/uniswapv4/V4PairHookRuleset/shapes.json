@@ -1,0 +1,14 @@
+{
+  "V4StablePairHookRuleset": {
+    "hash": "0x2a6407cd1648f3045dfae1c62716b3fa5f33365156a7db1997ac8f7e41ff197f",
+    "address": "eth:0xa7dCAf684a8E283FADC00dF49edDa8ceaE4814d1",
+    "chain": "ethereum",
+    "blockNumber": 26551940
+  },
+  "V4VolatilePairHookRuleset": {
+    "hash": "0xb4b5e7dba3ac9767d3461cde78dbc620f8a370831f5fbbd3023ee114ef6cedec",
+    "address": "eth:0x301948233C327B910d73DFa2fEefeB5200ff4B9e",
+    "chain": "ethereum",
+    "blockNumber": 26551940
+  }
+}

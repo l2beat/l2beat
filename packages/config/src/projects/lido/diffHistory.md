@@ -1,3 +1,36 @@
+Generated with discovered.json: 0xb2f6be6095077cb79af0998f9c25ca3262a0e46b
+
+# Diff at Fri, 18 Dec 2026 15:52:30 GMT:
+
+- id: c72c0b70
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1797289629
+- current timestamp: 1797608807
+
+## Description
+
+StVaultsCommittee and TreasuryManagementCommittee each replace one signer; thresholds unchanged.
+
+## Watched changes
+
+```diff
+    contract StVaultsCommittee (eth:0x18A1065c81b0Cc356F1b1C843ddd5E14e4AefffF) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x2d55aD2742d98961D0c6E68C6372a19614357708"
++        "eth:0x71915506EDB2A48B670DfC59f235220926A59322"
+    }
+```
+
+```diff
+    contract TreasuryManagementCommittee (eth:0xa02FC823cCE0D016bD7e17ac684c9abAb2d6D647) [GnosisSafe] {
+    +++ description: Multisig of the Lido DAO Treasury Management Committee.
+      values.$members.1:
+-        "eth:0xF3d5Fdb50154B1b3047F311485780Baa1D770492"
++        "eth:0x1902C98583CE1ec467242fB013FD941C8841C390"
+    }
+```
+
 Generated with discovered.json: 0x466463778daf927755e0d7299c597bc6ff770189
 
 # Diff at Tue, 15 Dec 2026 23:35:53 GMT:

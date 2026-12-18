@@ -1,6 +1,6 @@
 {
   "name": "zora",
-  "timestamp": 1796906280,
+  "timestamp": 1797608486,
   "configHash": "0xee64f9147558926e3037e98e3cb99f43dc877e16685bf47a3c36d706a2796bef",
   "entries": [
     {
@@ -281,8 +281,8 @@
         "l2Sender": "eth:0x000000000000000000000000000000000000dEaD",
         "params": {
           "prevBaseFee": 1000000000,
-          "prevBoughtGas": 588546,
-          "prevBlockNum": 26593307
+          "prevBoughtGas": 516982,
+          "prevBlockNum": 26650809
         },
         "paused": false,
         "proofMaturityDelaySeconds": 604800,
@@ -452,13 +452,18 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 11 (36%)",
-        "nonce": 405,
+        "nonce": 409,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
         "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": "GnosisSafeProxy",
         "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": "GnosisSafe"
       }
+    },
+    {
+      "address": "eth:0x4b705D1195EF91423CAE924dCC69C92B29B05ea8",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe",
@@ -549,14 +554,14 @@
           ]
         ],
         "$upgradeCount": 12,
-        "anchorGame": "eth:0x7d50CF06e238d1a0f3d9bD393eDCC4Fb78A7f235",
+        "anchorGame": "eth:0x1B69351441E8a8536F2aC0a5e1F35C5a4971FD64",
         "blacklistedGames": [],
         "disputeGameFactory": "eth:0xB0F15106fa1e473Ddb39790f197275BC979Aa37e",
         "disputeGameFinalityDelaySeconds": 302400,
         "ethLockbox": "eth:0xD8AE5D4abB3D69656FEFF511839dd839A551104c",
         "getAnchorRoot": [
-          "0x874b48689e2c8f09adaba1d4c48374e621670580d383d49dadf7c5b4d040e3ac",
-          54796064
+          "0xdb2175ca6248442c2f909b7335ce916865bc99e2e30a2c10260c11c61f18bd72",
+          55152848
         ],
         "getStartingAnchorRoot": {
           "root": "0x0da4462cd1b36cd4947cb82f9a307b776532841c14360e98082937b7cf401637",
@@ -1176,7 +1181,7 @@
         "game9Args": "0x",
         "game9Vm": "UNRESOLVED",
         "game9Weth": "UNRESOLVED",
-        "gameCount": 2379,
+        "gameCount": 2412,
         "initBondGame0": 0,
         "initBondGame1": 1,
         "initBondGame42": 0,
@@ -1187,7 +1192,7 @@
         "initVersion": 1,
         "owner": "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746",
         "permissionedGameArgs": "0xdead000000000000000000000000000000000000000000000000000000000000acc005dcd857b401e4732e6f7837135a22825cfa54027b388330415a34b2dba9e6d25895649eeff1f25e70aea14e0b9794e05d3a9bfbdeec9acd6bb1000000000000000000000000000000000000000000000000000000000076adf148247032092e7b0ecf5def611ad89eaf3fc888dd4a4962275df8c60a80d3a25faec5aa7de116a746",
-        "permissionedGamesTotal": 2379,
+        "permissionedGamesTotal": 2412,
         "proposerFromDGF": "eth:0x48247032092e7b0ecf5dEF611ad89eaf3fC888Dd",
         "proxyAdmin": "eth:0xD4ef175B9e72cAEe9f1fe7660a6Ec19009903b49",
         "proxyAdminOwner": "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746",
@@ -1405,6 +1410,7 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
+          "eth:0x4b705D1195EF91423CAE924dCC69C92B29B05ea8",
           "eth:0xF3313C48BD8E17b823d5498D62F37019dFEA647D",
           "eth:0xA0737fea60F0601A192E3d2c98865A883ab0bda2",
           "eth:0xa4000bDD2bB92ce6750b31F1eeda47Bd1cB8e6e4",
@@ -1422,8 +1428,8 @@
         "domainSeparator": "0x04d8b03931757beb3d5d2234a3218674c5274d5c0532403b2f9d22ee0cecb958",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "2 of 10 (20%)",
-        "nonce": 21,
+        "multisigThreshold": "2 of 11 (18%)",
+        "nonce": 22,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1663,7 +1669,7 @@
         "FLOOR_CALLDATA_OVERHEAD": 40,
         "initVersion": 3,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292640106",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292640113",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -1921,7 +1927,7 @@
         "proxyAdmin": "eth:0xD4ef175B9e72cAEe9f1fe7660a6Ec19009903b49",
         "proxyAdminOwner": "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746",
         "symbol": "WETH",
-        "totalSupply": 35,
+        "totalSupply": 68,
         "version": "2.0.0"
       },
       "implementationNames": {
@@ -2830,8 +2836,8 @@
     "opstack/SuperchainConfigFake_expiry": "0x0b7f77df80d54ec62e70b2baa4cadfc7ac29a79be6ceaae3ce2d8a39017e71ec",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26599845 },
-  "permissionsConfigHash": "0x5b9a2b362071f2e2c87193283e58d70b833f3bcfd5ac907c8d6540d046464189",
+  "usedBlockNumbers": { "ethereum": 26658194 },
+  "permissionsConfigHash": "0x1ab34a45734ce1d794daa4ddb14069f6021b0c2893ce34177bcb5a2ede036b5d",
   "permissions": {
     "eth:0x48247032092e7b0ecf5dEF611ad89eaf3fC888Dd": {
       "receivedPermissions": [

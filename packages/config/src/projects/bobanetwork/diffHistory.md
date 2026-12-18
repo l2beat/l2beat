@@ -1,3 +1,41 @@
+Generated with discovered.json: 0x109fedfee7fd8450f4b697bccee8d18fa219bef2
+
+# Diff at Fri, 18 Dec 2026 15:43:02 GMT:
+
+- id: aeb2e232
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1794868564
+- current timestamp: 1797608493
+
+## Description
+
+Boba Multisig adds four signers and goes from 2/3 to 2/7.
+
+## Watched changes
+
+```diff
+    contract Boba Multisig (eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0xA92F0d85E5E3B26a8DD6424261aC846D76C8a478"
+      values.$members.1:
++        "eth:0x138A67Efce304F31c1c64C1f8Bd8Da5d3D2a711C"
+      values.$members.2:
++        "eth:0x7849410af33bC312Af105365C9A6183f0c1F0283"
+      values.$members.3:
++        "eth:0xE27F6F8db541d1d6E1b390E16F9d54822F2ae23C"
+      values.multisigThreshold:
+-        "2 of 3 (67%)"
++        "2 of 7 (29%)"
+    }
+```
+
+```diff
++   Status: CREATED
+    EOA (eth:0xA92F0d85E5E3B26a8DD6424261aC846D76C8a478)
+    +++ description: None
+```
+
 Generated with discovered.json: 0x144cd430f0c231a6e935886ced9b7ce7a08546ca
 
 # Diff at Thu, 17 Dec 2026 09:53:17 GMT:

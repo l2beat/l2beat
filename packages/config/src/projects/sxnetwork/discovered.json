@@ -1,6 +1,6 @@
 {
   "name": "sxnetwork",
-  "timestamp": 1794868716,
+  "timestamp": 1797609691,
   "configHash": "0x6aabb49f1fa4cf86a0417af49369eef99a6043493c01e76ef3b348f63c3014c3",
   "entries": [
     {
@@ -185,13 +185,13 @@
         "confirmPeriodBlocks": 45818,
         "currentRequiredStake": "100000000000000000",
         "extraChallengeTimeBlocks": 0,
-        "firstUnresolvedNode": 24201,
+        "firstUnresolvedNode": 24211,
         "inbox": "eth:0xEa83E8907C89Bc0D9517632f0ba081972E328631",
         "isERC20Enabled": false,
         "isPostBoLD": false,
         "lastStakeBlock": 24571362,
-        "latestConfirmed": 24200,
-        "latestNodeCreated": 24200,
+        "latestConfirmed": 24210,
+        "latestNodeCreated": 24210,
         "loserStakeEscrow": "eth:0x0000000000000000000000000000000000000000",
         "minimumAssertionPeriod": 21600,
         "outbox": "eth:0xB360b2f57c645E847148d7C479b7468AbF6F707d",
@@ -495,7 +495,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 2 (100%)",
-        "nonce": 1,
+        "nonce": 11,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -544,6 +544,11 @@
       "implementationNames": {
         "eth:0x8Faa21891B0b928afEbd5314D1D313f8f7B34DaC": "OneStepProofEntry"
       }
+    },
+    {
+      "address": "eth:0x96F8A506F96605C7B1d786E68AF18ab92339fD91",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "RollupEventInbox",
@@ -635,7 +640,7 @@
           "eth:0x9f1045201f8b9D0b12f6d1e40e8B8e6c047A81E3"
         ],
         "allowedOutboxList": ["eth:0xB360b2f57c645E847148d7C479b7468AbF6F707d"],
-        "delayedMessageCount": 2990,
+        "delayedMessageCount": 3151,
         "inboxHistory": [
           "eth:0xEa83E8907C89Bc0D9517632f0ba081972E328631",
           "eth:0x9f1045201f8b9D0b12f6d1e40e8B8e6c047A81E3"
@@ -645,8 +650,8 @@
         "outboxHistory": ["eth:0xB360b2f57c645E847148d7C479b7468AbF6F707d"],
         "rollup": "eth:0x36c6C69A6186D4475fc5c21181CD980Bd6E5e11F",
         "sequencerInbox": "eth:0xD80a805c86C14c879420eC6acb366D04D318fC0C",
-        "sequencerMessageCount": 26569,
-        "sequencerReportedSubMessageCount": 11219829
+        "sequencerMessageCount": 29589,
+        "sequencerReportedSubMessageCount": 11965698
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -696,7 +701,7 @@
         "$members": [
           "eth:0x615682E7ae61a1458B2507Da1CD3BAC3eED7B7dF",
           "eth:0x62ea938a30826c8794C8B8BbA775B91cAE3B849A",
-          "eth:0xceB13236BA93f2a822Ea400EB2d6132E62bE9E84",
+          "eth:0x96F8A506F96605C7B1d786E68AF18ab92339fD91",
           "eth:0x8C773CAF4adFCBB720404De9D6BB92ab3DFbF7a2",
           "eth:0x86135362aAAf5C00E51b003fb00A34c72A88027A"
         ],
@@ -707,7 +712,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 8,
+        "nonce": 9,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -834,11 +839,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xceB13236BA93f2a822Ea400EB2d6132E62bE9E84",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "OneStepProverMath",
       "address": "eth:0xCf4b98cFF2976E4eb579B9498f398b5bd279A6eD",
       "type": "Contract",
@@ -911,7 +911,7 @@
         ],
         "$precompilesIncomplete": true,
         "$upgradeCount": 2,
-        "batchCount": 26569,
+        "batchCount": 29589,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
         "batchPosters": [
           "eth:0x0181F0f0260Ac4149CA7Abf6c53d3E8053f95715",
@@ -948,7 +948,7 @@
         "rollup": "eth:0x36c6C69A6186D4475fc5c21181CD980Bd6E5e11F",
         "sequencerVersion": "0x88",
         "setIsBatchPosterCount": 5,
-        "totalDelayedMessagesRead": 2990,
+        "totalDelayedMessagesRead": 3151,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -1875,8 +1875,8 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301",
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26430632, "sxnetwork": 11219851 },
-  "permissionsConfigHash": "0x2949aab9ec4e88c0212a80bca93f22902a3ea4ae880b7137f0f3df06e9b6f062",
+  "usedBlockNumbers": { "ethereum": 26658294, "sxnetwork": 11965957 },
+  "permissionsConfigHash": "0xd0479efeb4a4ede69a8a64d5e1f70887f979819487d649d3860bdafd557e3e2d",
   "permissions": {
     "eth:0x0181F0f0260Ac4149CA7Abf6c53d3E8053f95715": {
       "receivedPermissions": [

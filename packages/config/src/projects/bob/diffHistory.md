@@ -1,3 +1,37 @@
+Generated with discovered.json: 0xc2b393e574707b5da1f3a3b9517f82ce00a24581
+
+# Diff at Fri, 18 Dec 2026 16:11:16 GMT:
+
+- id: 63fd245b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1796906280
+- current timestamp: 1797610209
+
+## Description
+
+RISC Zero governance routes selector 0x2f34b762 of the shared RiscZeroVerifierRouter to its new Groth16 verifier (v3.2.0, behind an emergency stop). BOB's Kailua path stopped using the router on 2026-09-16, so this route joins the two added since then in ignoreRelatives and its verifier is not discovered.
+
+## Watched changes
+
+```diff
+    contract TimelockController (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 3d.
++++ description: since the RiscZeroVerifierRouter does not emit events on verifier changes, we watch the single upstream permissioned address.
+      values.callsExecuted.23:
++        {"id":"0xf213f0b68b83b1b8d7dc72400e115a7570b1217689120af097d4b819d9acf66a","index":0,"target":"eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319","value":0,"data":"0xd0a6af302f34b7620000000000000000000000000000000000000000000000000000000000000000000000000000000067ec624d32d58ae15e867411204a2d1d7cec2069"}
+    }
+```
+
+```diff
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
++++ severity: MEDIUM
+      values.verifier_2f34b762:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069"
+    }
+```
+
 Generated with discovered.json: 0x40853a26e03a643de707224fe54fa0c2d7f959ca
 
 # Diff at Thu, 17 Dec 2026 10:59:14 GMT:

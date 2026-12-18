@@ -1,0 +1,4 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Protocol-fee ruleset for Uniswap v4 pair hook pools: it reads an LP fee from the hook's fee configuration of the pool and asks the calling V4FeePolicy for the fee of a hookless pool with that LP fee. It has no state and no admin."
+}

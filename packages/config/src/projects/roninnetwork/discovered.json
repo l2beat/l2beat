@@ -1,7 +1,7 @@
 {
   "name": "roninnetwork",
-  "timestamp": 1796906280,
-  "configHash": "0x624382bbe64c3cbb7af6a18b8e4611dc34f5907b20ed2af1d6fbfb9f71f73954",
+  "timestamp": 1797610217,
+  "configHash": "0x7d72679d34ff2b53dc388d23cce13c926e3d456cc2a641de44ff7d27d5ee1a4e",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -232,6 +232,13 @@
             "target": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
             "value": 0,
             "data": "0xd0a6af30e71e6620000000000000000000000000000000000000000000000000000000000000000000000000000000005144a37e65fd032f628663cb21e16490378a8630"
+          },
+          {
+            "id": "0xf213f0b68b83b1b8d7dc72400e115a7570b1217689120af097d4b819d9acf66a",
+            "index": 0,
+            "target": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+            "value": 0,
+            "data": "0xd0a6af302f34b7620000000000000000000000000000000000000000000000000000000000000000000000000000000067ec624d32d58ae15e867411204a2d1d7cec2069"
           }
         ],
         "callsScheduled": [
@@ -591,14 +598,14 @@
           ]
         ],
         "$upgradeCount": 11,
-        "anchorGame": "eth:0x5d758e728766B7435bf29c55A3c0C30dD816F65b",
+        "anchorGame": "eth:0x9b12781ed632B2f12926261e9a8a94e1BDc78F14",
         "blacklistedGames": [],
         "disputeGameFactory": "eth:0x45dA2CD511DA5FEAa535eBF166E628314a65843a",
         "disputeGameFinalityDelaySeconds": 302400,
         "ethLockbox": "eth:0xbECCA5bf9f66Af15A892b432AF0C1e807E22d3Bd",
         "getAnchorRoot": [
-          "0x2fe6be608a59cabc5bc5d1a66b387cf6eeb61cc006f802a4f2c09056748e0565",
-          64413278
+          "0xce7b27fbc8237448ae53cd7e7a0dfd512544b129176058298c478abc9563aad6",
+          64759672
         ],
         "getStartingAnchorRoot": {
           "root": "0xdead000000000000000000000000000000000000000000000000000000000000",
@@ -841,7 +848,7 @@
         "proxyAdmin": "eth:0x757077Ddf12B652430DCE8fF3e4c749F5Ca861fC",
         "proxyAdminOwner": "eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607",
         "symbol": "WETH",
-        "totalSupply": 17,
+        "totalSupply": 33,
         "version": "2.0.0"
       },
       "implementationNames": {
@@ -1409,7 +1416,7 @@
         "game9Args": "0x",
         "game9Vm": "UNRESOLVED",
         "game9Weth": "UNRESOLVED",
-        "gameCount": 425,
+        "gameCount": 441,
         "initBondGame0": 0,
         "initBondGame1": 1,
         "initBondGame42": 0,
@@ -1420,7 +1427,7 @@
         "initVersion": 1,
         "owner": "eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607",
         "permissionedGameArgs": "0x038512e02c4c3f7bdaec27d00edf55b7155e0905301e1a88083e4e0a6764d54cacc005dcd857b401e4732e6f7837135a22825cfa0b95ff1d1b113bac3e29ac0bbf2089126c9ae81a2562ae2fb030274e3ceb63fcd32c232ab0fcec6d00000000000000000000000000000000000000000000000000000000000007e4d379de941e78ab394d4d4917fcce1cc45b6cd6204a4962275df8c60a80d3a25faec5aa7de116a746",
-        "permissionedGamesTotal": 222,
+        "permissionedGamesTotal": 238,
         "proposerFromDGF": "eth:0xD379de941E78Ab394d4D4917FcCE1CC45b6cd620",
         "proxyAdmin": "eth:0x757077Ddf12B652430DCE8fF3e4c749F5Ca861fC",
         "proxyAdminOwner": "eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607",
@@ -1530,7 +1537,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 11 (36%)",
-        "nonce": 405,
+        "nonce": 409,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -2357,7 +2364,7 @@
         "owner": "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "verifier_242f9d5b": "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782",
-        "verifier_2f34b762": "eth:0x0000000000000000000000000000000000000000",
+        "verifier_2f34b762": "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069",
         "verifier_310fe598": "eth:0x44c220f0598345195cE99AD6A57aDfFcb9Ea33e7",
         "verifier_73c457ba": "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696",
         "verifier_8b38038c": "eth:0x9660bD6dCDf455DCFb30c07c642Ab22E7Cb89F50",
@@ -2625,7 +2632,7 @@
         "decimals": 18,
         "name": "Wrapped Ether",
         "symbol": "WETH",
-        "totalSupply": "2170190900643020280958954"
+        "totalSupply": "2143604200659338406853178"
       },
       "implementationNames": {
         "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": "WETH9"
@@ -5261,7 +5268,7 @@
     "taiko/RiscZeroGroth16Verifier": "0x5a8e570685c41094b4b892489bb6a8f0f7509e1e71111612b374075e6bc5e562",
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26599845 },
+  "usedBlockNumbers": { "ethereum": 26658338 },
   "permissionsConfigHash": "0x314fd2a3e7eb5cfb108b45a911ff2eb2436e582cd24cd245cbb59b858e3212e3",
   "permissions": {
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {

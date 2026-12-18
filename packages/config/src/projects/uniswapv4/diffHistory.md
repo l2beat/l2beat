@@ -1,3 +1,107 @@
+Generated with discovered.json: 0x8dbcec436681dad47e4c1ea65648fe7dd0161265
+
+# Diff at Fri, 18 Dec 2026 17:20:58 GMT:
+
+- id: 1f1f59de
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1787836675
+- current timestamp: 1797614394
+
+## Description
+
+Governance replaces the V4FeePolicy behind the V4FeeAdapter. The new policy delegates each hook's protocol fee to a ruleset contract that its fee setter, the Timelock, assigns. In its deployment block, before handing both roles to the Timelock, the deployer assigned rulesets to 573 hooks and to hookless pools (address(0)): 562 hooks got the V4AggregatorHookRuleset, 9 hooks and hookless pools the V4StaticCurveRuleset, which keeps the previous fee-bucket schedule unchanged, and one hook each the stable- and volatile-pair rulesets. New templates for the policy (V4FeePolicy_v2) and the four rulesets; the rulesets field follows every assignment.
+
+## Watched changes
+
+```diff
+    contract Timelock (eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC) [uniswapv3/Timelock] {
+    +++ description: Compound-style timelock. Its admin can queue, cancel, and execute transactions. A queued transaction becomes executable after 2d and remains executable for a 14d grace period. The delay can be changed only through the timelock itself and must remain between 2d and 1mo. After the one-time admin initialization path has been used, changing the admin requires a timelocked self-call; there is no emergency bypass.
+      directlyReceivedPermissions.4:
+-        {"permission":"interact","from":"eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314","description":"can replace the fee setter of the V4FeePolicy and transfer its owner role.","role":".owner"}
+      directlyReceivedPermissions.5:
+-        {"permission":"interact","from":"eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314","description":"configures the protocol-fee schedule in the V4FeePolicy: the default fee, the fee buckets for hookless pools, hook family assignments, flag rules, and per-family or per-pair fees.","role":".feeSetter"}
+      directlyReceivedPermissions.8:
++        {"permission":"interact","from":"eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB","description":"assigns the protocol-fee ruleset contract of each hook (and of hookless pools) in the V4FeePolicy, and sets the default fee.","role":".feeSetter"}
+      directlyReceivedPermissions.9:
++        {"permission":"interact","from":"eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB","description":"can replace the fee setter of the V4FeePolicy and transfer its owner role.","role":".owner"}
+      directlyReceivedPermissions.10:
++        {"permission":"interact","from":"eth:0xeaa9e5a405F65C49A19bE5C2B02A3Eb2a0E63A13","description":"assigns the currency IDs in the V4AggregatorHookRuleset, which decide whether an aggregator hook pool pays the stable-pair or the volatile-pair protocol fee.","role":".owner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract V4FeePolicy (eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314) [uniswapv4/V4FeePolicy]
+    +++ description: Computes the protocol fee for Uniswap v4 pools. Hookless pools are priced from a piecewise-linear schedule of their LP fee (the fee buckets); hooked pools pay a fee only if their hook is classified - by the fee setter directly, or through self-reported flag rules - into a family with a configured fee. The fee setter configures the schedule and classifications; the owner can replace the fee setter.
+```
+
+```diff
+    contract GovernorBravo (eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3) [uniswapv3/GovernorBravoDelegate] {
+    +++ description: Upgradeable Governor Bravo governance proxy. Holders with more than the current proposal threshold of 1,000,000 UNI can create proposals. Voting begins 13,140 blocks after proposal creation and lasts 40,320 blocks; success requires more for-votes than against-votes and at least 40,000,000 UNI voting for. Successful proposals are queued in the configured timelock. The proxy admin can replace the implementation or nominate a new admin.
+      receivedPermissions.4:
+-        {"permission":"interact","from":"eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314","description":"can replace the fee setter of the V4FeePolicy and transfer its owner role.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}
+      receivedPermissions.5:
+-        {"permission":"interact","from":"eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314","description":"configures the protocol-fee schedule in the V4FeePolicy: the default fee, the fee buckets for hookless pools, hook family assignments, flag rules, and per-family or per-pair fees.","role":".feeSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB","description":"assigns the protocol-fee ruleset contract of each hook (and of hookless pools) in the V4FeePolicy, and sets the default fee.","role":".feeSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}
+      receivedPermissions.9:
++        {"permission":"interact","from":"eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB","description":"can replace the fee setter of the V4FeePolicy and transfer its owner role.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0xeaa9e5a405F65C49A19bE5C2B02A3Eb2a0E63A13","description":"assigns the currency IDs in the V4AggregatorHookRuleset, which decide whether an aggregator hook pool pays the stable-pair or the volatile-pair protocol fee.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}
+    }
+```
+
+```diff
+    contract V4FeeAdapter (eth:0x89A5D5bF00a27D55c02951E49078a5C5771051dB) [uniswapv4/V4FeeAdapter] {
+    +++ description: Protocol fee controller for a configured Uniswap v4 pool manager. Anyone can ask it to apply the protocol fee computed by the configured policy contract to a pool, and to collect accrued protocol fees to its fixed recipient. The fee setter can override the fee for individual pools; the owner can replace the policy contract and the fee setter.
++++ description: Contract that computes the protocol fee a pool should carry whenever an update is triggered for it.
+      values.policy:
+-        "eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314"
++        "eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract V4VolatilePairHookRuleset (eth:0x301948233C327B910d73DFa2fEefeB5200ff4B9e) [uniswapv4/V4PairHookRuleset]
+    +++ description: Protocol-fee ruleset for Uniswap v4 pair hook pools: it reads an LP fee from the hook's fee configuration of the pool and asks the calling V4FeePolicy for the fee of a hookless pool with that LP fee. It has no state and no admin.
+```
+
+```diff
++   Status: CREATED
+    contract V4StaticCurveRuleset (eth:0x6d01c9682925CfffC483872F27135Bfcec839f68) [uniswapv4/V4StaticCurveRuleset]
+    +++ description: Protocol-fee ruleset for Uniswap v4 pools that prices a pool's LP fee on a piecewise-linear schedule (the fee buckets). The schedule is fixed at deployment and has no admin. It reverts for dynamic-fee pools, so their fee update fails and they keep the fee last applied to them.
+```
+
+```diff
++   Status: CREATED
+    contract V4StablePairHookRuleset (eth:0xa7dCAf684a8E283FADC00dF49edDa8ceaE4814d1) [uniswapv4/V4PairHookRuleset]
+    +++ description: Protocol-fee ruleset for Uniswap v4 pair hook pools: it reads an LP fee from the hook's fee configuration of the pool and asks the calling V4FeePolicy for the fee of a hookless pool with that LP fee. It has no state and no admin.
+```
+
+```diff
++   Status: CREATED
+    contract V4FeePolicy (eth:0xbCe71080bAf207918941f8fE1a50CB43A1F00AcB) [uniswapv4/V4FeePolicy_v2]
+    +++ description: Computes the protocol fee for Uniswap v4 pools by delegating to ruleset contracts. The fee setter assigns a ruleset to each hook address: address(0) stands for hookless pools and address(1) for hooked pools with a static LP fee and no custom accounting. A hook without an assigned ruleset can declare itself its own ruleset; any other pool pays the default fee. The owner can replace the fee setter.
+```
+
+```diff
++   Status: CREATED
+    contract V4AggregatorHookRuleset (eth:0xeaa9e5a405F65C49A19bE5C2B02A3Eb2a0E63A13) [uniswapv4/V4AggregatorHookRuleset]
+    +++ description: Protocol-fee ruleset for Uniswap v4 aggregator hook pools. A pair whose two currencies share the same non-zero ID is a stable pair and pays STABLE_PAIR_FEE, any other pair pays VOLATILE_PAIR_FEE, both divided by the hook's own protocol-fee multiplier. The fees are fixed at deployment; the owner assigns the currency IDs.
+```
+
+## Source code changes
+
+```diff
+.../uniswapv4/.flat/V4AggregatorHookRuleset.sol    |  873 +++++++++++
+ .../{.flat@1787836675 => .flat}/V4FeePolicy.sol    | 1555 ++++----------------
+ .../uniswapv4/.flat/V4StablePairHookRuleset.sol    |  776 ++++++++++
+ .../uniswapv4/.flat/V4StaticCurveRuleset.sol       |  901 ++++++++++++
+ .../uniswapv4/.flat/V4VolatilePairHookRuleset.sol  |  796 ++++++++++
+ 5 files changed, 3641 insertions(+), 1260 deletions(-)
+```
+
 Generated with discovered.json: 0xed805ceec52e29bf1a3c276494bc66df9ea4e235
 
 # Diff at Mon, 14 Dec 2026 17:53:24 GMT:

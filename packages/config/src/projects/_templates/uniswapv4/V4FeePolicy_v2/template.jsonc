@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "V4FeePolicy",
+  "description": "Computes the protocol fee for Uniswap v4 pools by delegating to ruleset contracts. The fee setter assigns a ruleset to each hook address: address(0) stands for hookless pools and address(1) for hooked pools with a static LP fee and no custom accounting. A hook without an assigned ruleset can declare itself its own ruleset; any other pool pays the default fee. The owner can replace the fee setter.",
+  // address(1) is a key of rulesets, not a contract
+  "ignoreRelatives": ["NATIVE_MATH_POOL_SENTINEL"],
+  "fields": {
+    "owner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "can replace the fee setter of the V4FeePolicy and transfer its owner role."
+        }
+      ],
+      "severity": "HIGH"
+    },
+    "feeSetter": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "assigns the protocol-fee ruleset contract of each hook (and of hookless pools) in the V4FeePolicy, and sets the default fee."
+        }
+      ],
+      "severity": "HIGH"
+    },
+    "rulesets": {
+      "handler": {
+        "type": "event",
+        "select": "ruleset",
+        "groupBy": "hook",
+        "set": { "event": "ProtocolFeeRulesetChanged" }
+      },
+      "description": "Ruleset contract computing the protocol fee of each hook's pools, keyed by hook address. A zero address means none is assigned."
+    },
+    "defaultFee": {
+      "description": "Protocol fee of pools that no ruleset applies to."
+    }
+  }
+}

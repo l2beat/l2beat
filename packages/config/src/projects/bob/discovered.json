@@ -1,7 +1,7 @@
 {
   "name": "bob",
-  "timestamp": 1796906280,
-  "configHash": "0xe42640e96cb42992c8f680fc435b65565287e31ba07ffaad0c69ba5d2ffb324d",
+  "timestamp": 1797610209,
+  "configHash": "0x06a729d940f525f979482e7ecab7f2d904b89f11dc8166ede535c0e80c757c3b",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -91,7 +91,7 @@
         "proxyAdmin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
         "symbol": "WETH",
-        "totalSupply": 72,
+        "totalSupply": 138,
         "version": "2.0.0"
       },
       "implementationNames": {
@@ -353,6 +353,13 @@
             "target": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
             "value": 0,
             "data": "0xd0a6af30e71e6620000000000000000000000000000000000000000000000000000000000000000000000000000000005144a37e65fd032f628663cb21e16490378a8630"
+          },
+          {
+            "id": "0xf213f0b68b83b1b8d7dc72400e115a7570b1217689120af097d4b819d9acf66a",
+            "index": 0,
+            "target": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+            "value": 0,
+            "data": "0xd0a6af302f34b7620000000000000000000000000000000000000000000000000000000000000000000000000000000067ec624d32d58ae15e867411204a2d1d7cec2069"
           }
         ],
         "callsScheduled": [
@@ -1526,7 +1533,7 @@
         "params": {
           "prevBaseFee": 1000000000,
           "prevBoughtGas": 21000,
-          "prevBlockNum": 26592926
+          "prevBlockNum": 26651600
         },
         "paused": false,
         "proofMaturityDelaySeconds": 86400,
@@ -1587,7 +1594,7 @@
         "owner": "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "verifier_242f9d5b": "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782",
-        "verifier_2f34b762": "eth:0x0000000000000000000000000000000000000000",
+        "verifier_2f34b762": "eth:0x67eC624D32D58Ae15E867411204a2D1D7Cec2069",
         "verifier_310fe598": "eth:0x44c220f0598345195cE99AD6A57aDfFcb9Ea33e7",
         "verifier_73c457ba": "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696",
         "verifier_8b38038c": "eth:0x9660bD6dCDf455DCFb30c07c642Ab22E7Cb89F50",
@@ -1737,7 +1744,7 @@
         "game9Args": "0x",
         "game9Vm": "UNRESOLVED",
         "game9Weth": "UNRESOLVED",
-        "gameCount": 1538,
+        "gameCount": 1604,
         "initBondGame0": 0,
         "initBondGame1": 1,
         "initBondGame42": 0,
@@ -1748,7 +1755,7 @@
         "initVersion": 1,
         "owner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
         "permissionedGameArgs": "0x03682932cec7ce0a3874b19675a6bbc923054a7b321efc7d3835187b172494b6b6b6342ff75b4213cbf101c135f1fc33695acc13c9ac21acd8696b64270716528bf83630ea7a293c048d0cff3f0729117f44da6494dbf4d78e593d95000000000000000000000000000000000000000000000000000000000000ed887cb1022d30b9860c36b243e7b181a1d46f618c69c91482a96e9c2a104d9298d1980eccf8c4dc764e",
-        "permissionedGamesTotal": 680,
+        "permissionedGamesTotal": 746,
         "proposerFromDGF": "eth:0x7cB1022D30b9860C36b243E7B181A1d46f618C69",
         "proxyAdmin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
@@ -2477,14 +2484,14 @@
           ]
         ],
         "$upgradeCount": 13,
-        "anchorGame": "eth:0xb540FB00768d613d72aD969CB91ECA2DEb92C08D",
+        "anchorGame": "eth:0x2F61214437eaF529b82A648c6Eb6Dd31f734Fb3b",
         "blacklistedGames": [],
         "disputeGameFactory": "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
         "disputeGameFinalityDelaySeconds": 43200,
         "ethLockbox": "eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688",
         "getAnchorRoot": [
-          "0xcc7f1a9212d837bc10247c2046a86fcfea067d157ee8d3a70b4bbb8f24eb913d",
-          41972764
+          "0x088a5f84c5e47c681697ece354933a5d249909337294e8f013c9860c278f1876",
+          42329590
         ],
         "getStartingAnchorRoot": {
           "root": "0xdead000000000000000000000000000000000000000000000000000000000000",
@@ -2767,7 +2774,7 @@
         "FLOOR_CALLDATA_OVERHEAD": 40,
         "initVersion": 3,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292660881",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292660886",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -4439,7 +4446,7 @@
     "taiko/RiscZeroGroth16Verifier": "0x5a8e570685c41094b4b892489bb6a8f0f7509e1e71111612b374075e6bc5e562",
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26599845 },
+  "usedBlockNumbers": { "ethereum": 26658337 },
   "permissionsConfigHash": "0x53f9c56b62ff75b1a90fde834a6f1c69251c5acbc9ac54995ec546b7a1ccdee1",
   "permissions": {
     "eth:0x08F9F14fF43E112B18c96f0986F28Cb1878f1D11": {

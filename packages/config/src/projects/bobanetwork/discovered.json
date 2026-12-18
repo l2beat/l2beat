@@ -1,6 +1,6 @@
 {
   "name": "bobanetwork",
-  "timestamp": 1794868564,
+  "timestamp": 1797608493,
   "configHash": "0x56182914f8e55ade5e9c72b61e84f9d78ad9fbc298396adb94f5bdf22ad4f67d",
   "entries": [
     {
@@ -10,6 +10,11 @@
     },
     {
       "address": "eth:0x0041E8023EDBD69B1631B7eb93EA96cdDAa691eF",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x138A67Efce304F31c1c64C1f8Bd8Da5d3D2a711C",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -263,13 +268,13 @@
           ]
         ],
         "$upgradeCount": 4,
-        "anchorGame": "eth:0xB82Bf638BB21638d8128b0581c80B99CECBa71cD",
+        "anchorGame": "eth:0x8A35066939e9cE0239afefC2Faf9AbB2Db1e6F24",
         "blacklistedGames": [],
         "disputeGameFactory": "eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852",
         "disputeGameFinalityDelaySeconds": 302400,
         "getAnchorRoot": [
-          "0x518d6fd51567d4e12c928e29218048ac04286bd14f9dddda7f59268533590060",
-          41625999
+          "0x673fe28f459dae68b962083799bb19e7fc8f18807581e53e9a49e6a9b8fb8cdd",
+          42997652
         ],
         "getStartingAnchorRoot": {
           "root": "0x2c34e864f2a351359bedec879d0541119ac2800e42a16eb45885b542edeb8b25",
@@ -455,6 +460,10 @@
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
+          "eth:0xA92F0d85E5E3B26a8DD6424261aC846D76C8a478",
+          "eth:0x138A67Efce304F31c1c64C1f8Bd8Da5d3D2a711C",
+          "eth:0x7849410af33bC312Af105365C9A6183f0c1F0283",
+          "eth:0xE27F6F8db541d1d6E1b390E16F9d54822F2ae23C",
           "eth:0xCCDEbe62f7378D5A931970A847cdf1EcFfc71C63",
           "eth:0x6976498e37E4941E167161fC3BC5191EEDc302ab",
           "eth:0xBEC9D08ddfb46F20f3a847180E6bC04c8Dc8aCb4"
@@ -465,8 +474,8 @@
         "domainSeparator": "0x3e1e6f01b53c63c1d9a6768542de75a2e5a4de16021b351a4e90bd9a948f99be",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 42,
+        "multisigThreshold": "2 of 7 (29%)",
+        "nonce": 45,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -584,7 +593,7 @@
         "FLOOR_CALLDATA_OVERHEAD": 40,
         "initVersion": 3,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292677185",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292677194",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -636,6 +645,11 @@
       "implementationNames": {
         "eth:0x6e598cec2701FfAA3c06175dc3Af0317a749a0Dc": "ProxyAdmin"
       }
+    },
+    {
+      "address": "eth:0x7849410af33bC312Af105365C9A6183f0c1F0283",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "OptimismPortal2",
@@ -723,7 +737,7 @@
         "params": {
           "prevBaseFee": 1000000000,
           "prevBoughtGas": 100000,
-          "prevBlockNum": 26417859
+          "prevBlockNum": 26643374
         },
         "paused": false,
         "proofMaturityDelaySeconds": 604800,
@@ -969,6 +983,35 @@
       "category": { "name": "Canonical Bridges", "priority": 2 }
     },
     {
+      "address": "eth:0xA92F0d85E5E3B26a8DD6424261aC846D76C8a478",
+      "type": "EOA",
+      "sourceHashes": [
+        "0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
+        "delegationManager": "eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+        "DOMAIN_VERSION": "1",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "EIP7702StatelessDeleGator",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0xA92F0d85E5E3B26a8DD6424261aC846D76C8a478",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getDeposit": 0,
+        "getDomainHash": "0xe3077acbb799d11e6804a6f2e166b7eb05faef9946bcfb8f6d606f4287c3c36a",
+        "getNonce": 0,
+        "NAME": "EIP7702StatelessDeleGator",
+        "PACKED_USER_OP_TYPEHASH": "0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18",
+        "VERSION": "1.3.0"
+      }
+    },
+    {
       "name": "MIPS",
       "address": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
       "type": "Contract",
@@ -1161,6 +1204,11 @@
       ]
     },
     {
+      "address": "eth:0xE27F6F8db541d1d6E1b390E16F9d54822F2ae23C",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xf115011037999B39F0f89A40722AC8887a5f0515",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1250,7 +1298,7 @@
         "game9Args": "0x",
         "game9Vm": "UNRESOLVED",
         "game9Weth": "UNRESOLVED",
-        "gameCount": 11969,
+        "gameCount": 12727,
         "initBondGame0": 0,
         "initBondGame1": 0,
         "initBondGame42": 0,
@@ -1261,7 +1309,7 @@
         "initVersion": 1,
         "owner": "eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4",
         "permissionedGameArgs": "0x033c000916b4a88cfffeceddd6cf0f4be3897a89195941e5a7c3f8209b4dbb6eacc005dcd857b401e4732e6f7837135a22825cfa38073f4d9100908e35ca6d85595d78c4eac3a4b143dbdd8194b85bdc89b3888efad70e275a6ee18f0000000000000000000000000000000000000000000000000000000000000120f115011037999b39f0f89a40722ac8887a5f051567b2426fb1ba42c6168e53e1e40e116a4e963d60",
-        "permissionedGamesTotal": 11969,
+        "permissionedGamesTotal": 12727,
         "proposerFromDGF": "eth:0xf115011037999B39F0f89A40722AC8887a5f0515",
         "proxyAdmin": "eth:0x6e598cec2701FfAA3c06175dc3Af0317a749a0Dc",
         "proxyAdminOwner": "eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4",
@@ -1584,6 +1632,58 @@
       "function systemConfig() view returns (address)",
       "function version() view returns (string)",
       "function xDomainMessageSender() view returns (address)"
+    ],
+    "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B": [
+      "constructor(address _delegationManager, address _entryPoint)",
+      "error ECDSAInvalidSignature()",
+      "error ECDSAInvalidSignatureLength(uint256 length)",
+      "error ECDSAInvalidSignatureS(bytes32 s)",
+      "error ExecutionFailed()",
+      "error InvalidEIP712NameLength()",
+      "error InvalidEIP712VersionLength()",
+      "error InvalidShortString()",
+      "error NotDelegationManager()",
+      "error NotEntryPoint()",
+      "error NotEntryPointOrSelf()",
+      "error NotSelf()",
+      "error StringTooLong(string str)",
+      "error UnauthorizedCallContext()",
+      "error UnsupportedCallType(bytes1 callType)",
+      "error UnsupportedExecType(bytes1 execType)",
+      "event EIP712DomainChanged()",
+      "event SentPrefund(address indexed sender, uint256 amount, bool success)",
+      "event SetDelegationManager(address indexed newDelegationManager)",
+      "event SetEntryPoint(address indexed entryPoint)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "function DOMAIN_VERSION() view returns (string)",
+      "function NAME() view returns (string)",
+      "function PACKED_USER_OP_TYPEHASH() view returns (bytes32)",
+      "function VERSION() view returns (string)",
+      "function addDeposit() payable",
+      "function delegationManager() view returns (address)",
+      "function disableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function enableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
+      "function entryPoint() view returns (address)",
+      "function execute(tuple(address target, uint256 value, bytes callData) _execution) payable",
+      "function execute(bytes32 _mode, bytes _executionCalldata) payable",
+      "function executeFromExecutor(bytes32 _mode, bytes _executionCalldata) payable returns (bytes[] returnData_)",
+      "function getDeposit() view returns (uint256)",
+      "function getDomainHash() view returns (bytes32)",
+      "function getNonce(uint192 _key) view returns (uint256)",
+      "function getNonce() view returns (uint256)",
+      "function getPackedUserOperationHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
+      "function getPackedUserOperationTypedDataHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
+      "function isDelegationDisabled(bytes32 _delegationHash) view returns (bool)",
+      "function isValidSignature(bytes32 _hash, bytes _signature) view returns (bytes4 magicValue_)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) view returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) view returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) view returns (bytes4)",
+      "function redeemDelegations(bytes[] _permissionContexts, bytes32[] _modes, bytes[] _executionCallDatas)",
+      "function supportsExecutionMode(bytes32 _mode) view returns (bool)",
+      "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
+      "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
     ],
     "eth:0x6D4528d192dB72E282265D6092F4B872f9Dff69e": [
       "constructor(address _libAddressManager, string _implementationName)"
@@ -2130,8 +2230,8 @@
     "opstack/SuperchainConfigFake_expiry": "0x0b7f77df80d54ec62e70b2baa4cadfc7ac29a79be6ceaae3ce2d8a39017e71ec",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26430619 },
-  "permissionsConfigHash": "0x54a9902b84a90819a68a66fb09ee4f40fe83403876707773f10ce28a1317fa3d",
+  "usedBlockNumbers": { "ethereum": 26658194 },
+  "permissionsConfigHash": "0x3a52a1e97b8141c084ee72fd84ba355d0411a82b55730bde755be881d4b918bd",
   "permissions": {
     "eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4": {
       "receivedPermissions": [

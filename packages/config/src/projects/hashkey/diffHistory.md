@@ -1,3 +1,103 @@
+Generated with discovered.json: 0x4b525412b0f37d89140f16b20ad4b191fc8ae876
+
+# Diff at Fri, 18 Dec 2026 16:11:07 GMT:
+
+- id: bb3d2a18
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1791965742
+- current timestamp: 1797610202
+
+## Description
+
+DisputeGameFactory upgraded from 1.0.1-beta.1 to 1.4.0, through an intermediate implementation. Apart from interfaces it never uses, its source differs from the known 1.4.0 only by three unused constants in the Constants library, so it is a second shape of opstack/DisputeGameFactory. Its owner moves from Hashkey Multisig 1 to Hashkey Multisig 3. DelayedWETH is upgraded to DelayedWETHSetOwner and back to the same implementation, which moves its owner from Hashkey Multisig 1 to Hashkey Multisig 2.
+
+## Watched changes
+
+```diff
+    contract DisputeGameFactory (eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50) [opstack/DisputeGameFactory] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them.
+      sourceHashes.1:
+-        "0x71f885d54da5ae8946517f732e71a54a05ab52a31144d3f43ed472f9388388dd"
++        "0x62241120a080fd6bc8d1e6fb0a4365148bc59dfcb33c7703b2afcd0a61408f96"
+      values.$implementation:
+-        "eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D"
++        "eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c"
+      values.$pastUpgrades.1:
++        ["2026-12-16T02:35:11.000Z","0x3caa7586d141331da3083bf196ca812319fe7033f993a5c29c782acd081c4bff",["eth:0xDaE06e9361BB1D8B8e3b3c2a3d1c4627E425ae62"]]
+      values.$pastUpgrades.2:
++        ["2026-12-16T02:36:35.000Z","0xe147e5de61541919210db00b73883a792ea3e12788f675cbf6e80fd831d85f51",["eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c"]]
+      values.$upgradeCount:
+-        1
++        3
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c"
++        "eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696"
+      values.version:
+-        "1.0.1-beta.1"
++        "1.4.0"
+      values.initVersion:
++        1
+      values.proxyAdmin:
++        "eth:0x7986eD289935A0F47FC434C00cDE309fE2c51f1C"
+      values.proxyAdminOwner:
++        "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f"
+      implementationNames.eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D:
+-        "DisputeGameFactory"
+      implementationNames.eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c:
++        "DisputeGameFactory"
+    }
+```
+
+```diff
+    contract Hashkey Multisig 2 (eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f) [NXV] {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0xBb70D595147A141e268532BFEF61A8c25054d26D","description":"can pull funds from the contract in case of emergency.","role":".owner"}
+    }
+```
+
+```diff
+    contract Hashkey Multisig 3 (eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696) [NXV] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50","description":"set the dispute game implementation and initial bond for any game type.","role":".owner"}
+    }
+```
+
+```diff
+    contract Hashkey Multisig 1 (eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50","description":"set the dispute game implementation and initial bond for any game type.","role":".owner"}
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0xBb70D595147A141e268532BFEF61A8c25054d26D","description":"can pull funds from the contract in case of emergency.","role":".owner"}
+    }
+```
+
+```diff
+    contract DelayedWETH (eth:0xBb70D595147A141e268532BFEF61A8c25054d26D) [opstack/DelayedWETH] {
+    +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.
+      values.$pastUpgrades.1:
++        ["2026-12-16T02:38:11.000Z","0x72aff06101e205cce6f8beb9ce2b29bd0af4e5ac2f314edb7e6f49d31cc75eea",["eth:0x914C18ABD79bdeA98135457A8169F13359F93289"]]
+      values.$pastUpgrades.2:
++        ["2026-12-16T02:39:23.000Z","0x5971030622517f40ad80c44985d7c34e9be654f24e429db21d6e7b75c1ccf2b1",["eth:0xB8566D805b8DD2E2EC41542A2dc4Af96855f75d8"]]
+      values.$upgradeCount:
+-        1
++        3
+      values.owner:
+-        "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c"
++        "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f"
+    }
+```
+
+## Source code changes
+
+```diff
+.../DisputeGameFactory/DisputeGameFactory.sol      | 2754 +++++++++++---------
+ 1 file changed, 1515 insertions(+), 1239 deletions(-)
+```
+
 Generated with discovered.json: 0xf82588b782b7505a3ad180563cf34bbd821c9b0b
 
 # Diff at Thu, 17 Dec 2026 14:13:33 GMT:

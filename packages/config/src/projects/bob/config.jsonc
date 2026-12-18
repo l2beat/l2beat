@@ -136,7 +136,11 @@
         "untilTimestamp": 1789547003
       },
       // routes added after the Kailua path retired, not part of BOB's system
-      "ignoreRelatives": ["verifier_8b38038c", "verifier_e71e6620"]
+      "ignoreRelatives": [
+        "verifier_8b38038c",
+        "verifier_e71e6620",
+        "verifier_2f34b762"
+      ]
     },
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       // RISC Zero governance timelock: owner of the RiscZeroVerifierRouter used by

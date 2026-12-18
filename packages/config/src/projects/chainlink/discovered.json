@@ -1,6 +1,6 @@
 {
   "name": "chainlink",
-  "timestamp": 1788261539,
+  "timestamp": 1797608727,
   "configHash": "0x2b86a003b09a0d3103f1aed20373ea845cea7cf4de8e98609e38190318586c89",
   "entries": [
     {
@@ -229,7 +229,7 @@
         ],
         "multisigThreshold": "4 of 9 (44%)",
         "NAME": "Gnosis Safe",
-        "nonce": 2214,
+        "nonce": 2270,
         "VERSION": "1.1.1"
       },
       "implementationNames": {
@@ -332,7 +332,7 @@
         "latestConfigDigestAndEpoch": {
           "scanLogs": false,
           "configDigest": "0x00015fb1bf262779af44a451aaa926c8e0f02c1f012c0cd445ef41c0b50b818e",
-          "epoch": 21735
+          "epoch": 74646
         },
         "linkAvailableForPayment": 0,
         "maxAnswer": "95780971304118053647396689196894323976171195136475135",
@@ -523,11 +523,6 @@
       "implementationNames": {
         "eth:0x35a06994a99B335b700bB3c875408489a9F8BbeF": "AuthorizedForwarder"
       }
-    },
-    {
-      "address": "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "name": "ChainlinkAuthorizedForwarder",
@@ -1061,7 +1056,7 @@
         "getTimestamp": [],
         "getTransmitters": [
           "eth:0xC917E3BF6c211b326ffD4ed13E7D9a67682095CA",
-          "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6",
+          "eth:0xE62Efa5462961055757C63931a15601545E4d273",
           "eth:0x4CB67cfee180B6B73B70c7B3fC162E5FCF6532f1",
           "eth:0x9A5B545aA8B6289288E529c4099B0CcA62bcB708",
           "eth:0x6D53d5E35F5226a1613877e071b81217387aC6B5",
@@ -1097,23 +1092,23 @@
           "gasLimit": 450000
         },
         "latestConfigDetails": {
-          "configCount": 8,
-          "blockNumber": 25557130,
-          "configDigest": "0x0001e754045b2e3624f54e63b92d76f6f94eda08059db3ae9ed57b8b245f1750"
+          "configCount": 9,
+          "blockNumber": 26654040,
+          "configDigest": "0x000131c7ed861bf24f5ec297a9bde56fb1bd7c4e677927e400f917412f81e0a7"
         },
         "latestConfigDigestAndEpoch": {
           "scanLogs": false,
-          "configDigest": "0x0001e754045b2e3624f54e63b92d76f6f94eda08059db3ae9ed57b8b245f1750",
-          "epoch": 21748
+          "configDigest": "0x000131c7ed861bf24f5ec297a9bde56fb1bd7c4e677927e400f917412f81e0a7",
+          "epoch": 281
         },
         "linkAvailableForPayment": 0,
         "maxAnswer": "95780971304118053647396689196894323976171195136475135",
         "minAnswer": 1,
         "ocrConfig": {
-          "configCount": 8,
+          "configCount": 9,
           "signers": [
             "eth:0x5213f6F0f0bC40B8db5FE9124984B82Ce00d6004",
-            "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF",
+            "eth:0x52b6D55A50118914BF8B7DbE0225258F92C89C0B",
             "eth:0x9630a8FEA21c69De3790Fde207c4465E67966F2C",
             "eth:0xd76f52789321183E08799F34A2AD9c812A95A5B1",
             "eth:0x8DCCa28d562157271b085632610d1Bd878690902",
@@ -1258,36 +1253,6 @@
       "address": "eth:0x9630a8FEA21c69De3790Fde207c4465E67966F2C",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "ChainlinkAuthorizedForwarder",
-      "address": "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6",
-      "type": "Contract",
-      "template": "ChainlinkAuthorizedForwarder",
-      "sourceHashes": [
-        "0x4198dde0cd91af6f24438bb3be1a2a42b5a558a282a2f304a2f17337655be71a"
-      ],
-      "proxyType": "immutable",
-      "description": "A Chainlink authorized forwarder that an oracle node uses to submit its signed reports onchain. It relays calls from its own authorized sender keys to a fixed target and holds no funds or price logic of its own.",
-      "deployerAddress": "eth:0xD436f206292591a5f823AccBa76DE2e9C14C8e8f",
-      "sinceTimestamp": 1715094239,
-      "sinceBlock": 19818964,
-      "values": {
-        "$bytecodeAddresses": [
-          "eth:0x514910771AF9Ca656af840dff83E8264EcF986CA"
-        ],
-        "$immutable": true,
-        "getAuthorizedSenders": [
-          "eth:0xF585A4aE338bC165D96E8126e8BBcAcAE725d79E",
-          "eth:0xb0582f24a4281995C8d1b6d20d37497c70dd5a2b"
-        ],
-        "linkToken": "eth:0x514910771AF9Ca656af840dff83E8264EcF986CA",
-        "owner": "eth:0xA9C3C6414c5701C4F07df0F92D4A3d202066d22b",
-        "typeAndVersion": "AuthorizedForwarder 1.1.0"
-      },
-      "implementationNames": {
-        "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": "AuthorizedForwarder"
-      }
     },
     {
       "address": "eth:0x97590710d86ba7D34965229700652Ed4E6B6E6B7",
@@ -1497,7 +1462,7 @@
           "eth:0x5C026B7107f1F92a9768CF64f8B2a22252B0788d",
           "eth:0x8AaDF849561DcCeC75DA44d1147E736E0cc0134E",
           "eth:0xC0C7eB4A39BAa77fD52715BD1dcE2246Df85E489",
-          "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6",
+          "eth:0xF38326579519377178725A741C35999E8051e907",
           "eth:0x30d872350Fe74f47C85847D6784B42f9b0816f04",
           "eth:0x7B740d24396B09F992B655A590139D7Fbb5C73c8",
           "eth:0x5fdf4ABaF24d8229deFBD28890cb01E0d8108e96",
@@ -1514,27 +1479,27 @@
           "gasLimit": 0
         },
         "latestConfigDetails": {
-          "configCount": 2,
-          "blockNumber": 22033822,
-          "configDigest": "0x00019e55be9064246f399af0a3d969ce600228fc619c23c923eb8c0468d1834c"
+          "configCount": 3,
+          "blockNumber": 26654063,
+          "configDigest": "0x00017ebc571f5e44ceb6207ae354d954a4fb77f7f8523a5d75dd02277894abb6"
         },
         "latestConfigDigestAndEpoch": {
           "scanLogs": false,
-          "configDigest": "0x00019e55be9064246f399af0a3d969ce600228fc619c23c923eb8c0468d1834c",
-          "epoch": 258486
+          "configDigest": "0x00017ebc571f5e44ceb6207ae354d954a4fb77f7f8523a5d75dd02277894abb6",
+          "epoch": 1
         },
         "linkAvailableForPayment": 0,
         "maxAnswer": "95780971304118053647396689196894323976171195136475135",
         "minAnswer": 1,
         "ocrConfig": {
-          "configCount": 2,
+          "configCount": 3,
           "signers": [
             "eth:0x2105394CE5f045c4d2F33Fd35cC0472B689998cC",
             "eth:0x8DCCa28d562157271b085632610d1Bd878690902",
             "eth:0x6755F3DF25f4c1A6c3e768E286eAbc3413499D1B",
             "eth:0x1128DAC99D33De9Daf99f6F4505c1f1E286A9712",
             "eth:0xEb5D1116c0F687BaAD06758008852679cf4D8cEC",
-            "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF",
+            "eth:0xf4B2220EFFc3955b627E52389673418324F5d1CA",
             "eth:0x8f5E4d8e77F69EDfCabbFdC3a3Ea8550025e206d",
             "eth:0x05FD2a0Ce04700375e475a12d2708F1632992D32",
             "eth:0x97590710d86ba7D34965229700652Ed4E6B6E6B7",
@@ -2706,25 +2671,6 @@
       "function transferOwnershipWithMessage(address to, bytes message)",
       "function typeAndVersion() view returns (string)"
     ],
-    "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": [
-      "constructor(address link, address owner, address recipient, bytes message)",
-      "event AuthorizedSendersChanged(address[] senders, address changedBy)",
-      "event OwnershipTransferRequested(address indexed from, address indexed to)",
-      "event OwnershipTransferRequestedWithMessage(address indexed from, address indexed to, bytes message)",
-      "event OwnershipTransferred(address indexed from, address indexed to)",
-      "function acceptOwnership()",
-      "function forward(address to, bytes data)",
-      "function getAuthorizedSenders() view returns (address[])",
-      "function isAuthorizedSender(address sender) view returns (bool)",
-      "function linkToken() view returns (address)",
-      "function multiForward(address[] tos, bytes[] datas)",
-      "function owner() view returns (address)",
-      "function ownerForward(address to, bytes data)",
-      "function setAuthorizedSenders(address[] senders)",
-      "function transferOwnership(address to)",
-      "function transferOwnershipWithMessage(address to, bytes message)",
-      "function typeAndVersion() view returns (string)"
-    ],
     "eth:0x990cfBBDc5aeB794B657b4309017F84479e8Eb7D": [
       "constructor(address link, address owner, address recipient, bytes message)",
       "event AuthorizedSendersChanged(address[] senders, address changedBy)",
@@ -3098,8 +3044,8 @@
     "ChainlinkOCR2Aggregator": "0x0ceda58eb8c7016c3e902557f785bc5e4145b201e64548d164ee996a7cf9e701",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
-  "usedBlockNumbers": { "ethereum": 25882085 },
-  "permissionsConfigHash": "0x620d5c59e86a365f7f8c6b74a86fd6a58980b1a9a8a6964247a1cf5d6adb278a",
+  "usedBlockNumbers": { "ethereum": 26658214 },
+  "permissionsConfigHash": "0x89d03d1ecf18bcbbd171f3af4293091d325723a57f7659fedb9f337239fd9156",
   "permissions": {
     "eth:0x05FD2a0Ce04700375e475a12d2708F1632992D32": {
       "receivedPermissions": [
@@ -3389,22 +3335,6 @@
         }
       ]
     },
-    "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
-          "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
-          "role": ".ocrConfig"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d",
-          "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
-          "role": ".ocrConfig"
-        }
-      ]
-    },
     "eth:0x42Afc2F6aE88678296EcB2eBA34cCfbd1Adc5F93": {
       "receivedPermissions": [
         {
@@ -3504,6 +3434,12 @@
         {
           "permission": "interact",
           "from": "eth:0x26f196806f43E88FD27798C9e3fb8fdF4618240f",
+          "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
+          "role": ".ocrConfig"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
           "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
           "role": ".ocrConfig"
         },
@@ -3809,22 +3745,6 @@
         }
       ]
     },
-    "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
-          "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
-          "role": ".getTransmitters"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d",
-          "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
-          "role": ".getTransmitters"
-        }
-      ]
-    },
     "eth:0x97590710d86ba7D34965229700652Ed4E6B6E6B7": {
       "receivedPermissions": [
         {
@@ -4021,6 +3941,12 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
+          "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
+          "role": ".getTransmitters"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d",
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
@@ -4092,6 +4018,12 @@
         {
           "permission": "interact",
           "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
+          "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
+          "role": ".getTransmitters"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d",
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
@@ -4232,6 +4164,12 @@
         {
           "permission": "interact",
           "from": "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5",
+          "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
+          "role": ".ocrConfig"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d",
           "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
           "role": ".ocrConfig"
         }

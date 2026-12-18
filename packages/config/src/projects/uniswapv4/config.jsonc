@@ -12,7 +12,8 @@
   "initialAddresses": [
     // Everything else is crawled from here: poolManager -> owner (Timelock ->
     // GovernorBravo -> UNI) and protocolFeeController (V4FeeAdapter ->
-    // V4FeePolicy, TokenJar -> Firepit); V4_POSITION_MANAGER -> Permit2 and
+    // V4FeePolicy -> its fee rulesets, TokenJar -> Firepit);
+    // V4_POSITION_MANAGER -> Permit2 and
     // PositionDescriptor (-> ProxyAdmin). Pools are storage entries in the
     // PoolManager, not contracts, so there is nothing per-pool to track.
     "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af" // UniversalRouter
@@ -25,8 +26,7 @@
     "eth:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984": "UNIToken",
     "eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3": "GovernorBravo",
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": "Timelock",
-    "eth:0x89A5D5bF00a27D55c02951E49078a5C5771051dB": "V4FeeAdapter",
-    "eth:0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314": "V4FeePolicy"
+    "eth:0x89A5D5bF00a27D55c02951E49078a5C5771051dB": "V4FeeAdapter"
   },
   "overrides": {
     // The ERC721 auto-sampler reads a few positions/owners and drags random
