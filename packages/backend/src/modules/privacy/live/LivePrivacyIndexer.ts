@@ -39,6 +39,10 @@ export class LivePrivacyIndexer extends LiveIndexer {
     this.configHash = hashJson(JSON.stringify(configurations))
   }
 
+  override get name() {
+    return INDEXER_NAMES.LIVE_PRIVACY
+  }
+
   private async prepare() {
     const indexerId = INDEXER_NAMES.LIVE_PRIVACY
     await this.db.transaction(async () => {
