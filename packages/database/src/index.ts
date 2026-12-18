@@ -254,10 +254,15 @@ export type {
 export type { TvsEscrowValueRecord } from './repositories/TvsEscrowValueRepository'
 export type { TvsPriceRecord } from './repositories/TvsPriceRepository'
 export type {
-  UnreadUopsFirstSeen,
+  BlockUnreadUops,
   UnreadUopsKind,
   UnreadUopsRecord,
+  UopsGapKey,
 } from './repositories/UnreadUopsRepository'
+export type {
+  UopsGapRecord,
+  UopsGapTotals,
+} from './repositories/UopsGapRepository'
 export type { UpdateDiffRecord } from './repositories/UpdateDiffRepository'
 export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository'
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'
