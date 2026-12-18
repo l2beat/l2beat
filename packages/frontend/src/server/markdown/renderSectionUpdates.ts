@@ -28,6 +28,7 @@ function renderUpdate(update: ProjectDiscoveryUpdateSummary, level: number) {
       : formatUtcDateTime(update.timestamp)
   const facts = [
     update.isHighSeverity && 'high severity',
+    update.postQuantum && 'PQ-related',
     `${update.changeCount} ${update.changeCount === 1 ? 'change' : 'changes'}`,
   ].filter(Boolean)
   const url = `?update=${encodeURIComponent(update.id)}`

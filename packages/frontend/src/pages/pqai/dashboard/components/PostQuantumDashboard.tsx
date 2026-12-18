@@ -10,15 +10,18 @@ import type {
   PostQuantumPageData,
 } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { cn } from '~/utils/cn'
 import type { ChartRange } from '~/utils/range/range'
 import {
   POST_QUANTUM_ACTIVITY_CHART_ID,
   POST_QUANTUM_CATEGORIES,
+  POST_QUANTUM_PROGRESS_ID,
 } from '../postQuantumConstants'
 import { hasTrackedTvs } from '../postQuantumTvs'
 import { PostQuantumActivityChart } from './PostQuantumActivityChart'
 import { PostQuantumBn254Flows } from './PostQuantumBn254Flows'
 import { PostQuantumHeadline } from './PostQuantumHeadline'
+import { PostQuantumProgress } from './PostQuantumProgress'
 import { PostQuantumTables } from './PostQuantumTables'
 import {
   PostQuantumTvsChart,
@@ -32,8 +35,9 @@ const SIDE_BY_SIDE_CARD_CLASS_NAME = 'row-span-3 grid grid-rows-subgrid gap-y-3'
 /**
  * What relies on quantum-vulnerable cryptography today, structured like the
  * other summary dashboards: value secured and activity side by side (tabbed
- * on phones), a summary strip, a strip on the BN254 privacy protocols' flows
- * since the advisory, and the project table. The methodology closes the page.
+ * on phones), a summary strip, the steps projects have taken, a strip on the
+ * BN254 privacy protocols' flows since the advisory, and the project table. The
+ * methodology closes the page.
  */
 export function PostQuantumDashboard({
   data,
@@ -92,6 +96,14 @@ export function PostQuantumDashboard({
       <PrimaryCard className={CARD_CLASS_NAME}>
         <PostQuantumHeadline summary={data.summary} migrated={data.migrated} />
       </PrimaryCard>
+      {data.progress.length > 0 && (
+        <PrimaryCard
+          id={POST_QUANTUM_PROGRESS_ID}
+          className={cn(CARD_CLASS_NAME, 'scroll-mt-4')}
+        >
+          <PostQuantumProgress progress={data.progress} />
+        </PrimaryCard>
+      )}
       {bn254Tracker && (
         <PrimaryCard className={CARD_CLASS_NAME}>
           <PostQuantumBn254Flows tracker={bn254Tracker} range={bn254Range} />

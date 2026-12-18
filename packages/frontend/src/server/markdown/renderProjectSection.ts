@@ -390,10 +390,12 @@ function renderDependency(dependency: DefiDependency) {
 
 function renderMilestone(milestone: Milestone) {
   const date = milestone.date.slice(0, 'YYYY-MM-DD'.length)
-  const kind =
-    milestone.type === 'incident' || milestone.type === 'disclosure'
-      ? ` (${milestone.type})`
-      : ''
+  const labels = [
+    (milestone.type === 'incident' || milestone.type === 'disclosure') &&
+      milestone.type,
+    milestone.postQuantum && 'PQ-related',
+  ].filter(Boolean)
+  const kind = labels.length > 0 ? ` (${labels.join(', ')})` : ''
   const description = milestone.description ? ` ${milestone.description}` : ''
   return `${date}${kind}: ${link(milestone.title, milestone.url)}.${description}`
 }

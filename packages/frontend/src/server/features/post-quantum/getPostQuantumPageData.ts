@@ -2,6 +2,7 @@ import type {
   PostQuantumActionKind,
   PostQuantumPrimitive,
   ProjectPostQuantumContract,
+  ProjectPostQuantumStep,
 } from '@l2beat/config'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
 import { listSome } from '~/pages/pqai/dashboard/listSome'
@@ -9,6 +10,7 @@ import {
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_TIER_LABELS,
+  type PostQuantumStatus,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getTvsUsd, hasTrackedTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
 import {
@@ -59,6 +61,14 @@ export interface PostQuantumMigratedEntry
   migratedAt: number
 }
 
+/** One step of one project: a project with several has an entry for each. */
+export interface PostQuantumProgressEntry
+  extends Pick<PostQuantumProject, 'slug' | 'name' | 'icon' | 'href'>,
+    ProjectPostQuantumStep {
+  /** The project's state today, not what the step alone achieved. */
+  status: PostQuantumStatus
+}
+
 export interface PostQuantumSummary {
   affectedProjects: number
   /** Affected projects included in the TVS chart (tracked TVS and not excluded). */
@@ -92,6 +102,8 @@ export interface PostQuantumSummary {
 export interface PostQuantumPageData {
   entries: PostQuantumEntry[]
   migrated: PostQuantumMigratedEntry[]
+  /** Every project's steps, newest first. */
+  progress: PostQuantumProgressEntry[]
   summary: PostQuantumSummary
 }
 
@@ -109,8 +121,26 @@ export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
       href: p.href,
       migratedAt: p.migratedAt ?? 0,
     })),
+    progress: getPostQuantumProgress(projects),
     summary: getPostQuantumSummary(projects),
   }
+}
+
+export function getPostQuantumProgress({
+  affected,
+  migrated,
+}: PostQuantumProjects): PostQuantumProgressEntry[] {
+  const toEntries = (
+    projects: PostQuantumProject[],
+    status: PostQuantumStatus,
+  ) =>
+    projects.flatMap(({ slug, name, icon, href, progress }) =>
+      progress.map((step) => ({ ...step, slug, name, icon, href, status })),
+    )
+  return [
+    ...toEntries(affected, 'vulnerable'),
+    ...toEntries(migrated, 'migrated'),
+  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
 /** A project's migration path is the highest-friction one any of its
