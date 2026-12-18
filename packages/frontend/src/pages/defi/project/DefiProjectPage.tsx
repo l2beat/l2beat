@@ -1,5 +1,7 @@
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { DiscoUiLink } from '~/components/projects/links/DiscoUiLink'
+import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLinks'
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import {
   BadgesSection,
@@ -49,17 +51,15 @@ export function DefiProjectPage({ entry, ...props }: Props) {
         <PrimaryCard
           id="summary"
           data-role="nav-section"
-          className={cn(
-            'scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0',
-            // On phones the badges and About sit above the card, so without
-            // the staking summary it shrinks to the rule below them.
-            !entry.liquidStaking && 'max-md:border-b-0 max-md:pb-0',
-          )}
+          className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:py-0"
         >
           {/* Inside the card so the Summary tab, which needs a visible
               height, stays lit while About is on screen. */}
           <HorizontalSeparator
-            className={cn('my-4 md:hidden', !entry.liquidStaking && 'mb-0')}
+            className={cn(
+              'max-md:-mx-4 mt-4 max-md:w-[calc(100%+2rem)] md:hidden',
+              entry.liquidStaking && 'mb-4',
+            )}
           />
           {entry.liquidStaking && (
             <>
@@ -67,6 +67,34 @@ export function DefiProjectPage({ entry, ...props }: Props) {
               <HorizontalSeparator className="my-4 max-md:hidden" />
             </>
           )}
+          {entry.discoveryHref && (
+            <div className="md:hidden">
+              {entry.liquidStaking && (
+                <HorizontalSeparator className="-mx-4 mt-4 mb-2 w-[calc(100%+2rem)]" />
+              )}
+              <div
+                className={cn(
+                  'flex items-center justify-between',
+                  !entry.liquidStaking && 'pt-2',
+                )}
+              >
+                <a
+                  className="text-link text-xs underline"
+                  href={entry.discoveryHref}
+                >
+                  Explore more in Discovery UI
+                </a>
+                <DiscoUiLink href={entry.discoveryHref} />
+              </div>
+              <HorizontalSeparator className="-mx-4 mt-2 w-[calc(100%+2rem)]" />
+            </div>
+          )}
+          {!entry.discoveryHref && entry.liquidStaking && (
+            <HorizontalSeparator className="-mx-4 mt-4 w-[calc(100%+2rem)] md:hidden" />
+          )}
+          <div className="md:hidden">
+            <MobileProjectLinks projectLinks={entry.projectLinks} />
+          </div>
           <div className="max-md:hidden">
             <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
               {badges && <BadgesSection badges={badges} withDialog />}

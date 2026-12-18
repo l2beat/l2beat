@@ -1,5 +1,6 @@
 import type { ChainProjectPageEntry } from '~/server/features/chains/getChainProjectEntry'
 import { getInteropSummaryFacts } from '~/server/markdown/interopMarkdown'
+import { link } from '~/server/markdown/markdown'
 import { renderProjectMarkdown } from '~/server/markdown/renderProjectMarkdown'
 import { getProjectPath } from '~/utils/project/getProjectPath'
 
@@ -16,7 +17,20 @@ export function renderChainProjectMarkdown(
     pagePath: getProjectPath(entry.slug),
     summary: {
       warnings: [],
-      facts: getInteropSummaryFacts(entry.interop),
+      facts: [
+        ...getInteropSummaryFacts(entry.interop),
+        ...(entry.canonicalBridge
+          ? [
+              {
+                label: 'Canonical bridge',
+                value: link(
+                  entry.canonicalBridge.name,
+                  getProjectPath(entry.canonicalBridge.slug),
+                ),
+              },
+            ]
+          : []),
+      ],
       risks: [],
       description: undefined,
     },

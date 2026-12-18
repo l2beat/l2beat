@@ -82,28 +82,8 @@ export function PrivacyProjectRiskProfile({
           </span>
         }
       />
-      <ProjectSummaryStat
-        title="Exit window"
-        tooltip={PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}
-        value={
-          <RiskValue
-            value={exitWindow}
-            risk={sentimentToRiskDot(exitWindow.sentiment)}
-            walkawayTest={exitWindow.walkawayTest}
-            href={`${href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
-          />
-        }
-      />
-      <ProjectSummaryStat
-        title="Reproducibility"
-        tooltip={PRIVACY_COLUMN_DESCRIPTIONS.reproducibility}
-        value={
-          <RiskValue
-            value={reproducibility}
-            risk={sentimentToRiskDot(reproducibility.sentiment)}
-          />
-        }
-      />
+      <PrivacyExitWindowStat exitWindow={exitWindow} href={href} />
+      <PrivacyReproducibilityStat reproducibility={reproducibility} />
     </div>
   )
 }
@@ -113,7 +93,10 @@ export function PrivacyAssessmentStat({
   adversaries,
   href,
   isUnderReview,
-}: Pick<Props, 'adversaries' | 'href' | 'isUnderReview'>) {
+  hideIconClassName,
+}: Pick<Props, 'adversaries' | 'href' | 'isUnderReview'> & {
+  hideIconClassName?: string
+}) {
   return (
     <ProjectSummaryStat
       title={PRIVACY_ASSESSMENT.title}
@@ -123,6 +106,44 @@ export function PrivacyAssessmentStat({
           adversaries={adversaries}
           href={href}
           isUnderReview={isUnderReview}
+          hideIconClassName={hideIconClassName}
+        />
+      }
+    />
+  )
+}
+
+export function PrivacyExitWindowStat({
+  exitWindow,
+  href,
+}: Pick<Props, 'exitWindow' | 'href'>) {
+  return (
+    <ProjectSummaryStat
+      title="Exit window"
+      tooltip={PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}
+      value={
+        <RiskValue
+          value={exitWindow}
+          risk={sentimentToRiskDot(exitWindow.sentiment)}
+          walkawayTest={exitWindow.walkawayTest}
+          href={`${href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
+        />
+      }
+    />
+  )
+}
+
+export function PrivacyReproducibilityStat({
+  reproducibility,
+}: Pick<Props, 'reproducibility'>) {
+  return (
+    <ProjectSummaryStat
+      title="Reproducibility"
+      tooltip={PRIVACY_COLUMN_DESCRIPTIONS.reproducibility}
+      value={
+        <RiskValue
+          value={reproducibility}
+          risk={sentimentToRiskDot(reproducibility.sentiment)}
         />
       }
     />

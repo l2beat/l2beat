@@ -78,22 +78,24 @@ export function InteropProtocolSummary({
         <StatsItem
           title="Tokens by volume"
           value={
-            <TopTokensCell
-              topItems={
-                protocolData?.entry?.tokens ?? { items: [], remainingCount: 0 }
-              }
-              type={undefined}
-              apiSelection={apiSelection}
-              protocol={{
-                id: protocol.id,
-                name: protocolData?.entry?.name ?? '',
-                slug: protocol.slug,
-                iconUrl: protocolData?.entry?.iconUrl ?? '',
-                bridgeTypes: protocolData?.entry?.bridgeTypes ?? [],
-              }}
-              hideDialog
-              itemsType="default"
-            />
+            protocolData?.entry?.tokens?.items.length ? (
+              <TopTokensCell
+                topItems={protocolData.entry.tokens}
+                type={undefined}
+                apiSelection={apiSelection}
+                protocol={{
+                  id: protocol.id,
+                  name: protocolData?.entry?.name ?? '',
+                  slug: protocol.slug,
+                  iconUrl: protocolData?.entry?.iconUrl ?? '',
+                  bridgeTypes: protocolData?.entry?.bridgeTypes ?? [],
+                }}
+                hideDialog
+                itemsType="default"
+              />
+            ) : (
+              EM_DASH
+            )
           }
         />
       </div>

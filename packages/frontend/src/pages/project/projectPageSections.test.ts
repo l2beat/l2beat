@@ -48,6 +48,9 @@ describe('sections of project pages', function () {
       'privacy-adversaries',
       'trusted-setups',
     ])
+    expect(ids.indexOf('other-considerations')).toBeLessThan(
+      ids.indexOf('upgrades-and-governance'),
+    )
     expectUnique(ids)
   })
 
@@ -107,6 +110,8 @@ describe('sections of project pages', function () {
   it('keeps Avalanche network flows separate from Avalanche Bridge', async () => {
     const { entry } = await getProps('avalanche')
     expect(entry.name).toEqual('Avalanche')
+    expect(entry.canonicalBridge?.name).toEqual('Avalanche Bridge')
+    expect(entry.canonicalBridge?.slug).toEqual('avalanche-bridge')
     expect(
       entry.sections.map((s: ProjectDetailsSection) => s.props.id),
     ).toEqual(['interop-flows'])

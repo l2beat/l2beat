@@ -28,6 +28,7 @@ import { ProjectInteropMetrics } from '~/components/projects/ProjectInteropMetri
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
+import { ChevronIcon } from '~/icons/Chevron'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { ProjectL2Entry } from '~/server/features/layer2s/project/getL2ProjectEntry'
 import { cn } from '~/utils/cn'
@@ -242,7 +243,9 @@ export function ProjectL2Summary({ project, merged }: Props) {
               href="#risk-analysis"
               className="mt-4 flex items-center justify-between gap-2 border-divider border-t pt-3 lg:hidden"
             >
-              <span className="text-label-value-13">Scaling risks</span>
+              <span className="text-label-value-13 text-primary">
+                Scaling risks
+              </span>
               <span className="flex items-center gap-2 font-bold text-label-value-16">
                 <PizzaRosetteIcon
                   values={project.rosette.stacked ?? project.rosette.self}
@@ -252,6 +255,7 @@ export function ProjectL2Summary({ project, merged }: Props) {
                   disableSectionLinking
                 />
                 View analysis
+                <ChevronIcon className="-rotate-90 size-2.5 fill-secondary" />
               </span>
             </a>
           )}

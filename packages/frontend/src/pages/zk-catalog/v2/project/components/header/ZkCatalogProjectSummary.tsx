@@ -374,7 +374,12 @@ function VerifierStatusBlock({
     <div
       className={mobile ? 'flex flex-col gap-1.5' : 'flex items-center gap-2'}
     >
-      <p className="text-label-value-13 leading-4">Verifiers</p>
+      <a
+        href="#verifiers"
+        className="text-label-value-13 text-primary leading-4 hover:underline"
+      >
+        Verifiers
+      </a>
       <VerifiedCountWithDetails data={verifiers} horizontal />
     </div>
   )

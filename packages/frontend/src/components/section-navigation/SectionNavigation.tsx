@@ -68,7 +68,7 @@ export function SectionNavigation({
         return (
           <Fragment key={item.id}>
             {item.groupTitle && (
-              <span className="mt-1 text-secondary text-subtitle-12 uppercase">
+              <span className="mt-2.5 font-semibold text-primary text-subtitle-12 uppercase">
                 {item.groupTitle}
               </span>
             )}

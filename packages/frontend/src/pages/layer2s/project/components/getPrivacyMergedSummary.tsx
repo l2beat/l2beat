@@ -2,7 +2,9 @@ import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { PrivacySummary } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
+import { cn } from '~/utils/cn'
 import { PrivacyAssessmentStat } from '../../../privacy/project/components/PrivacyProjectRiskProfile'
+import { MOBILE_SUMMARY_ROWS } from '../../../privacy/project/components/PrivacyProjectStats'
 import {
   getPrivacySummaryStats,
   PrivacySummaryRosette,
@@ -11,9 +13,8 @@ import type { MergedSummary } from './L2ProjectSummary'
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds.
- * The scaling rosette covers the privacy page's trusted setup, exit window
- * and reproducibility, so they are left out. The adversaries come from the
- * page's own sections.
+ * The scaling rosette covers exit window and trusted setup, and the desktop
+ * rosette switch covers the privacy rosette from `lg` up.
  */
 export function getPrivacyMergedSummary(
   privacy: PrivacySummary,
@@ -25,11 +26,17 @@ export function getPrivacyMergedSummary(
     rows: (
       <>
         <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-        <div className="flex flex-col gap-3 md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-4">
+        <div
+          className={cn(
+            'flex flex-col md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-4',
+            MOBILE_SUMMARY_ROWS,
+          )}
+        >
           <PrivacyAssessmentStat
             adversaries={adversaries}
             href={privacy.href}
             isUnderReview={privacy.isUnderReview}
+            hideIconClassName="lg:hidden"
           />
           {getPrivacySummaryStats(privacy)}
         </div>

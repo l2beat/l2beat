@@ -3,6 +3,7 @@ import type { PrivacyFlowsFilterAsset } from '~/components/projects/sections/pri
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { ADVICE } from '~/pages/privacy/adviceUi'
+import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import { manifest } from '~/utils/Manifest'
@@ -159,6 +160,20 @@ export function getPrivacyAssetsBreakdownSection(
       title: 'Assets breakdown',
       assets: details.assets,
       showTvl: details.hasTvl,
+    },
+  }
+}
+
+export function getPrivacyExitWindowSection(
+  details: PrivacyProjectDetails,
+  title: string = EXIT_WINDOW.title,
+): Section<'PrivacyExitWindowSection'> {
+  return {
+    type: 'PrivacyExitWindowSection',
+    props: {
+      id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
+      title,
+      exitWindow: details.exitWindow,
     },
   }
 }

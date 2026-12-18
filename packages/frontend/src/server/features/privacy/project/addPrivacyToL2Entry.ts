@@ -25,6 +25,7 @@ import {
  * The page of a scaling project that is also a privacy protocol: the scaling
  * page, with what only the privacy page has.
  *
+ * - Privacy metric sections sit with the scaling metrics before milestones.
  * - Keep the description before the risks and the two assessments together.
  * - The page has one description: the scaling one if it has one.
  * - The page has one value section: the privacy page's Value Locked has the
@@ -39,18 +40,32 @@ export function addPrivacyToL2Entry(
     (section) => section.props.id === 'detailed-description',
   )
   const adversaries = getPrivacyAdversariesSection(privacy)
-  const privacySections = compact([
-    { ...adversaries, props: { ...adversaries.props, title: 'Privacy risks' } },
-    getPrivacyAdviceSection(privacy),
+  const privacyMetricSections = compact([
     getPrivacyAnonymitySetSection(privacy),
     getPrivacyApprovedListSection(privacy),
     getPrivacyFlowsSection(privacy),
     getPrivacyAssetsBreakdownSection(privacy),
-    getPrivacyTrustedSetupsSection(privacy),
   ])
+  const privacyRiskSections = compact([
+    { ...adversaries, props: { ...adversaries.props, title: 'Privacy risks' } },
+    getPrivacyAdviceSection(privacy),
+  ])
+  const trustedSetupsSection = getPrivacyTrustedSetupsSection(privacy)
   const hasDescription = hasOwnDescription || !!privacy.detailedDescription
 
   let sections = withSectionAlias(entry.sections, 'tvs', 'privacy-tvl')
+  if (privacyMetricSections.length > 0) {
+    sections = insertSectionsBefore(
+      sections,
+      [
+        'milestones-and-incidents',
+        'detailed-description',
+        'risk-summary',
+        'risk-analysis',
+      ],
+      privacyMetricSections,
+    )
+  }
   if (privacy.riskSummary && privacy.riskSummary.length > 0) {
     sections = withRiskGroups(
       sections,
@@ -78,9 +93,28 @@ export function addPrivacyToL2Entry(
   ) {
     const scaling = { ...analysis }
     scaling.props = { ...analysis.props, title: 'Scaling risks' }
-    sections.splice(analysisIndex, 1, scaling, ...privacySections)
+    sections.splice(analysisIndex, 1, scaling, ...privacyRiskSections)
   } else {
-    sections = [...sections, ...privacySections]
+    sections = [...sections, ...privacyRiskSections]
+  }
+  if (trustedSetupsSection) {
+    sections = insertSectionsBefore(
+      sections,
+      [
+        'da-layer',
+        'state-derivation',
+        'state-validation',
+        'operator',
+        'sequencing',
+        'withdrawals',
+        'other-considerations',
+        'upgrades-and-governance',
+        'updates',
+        'permissions',
+        'contracts',
+      ],
+      [trustedSetupsSection],
+    )
   }
   return { ...entry, sections: linkPrivacySources(sections, privacy) }
 }

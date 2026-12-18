@@ -9,8 +9,6 @@ import type { ProjectIconListItem } from '~/components/ProjectIconList'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
-import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
-import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
@@ -47,6 +45,7 @@ import {
   getPrivacyApprovedListSection,
   getPrivacyAssetsBreakdownSection,
   getPrivacyDescriptionSection,
+  getPrivacyExitWindowSection,
   getPrivacyFlowsSection,
   getPrivacyTrustedSetupsSection,
   getReferenceApp,
@@ -241,14 +240,9 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  sections.push({
-    type: 'PrivacyExitWindowSection',
-    props: {
-      id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
-      title: EXIT_WINDOW.title,
-      exitWindow: details.exitWindow,
-    },
-  })
+  sections.push(getPrivacyExitWindowSection(details))
+
+  push(getPrivacyTrustedSetupsSection(details))
 
   if (details.upgradesAndGovernance) {
     sections.push({
@@ -261,8 +255,6 @@ export async function getPrivacyProjectEntry(
       },
     })
   }
-
-  push(getPrivacyTrustedSetupsSection(details))
 
   const updatesSection = await getUpdatesSection(
     helpers,
