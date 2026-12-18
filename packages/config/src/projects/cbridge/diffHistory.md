@@ -1,3 +1,149 @@
+Generated with discovered.json: 0x2a0665337859195a8b93d10ffeef9890c8538128
+
+# Diff at Mon, 14 Dec 2026 17:52:46 GMT:
+
+- id: 67f91da4
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1779355836
+- current timestamp: 1779355836
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1779355836 (main branch discovery), not current.
+
+```diff
+    contract PeggedTokenBridge (eth:0x16365b45EB269B5B5dACB34B4a15399Ec79b95eB) [cbridge/PeggedTokenBridge] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
+    }
+```
+
+```diff
+    contract MessageBus (eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x294f776e61626C653a2063616C6C657220697320","eth:0x2c75696E7436342c62797465732c616464726573","eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract PeggedTokenBridgeV2 (eth:0x52E4f244f380f8fA51816c8a10A63105dd4De084) [cbridge/PeggedTokenBridgeV2] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
+    }
+```
+
+```diff
+    contract Liquidity Network (eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MessageBusOwner (eth:0x606d8cFd3f4Ed07314F5A1F1802dd4663308b175) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OriginalTokenVaultV2 (eth:0x7510792A3B1969F9307F3845CE88e39578f2bAE1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
+    }
+```
+
+```diff
+    contract SentinelProxyAdmin (eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TransferAgent (eth:0x9b274BC73940d92d0Af292Bde759cbFCCE661a0b) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OriginalTokenVault (eth:0xB37D31b2A74029B5951a2778F959282E2D518595) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820"]
+    }
+```
+
+```diff
+    contract Sentinel (eth:0xF140024969F6c76494a78518D9a99c8776B55f70) [N/A] {
+    +++ description: The Sentinel is itself a Governor and Pauser in the bridge contracts. It allows additional Sentinel-Governors to make changes in its name that can be restricted by Guards changing the Sentinel's relaxed state.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SimpleGovernance (eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+Generated with discovered.json: 0x10142f95138599b2a7264e737696e1cf660ca911
+
+# Diff at Mon, 07 Dec 2026 10:10:26 GMT:
+
+- id: 61651aa5
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1779355836
+- current timestamp: 1779355836
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1779355836 (main branch discovery), not current.
+
+```diff
+    contract Liquidity Network (eth:0x5427FEFA711Eff984124bFBB1AB6fbf5E3DA1820) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x00ee859d143454f55623b99deaf361973e8ccb3d
 
 # Diff at Fri, 16 Oct 2026 05:36:48 GMT:

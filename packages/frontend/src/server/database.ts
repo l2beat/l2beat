@@ -1,9 +1,9 @@
-import type {
-  Database,
-  IdleConnectionError,
-  KyselyLogEvent,
+import type { Database, IdleConnectionError } from '@l2beat/database'
+import {
+  createDatabase,
+  createQueryLogger,
+  wrapDatabaseWithQueryNames,
 } from '@l2beat/database'
-import { compiledToSqlQuery, createDatabase } from '@l2beat/database'
 import { env } from '~/env'
 import { getLogger } from './utils/logger'
 
@@ -36,15 +36,17 @@ function connect(
   logTag: string,
 ) {
   return !env.MOCK
-    ? createDatabase({
-        application_name: applicationName,
-        connectionString: env.DATABASE_URL,
-        ssl: ssl(),
-        ...poolConfig,
-        ...statementTimeout(),
-        log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
-        onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
-      })
+    ? wrapDatabaseWithQueryNames(
+        createDatabase({
+          application_name: applicationName,
+          connectionString: env.DATABASE_URL,
+          ssl: ssl(),
+          ...poolConfig,
+          ...statementTimeout(),
+          log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
+          onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
+        }),
+      )
     : createThrowingProxy()
 }
 
@@ -145,33 +147,6 @@ function readErrorCode(error: Error): string | undefined {
   return typeof code === 'string' ? code : undefined
 }
 
-export function makeDbLogger(tag: string) {
-  const logger = getLogger().for(tag)
-
-  return (event: KyselyLogEvent) => {
-    if (event.level === 'error') {
-      logger.error('Query failed', {
-        durationMs: event.queryDurationMillis,
-        error: event.error,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
-    } else {
-      logger.info('Query executed', {
-        durationMs: event.queryDurationMillis,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
-    }
-  }
+export function makeDbLogger(tag: string, baseLogger = getLogger()) {
+  return createQueryLogger(baseLogger.for(tag), env.NODE_ENV === 'production')
 }

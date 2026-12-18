@@ -607,6 +607,27 @@ describe(InMemoryCache.name, () => {
         expect(cache._get(['key'])?.result).toEqual('new')
       })
     })
+
+    it('refreshes a stale entry through runInBackground, and a miss directly', async () => {
+      const ran: string[] = []
+      const cache = new InMemoryCache({
+        runInBackground: (fn) => {
+          ran.push('background')
+          return fn()
+        },
+      })
+
+      await cache.get({ key: ['key'], ttl: 1000 }, async () => 'old')
+      expect(ran).toEqual([])
+
+      cache._set(['key'], { result: 'old', timestamp: UnixTime.now() - 2000 })
+      const result = await cache.get(
+        { key: ['key'], ttl: 1000, staleWhileRevalidate: 5000 },
+        async () => 'new',
+      )
+      expect(result).toEqual('old')
+      expect(ran).toEqual(['background'])
+    })
   })
 })
 

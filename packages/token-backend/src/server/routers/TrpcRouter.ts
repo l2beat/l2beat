@@ -74,6 +74,9 @@ function getLogFn(error: TRPCError) {
     case 'UNAUTHORIZED':
     case 'BAD_REQUEST':
     case 'METHOD_NOT_SUPPORTED':
+    // tRPC answers NOT_FOUND for a path with no procedure: a client mistake
+    // or a scanner guessing names, not a fault in this service.
+    case 'NOT_FOUND':
       return logger.warn
     case 'PARSE_ERROR':
     case 'INTERNAL_SERVER_ERROR':
@@ -83,7 +86,6 @@ function getLogFn(error: TRPCError) {
     case 'GATEWAY_TIMEOUT':
     case 'PAYMENT_REQUIRED':
     case 'FORBIDDEN':
-    case 'NOT_FOUND':
     case 'TIMEOUT':
     case 'CONFLICT':
     case 'PRECONDITION_FAILED':

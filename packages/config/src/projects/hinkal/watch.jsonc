@@ -1,0 +1,13 @@
+{
+  "public": true,
+  "watches": {
+    "contractsCircuits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "Hinkal-Protocol/Hinkal-Contracts-Circuits",
+        "branch": "main",
+        "path": ""
+      }
+    }
+  }
+}

@@ -11,7 +11,8 @@ import {
   type MulticallV3Client,
   type MulticallV3Response,
   type Receipt,
-  RpcClientCompat,
+  RpcClient,
+  type RpcTransactionTrace,
 } from '@l2beat/shared'
 import { Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import {
@@ -27,7 +28,7 @@ interface Dependencies {
   logger: Logger
 }
 
-export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
+export class RpcReplay implements Omit<RpcClient, 'ethRpcClient'> {
   getRateLimit() {
     return undefined
   }
@@ -38,9 +39,7 @@ export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
   }
 
   static create(deps: Dependencies) {
-    const logger = deps.logger
-      .for(RpcClientCompat.name)
-      .tag({ source: deps.chain })
+    const logger = deps.logger.for(RpcClient.name).tag({ source: deps.chain })
 
     return new RpcReplay({
       chain: deps.chain,
@@ -162,6 +161,19 @@ export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
   getBlockReceipts(blockNumber: number): Promise<Receipt[]> {
     const key = this.buildSnapshotKey(['blockReceipts', blockNumber.toString()])
     const snapshot = this.$.inputs.readRpc<Receipt[]>(key)
+    if (snapshot) {
+      return Promise.resolve(snapshot)
+    }
+
+    throw new ReplayError(key)
+  }
+
+  getBlockCallFrames(blockNumber: number): Promise<RpcTransactionTrace[]> {
+    const key = this.buildSnapshotKey([
+      'blockCallFrames',
+      blockNumber.toString(),
+    ])
+    const snapshot = this.$.inputs.readRpc<RpcTransactionTrace[]>(key)
     if (snapshot) {
       return Promise.resolve(snapshot)
     }

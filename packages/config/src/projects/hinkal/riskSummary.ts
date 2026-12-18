@@ -18,6 +18,7 @@ export function hinkalRiskSummary({
       `the ${multisigStats} multisig upgrades the Emporium through the timelock, which can then move the funds of public accounts delegated to the HinkalWallet.`,
       'a Hinkal relayer settles a deposit address with a fee of nearly its whole balance, since the recipient does not sign the fee.',
       "a single Safe signer redirects wrapper deposits, cuts swap output to the user's minimum, spends approvals for scheduled sends or upgrades the ReceiveVaultFactory.",
+      "Hinkal's quote route, or 1Click behind it, returns another deposit address for a NEAR Intents bridge, which the app pays unchecked.",
     ],
     lost: ['a user loses their recovery phrase.'],
     frozen: [
@@ -37,7 +38,7 @@ export function hinkalRiskSummary({
         see: ['networkObserver'],
       },
       {
-        text: "elliptic-curve cryptography is broken, which decrypts every note through the enclave's public key.",
+        text: "elliptic-curve cryptography is broken, which decrypts every note through the enclave's public key and ties all transactions of each account together.",
         see: ['futureAdversary'],
       },
     ],

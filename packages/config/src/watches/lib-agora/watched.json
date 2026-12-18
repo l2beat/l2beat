@@ -1,0 +1,12 @@
+{
+  "timestamp": 1796299407,
+  "configHash": "0x0a5f42f9f0212d3ccc58e0469fe79a0168334e6790777b4ae2033a4820f145ce",
+  "values": {
+    "audits": {
+      "voteagora/agora-governor:audits/v1.0.pdf": {
+        "sha": "3e249e8bf8831a61cf2234ac21404fc9f40df410",
+        "size": 563867
+      }
+    }
+  }
+}

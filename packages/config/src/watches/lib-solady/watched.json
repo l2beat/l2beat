@@ -1,0 +1,28 @@
+{
+  "timestamp": 1796299410,
+  "configHash": "0x6e96284d2adc5578d36abd1fc70da3ba6fd3fb27d893c344cdb152125a5fbd6e",
+  "values": {
+    "audits": {
+      "Vectorized/solady:audits/ackee-blockchain-solady-report.pdf": {
+        "sha": "04ac76ccfc3e97f39a96b599052169d00ff55428",
+        "size": 1172173
+      },
+      "Vectorized/solady:audits/cantina-solady-report.pdf": {
+        "sha": "3854df00f4191a1325b46bbdd2d1e930a778aef4",
+        "size": 950468
+      },
+      "Vectorized/solady:audits/cantina-spearbit-coinbase-solady-report.pdf": {
+        "sha": "d850c30a59016f4ef55c801ca0d0e115d3e3da8e",
+        "size": 227816
+      },
+      "Vectorized/solady:audits/shung-solady-erc721-audit.pdf": {
+        "sha": "471a9ffb139eee0bb2a13c5a5ad532b563cc16ab",
+        "size": 102720
+      },
+      "Vectorized/solady:audits/xuwinnie-solady-cbrt-proof.pdf": {
+        "sha": "1f05047a25dd74ac1fb8ce2bdeb7de26951ab31a",
+        "size": 217103
+      }
+    }
+  }
+}

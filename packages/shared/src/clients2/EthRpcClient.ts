@@ -1,5 +1,5 @@
 import { EthereumAddress } from '@l2beat/shared-pure'
-import { v } from '@l2beat/validate'
+import { type Validator, v } from '@l2beat/validate'
 import { readRateLimitHeaders } from '../clients/http/rateLimitHeaders'
 import {
   BATCH_REJECTED,
@@ -7,7 +7,6 @@ import {
   RpcBatcher,
   type RpcBatcherOptions,
 } from '../clients/rpc/RpcBatcher'
-import { isLimitExceededError } from '../clients/rpc/RpcClient'
 import type { RpcMetricsRecorder } from '../clients/rpc/RpcMetricsAggregator'
 import type { RetryHandler } from '../tools/RetryHandler'
 import type { Http, HttpResponse } from './Http'
@@ -51,7 +50,7 @@ export class EthRpcClient {
     private timeout?: number,
     private readonly rpcMetrics?: RpcMetricsRecorder,
     batching?: RpcBatcherOptions,
-    /** Retries each request, as RpcClient did; none when not given */
+    /** Retries each request, as the old client did; none when not given */
     private readonly retryHandler?: RetryHandler,
   ) {
     this.batcher = new RpcBatcher(batching)
@@ -255,6 +254,18 @@ export class EthRpcClient {
     return BlockReceiptsResponse.parse(data)
   }
 
+  /** One trace per transaction, in block order (`debug_traceBlockByNumber` with the call tracer) */
+  async traceBlockByNumber(
+    block: BlockParameter,
+  ): Promise<RpcTransactionTrace[]> {
+    const data = await this.rawCall('debug_traceBlockByNumber', [
+      encodeBlock(block),
+      { tracer: 'callTracer' },
+    ])
+    // Validated in place, not copied: a block's trace is about 1 MB
+    return BlockTraceResponse.validate(data)
+  }
+
   async getLogs(filter: FilterParameter): Promise<RpcLog[]> {
     const data = await this.rawCall('eth_getLogs', [encodeFilter(filter)])
     return LogsResponse.parse(data)
@@ -291,7 +302,7 @@ export class EthRpcClient {
     paramsList: unknown[],
   ): Promise<unknown[] | typeof BATCH_REJECTED> {
     const ids = paramsList.map(() => this.nextId())
-    // Once, so every attempt sends the same calls, as RpcClient did
+    // Once, so every attempt sends the same calls, as the old client did
     const body = JSON.stringify(
       paramsList.map((params, i) => ({
         jsonrpc: '2.0',
@@ -308,7 +319,7 @@ export class EthRpcClient {
         rejected = true
         return BATCH_REJECTED
       }
-      // Not retried, as RpcClient did not: a malformed answer stays malformed
+      // Not retried, as the old client did not: a malformed answer stays malformed
       const envelopes = v.array(JsonRpcResponse).parse(data)
       const byId = new Map(envelopes.map((envelope) => [envelope.id, envelope]))
       return ids.map((id) => {
@@ -403,12 +414,12 @@ export class EthRpcClient {
       })
     }
     const envelope = parsed.data
-    // Refused with a JSON-RPC error: RpcClient, which the retrying client
-    // stands in for, gave only the status. Interop reads the message.
+    // Refused with a JSON-RPC error: the old client, which the retrying
+    // client stands in for, gave only the status. Interop reads the message.
     if (isErrorEnvelope(envelope) && (response.ok || !this.retryHandler)) {
       // The range holds too many logs: the caller splits it, not retries
       if (response.ok && isLimitExceededError(envelope.error)) {
-        // Served, though not with logs: RpcClient told its limiter so too
+        // Served, though not with logs: the old client told its limiter so too
         this.http.answered(response.sentAt)
         return envelope
       }
@@ -728,6 +739,37 @@ const RpcReceipt = v.passthroughObject({
   status: vQuantity.optional(),
 })
 
+/** A frame of the call tracer, with the fields read */
+export interface RpcCallFrame {
+  type: string
+  from: string
+  /** Absent for a contract creation that failed */
+  to?: string
+  input: string
+  /** Its own failure: a frame that succeeded inside a parent that failed has none */
+  error?: string
+  calls?: RpcCallFrame[]
+}
+const RpcCallFrame: Validator<RpcCallFrame> = v.object({
+  type: v.string(),
+  from: v.string(),
+  to: v.string().optional(),
+  input: v.string(),
+  error: v.string().optional(),
+  calls: v.lazy(() => v.array(RpcCallFrame)).optional(),
+})
+
+/** A transaction of a traced block */
+export interface RpcTransactionTrace {
+  /** Which transaction it is. Not every node says */
+  txHash?: string
+  /** The transaction's root frame */
+  result: RpcCallFrame
+}
+const BlockTraceResponse: Validator<RpcTransactionTrace[]> = v.array(
+  v.object({ txHash: v.string().optional(), result: RpcCallFrame }),
+)
+
 const Bytes32Response = vData(32)
 const BytesResponse = vData()
 const TransactionResponse = v.union([v.null(), RpcTransaction])
@@ -750,8 +792,8 @@ const FeeHistory = v.object({
   reward: v.array(v.array(vQuantity)).optional(),
 })
 
-// `jsonrpc` and `id` are optional, as some nodes leave them out and RpcClient
-// read them
+// `jsonrpc` and `id` are optional, as some nodes leave them out and the old
+// client read them
 const JsonRpcError = v.passthroughObject({
   jsonrpc: v.literal('2.0').optional(),
   error: v.passthroughObject({
@@ -798,5 +840,14 @@ function isRevert(e: unknown): e is Error {
       e.message.includes('revert') ||
       e.message.includes('reverted') ||
       e.message.includes('gas required exceeds allowance'))
+  )
+}
+
+export function isLimitExceededError({ message }: { message: string }) {
+  return (
+    message.includes('Log response size exceeded') ||
+    message.includes('query exceeds max block range 100000') ||
+    message.includes('eth_getLogs is limited to a 10,000 range') ||
+    message.includes('returned more than 10000')
   )
 }

@@ -306,7 +306,7 @@ export const apexOmni: ScalingProject = {
     },
     {
       title: 'ApeX Pro public beta launched',
-      date: '2022-11-21T00:00:00Z',
+      date: '2022-09-01T00:00:00Z',
       url: 'https://twitter.com/officialapexdex/status/1564917523401052162?s=21&t=c-SqpS1PL2KOns-2K7myJA',
       description:
         'ApeX Pro beta is launched, with incentives program for users.',
@@ -314,7 +314,7 @@ export const apexOmni: ScalingProject = {
     },
     {
       title: 'ApeX Pro live on Mainnet',
-      date: '2022-08-31T00:00:00Z',
+      date: '2022-11-21T00:00:00Z',
       url: 'https://twitter.com/officialapexdex/status/1594722304537288706?s=21&t=c-SqpS1PL2KOns-2K7myJA',
       description:
         'ApeX Pro, a non-custodial decentralized exchange is now live on Mainnet.',

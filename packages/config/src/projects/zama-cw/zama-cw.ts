@@ -8,6 +8,7 @@ import {
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -374,8 +375,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_6KjdoNq4WWiQ8Z7BZ9x3sxNRD1px',
-      checked: '2026-12-02',
+      build: 'dpl_4Y1YTd3q6watQsWQnVvinmzezgGK',
+      checked: '2026-12-16',
       checkedApps: [
         {
           name: 'Zerion',
@@ -384,7 +385,7 @@ export const zamaCw: BaseProject = {
             "Decrypts the user's confidential balances on Zerion's servers, so Zerion sees every amount the user reveals.",
           fix: 'Decrypt balances on the device under a key only the device holds.',
           source:
-            'https://github.com/zeriontech/zerion-wallet-extension/blob/dc9be458cd0e08be170058ba256bd4144e362f0a/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
+            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
         },
         {
           name: 'Bron',
@@ -394,7 +395,7 @@ export const zamaCw: BaseProject = {
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
-          checked: '2026-10-27',
+          checked: '2026-12-16',
         },
       ],
     },
@@ -405,19 +406,31 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        "Zama's governance multisigs can upgrade every contract instantly.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason: `Every unwrap needs a decryption signed by ${kmsThreshold} of ${kmsSignerCount} KMS operators, and every input needs ${coprocessorThreshold} of ${coprocessorSignerCount} coprocessors.`,
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The source of the coprocessors, the KMS nodes and Zama's app is not public.",
+      description: "Zama's app is closed source.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,

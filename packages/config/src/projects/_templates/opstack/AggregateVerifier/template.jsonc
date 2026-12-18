@@ -3,6 +3,14 @@
   "displayName": "AggregateVerifier",
   "critical": true,
   "description": "Game type implementation that combines a TEE attestation arm and a ZK proof arm. A single un-nullified proof of either type can resolve a game (PROOF_THRESHOLD = {{PROOF_THRESHOLD}}). When both arms commit, the finalization window collapses from SLOW_FINALIZATION_DELAY ({{slowFinalizationDelayFmt}}) to FAST_FINALIZATION_DELAY ({{fastFinalizationDelayFmt}}).",
+  "retirement": {
+    "kind": "protocol",
+    "reason": "In-flight AggregateVerifier dispute games settle on their own once DisputeGameFactory points to a new implementation."
+  },
+  "dependencies": {
+    "TEE_VERIFIER": "fixed",
+    "ZK_VERIFIER": "fixed"
+  },
   "ignoreMethods": [
     "intermediateOutputRoot",
     "intermediateOutputRoots",

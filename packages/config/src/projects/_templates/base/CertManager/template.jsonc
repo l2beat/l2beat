@@ -3,6 +3,10 @@
   "displayName": "CertManager",
   "critical": true,
   "description": "Verifies and caches AWS Nitro certificate chains against a pinned root certificate.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "p384Verifier": "fixed"
+  },
   "fields": {
     "owner": {
       "severity": "MEDIUM",

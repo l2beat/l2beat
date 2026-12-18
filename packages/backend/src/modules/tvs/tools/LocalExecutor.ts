@@ -13,9 +13,10 @@ import {
   CoingeckoQueryService,
   HttpClient,
   type IRpcClient,
+  LogsProvider,
   MulticallV3Client,
   PriceProvider,
-  RpcClientCompat,
+  RpcClient,
   StarknetBalanceProvider,
   StarknetClient,
   StarknetTotalSupplyProvider,
@@ -31,6 +32,7 @@ import {
 } from '../types'
 import { DataFormulaExecutor } from './DataFormulaExecutor'
 import { DBStorage } from './DBStorage'
+import { EthLockboxShareProvider } from './EthLockboxShareProvider'
 import { extractPricesAndAmounts } from './extractPricesAndAmounts'
 import type { LocalStorage } from './LocalStorage'
 
@@ -111,6 +113,10 @@ export class LocalExecutor {
       logger,
     )
     const balanceProvider = new BalanceProvider(rpcs, logger)
+    const ethLockboxShareProvider = new EthLockboxShareProvider((chain) => {
+      const clients = rpcs.filter((rpc) => rpc.chain === chain)
+      return new LogsProvider(chain, clients)
+    })
 
     return new DataFormulaExecutor(
       this.localStorage,
@@ -123,6 +129,7 @@ export class LocalExecutor {
       starknetTotalSupplyProvider,
       starknetBalanceProvider,
       balanceProvider,
+      ethLockboxShareProvider,
       COINGECKO_CORRECTIONS,
       this.logger,
     )
@@ -281,7 +288,7 @@ export class LocalExecutor {
       ? new MulticallV3Client(multicallV3.address, multicallV3.sinceBlock, 150)
       : undefined
 
-    return RpcClientCompat.create({
+    return RpcClient.create({
       url,
       http,
       logger: this.logger,

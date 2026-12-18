@@ -1,0 +1,24 @@
+{
+  "timestamp": 1796299424,
+  "configHash": "0xcb6a456455b8d2465535076c3fd5be620b94842f32fc05af7e420002b9701d05",
+  "values": {
+    "audits": {
+      "abdk-consulting/audits:tornado/TornadoCash_anonymity_mining_first_audit_ABDK.pdf": {
+        "sha": "3f50ebd90da1e0f66afa26ffa80f6cbba93d0b7c",
+        "size": 100167
+      },
+      "abdk-consulting/audits:tornado/Tornado_circuit_audit.pdf": {
+        "sha": "02d2aa8a29c4935b95b2541fe87567cad91e698d",
+        "size": 107923
+      },
+      "abdk-consulting/audits:tornado/Tornado_cryptographic_review.pdf": {
+        "sha": "8841bbf960f8b7895c51a7fca7181bec6c460e46",
+        "size": 261581
+      },
+      "abdk-consulting/audits:tornado/Tornado_solidity_audit.pdf": {
+        "sha": "5c6d2a7506f2ad98cafcc653ce51b883d938723d",
+        "size": 131096
+      }
+    }
+  }
+}

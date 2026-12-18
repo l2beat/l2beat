@@ -1,3 +1,86 @@
+Generated with discovered.json: 0xfa097b70fc9905a626fcb2cc27513fd22460eac5
+
+# Diff at Mon, 14 Dec 2026 17:52:55 GMT:
+
+- id: ea342b7e
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1772656794
+- current timestamp: 1772656794
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1772656794 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafeL2 (base:0x327b96a94763c50D5EC56D79a0324f5eb9527306) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Inbox (base:0x32AB85A3F0C702EbE74f73C5934b7Fb8452B492f) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract SequencerInbox (base:0x400f7c5DaC37aAEe3cE007e43Db54424414743f5) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Outbox (base:0x7cF0a5D0211AC30365bA8C1cB8CFD4caF64b2D60) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract AlchemyMultisig2 (base:0x871e290d5447b958131F6d44f915F10032436ee6) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ChallengeManager (base:0x92BD2232110BEd46f1d65f1FA0916f52443DFCa3) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract UpgradeExecutor (base:0x95E613a501a0AaB5a1C5Cbe682B29d4d300EAc3B) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Bridge (base:0x9F904Fea0efF79708B37B99960e05900fE310A8E) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
 Generated with discovered.json: 0x56554247ac829dba772aabb026fff7f840499a6d
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

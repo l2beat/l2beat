@@ -14,6 +14,7 @@ import {
   SITE_NAME_WITH_FORMER,
 } from '~/consts/siteName'
 import { env } from '~/env'
+import { BN254_FLOWS_PATH } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import {
   type LinkListSection,
   type MarkdownLink,
@@ -247,6 +248,11 @@ const PAGE_SECTIONS: LinkListSection[] = [
           'Reviews and comparison of privacy protocols on Ethereum and its layer 2s: what each one hides, anonymity set sizes and trust assumptions.',
       },
       {
+        name: 'BN254 flows',
+        path: `${BN254_FLOWS_PATH}.md`,
+        description: 'BN254 privacy protocols since the advisory.',
+      },
+      {
         name: 'Archived protocols',
         path: staticPagePath('/privacy/archived'),
         description:
@@ -285,6 +291,24 @@ const PAGE_SECTIONS: LinkListSection[] = [
             },
           ]
         : []),
+      {
+        name: 'PQAI',
+        path: '/pqai.md',
+        description:
+          'Dashboard of the projects and contracts relying on quantum-vulnerable cryptography: value secured, migration paths, contract addresses, daily curve-verifying transactions.',
+      },
+      {
+        name: 'Frame transactions',
+        path: '/pqai/frame-transactions.md',
+        description:
+          'Guide to EIP-8141 frame transactions, with worked examples.',
+      },
+      {
+        name: 'leanSPHINCS',
+        path: '/pqai/leansphincs.md',
+        description:
+          'Guide to the leanSPHINCS signature scheme, level by level.',
+      },
       {
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
@@ -444,7 +468,7 @@ const API_SECTION: LinkListSection = {
     {
       name: 'Migration guide',
       path: `${API_MIGRATION_GUIDE_PATH}.md`,
-      description: `The old ${OLD_PUBLIC_API_PATH} endpoints stop working on ${formatSunsetDate(OLD_PUBLIC_API_SUNSET_AT)}: how to move to the API above.`,
+      description: `The old ${OLD_PUBLIC_API_PATH} endpoints were shut down on ${formatSunsetDate(OLD_PUBLIC_API_SUNSET_AT)}: how to move to the API above.`,
     },
   ],
 }

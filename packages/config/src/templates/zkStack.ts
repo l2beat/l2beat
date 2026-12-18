@@ -145,20 +145,43 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
     )
   }
 
-  const protVotingDelayS = templateVars.discovery.getContractValue<number>(
-    'ZkProtocolGovernor',
+  const councilSeats = templateVars.discovery.getContractValue<string[]>(
+    'CouncilERC20',
+    'members',
+  ).length
+  const councilQuorum = templateVars.discovery.getContractValue<string>(
+    'ZkProtocolUpgradeCouncilGovernor',
+    'QUORUM_seats',
+  )
+  const councilVotingDelayS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeCouncilGovernor',
     'votingDelay',
   )
-  const protVotingPeriodS = templateVars.discovery.getContractValue<number>(
-    'ZkProtocolGovernor',
+  const councilVotingPeriodS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeCouncilGovernor',
     'votingPeriod',
   )
-
-  const protLateQuorumVoteExtensionS =
+  const vetoDelayS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeVetoGovernor',
+    'votingDelay',
+  )
+  const vetoPeriodS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeVetoGovernor',
+    'votingPeriod',
+  )
+  const vetoPeriodExtensionS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeVetoGovernor',
+    'votingPeriodExtension',
+  )
+  const vetoExtensionThresholdPct =
     templateVars.discovery.getContractValue<number>(
-      'ZkProtocolGovernor',
-      'lateQuorumVoteExtension',
+      'ZkProtocolUpgradeVetoGovernor',
+      'minorVetoExtensionThresholdPct',
     )
+  const vetoOverrideDurationS = templateVars.discovery.getContractValue<number>(
+    'ZkProtocolUpgradeVetoGovernor',
+    'vetoOverrideDuration',
+  )
   const protTlMinDelayS = templateVars.discovery.getContractValue<number>(
     'ProtocolTimelockController',
     'getMinDelay',
@@ -263,16 +286,24 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
     'SecurityCouncil',
     'EIP1271_THRESHOLD',
   )
-  const protocolStartProposalThresholdM =
-    templateVars.discovery.getContractValueBigInt(
-      'ZkProtocolGovernor',
-      'proposalThreshold',
-    ) / 1000000000000000000000000n // result: M of tokens
-  const protocolQuorumM =
-    templateVars.discovery.getContractValueBigInt(
-      'ZkProtocolGovernor',
-      'currentQuorum',
-    ) / 1000000000000000000000000n // result: M of tokens
+  const vetoThresholdM = templateVars.discovery.getContractValue<string>(
+    'ZkProtocolUpgradeVetoGovernor',
+    'currentVetoThreshold_MTokens',
+  )
+  const vetoOverrideQuorumM = templateVars.discovery.getContractValue<string>(
+    'ZkSupermajorityGovernor',
+    'currentQuorum_MTokens',
+  )
+  // the ZkGovOpsGovernor has the same proposal threshold and quorum
+  const tokenProposalThresholdM =
+    templateVars.discovery.getContractValue<string>(
+      'ZkTokenGovernor',
+      'proposalThreshold_MTokens',
+    )
+  const tokenQuorumM = templateVars.discovery.getContractValue<string>(
+    'ZkTokenGovernor',
+    'currentQuorum_MTokens',
+  )
   const scThresholdString = `${scMainThreshold}/${scMemberCount}`
 
   const hasNoProofs = templateVars.reasonsForBeingOther?.some(
@@ -290,6 +321,10 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
       'getZKsyncOS',
     ) ?? false
   const hasBootloader = l2BootloaderHash !== ZERO_BYTES32
+  const eraProofSystems = getEraProofSystems(
+    templateVars.discovery,
+    diamondContract.address,
+  )
 
   const baseBadges = [
     BADGES.Stack.ZKStack,
@@ -338,7 +373,9 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
         ? undefined
         : {
             type: 'Validity',
-            zkCatalogIds: [ProjectId(isZKsyncOS ? 'airbender' : 'boojum')],
+            zkCatalogIds: isZKsyncOS
+              ? [ProjectId('airbender')]
+              : eraProofSystems.map((id) => ProjectId(id)),
           }),
     config: {
       associatedTokens: templateVars.associatedTokens,
@@ -530,13 +567,19 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
     upgradesAndGovernance: {
       content: readMarkdown('templates/zkStack/upgradesAndGovernance.md', {
         scApprovalThreshold,
-        protocolStartProposalThresholdM,
-        protVotingDelayS: formatSeconds(protVotingDelayS),
-        protVotingPeriodS: formatSeconds(protVotingPeriodS),
-        protocolQuorumM,
-        protLateQuorumVoteExtensionS: formatSeconds(
-          protLateQuorumVoteExtensionS,
-        ),
+        councilSeats,
+        councilQuorum,
+        councilVotingDelayS: formatSeconds(councilVotingDelayS),
+        councilVotingPeriodS: formatSeconds(councilVotingPeriodS),
+        vetoDelayS: formatSeconds(vetoDelayS),
+        vetoPeriodS: formatSeconds(vetoPeriodS),
+        vetoPeriodExtensionS: formatSeconds(vetoPeriodExtensionS),
+        vetoExtensionThresholdPct,
+        vetoThresholdM,
+        vetoOverrideDurationS: formatSeconds(vetoOverrideDurationS),
+        vetoOverrideQuorumM,
+        tokenProposalThresholdM,
+        tokenQuorumM,
         protTlMinDelayS: formatSeconds(protTlMinDelayS),
         executionDelay,
         legalVetoStandardS: formatSeconds(legalVetoStandardS),
@@ -546,6 +589,9 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
         scThresholdString,
         zkFoundationStats: templateVars.discovery.getMultisigStats(
           'ZK Foundation Multisig',
+        ),
+        zkFoundationEraStats: templateVars.discovery.getMultisigStats(
+          'ZK Foundation Era Multisig',
         ),
         upgradeDelayWithScApprovalS: formatSeconds(upgradeDelayWithScApprovalS),
         upgradeDelayWithScApprovalExtendedLegalVotingS: formatSeconds(
@@ -599,7 +645,10 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
         {
           title: 'Prover Architecture',
           description:
-            'ZKsync Era proof system Boojum can be found [here](https://github.com/matter-labs/era-boojum/tree/main) and contains essential tools like the Prover, the Verifier, and other backend components. The specs of the system can be found [here](https://github.com/matter-labs/zksync-era/tree/main/prover).',
+            'ZKsync Era proof system Boojum can be found [here](https://github.com/matter-labs/era-boojum/tree/main) and contains essential tools like the Prover, the Verifier, and other backend components. The specs of the system can be found [here](https://github.com/matter-labs/zksync-era/tree/main/prover).' +
+            (eraProofSystems.length > 1
+              ? ' Each batch also needs a second proof from [Airbender](https://github.com/matter-labs/zksync-airbender/tree/main), unless the chain admin disables one of the two proof systems.'
+              : ''),
         },
         {
           title: 'ZK Circuits',
@@ -804,13 +853,21 @@ function getTechnologyOperator(
   const eraMultisigValidator = templateVars.discovery.getContract(
     'EraMultisigValidator',
   )
+  const multisigThreshold = templateVars.discovery.getContractValue<number>(
+    'EraMultisigValidator',
+    'threshold',
+  )
+  const multisigMembers = templateVars.discovery.getContractValue<string[]>(
+    'EraMultisigValidator',
+    'multisigMembers',
+  )
 
   return {
     ...OPERATOR.CENTRALIZED_OPERATOR,
     description:
       OPERATOR.CENTRALIZED_OPERATOR.description +
       '\n\n' +
-      'Batch execution is initiated by permissioned executor EOAs, but each batch also requires approval from the sufficient number of EraMultisigValidator members before it can be executed on L1.' +
+      `Batch execution is initiated by permissioned executor EOAs, but each batch also requires approval from ${multisigThreshold} of the ${multisigMembers.length} EraMultisigValidator members before it can be executed on L1.` +
       priorityModeNote,
     references: [
       {
@@ -874,6 +931,22 @@ function programHashesReproducible(l2BootloaderHash: string): boolean | null {
 }
 
 /**
+ * Proof systems that must prove each batch of an Era chain. Before v34 that is only Boojum. Since v34 it is both
+ * Boojum and Airbender, and the chain admin can disable one of them with `setProofSystemStatus()`.
+ */
+function getEraProofSystems(
+  discovery: ProjectDiscovery,
+  diamond: string,
+): ('boojum' | 'airbender')[] {
+  const disabled = discovery.getContractValueOrUndefined<{
+    boojum: boolean
+    airbender: boolean
+  }>(diamond, 'disabledProofSystems')
+  if (disabled === undefined) return ['boojum']
+  return (['boojum', 'airbender'] as const).filter((id) => !disabled[id])
+}
+
+/**
  * All verifiers that can prove the STF of the chain, starting from the diamond's `getVerifier`. Before v31 that is
  * a verifier discovered by the project itself; from v31 it is the verifier the ChainTypeManager registered for the
  * protocol version, which lives in the shared-zk-stack module (versioned names like EraDualVerifier_v33), so the
@@ -908,6 +981,27 @@ export function getZKStackVerifiers(
         'PLONK_VERIFIER',
       ),
     )
+  } else if (template.endsWith('/EraMultiProofVerifier')) {
+    // v34: every batch needs a proof for each of the two, unless the chain admin disabled one
+    assert(
+      discovery.getContractValueOrUndefined(
+        diamondName,
+        'disabledProofSystems',
+      ) !== undefined,
+      `Verifier discovery for ${discovery.projectName} is misconfigured: the diamond has no disabledProofSystems`,
+    )
+    const verifierFields = {
+      boojum: 'BOOJUM_VERIFIER',
+      airbender: 'AIRBENDER_VERIFIER',
+    }
+    for (const proofSystem of getEraProofSystems(discovery, diamondName)) {
+      result.push(
+        discovery.getContractValue<ChainSpecificAddress>(
+          verifier.address,
+          verifierFields[proofSystem],
+        ),
+      )
+    }
   } else if (template.includes('ZKsyncOSDualVerifier')) {
     // routes to the FFLONK/PLONK pair of the version selected in the proof; the owner can add versions
     for (const field of ['fflonkVerifier0', 'plonkVerifier0']) {

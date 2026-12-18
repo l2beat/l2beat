@@ -14,6 +14,8 @@ import { getOpStackDaTracking, opStackL2 } from '../../templates/opStack'
 const discovery = new ProjectDiscovery('optimism')
 const genesisTimestamp = UnixTime(1636665399)
 const chainId = 10
+// OP Mainnet and Unichain moved to one shared DisputeGameFactory, AnchorStateRegistry and ETHLockbox
+const sharedDisputeGameSince = UnixTime(1797259451) // 2026-12-14T14:44:11Z
 // ~ Timestamp of block number 138 on Optimism
 // The first full hour timestamp that will return the block number
 // https://optimistic.etherscan.io/block/138
@@ -194,7 +196,7 @@ export const optimism: ScalingProject = opStackL2({
       },
       {
         title: 'OptimismPortal2 - source code',
-        url: 'https://etherscan.io/address/0xb20B23af6071405C37dDDA0C0640e8eBb7899645#code',
+        url: 'https://etherscan.io/address/0x3Fdbe48F21e9509F815c7482AB213c16403cD414#code',
       },
       {
         title: 'OP Stack specification - fault dispute game resolution',
@@ -302,13 +304,32 @@ export const optimism: ScalingProject = opStackL2({
       ],
       query: {
         formula: 'functionCall',
+        address: EthereumAddress('0xe5965Ab5962eDc7477C8520243A95517CD252fA9'),
+        selector: '0x82ecf2f6',
+        functionSignature:
+          'function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)',
+        sinceTimestamp: UnixTime(1718039363), // first create() tx after upgrade https://etherscan.io/tx/0x720954e51b8d5a39475666a54b8087e4b11fcab184eab57e51f821ba14b4c014
+        untilTimestamp: sharedDisputeGameSince,
+      },
+    },
+    {
+      // DisputeGameFactory shared with Unichain: the proposer's games cover both chains,
+      // so each chain counts half of its cost.
+      _hackCostMultiplier: 0.5,
+      uses: [
+        { type: 'liveness', subtype: 'stateUpdates' },
+        { type: 'l2costs', subtype: 'stateUpdates' },
+      ],
+      query: {
+        formula: 'functionCall',
         address: ChainSpecificAddress.address(
           discovery.getContract('DisputeGameFactory').address,
         ),
         selector: '0x82ecf2f6',
         functionSignature:
           'function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)',
-        sinceTimestamp: UnixTime(1718039363), // first create() tx after upgrade https://etherscan.io/tx/0x720954e51b8d5a39475666a54b8087e4b11fcab184eab57e51f821ba14b4c014
+        sharedWith: [ProjectId('unichain')],
+        sinceTimestamp: sharedDisputeGameSince,
       },
     },
   ],
@@ -369,7 +390,7 @@ export const optimism: ScalingProject = opStackL2({
     'https://github.com/ethereum-optimism/optimism/tree/develop/op-node',
   upgradesAndGovernance: {
     content:
-      'All contracts are upgradable by the `SuperchainProxyAdmin` which is controlled by a 2/2 multisig composed by the Optimism Foundation and a Security Council. The Guardian role is assigned to the Security Council multisig, with a Safe Module that limits the Optimism Foundation to act through it to stop withdrawals in the whole Superchain or specific individual chains. Each pause automatically expires after 3 months if not extended or unpaused by the Security Council. The Security Council can remove the module if the Foundation becomes malicious. The single Sequencer actor can be modified by the `OpFoundationOperationsSafe` via the `SystemConfig` contract. The SuperchainProxyAdminOwner can recover dispute bonds in case of bugs that would distribute them incorrectly. \n\nAt the moment, for regular upgrades, the DAO signals its intent by voting on upgrade proposals, but has no direct control over the upgrade process.',
+      'All contracts are upgradable by the `SuperchainProxyAdmin` which is controlled by a 2/2 multisig composed by the Optimism Foundation and a Security Council. The Guardian role is assigned to the Security Council multisig, with a Safe Module that limits the Optimism Foundation to act through it to stop withdrawals in the whole Superchain or specific individual chains. Each pause automatically expires after 3 months if not extended or unpaused by the Security Council. The Security Council can remove the module if the Foundation becomes malicious. The single Sequencer actor can be modified by the `OpFoundationUpgradeSafe` via the `SystemConfig` contract. The SuperchainProxyAdminOwner can recover dispute bonds in case of bugs that would distribute them incorrectly. \n\nAt the moment, for regular upgrades, the DAO signals its intent by voting on upgrade proposals, but has no direct control over the upgrade process.',
     governanceInfo: {
       securityCouncil: {
         Composition: `**${securityCouncilStats}** — Gnosis Safe with cohorts of 7 + 6, 12-month staggered terms. Token-House-elected via Agora with Optimism Foundation eligibility screening (KYC/AML, geographic and organisational diversity).`,

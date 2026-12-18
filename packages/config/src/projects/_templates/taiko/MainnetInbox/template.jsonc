@@ -2,12 +2,19 @@
   "critical": true,
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "ignoreMethods": ["getProposalHash", "proxiableUUID"],
+  "dependencies": {
+    "getConfig": "fixed"
+  },
   "fields": {
     "$admin": { "severity": "MEDIUM" },
     "paused": { "severity": "MEDIUM" },
     "owner": {
       "severity": "MEDIUM",
       "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the MainnetInbox UUPS implementation."
+        },
         {
           "type": "interact",
           "description": "pause and unpause the rollup system, activate the inbox, and execute the one-time state recovery path."

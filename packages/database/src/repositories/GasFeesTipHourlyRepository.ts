@@ -63,6 +63,20 @@ export class GasFeesTipHourlyRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /** The stored hours among `timestamps`, oldest first. */
+  async getByTimestamps(
+    timestamps: UnixTime[],
+  ): Promise<GasFeesTipHourlyRecord[]> {
+    if (timestamps.length === 0) return []
+    const rows = await this.db
+      .selectFrom('GasFeesTipHourly')
+      .selectAll()
+      .where('timestamp', 'in', timestamps.map(UnixTime.toDate))
+      .orderBy('timestamp', 'asc')
+      .execute()
+    return rows.map(toRecord)
+  }
+
   /** Removes the hours after `from`, for an indexer invalidating its height. */
   async deleteAfter(from: UnixTime): Promise<number> {
     const result = await this.db

@@ -1,6 +1,6 @@
+import type { ApiAddressType, FieldValue } from '@l2beat/discoui/api-types'
 import { isChainShortName } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress } from '@l2beat/shared-pure'
-import type { ApiAddressType, FieldValue } from './types'
 
 export function parseFieldValue(
   value: unknown,

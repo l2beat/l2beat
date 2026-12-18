@@ -7,6 +7,14 @@
       "transaction": "0x550473895c9beea50d43545d716d2036afe38f2e0e4b8d56ed3f0dd641dbbeb8",
       "updateId": "b1d59c14",
       "reason": "New deposit address code: the NameRegistry switched to a new RegistrationController, and within the hour to a new Resolver, that deploy deposit addresses through this new SIPAFactory with new Deposit, Registration and AddPasskey implementations and a new ForwardingTable."
+    },
+    {
+      "timestamp": 1796315735,
+      "type": "code",
+      "contract": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+      "transaction": "0x432897c751883a5706e45545cd6823f8dedd50abd720c27e1988ab153cb1482d",
+      "updateId": "0514c6de",
+      "reason": "New deposit address code: the NameRegistry switched to a new Resolver, and in the same block to a new RegistrationController, that take deposit addresses from this DepositSIPAFactory and registration addresses from the RegistrationSIPAFactory, each with one immutable implementation and a new ForwardingTable keyed by factory."
     }
   ]
 }

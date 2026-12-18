@@ -3,6 +3,7 @@ import type {
   BalanceOfEscrowsAmountFormula,
   CirculatingSupplyAmountFormula,
   ConstAmountFormula,
+  EthLockboxShareAmountFormula,
   StarknetBalanceOfAmountFormula,
   StarknetTotalSupplyAmountFormula,
   TotalSupplyAmountFormula,
@@ -185,6 +186,7 @@ export function createAmountConfig(
     | TotalSupplyAmountFormula
     | StarknetTotalSupplyAmountFormula
     | StarknetBalanceOfAmountFormula
+    | EthLockboxShareAmountFormula
     | CirculatingSupplyAmountFormula
     | ConstAmountFormula,
 ): AmountConfig {
@@ -223,6 +225,19 @@ export function createAmountConfig(
           ...(formula.type === 'starknetBalanceOf'
             ? [formula.escrowAddress]
             : []),
+        ]),
+        ...formula,
+      }
+    case 'ethLockboxShare':
+      return {
+        id: generateConfigurationId([
+          formula.type,
+          formula.chain,
+          formula.decimals.toString(),
+          formula.escrowAddress,
+          formula.portalAddress,
+          ...[...formula.migratedLockboxes].sort(),
+          formula.sinceBlock.toString(),
         ]),
         ...formula,
       }

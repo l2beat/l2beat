@@ -10,34 +10,48 @@ import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { Skeleton } from '~/components/core/Skeleton'
 import { PrivacyFlowChart } from '~/pages/privacy/project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '~/pages/privacy/project/components/PrivacyFlowsChartRangeControls'
+import {
+  type PrivacyFlowsMetric,
+  PrivacyFlowsMetricControls,
+} from '~/pages/privacy/project/components/PrivacyFlowsMetricControls'
 import { useTRPC } from '~/trpc/React'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { ProjectSection } from '../ProjectSection'
 import type { ProjectSectionProps } from '../types'
+import {
+  getFilteredBucketIds,
+  PrivacyFlowsFilter,
+  type PrivacyFlowsFilterAsset,
+  type PrivacyFlowsFilterValue,
+} from './PrivacyFlowsFilter'
 
 export interface PrivacyFlowsSectionProps extends ProjectSectionProps {
   defaultRange: ChartRange
   project: ChartProject
   milestones: Milestone[]
+  /** The assets and buckets to narrow the chart to, largest first. */
+  assets: PrivacyFlowsFilterAsset[]
 }
-
-type FlowsMetric = 'count' | 'value'
 
 export function PrivacyFlowsSection({
   defaultRange,
   project,
   milestones,
+  assets,
   ...projectSectionProps
 }: PrivacyFlowsSectionProps) {
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
-  const [metric, setMetric] = useState<FlowsMetric>('count')
+  const [metric, setMetric] = useState<PrivacyFlowsMetric>('count')
   const [scale, setScale] = useState<ChartScale>('linear')
+  const [filter, setFilter] = useState<PrivacyFlowsFilterValue>('all')
+  const hasFilter = assets.flatMap((asset) => asset.buckets).length > 1
   const { data, isLoading, isPlaceholderData, shownInput } = useChartQuery(
     trpc.privacy.flowsChart,
     {
       projectIds: [project.id],
       range,
+      bucketIds: getFilteredBucketIds(assets, filter),
     },
   )
   const resolution = rangeToResolution(shownInput.range)
@@ -79,14 +93,19 @@ export function PrivacyFlowsSection({
           </>
         ) : (
           <>
-            <RadioGroup
-              name="privacyFlowsMetric"
-              value={metric}
-              onValueChange={(value) => setMetric(value as FlowsMetric)}
-            >
-              <RadioGroupItem value="count">Count</RadioGroupItem>
-              <RadioGroupItem value="value">USD</RadioGroupItem>
-            </RadioGroup>
+            <div className="flex flex-wrap items-center gap-2">
+              <PrivacyFlowsMetricControls
+                metric={metric}
+                setMetric={setMetric}
+              />
+              {hasFilter && (
+                <PrivacyFlowsFilter
+                  assets={assets}
+                  value={filter}
+                  setValue={setFilter}
+                />
+              )}
+            </div>
             <RadioGroup
               name="privacyFlowsScale"
               value={scale}

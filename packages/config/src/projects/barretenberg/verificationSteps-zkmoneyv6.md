@@ -22,7 +22,7 @@ Verify:
    - `frozen_notes_refund`: `2249c28908d7fb322c39421e6c030c96dddbd364163e5b41f378a21953a58135`
    - `frozen_deposits_refund`: `2710bacfccd5568bb732fc67370c3ce2ac817002ea02a099baa47ea42586544f`
    - `unprocessed_deposit_refund`: `1597ef3e1caf60ec4a7d845d676b580e64933bce926ff8cef4f1a80ac000ccec`
-3. Regenerate each Solidity verifier and compare it with the verifier committed in the repository. The refund verifiers are generated without the zero-knowledge option:
+3. Regenerate each Solidity verifier and compare it with the verifier committed in the repository. The refund verifiers are generated with the zero-knowledge option:
    ```bash
    for v in frozen_notes_refund:FrozenNotesRefundVerifier \
             frozen_deposits_refund:FrozenDepositsRefundVerifier \

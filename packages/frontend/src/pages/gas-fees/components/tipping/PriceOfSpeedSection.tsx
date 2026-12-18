@@ -1,11 +1,7 @@
 import type { PriceOfSpeed } from '~/server/features/gas-fees/tipping/toPriceOfSpeed'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import {
-  formatDays,
-  formatGwei,
-  formatPeriod,
-  formatUsd,
-} from '../../utils/format'
+import { formatGwei, formatUsd } from '~/utils/formatFee'
+import { formatDays, formatPeriod } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { SpeedPlot } from './SpeedPlot'
 import { getSpeedGain } from './speedGain'

@@ -1,6 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import { assert, UnixTime } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { ManagedChildIndexer } from '../../../tools/uif/ManagedChildIndexer'
 import { HOURLY_ACTIVITY_DAYS } from '../utils/hourlyActivity'
 import { sumPerPeriod } from '../utils/sumPerPeriod'

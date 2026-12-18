@@ -9,6 +9,15 @@
   "ignoreInWatchMode": ["tokensMapped"],
   "category": "core",
   "fields": {
+    "governance": {
+      "permissions": [
+        {
+          "type": "interact",
+          "mutates": ["getSlashingManagerAddress"],
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager)."
+        }
+      ]
+    },
     "tokensMapped": {
       "handler": {
         "type": "event",

@@ -8,6 +8,7 @@ import { GasFeesIcon } from '~/icons/pages/GasFees'
 import { HomeIcon } from '~/icons/pages/Home'
 import { L2Icon } from '~/icons/pages/L2'
 import { LiquidStakingIcon } from '~/icons/pages/LiquidStaking'
+import { PqaiIcon } from '~/icons/pages/Pqai'
 import { PrivacyIcon } from '~/icons/pages/Privacy'
 import { TokensIcon } from '~/icons/pages/Tokens'
 import { ZkCatalogIcon } from '~/icons/pages/ZkCatalog'
@@ -51,6 +52,11 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
         {
           title: 'Summary',
           href: '/privacy/summary',
+        },
+        {
+          title: 'BN254 flows',
+          href: '/privacy/bn254-flows',
+          launchedOn: '2026-12-06',
         },
       ],
       [
@@ -136,10 +142,25 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     title: 'Liquid staking',
     match: 'defi',
     href: '/defi/liquid-staking',
+    launchedOn: '2026-12-01',
     // Shown while the page is off, so the domain is visible, but not a link.
     disabled: !env.CLIENT_SIDE_DEFI_ENABLED,
     icon: (
       <LiquidStakingIcon
+        className="transition-colors duration-300 group-data-[active=true]:stroke-nav-active"
+        aria-hidden
+      />
+    ),
+  },
+  // Behind a flag, and not listed until it is on.
+  env.CLIENT_SIDE_POST_QUANTUM_ENABLED && {
+    type: 'single',
+    title: 'PQAI',
+    match: 'pqai',
+    href: '/pqai',
+    launchedOn: '2026-12-16',
+    icon: (
+      <PqaiIcon
         className="transition-colors duration-300 group-data-[active=true]:stroke-nav-active"
         aria-hidden
       />

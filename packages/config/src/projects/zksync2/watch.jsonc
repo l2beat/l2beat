@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/matter-labs/era-contracts/tree/main/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "matter-labs/era-contracts",
+        "branch": "main",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

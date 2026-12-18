@@ -1,3 +1,197 @@
+Generated with discovered.json: 0x00149de5e397124cb47968ac581bd5445f95cd36
+
+# Diff at Wed, 16 Dec 2026 11:49:38 GMT:
+
+- id: 8c639d6b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1790850950
+- current timestamp: 1797419426
+
+## Description
+
+Cartesi Multisig member swapped.
+
+## Watched changes
+
+```diff
+    contract Cartesi Multisig (eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
+-        "eth:0xD91C0C2fC065a2e094129066D2683ef16E6F6032"
++        "eth:0xbf7ad6E9704cC29084E5C3e0ef0F6C67566A3bdD"
+    }
+```
+
+Generated with discovered.json: 0x468e77bec2bb371fad3ee2f4d7e0858b19c507aa
+
+# Diff at Mon, 14 Dec 2026 17:52:45 GMT:
+
+- id: 29850fd9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1790850950
+- current timestamp: 1790850950
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850950 (main branch discovery), not current.
+
+```diff
+    contract MiddleTournament (eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9) [cartesi/MiddleTournament_clone] {
+    +++ description: Handles the intermediate stages of a dispute following the TopTournament targeting a more granular bisection game.
+      values.$bytecodeAddresses:
++        ["eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959","eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"]
+    }
+```
+
+```diff
+    contract InputBox (eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac) [cartesi/InputBox] {
+    +++ description: Serves as both the canonical log for arbitrary dApp inputs and a portal for depositing assets (one possible type of input). It ensures data availability and that all off-chain participants process the same inputs in the same order.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CartesiStateTransition (eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6) [cartesi/CartesiStateTransition] {
+    +++ description: Onchain verifier that can execute a single, disputed instruction of the Cartesi machine. It is the ultimate arbiter that BottomTournament calls to determine which party's claimed state transition is correct.
+      values.$bytecodeAddresses:
++        ["eth:0x31a7AE6095516f78a30a8991aee2881D429AfECF","eth:0x6288F737D7B18594b3092aEF13aB47071281A8b0"]
+    }
+```
+
+```diff
+    contract TopTournament (eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53) [cartesi/TopTournament_clone] {
+    +++ description: Represents the entry point and highest level of a dispute in PRT. Disagreeing validators join this tournament to resolve conflicts over the entire computation trace through a bisection game.
+      values.$bytecodeAddresses:
++        ["eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959","eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"]
+    }
+```
+
+```diff
+    contract MiddleTournamentFactory (eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79) [cartesi/MiddleTournamentFactory] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9"]
+    }
+```
+
+```diff
+    contract Cartesi Multisig (eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract BottomTournamentFactory (eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6) [cartesi/BottomTournamentFactory] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962"]
+    }
+```
+
+```diff
+    contract MultiLevelTournamentFactory (eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b) [cartesi/MultiLevelTournamentFactory] {
+    +++ description: Responsible for creating and orchestrating the multi-stage dispute process. It instantiates the correct tournament contract (Top, Middle, or Bottom) depending on the current stage of the dispute game.
+      values.$bytecodeAddresses:
++        ["eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6","eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79","eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6","eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113","eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF"]
+    }
+```
+
+```diff
+    contract TopTournament_example (eth:0xA2835312696Afa86c969e40831857dbB1412627f) [cartesi/TopTournament] {
+    +++ description: Represents the entry point and highest level of a dispute in PRT. Disagreeing validators join this tournament to resolve conflicts over the entire computation trace through a bisection game. The required bond amount for joining the Tournament is calculated from worst case gas estimates and currently is 0.23219805 ETH.
+      values.$bytecodeAddresses:
++        ["eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959","eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"]
+    }
+```
+
+```diff
+    contract ERC20Portal (eth:0xACA6586A0Cf05bD831f2501E7B4aea550dA6562D) [cartesi/ERC20Portal] {
+    +++ description: Contract that allows anyone to perform transfers of ERC-20 tokens to Cartesi DApps.
+      values.$bytecodeAddresses:
++        ["eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac"]
+    }
+```
+
+```diff
+    contract CanonicalTournamentParametersProvider (eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113) [cartesi/CanonicalTournamentParametersProvider] {
+    +++ description: Provides constant configuration data for the tournament system. It defines parameters like the number of levels (3), the minimum challenge period of ~7d, and the size of computation segments at each stage of a dispute.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract BottomTournament (eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962) [cartesi/BottomTournament_clone] {
+    +++ description: Referees the dispute over a single contested Cartesi machine step as the final stage of arbitration in a dispute. It calls the CartesiStateTransition contract to get a definitive on-chain ruling and identify the winner.
+      values.$bytecodeAddresses:
++        ["eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959","eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"]
+    }
+```
+
+```diff
+    contract DaveConsensus (eth:0xF0D8374F8446E87e013Ec1435C7245E05f439259) [cartesi/DaveConsensus] {
+    +++ description: Contract managing PRT fraud-proof tournaments, application epochs and input validation, as well as settlement and challenge periods. Dispute tournaments are started here and the final, verified computation result (as an `outputsMerkleRoot`) is recorded when they are resolved.
+      values.$bytecodeAddresses:
++        ["eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac","eth:0x486569676874206f7574206F6620626f756E6473","eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b","eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998"]
+    }
+```
+
+```diff
+    contract Application (eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998) [cartesi/Application] {
+    +++ description: Main dApp contract that escrows assets and executes the verified results (outputs) from off-chain computation. It relies on the eth:0xF0D8374F8446E87e013Ec1435C7245E05f439259 contract to validate outputs before releasing assets or triggering on-chain actions. The immutable template hash of the dApp is `0x144d45af1181b35f2b11c4b1150d6cb16934c28093707fb97c911ff16b3fe609`.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TopTournamentFactory (eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF) [cartesi/TopTournamentFactory] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"]
+    }
+```
+
+Generated with discovered.json: 0x3b5881d75f7c100a5c11dafacf4f99f398385a92
+
+# Diff at Mon, 07 Dec 2026 10:10:25 GMT:
+
+- id: 728d34b6
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1790850950
+- current timestamp: 1790850950
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850950 (main branch discovery), not current.
+
+```diff
+    contract Cartesi Multisig (eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xc9737a0948224a3c5ea9292911defedaaee63b3d
 
 # Diff at Fri, 02 Oct 2026 08:08:19 GMT:

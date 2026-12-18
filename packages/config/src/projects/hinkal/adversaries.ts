@@ -186,9 +186,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          "Whoever breaks elliptic-curve cryptography recovers the enclave's private note key and opens every encrypted note in the pool.",
+          "An elliptic-curve break recovers the enclave's private note key, which opens every encrypted note in the pool.",
         exposureContinued:
-          "Each transaction also publishes two curve points whose discrete logarithm is the sender's nullifying key, which marks their spends and opens their notes.",
+          "Each transaction also publishes two curve points that give their owner's nullifying key, the same across an account's transactions. That groups each account's deposits with its withdrawals, and the key derives the account's nullifiers and note key.",
         interior: OPEN,
         sources: [
           {

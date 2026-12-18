@@ -46,6 +46,8 @@
     "eth:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0": "L2ETHGatewayFallback",
     "eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B": "L1USDCGateway",
     "eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff": "L1CustomERC20Gateway",
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "L1SCRGateway",
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": "L1USXGateway",
     "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d": "EnforcedTxGateway",
     "eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6": "L1ERC1155Gateway",
     "eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B": "L1ERC721Gateway",
@@ -87,7 +89,8 @@
     "scr:0xA77D19C1F2B06C9aeA9bE88C17B771a33892734f": "TimelockEmergency",
     "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4": "Scroll USDC",
     "scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd": "L2PauseController",
-    "scr:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE": "L2WETHGatewayCounterpart"
+    "scr:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE": "L2WETHGatewayCounterpart",
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "L2SCRGateway"
   },
   "overrides": {
     "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c": {
@@ -176,30 +179,50 @@
     },
     "eth:0x4B8Aa8A96078689384DAb49691E9bA51F9d2F9E1": {
       // "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x4B8Aa8A96078689384DAb49691E9bA51F9d2F9E1": "https://circuit-release.s3.us-west-2.amazonaws.com/release-v0.9.5/evm_verifier.yul"
       }
     },
     "eth:0x2293cd12e8564e8219d314b075867c2f66ac6941": {
       // "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x2293cd12e8564e8219d314b075867c2f66ac6941": "https://circuit-release.s3.us-west-2.amazonaws.com/release-v0.10.3/evm_verifier.yul"
       }
     },
     "eth:0x03a72B00D036C479105fF98A1953b15d9c510110": {
       // "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x03a72B00D036C479105fF98A1953b15d9c510110": "https://circuit-release.s3.us-west-2.amazonaws.com/release-v0.11.4/evm_verifier.yul"
       }
     },
     "eth:0x8759E83b6570A0bA46c3CE7eB359F354F816c9a9": {
       // "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x8759E83b6570A0bA46c3CE7eB359F354F816c9a9": "https://github.com/scroll-tech/scroll-prover/blob/main/release-v0.12.0/evm_verifier.yul"
       }
     },
     "eth:0x8c1b52757b5c571ADcB5572E992679d4D48e30f7": {
       // "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x8c1b52757b5c571ADcB5572E992679d4D48e30f7": "https://github.com/scroll-tech/scroll-prover/blob/main/release-v0.13.0/evm_verifier.yul"
       }
@@ -207,6 +230,10 @@
     "eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4": {
       // plonk verifier used by the active v7/v8 ZkEvmVerifiers (proof verification path)
       "critical": { "sinceTimestamp": 1754761103 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x39854DF30b3482Ef546F68B8981Fae5A2C426eA4": "https://circuit-release.s3.us-west-2.amazonaws.com/scroll-zkvm/releases/0.5.2/bundle/verifier.bin"
       }
@@ -214,6 +241,10 @@
     "eth:0x749fC77A1a131632a8b88e8703E489557660C75e": {
       // plonk verifier used by the active v9 ZkEvmVerifierPostFeynman (proof verification path)
       "critical": { "sinceTimestamp": 1765784711 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Galileo Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      },
       "manualSourcePaths": {
         "eth:0x749fC77A1a131632a8b88e8703E489557660C75e": "https://circuit-release.s3.us-west-2.amazonaws.com/scroll-zkvm/releases/v0.7.1/verifier/verifier.bin"
       }
@@ -231,18 +262,67 @@
     "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": {
       // plonk verifier used by the active v10 ZkEvmVerifierPostFeynman (OpenVM v2.0.0, proof verification path)
       "critical": { "sinceTimestamp": 1790041547 },
+      "retirement": { "kind": "protocol" },
       "manualSourcePaths": {
         "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": "https://l2beat.com/zk-catalog/openvmprover#verifiers"
       }
     },
 
-    "eth:0x585DfaD7bF4099E011D185E266907A8ab60DAD2D": { "category": "spam" },
-    "eth:0xCAECeE2E815e7f758c2477f900AFA14bDDce54B3": { "category": "spam" },
-    "eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3": { "category": "spam" },
-    "eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582": { "category": "spam" },
-    "eth:0x2d6e16d8e8a0C3Bc7750E774B108Ec39Ab0C18fB": { "category": "spam" },
-    "eth:0x4b289E4A5331bAFBc6cCb2F10C39B8EDceCDb247": { "category": "spam" },
-    "eth:0x63FB51C55d9605a75F8872C80De260a00fACfaA2": { "category": "spam" },
+    "eth:0x585DfaD7bF4099E011D185E266907A8ab60DAD2D": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0xCAECeE2E815e7f758c2477f900AFA14bDDce54B3": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll Plonk verifier bytecode replaced via MultipleVersionRollupVerifier, holds no state or user funds."
+      }
+    },
+    "eth:0x2d6e16d8e8a0C3Bc7750E774B108Ec39Ab0C18fB": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x4b289E4A5331bAFBc6cCb2F10C39B8EDceCDb247": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x63FB51C55d9605a75F8872C80De260a00fACfaA2": {
+      "category": "spam",
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
     "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": {
       "ignoreDiscovery": true
     },
@@ -359,6 +439,8 @@
       // SCR is counted in TVS (native), and SCR voting power decides AgoraGovernor proposals that flow into the DEFAULT_ADMIN timelock of ScrollOwner (L2)
       "critical": true,
       "ignoreMethods": ["getPastTotalSupply", "clock"],
+      // changes on every withdrawal: L2SCRGateway burns the withdrawn SCR
+      "ignoreInWatchMode": ["totalSupply"],
       "fields": {
         "$admin": { "severity": "MEDIUM" }
       }
@@ -402,6 +484,18 @@
         "counterpart": {
           "edit": ["format", "EthereumAddress"]
         }
+      }
+    },
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      // trusted counterpart of L1SCRGateway, can send withdrawal messages releasing L1 escrow; holds BURNER_ROLE on SCR
+      "critical": true,
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
+      }
+    },
+    "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
       }
     },
     "scr:0xb5cE5F2277CFc547F48aA8263838FAEd424ae4BE": {
@@ -561,6 +655,15 @@
       // canonical L1CustomERC20Gateway escrow (template shape is shared with external escrows, so flagged here)
       "critical": true
     },
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      // canonical escrow: L1 SCR, both gateways and both SCR proxies are controlled by ScrollOwner
+      "critical": true,
+      "description": "Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll."
+    },
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      // not critical: USX on both chains is upgradeable by its issuer's Safe
+      "description": "Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll."
+    },
     "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072": {
       // ProxyAdmin of all L1 core proxies (ScrollChain, messenger, queue, gateways, escrows)
       "critical": true
@@ -597,15 +700,30 @@
     },
     "eth:0xc084a6De8b0F2742396572d6f110eC87ca9329bA": {
       // ZkEvmVerifierPostEuclid-2: registered verifier version 7 (>= 7 usable to verify Scroll STF)
-      "critical": { "sinceTimestamp": 1754761103 }
+      "critical": { "sinceTimestamp": 1754761103 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0xa8d4702Aa5c09AF5dD1323E1842a43789021F485": {
       // ZkEvmVerifierPostFeynman: registered verifier version 8
-      "critical": { "sinceTimestamp": 1755485183 }
+      "critical": { "sinceTimestamp": 1755485183 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0x4AF7f3aBd780Fbd319c4356a219100A45F85DDb5": {
       // ZkEvmVerifierPostFeynman: registered verifier version 9
-      "critical": { "sinceTimestamp": 1765784711 }
+      "critical": { "sinceTimestamp": 1765784711 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0x808297224e86b1a6055B5F790a2cE07Ed611f955": {
       // ZkEvmVerifierPostFeynman: previous verifier version 10 (OpenVM v1.6.0)
@@ -623,7 +741,12 @@
     },
     "eth:0xb15417122fB6E853d84e498517268d33d7301e74": {
       // ZkEvmVerifierPostFeynman: registered verifier version 10 (latest, OpenVM v2.0.0)
-      "critical": { "sinceTimestamp": 1794326591 }
+      "critical": { "sinceTimestamp": 1794326591 },
+      "retirement": {
+        "kind": "protocol",
+        "reason": "Stateless Scroll ZkEvmVerifier wrapper around an immutable Plonk verifier, replaced via MultipleVersionRollupVerifier."
+      },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9": {
       "fields": {

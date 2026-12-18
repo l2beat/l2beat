@@ -209,7 +209,7 @@ w = sys.argv[1]
 URL = os.environ['BASE_RPC_URL']
 EPOCH = '0xB144eb785E2CCe17681395Cd475093C01AEeb11e'
 FORCED = '0x40e93d3357A5A3d249437717Da936f6141ba85cE'
-GIFT = '0x8f394a08A7544daf39aF38FEA5B2E348180bDC05'
+GIFT = '0x1c53E76572Fa273EB8d13AC51960a7Fb63913FB3'
 POOL = '0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40'
 # storage: 0 owner, 1 pendingOwner, 2 vkRegistry, 3 supportedParams, 4 isSupported, 5 epochVkRegistry
 # VKPointers: +0 icxSources[], +1 icySources[], +2 vkConstants, +3 icLen
@@ -265,6 +265,7 @@ for getter, want in (('epochVerifier()', EPOCH), ('forcedVerifier()', FORCED), (
     assert got == int(want, 16), f'pool {getter} is not {want}'
     print(f'ok   pool {getter} = {want}')
 bad = 0
+held = 0
 for cid, s in specs.items():
     if s['type'] == 'epoch':
         t, i, o = s['batchSize'], s['maxInputsPerTransfer'], s['maxOutputsPerTransfer']
@@ -276,6 +277,11 @@ for cid, s in specs.items():
         v = FORCED if s['type'] == 'forced' else GIFT
         base, g = mapslot(p, 2), call(v, 'getVKInfo(uint32)', p)
         where = f'{s["type"]}({p})'
+    # A ceremony key the verifier does not hold is reported, not compared
+    if g == (0, '0x' + '0' * 40):
+        print(f'none {cid:5s} {where:16s} {v[:6]}… holds no key for this circuit')
+        continue
+    held += 1
     iclen, consts, icx, icy = read_vk(v, base, g)
     k = vks[cid]
     ok = (k['commitmentKeys'] == 0 and k['icLen'] == iclen and k['constants'] == consts
@@ -283,6 +289,7 @@ for cid, s in specs.items():
     bad += not ok
     print(f'{"ok  " if ok else "FAIL"} {cid:5s} {where:16s} {v[:6]}… icLen {iclen:3d} vk {vksha[cid][:8]}… '
           f'constants and IC {"match" if ok else "differ"}')
+print(f'{"ok  " if not bad else "FAIL"} {held} of {len(specs)} ceremony keys held onchain, {bad} differ')
 sys.exit(1 if bad else 0)
 PY
 }

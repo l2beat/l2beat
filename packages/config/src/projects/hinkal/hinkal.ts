@@ -5,8 +5,13 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
+import {
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_WINDOW,
+} from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -108,7 +113,7 @@ export const hinkal: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -247,17 +252,29 @@ export const hinkal: BaseProject = {
     // so tracking would need a trace-based extractor.
     tokens: [],
     anonymitySet: { type: 'too-small' },
-    exitWindow: {
-      value: formatSeconds(timelockDelay),
-      sentiment: 'bad',
-      orderHint: timelockDelay,
-      description: `Changes to the verifiers, the helper and the Emporium wait ${formatSeconds(timelockDelay, { fullUnit: true })} in a timelock, which is short for users to withdraw before a change they reject.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `One EOA can upgrade the deposit-address factory and spend leftover approvals with no delay, while verifier changes wait ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Chrome installs Hinkal's extension updates by itself, and new code gets the recovery phrase at the next unlock.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "A bridge through NEAR Intents pays the deposit address Hinkal's quote route returns, which the app does not verify.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "No released app withdraws without Hinkal's relayers and servers. Only the SDK can submit a withdrawal from the user's own wallet.",
       },
-    },
+    }),
     reproducibility: {
       value: 'Partially reproducible',
       sentiment: 'warning',

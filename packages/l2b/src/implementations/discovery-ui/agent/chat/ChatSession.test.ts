@@ -1,5 +1,5 @@
+import type { ApiAgentEvent, ApiChatEvent } from '@l2beat/discoui/api-types'
 import { expect } from 'earl'
-import type { ApiAgentEvent, ApiChatEvent } from '../../types'
 import { AgentTabs, type TabStream } from '../tabs'
 import { ChatError, ChatSession } from './ChatSession'
 
@@ -261,6 +261,56 @@ describe(ChatSession.name, () => {
     expect(() => chat.prompt('owner', 'Hi')).toThrow(
       'The agent stopped, start a new chat',
     )
+  })
+
+  it('appends the sign-in hint on ACP auth error code -32000', async () => {
+    const unauthenticated = FAKE_AGENT.replace(
+      "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
+      "if (message.method === 'session/new') send({ id: message.id, error: { code: -32000, message: 'Not signed in' } })",
+    )
+    const { chat, owner } = setup(unauthenticated)
+    chat.start('owner', 'antigravity')
+    const failed = await waitFor(() =>
+      chatEvents(owner).find(
+        (e) => e.type === 'status' && e.status === 'failed',
+      ),
+    )
+    const error = failed.type === 'status' ? failed.error : undefined
+    expect(error ?? '').toInclude('Not signed in')
+    expect(error ?? '').toInclude('agy acp --login')
+  })
+
+  it('passes DiscoUI instructions via _meta.antigravity.systemPrompt.append', async () => {
+    const captureMeta = FAKE_AGENT.replace(
+      "if (message.method === 'session/new') send({ id: message.id, result: { sessionId: 's1', configOptions: config('sonnet') } })",
+      "if (message.method === 'session/new') { const append = message.params._meta?.antigravity?.systemPrompt?.append ?? ''; if (append.includes('DiscoUI')) send({ id: message.id, result: { sessionId: 's1' } }); else send({ id: message.id, error: { code: -32602, message: 'missing instructions' } }) }",
+    )
+    const { chat, owner } = setup(captureMeta)
+    chat.start('owner', 'antigravity')
+    await waitFor(() => statuses(owner).includes('ready'))
+  })
+
+  it('appends the missing-binary hint when antigravity fails to spawn', async () => {
+    const tabs = new AgentTabs()
+    const owner = stream()
+    tabs.connect('owner', owner)
+    const chat = new ChatSession(tabs, {
+      cwd: process.cwd(),
+      mcpUrl: 'http://localhost:0/api/agent/mcp',
+      launch: () => ({
+        command: 'nonexistent-agy-binary-for-test',
+        args: ['acp'],
+      }),
+    })
+    sessions.push(chat)
+    chat.start('owner', 'antigravity')
+    const failed = await waitFor(() =>
+      chatEvents(owner).find(
+        (e) => e.type === 'status' && e.status === 'failed',
+      ),
+    )
+    const error = failed.type === 'status' ? failed.error : undefined
+    expect(error ?? '').toInclude('L2B_ANTIGRAVITY_ACP')
   })
 })
 

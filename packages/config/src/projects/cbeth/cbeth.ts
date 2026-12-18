@@ -207,6 +207,16 @@ export const cbeth: BaseProject = {
   // The contracts call no bridge, price feed or other protocol; the two relays
   // only call the token. Coinbase's off-chain custody and validator operation
   // are trust assumptions covered in the permissions and description above.
+  milestones: [
+    {
+      title: 'cbETH launch',
+      url: 'https://x.com/CoinbaseAssets/status/1562476695357358080',
+      date: '2022-08-24T00:00:00Z',
+      description:
+        'Coinbase adds support for cbETH, an ERC-20 for ETH staked through Coinbase.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [],
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
