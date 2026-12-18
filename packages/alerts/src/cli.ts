@@ -60,18 +60,28 @@ async function apply(
 ) {
   const { before, after } = getRuleChange(base)
   const ids = new Set([...before, ...after].map((x) => x.id))
+  const kibanaOnly = new Set(readKibanaOnly().map((x) => x.id))
+  const live = await kibana.listRules()
   const plan = planChanges({
     before,
     after,
-    live: toRuleFiles(await kibana.listRules(), ids),
-    kibanaOnly: new Set(readKibanaOnly().map((x) => x.id)),
+    live: toRuleFiles(live, ids),
+    kibanaOnly,
   })
+  // Made in Kibana and never pulled, or left by a run that failed after it
+  // created the rule and before its file was removed again.
+  const strays = live.filter((x) => !ids.has(x.id) && !kibanaOnly.has(x.id))
 
   console.log(
-    `${after.length} rules, compared with ${base ?? 'no earlier commit'}: ${plan.steps.length} to ${write ? 'apply' : 'apply (dry run, pass --write to do it)'}, ${plan.conflicts.length} left alone.`,
+    `${after.length} rules, compared with ${base ?? 'no earlier commit'}: ${plan.steps.length} to ${write ? 'apply' : 'apply (dry run, pass --write to do it)'}, ${plan.conflicts.length} left alone, ${strays.length} in Kibana without a file.`,
   )
   for (const { rule, reason } of plan.conflicts) {
     console.error(`  left alone: ${rule.name} (${rule.id}). ${reason}`)
+  }
+  for (const { id, name } of strays) {
+    console.error(
+      `  not in the repo: ${name} (${id}). Run \`pnpm pull\` to add its file, delete it in Kibana, or list it in kibana-only.json.`,
+    )
   }
 
   // A rule whose update failed must not go on to be switched on.
@@ -94,7 +104,8 @@ async function apply(
     }
   }
 
-  let ok = plan.conflicts.length === 0 && failed.size === 0
+  let ok =
+    plan.conflicts.length === 0 && strays.length === 0 && failed.size === 0
   if (write && plan.steps.length > 0) {
     ok = (await verify(kibana, plan.steps)) && ok
   }
@@ -178,6 +189,11 @@ async function pull(kibana: KibanaClient) {
       path = defaultRulePath(rule.name)
       if (takenPaths.has(path)) {
         path = path.replace(/\.json$/, `-${rule.id}.json`)
+      }
+      if (takenPaths.has(path)) {
+        throw new Error('Another rule has the path of a new rule', {
+          cause: { rule: rule.name, path },
+        })
       }
       takenPaths.add(path)
       added++

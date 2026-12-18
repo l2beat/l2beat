@@ -30,9 +30,10 @@ A rule file holds what Kibana's API takes for a rule (`name`, `tags`, `rule_type
 
 Name a rule `[Area] What is wrong`, with the threshold when there is one: `[Public API] Slow responses (p95 > 3s)`. A new file goes to `rules/<area>/`.
 
-When the pull request is merged, the `Deploy alert rules` workflow creates, updates or deletes rules in Kibana until it has what the files say. A run is green only when every rule matches its file. It fails, and leaves the rule alone, when Kibana has a rule differently than the repo last gave it:
+When the pull request is merged, the `Deploy alert rules` workflow creates, updates or deletes rules in Kibana until it has what the files say. A run is green only when every rule matches its file. It fails, and leaves the rule alone, when Kibana has a rule that the repo did not give it, or has one differently:
 
 - Someone edited the rule in Kibana. Run `pnpm pull` and commit, then make your own change to the file again.
+- Someone made a rule in Kibana that has no file here. `pnpm pull` adds it.
 - Kibana filled in settings that the file left out. The rule is live by then; `pnpm pull` writes them down.
 - An earlier run failed halfway. Rerun it. If the files changed since, `pnpm pull` shows what Kibana ended up with.
 
@@ -55,7 +56,7 @@ Run in `packages/alerts`. `KIBANA_URL` and `KIBANA_API_KEY` come from the enviro
 | Command | What it does |
 |---|---|
 | `pnpm pull` | Rewrites `rules/` and `data-views.json` to what Kibana has. |
-| `pnpm apply` | Lists the rules that Kibana lacks or has differently than their files. |
+| `pnpm apply` | Lists the rules that Kibana lacks, has differently than their files, or has without a file. |
 | `pnpm apply --base <commit>` | Lists what would change in Kibana, given that it was last given the rules of `<commit>`. |
 | `pnpm apply ... --write` | Makes those changes. The workflow runs this; it needs a key that may write rules. |
 
