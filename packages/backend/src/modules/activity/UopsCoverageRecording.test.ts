@@ -101,7 +101,19 @@ describeDatabase('recording UOPS coverage', (db) => {
     _TEST_ONLY_resetUniqueIds()
     const restarted = indexer(db, directBlocks)
     const from = await restarted.invalidate(99)
+    // Why: a gap passes for fixed when a rule reads its example, and the
+    // example's block may not come back.
+    const gap = {
+      projectId: PROJECT,
+      kind: 'account' as const,
+      contract: '',
+      selector: UNREAD,
+    }
+    expect((await db.uopsGaps.getExamples([gap]))[0]?.calldata).toEqual(null)
     await restarted.update(from + 1, 101)
+    expect((await db.uopsGaps.getExamples([gap]))[0]?.calldata).not.toEqual(
+      null,
+    )
 
     expect(from).toEqual(99)
     expect(await coverage(db)).toEqual(before)

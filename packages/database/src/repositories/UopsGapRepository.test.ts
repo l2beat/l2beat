@@ -140,6 +140,31 @@ describeDatabase(UopsGapRepository.name, (db) => {
     })
   })
 
+  describe(UopsGapRepository.prototype.forgetCalldataFrom.name, () => {
+    // Why: a gap counts as fixed when a rule reads its example, and a call
+    // from a block that was replaced may be unlike the ones left in the chain.
+    it("forgets only the project's examples from the block on", async () => {
+      const older: UopsGapKey = { ...KEY, selector: '0xaaaaaaaa' }
+      const ink: UopsGapKey = { ...KEY, projectId: ProjectId('ink') }
+      await repository.upsertMany([
+        gap({ exampleBlockNumber: 20 }),
+        gap({ ...older, exampleBlockNumber: 19 }),
+        gap({ ...ink, exampleBlockNumber: 20 }),
+      ])
+
+      expect(await repository.forgetCalldataFrom(BASE, 20)).toEqual(1)
+
+      const examples = await repository.getExamples([KEY, older, ink])
+      expect(
+        examples.map((e) => [e.projectId, e.selector, e.calldata]).sort(),
+      ).toEqual([
+        ['base', '0x12345678', null],
+        ['base', '0xaaaaaaaa', '0x12345678'],
+        ['ink', '0x12345678', '0x12345678'],
+      ])
+    })
+  })
+
   describe(UopsGapRepository.prototype.claimAlerts.name, () => {
     // Why: two backends on two connections each read the gap as not told
     // and both posted it to Discord.
