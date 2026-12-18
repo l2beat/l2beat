@@ -9,6 +9,7 @@ describeDatabase('Activity UOPS updates', (db) => {
     await db.activity.deleteAll()
     await db.hourlyActivity.deleteAll()
     await db.indexerState.deleteAll()
+    await db.indexerConfiguration.deleteAll()
   })
   it('locks a closed UTC range and updates only existing UOPS', async () => {
     const hour = { projectId, timestamp: day, count: 4, uopsCount: 5 }
@@ -38,5 +39,65 @@ describeDatabase('Activity UOPS updates', (db) => {
         [day, day],
       ),
     ).toEqual([{ ...hour, uopsCount: 8 }])
+  })
+
+  it('finds the last day whose blocks all lie below a height', async () => {
+    const row = { projectId, count: 1, uopsCount: 1 }
+    await db.activity.addMany([
+      { ...row, timestamp: day - UnixTime.DAY, start: 1, end: 2 },
+      { ...row, timestamp: day, start: 3, end: 5 },
+      {
+        ...row,
+        projectId: ProjectId('other'),
+        timestamp: day,
+        start: 1,
+        end: 1,
+      },
+    ])
+    const last = (block: number) =>
+      db.activity.getLastDayEndingBefore(projectId, block)
+    expect(await last(2)).toEqual(undefined)
+    // The live indexer can still add blocks to a day it has only reached
+    expect(await last(5)).toEqual(day - UnixTime.DAY)
+    expect(await last(6)).toEqual(day)
+  })
+
+  // Why: a row lock does not stop an insert, and the locking statement
+  // cannot see a row committed while it waited.
+  it('reads a configuration added while it waited for the lock', async () => {
+    const config = (id: string) => ({
+      id: id.repeat(12),
+      indexerId: 'indexer',
+      properties: '',
+      currentHeight: null,
+      minHeight: 1,
+      maxHeight: 2,
+    })
+    await db.indexerConfiguration.insertMany([
+      config('a'),
+      { ...config('c'), indexerId: 'other' },
+    ])
+    let locked = () => {}
+    let release = () => {}
+    const isLocked = new Promise<void>((resolve) => (locked = resolve))
+    const mayInsert = new Promise<void>((resolve) => (release = resolve))
+    const writer = db.transaction(async () => {
+      await db.indexerConfiguration.lockByIndexerId('indexer')
+      locked()
+      await mayInsert
+      await db.indexerConfiguration.insertMany([config('b')])
+    })
+    await isLocked
+    const reader = db.transaction(() =>
+      db.indexerConfiguration.lockByIndexerId('indexer'),
+    )
+    // Long enough for the reader to reach the lock and wait on it
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    release()
+    await writer
+    expect((await reader).map((c) => c.id).sort()).toEqual([
+      'a'.repeat(12),
+      'b'.repeat(12),
+    ])
   })
 })
