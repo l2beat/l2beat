@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { LiveActivityBlock } from '../kysely/generated/types'
+import type { BlockUnreadUops } from './UnreadUopsRepository'
 
 export interface LiveActivityBlockRecord {
   projectId: ProjectId
@@ -12,6 +13,12 @@ export interface LiveActivityBlockRecord {
   count: number
   uopsCount: number | null
   gasUsed: number
+  /**
+   * The calls counted as one only because the counter does not read them,
+   * one entry per gap. Undefined when the block was not searched for them,
+   * and never returned by getNewest
+   */
+  unreadUops?: BlockUnreadUops[]
 }
 
 /**
@@ -40,12 +47,29 @@ export interface LiveActivityHourRecord {
   lastTimestamp: UnixTime
 }
 
-function toRecord(row: Selectable<LiveActivityBlock>): LiveActivityBlockRecord {
+const COLUMNS = [
+  'projectId',
+  'number',
+  'hash',
+  'parentHash',
+  'timestamp',
+  'count',
+  'uopsCount',
+  'gasUsed',
+] as const
+
+function toRecord(
+  row: Pick<Selectable<LiveActivityBlock>, (typeof COLUMNS)[number]> & {
+    unreadUops?: unknown
+  },
+): LiveActivityBlockRecord {
+  const { unreadUops, ...block } = row
   return {
-    ...row,
+    ...block,
     projectId: ProjectId(row.projectId),
     timestamp: UnixTime.fromDate(row.timestamp),
     gasUsed: Number(row.gasUsed),
+    ...(unreadUops != null && { unreadUops: unreadUops as BlockUnreadUops[] }),
   }
 }
 
@@ -55,6 +79,7 @@ function toRow(record: LiveActivityBlockRecord): Insertable<LiveActivityBlock> {
     projectId: record.projectId.toString(),
     timestamp: UnixTime.toDate(record.timestamp),
     gasUsed: record.gasUsed.toString(),
+    unreadUops: record.unreadUops ? JSON.stringify(record.unreadUops) : null,
   }
 }
 
@@ -74,6 +99,7 @@ export class LiveActivityBlockRepository extends BaseRepository {
             count: eb.ref('excluded.count'),
             uopsCount: eb.ref('excluded.uopsCount'),
             gasUsed: eb.ref('excluded.gasUsed'),
+            unreadUops: eb.ref('excluded.unreadUops'),
           })),
         )
         .execute()
@@ -81,14 +107,14 @@ export class LiveActivityBlockRepository extends BaseRepository {
     return records.length
   }
 
-  /** The project's newest blocks, oldest first */
+  /** The project's newest blocks, oldest first, without their unread calls */
   async getNewest(
     projectId: ProjectId,
     limit: number,
   ): Promise<LiveActivityBlockRecord[]> {
     const rows = await this.db
       .selectFrom('LiveActivityBlock')
-      .selectAll()
+      .select(COLUMNS)
       .where('projectId', '=', projectId.toString())
       .orderBy('number', 'desc')
       .limit(limit)

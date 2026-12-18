@@ -1,10 +1,10 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { CountedUops } from '../kysely/generated/types'
 
 export interface CountedUopsRecord {
-  chain: string
+  projectId: ProjectId
   /** The start of the UTC day */
   timestamp: UnixTime
   count: number
@@ -12,18 +12,25 @@ export interface CountedUopsRecord {
 
 function toRecord(row: Selectable<CountedUops>): CountedUopsRecord {
   return {
-    chain: row.chain,
+    projectId: ProjectId(row.projectId),
     timestamp: UnixTime.fromDate(row.timestamp),
     count: row.count,
   }
 }
 
 function toRow(record: CountedUopsRecord): Insertable<CountedUops> {
-  return { ...record, timestamp: UnixTime.toDate(record.timestamp) }
+  return {
+    ...record,
+    projectId: record.projectId.toString(),
+    timestamp: UnixTime.toDate(record.timestamp),
+  }
 }
 
 export class CountedUopsRepository extends BaseRepository {
-  /** Adds each count to the one stored for the day, as blocks come in batches */
+  /**
+   * Adds each count to the one stored for the day, as blocks come in batches.
+   * Takes one record per project and day
+   */
   async addMany(records: CountedUopsRecord[]): Promise<number> {
     if (records.length === 0) return 0
 
@@ -33,7 +40,7 @@ export class CountedUopsRepository extends BaseRepository {
         .insertInto('CountedUops')
         .values(batch)
         .onConflict((cb) =>
-          cb.columns(['chain', 'timestamp']).doUpdateSet({
+          cb.columns(['projectId', 'timestamp']).doUpdateSet({
             count: sql`"CountedUops"."count" + excluded."count"`,
           }),
         )
@@ -54,6 +61,19 @@ export class CountedUopsRepository extends BaseRepository {
       .orderBy('timestamp', 'asc')
       .execute()
     return rows.map(toRecord)
+  }
+
+  /** With the project's Activity days, which are counted again */
+  async deleteByProjectFrom(
+    projectId: ProjectId,
+    fromInclusive: UnixTime,
+  ): Promise<number> {
+    const result = await this.db
+      .deleteFrom('CountedUops')
+      .where('projectId', '=', projectId.toString())
+      .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
+      .executeTakeFirst()
+    return Number(result.numDeletedRows)
   }
 
   async deleteBefore(timestamp: UnixTime): Promise<number> {
