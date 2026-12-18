@@ -23,6 +23,7 @@ export const UOPS_COVERAGE_DAYS = 7
  * anyone can call a batching method on any number of contracts
  */
 const MAX_ROWS = 500
+const EXAMPLES_PER_READ = 50
 
 export interface UopsCoverageRow {
   /** The project whose activity counted the calls */
@@ -79,6 +80,11 @@ export interface UopsCoverage {
 }
 
 export interface UopsGap {
+  /**
+   * The call the calldata is of, as the list's example may be an older one.
+   * Undefined when the gap is gone
+   */
+  example: UopsCoverageRow['example'] | undefined
   /** The example's calldata, unless it was too long to keep */
   calldata: string | null
   analysis: UnreadCallAnalysis & {
@@ -124,11 +130,16 @@ export async function readUopsCoverage(
 ): Promise<Omit<UopsCoverage, 'total'>> {
   const { from, to } = getUopsCoverageRange(now)
   const { gaps, counted } = await db.transaction(async () => {
-    const open: UopsGapTotals[] = []
-    for (const gap of await db.uopsGaps.getSeenInRange(from, to)) {
-      if (!(await isFixed(db, gap))) open.push(gap)
+    const seen = await db.uopsGaps.getSeenInRange(from, to)
+    const fixed = await getFixedAccountGaps(db, seen)
+    return {
+      gaps: seen.filter((gap) =>
+        gap.kind === 'contract'
+          ? !isListedContract(gap.contract)
+          : !fixed.has(toId(gap)),
+      ),
+      counted: await db.countedUops.getInRange(from, to),
     }
-    return { gaps: open, counted: await db.countedUops.getInRange(from, to) }
   }, 'repeatable read')
   return {
     from,
@@ -147,34 +158,38 @@ export async function getUopsGap(
   signatures: SignatureDatabase,
   key: UopsGapKey,
 ): Promise<UopsGap> {
-  const example = await db.uopsGaps.findExample(key)
-  const calldata = example?.calldata ?? null
+  const [stored] = await db.uopsGaps.getExamples([key])
+  const project = projects.find((project) => project.id === key.projectId)
+  const calldata = stored?.calldata ?? null
+  const gap = {
+    example: stored && toExample(stored, project?.explorerUrl),
+    calldata,
+  }
   // A batching method has a rule, so only the contract is left to check
   if (key.kind === 'contract') {
-    return { calldata, analysis: { calls: [] } }
+    return { ...gap, analysis: { calls: [] } }
   }
   // The rule to fix is there, so a draft of another would only mislead
   if (findRule(key.selector)) {
-    return { calldata, analysis: { calls: [], missing: 'a rule reads it' } }
+    return { ...gap, analysis: { calls: [], missing: 'a rule reads it' } }
   }
-  if (!example || !calldata) {
-    return { calldata, analysis: { calls: [], missing: 'no example calldata' } }
+  if (!stored || !calldata) {
+    return { ...gap, analysis: { calls: [], missing: 'no example calldata' } }
   }
   let candidates: string[]
   try {
     candidates = await signatures.lookup(key.selector)
   } catch {
     return {
-      calldata,
+      ...gap,
       analysis: { calls: [], missing: 'signature lookup failed' },
     }
   }
-  const project = projects.find((project) => project.id === key.projectId)
   return {
-    calldata,
+    ...gap,
     analysis: analyzeUnreadCall(candidates, calldata as `0x${string}`, {
       chain: project?.chainName ?? key.projectId,
-      txHash: example.txHash,
+      txHash: stored.txHash,
     }),
   }
 }
@@ -216,14 +231,14 @@ export function getUopsCoverageRows({
       worthFixing: false,
       firstSeen: gap.firstSeen,
       lastSeen: gap.lastSeen,
-      example: {
-        txHash: gap.exampleTxHash,
-        blockNumber: gap.exampleBlockNumber,
-        account: gap.exampleAccount,
-        url: explorerUrl
-          ? `${explorerUrl.replace(/\/$/, '')}/tx/${gap.exampleTxHash}`
-          : undefined,
-      },
+      example: toExample(
+        {
+          txHash: gap.exampleTxHash,
+          blockNumber: gap.exampleBlockNumber,
+          account: gap.exampleAccount,
+        },
+        explorerUrl,
+      ),
     }
     row.share = total ? affected(row) / total : undefined
     row.worthFixing = isWorthFixing(row)
@@ -235,20 +250,49 @@ export function getUopsCoverageRows({
 }
 
 /**
- * Whether the counter reads the gap today, so a fixed gap stops being
- * reported for the days before the fix. Its example is the newest call
+ * The account gaps the counter reads today, so a fixed gap stops being
+ * reported for the days before the fix. A gap's example is the newest call
  * seen, which a fix that reads only some of its calls leaves unread
  */
-async function isFixed(db: Database, gap: UopsGapTotals): Promise<boolean> {
-  if (gap.kind === 'contract') {
-    return isListedContract(gap.contract)
+async function getFixedAccountGaps(
+  db: Database,
+  gaps: UopsGapTotals[],
+): Promise<Set<string>> {
+  // Only a method with a rule can be read, so only its examples are fetched
+  const candidates = gaps.filter(
+    (gap) => gap.kind === 'account' && findRule(gap.selector),
+  )
+  const fixed = new Set<string>()
+  // In steps, as each example can hold calldata of tens of kilobytes
+  for (let i = 0; i < candidates.length; i += EXAMPLES_PER_READ) {
+    const examples = await db.uopsGaps.getExamples(
+      candidates.slice(i, i + EXAMPLES_PER_READ),
+    )
+    for (const example of examples) {
+      if (example.calldata && readsCall(example.calldata)) {
+        fixed.add(toId(example))
+      }
+    }
   }
-  // Only a method with a rule can be read, so only its example is fetched
-  if (!findRule(gap.selector)) {
-    return false
+  return fixed
+}
+
+function toId(key: UopsGapKey): string {
+  return `${key.projectId}:${key.kind}:${key.contract}:${key.selector}`
+}
+
+function toExample(
+  call: { txHash: string; blockNumber: number; account: string | null },
+  explorerUrl: string | undefined,
+): UopsCoverageRow['example'] {
+  return {
+    txHash: call.txHash,
+    blockNumber: call.blockNumber,
+    account: call.account,
+    url: explorerUrl
+      ? `${explorerUrl.replace(/\/$/, '')}/tx/${call.txHash}`
+      : undefined,
   }
-  const example = await db.uopsGaps.findExample(gap)
-  return !!example?.calldata && readsCall(example.calldata)
 }
 
 /** The user operations the share is of */

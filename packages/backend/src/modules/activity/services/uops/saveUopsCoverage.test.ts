@@ -67,6 +67,7 @@ describe(saveUopsCoverage.name, () => {
         contract: '',
         selector: '0xaaaaaaaa',
         firstSeen: TODAY - UnixTime.DAY,
+        lastSeen: TODAY,
         exampleTxHash: '0x2',
         exampleBlockNumber: 2,
         exampleAccount: null,

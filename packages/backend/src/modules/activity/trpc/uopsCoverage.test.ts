@@ -74,7 +74,7 @@ describe(getUopsCoverage.name, () => {
     const batch = execute('0x01', [
       { target: ADDRESS, value: 0n, callData: '0x' },
     ])
-    const { db, findExample } = mockCoverage({
+    const { db, getExamples } = mockCoverage({
       gaps: [
         gap({ kind: 'contract', contract: MULTICALL_V3, selector: '0x1' }),
         gap({ kind: 'contract', contract: ADDRESS, selector: '0x2' }),
@@ -94,8 +94,8 @@ describe(getUopsCoverage.name, () => {
       ['ink', EXECUTE, true],
       ['base', '0xaaaaaaaa', false],
     ])
-    // Only a method with a rule can have been fixed by one
-    expect(findExample).toHaveBeenCalledTimes(2)
+    // Only a method with a rule can have been fixed by one, read together
+    expect(getExamples.calls.map((call) => call.args[0].length)).toEqual([2])
   })
 
   // Why: anyone can call a batching method on any number of contracts, and
@@ -137,6 +137,14 @@ describe(getUopsGap.name, () => {
     })
 
     expect(result.calldata).toEqual(calldata)
+    // Why: the list is read earlier and its example may have been replaced
+    // since, so the sheet shows the call this calldata is of.
+    expect(result.example).toEqual({
+      txHash: '0x1',
+      blockNumber: 1,
+      account: null,
+      url: undefined,
+    })
     expect(result.analysis.calls).toEqual([
       { to: ADDRESS, selector: '0x12345678' },
     ])
@@ -160,28 +168,34 @@ function mockCoverage(stored: {
   counted?: CountedUopsRecord[]
   examples?: Record<string, string>
 }) {
-  const findExample = mockFn(async (key: UopsGapKey) => {
-    const found = stored.gaps.find(
-      (g) => g.projectId === key.projectId && g.selector === key.selector,
-    )
-    const txHash = found?.exampleTxHash ?? '0x1'
-    return {
-      txHash,
-      blockNumber: 1,
-      account: null,
-      calldata: stored.examples?.[txHash] ?? null,
-    }
-  })
+  const getExamples = mockFn(async (keys: UopsGapKey[]) =>
+    keys.map((key) => {
+      const found = stored.gaps.find(
+        (g) => g.projectId === key.projectId && g.selector === key.selector,
+      )
+      const txHash = found?.exampleTxHash ?? '0x1'
+      return {
+        projectId: key.projectId,
+        kind: key.kind,
+        contract: key.contract,
+        selector: key.selector,
+        txHash,
+        blockNumber: 1,
+        account: null,
+        calldata: stored.examples?.[txHash] ?? null,
+      }
+    }),
+  )
   const db = mockDatabase({
     uopsGaps: mockObject<Database['uopsGaps']>({
       getSeenInRange: async () => stored.gaps,
-      findExample,
+      getExamples,
     }),
     countedUops: mockObject<Database['countedUops']>({
       getInRange: async () => stored.counted ?? [],
     }),
   })
-  return { db, findExample }
+  return { db, getExamples }
 }
 
 function project(chain: string, explorerUrl?: string): ActivityConfigProject {
