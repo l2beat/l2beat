@@ -287,6 +287,65 @@ describe(RpcUopsAnalyzer.name, () => {
         }),
       ).toEqual(3)
     })
+
+    // The v0.6 user operation has other fields, so another selector and rule
+    it('counts the deployment and the nested calls of a v0.6 handleAggregatedOps', () => {
+      const userOp = (
+        sender: string,
+        fields: { initCode?: `0x${string}`; callData?: `0x${string}` } = {},
+      ) => ({
+        sender: sender as `0x${string}`,
+        nonce: 0n,
+        initCode: fields.initCode ?? ('0x' as const),
+        callData: fields.callData ?? ('0x12345678' as const),
+        callGasLimit: 0n,
+        verificationGasLimit: 0n,
+        preVerificationGas: 0n,
+        maxFeePerGas: 0n,
+        maxPriorityFeePerGas: 0n,
+        paymasterAndData: '0x' as const,
+        signature: '0x' as const,
+      })
+      const executeBatch = encodeFunctionData({
+        abi: parseAbi([
+          'function executeBatch(address[] addresses, bytes[] inputs)',
+        ]),
+        args: [
+          [A, B, A],
+          ['0x12345678', '0x12345678', '0x12345678'],
+        ],
+      })
+      const data = encodeFunctionData({
+        abi: parseAbi([
+          'struct UserOp { address sender; uint256 nonce; bytes initCode; bytes callData; uint256 callGasLimit; uint256 verificationGasLimit; uint256 preVerificationGas; uint256 maxFeePerGas; uint256 maxPriorityFeePerGas; bytes paymasterAndData; bytes signature; }',
+          'struct OpsPerAggregator { UserOp[] userOps; address aggregator; bytes signature; }',
+          'function handleAggregatedOps(OpsPerAggregator[] opsPerAggregator, address beneficiary)',
+        ]),
+        args: [
+          [
+            {
+              // One deployment and three calls
+              userOps: [
+                userOp(A, { initCode: '0xabcdef', callData: executeBatch }),
+              ],
+              aggregator: A,
+              signature: '0x',
+            },
+            { userOps: [userOp(A), userOp(B)], aggregator: B, signature: '0x' },
+          ],
+          A,
+        ],
+      })
+
+      const analyzer = new RpcUopsAnalyzer()
+      expect(
+        analyzer.mapTransaction({
+          to: ENTRY_POINT_ADDRESS_0_6_0,
+          data,
+          hash: '0x0',
+        }),
+      ).toEqual(6)
+    })
   })
 })
 
