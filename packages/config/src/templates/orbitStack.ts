@@ -207,7 +207,16 @@ export interface OrbitStackConfigL2 extends OrbitStackConfigCommon {
   interopConfig?: InteropConfig
 }
 
-function ensureMaxTimeVariationObjectFormat(discovery: ProjectDiscovery) {
+function getSequencerInboxTiming(templateVars: OrbitStackConfigCommon) {
+  const { discovery } = templateVars
+  const isPostBoLD = discovery.getContractValue<boolean>(
+    'RollupProxy',
+    'isPostBoLD',
+  )
+  const blockNumberOpcodeTimeSeconds =
+    templateVars.blockNumberOpcodeTimeSeconds ??
+    HARDCODED.ETHEREUM.BLOCK_TIME_SECONDS
+
   // some orbit chains represent maxTimeVariation as an array, others an object
   const result = discovery.getContractValue<
     | {
@@ -219,15 +228,21 @@ function ensureMaxTimeVariationObjectFormat(discovery: ProjectDiscovery) {
     | number[]
   >('SequencerInbox', 'maxTimeVariation')
 
-  if (Array.isArray(result)) {
-    return {
-      delayBlocks: result[0],
-      futureBlocks: result[1],
-      delaySeconds: result[2],
-      futureSeconds: result[3],
-    }
+  const [delayBlocks, delaySeconds] = Array.isArray(result)
+    ? [result[0], result[2]]
+    : [result.delayBlocks, result.delaySeconds]
+
+  // BoLD's forceInclusion checks block.number, not the batch timestamp limit.
+  const selfSequencingDelaySeconds = isPostBoLD
+    ? delayBlocks * blockNumberOpcodeTimeSeconds
+    : delaySeconds
+
+  return {
+    isPostBoLD,
+    blockNumberOpcodeTimeSeconds,
+    delayBlocks,
+    selfSequencingDelaySeconds,
   }
-  return result
 }
 
 export function getNitroGovernance(
@@ -337,6 +352,7 @@ function orbitStackCommon(
   type: ScalingProject['type'],
   templateVars: OrbitStackConfigCommon,
   explorerUrl: string | undefined,
+  timing: ReturnType<typeof getSequencerInboxTiming>,
   hostChainDA?: DAProvider,
 ): Omit<ScalingProject, 'type' | 'display'> & {
   display: Pick<
@@ -348,6 +364,12 @@ function orbitStackCommon(
     | 'warning'
   >
 } {
+  const {
+    isPostBoLD,
+    blockNumberOpcodeTimeSeconds,
+    delayBlocks,
+    selfSequencingDelaySeconds,
+  } = timing
   const nativeContractRisks = templateVars.nonTemplateContractRisks ?? [
     CONTRACTS.UPGRADE_NO_DELAY_RISK,
   ]
@@ -357,15 +379,9 @@ function orbitStackCommon(
     ...Object.values(templateVars.additionalDiscoveries ?? {}),
   ]
 
-  const maxTimeVariation = ensureMaxTimeVariationObjectFormat(
-    templateVars.discovery,
-  )
-
   const upgradeability = templateVars.upgradeability ?? {
     upgradableBy: [{ name: 'ProxyAdmin', delay: 'no' }],
   }
-
-  const selfSequencingDelaySeconds = maxTimeVariation.delaySeconds
 
   const wasmModuleRoot = templateVars.discovery.getContractValue<string>(
     'RollupProxy',
@@ -378,13 +394,10 @@ function orbitStackCommon(
     type,
     templateVars,
     explorerUrl,
+    selfSequencingDelaySeconds,
     hostChainDA,
   )
   assert(daProviders.length > 0)
-
-  const blockNumberOpcodeTimeSeconds =
-    templateVars.blockNumberOpcodeTimeSeconds ??
-    HARDCODED.ETHEREUM.BLOCK_TIME_SECONDS
 
   const minimumAssertionPeriod =
     templateVars.discovery.getContractValue<number>(
@@ -393,11 +406,6 @@ function orbitStackCommon(
     ) * blockNumberOpcodeTimeSeconds
 
   const postsToExternalDA = !postsToEthereum(templateVars)
-
-  const isPostBoLD = templateVars.discovery.getContractValue<boolean>(
-    'RollupProxy',
-    'isPostBoLD',
-  )
 
   const challengePeriodBlocks = templateVars.discovery.getContractValue<number>(
     'RollupProxy',
@@ -486,7 +494,7 @@ function orbitStackCommon(
             name: isPostBoLD ? 'BoLD' : 'Arbitrum Classic',
             challengeProtocol: 'Interactive',
           }),
-    riskView: getRiskView(templateVars, daProviders, isPostBoLD),
+    riskView: getRiskView(templateVars, daProviders, timing),
     stage: computedStage(templateVars),
     config: {
       associatedTokens: templateVars.associatedTokens,
@@ -561,11 +569,10 @@ function orbitStackCommon(
           const basis = 10000 // hardcoded in SequencerInbox
           // The buffer never drops below its threshold and only ever shortens
           // delayBlocks, so a threshold at or above delayBlocks leaves the bound as is.
-          const bufferCanShortenBound =
-            buffer.threshold < maxTimeVariation.delayBlocks
+          const bufferCanShortenBound = buffer.threshold < delayBlocks
           const bufferDescription = bufferCanShortenBound
             ? ` The time bound is defined to be the minimum between ${formatSeconds(selfSequencingDelaySeconds)} and the time left in the delay buffer. The delay buffer gets replenished over time and gets consumed every time the sequencer doesn't timely process a message. Only messages processed with a delay greater than ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)} consume the buffer. The buffer is capped at ${formatSeconds(buffer.max * blockNumberOpcodeTimeSeconds)}. The replenish rate is currently set at ${formatSeconds((buffer.replenishRateInBasis / basis) * 1200)} every ${formatSeconds(1200)}. Even if the buffer is fully consumed, messages are still allowed to be delayed up to ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)}.`
-            : ` The time bound is ${formatSeconds(selfSequencingDelaySeconds)}. A delay buffer is deployed, but its threshold is not lower than this bound, so the buffer can never shorten it.`
+            : ` Users can force inclusion after ${delayBlocks.toLocaleString('en-US')} blocks (about ${formatSeconds(selfSequencingDelaySeconds)}). The buffer cannot shorten this delay because its threshold is at least that many blocks.`
 
           return {
             name: 'Buffered forced transactions',
@@ -656,10 +663,6 @@ function orbitStackCommon(
             'baseStake',
           )
 
-          const blockTime =
-            templateVars.blockNumberOpcodeTimeSeconds ??
-            HARDCODED.ETHEREUM.BLOCK_TIME_SECONDS
-
           const assertionsChallengePeriod =
             templateVars.discovery.getContractValue<number>(
               'RollupProxy',
@@ -686,8 +689,8 @@ function orbitStackCommon(
             validatorWhitelistDisabled,
             baseStake,
             minimumAssertionPeriod,
-            assertionsChallengePeriod * blockTime,
-            edgesChallengePeriod * blockTime,
+            assertionsChallengePeriod * blockNumberOpcodeTimeSeconds,
+            edgesChallengePeriod * blockNumberOpcodeTimeSeconds,
             numBigStepLevels,
             stakeAmounts,
             existFastConfirmer,
@@ -726,6 +729,7 @@ export function orbitStackL3(templateVars: OrbitStackConfigL3): ScalingProject {
     'layer3',
     templateVars,
     baseChain.chainConfig?.explorerUrl,
+    getSequencerInboxTiming(templateVars),
     hostChainDAProvider(baseChain),
   )
 
@@ -787,16 +791,12 @@ export function orbitStackL2(templateVars: OrbitStackConfigL2): ScalingProject {
   )
   const challengePeriodSeconds = challengePeriodBlocks * assumedBlockTime
 
-  const maxTimeVariation = ensureMaxTimeVariationObjectFormat(
-    templateVars.discovery,
-  )
-
-  const selfSequencingDelaySeconds = maxTimeVariation.delaySeconds
-
+  const timing = getSequencerInboxTiming(templateVars)
   const common = orbitStackCommon(
     'layer2',
     templateVars,
     EXPLORER_URLS['ethereum'],
+    timing,
   )
 
   return {
@@ -814,7 +814,7 @@ export function orbitStackL2(templateVars: OrbitStackConfigL2): ScalingProject {
           explanation: `${
             templateVars.display.name
           } posts transaction data to the L1. For a transaction to be considered final, it has to be posted to the L1. Forced txs can be delayed up to ${formatSeconds(
-            selfSequencingDelaySeconds,
+            timing.selfSequencingDelaySeconds,
           )}. The state root is settled ${formatSeconds(
             challengePeriodSeconds,
           )} after it has been posted.`,
@@ -895,17 +895,13 @@ function ifPostsToEthereum<T>(
 function getRiskView(
   templateVars: OrbitStackConfigCommon,
   daProviders: DAProvider[],
-  isPostBoLD = false,
+  timing: ReturnType<typeof getSequencerInboxTiming>,
 ): ProjectScalingRiskView {
-  const maxTimeVariation = ensureMaxTimeVariationObjectFormat(
-    templateVars.discovery,
-  )
-
-  const selfSequencingDelaySeconds = maxTimeVariation.delaySeconds
-
-  const blockNumberOpcodeTimeSeconds =
-    templateVars.blockNumberOpcodeTimeSeconds ??
-    HARDCODED.ETHEREUM.BLOCK_TIME_SECONDS // currently only for the case of Degen Chain (built on OP stack chain which returns `block.number` based on 2 second block times, orbit host chains do not do this)
+  const {
+    isPostBoLD,
+    blockNumberOpcodeTimeSeconds,
+    selfSequencingDelaySeconds,
+  } = timing
 
   const challengePeriodBlocks = templateVars.discovery.getContractValue<number>(
     'RollupProxy',
@@ -1048,15 +1044,10 @@ function getDAProviders(
   type: ScalingProject['type'],
   templateVars: OrbitStackConfigCommon,
   explorerUrl: string | undefined,
+  selfSequencingDelaySeconds: number,
   hostChainDA?: DAProvider,
 ): DAProvider[] {
   const result: DAProvider[] = []
-  const maxTimeVariation = ensureMaxTimeVariationObjectFormat(
-    templateVars.discovery,
-  )
-
-  const selfSequencingDelaySeconds = maxTimeVariation.delaySeconds
-
   if (postsToEthereum(templateVars)) {
     const usesBlobs =
       templateVars.usesEthereumBlobs ??
