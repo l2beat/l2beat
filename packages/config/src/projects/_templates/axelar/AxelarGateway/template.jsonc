@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation.",
+  "dependencies": {
+    "authModule": "fixed"
+  },
+  "fields": {
+    "governance": {
+      "permissions": [
+        {
+          "type": "upgrade",
+          "description": "upgrade the Gateway after the governance timelock or immediately via executeOperatorProposal once a proposal is approved."
+        }
+      ]
+    },
+    "pauser": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "pause or unpause the Gateway without delay, or transfer the pauser role."
+        }
+      ]
+    }
+  }
+}

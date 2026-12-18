@@ -1,0 +1,8 @@
+{
+  "ZkProtocolUpgradeVetoGovernor.sol": {
+    "hash": "0x8e696cc803220795967130e4abde8c1b6cbdb514ae992261a9cd37a8be3d7da4",
+    "address": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+    "chain": "zksync2",
+    "blockNumber": 73391638
+  }
+}

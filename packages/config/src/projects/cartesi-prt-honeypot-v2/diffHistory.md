@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x00149de5e397124cb47968ac581bd5445f95cd36
+
+# Diff at Wed, 16 Dec 2026 11:49:38 GMT:
+
+- id: 8c639d6b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@7152a933df17180783d6b6b2d4fbb3f2596c9870 block: 1790850950
+- current timestamp: 1797419426
+
+## Description
+
+Cartesi Multisig member swapped.
+
+## Watched changes
+
+```diff
+    contract Cartesi Multisig (eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
+-        "eth:0xD91C0C2fC065a2e094129066D2683ef16E6F6032"
++        "eth:0xbf7ad6E9704cC29084E5C3e0ef0F6C67566A3bdD"
+    }
+```
+
 Generated with discovered.json: 0x468e77bec2bb371fad3ee2f4d7e0858b19c507aa
 
 # Diff at Mon, 14 Dec 2026 17:52:45 GMT:

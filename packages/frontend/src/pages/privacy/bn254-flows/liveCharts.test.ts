@@ -45,15 +45,60 @@ describe(addLiveHours.name, () => {
     expect(addLiveHours(data, live(), LAST_5_DAYS)).toEqual(data)
   })
 
-  it('leaves longer and past ranges alone', () => {
+  it('keeps past ranges fixed', () => {
     const data = flowsChart([SYNCED], SYNCED)
-    for (const range of [
-      [null, SYNCED],
-      [SYNCED - 30 * DAY, SYNCED],
-      [SYNCED - DAY, SYNCED - 1],
-    ] satisfies ChartRange[]) {
-      expect(addLiveHours(data, live(), range)).toEqual(data)
+    expect(addLiveHours(data, live(), [SYNCED - DAY, SYNCED - 1])).toEqual(data)
+  })
+
+  it('sums counts and USD separately on each side of midnight', () => {
+    const midnight = UnixTime.toStartOf(HEAD, 'day')
+    const tracker = live()
+    tracker.head.timestamp = midnight + HOUR + 600
+    tracker.flowHours = Array.from({ length: 26 }, (_, i) => ({
+      hour: midnight - DAY + i * HOUR,
+      depositsCount: 2,
+      withdrawalsCount: 3,
+      depositsUsd: 20,
+      withdrawalsUsd: 30,
+    }))
+    for (const days of [30, 365, null]) {
+      const step = days === 30 ? 6 * HOUR : DAY
+      const last = midnight - 2 * step
+      const result = addLiveHours(flowsChart([last], last), tracker, [
+        days === null ? null : midnight - days * DAY,
+        midnight,
+      ])
+      expect(result?.chart).toEqual([
+        [last, 1, 1, 1, 1],
+        days === 30
+          ? [midnight - step, 12, 18, 120, 180]
+          : [midnight - step, 48, 72, 480, 720],
+        [midnight, 4, 6, 40, 60],
+      ])
+      expect(result?.countedTo).toEqual(tracker.head.timestamp)
     }
+  })
+
+  it('leaves no period shaded when a protocol lacks live flows', () => {
+    const tracker = live()
+    tracker.flowsUntil = SYNCED
+    tracker.hourlyProtocolIds = ['a']
+    tracker.protocols = tracker.protocols.map((p) => ({
+      ...p,
+      flows: {
+        depositsCount: 1,
+        withdrawalsCount: 0,
+        depositsUsd: 1,
+        withdrawalsUsd: 0,
+      },
+    }))
+    const last = UnixTime.toStartOf(SYNCED, 'six hours') - 6 * HOUR
+    const result = addLiveHours(flowsChart([last], last), tracker, [
+      SYNCED - 30 * DAY,
+      SYNCED,
+    ])
+    expect(result?.syncedUntil).toEqual(result?.chart.at(-1)?.[0])
+    expect(result?.countedTo).toEqual(HEAD)
   })
 
   it('starts the last 24 hours at the same hour a day before', () => {
@@ -87,6 +132,18 @@ describe(addLiveValue.name, () => {
       ],
       syncedUntil: HEAD,
     })
+  })
+
+  it('extends six-hour and daily samples to the latest block', () => {
+    for (const days of [30, 365, null]) {
+      const last = SYNCED - (days === 30 ? 5 : 23) * HOUR
+      const result = addLiveValue(
+        { chart: [[last, { a: 100 }]], syncedUntil: last },
+        live(),
+        [days === null ? null : SYNCED - days * DAY, SYNCED],
+      )
+      expect(result?.chart.at(-1)).toEqual([HEAD, { a: 90, b: null }])
+    }
   })
 
   it('does not draw a line across hours it has no values for', () => {

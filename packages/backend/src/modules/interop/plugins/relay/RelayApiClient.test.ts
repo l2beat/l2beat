@@ -237,6 +237,41 @@ describe(RelayApiClient.name, () => {
       })
     })
 
+    it('accepts null USD values on the actual route', async () => {
+      const input = amount('actual-in', '0xsource')
+      const output = amount('actual-out', '0xdestination')
+      const noUsd = { amountUsd: null, amountUsdCurrent: null }
+      const httpClient = mockObject<HttpClient>({
+        fetchRaw: mockFn().resolvesTo(
+          ok(
+            page(
+              [
+                request('a', {
+                  route: {
+                    actual: {
+                      origin: {
+                        inputCurrency: { ...input, ...noUsd },
+                        outputCurrency: { ...output, ...noUsd },
+                      },
+                      destination: {
+                        outputCurrency: { ...output, ...noUsd },
+                      },
+                    },
+                  },
+                }),
+              ],
+              undefined,
+            ),
+          ),
+        ),
+      })
+
+      const result = await createClient(httpClient).getRequests()
+
+      expect(result.requests[0]?.sourceCurrency).toEqual(input)
+      expect(result.requests[0]?.destinationCurrency).toEqual(output)
+    })
+
     it('accepts an explicitly null status', async () => {
       const httpClient = mockObject<HttpClient>({
         fetchRaw: mockFn().resolvesTo(

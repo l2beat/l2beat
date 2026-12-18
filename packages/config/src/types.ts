@@ -412,6 +412,12 @@ interface BaseMilestone {
   linkLabel?: string
   date: string
   description?: string
+  /** Marks a step off cryptography a quantum computer could break. The
+   *  milestone is tagged "PQ-related" on the project's page and listed under
+   *  Progress on /pqai, so the project needs a `pq.json`. With `updateId`, the
+   *  `id` of an entry in the project's `diffHistory.md`, that discovery update
+   *  is tagged too and /pqai links to it as the step's onchain evidence. */
+  postQuantum?: true | { updateId: string }
 }
 
 interface GeneralMilestone extends BaseMilestone {
@@ -1128,6 +1134,11 @@ export interface ProjectLiquidStaking {
    */
   risks?: ProjectLiquidStakingRisks
   /**
+   * Its line starts hidden in the liquid staking page's yield chart, as an
+   * unreviewed protocol's does. The legend shows it.
+   */
+  hiddenInCharts?: boolean
+  /**
    * The token the TVL counts, derived from `tracking` when the projects are
    * built. Not written in a project's config.
    */
@@ -1154,6 +1165,22 @@ export interface ProjectLiquidStakingTracking {
    * Reads before a contract exists fail, and the indexer retries them forever.
    */
   sinceTimestamp?: UnixTime
+  /**
+   * Hours whose exchange rate is known to be wrong, such as an inflation by
+   * a compromised oracle. The charts take no yield to or from them, which
+   * leaves gaps. Only the charts read this: the indexer's configuration id
+   * stays the same, so no history is read again.
+   */
+  badRatePeriods?: ProjectLiquidStakingBadRatePeriod[]
+}
+
+export interface ProjectLiquidStakingBadRatePeriod {
+  /** The first full hour whose read has the wrong rate. */
+  from: UnixTime
+  /** The first full hour whose read has a right rate again. */
+  to: UnixTime
+  /** Why the rate was wrong, in one line. */
+  reason: string
 }
 
 export interface ProjectLiquidStakingRisks {
@@ -2642,6 +2669,8 @@ export interface ProjectDiscoveryUpdate {
   isHighSeverity: boolean
   changeCount: number
   sections: ProjectDiscoveryUpdateSection[]
+  /** Derived: a milestone marked `postQuantum` names this update. */
+  postQuantum?: true
 }
 
 export type ProjectDiscoveryUpdateSectionKind =
@@ -3148,10 +3177,10 @@ export type ProjectPostQuantumContract = {
       replacedVia: PostQuantumMechanismRef[]
     }
   | {
-      /** A Safe or an EOA that holds a permission: its signers have to move
-       *  to new keys. */
+      /** A Gnosis Safe, recognized Safe-fork multisig, or EOA that holds a
+       *  permission: its signers have to move to new keys. */
       kind: 'signerMigration'
-      actorType: 'safe' | 'eoa'
+      actorType: 'safe' | 'multisig' | 'eoa'
     }
   | {
       /** Discovery can prove neither of the above. */

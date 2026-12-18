@@ -78,10 +78,20 @@ export const PQAI_2_POST: Source = {
   href: 'https://blog.ethereum.org/2026/12/08/pqai-2',
 }
 
-/** EIP-8141 at the commit hegota-devnet-0 froze, which the figures follow. */
+/** EIP-8141 at the pinned commit that the cost figures and the frame
+ *  transactions guide follow. When the spec moves, reread both and move
+ *  the pin. */
+const EIP_8141_URL =
+  'https://github.com/ethereum/EIPs/blob/e20631d9bdb1971a07c4670519237f5477c8d6cf/EIPS/eip-8141.md'
+
 export const EIP_8141_SPEC: Source = {
-  label: 'EIP-8141 as of 11 Dec 2026',
-  href: 'https://github.com/ethereum/EIPs/blob/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f/EIPS/eip-8141.md',
+  label: 'EIP-8141 as of 17 Dec 2026',
+  href: EIP_8141_URL,
+}
+
+/** A section of EIP-8141 at the pinned commit. */
+export function eip8141(section: string, anchor: string): Source {
+  return { label: `EIP-8141: ${section}`, href: `${EIP_8141_URL}#${anchor}` }
 }
 
 export const LEAN_SPHINCS_REPO: Source = {

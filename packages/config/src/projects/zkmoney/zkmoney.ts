@@ -428,7 +428,7 @@ export const zkmoney: BaseProject = {
           'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. The approved sUSDS image is absent from the documented public downloads. The assessed wallet requires modification to replace zk.money services.',
       },
     }),
-    // Hosted wallet build on 2026-12-10: 3fa62ef6, public tag v0.1.28 of
+    // Hosted wallet build on 2026-12-16: 1157d19e, public tag v0.1.32 of
     // aztec-labs-eng/zkmoney. The DAI privacy reference is Desktop v0.5.0.
     // Oxide's enclave image recipe and snapshot service are public since
     // 2026-12 (a534df2f, not rebuilt). The sUSDS image 52b123e5 is in no public ref.

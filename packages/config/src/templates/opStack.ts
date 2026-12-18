@@ -33,6 +33,7 @@ import { PROGRAM_HASHES } from '../common/programHashes'
 import { getAltDaStage } from '../common/stages/getAltDaStage'
 
 import { getRollupStage } from '../common/stages/getRollupStage'
+import { TRUSTED_SETUPS } from '../common/zkCatalogTrustedSetups'
 import type { ProjectDiscovery } from '../discovery/ProjectDiscovery'
 import { HARDCODED } from '../discovery/values/hardcoded'
 import type {
@@ -69,6 +70,7 @@ import type {
   ProjectUpgradesAndGovernance,
   ReasonForBeingInOther,
   TableReadyValue,
+  TrustedSetup,
 } from '../types'
 import { readMarkdown } from '../utils/readMarkdown'
 import { getActivityConfig } from './activity'
@@ -101,6 +103,16 @@ import {
   mergeBadges,
   safeGetImplementation,
 } from './utils'
+
+// Kailua verifies RISC Zero Groth16 receipts. These are the trusted setups of
+// the RISC Zero verifiers listed in the ZK Catalog (projects/risc0/risc0.ts).
+const KAILUA_TRUSTED_SETUPS: TrustedSetup[] = [
+  TRUSTED_SETUPS.Risc0Groth16_v3_1_0,
+  TRUSTED_SETUPS.Risc0Groth16_v3_2_0,
+]
+const KAILUA_NO_RED_TRUSTED_SETUPS = KAILUA_TRUSTED_SETUPS.every(
+  (setup) => setup.risk !== 'red',
+)
 
 const DISPUTE_GAME_CREATED_EVENT_TOPIC =
   '0x5b565efe82411da98814f356d0e7bcb8f0219b8d970307c5afb4a6903a8b2e35' // DisputeGameCreated
@@ -1745,7 +1757,7 @@ function computedStage(templateVars: OpStackConfigCommon): ProjectScalingStage {
             templateVars.hasProperSecurityCouncil ?? null,
           noRedTrustedSetups:
             fraudProofType === 'Kailua' || fraudProofType === 'KailuaSoon'
-              ? true
+              ? KAILUA_NO_RED_TRUSTED_SETUPS
               : null,
           programHashesReproducible: programHashesReproducible(templateVars),
           proverSourcePublished:
@@ -1802,7 +1814,7 @@ function computedStage(templateVars: OpStackConfigCommon): ProjectScalingStage {
         daCommitteeDecentralized: templateVars.daCommitteeDecentralized ?? null,
         noRedTrustedSetups:
           fraudProofType === 'Kailua' || fraudProofType === 'KailuaSoon'
-            ? true
+            ? KAILUA_NO_RED_TRUSTED_SETUPS
             : null,
         proverSourcePublished: templateVars.proverSourceLink ? true : null,
         verifierContractsReproducible:

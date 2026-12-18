@@ -48,6 +48,11 @@ const SPHINCS_REPO: Source = {
   href: 'https://github.com/nconsigny/SPHINCS-/tree/61b63f1',
 }
 
+const LEAN_SPHINCS_GEAS_GAS: Source = {
+  label: 'ethereum/lean-sphincs README (Geas gas)',
+  href: 'https://github.com/ethereum/lean-sphincs/blob/d06a1ad1e1173ff2a8fcdcfd7233e633ab85423f/README.md',
+}
+
 const ZK_CATALOG: Source = { label: 'ZK catalog', href: '/zk-catalog' }
 
 /** A contract whose code can never change, the last of the app patterns. */
@@ -118,7 +123,7 @@ export const APP_PATTERNS: AppPattern[] = [
     examples: 'Token permits, Permit2, signed swap orders, meta-transactions.',
     primitive: 'ECDSA',
     actionShort: 'Support ERC-1271 and ERC-7913 alongside ecrecover.',
-    risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and unless EIP-8151 ships, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
+    risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and until EIP-8151, scheduled for Hegotá, activates, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
     today:
       'Add support for ERC-1271 (contract-based signature verification) and ERC-7913 (for signers that do not have an Ethereum address).',
     sources: [erc(1271), erc(7913), eip(8151)],
@@ -129,10 +134,17 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for ethereum/lean-sphincs (exact worst-case bound 82,952 gas) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~361,000 gas for a 5,646-byte leanSPHINCS signature, or 390,040 gas with full EVM calldata, versus ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain under audit. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
+      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. Upstream ethereum/lean-sphincs (PR #120) reports ~80.9k warm execution gas on Prague (80,827 to 80,905 measured) for its standalone 160-bit Geas assembly verifier, compared to ~146,000 gas in our local benchmarks for FIPS-aligned SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~433,000 gas for a 6,772-byte 160-bit leanSPHINCS signature, or 469,912 gas with full EVM calldata, versus ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain under audit. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
     later:
-      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (21,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
-    sources: [SPHINCS_REPO, eip(7976), eip(8141), BUNKER_MODE],
+      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (23,500 gas proposed for 160-bit leanSPHINCS in PR #12932, up from 21,200 in devnet-0) and checked by your contract via HASCLAIM.',
+    sources: [
+      SPHINCS_REPO,
+      LEAN_SPHINCS_GEAS_GAS,
+      pr(12932),
+      eip(7976),
+      eip(8141),
+      BUNKER_MODE,
+    ],
   },
   {
     title: 'Verifies BN254 SNARKs',
@@ -176,10 +188,16 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for ethereum/lean-sphincs (82,952 gas worst case) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~361,000 or ~247,000 gas for the signature, and remain under audit.',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. Upstream ethereum/lean-sphincs (PR #120) reports ~80.9k warm gas on Prague (80,827 to 80,905 measured) for its standalone 160-bit Geas assembly verifier, compared to ~146,000 execution gas in our local benchmarks for FIPS-aligned SLH-DSA-SHA2-128-24. Under Glamsterdam’s 64-gas-per-byte calldata floor, the signature bytes alone set a minimum of ~433,000 gas for 160-bit leanSPHINCS (or ~247,000 gas for SLH-DSA), and current verifiers remain under audit.',
     later:
-      'In frame transactions, leanSPHINCS signatures will verify natively for 21,200 gas.',
-    sources: [SPHINCS_REPO, eip(7976), eip(8141)],
+      'In frame transactions, 160-bit leanSPHINCS signatures will verify natively for 23,500 gas as proposed in PR #12932 (up from 21,200 gas in devnet-0).',
+    sources: [
+      SPHINCS_REPO,
+      LEAN_SPHINCS_GEAS_GAS,
+      pr(12932),
+      eip(7976),
+      eip(8141),
+    ],
   },
   {
     title: 'Checks blobs with KZG',

@@ -1,3 +1,14 @@
+export function installSpeculationRules() {
+  // WebKit on iOS 27.3 rechecks every link against the rules during animation.
+  // Chrome on iOS uses WebKit and identifies itself as CriOS.
+  if (!/Chrome\//.test(navigator.userAgent)) return
+
+  const script = document.createElement('script')
+  script.type = 'speculationrules'
+  script.textContent = JSON.stringify(speculationRules)
+  document.head.append(script)
+}
+
 const FILE_EXTENSIONS = [
   'md',
   'txt',
@@ -25,8 +36,7 @@ export const NOT_PAGES = [
 /**
  * Lets Chromium fetch a page's HTML while the pointer rests on a link to it
  * ("moderate": 200 ms on desktop; on mobile, links near the last tap once
- * scrolling stops), so the click doesn't wait for the network. Others ignore
- * the script.
+ * scrolling stops), so the click doesn't wait for the network.
  *
  * - Only the HTML: no script runs, so neither analytics nor tRPC see a
  *   prefetch. Pages come from the Cloudflare cache, which serves prefetches
@@ -37,7 +47,7 @@ export const NOT_PAGES = [
  *   would run every page's JS and tRPC calls for links that are never
  *   followed.
  */
-export const speculationRules = {
+const speculationRules = {
   prefetch: [
     {
       where: {

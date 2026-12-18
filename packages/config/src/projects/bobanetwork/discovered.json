@@ -1,7 +1,7 @@
 {
   "name": "bobanetwork",
   "timestamp": 1794868564,
-  "configHash": "0x1a64a965ae01ca6c0fd782484ab6812b1bd37f30c1acd37244a0acdff5f1a1c0",
+  "configHash": "0x56182914f8e55ade5e9c72b61e84f9d78ad9fbc298396adb94f5bdf22ad4f67d",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2131,7 +2131,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26430619 },
-  "permissionsConfigHash": "0x3d139479429c377e931b8077eca47aa412c8492f6f2325e8dcd181b3f1bd666a",
+  "permissionsConfigHash": "0x54a9902b84a90819a68a66fb09ee4f40fe83403876707773f10ce28a1317fa3d",
   "permissions": {
     "eth:0x56121a8612474C3eB65D69a3b871f284705b9bC4": {
       "receivedPermissions": [
@@ -2245,6 +2245,16 @@
         }
       ]
     },
+    "eth:0x67b2426fB1ba42c6168e53E1e40E116A4E963d60": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challengerFromDGF"
+        }
+      ]
+    },
     "eth:0x6e598cec2701FfAA3c06175dc3Af0317a749a0Dc": {
       "directlyReceivedPermissions": [
         {
@@ -2322,6 +2332,16 @@
           "from": "eth:0x158Fd5715F16Ac1F2Dc959A299B383aAaf9B59EB",
           "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0xf115011037999B39F0f89A40722AC8887a5f0515": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposerFromDGF"
         }
       ]
     }

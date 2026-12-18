@@ -200,6 +200,9 @@ function getNotificationsConfig(
   flags: FeatureFlags,
   deploymentEnv: DeploymentEnvironment,
 ): Config['notifications'] {
+  const uopsWebhookUrl = env.optionalString(
+    'NOTIFICATIONS_UOPS_DISCORD_WEBHOOK_URL',
+  )
   return {
     updateMonitor: flags.isEnabled('notifications', 'updateMonitor') && {
       discordWebhookUrl: env.string(
@@ -222,6 +225,13 @@ function getNotificationsConfig(
         'NOTIFICATIONS_ETHEREUM_BLOBS_DISCORD_WEBHOOK_URL',
       ),
     },
+    // Optional, as deployments enable every flag by default and this one
+    // shipped before its webhook existed
+    uops: flags.isEnabled('notifications', 'uops') &&
+      uopsWebhookUrl !== undefined && {
+        discordWebhookUrl: uopsWebhookUrl,
+        backofficeEnvironment: deploymentEnv,
+      },
   }
 }
 

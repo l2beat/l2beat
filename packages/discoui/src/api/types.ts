@@ -292,6 +292,27 @@ export type ApiCriticalFlag =
       untilTimestamp?: number
     }
 
+export type ApiMutabilityVerdict =
+  | 'upgradeable'
+  | 'replaceable'
+  | 'immutable'
+  | 'unknown'
+
+export interface ApiReplacementStep {
+  via: AddressFieldValue
+  field?: string
+  operation: 'upgrade' | 'overwrite' | 'retire'
+  actors?: AddressFieldValue[]
+}
+
+export interface ApiContractMutability {
+  verdict: ApiMutabilityVerdict
+  actors?: AddressFieldValue[]
+  replacedVia?: ApiReplacementStep[]
+  blockedBy?: AddressFieldValue[]
+  reasons?: string[]
+}
+
 export interface ApiProjectContract extends ApiAddressEntry {
   template?: {
     id: string
@@ -302,6 +323,7 @@ export interface ApiProjectContract extends ApiAddressEntry {
   }
   proxyType?: string
   critical?: ApiCriticalFlag
+  mutability?: ApiContractMutability
   fields: Field[]
   abis: ApiAbi[]
   implementationNames?: Record<string, string>
@@ -556,7 +578,7 @@ export type ApiAgentLayout =
       notDrawn: string[]
     }
 
-export type ApiChatProvider = 'claude' | 'codex'
+export type ApiChatProvider = 'claude' | 'codex' | 'antigravity'
 
 // What the chat panel draws, built from the agent's protocol messages on the
 // server.

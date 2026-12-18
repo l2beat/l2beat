@@ -9,4 +9,4 @@ whatsNew:
   expiresAt: "2027-01-07T23:59:59.000Z"
 ---
 
-The [BN254 flows page](/privacy/bn254-flows) tracks active privacy protocols reviewed on ETHBEAT where a proof over the BN254 curve is enough to withdraw funds. It shows the value they secure, and the deposits and withdrawals we index since the [Ethereum Foundation's advisory](https://blog.ethereum.org/2026/12/06/bn254-security-warning) of 6 December 2026.
+The [BN254 flows page](/privacy/bn254-flows) tracks active privacy protocols reviewed on ETHBEAT where a proof over the BN254 curve is enough to withdraw funds. It shows the value they secure, and the deposits and withdrawals we index since the [Ethereum Foundation's advisory](https://blog.ethereum.org/2026/12/06/bn254-security-warning) of 6 December 2026. A live chart shows recent deposits and withdrawals minute by minute, going back 24 hours, with a link to each transaction.

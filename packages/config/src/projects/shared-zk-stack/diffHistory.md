@@ -1,3 +1,246 @@
+Generated with discovered.json: 0x55f497fc151849adcebada6af09a8cf257439340
+
+# Diff at Thu, 17 Dec 2026 13:17:39 GMT:
+
+- id: 8acf3834
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1796919129
+- current timestamp: 1797503547
+
+## Description
+
+- ZIP-21 (https://alt.vote.zknation.io/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268) activated: now zk stack has optimistic governance. The DAO cannot create proposals, and it can only veto Security Council originating proposals. Old `ZkProtocolGovernor` lost its roles.
+- ZIP-20 (https://alt.vote.zknation.io/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441) activated: Era chains could be upgraded to v34.1 with dual-proving by Airbender and Boojum. No chain has yet migrated. Used bootloader hash (the proven program) is reproduced.
+
+## Watched changes
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      receivedPermissions.11:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.12:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+      receivedPermissions.13:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
+```diff
+    contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1.
+      sourceHashes.1:
+-        "0x1d92720bdf1d51f5fc897423a6e0c1a6ca645d21cd0d41c0679bd4dacc9688a2"
++        "0xb454a3fbc796e7a3f865ee308271e0ee9f91b15ffa2d17e97b860005980e4840"
+      description:
+-        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,33,0."
++        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1."
+      values.$implementation:
+-        "eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734"
++        "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7"
+      values.$pastUpgrades.8:
++        ["2026-12-16T12:09:59.000Z","0xb08f355a40f9c6287ed63386c22ab135a44f2499806a183e983ea3da6028d1d9",["eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7"]]
+      values.$upgradeCount:
+-        8
++        9
++++ description: Verifier registered for the current protocol version. Chains receive it when they apply the upgrade to this version.
++++ severity: HIGH
+      values.currentProtocolVersionVerifier:
+-        "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711"
++        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
+      values.getSemverProtocolVersion.1:
+-        33
++        34
+      values.getSemverProtocolVersion.2:
+-        0
++        1
++++ description: Hash of the diamond cut (facets and init) used for newly created chains.
++++ severity: HIGH
+      values.initialCutHash:
+-        "0x51d870a86c347912cd3999bbceb76f491e1984d0728c9faae7000009e7f20512"
++        "0x43158a109eb8aa861a1e9375901da18233f088621538f55a49fa899cff320798"
++++ description: Hash of the L2 system contracts force-deployed into newly created chains.
++++ severity: HIGH
+      values.initialForceDeploymentHash:
+-        "0x5a7a068cf085071451bc01005aebf994e7931ee14abf216b732e6d49c6225e54"
++        "0x593ba57f53875466fd5f70bbb6a17b3ce3b90f607b9ff95646ee650094d19b19"
+      values.protocolVersion:
+-        141733920768
++        146028888065
++++ description: Timestamp until which chains may still run the given protocol version (max uint256 means no deadline).
++++ severity: MEDIUM
+      values.protocolVersionDeadlines.146028888065:
++        "115792089237316195423570985008687907853269984665640564039457584007913129639935"
++++ description: Verifier registered for each protocol version (populated since v31).
++++ severity: HIGH
+      values.protocolVersionVerifiers.146028888065:
++        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
+      values.storedBatchZero:
+-        "0xe9e995f50b1f9821d8a795e04251a672743f90e46493220d53b3e1a53c576e07"
++        "0x62a9f8d4dd1ba99e1bc1bf06f2003c9202516aedccb7779a502e7d5217254db7"
++++ description: Hash of the diamond cut that chains on the given (old) protocol version must apply to upgrade. A new entry means a new upgrade was registered for all chains of this CTM.
++++ severity: HIGH
+      values.upgradeCutHashes.141733920768:
++        "0x1f9dc3cc5636f8318c61f664b58859dcc081ba3c97eddeb1f989e692b3c2e454"
+      implementationNames.eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734:
+-        "EraChainTypeManager"
+      implementationNames.eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7:
++        "EraChainTypeManager"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc3Abc9f9AA75Be8341E831482cdA0125a7B1A23e) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x310E84b3063bBC5C86ED4Bf4D25E2fc3DF1B9735"
++        "eth:0xBAEAAAAd23d2C46665B95A4Fd7A16303AFD45747"
+    }
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      directlyReceivedPermissions.15:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.","role":".owner"}
+      directlyReceivedPermissions.16:
++        {"permission":"interact","from":"zksync:0x397558336796b6BD704946C4da1A7885e00a28f7","description":"add and remove council members by minting and burning their seats.","role":".owner"}
+      directlyReceivedPermissions.17:
++        {"permission":"interact","from":"zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc","description":"change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.","role":".owner"}
+    }
+```
+
+```diff
+    contract ProtocolTimelockController (zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714) [shared-zk-stack/TimelockController] {
+    +++ description: Timelock contract allowing the queueing of transactions with a minimum delay of 0s.
+      values.accessControl.PROPOSER_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+      values.accessControl.CANCELLER_ROLE.members.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Canceller.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Executor.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
++++ severity: MEDIUM
+      values.Proposer.0:
+-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f"
++        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor]
+    +++ description: A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E.
+```
+
+```diff
+    contract ZK Foundation Era Multisig (zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4","description":"veto protocol upgrade proposals before and during the veto period.","role":".vetoGuardian"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract EraVerifierAirbender_v34 (eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33) [shared-zk-stack/L1VerifierPlonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+```
+
+```diff
++   Status: CREATED
+    contract EraMultiProofVerifier_v34 (eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9) [shared-zk-stack/EraMultiProofVerifier]
+    +++ description: Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533 and one by eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33, unless the chain admin disabled one of the two proof systems in the diamond of the chain.
+```
+
+```diff
++   Status: CREATED
+    contract EraVerifierFflonk_v34 (eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533) [shared-zk-stack/L1VerifierFflonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+```
+
+```diff
++   Status: CREATED
+    contract ZkProtocolUpgradeVetoGovernor (zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4) [shared-zk-stack/ZkProtocolUpgradeVetoGovernor]
+    +++ description: Optimistic governor for protocol upgrades (ZIPs). Only the council governor zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc can submit proposals, which pass by default after a 1d delay and a 5d veto period. Delegated ZK tokens can veto a proposal with 630M votes. Reaching 50% of that threshold extends the veto period once by 4d. The veto guardian can veto a proposal alone. The veto override role can revive any vetoed proposal within 14d after the veto period ends.
+```
+
+```diff
++   Status: CREATED
+    contract CouncilERC20 (zksync:0x397558336796b6BD704946C4da1A7885e00a28f7) [shared-zk-stack/CouncilERC20]
+    +++ description: Non-transferable token that represents the 8 council seats with voting power in the protocol upgrade council governor. A member can hold at most 1 seat and cannot delegate it.
+```
+
+```diff
++   Status: CREATED
+    contract ZkProtocolUpgradeCouncilGovernor (zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc) [shared-zk-stack/ZkProtocolUpgradeCouncilGovernor]
+    +++ description: Governor through which the holders of council seats (zksync:0x397558336796b6BD704946C4da1A7885e00a28f7) propose and approve protocol upgrades (ZIPs). 1 seat is enough to propose. After a 1d delay, a proposal passes as soon as 2 seats vote for it within the 3d voting period. Votes against a proposal have no effect. Passed proposals are forwarded to zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4, where they can be vetoed.
+```
+
+```diff
++   Status: CREATED
+    contract SupermajorityTimelockController (zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B) [shared-zk-stack/TimelockController]
+    +++ description: Timelock contract allowing the queueing of transactions with a minimum delay of 1d.
+```
+
+```diff
++   Status: CREATED
+    contract ZkSupermajorityGovernor (zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718) [shared-zk-stack/ZkGovernor]
+    +++ description: Governance contract allowing for token voting (simple majority) with the ZK token through delegates. It controls the veto override role of the ZkProtocolUpgradeVetoGovernor, which can revive vetoed protocol upgrade proposals. At least 21M ZK tokens are necessary to start a proposal and a 1,260M quorum of voted tokens must be met to succeed.
+```
+
+## Source code changes
+
+```diff
+.../shared-zk-stack/.flat/CouncilERC20.sol         | 5043 ++++++++++++
+ .../EraChainTypeManager/EraChainTypeManager.sol    |   84 +-
+ .../.flat/EraMultiProofVerifier_v34.sol            |  420 +
+ .../.flat/EraVerifierAirbender_v34.sol             | 1716 ++++
+ .../.flat/EraVerifierFflonk_v34.sol                | 1632 ++++
+ .../.flat/SupermajorityTimelockController.sol      | 1334 ++++
+ .../.flat/ZkProtocolUpgradeCouncilGovernor.sol     | 8114 +++++++++++++++++++
+ .../.flat/ZkProtocolUpgradeVetoGovernor.sol        | 8298 ++++++++++++++++++++
+ .../ZkSupermajorityGovernor.sol}                   |  190 +-
+ 9 files changed, 26736 insertions(+), 95 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919129 (main branch discovery), not current.
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      description:
+-        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
++        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
+    }
+```
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E.
+      description:
+-        "Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed."
++        "A token governance contract that allows token holders to create and vote on proposals. At least 21M tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed. The accepted token is zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E."
+      critical:
+-        true
++        {"untilTimestamp":1797425248}
+    }
+```
+
 Generated with discovered.json: 0xb656948fd9fc295ba0b08c302a842fad65846040
 
 # Diff at Mon, 14 Dec 2026 17:53:17 GMT:

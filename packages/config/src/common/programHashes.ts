@@ -923,6 +923,26 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'common/programHashes/0x1dc938274cd550224002662e765b50c838b6fcb3234308b847ece2ce0e4a5631.md',
     ),
   },
+  '0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8': {
+    ...OP_SUCCINCT_AGG_BLOBS,
+    programUrl:
+      'https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5/programs/aggregation',
+    proverSystemProject: ProjectId('sp1hypercube'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x00ad69c41ea30e42363b0b3660ab7193e17d7ecc506a1f633cce64c91bea83d8.md',
+    ),
+  },
+  '0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0': {
+    ...OP_SUCCINCT_RANGE_BLOBS,
+    programUrl:
+      'https://github.com/mantle-xyz/op-succinct/tree/mantle-v1.6.5/programs/range/ethereum',
+    proverSystemProject: ProjectId('sp1hypercube'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x070da4015402eaf744e6a7850d00a99c36150b297974545624d78df46bf2c9f0.md',
+    ),
+  },
   '0x007ed65c7e2e8c98e61b66811a86adc05a182e444cee082fda55242fe9b4a56e': {
     ...OP_SUCCINCT_AGG_BLOBS,
     programUrl:
@@ -2499,6 +2519,16 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'https://github.com/matter-labs/era-contracts/blob/v0.33.0/system-contracts/bootloader/bootloader.yul',
     verificationStatus: 'notVerified',
   },
+  '0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2': {
+    // bootloader of the Era protocol version 0.34.1, registered in the EraChainTypeManager on 2026-12-16
+    ...BOOJUM_BOOTLOADER('v0.34.1'),
+    programUrl:
+      'https://github.com/matter-labs/era-contracts/blob/era-v0.34.1/system-contracts/bootloader/bootloader.yul',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2.md',
+    ),
+  },
   '0x0059b74a8fd03c44462de3916b45ebeedb9f1158e3037e8c40b8941cbe438d7e': {
     title: 'Morph Guest program (v0.4.5 release)',
     description:
@@ -3089,6 +3119,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       {
         version: 'v1.4.2',
         commitHash: '5034ef80bc90261ff6c4841fdf4baed34283abad',
+        sp1Tag: 'v6.4.0',
       },
     ),
   },
@@ -3099,7 +3130,32 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Aggregates range proofs of correct execution for several consecutive sub-ranges of Base L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
+  },
+  '0x003bf461ab9a4e62f8383ed7222d04278e95c1d8c0cf3efa8e02f4aa1d936aad': {
+    title: 'Aggregation program of Base AggregateVerifier',
+    programUrl:
+      'https://github.com/base/base/tree/v1.5.7/crates/proof/zk/programs/succinct/aggregation',
+    description:
+      'Aggregates range proofs of correct execution for several consecutive sub-ranges of Base L2 blocks.',
+    proverSystemProject: ProjectId('sp1hypercube'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.7',
+        commitHash: 'bb58b6532bac7e149ea160e80f47f4f65a7615af',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0x44f625fa2a41367670d74a7b0d9899412dc1ca406f90df7a5bd9f8ae581ee47f': {
     title: 'Range program of Base AggregateVerifier',
@@ -3154,6 +3210,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       {
         version: 'v1.4.2',
         commitHash: '5034ef80bc90261ff6c4841fdf4baed34283abad',
+        sp1Tag: 'v6.4.0',
       },
     ),
   },
@@ -3164,7 +3221,32 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     description:
       'Proves correct state transition function of the Base rollup over a sub-range of L2 blocks.',
     proverSystemProject: ProjectId('sp1hypercube'),
-    verificationStatus: 'notVerified',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
+  },
+  '0x3318e30561fcda4d052a4546491cd1e97a6ed3b44f5b657257b064391962013c': {
+    title: 'Range program of Base AggregateVerifier',
+    programUrl:
+      'https://github.com/base/base/tree/v1.5.7/crates/proof/zk/programs/succinct/range/ethereum',
+    description:
+      'Proves correct state transition function of the Base rollup over a sub-range of L2 blocks.',
+    proverSystemProject: ProjectId('sp1hypercube'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-aggregate-verifier-vkeys.md',
+      {
+        version: 'v1.5.7',
+        commitHash: 'bb58b6532bac7e149ea160e80f47f4f65a7615af',
+        sp1Tag: 'v6.10.0',
+      },
+    ),
   },
   '0xc9536fb5b1387f30d16f6b95a5a26de352f8056866482bca632f7219896ea74c': {
     title: 'TEE enclave image hash of Base client',
@@ -3211,6 +3293,21 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     title: 'TEE enclave image hash of Base client',
     programUrl:
       'https://github.com/base/base/tree/6efa75662b57c578d897fea2449035636f6ad9ad/crates/proof/tee/nitro-enclave',
+    description:
+      'TEE image hash of Base L2 node program. AWS Nitro Enclave attestations guarantee that exactly this program was run within a TEE.',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/base-tee-enclave-image-mold.md',
+      {
+        version: 'v1.5.2-rc.3',
+        commitHash: '6efa75662b57c578d897fea2449035636f6ad9ad',
+      },
+    ),
+  },
+  '0x1d046f662cee9bcb549f0b2342cbea3c192c203ab1c16dfd15d110815a7e6c1c': {
+    title: 'TEE enclave image hash of Base client',
+    programUrl:
+      'https://github.com/base/base/tree/v1.5.7/crates/proof/tee/nitro-enclave',
     description:
       'TEE image hash of Base L2 node program. AWS Nitro Enclave attestations guarantee that exactly this program was run within a TEE.',
     verificationStatus: 'notVerified',

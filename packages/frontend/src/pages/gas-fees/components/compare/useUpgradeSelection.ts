@@ -1,18 +1,15 @@
 import { useState } from 'react'
+import type { ChartUpgradeSelection } from '~/components/core/chart/ChartUpgradeOverlay'
 import type {
   GasFeesUpgrades,
   NextUpgrade,
   PastUpgrade,
 } from '~/server/features/gas-fees/getGasFeesUpgrades'
 
-export interface UpgradeSelection {
-  past: PastUpgrade[]
-  hoveredId: string | undefined
+export interface UpgradeSelection extends ChartUpgradeSelection {
   selected: PastUpgrade | undefined
   /** The hovered upgrade, else the selected one, else the next */
   shown: PastUpgrade | NextUpgrade
-  hover: (id: string | undefined) => void
-  select: (id: string | undefined) => void
   /** Through the past upgrades, oldest first, and on to the next */
   step: (direction: -1 | 1) => void
   canStep: (direction: -1 | 1) => boolean
@@ -31,7 +28,6 @@ export function useUpgradeSelection({
   const selected = past[selectedIndex]
   const hovered = past.find((u) => u.id === hoveredId)
   return {
-    past,
     hoveredId,
     selected,
     shown: hovered ?? selected ?? next,

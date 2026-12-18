@@ -14,8 +14,7 @@ import {
   COST_FIGURES,
   COSTS_NOTE,
   PQ_TRANSFER_EXPLAINER,
-  PQ_TRANSFER_GAS,
-  PQ_TRANSFER_TERMS,
+  PQ_TRANSFER_TABLE,
 } from './content/costs'
 import {
   ACCOUNT_GUIDANCE,
@@ -34,7 +33,6 @@ import {
   THREAT_MAP,
   THREATS_LEAD,
 } from './content/prose'
-import type { Source } from './content/sources'
 import {
   DECISIONS_DUE,
   TRACKER_ITEMS,
@@ -42,6 +40,7 @@ import {
   type TrackerStatus,
 } from './content/tracker'
 import { formatGuideDate } from './formatGuideDate'
+import { linkList, sources, tableOf } from './markdownSources'
 
 const STATUS_LABELS: Record<TrackerStatus, string> = {
   scheduled: 'Scheduled for Hegotá',
@@ -146,7 +145,7 @@ function renderNewStack() {
     bulletList(
       NEW_STACK.map(
         (piece) =>
-          `**${piece.title}** (${piece.role}): ${piece.summary} ${sources(piece.sources)}`,
+          `**${piece.title}** (${piece.role}): ${piece.summary} ${piece.guide ? `${link(piece.guide.label, piece.guide.href)}. ` : ''}${sources(piece.sources)}`,
       ),
     ),
     heading(4, 'What a post-quantum signature costs'),
@@ -162,23 +161,14 @@ function renderNewStack() {
       ]),
     ),
     PQ_TRANSFER_EXPLAINER,
-    table(
-      ['Term', 'Gas'],
-      [
-        ...PQ_TRANSFER_TERMS.map((term) => [
-          term.label,
-          formatNumberWithCommas(term.gas),
-        ]),
-        ['**Total**', `**${formatNumberWithCommas(PQ_TRANSFER_GAS)}**`],
-      ],
-    ),
+    tableOf(PQ_TRANSFER_TABLE),
   ])
 }
 
 function renderRoadmap() {
   return joinBlocks([
     heading(3, 'What core developers are building'),
-    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not final yet.`,
+    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected the week of December 21 and spec freeze targeted for December 29.`,
     heading(4, 'Dates ahead'),
     bulletList(
       DECISIONS_DUE.map(
@@ -199,14 +189,6 @@ function renderRoadmap() {
       ]),
     ),
   ])
-}
-
-function sources(list: Source[]) {
-  return list.length === 0 ? '' : `Sources: ${linkList(list)}`
-}
-
-function linkList(list: Source[]) {
-  return list.map((source) => link(source.label, source.href)).join(', ')
 }
 
 function projects(count: number) {

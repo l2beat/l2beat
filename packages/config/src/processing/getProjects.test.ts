@@ -431,6 +431,23 @@ describe('getProjects', () => {
     expect(problems).toEqual([])
   })
 
+  it('every liquid staking bad rate period spans whole hours, with a reason', () => {
+    const problems = projects.flatMap((p) =>
+      (p.liquidStaking?.tracking?.badRatePeriods ?? [])
+        .filter(
+          (period) =>
+            // The indexer reads on the hour.
+            period.from % UnixTime.HOUR !== 0 ||
+            period.to % UnixTime.HOUR !== 0 ||
+            period.from >= period.to ||
+            period.reason.trim() === '' ||
+            period.reason.includes('\n'),
+        )
+        .map(() => p.id),
+    )
+    expect(problems).toEqual([])
+  })
+
   it('every DeFi TVL source is complete', () => {
     const problems: string[] = []
     for (const project of projects) {

@@ -12,6 +12,7 @@ import { AppStateRepository } from './repositories/AppStateRepository'
 import { BlobFeeHourlyRepository } from './repositories/BlobFeeHourlyRepository'
 import { BlobFeeRepository } from './repositories/BlobFeeRepository'
 import { BlobsRepository } from './repositories/BlobsRepository'
+import { CountedUopsRepository } from './repositories/CountedUopsRepository'
 import { CropAttestationRepository } from './repositories/CropAttestationRepository'
 import { CurrentPriceRepository } from './repositories/CurrentPriceRepository'
 import { CurveVerifyingTxsDailyRepository } from './repositories/CurveVerifyingTxsDailyRepository'
@@ -19,6 +20,7 @@ import { DaBeatStatsRepository } from './repositories/DaBeatStatsRepository'
 import { DataAvailabilityRepository } from './repositories/DataAvailabilityRepository'
 import { DefiTvlRepository } from './repositories/DefiTvlRepository'
 import { DiscoveryCacheRepository } from './repositories/DiscoveryCacheRepository'
+import { EthereumStakingCompaniesDailyRepository } from './repositories/EthereumStakingCompaniesDailyRepository'
 import { EthereumStakingDailyRepository } from './repositories/EthereumStakingDailyRepository'
 import { EthereumSupplyDailyRepository } from './repositories/EthereumSupplyDailyRepository'
 import { FlatSourcesRepository } from './repositories/FlatSourcesRepository'
@@ -64,6 +66,9 @@ import { TvsAmountRepository } from './repositories/TvsAmountRepository'
 import { TvsBlockTimestampRepository } from './repositories/TvsBlockTimestampRepository'
 import { TvsEscrowValueRepository } from './repositories/TvsEscrowValueRepository'
 import { TvsPriceRepository } from './repositories/TvsPriceRepository'
+import { UnreadUopsRepository } from './repositories/UnreadUopsRepository'
+import { UopsBackfillCheckpointRepository } from './repositories/UopsBackfillCheckpointRepository'
+import { UopsGapRepository } from './repositories/UopsGapRepository'
 import { UpdateDiffRepository } from './repositories/UpdateDiffRepository'
 import { UpdateMessageRepository } from './repositories/UpdateMessageRepository'
 import { UpdateMonitorRepository } from './repositories/UpdateMonitorRepository'
@@ -86,6 +91,10 @@ export function createDatabase(
     activity: new ActivityRepository(db),
     hourlyActivity: new HourlyActivityRepository(db),
     liveActivityBlock: new LiveActivityBlockRepository(db),
+    unreadUops: new UnreadUopsRepository(db),
+    countedUops: new CountedUopsRepository(db),
+    uopsBackfillCheckpoint: new UopsBackfillCheckpointRepository(db),
+    uopsGaps: new UopsGapRepository(db),
     // #endregion
 
     // #region Interop
@@ -133,6 +142,9 @@ export function createDatabase(
     defiTvl: new DefiTvlRepository(db),
     liquidStakingSnapshot: new LiquidStakingSnapshotRepository(db),
     ethereumStakingDaily: new EthereumStakingDailyRepository(db),
+    ethereumStakingCompaniesDaily: new EthereumStakingCompaniesDailyRepository(
+      db,
+    ),
     ethereumSupplyDaily: new EthereumSupplyDailyRepository(db),
     // #endregion
 

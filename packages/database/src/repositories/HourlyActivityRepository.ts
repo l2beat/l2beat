@@ -30,6 +30,33 @@ function toRow(record: HourlyActivityRecord): Insertable<HourlyActivity> {
 }
 
 export class HourlyActivityRepository extends BaseRepository {
+  async lockDay(projectId: ProjectId, day: UnixTime) {
+    const rows = await this.db
+      .selectFrom('HourlyActivity')
+      .selectAll()
+      .where('projectId', '=', projectId)
+      .where('timestamp', '>=', UnixTime.toDate(day))
+      .where('timestamp', '<', UnixTime.toDate(day + UnixTime.DAY))
+      .orderBy('timestamp')
+      .forUpdate()
+      .execute()
+    return rows.map(toRecord)
+  }
+
+  async updateUopsCount(
+    projectId: ProjectId,
+    timestamp: UnixTime,
+    uopsCount: number,
+  ) {
+    const result = await this.db
+      .updateTable('HourlyActivity')
+      .set({ uopsCount })
+      .where('projectId', '=', projectId)
+      .where('timestamp', '=', UnixTime.toDate(timestamp))
+      .executeTakeFirst()
+    return result.numUpdatedRows === 1n
+  }
+
   /**
    * Adds each record to the hour stored before, as blocks of an hour can come
    * in more than one batch

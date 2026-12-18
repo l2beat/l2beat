@@ -219,7 +219,7 @@ export const katana: ScalingProject = {
       usersCanExitWithoutCooperation: false,
       securityCouncilProperlySetUp: false,
       noRedTrustedSetups: true,
-      programHashesReproducible: false,
+      programHashesReproducible: true,
       proverSourcePublished: true,
       verifierContractsReproducible: true,
     },
@@ -312,7 +312,7 @@ export const katana: ScalingProject = {
       ],
       references: [
         {
-          url: 'https://etherscan.io/address/0xb6e1f8B589A14B79DDD3aD7F0589AB548c70C174#readProxyContract#F13',
+          url: 'https://etherscan.io/address/0xb6e1f8B589A14B79DDD3aD7F0589AB548c70C174#readProxyContract',
           title: 'batcherHash - Etherscan address',
         },
       ],
@@ -325,7 +325,7 @@ export const katana: ScalingProject = {
         forcedTxUnverifiedDescription,
       references: [
         {
-          url: 'https://etherscan.io/address/0x3160738db14B27EAe2D0d1b622259010308f4C38#code#F1#L667',
+          url: 'https://etherscan.io/address/0x24557a6F11d346A7c69d45215ce5445F256d604C#code#F1#L741',
           title:
             'depositTransaction() in OptimismPortal2 - Etherscan source code',
         },

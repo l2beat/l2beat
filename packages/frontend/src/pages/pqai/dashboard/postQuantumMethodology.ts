@@ -13,16 +13,20 @@ export const POST_QUANTUM_METHODOLOGY: { title: string; body: string }[] = [
     title: 'Affected contracts',
     body: [
       'For every project we track on Ethereum, discovery scans each contract’s bytecode for calls to the precompiles that verify elliptic-curve cryptography: `ecrecover`, the BN254 and BLS12-381 precompiles, KZG point evaluation and `P256VERIFY`. A call to `modexp` alone does not list a contract, as hash-based verifiers use it too. A reviewer then corrects the list in the project’s `pq.json`: contracts whose flagged cryptography does not protect user funds or the project’s security are excluded, and contracts the scan cannot see (curves written in plain EVM code, and contracts on other chains) are included. A project is listed only after this review, and only if the review leaves it an affected contract or signer. So a project missing here is not counted as unaffected: it has not been reviewed yet, or its review left nothing to list.',
-      'Every Safe that holds a permission in a project, and every EOA that holds one itself rather than as a Safe member, is listed too, on any chain: a Safe acts on its owners’ ECDSA signatures, and an EOA’s key is an ECDSA key. Where the bytecode scan could not explore all of a contract’s code, the project is marked, since a contract missing from its list is then no proof that it is safe.',
+      'Every Gnosis Safe or recognized Safe-fork multisig that holds a permission in a project, and every EOA that holds one itself rather than as a multisig member, is listed too, on any chain: these multisigs act on their owners’ ECDSA signatures, and an EOA’s key is an ECDSA key. Where the bytecode scan could not explore all of a contract’s code, the project is marked, since a contract missing from its list is then no proof that it is safe.',
       `The [code](${CONFIG_CODE_URL}) and every \`pq.json\` are public.`,
     ].join('\n\n'),
   },
   {
     title: 'Migration paths',
     body: [
-      'Each affected contract goes into one of four buckets, from discovery’s mutability analysis. **User migration** when discovery finds it immutable, so users have to move to a new deployment. **Protocol upgrade** when it can be upgraded in place, or swapped out in a contract that points at it, and discovery can name who takes each step. **Signers** for the Safes and EOAs that hold permissions. **Unreviewed** when discovery can prove neither of the first two.',
+      'Each affected contract goes into one of four buckets, from discovery’s mutability analysis. **User migration** when discovery finds it immutable, so users have to move to a new deployment. **Protocol upgrade** when it can be upgraded in place, or swapped out in a contract that points at it, and discovery can name who takes each step. **Signers** for the Gnosis Safes, recognized Safe-fork multisigs, and EOAs that hold permissions. **Unreviewed** when discovery can prove neither of the first two.',
       'A project’s migration path is its highest-friction bucket, in the order user migration, unreviewed, protocol upgrade, signers. A contract shared by several projects is counted once, in the highest-friction bucket any of them puts it in.',
     ].join('\n\n'),
+  },
+  {
+    title: 'Progress',
+    body: 'A reviewer marks a project’s milestone when it is a step off the affected cryptography. The step is then listed under Progress and tagged “PQ-related” on the project’s page, along with the discovery update that shows it onchain when there is one. A step does not make a project quantum-safe. The label shown with each step is its project’s state today: “Still quantum-vulnerable” while any affected contract or signer is listed for the project. Once none is listed, the label is “Migrated”, or “Migration unconfirmed” if the bytecode scan could not explore all of a contract’s code.',
   },
   {
     title: 'Value affected',

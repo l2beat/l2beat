@@ -14,7 +14,7 @@ export const RECIPE =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
 // The commit governance pinned on tornadocash.eth (proposal 75).
 const APP =
-  'https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
+  'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
 
 /** `appCid` is the reviewed release, which the steps load instead of the name. */
 export function tornadoCashAdversaries(

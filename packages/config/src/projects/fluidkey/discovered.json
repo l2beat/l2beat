@@ -1,6 +1,6 @@
 {
   "name": "fluidkey",
-  "timestamp": 1796886444,
+  "timestamp": 1797414342,
   "configHash": "0x71d98b475cc05d2f3897c2b044b30e83e4e60ea0725c6b691d9b83dd4ee5dd36",
   "entries": [
     {
@@ -222,7 +222,7 @@
         ],
         "$upgradeCount": 1,
         "decimals": 18,
-        "holders": 4679,
+        "holders": 4681,
         "name": "Fluidkey Score",
         "owner": "base:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
         "symbol": "FKS",
@@ -1688,12 +1688,12 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": {
-    "arbitrum": 531972130,
-    "base": 68480346,
-    "ethereum": 26598197,
-    "gnosis": 49712853,
-    "optimism": 160643833,
-    "polygonpos": 98787291
+    "arbitrum": 533804471,
+    "base": 71119836,
+    "ethereum": 26642074,
+    "gnosis": 49816577,
+    "optimism": 160907782,
+    "polygonpos": 99139214
   },
   "permissionsConfigHash": "0x371809e28349e048c51f6e732bb69ecf4593111970edb74312c87cb44f07946e",
   "permissions": {

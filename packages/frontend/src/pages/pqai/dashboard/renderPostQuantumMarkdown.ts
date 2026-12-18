@@ -25,6 +25,7 @@ import {
   formatUsd,
   heading,
   joinBlocks,
+  link,
   note,
   table,
 } from '~/server/markdown/markdown'
@@ -36,6 +37,7 @@ import {
 } from './getPostQuantumTvsStats'
 import { listSome } from './listSome'
 import {
+  formatProgressCount,
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_ACTIVITY_NOTE,
   POST_QUANTUM_ACTIVITY_TITLE,
@@ -44,11 +46,14 @@ import {
   POST_QUANTUM_CHART_RANGE,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_EVIDENCE_LABELS,
   POST_QUANTUM_INCOMPLETE_SCAN_NOTE,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
+  POST_QUANTUM_PROGRESS_DESCRIPTION,
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
+  POST_QUANTUM_STATUS_LABELS,
   POST_QUANTUM_TIER_LABELS,
 } from './postQuantumConstants'
 import { POST_QUANTUM_METHODOLOGY } from './postQuantumMethodology'
@@ -84,6 +89,7 @@ export function renderPostQuantumMarkdown({
     renderTotals(projects, tvsChart),
     renderCryptography(projects),
     renderActivity(activity),
+    renderProgress(projects),
     bn254Tracker ? renderBn254Flows(bn254Tracker) : '',
     renderMigrated(projects),
     renderAffected(projects),
@@ -239,6 +245,29 @@ function renderBn254Flows(tracker: Bn254Tracker) {
   ])
 }
 
+/** The page's feed: each step with its date, as on the projects' own
+ *  markdown pages, and where the project stands today. */
+function renderProgress({ progress }: PostQuantumProjects) {
+  if (progress.length === 0) return ''
+  return joinBlocks([
+    heading(2, 'Progress'),
+    `${formatProgressCount(progress)}. ${POST_QUANTUM_PROGRESS_DESCRIPTION}`,
+    bulletList(
+      progress.map((step) => {
+        const { type, href } = step.evidence
+        const url = type === 'update' ? `${PRODUCTION_ORIGIN}${href}` : href
+        return [
+          `${step.date.slice(0, 'YYYY-MM-DD'.length)}, ${projectLink(step)} (${POST_QUANTUM_STATUS_LABELS[step.status]}): ${step.title}.`,
+          step.description,
+          link(POST_QUANTUM_EVIDENCE_LABELS[type], url),
+        ]
+          .filter((part) => part !== undefined)
+          .join(' ')
+      }),
+    ),
+  ])
+}
+
 function renderMigrated({ migrated }: PostQuantumProjects) {
   if (migrated.length === 0) return ''
   return joinBlocks([
@@ -295,7 +324,9 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
     case 'signerMigration':
       return contract.actorType === 'eoa'
         ? 'Direct permissioned EOA'
-        : 'Permissioned Gnosis Safe'
+        : contract.actorType === 'multisig'
+          ? 'Permissioned multisig'
+          : 'Permissioned Gnosis Safe'
     case 'userMigration':
       return contract.blockedBy.length > 0
         ? `Pinned by ${listSome(contract.blockedBy, 3)}`
@@ -333,7 +364,9 @@ function formatSignedPercent(ratio: number): string {
   return ratio >= 0 ? `+${pct}%` : `${pct}%`
 }
 
-function projectLink(project: PostQuantumProject): string {
+function projectLink(
+  project: Pick<PostQuantumProject, 'name' | 'href'>,
+): string {
   return project.href
     ? `[${project.name}](${PRODUCTION_ORIGIN}${project.href}.md)`
     : project.name

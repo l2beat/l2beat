@@ -1997,7 +1997,7 @@
     "tokens/circle/USDC": "0xc2ce8a8cab32d9d960c30279a87e8c3ed9354274306b76a5d27063e74b928ec6"
   },
   "usedBlockNumbers": { "ethereum": 26405652 },
-  "permissionsConfigHash": "0x4b1b6d862fafd640c111fc769af9acaf762081277beb01299abb198df9ea0d36",
+  "permissionsConfigHash": "0x18f0190e0052523bdd8e0d90c12272f2b9bc03fd5379a2d49aedaae9832141ff",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -2317,7 +2317,8 @@
         {
           "permission": "upgrade",
           "from": "eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE",
-          "role": "admin"
+          "description": "upgrade the GatewayWallet implementation.",
+          "role": ".owner"
         }
       ]
     },
@@ -2473,7 +2474,8 @@
         {
           "permission": "upgrade",
           "from": "eth:0x2222222d7164433c4C09B0b0D809a9b52C04C205",
-          "role": "admin"
+          "description": "upgrade the GatewayMinter implementation.",
+          "role": ".owner"
         }
       ]
     },

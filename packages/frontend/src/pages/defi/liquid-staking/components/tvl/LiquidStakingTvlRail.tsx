@@ -2,11 +2,28 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
 import { trackScrollFades } from '~/components/ScrollWithGradient'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CheckIcon } from '~/icons/Check'
+import type {
+  StakingCompanies,
+  StakingCompanyShare,
+} from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
+import { formatCompanyName, formatEthStaked } from '../../liquidStakingMetrics'
+import {
+  COMPANY_COLOR,
+  getCompanyNote,
+  StakingCompaniesCredit,
+  StakingCompanyDetails,
+} from '../StakingCompanies'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -23,6 +40,7 @@ const ROW_GROUP =
 export function LiquidStakingTvlRail({
   layers,
   latest,
+  stakingCompanies,
   unit,
   visibleKeys,
   showAllSelected,
@@ -33,6 +51,8 @@ export function LiquidStakingTvlRail({
   layers: TvlLayer[]
   /** In ETH. */
   latest: CompleteTvlBreakdown | undefined
+  /** The largest stakers outside the protocols, part of Other stakers. */
+  stakingCompanies: StakingCompanies | undefined
   unit: ChartUnit
   visibleKeys: string[]
   showAllSelected: boolean
@@ -47,6 +67,21 @@ export function LiquidStakingTvlRail({
   const inChosenUnit = latest && inUnit(latest, unit)
   const protocolLayers = layers.filter((layer) => layer.role === 'protocol')
   const liquidColors = protocolLayers.slice(0, 3).map((layer) => layer.fill)
+  const companies = latest && stakingCompanies ? stakingCompanies.companies : []
+  const companySegments = latest
+    ? fitCompanies(companies, shareOf(latest.others, latest.staked) ?? 0)
+    : []
+  const otherLayers = layers.filter((layer) => layer.role !== 'protocol')
+  // The companies dim with Other stakers when it's unticked.
+  const othersOn =
+    !isToggleable ||
+    otherLayers.every((layer) => visibleKeys.includes(layer.key))
+  // Other stakers outside the companies the bar splits off.
+  const restShare = Math.max(
+    (latest ? (shareOf(latest.others, latest.staked) ?? 0) : 0) -
+      companySegments.reduce((sum, company) => sum + company.barShare, 0),
+    0,
+  )
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
@@ -98,6 +133,8 @@ export function LiquidStakingTvlRail({
             layers={protocolLayers}
             latest={latest}
             total={latest.supply}
+            totalLabel="ETH supply"
+            showNotStaked
           />
           <div className="mt-2 flex flex-col gap-0.5">
             <ShareRow
@@ -141,31 +178,88 @@ export function LiquidStakingTvlRail({
 
         {latest && (
           <ShareBar
-            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers`}
+            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companySegments.length > 0 ? `, of which ${companySegments.map((company) => `${formatCompanyName(company)} ${formatPercent(company.barShare)}${company.token ? ` outside ${company.token.name}` : ''}`).join(', ')}` : ''}`}
             layers={protocolLayers}
+            companies={companySegments}
             latest={latest}
             total={latest.staked}
+            totalLabel="staked ETH"
           />
         )}
         <div className="mt-2 flex flex-col gap-0.5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-8 lg:min-h-0 lg:flex-1">
           {/* Beside the chart, the protocols fill the height the chart sets
               and scroll in it, so adding one doesn't stretch the card. With
-              no height of their own (basis 0), they never set it. */}
+              no height of their own (basis 0), they never set it. With
+              companies, Other stakers and its companies scroll with them. */}
           <div
             ref={trackScrollFades}
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
-          </div>
-          <div
-            className={cn(
-              ROW_GROUP,
-              'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+            {companies.length > 0 && (
+              // In the two-column grid the companies start a row of their
+              // own, so one tall cell doesn't stretch a protocol's row.
+              <div className="md:max-lg:col-start-1 lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
+                {otherLayers.map(renderRow)}
+                <div
+                  className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
+                  aria-label="Largest staking companies"
+                >
+                  {companies.map((company) => (
+                    <ShareRow
+                      key={company.id}
+                      active={othersOn}
+                      swatch={
+                        <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                      }
+                      label={<CompanyLabel company={company} />}
+                      // The ETH its tooltip shows, from the dataset.
+                      value={
+                        unit === 'eth'
+                          ? company.eth
+                          : latest?.ethPrice != null
+                            ? company.eth * latest.ethPrice
+                            : null
+                      }
+                      unit={unit}
+                      share={formatPercent(company.stakedEthShare)}
+                    />
+                  ))}
+                  <ShareRow
+                    active={othersOn}
+                    swatch={
+                      <Swatch style={{ backgroundColor: OTHER_STAKED_COLOR }} />
+                    }
+                    label="Rest"
+                    value={
+                      inChosenUnit?.staked != null
+                        ? restShare * inChosenUnit.staked
+                        : null
+                    }
+                    unit={unit}
+                    share={formatPercent(restShare)}
+                  />
+                </div>
+              </div>
             )}
-          >
-            {layers.filter((layer) => layer.role !== 'protocol').map(renderRow)}
           </div>
+          {companies.length === 0 && (
+            <div
+              className={cn(
+                ROW_GROUP,
+                'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+              )}
+            >
+              {otherLayers.map(renderRow)}
+            </div>
+          )}
         </div>
+        {stakingCompanies && companies.length > 0 && (
+          <StakingCompaniesCredit
+            stakingCompanies={stakingCompanies}
+            className="mt-2"
+          />
+        )}
       </div>
     </div>
   )
@@ -190,18 +284,44 @@ function Heading({
   )
 }
 
-/** The protocols, then the other stakers, as shares of `total`. */
+/**
+ * The protocols, then the companies' parts outside their tokens among the
+ * other stakers, then the rest of them (and, of the supply, what isn't
+ * staked), as shares of `total`. Each slice names itself in a tooltip.
+ */
 function ShareBar({
   label,
   layers,
+  companies = [],
   latest,
   total,
+  totalLabel,
+  showNotStaked = false,
 }: {
   label: string
   layers: TvlLayer[]
+  /** As shares of `total`. */
+  companies?: CompanySegment[]
   latest: CompleteTvlBreakdown
   total: number
+  /** What the shares are of, e.g. "staked ETH". */
+  totalLabel: string
+  showNotStaked?: boolean
 }) {
+  const companiesEth = companies.reduce(
+    (sum, company) => sum + company.barShare * total,
+    0,
+  )
+  const slice = (name: ReactNode, value: number | null | undefined) =>
+    value != null && (
+      <SliceDetails
+        name={name}
+        value={value}
+        share={value / total}
+        totalLabel={totalLabel}
+      />
+    )
+  const rest = latest.others - companiesEth
   return (
     <div
       className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-surface-secondary"
@@ -213,29 +333,132 @@ function ShareBar({
           key={layer.key}
           share={shareOf(layer.value(latest), total)}
           color={layer.fill}
+          details={slice(layer.label, layer.value(latest))}
+        />
+      ))}
+      {companies.map((company) => (
+        <Segment
+          key={company.id}
+          share={company.barShare}
+          color={COMPANY_COLOR}
+          details={
+            <StakingCompanyDetails
+              company={company}
+              barShare={company.barShare}
+            />
+          }
         />
       ))}
       <Segment
-        share={shareOf(latest.others, total)}
+        share={shareOf(rest, total)}
         color={OTHER_STAKED_COLOR}
+        details={slice(
+          companies.length > 0 ? 'Rest of other stakers' : 'Other stakers',
+          rest,
+        )}
       />
+      {showNotStaked && (
+        <Segment
+          share={shareOf(latest.notStaked, total)}
+          color="var(--surface-secondary)"
+          details={slice('Not staked', latest.notStaked)}
+        />
+      )}
     </div>
+  )
+}
+
+/** A slice's tooltip: its name, its ETH and its share. */
+function SliceDetails({
+  name,
+  value,
+  share,
+  totalLabel,
+}: {
+  name: ReactNode
+  /** In ETH. */
+  value: number
+  share: number
+  totalLabel: string
+}) {
+  return (
+    <>
+      <div className="font-medium">{name}</div>
+      <p className="mt-1">
+        {formatEthStaked(value)}: {formatPercent(share)} of {totalLabel}
+      </p>
+    </>
+  )
+}
+
+interface CompanySegment extends StakingCompanyShare {
+  /**
+   * Of the ETH staked, its part outside its token, cut to the room the
+   * other stakers leave.
+   */
+  barShare: number
+}
+
+/**
+ * The largest first, each part outside its token cut to the room still left
+ * among the other stakers, as their data and ours are not read at the same
+ * moment. A token has its own segment, so none is counted twice.
+ */
+function fitCompanies(
+  companies: StakingCompanyShare[],
+  room: number,
+): CompanySegment[] {
+  const fitted: CompanySegment[] = []
+  let left = room
+  for (const company of companies) {
+    if (left <= 0) break
+    if (company.outsideTokenShare <= 0) continue
+    const barShare = Math.min(company.outsideTokenShare, left)
+    fitted.push({ ...company, barShare })
+    left -= barShare
+  }
+  return fitted
+}
+
+/** The name, with what it is and its stake in a tooltip. */
+function CompanyLabel({ company }: { company: StakingCompanyShare }) {
+  const note = getCompanyNote(company)
+  return (
+    <Tooltip>
+      <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
+        {formatCompanyName(company)}
+        {note && <span className="font-normal"> {note}</span>}
+      </TooltipTrigger>
+      <TooltipContent className="max-w-72">
+        <StakingCompanyDetails company={company} />
+      </TooltipContent>
+    </Tooltip>
   )
 }
 
 function Segment({
   share,
   color,
+  details,
 }: {
   share: number | undefined
   color: string
+  /** Shown in a tooltip on hover or tap. */
+  details?: ReactNode
 }) {
   if (!share || share <= 0) return null
-  return (
+  const segment = (
     <div
       className="h-full"
       style={{ width: `${share * 100}%`, backgroundColor: color }}
     />
+  )
+  if (!details) return segment
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{segment}</TooltipTrigger>
+      <TooltipContent className="max-w-72">{details}</TooltipContent>
+    </Tooltip>
   )
 }
 
@@ -312,9 +535,11 @@ function ShareRow({
     <>
       <span className="flex min-w-0 items-center gap-1.5">
         {swatch}
+        {/* The padding, taken back by the margin, keeps descenders inside
+            the clip: at this line height they reach below the line. */}
         <span
           className={cn(
-            'truncate font-medium text-label-value-13 text-primary',
+            '-my-0.5 truncate py-0.5 font-medium text-label-value-13 text-primary',
             dimmed,
           )}
         >

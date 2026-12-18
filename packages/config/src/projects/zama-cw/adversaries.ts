@@ -10,7 +10,7 @@ const WRAPPER =
   'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/ConfidentialWrapper.sol'
 // @zama-fhe/sdk v3.9.0, the version the app bundles.
 const SDK =
-  'https://github.com/zama-ai/sdk/blob/62722240e80cb22af80e88894b8da4eba0616ed0/packages/sdk/src/'
+  'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'exposed',

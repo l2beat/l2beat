@@ -40,6 +40,12 @@ export class Http {
   private metricsEnabled = false
   private logger: Logger = Logger.SILENT
 
+  getRateLimit() {
+    if (!this.rateLimiter) return
+    const { queueLength, effectiveCallsPerMinute } = this.rateLimiter
+    return { queueLength, effectiveCallsPerMinute }
+  }
+
   constructor(options?: Partial<HttpOptions>) {
     this.timeoutMs = options?.timeoutMs ?? 10_000
     if (options?.maxCallsPerMinute !== undefined) {

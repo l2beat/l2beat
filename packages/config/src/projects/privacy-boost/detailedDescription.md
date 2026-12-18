@@ -10,7 +10,7 @@ Deposits become notes whose Poseidon2 commitments enter an onchain Merkle tree, 
 
 1. **Deposit.** You deposit tokens directly, or anyone sends them to a portal address (EIP-7702) you generate locally. A sweep then moves them into the pool for you. Depositor, token and amount are public.
 2. **Transfer.** You approve a spend, and the TEE includes it in the next epoch.
-3. **Gift.** A gift note goes to its recipient, or back to the sender after a deadline. Either way runs privately through the relay or through a public gift exit.
+3. **Gift.** A gift note goes to its recipient, or back to the sender after a deadline. {{giftRoutes}}
 4. **Withdraw.** The pool pays out to any address and can call an approved gateway for DeFi. Recipient, token and amount are public.
 
 ### Keys

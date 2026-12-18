@@ -1,7 +1,7 @@
 {
   "name": "soneium",
   "timestamp": 1797289000,
-  "configHash": "0x58df8f38717e6c7a0cc1d7c40f24b8fbcd20d06b9a9bbf76bacf7a7ee3e52289",
+  "configHash": "0xb59a4b1898a7d46c6473079b0ad4577b12be4b40fce7d66e5c337a347f3278fd",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -3510,7 +3510,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26631651 },
-  "permissionsConfigHash": "0x4f52892e502a3d592d0fab307e305a4a4d57339c500148b8519aa30ff5b4bc4b",
+  "permissionsConfigHash": "0x6e0fed721c79fd5a6e962fe0276d846de44e748f672974dd3f038c2ed9d9aba1",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -3573,6 +3573,16 @@
           "from": "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754",
           "role": ".deputy",
           "condition": "though restricted to the SuperchainConfig's `pause()` function"
+        }
+      ]
+    },
+    "eth:0x49Cc743aE58FB4ae6cb8F72f000960da5b299B37": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".game5Proposer"
         }
       ]
     },

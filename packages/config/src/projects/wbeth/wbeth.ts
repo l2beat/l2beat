@@ -172,6 +172,16 @@ export const wbeth: BaseProject = {
   // The contracts call no bridge, price feed or other protocol; they only call
   // each other. Binance's off-chain custody and validator operation are trust
   // assumptions covered in the permissions and description above.
+  milestones: [
+    {
+      title: 'wBETH launch',
+      url: 'https://www.binance.com/en/support/announcement/binance-introduces-wrapped-beacon-eth-wbeth-on-eth-staking-a1197f34d832445db41654ad01f56b4d',
+      date: '2023-04-27T00:00:00Z',
+      description:
+        'Binance opens wBETH wrapping and minting on Ethereum and BNB Smart Chain.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [],
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

@@ -1,6 +1,6 @@
 {
   "name": "arbitrum",
-  "timestamp": 1796161680,
+  "timestamp": 1797289629,
   "configHash": "0x0b60481ff56eae0e3d8ac30da2cc448b06ac954350f3c2d95c66108e51659601",
   "entries": [
     {
@@ -125,7 +125,7 @@
         ],
         "$upgradeCount": 11,
         "counterpartGateway": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
-        "exitNum": 20402,
+        "exitNum": 20419,
         "router": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933"
       },
       "fieldMeta": {
@@ -194,7 +194,7 @@
         "beaconProxyFactory": "arb1:0x3fE38087A94903A9D946fa1915e1772fe611000f",
         "cloneableProxyHash": "0x4b11cb57b978697e0aec0c18581326376d6463fd3f6699cbe78ee5935617082d",
         "counterpartGateway": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
-        "exitNum": 47220,
+        "exitNum": 47500,
         "router": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933"
       },
       "fieldMeta": {
@@ -1005,7 +1005,7 @@
         "l2Gateway": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
         "name": "Wrapped Ether",
         "symbol": "WETH",
-        "totalSupply": "121787857788307240724311"
+        "totalSupply": "115684559284327058302843"
       },
       "fieldMeta": {
         "l1Address": { "severity": "HIGH" },
@@ -1190,7 +1190,7 @@
         "$upgradeCount": 2,
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0x81e28e6f37e32d4756bbeaf3c057b82178ac53398af819adfc680fad31b2ecd5",
-        "getTotalDelegation": "5048458816912782722068097603",
+        "getTotalDelegation": "5019401126017446305306077586",
         "l1Address": "arb1:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
         "MIN_MINT_INTERVAL": 31536000,
         "MINT_CAP_DENOMINATOR": 10000,
@@ -1200,7 +1200,7 @@
         "nextMint": 1710504508,
         "owner": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
         "symbol": "ARB",
-        "totalSupply": "9999998977610261816650915825"
+        "totalSupply": "9999998977609578648733710083"
       },
       "fieldMeta": {
         "l1Address": { "severity": "HIGH" },
@@ -2227,7 +2227,7 @@
         ],
         "$precompilesIncomplete": true,
         "$upgradeCount": 6,
-        "batchCount": 1385695,
+        "batchCount": 1396237,
         "batchPosterManager": "eth:0xd0FDA6925f502a3a94986dfe7C92FE19EBbD679B",
         "batchPosters": [
           "eth:0x0237e0EA0d86D53aF18dCf4CbE8182037b44ef1A",
@@ -2240,9 +2240,9 @@
           "bufferBlocks": 14400,
           "max": 14400,
           "threshold": 150,
-          "prevBlockNumber": 26537973,
+          "prevBlockNumber": 26631571,
           "replenishRateInBasis": 500,
-          "prevSequencedBlockNumber": 26538031
+          "prevSequencedBlockNumber": 26631646
         },
         "bufferConfig": {
           "max": 14400,
@@ -2273,7 +2273,7 @@
         "rollup": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
         "sequencerVersion": "0x00",
         "setIsBatchPosterCount": 4,
-        "totalDelayedMessagesRead": 2634746,
+        "totalDelayedMessagesRead": 2650591,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -2765,7 +2765,7 @@
         "getValidators": [],
         "inbox": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
         "isPostBoLD": true,
-        "latestConfirmed": "0x8aa2f4528cca76511e708e0e5a61a3cc3dedd8fba6337f21373075015cafe7fb",
+        "latestConfirmed": "0x904d23b0db018c1add23f1754f426c1739c20cede42ab24e7e97e0078371725b",
         "loserStakeEscrow": "eth:0x40Cd7D713D7ae463f95cE5d342Ea6E7F5cF7C999",
         "minimumAssertionPeriod": 75,
         "outbox": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
@@ -3273,7 +3273,7 @@
           "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
           "eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40"
         ],
-        "delayedMessageCount": 2634752,
+        "delayedMessageCount": 2650605,
         "inboxHistory": [
           "eth:0x1c9DbddC9C2f1B29d4613E45BD5F35C0b1FBA8d6",
           "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
@@ -3287,8 +3287,8 @@
         ],
         "rollup": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
         "sequencerInbox": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
-        "sequencerMessageCount": 1385695,
-        "sequencerReportedSubMessageCount": 507062449
+        "sequencerMessageCount": 1396237,
+        "sequencerReportedSubMessageCount": 511158624
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -3609,7 +3609,7 @@
         "novaGateway": "eth:0x23122da8C581AA7E0d07A36Ff1f16F799650232f",
         "novaRouter": "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48",
         "symbol": "ARB",
-        "totalSupply": "259464997707268254343655475"
+        "totalSupply": "253846887574434907881937044"
       },
       "fieldMeta": {
         "arbOneGateway": { "severity": "HIGH" },
@@ -11178,8 +11178,8 @@
     "orbitstack/Timelock": "0x829942d628216f5e3ccb318e325a75285505725be8242695aa60ebe14e54e2aa",
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
-  "usedBlockNumbers": { "arbitrum": 529270381, "ethereum": 26538050 },
-  "permissionsConfigHash": "0x84e8e1582719ff4051368d1565d2efb9ce61b9d6702279a515234bef597cfaff",
+  "usedBlockNumbers": { "arbitrum": 533366862, "ethereum": 26631703 },
+  "permissionsConfigHash": "0x0ce16ad9e5bb64dfd81541e1ddf73e02e3d2b6cedcb697f49c8dcc328495f189",
   "permissions": {
     "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0": {
       "directlyReceivedPermissions": [
@@ -12400,6 +12400,16 @@
           "from": "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0",
           "description": "propose transactions.",
           "role": ".Proposer"
+        }
+      ]
+    },
+    "arb1:0xc610984d9C96a7CE54Bcd335CEee9b0e3874380C": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+          "description": "exclude non-compliant Security Council nominees during the vetting period, and add eligible nominees without meeting the voting threshold when fewer compliant nominees remain than the cohort size.",
+          "role": ".nomineeVetter"
         }
       ]
     },

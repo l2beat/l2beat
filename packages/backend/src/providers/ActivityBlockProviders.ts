@@ -70,12 +70,16 @@ export function toActivityBlock(
   block: Block,
   uopsAnalyzer: UopsAnalyzer | undefined,
 ): ActivityBlock {
-  return {
+  const counted = {
     number: block.number,
     timestamp: block.timestamp,
     txsCount: block.transactions.length,
-    uopsCount: uopsAnalyzer?.calculateUops(block) ?? null,
   }
+  if (uopsAnalyzer?.analyze) {
+    const { uops, unreadUops } = uopsAnalyzer.analyze(block)
+    return { ...counted, uopsCount: uops, unreadUops }
+  }
+  return { ...counted, uopsCount: uopsAnalyzer?.calculateUops(block) ?? null }
 }
 
 export class AztecActivityBlockProvider implements ActivityBlockProvider {
