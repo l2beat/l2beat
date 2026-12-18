@@ -1,3 +1,4 @@
 // Update with the digest reported by uopsRulesHash.test.ts when changing counting rules.
+// Comments, types and formatting do not change it.
 export const UOPS_RULES_HASH =
-  'd592426c89e6866e3fdd6ade94f8be3e3a6f133d50d5e9b554178adaa209f867'
+  '64e92931f12314bca19b1ba551061ba041be50ab2b61e2112b43f4ca58390605'

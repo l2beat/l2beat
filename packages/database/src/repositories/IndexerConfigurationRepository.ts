@@ -36,13 +36,21 @@ export function toRow(
 }
 
 export class IndexerConfigurationRepository extends BaseRepository {
-  async lockById(id: string) {
-    return await this.db
+  /**
+   * Locks an indexer's saved configurations, then reads them. Row locks do not
+   * stop an insert, so a writer that adds configurations has to call this
+   * first too. The read is a separate statement: the locking one does not see
+   * a configuration committed while it waited.
+   */
+  async lockByIndexerId(indexerId: string) {
+    await this.db
       .selectFrom('IndexerConfiguration')
-      .selectAll()
-      .where('id', '=', id)
+      .select('id')
+      .where('indexerId', '=', indexerId)
+      .orderBy('id')
       .forUpdate()
-      .executeTakeFirst()
+      .execute()
+    return await this.getConfigurationsWithoutIndexerId(indexerId)
   }
 
   async upsertMany(record: IndexerConfigurationRecord[]): Promise<number> {

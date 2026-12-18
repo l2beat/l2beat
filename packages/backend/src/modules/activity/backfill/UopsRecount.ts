@@ -1,29 +1,23 @@
-import { setTimeout as delay } from 'node:timers/promises'
-import type {
-  ActivityRecord,
-  Database,
-  HourlyActivityRecord,
-} from '@l2beat/database'
+import type { ActivityRecord, HourlyActivityRecord } from '@l2beat/database'
 import type { IRpcClient } from '@l2beat/shared'
-import { assert, type ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { assert, UnixTime } from '@l2beat/shared-pure'
 import { toActivityBlock } from '../../../providers/ActivityBlockProviders'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
 import type { BlockTxsCountService } from '../services/txs/BlockTxsCountService'
 import { RpcUopsAnalyzer } from '../services/uops/RpcUopsAnalyzer'
+import type { RpcShare } from './RpcShare'
 
-const RATE_SHARE = 0.25
 export class UopsRecount {
   // Historical blocks must not feed the live coverage observer.
   private readonly analyzer = new RpcUopsAnalyzer()
-  private nextCall = 0
-  private previousRate = 0
+
   constructor(
-    private readonly db: Database,
-    private readonly projectId: ProjectId,
     private readonly rpc: IRpcClient,
     private readonly counter: BlockTxsCountService,
+    private readonly share: RpcShare,
   ) {}
 
+  /** The day's recounted UOPS, or the reason nothing can be published for it */
   async run(
     row: ActivityRecord,
     rows: ActivityRecord[],
@@ -46,8 +40,10 @@ export class UopsRecount {
     let count = 0
     let uopsCount = 0
     let previous: string | undefined
+    // One block per request, the unit the rate limit counts. The client
+    // sends full blocks one by one whether or not they are asked for together.
     for (let n = row.start; n <= row.end; n++) {
-      await this.waitForCapacity()
+      await this.share.take()
       const block = await withCoreFeatureRpcMetricsContext(
         'activity.backfill',
         { chain: this.rpc.chain, mode: 'block' },
@@ -70,6 +66,7 @@ export class UopsRecount {
       }
     }
     if (count !== row.count) return 'Daily transaction count differs'
+    // No transaction counts for less than one operation, see RpcUopsAnalyzer.
     if (uopsCount < count) return 'Below transaction count'
     if (!allowDecrease && uopsCount < row.uopsCount)
       return 'Unexpected decrease in UOPS'
@@ -82,38 +79,5 @@ export class UopsRecount {
         return 'Unexpected hourly decrease in UOPS'
     }
     return { uopsCount, hours }
-  }
-
-  private async waitForCapacity() {
-    while (true) {
-      if (this.nextCall > Date.now()) await delay(this.nextCall - Date.now())
-      const sync = await this.db.syncMetadata.getByFeatureAndId(
-        'activity',
-        this.projectId,
-      )
-      const limit = this.rpc.getRateLimit()
-      assert(
-        limit && limit.effectiveCallsPerMinute > 0,
-        'RPC rate limit unavailable',
-      )
-      const rate = limit.effectiveCallsPerMinute
-      if (rate < this.previousRate) {
-        this.previousRate = rate
-        await delay(5 * 60_000)
-        continue
-      }
-      if (
-        limit.queueLength > 0 ||
-        sync?.blockTarget == null ||
-        sync.blockSyncedUntil === null ||
-        sync.blockSyncedUntil < sync.blockTarget
-      ) {
-        await delay(1000)
-        continue
-      }
-      this.previousRate = rate
-      this.nextCall = Date.now() + Math.ceil(60000 / (rate * RATE_SHARE))
-      return
-    }
   }
 }

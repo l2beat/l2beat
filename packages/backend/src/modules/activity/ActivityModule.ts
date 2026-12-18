@@ -3,6 +3,7 @@ import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import { ClosedDayIndexer } from './backfill/ClosedDayIndexer'
 import { UopsBackfillIndexer } from './backfill/UopsBackfillIndexer'
 import { UopsBackfillNotifier } from './backfill/UopsBackfillNotifier'
 import { supportsBackfill, UOPS_BACKFILLS } from './backfill/uopsBackfills'
@@ -50,7 +51,7 @@ export function initActivityModule({
     : undefined
   const backfillNotifier = new UopsBackfillNotifier(database, logger, discord)
   const unassigned = new Set(UOPS_BACKFILLS)
-  const backfills: (DayTargetIndexer | UopsBackfillIndexer)[] = []
+  const backfills: (ClosedDayIndexer | UopsBackfillIndexer)[] = []
   const headFollowers: HeadFollower[] = []
 
   for (const project of config.activity.projects) {
@@ -100,7 +101,12 @@ export function initActivityModule({
           supportsBackfill(project, config.chainConfig)
         ) {
           for (const request of requests) unassigned.delete(request)
-          const target = new DayTargetIndexer(logger, clock)
+          const target = new ClosedDayIndexer(
+            logger,
+            clock,
+            database,
+            project.id,
+          )
           backfills.push(
             target,
             new UopsBackfillIndexer(
@@ -302,15 +308,11 @@ export function initActivityModule({
         }),
       )
       for (const request of unassigned) {
-        void backfillNotifier
-          .alert(
-            request,
-            'unsupported',
-            'Project is disabled or has no supported EVM block RPC.',
-          )
-          .catch((error) =>
-            logger.error('Could not report unsupported backfill', error),
-          )
+        void backfillNotifier.alert(
+          request,
+          'unsupported',
+          'Project is disabled or has no supported EVM block RPC.',
+        )
       }
       cleaner.start()
       uopsCoverageWriter.start()

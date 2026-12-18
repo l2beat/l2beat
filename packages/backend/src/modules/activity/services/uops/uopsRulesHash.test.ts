@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { expect } from 'earl'
+import { transformSync } from 'esbuild'
 import { UOPS_RULES_HASH } from './uopsRulesHash'
 
 describe('UOPS_RULES_HASH', () => {
@@ -16,10 +17,23 @@ describe('UOPS_RULES_HASH', () => {
         hash
           .update(file)
           .update('\0')
-          .update(readFileSync(resolve(shared, file)))
+          .update(code(resolve(shared, file)))
           .update('\0')
     }
-    hash.update(readFileSync(resolve(__dirname, 'RpcUopsAnalyzer.ts')))
+    hash.update(code(resolve(__dirname, 'RpcUopsAnalyzer.ts')))
     expect(hash.digest('hex')).toEqual(UOPS_RULES_HASH)
   })
 })
+
+/**
+ * The code without comments, types and formatting. A new digest stops every
+ * unfinished backfill, so an edit that cannot change a count must not make one.
+ */
+function code(path: string) {
+  return transformSync(readFileSync(path, 'utf8'), {
+    loader: 'ts',
+    target: 'esnext',
+    minifyWhitespace: true,
+    legalComments: 'none',
+  }).code
+}

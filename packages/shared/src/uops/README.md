@@ -33,7 +33,7 @@ curl -s -H "Authorization: $BACKOFFICE_AUTH_TOKEN" \
 
 ## Correcting published UOPS
 
-When changing counting code, run the following from `packages/backend` and copy the new SHA-256 digest from the failing assertion into `src/modules/activity/services/uops/uopsRulesHash.ts`. Run the test again. It includes comments in the shared rule sources and `RpcUopsAnalyzer.ts`, and excludes test files.
+When changing counting code, run the following from `packages/backend` and copy the new SHA-256 digest from the failing assertion into `src/modules/activity/services/uops/uopsRulesHash.ts`. Run the test again. The digest covers the shared rule sources and `RpcUopsAnalyzer.ts` without their comments, types and formatting, and leaves out test files.
 
 ```sh
 pnpm exec mocha --no-config --node-option import=tsx src/modules/activity/services/uops/uopsRulesHash.test.ts
@@ -54,18 +54,24 @@ Add an entry to `packages/backend/src/modules/activity/backfill/uopsBackfills.ts
 
 Use a unique ID and fixed, inclusive UTC dates. Each entry covers at most 30 days. Include the deployment day if it may contain old counts. Explain any expected decrease in the PR and set `allowDecrease: true` for that entry.
 
+Never edit an entry once it is deployed. To stop one that has not finished, add `cancelled: true` to it. Deleting it does not stop it: its saved request stays, and other entries wait for it on the days they share. Delete entries only after they have finished in production.
+
 ### How publication works
 
-Each project with requests runs a `ManagedMultiIndexer` in chronological order. A height is the UTC day number at the **end** of the day being recounted. Overlapping requests share one recount and must all allow a decrease for it to pass.
+Each project with requests runs a `ManagedMultiIndexer` in chronological order. A height is the UTC day number at the **end** of the day being recounted. The saved configurations of `uops_backfill::<projectId>` are every request any deployment has declared for the project. A deployment adds its own and never edits or deletes one.
 
-The indexer waits for the day to close and its last block to fall below the live activity indexer's safe height. It reads one block at a time, yields to live traffic, targets a quarter of the effective RPC rate and pauses for five minutes after a rate cut.
+A day is recounted once the live activity indexer's safe height is past the day's last block. A day before that point with no activity row is skipped.
 
-Invalid block ranges, timestamps, parent hashes, missing daily UOPS, mismatched transaction totals, UOPS below transaction counts and unexpected decreases cause a skip. The backend logs the skip and alerts the UOPS Discord webhook when enabled. Skipped days advance the cursor without changing activity.
+Overlapping requests share one recount and must all allow a decrease for it to pass. A deployment publishes a day only if it declares every unfinished request that covers it. While a request of another deployment waits for the same day, it publishes nothing for that day and posts one notice. An older deployment is in this state during a rollout.
 
-For a passing day, the indexer locks and rechecks the safe height, daily row and remaining hourly rows. It updates only UOPS and commits the day's progress in the same transaction. Pruned hours stay pruned. Earlier days can appear on the chart while later days are still running.
+The indexer reads one block per RPC request at a quarter of the effective RPC rate. It reads only while live indexing is caught up and has no calls queued, and pauses for five minutes after a rate cut. A day of 43,200 blocks takes at least 9.6 hours at 300 calls per minute. A restart starts the day over, so a day that takes longer than the time between two backend deployments does not finish.
+
+A missing activity row, invalid block ranges, timestamps, parent hashes, missing daily UOPS, mismatched transaction totals, UOPS below transaction counts and unexpected decreases cause a skip. Skipped days advance the cursor without changing activity. The backend logs the skip and, once it is saved, alerts the UOPS Discord webhook when enabled. A webhook that fails is logged and changes nothing else.
+
+For a passing day, the indexer locks the project's requests and checks that the same ones still wait for the day. It then locks and rechecks the safe height, daily row and remaining hourly rows. It updates only UOPS and commits the day's progress in the same transaction. Pruned hours stay pruned. Earlier days can appear on the chart while later days are still running.
 
 ### Recovery
 
-Check `IndexerConfiguration` for `indexerId = 'uops_backfill::<projectId>'`. The declaration ID is in `properties`. A null `currentHeight` means no day has finished. When it reaches `maxHeight`, check the logs for skipped dates before treating the range as corrected.
+Check `IndexerConfiguration` for `indexerId = 'uops_backfill::<projectId>'`. The declaration ID is in `properties`. A null `currentHeight` means no day has finished. When it reaches `maxHeight`, the entry has finished or was cancelled, which `properties` shows. Check the logs for skipped dates before treating the range as corrected.
 
-A restart retries the unfinished day from its first block. A changed rule, project adjustment or declaration can prevent an unfinished entry from continuing. Replace it with a new ID and review the affected dates again. Keep declarations until all deployments have processed them. Removing a declaration leaves published counts intact and does not stop older deployments. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.
+A restart retries the unfinished day from its first block. An entry cannot continue after its counting rules, project adjustment or declaration change, because the days it already published used the old ones. The backend reports this once at startup and goes on with the other entries. Set `cancelled: true` on the entry and declare the remaining days under a new ID, reviewed again. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.

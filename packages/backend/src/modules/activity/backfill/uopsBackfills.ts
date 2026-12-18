@@ -8,9 +8,13 @@ export interface UopsBackfillRequest {
   firstDay: UnixTime
   lastDay: UnixTime
   allowDecrease?: boolean
+  /** Stops an entry that has not finished. Deleting it would not. */
+  cancelled?: boolean
 }
 
-// Add one immutable entry per project and range in the counting-rule PR.
+// Add one entry per project and range in the counting-rule PR, and never edit
+// it afterwards. To stop an unfinished entry, set `cancelled`. Delete entries
+// only once they have finished in production.
 // See packages/shared/src/uops/README.md. Never derive the range from recent coverage.
 export const UOPS_BACKFILLS: UopsBackfillRequest[] = []
 

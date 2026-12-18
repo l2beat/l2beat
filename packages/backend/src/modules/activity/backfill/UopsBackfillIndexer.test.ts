@@ -52,7 +52,8 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
   let parent: (n: number) => string
   let timestamp: (n: number) => number
   let coverage: UopsCoverageBuffer
-  let batch: string | undefined
+  let batch: (n: number) => string | undefined
+  let send: (message: string) => Promise<string>
   function runner(config = project, requests: UopsBackfillRequest[] = [range]) {
     const liveAnalyzer = new RpcUopsAnalyzer(coverage.observer(projectId))
     const counter = new BlockTxsCountService(
@@ -80,10 +81,7 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
         parents: [],
         indexerService: new IndexerService(db),
         notifier: new UopsBackfillNotifier(db, Logger.SILENT, {
-          sendMessage: async (message) => {
-            messages.push(message)
-            return 'message-id'
-          },
+          sendMessage: (message) => send(message),
         }),
       },
       Logger.SILENT,
@@ -92,7 +90,11 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
   beforeEach(async () => {
     coverage = new UopsCoverageBuffer()
     calls = []
-    batch = undefined
+    batch = () => undefined
+    send = async (message) => {
+      messages.push(message)
+      return 'message-id'
+    }
     onBlock = async () => {}
     parent = (n) => String(n - 1)
     timestamp = (n) => (n < 12 ? firstDay : lastDay) + (n % 2) * UnixTime.HOUR
@@ -116,15 +118,13 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
           calls: undefined,
           blobVersionedHashes: undefined,
         }
+        const data = batch(n)
         return {
           number: n,
           timestamp: timestamp(n),
           hash: String(n),
           parentHash: parent(n),
-          transactions: [
-            tx,
-            batch ? { ...tx, to: MULTICALL_V3, data: batch } : tx,
-          ],
+          transactions: [tx, data ? { ...tx, to: MULTICALL_V3, data } : tx],
           gasUsed: 1,
           logsBloom: '0x',
         }
@@ -154,8 +154,10 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     _TEST_ONLY_resetUniqueIds()
     await db.notifications.deleteAll()
   })
-  const cursor = async () =>
-    (await db.indexerConfiguration.getAll())[0].currentHeight
+  const cursor = async (request = id) =>
+    (await db.indexerConfiguration.getAll()).find(
+      (c) => JSON.parse(c.properties).id === request,
+    )?.currentHeight
   async function start(requests: UopsBackfillRequest[] = [range]) {
     const worker = runner(project, requests)
     await worker.initialize()
@@ -176,13 +178,14 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
       allowFailure: false,
       callData: '0x12345678',
     } as const
-    batch = encodeFunctionData({
+    const data = encodeFunctionData({
       abi: parseAbi([
         'function aggregate3((address target, bool allowFailure, bytes callData)[] calls)',
       ]),
       functionName: 'aggregate3',
       args: [[call, call, call]],
     })
+    batch = () => data
     const worker = await start([{ id, projectId, firstDay, lastDay }])
     expect(await worker.update(first, first + 1)).toEqual(first)
     expect(await cursor()).toEqual(first)
@@ -208,13 +211,54 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(messages).toEqual([])
   })
 
-  it('leaves corrected activity intact when a configuration is removed', async () => {
-    const worker = await start()
-    await worker.update(first, first + 1)
+  // Why: a batch with no calls must not pull an hour below its transaction
+  // count, or the whole day is skipped for good.
+  it('publishes a day that holds a batch with no calls', async () => {
+    const tryAggregate = (calls: number) =>
+      encodeFunctionData({
+        abi: parseAbi([
+          'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+        ]),
+        args: [
+          false,
+          Array.from({ length: calls }, () => ({
+            target: zeroAddress,
+            callData: '0x12345678' as const,
+          })),
+        ],
+      })
+    batch = (n) => tryAggregate(n === 10 ? 0 : 3)
+    await (await start()).update(first, first)
+    const { days, hours } = await published()
+    expect(days[0].uopsCount).toEqual(4)
+    expect(hours.slice(0, 2).map((h) => h.uopsCount)).toEqual([1, 3])
+    expect(messages).toEqual([])
+  })
+
+  // Why: an older replica that restarts does not declare the newer requests.
+  // Deleting them would fail the newer deployment's checks.
+  it('keeps the requests of another deployment', async () => {
+    const another = { ...range, id: 'another', firstDay: lastDay }
+    const newer = await start([range, another])
+    await start([range])
+    expect(await cursor('another')).toEqual(null)
+    await newer.update(first, first)
+    await newer.update(first + 1, first + 1)
+    expect(await cursor()).toEqual(first + 1)
+    expect(await cursor('another')).toEqual(first + 1)
+  })
+
+  it('stops a cancelled request without touching what it published', async () => {
+    await (await start()).update(first, first)
     const saved = await published()
-    await start([{ ...range, id: 'another', firstDay: lastDay }])
+    const older = await start()
+    const newer = runner(project, [{ ...range, cancelled: true }])
+    expect((await newer.initialize()).safeHeight).toEqual(first + 1)
+    expect(await cursor()).toEqual(first + 1)
+    // An older deployment that still declares it finds nothing left to do
+    await older.update(first + 1, first + 1)
     expect(await published()).toEqual(saved)
-    expect(await cursor()).toEqual(null)
+    expect(calls).toEqual([10, 11])
   })
   it('replays an interrupted day without exposing partial data', async () => {
     const worker = await start()
@@ -251,8 +295,10 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
   it('checks the live height before and after the recount', async () => {
     const worker = await start()
     await db.indexerState.updateSafeHeight(indexerId, 11)
-    await expect(worker.update(first, first)).toBeRejectedWith(/Waiting/)
+    await expect(worker.update(first, first)).toBeRejectedWith(/not closed/)
     expect(calls).toEqual([])
+    // Waiting for the live indexer is no failure
+    expect(messages).toEqual([])
     await db.indexerState.updateSafeHeight(indexerId, 14)
     onBlock = async () => {
       await db.indexerState.updateSafeHeight(indexerId, 11)
@@ -270,33 +316,34 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect((await published()).days[0].uopsCount).toEqual(99)
     expect(calls).toEqual([10, 11])
   })
-  it('never advances a range added by a newer deployment', async () => {
-    const worker = await start()
-    onBlock = async (n) => {
-      if (n === 11) await start([range, { ...range, id: 'additional' }])
-    }
-    await worker.update(first, first)
-    const configs = await db.indexerConfiguration.getAll()
-    expect(
-      configs.find((c) => c.id === worker.options.configurations[0].id)
-        ?.currentHeight,
-    ).toEqual(first)
-    expect(
-      configs.find((c) => c.id !== worker.options.configurations[0].id)
-        ?.currentHeight,
-    ).toEqual(null)
-  })
-  it('discards an in-flight recount when its declaration is replaced', async () => {
-    const worker = await start()
+  // Why: a request added during the recount can forbid a decrease. A worker
+  // that does not declare it must not publish one on its behalf.
+  it('publishes nothing for a day a newer deployment has a request for', async () => {
+    const forbids = { ...range, id: 'additional', allowDecrease: false }
+    const older = await start()
     const before = await published()
+    let newer: UopsBackfillIndexer | undefined
     onBlock = async (n) => {
-      if (n === 11) await start([{ ...range, id: 'replacement' }])
+      if (n === 11) newer = await start([range, forbids])
     }
-    await expect(worker.update(first, first)).toBeRejectedWith(
-      /configuration changed/,
+    await expect(older.update(first, first)).toBeRejectedWith(
+      /Another deployment/,
     )
     expect(await published()).toEqual(before)
     expect(await cursor()).toEqual(null)
+    expect(await cursor('additional')).toEqual(null)
+    expect(messages).toEqual([expect.includes('additional also covers it')])
+
+    onBlock = async () => {}
+    await newer?.update(first, first)
+    expect(await published()).toEqual(before)
+    expect(messages[1]).toMatchRegex(/decrease/)
+    expect(await cursor()).toEqual(first)
+    expect(await cursor('additional')).toEqual(first)
+    // The older worker finds the day done and does not count it again
+    calls = []
+    await older.update(first, first)
+    expect(calls).toEqual([])
   })
   it('rolls back the counts if the cursor cannot advance', async () => {
     const worker = await start()
@@ -333,13 +380,28 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(messages[0]).toMatchRegex(/UTC day/)
     expect((await published()).days).toEqual(activities)
   })
-  it('refuses to mix rules across a restart', async () => {
+  it('continues a request declared with its fields in another order', async () => {
+    await (await start()).update(first, first)
+    const reordered = { lastDay, allowDecrease: true, projectId, firstDay, id }
+    await (await start([reordered])).update(first + 1, first + 1)
+    expect(await cursor()).toEqual(first + 1)
+    expect(messages).toEqual([])
+  })
+
+  // Why: no retry can continue a request under other rules, and failing on
+  // it would keep every later day of the project from being recounted.
+  it('reports a request whose rules changed once and goes on with the rest', async () => {
     await (await start()).update(first, first)
     project.adjustCountHash = 'changed'
-    await expect((await start()).update(first + 1, first + 1)).toBeRejectedWith(
-      /rules or scope changed/,
-    )
+    const replacement = { ...range, id: 'replacement', firstDay: lastDay }
+    const worker = await start([range, replacement])
+    await start([range, replacement])
+    expect(messages).toEqual([expect.includes('under a new ID')])
+
+    await worker.update(first + 1, first + 1)
     expect(await cursor()).toEqual(first)
+    expect(await cursor('replacement')).toEqual(first + 1)
+    expect((await published()).days[1].uopsCount).toEqual(2)
   })
   it('does not recreate hours pruned during the recount', async () => {
     const worker = await start()
@@ -371,6 +433,52 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(messages[0]).toMatchRegex(/parent hash/)
     expect(await cursor()).toEqual(first)
     expect((await published()).days).toEqual(activities)
+  })
+
+  // Why: a closed day without a row never gets one. Waiting for it would
+  // hold up the rest of the range.
+  it('skips a day the live indexer left no activity for', async () => {
+    await db.activity.deleteAll()
+    await db.activity.addMany([activities[1]])
+    const worker = await start()
+    await worker.update(first, first + 1)
+    expect(messages).toEqual([expect.includes('No published activity')])
+    expect(await cursor()).toEqual(first)
+    await worker.update(first + 1, first + 1)
+    expect((await published()).days[0].uopsCount).toEqual(2)
+  })
+
+  describe('when the webhook is down', () => {
+    beforeEach(() => {
+      send = async () => {
+        throw new Error('Discord failed')
+      }
+    })
+
+    it('still moves past a skipped day', async () => {
+      parent = () => 'wrong'
+      await (await start()).update(first, first)
+      expect(await cursor()).toEqual(first)
+    })
+
+    it('still reports the error of the recount', async () => {
+      onBlock = async () => {
+        throw new Error('RPC failed')
+      }
+      await expect((await start()).update(first, first)).toBeRejectedWith(
+        /RPC failed/,
+      )
+    })
+  })
+
+  it('does not report a skip that was rolled back', async () => {
+    const worker = await start()
+    parent = () => 'wrong'
+    worker.updateConfigurationsCurrentHeight = async () => {
+      throw new Error('cursor failed')
+    }
+    await expect(worker.update(first, first)).toBeRejectedWith(/cursor failed/)
+    expect(messages).toEqual([expect.includes('failed')])
   })
 })
 describe('UOPS_BACKFILLS', () => {

@@ -56,6 +56,25 @@ export class ActivityRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /**
+   * The last day whose blocks all lie below `block`. Earlier days are over
+   * too, also those with no row.
+   */
+  async getLastDayEndingBefore(
+    projectId: ProjectId,
+    block: number,
+  ): Promise<UnixTime | undefined> {
+    const row = await this.db
+      .selectFrom('Activity')
+      .select('timestamp')
+      .where('projectId', '=', projectId)
+      .where('end', '<', block)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .executeTakeFirst()
+    return row && UnixTime.fromDate(row.timestamp)
+  }
+
   async updateUopsCount(
     projectId: ProjectId,
     timestamp: UnixTime,
