@@ -29,4 +29,51 @@ curl -s -H "Authorization: $BACKOFFICE_AUTH_TOKEN" \
   - When the page shows a draft rule, a public signature for the selector encodes the example back to the same bytes, its name is one used for making calls (`execute`, `batch` and similar), and its calls sit in a standard shape. It is still a draft: read the account's code to check the method makes those calls. Then add the rule to `ERC4337_methods` and the drafted test entry to `EXAMPLES` in `protocols/erc-4337/methods.test.ts`.
   - Otherwise read the account's code (its implementation if it is a proxy, its factory when the account is not verified) and write the rule. When the code is not verified anywhere, a call trace of the example stands in: the rule reads only the format the trace shows, returns the calls the trace shows, and the trace goes in the PR.
 - Count the calls the account makes for the user, including calls to itself, but not a fee the method pays on its own.
-- Every rule needs an onchain example in `EXAMPLES`. In the PR, give each method's example transaction, its count before and after, and how the rule reads the calls. Published counts change from the deploy on, without a backfill.
+- Every rule needs an onchain example in `EXAMPLES`. In the PR, give each method's example transaction, its count before and after, and how the rule reads the calls.
+
+## Correcting published UOPS
+
+When changing counting code, run the following from `packages/backend` and copy the new SHA-256 digest from the failing assertion into `src/modules/activity/services/uops/uopsRulesHash.ts`. Run the test again. The digest covers the shared rule sources, `RpcUopsAnalyzer.ts`, `tools/BinaryReader.ts` and the count adjustment code (`assessCount.ts`, `BlockTxsCountService.ts`) without their comments, types and formatting, and leaves out test files. A rule that imports another file from outside this folder has to add it to the test.
+
+```sh
+pnpm exec mocha --no-config --node-option import=tsx src/modules/activity/services/uops/uopsRulesHash.test.ts
+```
+
+A rule change only fixes new blocks. To correct earlier counts, include the affected projects and dates in the **same PR**. The rule, its example transaction and the scope of the correction get one review. The coverage page only samples recent activity, so use contract deployment or account launch dates to establish the affected period.
+
+Add an entry to `packages/backend/src/modules/activity/backfill/uopsBackfills.ts` for each EVM block project. For example, a hypothetical fix for three days on Base would look like this, with `ProjectId` and `UnixTime` imported from `@l2beat/shared-pure`.
+
+```ts
+{
+  id: 'base-batch-fix-december-2026',
+  projectId: ProjectId('base'),
+  firstDay: UnixTime.fromDate(new Date('2026-12-07')),
+  lastDay: UnixTime.fromDate(new Date('2026-12-09')),
+}
+```
+
+Use a unique ID and fixed, inclusive UTC dates. Each entry covers at most 30 days. Include the deployment day if it may contain old counts. Explain any expected decrease in the PR and set `allowDecrease: true` for that entry.
+
+A new digest stops every entry that has not finished in production, because its earlier days used the old rules. In the same PR, add `cancelled: true` to each of them and declare their remaining days under new IDs.
+
+Never edit an entry once it is deployed. To stop one that has not finished, add `cancelled: true` to it. Deleting it does not cancel it: its saved request stays, and other entries wait for it on the days they share. Delete entries only after they have finished in production.
+
+### How publication works
+
+Each project with requests runs a `ManagedMultiIndexer` in chronological order. A height is the UTC day number at the **end** of the day being recounted. The saved configurations of `uops_backfill::<projectId>` are every request any deployment has declared for the project. A deployment adds its own and never edits or deletes one.
+
+A day is recounted once the live activity indexer's safe height is past the day's last block. A day before that point with no activity row is skipped.
+
+Overlapping requests share one recount and must all allow a decrease for it to pass. A deployment publishes a day only if it runs every unfinished request that covers it. While a request it does not declare, or declares with other rules, waits for the same day, it publishes nothing for that day and posts one notice. An older deployment is in this state during a rollout. So is a deployment that changed the counting rules, until the entries that began under the old rules are cancelled: otherwise the older deployment could recount their days again, over the new counts.
+
+The indexer reads one block per RPC request at a quarter of the effective RPC rate. It reads only while live indexing is caught up and has no calls queued, and pauses for five minutes after a rate cut. A day of 43,200 blocks takes at least 9.6 hours at 300 calls per minute. Every 100 blocks the indexer saves how far the day has got in `UopsBackfillCheckpoint`, one row per project, and a restart goes on from there. Nothing is published before the whole day is counted. A checkpoint is used only for the same block range, published counts, counting rules and project adjustment, and only if the next block links to it. Otherwise the day starts over.
+
+A missing activity row, invalid block ranges, timestamps, parent hashes, missing daily UOPS, mismatched transaction totals, UOPS below transaction counts and unexpected decreases cause a skip. Skipped days advance the cursor without changing activity. The backend logs the skip before it saves it, so a logged skip can belong to an attempt that was retried. Once the skip is saved, it alerts the UOPS Discord webhook when enabled. A webhook that fails is logged and changes nothing else.
+
+For a passing day, the indexer locks the project's requests and checks that the same ones still wait for the day. It then locks and rechecks the safe height, daily row and remaining hourly rows. It updates only UOPS and commits the day's progress in the same transaction. Pruned hours stay pruned. Earlier days can appear on the chart while later days are still running.
+
+### Recovery
+
+Check `IndexerConfiguration` for `indexerId = 'uops_backfill::<projectId>'`. The declaration ID is in `properties`. A null `currentHeight` means no day has finished. When it reaches `maxHeight`, the entry has finished or was cancelled, which `properties` shows. Check the logs for skipped dates before treating the range as corrected.
+
+A restart goes on with the unfinished day from its last checkpoint, at most 100 blocks back. An entry cannot continue after its counting rules, project adjustment or declaration change, because the days it already published used the old ones. The backend reports this once at startup. Set `cancelled: true` on the entry and declare the remaining days under a new ID, reviewed again. Until then the days the entry covers are not published by any other entry. To correct a published mistake, fix the rule and declare another recount. There is no saved copy of the old counts.

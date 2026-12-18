@@ -3,6 +3,10 @@ import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
+import { ClosedDayIndexer } from './backfill/ClosedDayIndexer'
+import { UopsBackfillIndexer } from './backfill/UopsBackfillIndexer'
+import { UopsBackfillNotifier } from './backfill/UopsBackfillNotifier'
+import { supportsBackfill, UOPS_BACKFILLS } from './backfill/uopsBackfills'
 import { BlockActivityIndexer } from './indexers/BlockActivityIndexer'
 import { BlockTargetIndexer } from './indexers/BlockTargetIndexer'
 import { DayActivityIndexer } from './indexers/DayActivityIndexer'
@@ -41,6 +45,13 @@ export function initActivityModule({
   const indexerService = new IndexerService(database)
 
   const indexers: ActivityIndexer[] = []
+  const uopsNotifications = config.notifications && config.notifications.uops
+  const discord = uopsNotifications
+    ? new DiscordClient(uopsNotifications.discordWebhookUrl)
+    : undefined
+  const backfillNotifier = new UopsBackfillNotifier(database, logger, discord)
+  const unassigned = new Set(UOPS_BACKFILLS)
+  const backfills: (ClosedDayIndexer | UopsBackfillIndexer)[] = []
   const headFollowers: HeadFollower[] = []
 
   for (const project of config.activity.projects) {
@@ -71,12 +82,47 @@ export function initActivityModule({
           logger,
         )
 
-        const rpc = project.followHead
-          ? providers.clients.rpcClients.find(
-              (client) => client.chain === project.chainName,
-            )
-          : undefined
+        const rpc = providers.clients.rpcClients.find(
+          (client) => client.chain === project.chainName,
+        )
+        const adjustCountHash = hashJson(
+          project.activityConfig.adjustCount ?? null,
+        )
+        const requests = UOPS_BACKFILLS.filter(
+          (r) => r.projectId === project.id,
+        )
+        if (
+          requests.length &&
+          rpc &&
+          supportsBackfill(project, config.chainConfig)
+        ) {
+          for (const request of requests) unassigned.delete(request)
+          const target = new ClosedDayIndexer(
+            logger,
+            clock,
+            database,
+            project.id,
+          )
+          backfills.push(
+            target,
+            new UopsBackfillIndexer(
+              {
+                db: database,
+                indexerService,
+                parents: [target],
+                projectId: project.id,
+                rpc,
+                adjustCountHash,
+                counter: blockSource,
+                requests,
+                notifier: backfillNotifier,
+              },
+              logger,
+            ),
+          )
+        }
         const fetcher =
+          project.followHead &&
           rpc &&
           new RpcBlockFetcher(
             rpc,
@@ -90,9 +136,7 @@ export function initActivityModule({
               {
                 projectId: project.id,
                 batchSize: project.activityConfig.batchSize ?? 100,
-                configHash: hashJson(
-                  project.activityConfig.adjustCount ?? null,
-                ),
+                configHash: adjustCountHash,
                 fetcher,
                 db: database,
               },
@@ -226,19 +270,19 @@ export function initActivityModule({
   // also with no follower, so blocks stored before it was turned off go too
   const cleaner = new LiveActivityCleaner(database, logger)
   const uopsCoverageCleaner = new UopsCoverageCleaner(database, logger)
-  const uopsNotifications = config.notifications && config.notifications.uops
-  const uopsCoverageNotifier = uopsNotifications
-    ? new UopsCoverageNotifier(
-        {
-          clock,
-          db: database,
-          discord: new DiscordClient(uopsNotifications.discordWebhookUrl),
-          projects: config.activity.projects,
-          backofficeEnvironment: uopsNotifications.backofficeEnvironment,
-        },
-        logger,
-      )
-    : undefined
+  const uopsCoverageNotifier =
+    uopsNotifications && discord
+      ? new UopsCoverageNotifier(
+          {
+            clock,
+            db: database,
+            discord,
+            projects: config.activity.projects,
+            backofficeEnvironment: uopsNotifications.backofficeEnvironment,
+          },
+          logger,
+        )
+      : undefined
 
   return {
     trpc: {
@@ -251,10 +295,17 @@ export function initActivityModule({
     start: async () => {
       await Promise.all(headFollowers.map((follower) => follower.initialize()))
       await Promise.all(
-        indexers.map(async (indexer) => {
+        [...indexers, ...backfills].map(async (indexer) => {
           await indexer.start()
         }),
       )
+      for (const request of unassigned) {
+        void backfillNotifier.alert(
+          request,
+          'unsupported',
+          'Project is disabled or has no supported EVM block RPC.',
+        )
+      }
       cleaner.start()
       uopsCoverageCleaner.start()
       uopsCoverageNotifier?.start()

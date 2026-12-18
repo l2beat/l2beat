@@ -251,6 +251,24 @@ describe(RpcUopsAnalyzer.name, () => {
       }
     })
 
+    // Why: UOPS below the transaction count read as lost activity, and the
+    // recount refuses to publish them
+    it('counts a batch with no calls as the one transaction it is', () => {
+      const data = encodeFunctionData({
+        abi: parseAbi([
+          'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+        ]),
+        args: [false, []],
+      })
+      expect(
+        new RpcUopsAnalyzer().mapTransaction({
+          to: MULTICALL_V3,
+          data,
+          hash: '0x0',
+        }),
+      ).toEqual(1)
+    })
+
     it('counts each user operation of handleAggregatedOps', () => {
       const userOp = (sender: string) => ({
         sender: sender as `0x${string}`,

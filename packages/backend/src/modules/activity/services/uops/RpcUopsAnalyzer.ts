@@ -85,7 +85,13 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
         tx.data && !isArray(tx.data),
         `EVM Transaction should have data: ${tx.hash}`,
       )
-      return this.countUserOperations(tx.data, UOPS_METHODS, tx.to, onUnread)
+      // A batch with no calls is still a transaction someone sent. No
+      // transaction counts for less than one operation, so UOPS never fall
+      // below the transaction count.
+      return Math.max(
+        1,
+        this.countUserOperations(tx.data, UOPS_METHODS, tx.to, onUnread),
+      )
     }
 
     if (onUnread && tx.to && tx.data && !isArray(tx.data)) {
