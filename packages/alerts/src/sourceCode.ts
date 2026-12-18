@@ -2,20 +2,20 @@ import { execFileSync } from 'child_process'
 import { REPO_ROOT } from './ruleFiles'
 
 /**
- * Where to search: the production source of every package but the given
- * ones. Tests are left out, because a message that only a test still
- * mentions is no longer logged, and so is this package, which quotes log
- * messages without writing them.
+ * Where to search: the production source of these packages, named by their
+ * folders. Tests are left out, because a message that only a test still
+ * mentions is no longer logged.
  */
-export type Scope = { without: string[] }
+export type Scope = { packages: string[] }
 
-function toPathspec({ without }: Scope): string[] {
+function toPathspec({ packages }: Scope): string[] {
   return [
-    ':(glob)packages/*/src/**/*.ts',
-    ':(glob)packages/*/src/**/*.tsx',
+    ...packages.flatMap((x) => [
+      `:(glob)packages/${x}/src/**/*.ts`,
+      `:(glob)packages/${x}/src/**/*.tsx`,
+    ]),
     ':(exclude,glob)**/*.test.ts',
     ':(exclude,glob)**/*.test.tsx',
-    ...['alerts', ...without].map((x) => `:(exclude)packages/${x}`),
   ]
 }
 

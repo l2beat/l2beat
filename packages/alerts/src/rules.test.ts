@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { getOtherServices, LOG_SOURCES } from './logSources'
+import { getSourcePackages, LOG_SOURCES } from './logSources'
 import { getReferences, type RuleReferences } from './references'
 import {
   readDataViews,
@@ -96,9 +96,8 @@ describe('rules', () => {
 })
 
 /**
- * One line per rule that names something its service's source does not
- * have. Rules are searched for together when the same services write their
- * logs.
+ * One line per rule that names something the source behind its indices does
+ * not have. Rules on logs from the same packages are searched for together.
  */
 function missing(
   rules: { stored: StoredRule; references: RuleReferences }[],
@@ -107,15 +106,14 @@ function missing(
 ): string[] {
   const byScope = new Map<string, typeof rules>()
   for (const rule of rules) {
-    const key = getOtherServices(rule.references.indices).join(',')
+    const key = getSourcePackages(rule.references.indices).join(',')
     byScope.set(key, [...(byScope.get(key) ?? []), rule])
   }
 
   return [...byScope].flatMap(([key, group]) => {
-    const without = key === '' ? [] : key.split(',')
     const found = find(
       group.flatMap((x) => getNames(x.references)),
-      { without },
+      { packages: key.split(',') },
     )
     return group.flatMap(({ stored, references }) => {
       const names = getNames(references).filter((x) => !found.has(x))
@@ -133,7 +131,7 @@ function expectNoneMissing(what: string, lines: string[]) {
         `These rules match a ${what} that no source file has any more:`,
         ...lines.map((x) => `  ${x}`),
         `If the ${what} was renamed, change the rule's query in the same pull request.`,
-        'The search covers the service that writes the index and the libraries: see src/logSources.ts.',
+        'The search covers the service that writes the index and the packages it depends on: see src/logSources.ts.',
       ].join('\n'),
     )
   }

@@ -1,7 +1,11 @@
+import { readdirSync, readFileSync } from 'fs'
+import { join } from 'path'
+import { REPO_ROOT } from './ruleFiles'
+
 /**
  * The package whose service writes the logs of an index. The test looks for
- * a rule's log messages in that package and in the libraries, and not in the
- * other services: the website's `Request processed` is no proof that the
+ * a rule's log messages in that package and in the packages it depends on,
+ * and nowhere else: the website's `Request processed` is no proof that the
  * public API still logs one.
  *
  * `null` marks logs written outside this repo (l2beat/rpc, the prices
@@ -25,12 +29,52 @@ export const LOG_SOURCES: Record<string, string | null> = {
   'provider-usage*': null,
 }
 
-const SERVICES = [
-  ...new Set(Object.values(LOG_SOURCES).filter((x) => x !== null)),
-]
+/**
+ * The packages whose code can write to the given indices: each index's
+ * service and, through `dependencies`, every workspace package it runs.
+ * Folder names under `packages/`.
+ */
+export function getSourcePackages(indices: string[]): string[] {
+  const found = new Set<string>()
+  const visit = (folder: string) => {
+    if (!found.has(folder)) {
+      found.add(folder)
+      getWorkspaceDependencies(folder).forEach(visit)
+    }
+  }
+  for (const index of indices) {
+    const service = LOG_SOURCES[index]
+    if (service != null) {
+      visit(service)
+    }
+  }
+  return [...found].sort()
+}
 
-/** The services among `SERVICES` that write none of the given indices. */
-export function getOtherServices(indices: string[]): string[] {
-  const own = indices.map((x) => LOG_SOURCES[x])
-  return SERVICES.filter((x) => !own.includes(x))
+function getWorkspaceDependencies(folder: string): string[] {
+  const { dependencies = {} } = readPackageJson(folder)
+  return Object.keys(dependencies).flatMap((name) => {
+    const dependency = getFolders().get(name)
+    return dependency === undefined ? [] : [dependency]
+  })
+}
+
+/** Package name to its folder, as `@l2beat/shared` to `shared`. */
+let folders: Map<string, string> | undefined
+function getFolders(): Map<string, string> {
+  folders ??= new Map(
+    readdirSync(join(REPO_ROOT, 'packages'), { withFileTypes: true })
+      .filter((x) => x.isDirectory())
+      .map((x) => [readPackageJson(x.name).name ?? x.name, x.name]),
+  )
+  return folders
+}
+
+function readPackageJson(folder: string): {
+  name?: string
+  dependencies?: Record<string, string>
+} {
+  return JSON.parse(
+    readFileSync(join(REPO_ROOT, 'packages', folder, 'package.json'), 'utf8'),
+  )
 }

@@ -45,9 +45,9 @@ Mutes and snoozes are not in the files. They stay in Kibana and outlive every ch
 
 `pnpm test` reads every rule's query for the log messages and logger names it matches (`message.keyword == "Stored live blocks"`, `service.name.keyword LIKE "LiveBlobsIndexer*"`) and looks for each in the source. A rule whose message was renamed keeps running and matches nothing: it never fires again, or fires for good if it watches for silence. So the test fails until the rule's query follows the rename in the same pull request.
 
-`src/logSources.ts` says which service writes each index. The search covers that service and the libraries, not the other services, and a new index has to be added there. Rules on logs that other repos write cannot be checked.
+`src/logSources.ts` says which service writes each index. The search covers that service's package and the packages it depends on, and nothing else. A new index has to be added there. Rules on logs that other repos write cannot be checked.
 
-The search finds the text as a string anywhere in that source, not only in a log call. A common word such as `Metrics` can therefore pass on a string that is no log.
+The search finds the text as a string anywhere in that source, not only in a log call. A common word such as `Started` can therefore pass on another string or another module's log in the same service.
 
 ## Rules that are not here
 
