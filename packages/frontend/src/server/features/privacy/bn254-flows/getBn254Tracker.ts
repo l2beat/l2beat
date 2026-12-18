@@ -110,9 +110,13 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
 /**
  * Projects where a BN254 proof is not enough to withdraw funds. zk.money's
  * portals also require a signature from an enclave registered in its
- * TeeRegistry (OxidePortal.withdraw).
+ * TeeRegistry (OxidePortal.withdraw). Every Tacit Starfish block also needs a
+ * Ziren proof, which uses only hashes (TacitBlocksV2.land).
  */
-const WITHDRAWALS_NEED_MORE_THAN_A_PROOF = [ProjectId('zkmoneyv6')]
+const WITHDRAWALS_NEED_MORE_THAN_A_PROOF = [
+  ProjectId('zkmoneyv6'),
+  ProjectId('tacit-starfish'),
+]
 
 /**
  * Active privacy projects with TVS whose own proof system, or the ZK catalog
