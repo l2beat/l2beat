@@ -99,6 +99,45 @@ describe(BatchingAndCachingProvider.name, () => {
       )
     })
 
+    it('divides when a Nitro node caps the block range', async () => {
+      const cache = mockObject<ReorgAwareCache>({
+        entry: mockFn().returns({
+          read: () => undefined,
+        }),
+        write: mockFn().returns(undefined),
+      })
+      const provider = mockObject<LowLevelProvider>({
+        getLogs: mockFn()
+          .throwsOnce(
+            new Error(
+              'processing response error (body="{\\"jsonrpc\\":\\"2.0\\",\\"id\\":87,\\"error\\":{\\"code\\":-32602,\\"message\\":\\"query spans 2001 blocks (0 to 2000), but only 1000 are allowed for this request; narrow the block range\\"}}")',
+            ),
+          )
+          .returnsOnce([])
+          .returnsOnce([]),
+      })
+      const multicallClient = mockObject<MulticallClient>()
+
+      const batchingProvider = new BatchingAndCachingProvider(
+        cache,
+        provider,
+        multicallClient,
+        logger,
+      )
+
+      const address = EthereumAddress.random()
+      await batchingProvider.getLogs(address, ['aaaa'], 0, 2000)
+
+      expect(provider.getLogs).toHaveBeenCalledTimes(3)
+      expect(provider.getLogs).toHaveBeenNthCalledWith(
+        2,
+        address,
+        [['aaaa']],
+        0,
+        1000,
+      )
+    })
+
     it('correctly divides range of two', async () => {
       const cache = mockObject<ReorgAwareCache>({
         entry: mockFn().returns({
