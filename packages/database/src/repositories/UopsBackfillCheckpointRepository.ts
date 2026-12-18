@@ -20,17 +20,33 @@ export class UopsBackfillCheckpointRepository extends BaseRepository {
       .executeTakeFirst()
   }
 
-  /** Replaces the project's checkpoint: it has one, for the day it is on */
+  /**
+   * Saves the project's checkpoint: it has one, for the day it is on. Under
+   * the same key it only moves forward, so a slower deployment recounting
+   * the same day cannot take it back.
+   */
   async upsert(record: UopsBackfillCheckpointRecord): Promise<void> {
     await this.db
       .insertInto('UopsBackfillCheckpoint')
       .values(record)
       .onConflict((cb) =>
-        cb.column('projectId').doUpdateSet((eb) => ({
-          key: eb.ref('excluded.key'),
-          nextBlock: eb.ref('excluded.nextBlock'),
-          state: eb.ref('excluded.state'),
-        })),
+        cb
+          .column('projectId')
+          .doUpdateSet((eb) => ({
+            key: eb.ref('excluded.key'),
+            nextBlock: eb.ref('excluded.nextBlock'),
+            state: eb.ref('excluded.state'),
+          }))
+          .where((eb) =>
+            eb.or([
+              eb('UopsBackfillCheckpoint.key', '<>', eb.ref('excluded.key')),
+              eb(
+                'UopsBackfillCheckpoint.nextBlock',
+                '<',
+                eb.ref('excluded.nextBlock'),
+              ),
+            ]),
+          ),
       )
       .execute()
   }
