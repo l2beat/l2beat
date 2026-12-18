@@ -12,6 +12,7 @@ import {
 } from '@l2beat/shared/uops'
 import { type Block, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import { encodeFunctionData, parseAbi } from 'viem'
 import { RpcUopsAnalyzer } from './RpcUopsAnalyzer'
 
 describe(RpcUopsAnalyzer.name, () => {
@@ -202,6 +203,148 @@ describe(RpcUopsAnalyzer.name, () => {
 
       const result = analyzer.countUserOperations('0x5678abcd', mockMethods)
       expect(result).toEqual(1)
+    })
+  })
+
+  describe('batching methods', () => {
+    const A = '0x00000000000000000000000000000000000000aa'
+    const B = '0x00000000000000000000000000000000000000bb'
+
+    it('counts each call of every Multicall3 method', () => {
+      const plain = [
+        { target: A, callData: '0x12345678' },
+        { target: B, callData: '0x12345678' },
+      ] as const
+      const calldatas = [
+        encodeFunctionData({
+          abi: parseAbi([
+            'function aggregate3Value((address target, bool allowFailure, uint256 value, bytes callData)[] calls)',
+          ]),
+          args: [
+            plain.map((call) => ({ ...call, allowFailure: true, value: 0n })),
+          ],
+        }),
+        encodeFunctionData({
+          abi: parseAbi([
+            'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+          ]),
+          args: [false, plain],
+        }),
+        encodeFunctionData({
+          abi: parseAbi([
+            'function blockAndAggregate((address target, bytes callData)[] calls)',
+          ]),
+          args: [plain],
+        }),
+        encodeFunctionData({
+          abi: parseAbi([
+            'function tryBlockAndAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+          ]),
+          args: [false, plain],
+        }),
+      ]
+      const analyzer = new RpcUopsAnalyzer()
+      for (const data of calldatas) {
+        expect(
+          analyzer.mapTransaction({ to: MULTICALL_V3, data, hash: '0x0' }),
+        ).toEqual(2)
+      }
+    })
+
+    it('counts each user operation of handleAggregatedOps', () => {
+      const userOp = (sender: string) => ({
+        sender: sender as `0x${string}`,
+        nonce: 0n,
+        initCode: '0x' as const,
+        callData: '0x12345678' as const,
+        accountGasLimits: `0x${'0'.repeat(64)}` as const,
+        preVerificationGas: 0n,
+        gasFees: `0x${'0'.repeat(64)}` as const,
+        paymasterAndData: '0x' as const,
+        signature: '0x' as const,
+      })
+      const data = encodeFunctionData({
+        abi: parseAbi([
+          'struct UserOp { address sender; uint256 nonce; bytes initCode; bytes callData; bytes32 accountGasLimits; uint256 preVerificationGas; bytes32 gasFees; bytes paymasterAndData; bytes signature; }',
+          'struct OpsPerAggregator { UserOp[] userOps; address aggregator; bytes signature; }',
+          'function handleAggregatedOps(OpsPerAggregator[] opsPerAggregator, address beneficiary)',
+        ]),
+        args: [
+          [
+            { userOps: [userOp(A), userOp(B)], aggregator: A, signature: '0x' },
+            { userOps: [userOp(A)], aggregator: B, signature: '0x' },
+          ],
+          A,
+        ],
+      })
+
+      const analyzer = new RpcUopsAnalyzer()
+      expect(
+        analyzer.mapTransaction({
+          to: ENTRY_POINT_ADDRESS_0_7_0,
+          data,
+          hash: '0x0',
+        }),
+      ).toEqual(3)
+    })
+
+    // The v0.6 user operation has other fields, so another selector and rule
+    it('counts the deployment and the nested calls of a v0.6 handleAggregatedOps', () => {
+      const userOp = (
+        sender: string,
+        fields: { initCode?: `0x${string}`; callData?: `0x${string}` } = {},
+      ) => ({
+        sender: sender as `0x${string}`,
+        nonce: 0n,
+        initCode: fields.initCode ?? ('0x' as const),
+        callData: fields.callData ?? ('0x12345678' as const),
+        callGasLimit: 0n,
+        verificationGasLimit: 0n,
+        preVerificationGas: 0n,
+        maxFeePerGas: 0n,
+        maxPriorityFeePerGas: 0n,
+        paymasterAndData: '0x' as const,
+        signature: '0x' as const,
+      })
+      const executeBatch = encodeFunctionData({
+        abi: parseAbi([
+          'function executeBatch(address[] addresses, bytes[] inputs)',
+        ]),
+        args: [
+          [A, B, A],
+          ['0x12345678', '0x12345678', '0x12345678'],
+        ],
+      })
+      const data = encodeFunctionData({
+        abi: parseAbi([
+          'struct UserOp { address sender; uint256 nonce; bytes initCode; bytes callData; uint256 callGasLimit; uint256 verificationGasLimit; uint256 preVerificationGas; uint256 maxFeePerGas; uint256 maxPriorityFeePerGas; bytes paymasterAndData; bytes signature; }',
+          'struct OpsPerAggregator { UserOp[] userOps; address aggregator; bytes signature; }',
+          'function handleAggregatedOps(OpsPerAggregator[] opsPerAggregator, address beneficiary)',
+        ]),
+        args: [
+          [
+            {
+              // One deployment and three calls
+              userOps: [
+                userOp(A, { initCode: '0xabcdef', callData: executeBatch }),
+              ],
+              aggregator: A,
+              signature: '0x',
+            },
+            { userOps: [userOp(A), userOp(B)], aggregator: B, signature: '0x' },
+          ],
+          A,
+        ],
+      })
+
+      const analyzer = new RpcUopsAnalyzer()
+      expect(
+        analyzer.mapTransaction({
+          to: ENTRY_POINT_ADDRESS_0_6_0,
+          data,
+          hash: '0x0',
+        }),
+      ).toEqual(6)
     })
   })
 })
