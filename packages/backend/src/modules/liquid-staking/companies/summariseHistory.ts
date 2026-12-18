@@ -1,8 +1,8 @@
 import type { EthereumStakingCompaniesHistoryRecord } from '@l2beat/database'
-import { slotAt, slotStart, type UnixTime } from '@l2beat/shared-pure'
+import { slotAt, type UnixTime } from '@l2beat/shared-pure'
 import { NO_VALUE, readParquet } from './readParquet'
 import { StakalyticsDataError } from './StakalyticsClient'
-import { isAttributed, MIN_STORED_SHARE, readCsv } from './summariseCompanies'
+import { type Box, getOrganisation, toHistory } from './stakeFrames'
 
 const SLOTS_PER_EPOCH = 32
 /**
@@ -20,14 +20,6 @@ const OPEN = 0x7fffffff
  */
 const MAX_SHARE_IN_NO_BOX = 0.01
 
-/** A box of the Stakalytics treemap: validators attributed the same way. */
-export interface Box {
-  /** Empty when the box is not attributed to anyone. */
-  organisation: string
-  /** What the attribution rests on: derived, asserted or inferred. */
-  basis: string
-}
-
 /**
  * What the dataset says of each validator over time: a row per validator
  * and run of epochs, from `from` up to, not including, `to`. Ordered by
@@ -40,33 +32,6 @@ export interface Intervals {
   to: Int32Array
   /** The validator's effective balance in ETH, or its box. */
   value: Int32Array
-}
-
-/** The stake at an epoch, before the organisations to store are picked. */
-export interface FrameStake {
-  epoch: number
-  totalEth: number
-  companies: Map<string, number>
-}
-
-/**
- * The boxes.csv file: the organisation and the basis that validators.csv
- * gives each validator of a box, for every box the history has.
- */
-export async function readBoxes(
-  lines: AsyncIterable<string>,
-): Promise<Map<number, Box>> {
-  const boxes = new Map<number, Box>()
-  for await (const row of readCsv(lines, ['box_id', 'organisation', 'basis'])) {
-    const boxId = Number(row.box_id)
-    if (row.box_id === '' || !Number.isSafeInteger(boxId) || boxId < 0) {
-      throw new StakalyticsDataError('Stakalytics box has no number', {
-        boxId: row.box_id,
-      })
-    }
-    boxes.set(boxId, { organisation: row.organisation, basis: row.basis })
-  }
-  return boxes
 }
 
 /**
@@ -151,19 +116,13 @@ export function summariseHistory(
 
   const changesOf = (boxId: number) => {
     if (changes.has(boxId)) return changes.get(boxId)
-    const box = boxes.get(boxId)
-    // Its stake could belong to anyone, so no frame with it can be summed.
-    if (!box) {
-      throw new StakalyticsDataError('Stakalytics box is not described', {
-        boxId,
-      })
-    }
+    const organisation = getOrganisation(boxes, boxId)
     let ofOrganisation: Float64Array | undefined
-    if (isAttributed(box.organisation, box.basis)) {
-      ofOrganisation = organisations.get(box.organisation)
+    if (organisation !== undefined) {
+      ofOrganisation = organisations.get(organisation)
       if (!ofOrganisation) {
         ofOrganisation = new Float64Array(epochs.length + 1)
-        organisations.set(box.organisation, ofOrganisation)
+        organisations.set(organisation, ofOrganisation)
       }
     }
     changes.set(boxId, ofOrganisation)
@@ -234,33 +193,6 @@ export function summariseHistory(
       ),
     })),
   )
-}
-
-/**
- * The frames to store, given oldest first: with only the organisations the
- * snapshot stores, those with at least MIN_STORED_SHARE of the stake at the
- * latest frame, at every frame.
- */
-export function toHistory(
-  frames: FrameStake[],
-): EthereumStakingCompaniesHistoryRecord[] {
-  const latest = frames.at(-1)
-  if (!latest) {
-    throw new StakalyticsDataError('Stakalytics history is empty')
-  }
-  const stored = new Set(
-    [...latest.companies]
-      .filter(([, eth]) => eth >= latest.totalEth * MIN_STORED_SHARE)
-      .map(([id]) => id),
-  )
-  return frames.map((frame) => ({
-    timestamp: slotStart(frame.epoch * SLOTS_PER_EPOCH),
-    epoch: frame.epoch,
-    totalEth: frame.totalEth,
-    companies: Object.fromEntries(
-      [...frame.companies].filter(([id, eth]) => stored.has(id) && eth > 0),
-    ),
-  }))
 }
 
 /** The index of the first of `epochs` at or after `epoch`. */

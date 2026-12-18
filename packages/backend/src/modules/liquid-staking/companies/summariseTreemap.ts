@@ -1,8 +1,12 @@
 import type { EthereumStakingCompaniesHistoryRecord } from '@l2beat/database'
 import { readParquet } from './readParquet'
-import { StakalyticsDataError } from './StakalyticsClient'
-import { isAttributed } from './summariseCompanies'
-import { type Box, type FrameStake, toHistory } from './summariseHistory'
+import {
+  type Box,
+  type FrameStake,
+  getOrganisation,
+  isSameStake,
+  toHistory,
+} from './stakeFrames'
 
 /** A frame of the treemap is a week after the one before, or less. */
 const EPOCHS_PER_WEEK = 7 * 225
@@ -48,23 +52,17 @@ export function summariseTreemap(
 ): EthereumStakingCompaniesHistoryRecord[] {
   const byEpoch = new Map<number, FrameStake>()
   for (const stake of stakes) {
-    const box = boxes.get(stake.boxId)
-    // Its stake could belong to anyone, so no frame with it can be summed.
-    if (!box) {
-      throw new StakalyticsDataError('Stakalytics box is not described', {
-        boxId: stake.boxId,
-      })
-    }
+    const organisation = getOrganisation(boxes, stake.boxId)
     let frame = byEpoch.get(stake.epoch)
     if (!frame) {
       frame = { epoch: stake.epoch, totalEth: 0, companies: new Map() }
       byEpoch.set(stake.epoch, frame)
     }
     frame.totalEth += stake.eth
-    if (isAttributed(box.organisation, box.basis)) {
+    if (organisation !== undefined) {
       frame.companies.set(
-        box.organisation,
-        (frame.companies.get(box.organisation) ?? 0) + stake.eth,
+        organisation,
+        (frame.companies.get(organisation) ?? 0) + stake.eth,
       )
     }
   }
@@ -102,15 +100,4 @@ export function matchesTreemap(
     previous = published.epoch
   }
   return true
-}
-
-/** The same organisations, each with the same ETH. */
-export function isSameStake(
-  a: Record<string, number>,
-  b: Record<string, number>,
-) {
-  const ids = Object.keys(a)
-  return (
-    ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id])
-  )
 }

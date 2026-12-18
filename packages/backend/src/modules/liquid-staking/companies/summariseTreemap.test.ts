@@ -1,7 +1,7 @@
 import { slotStart } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { StakalyticsDataError } from './StakalyticsClient'
-import type { Box } from './summariseHistory'
+import type { Box } from './stakeFrames'
 import {
   type BoxStake,
   matchesTreemap,
@@ -143,7 +143,7 @@ describe(matchesTreemap.name, () => {
   const history = Array.from({ length: 16 }, (_, i) => frame(i * 225))
   const treemap = [frame(1_575), frame(3_150), frame(3_375)]
 
-  it('accepts a history with every frame of the treemap, at least a week apart up to its last', () => {
+  it('accepts a history with every frame of the treemap, at most a week apart up to its last', () => {
     expect(matchesTreemap(history, treemap)).toEqual(true)
   })
 
