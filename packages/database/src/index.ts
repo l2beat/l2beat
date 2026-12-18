@@ -80,6 +80,7 @@ export type {
   EthereumStakingCompaniesDailyRecord,
   StakingCompanyRecord,
 } from './repositories/EthereumStakingCompaniesDailyRepository'
+export type { EthereumStakingCompaniesHistoryRecord } from './repositories/EthereumStakingCompaniesHistoryRepository'
 export type { EthereumStakingDailyRecord } from './repositories/EthereumStakingDailyRepository'
 export type { EthereumSupplyDailyRecord } from './repositories/EthereumSupplyDailyRepository'
 export type {
