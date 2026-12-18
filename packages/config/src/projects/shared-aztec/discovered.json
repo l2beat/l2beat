@@ -1,8 +1,13 @@
 {
   "name": "shared-aztec",
-  "timestamp": 1794568266,
+  "timestamp": 1797419775,
   "configHash": "0x5a514d7d5781df6e3d1a0cf9b7e8f00a327607858de56545817eda70c4eef9f1",
   "entries": [
+    {
+      "address": "eth:0x000000000000000000000000000000000000dEaD",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
     {
       "name": "CoinIssuer",
       "address": "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6",
@@ -17,6 +22,9 @@
       "sinceTimestamp": 1762995131,
       "sinceBlock": 23786834,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "cachedBudget": "2000000000000000000000000000",
@@ -36,6 +44,35 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "StakingRegistry",
+      "address": "eth:0x042dF8f42790d6943F41C25C2132400fd727f452",
+      "type": "Contract",
+      "template": "aztecnetwork/StakingRegistry",
+      "sourceHashes": [
+        "0xa4acff18858bb6206c7931c143d298fae2364ee699bba4843ed11dfaf9077e1e"
+      ],
+      "proxyType": "immutable",
+      "description": "Manages staking providers for delegation.",
+      "deployerAddress": "eth:0x85e51a78FE8FE21d881894206A9adbf54e3Df8c3",
+      "sinceTimestamp": 1762995239,
+      "sinceBlock": 23786843,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
+        "$immutable": true,
+        "getActivationThreshold": ["200000000000000000000000"],
+        "PULL_SPLIT_FACTORY": "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1",
+        "ROLLUP_REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+        "STAKING_ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+      },
+      "implementationNames": {
+        "eth:0x042dF8f42790d6943F41C25C2132400fd727f452": "StakingRegistry"
+      }
+    },
+    {
       "name": "GovernanceProposer",
       "address": "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef",
       "type": "Contract",
@@ -50,7 +87,13 @@
       "sinceTimestamp": 1762995059,
       "sinceBlock": 23786828,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "EmpireBase",
@@ -61,7 +104,7 @@
           "extensions": []
         },
         "EXECUTION_DELAY_IN_ROUNDS": 0,
-        "getCurrentRound": 41,
+        "getCurrentRound": 80,
         "getGovernance": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
         "getInstance": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "GSE": "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f",
@@ -122,7 +165,11 @@
       "sinceTimestamp": 1762995071,
       "sinceBlock": 23786829,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "getConfiguration": {
           "proposeConfig": {
@@ -140,8 +187,8 @@
         "governanceProposer": "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef",
         "isAllBeneficiariesAllowed": true,
         "proposalCount": 7,
-        "totalPowerNow": "641644182238093417873412053",
-        "withdrawalCount": 6676
+        "totalPowerNow": "712122847888903231325626436",
+        "withdrawalCount": 7248
       },
       "fieldMeta": {
         "ASSET": {
@@ -180,6 +227,7 @@
       "sinceTimestamp": 1762995047,
       "sinceBlock": 23786827,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getCanonicalRollup": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "getGovernance": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
@@ -226,12 +274,16 @@
       "sinceTimestamp": 1782803327,
       "sinceBlock": 25428902,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "canonicalRollup": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "registryOwner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
-        "totalEarmarkedBalance": "794600000000000000000000"
+        "totalEarmarkedBalance": 0
       },
       "fieldMeta": {
         "ASSET": {
@@ -256,6 +308,40 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "ATPWithdrawableStakerV2",
+      "address": "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E",
+      "type": "Contract",
+      "template": "aztecnetwork/ATPWithdrawableAndClaimableStaker",
+      "sourceHashes": [
+        "0x84afecd85d1d9ed7f2f9f8b316801d06162216e983f4c661ef387b54762f4dd3"
+      ],
+      "proxyType": "immutable",
+      "description": "Standard escrow implementation used to simplify and manage staking with locked AZTEC tokens.",
+      "deployerAddress": "eth:0x8356FafBaf8256B8d49C2460978E4E8F23378298",
+      "sinceTimestamp": 1794988127,
+      "sinceBlock": 26440548,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x042dF8f42790d6943F41C25C2132400fd727f452",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "getATP": "eth:0x000000000000000000000000000000000000dEaD",
+        "getImplementation": "eth:0x0000000000000000000000000000000000000000",
+        "proxiableUUID": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "ROLLUP_REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+        "STAKING_ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+        "STAKING_REGISTRY": "eth:0x042dF8f42790d6943F41C25C2132400fd727f452",
+        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+      },
+      "implementationNames": {
+        "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E": "ATPWithdrawableStakerV2"
+      }
+    },
+    {
       "name": "ProtocolTreasury",
       "address": "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a",
       "type": "Contract",
@@ -269,6 +355,10 @@
       "sinceTimestamp": 1762995107,
       "sinceBlock": 23786832,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+          "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80"
+        ],
         "$immutable": true,
         "ATP_REGISTRY": "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80",
         "blockOfLastMarkNext": 0,
@@ -311,7 +401,11 @@
       "sinceTimestamp": 1756897955,
       "sinceBlock": 23282209,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d"
+        ],
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "getATP": "eth:0x000000000000000000000000000000000000dEaD",
         "getImplementation": "eth:0x0000000000000000000000000000000000000000",
         "proxiableUUID": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
@@ -357,7 +451,11 @@
       "sinceTimestamp": 1751359739,
       "sinceBlock": 22823299,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xa70675fc933c476d0f385b5af801a04433e3d6c4305bc61f5b1e45bc92773525",
         "eip712Domain": {
@@ -401,6 +499,11 @@
       "sinceTimestamp": 1762995035,
       "sinceBlock": 23786826,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656F9140B9e2d3769D47b575512d46039dCab4D3",
+          "eth:0x9064Fb41156D300196d5Eb95E0B3c1f08eBc39a8",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ],
         "$immutable": true,
         "ACTIVATION_THRESHOLD": "200000000000000000000000",
         "ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
@@ -411,7 +514,7 @@
         "getLatestRollup": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
         "proofOfPossessionGasLimit": 300000,
-        "totalSupply": "640212000000000000000000000"
+        "totalSupply": "710704000000000000000000000"
       },
       "fieldMeta": {
         "proofOfPossessionGasLimit": {
@@ -464,6 +567,7 @@
       "sinceTimestamp": 1762176359,
       "sinceBlock": 23719087,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -477,6 +581,8 @@
           "eth:0x0Fb6215099f48D723CfB89434C2cb887357Bc871",
           "eth:0x7EAbE4F636B937628A7Fe503bD7F06772C047FEe"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 5,
         "domainSeparator": "0x0ac0f33017c635adbf51e5320e2bb322a70446b7bc0ec2080bc5752ae7286b82",
         "getChainId": 1,
@@ -505,6 +611,7 @@
       "sinceTimestamp": 1756897955,
       "sinceBlock": 23282209,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getExecuteAllowedAt": 1794546000,
         "getGlobalLockParams": {
@@ -513,11 +620,12 @@
           "lockDuration": 63072000
         },
         "getNextMilestoneId": 3,
-        "getNextStakerVersion": 1,
-        "getRevoker": "eth:0x30F17c3360Dc00B9315b0E8e1253Bc408644a725",
+        "getNextStakerVersion": 2,
+        "getRevoker": "eth:0x5137203b4877fd86be2881086A6185F15C30cAE9",
         "getRevokerOperator": "eth:0x0000000000000000000000000000000000000000",
         "getStakerImplementation": [
-          "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d"
+          "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d",
+          "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E"
         ],
         "getUnlockStartTime": 1794546000,
         "owner": "eth:0x92Ba0FD39658105FaC4dF2B9BADE998B5816b350",
@@ -572,6 +680,48 @@
       "function owner() view returns (address)",
       "function renounceOwnership()",
       "function transferOwnership(address newOwner)"
+    ],
+    "eth:0x042dF8f42790d6943F41C25C2132400fd727f452": [
+      "constructor(address _stakingAsset, address _pullSplitFactory, address _rollupRegistry)",
+      "error QueueIndexOutOfBounds()",
+      "error QueueIsEmpty()",
+      "error SafeERC20FailedOperation(address token)",
+      "error StakingRegistry__InvalidProviderIdentifier(uint256 _providerIdentifier)",
+      "error StakingRegistry__InvalidTakeRate(uint256 _takeRate)",
+      "error StakingRegistry__NotPendingProviderAdmin()",
+      "error StakingRegistry__NotProviderAdmin()",
+      "error StakingRegistry__UnexpectedTakeRate(uint256 _expectedTakeRate, uint256 _gotTakeRate)",
+      "error StakingRegistry__UpdatedProviderAdminToSameAddress()",
+      "error StakingRegistry__UpdatedProviderTakeRateToSameValue()",
+      "error StakingRegistry__ZeroAddress()",
+      "event AttestersAddedToProvider(uint256 indexed providerIdentifier, address[] attesters)",
+      "event ProviderAdminUpdateInitiated(uint256 indexed providerIdentifier, address indexed newAdmin)",
+      "event ProviderAdminUpdated(uint256 indexed providerIdentifier, address indexed newAdmin)",
+      "event ProviderQueueDripped(uint256 indexed providerIdentifier, address indexed attester)",
+      "event ProviderRegistered(uint256 indexed providerIdentifier, address indexed providerAdmin, uint16 indexed providerTakeRate)",
+      "event ProviderRewardsRecipientUpdated(uint256 indexed providerIdentifier, address indexed newRewardsRecipient)",
+      "event ProviderTakeRateUpdated(uint256 indexed providerIdentifier, uint16 newTakeRate)",
+      "event StakedWithProvider(uint256 indexed providerIdentifier, address indexed rollupAddress, address indexed attester, address coinbaseSplitContractAddress, address stakerImplementation)",
+      "function PULL_SPLIT_FACTORY() view returns (address)",
+      "function ROLLUP_REGISTRY() view returns (address)",
+      "function STAKING_ASSET() view returns (address)",
+      "function acceptProviderAdmin(uint256 _providerIdentifier)",
+      "function addKeysToProvider(uint256 _providerIdentifier, tuple(address attester, tuple(uint256 x, uint256 y) publicKeyG1, tuple(uint256 x0, uint256 x1, uint256 y0, uint256 y1) publicKeyG2, tuple(uint256 x, uint256 y) proofOfPossession)[] _keyStores)",
+      "function dripProviderQueue(uint256 _providerIdentifier, uint256 _numberOfKeysToDrip)",
+      "function getActivationThreshold(uint256 _rollupVersion) view returns (uint256)",
+      "function getFirstIndexInQueue(uint256 _providerIdentifier) view returns (uint128)",
+      "function getLastIndexInQueue(uint256 _providerIdentifier) view returns (uint128)",
+      "function getProviderQueueLength(uint256 _providerIdentifier) view returns (uint256)",
+      "function getValueAtIndexInQueue(uint256 _providerIdentifier, uint128 _index) view returns (tuple(address attester, tuple(uint256 x, uint256 y) publicKeyG1, tuple(uint256 x0, uint256 x1, uint256 y0, uint256 y1) publicKeyG2, tuple(uint256 x, uint256 y) proofOfPossession))",
+      "function nextProviderIdentifier() view returns (uint256)",
+      "function pendingProviderAdmins(uint256 providerIdentifier) view returns (address providerAdmin)",
+      "function providerConfigurations(uint256 providerIdentifier) view returns (address providerAdmin, uint16 providerTakeRate, address providerRewardsRecipient)",
+      "function providerQueues(uint256 providerIdentifier) view returns (uint128 first, uint128 last)",
+      "function registerProvider(address _providerAdmin, uint16 _providerTakeRate, address _providerRewardsRecipient) returns (uint256)",
+      "function stake(uint256 _providerIdentifier, uint256 _rollupVersion, address _withdrawalAddress, uint16 _expectedProviderTakeRate, address _userRewardsRecipient, bool _moveWithLatestRollup)",
+      "function updateProviderAdmin(uint256 _providerIdentifier, address _newAdmin)",
+      "function updateProviderRewardsRecipient(uint256 _providerIdentifier, address _newRewardsRecipient)",
+      "function updateProviderTakeRate(uint256 _providerIdentifier, uint16 _newTakeRate)"
     ],
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": [
       "constructor(address _registry, address _gse, uint256 _quorumSize, uint256 _roundSize)",
@@ -779,6 +929,43 @@
       "function subsidizeAddress(address _recipient, uint256 _amount)",
       "function totalEarmarkedBalance() view returns (uint256)"
     ],
+    "eth:0x5eC36539f4BAdDeCEB6F5fB33504C4AE525a451E": [
+      "constructor(address _stakingAsset, address _rollupRegistry, address _stakingRegistry)",
+      "error AddressEmptyCode(address target)",
+      "error AlreadyInitialized()",
+      "error ERC1967InvalidImplementation(address implementation)",
+      "error ERC1967NonPayable()",
+      "error FailedCall()",
+      "error NotATP(address caller, address atp)",
+      "error NotOperator(address caller, address operator)",
+      "error SafeERC20FailedOperation(address token)",
+      "error UUPSUnauthorizedCallContext()",
+      "error UUPSUnsupportedProxiableUUID(bytes32 slot)",
+      "error ZeroATP()",
+      "event Staked(address indexed staker, address indexed attester, address indexed rollupAddress)",
+      "event Upgraded(address indexed implementation)",
+      "function ROLLUP_REGISTRY() view returns (address)",
+      "function STAKING_ASSET() view returns (address)",
+      "function STAKING_REGISTRY() view returns (address)",
+      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
+      "function claimRewards(uint256 _version)",
+      "function delegate(uint256 _version, address _attester, address _delegatee)",
+      "function depositIntoGovernance(uint256 _amount)",
+      "function finalizeWithdraw(uint256 _version, address _attester)",
+      "function getATP() view returns (address)",
+      "function getImplementation() view returns (address)",
+      "function getOperator() view returns (address)",
+      "function initialize(address _atp)",
+      "function initiateWithdraw(uint256 _version, address _attester)",
+      "function initiateWithdrawFromGovernance(uint256 _amount) returns (uint256)",
+      "function moveFundsBackToATP()",
+      "function proposeWithLock(address _proposal) returns (uint256)",
+      "function proxiableUUID() view returns (bytes32)",
+      "function stake(uint256 _version, address _attester, tuple(uint256 x, uint256 y) _publicKeyG1, tuple(uint256 x0, uint256 x1, uint256 y0, uint256 y1) _publicKeyG2, tuple(uint256 x, uint256 y) _signature, bool _moveWithLatestRollup)",
+      "function stakeWithProvider(uint256 _version, uint256 _providerIdentifier, uint16 _expectedProviderTakeRate, address _userRewardsRecipient, bool _moveWithLatestRollup)",
+      "function upgradeToAndCall(address newImplementation, bytes data) payable",
+      "function voteInGovernance(uint256 _proposalId, uint256 _amount, bool _support)"
+    ],
     "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": [
       "constructor(address _governance, address _atpRegistry, uint256 _gatedUntil)",
       "error FailedCall()",
@@ -984,6 +1171,7 @@
     ]
   },
   "usedTemplates": {
+    "aztecnetwork/ATPWithdrawableAndClaimableStaker": "0x829f70cfbf1a0dc4cbc075bf8c385689e08a80e148416fec856aecc61cddcc05",
     "aztecnetwork/Aztec": "0x6645b996e229c02b4737c90730c261bc0b40a8d8a0ed903fcc8c039623221cba",
     "aztecnetwork/AztecTokenPositionRegistry": "0xd5c2d5e3dd1f1826aa87f0a84fc9d6a6b3315c94de35eb55b67897c6062a86fc",
     "aztecnetwork/BaseStaker": "0xbe778bfb27d4d9585c342b646028d3bad68fb26168156c904a48c5b373ec2d57",
@@ -994,10 +1182,11 @@
     "aztecnetwork/ProtocolTreasury": "0x71da2f0f489ca7ecd5a6726664e7577c5bbe1f7b1f44035f7317f6e484cb9b63",
     "aztecnetwork/Registry": "0x437e8a5971b7d95018382a3710bac26bad359cb485d438d82ff20a3ec9d60202",
     "aztecnetwork/RewardDistributor": "0x5db34519cfa677f6b064e107fb903172733613d58a6c80a2fa34cb92d45c9bbf",
+    "aztecnetwork/StakingRegistry": "0x128e10de5ff9d287ce77ff53148856f503b2e869cff95f365cf84c02810c571d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
-  "usedBlockNumbers": { "ethereum": 26405657 },
-  "permissionsConfigHash": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53",
+  "usedBlockNumbers": { "ethereum": 26642525 },
+  "permissionsConfigHash": "0xdea57281662ce1fbd8597611b3a10fb9c961e116dfb170dfa23a73cee233873f",
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
       "directlyReceivedPermissions": [

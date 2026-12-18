@@ -34,5 +34,41 @@
     ],
     "chain": "bsc",
     "blockNumber": 111458296
+  },
+  "ZkLink_Ethereum_v2": {
+    "hash": "0x6a794a0dc17d3cb1963090a37f7b96d7a0ac88e12506aa7ec39fa74eb7bddfc4",
+    "address": [
+      "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+      "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+    ],
+    "chain": "ethereum",
+    "blockNumber": 26606165
+  },
+  "ZkLink_Base_v2": {
+    "hash": "0x6ffcadc054ee8537c0fccd487d30b427e4645db62bfa7178ef8faf4c9ed6a812",
+    "address": [
+      "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+      "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+    ],
+    "chain": "base",
+    "blockNumber": 68960161
+  },
+  "ZkLink_BNB_v2": {
+    "hash": "0xc8e1614d2eaece008e5b457c7365fbfb156f079f9bb16fa2ccd417002126cf6f",
+    "address": [
+      "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+      "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+    ],
+    "chain": "bsc",
+    "blockNumber": 138700782
+  },
+  "ZkLink_Mantle_v2": {
+    "hash": "0x9ec2dd2f10288f1828744187b4ae99825ad9227a0c8d960f4b88838cdcb5d6ce",
+    "address": [
+      "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+      "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+    ],
+    "chain": "mantle",
+    "blockNumber": 104426047
   }
 }

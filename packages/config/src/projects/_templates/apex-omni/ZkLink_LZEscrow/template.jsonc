@@ -49,14 +49,8 @@
       "description": "L2 gateway used to communicate with L1; unset on the L1 chain."
     },
     "getMaster": {
-      "description": "Address authorized to change the proxy implementation and transfer mastership.",
-      "permissions": [
-        { "type": "upgrade" },
-        {
-          "type": "interact",
-          "description": "transfer mastership."
-        }
-      ],
+      "description": "Address authorized to change the proxy implementation.",
+      "permissions": [{ "type": "upgrade" }],
       "severity": "HIGH"
     },
     "getNoticePeriod": {

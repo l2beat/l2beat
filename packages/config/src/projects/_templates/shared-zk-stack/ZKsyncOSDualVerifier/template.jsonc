@@ -10,6 +10,12 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": [
+            "fflonkVerifier0",
+            "plonkVerifier0",
+            "fflonkVerifier1",
+            "plonkVerifier1"
+          ],
           "description": "add and remove the FFLONK/PLONK verifier pairs that proofs of ZKsync OS chains can select by version."
         }
       ]

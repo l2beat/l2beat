@@ -132,6 +132,21 @@ export const searchBarPages = withIndex([
           href: '/gas-fees',
           tags: ['pages', 'gas', 'fees', 'costs', 'transaction', 'tips'],
         },
+        {
+          category: 'other' as const,
+          name: 'How much did I overpay?',
+          href: '/gas-fees/overpay',
+          tags: [
+            'pages',
+            'gas',
+            'fees',
+            'tips',
+            'overpay',
+            'address',
+            'ens',
+            'gwei',
+          ],
+        },
       ]
     : []),
   {
@@ -157,6 +172,50 @@ export const searchBarPages = withIndex([
           name: 'Ossification',
           href: '/ossification',
           tags: ['pages', 'ossification', 'upgrades', 'security'],
+        },
+      ]
+    : []),
+  ...(env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+    ? [
+        {
+          category: 'other' as const,
+          name: 'PQAI',
+          href: '/pqai',
+          tags: [
+            'pages',
+            'pq',
+            'pqai',
+            'quantum',
+            'post-quantum',
+            'cryptography',
+            'security',
+          ],
+        },
+        {
+          category: 'other' as const,
+          name: 'Frame transactions',
+          href: '/pqai/frame-transactions',
+          tags: [
+            'pages',
+            'pqai',
+            'frame transactions',
+            'eip-8141',
+            'post-quantum',
+            'account abstraction',
+          ],
+        },
+        {
+          category: 'other' as const,
+          name: 'leanSPHINCS',
+          href: '/pqai/leansphincs',
+          tags: [
+            'pages',
+            'pqai',
+            'leansphincs',
+            'sphincs',
+            'hash-based signatures',
+            'post-quantum',
+          ],
         },
       ]
     : []),

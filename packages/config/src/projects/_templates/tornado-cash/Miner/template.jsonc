@@ -12,6 +12,11 @@
         { "type": "interact", "description": "set mining reward rates." },
         {
           "type": "interact",
+          "mutates": [
+            "rewardVerifier",
+            "withdrawVerifier",
+            "treeUpdateVerifier"
+          ],
           "description": "replace the reward, withdrawal, and tree-update verifiers."
         },
         {

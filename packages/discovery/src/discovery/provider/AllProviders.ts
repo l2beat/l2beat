@@ -4,7 +4,7 @@ import {
   CelestiaApiClient,
   CoingeckoClient,
   type HttpClient,
-  RpcClientCompat,
+  RpcClient,
   type RpcMetricsAggregator,
 } from '@l2beat/shared'
 import { assert, type UnixTime, unique } from '@l2beat/shared-pure'
@@ -68,7 +68,7 @@ export class AllProviders {
       let blobClient: BlobClient | undefined
       let celestiaApiClient: CelestiaApiClient | undefined
 
-      const ethereumRpc = RpcClientCompat.create({
+      const ethereumRpc = RpcClient.create({
         url: config.rpcUrl,
         retryStrategy: 'SCRIPT',
         callsPerMinute: 60,

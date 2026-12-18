@@ -23,15 +23,15 @@
       "handler": {
         "type": "hardcoded", // constructor param
         "value": "eth:0x6667961f5e9c98a76a48767522150889703ed77d"
-      },
+      }
+    },
+    "additionalProposers": {
       "permissions": [
         {
           "type": "interact",
           "description": "Allowed to post new state roots of the current layer to the host chain."
         }
-      ]
-    },
-    "additionalProposers": {
+      ],
       "handler": {
         "type": "event",
         "select": "proposer",

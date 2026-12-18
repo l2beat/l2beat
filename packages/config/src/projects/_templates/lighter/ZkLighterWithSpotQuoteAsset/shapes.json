@@ -16,5 +16,14 @@
     ],
     "chain": "robinhood",
     "blockNumber": 87549169
+  },
+  "LighterRobinhood_December2026": {
+    "hash": "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f",
+    "address": [
+      "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70",
+      "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB"
+    ],
+    "chain": "robinhood",
+    "blockNumber": 129746056
   }
 }

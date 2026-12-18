@@ -22,6 +22,10 @@ export type FetchSenderDays = (
 export interface AnonymitySetCharts {
   history: PrivacyAnonymitySetHistoryPoint[]
   holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[]
+  ellipticCurveBreak?: {
+    history: PrivacyAnonymitySetHistoryPoint[]
+    holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[]
+  }
 }
 
 /**
@@ -37,6 +41,7 @@ export async function loadAnonymitySetCharts(
   series: PrivacyAnonymitySetSeries[],
   endpoints: UnixTime[],
   fetchSenderDays: FetchSenderDays,
+  ellipticCurveBreakPassRate?: number,
 ): Promise<AnonymitySetCharts> {
   const firstEndpoint = endpoints[0]
   const lastEndpoint = endpoints.at(-1)
@@ -46,12 +51,16 @@ export async function loadAnonymitySetCharts(
 
   const history: PrivacyAnonymitySetHistoryPoint[] = []
   let holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[] = []
+  const brokenHistory: PrivacyAnonymitySetHistoryPoint[] = []
+  let brokenHoldingDuration: PrivacyAnonymitySetHoldingDurationPoint[] = []
 
   for (const page of getPages(firstEndpoint, lastEndpoint)) {
-    const rows = await fetchSenderDays(
-      UnixTime(page.start - ANONYMITY_SET_WINDOW_DAYS * UnixTime.DAY),
-      page.end,
-    )
+    const historyFrom = page.start - ANONYMITY_SET_WINDOW_DAYS * UnixTime.DAY
+    const from =
+      page.end === lastEndpoint
+        ? Math.min(historyFrom, lastEndpoint - MAX_HOLDING_DAYS * UnixTime.DAY)
+        : historyFrom
+    const rows = await fetchSenderDays(UnixTime(from), page.end)
     const pageEndpoints = endpoints.filter(
       (endpoint) =>
         (endpoint > page.start ||
@@ -59,6 +68,16 @@ export async function loadAnonymitySetCharts(
         endpoint <= page.end,
     )
     history.push(...calculateAnonymitySetHistory(rows, series, pageEndpoints))
+    if (ellipticCurveBreakPassRate !== undefined) {
+      brokenHistory.push(
+        ...calculateAnonymitySetHistory(
+          rows,
+          series,
+          pageEndpoints,
+          ellipticCurveBreakPassRate,
+        ),
+      )
+    }
 
     if (page.end === lastEndpoint) {
       holdingDuration = calculateAnonymitySetHoldingDuration(
@@ -67,10 +86,28 @@ export async function loadAnonymitySetCharts(
         lastEndpoint,
         HOLDING_DURATIONS,
       )
+      if (ellipticCurveBreakPassRate !== undefined) {
+        brokenHoldingDuration = calculateAnonymitySetHoldingDuration(
+          rows,
+          series,
+          lastEndpoint,
+          HOLDING_DURATIONS,
+          ellipticCurveBreakPassRate,
+        )
+      }
     }
   }
 
-  return { history, holdingDuration }
+  return {
+    history,
+    holdingDuration,
+    ...(ellipticCurveBreakPassRate !== undefined && {
+      ellipticCurveBreak: {
+        history: brokenHistory,
+        holdingDuration: brokenHoldingDuration,
+      },
+    }),
+  }
 }
 
 /** Ascending pages covering (start, end], the last one ending at `last`. */

@@ -54,6 +54,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x31127A9c0308d8E3F6db5158a14aD674f22946d7",
         "$pastUpgrades": [
           [
@@ -138,6 +139,7 @@
       "sinceBlock": 236229324,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x8b73Ef238ADaB31EBC7c05423d243c345241a22f",
         "$pastUpgrades": [
           [
@@ -206,6 +208,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x08b1395a2Ee51073d6B9ebF9E97FBeb09dcAcAf1",
         "$pastUpgrades": [
           [
@@ -293,6 +296,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x99761fAc22FcE23498F8004ac4025F822fEdce95",
         "$pastUpgrades": [
           [
@@ -383,6 +387,7 @@
           "arb1:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe",
           "arb1:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x8e983e66cfd245a874ba795dfb67eec98f9f6261d8eed2360f67db156c7d3a86",
         "getChainId": 42161,
@@ -439,6 +444,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x660ea1675F7323dC3Ba0c8dDFB593225Eb01E3C1",
         "$pastUpgrades": [
           [
@@ -521,6 +527,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xC08A4543b011fd4f1EfC9e26521F4e157433b3b1",
         "$pastUpgrades": [
           [
@@ -629,6 +636,7 @@
       "sinceBlock": 503021831,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x1Ef281CD6BD48affD9C44Cb590858FCfF92DE821",
         "$pastUpgrades": [
           [
@@ -852,6 +860,7 @@
       "sinceBlock": 236209349,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x9fD20D42Cf52B1A0dEf8e95AD8d2E92B58ECa51B",
         "$pastUpgrades": [
           [
@@ -896,6 +905,7 @@
       "sinceBlock": 236229324,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0xd106EC93D2c1adaA65C4B17ffc7bB166Ce30DDAe",
         "$pastUpgrades": [
           [
@@ -943,6 +953,7 @@
       "sinceBlock": 236229324,
       "values": {
         "$admin": "arb1:0x79daC9c2deC3E4411a2cB2b0ecf654D27a4AFf0A",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x17e7F68ce50A77e55C7834ddF31AEf86403B8010",
         "$pastUpgrades": [
           [
@@ -992,6 +1003,7 @@
         "$immutable": false,
         "$implementation": "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E",
         "$members": ["arb1:0x92D81CCc020E18C748f17178a71A7300d60c8816"],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xc5da9fa24d887e1f086e04427708cc783117ce5edc0ea93fe7409944680f8c43",
         "getChainId": 42161,

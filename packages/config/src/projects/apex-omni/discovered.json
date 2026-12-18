@@ -1,7 +1,7 @@
 {
   "name": "apex-omni",
-  "timestamp": 1790850905,
-  "configHash": "0x1a087ee27a7ac688e1811238e3afce5a54ce5e0f39f0c7cc174b1a64f0806320",
+  "timestamp": 1796982407,
+  "configHash": "0xb5817211eeb74d67284f1fe08fd729eb8c7228733df86305ab592a577b6e6ac4",
   "entries": [
     {
       "address": "arb1:0x22c89137525b593Dd2A18434348b550ffA5984Fe",
@@ -23,6 +23,7 @@
       "sinceBlock": 219222458,
       "values": {
         "$admin": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -43,11 +44,12 @@
       "name": "UpgradeGatekeeper",
       "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "arb1:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731698,
       "sinceBlock": 219222767,
@@ -60,9 +62,20 @@
           "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 1
+        "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": "UpgradeGatekeeper"
@@ -75,7 +88,7 @@
       "template": "apex-omni/ZkLink_main",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0xcf3306c0d9416ebe68af3181926165561803001f786494a95183295fdf54fe86"
+        "0xb4e4b8f2c7045771290582abff153a5661d3c9fa94f0f30b2de3f87d0058884b"
       ],
       "proxyType": "ZkLink proxy",
       "description": "The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.",
@@ -85,8 +98,8 @@
       "values": {
         "$admin": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
         "$implementation": [
-          "arb1:0x23871561330080828507dED34d23FEF5EdE7053C",
-          "arb1:0x3203E813930bD710043c1d899fE38dD359307352"
+          "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28",
+          "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
         ],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 9,
@@ -95,13 +108,13 @@
         "gateway": "arb1:0x0000000000000000000000000000000000000000",
         "getMaster": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
         "getNoticePeriod": 0,
-        "getTarget": "arb1:0x23871561330080828507dED34d23FEF5EdE7053C",
+        "getTarget": "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED",
-        "periphery": "arb1:0x3203E813930bD710043c1d899fE38dD359307352",
+        "periphery": "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb",
         "syncServices": {
           "3": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "4": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
@@ -134,7 +147,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -161,8 +174,8 @@
       },
       "implementationNames": {
         "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": "Proxy",
-        "arb1:0x23871561330080828507dED34d23FEF5EdE7053C": "ZkLink",
-        "arb1:0x3203E813930bD710043c1d899fE38dD359307352": "ZkLinkPeriphery"
+        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28": "ZkLink",
+        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb": "ZkLinkPeriphery"
       }
     },
     {
@@ -210,12 +223,13 @@
           "arb1:0x2A2A180373391915738aB1F89a1B258893361964",
           "arb1:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xcb00e9afef3de60ebf9b23735e4e18ac8147f9d669d5de3ef968123edae5cedb",
         "getChainId": 42161,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 7,
+        "nonce": 8,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -352,6 +366,7 @@
       "sinceBlock": 16731095,
       "values": {
         "$admin": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xbb205c59a53cA04D86D2c6858cC9f82603275ADC",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -377,10 +392,12 @@
       "name": "UpgradeGatekeeper",
       "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "base:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251617,
       "sinceBlock": 16731135,
@@ -393,9 +410,20 @@
           "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 0
+        "versionId": 1
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": "UpgradeGatekeeper"
@@ -426,12 +454,13 @@
           "base:0x2A2A180373391915738aB1F89a1B258893361964",
           "base:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x1173780e54306194d292e312e4781929620119fdc3fab248c15d01955a645feb",
         "getChainId": 8453,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 3,
+        "nonce": 4,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -456,7 +485,7 @@
       "template": "apex-omni/ZkLink_LZEscrow",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0x4f84b4144d82c5e3bc213ee815ea64739305006ceab666a6b4e1c650dd871e61"
+        "0x6ffcadc054ee8537c0fccd487d30b427e4645db62bfa7178ef8faf4c9ed6a812"
       ],
       "proxyType": "ZkLink proxy",
       "description": "A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.",
@@ -466,8 +495,8 @@
       "values": {
         "$admin": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
         "$implementation": [
-          "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66",
-          "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12"
+          "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
         ],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 11,
@@ -476,13 +505,13 @@
         "gateway": "base:0x0000000000000000000000000000000000000000",
         "getMaster": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
         "getNoticePeriod": 0,
-        "getTarget": "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66",
+        "getTarget": "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED",
-        "periphery": "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12",
+        "periphery": "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616",
         "syncServices": {
           "9": "base:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453"
         },
@@ -512,7 +541,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -539,8 +568,8 @@
       },
       "implementationNames": {
         "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7": "Proxy",
-        "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66": "ZkLink",
-        "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12": "ZkLinkPeriphery"
+        "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": "ZkLink",
+        "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": "ZkLinkPeriphery"
       }
     },
     {
@@ -630,6 +659,7 @@
       "sinceBlock": 39393706,
       "values": {
         "$admin": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+        "$adminProvenance": "slot",
         "$implementation": "bnb:0x54dB01A8D4C7A6404fD234A009e89418b16796dB",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -675,10 +705,12 @@
       "name": "UpgradeGatekeeper",
       "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "bnb:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731965,
       "sinceBlock": 39393747,
@@ -691,9 +723,20 @@
           "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 1
+        "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": "UpgradeGatekeeper"
@@ -706,7 +749,7 @@
       "template": "apex-omni/ZkLink_LZEscrow",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0x6376298a0e414f91406f4069cdaea39f0fc6280e7e7f9a07371f8cdba7f6d265"
+        "0xc8e1614d2eaece008e5b457c7365fbfb156f079f9bb16fa2ccd417002126cf6f"
       ],
       "proxyType": "ZkLink proxy",
       "description": "A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.",
@@ -716,8 +759,8 @@
       "values": {
         "$admin": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
         "$implementation": [
-          "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028",
-          "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716"
+          "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
         ],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 3,
@@ -726,13 +769,13 @@
         "gateway": "bnb:0x0000000000000000000000000000000000000000",
         "getMaster": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
         "getNoticePeriod": 0,
-        "getTarget": "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028",
+        "getTarget": "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED",
-        "periphery": "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716",
+        "periphery": "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616",
         "syncServices": {
           "9": "bnb:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453"
         },
@@ -762,7 +805,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -789,8 +832,8 @@
       },
       "implementationNames": {
         "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9": "Proxy",
-        "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028": "ZkLink",
-        "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716": "ZkLinkPeriphery"
+        "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": "ZkLink",
+        "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": "ZkLinkPeriphery"
       }
     },
     {
@@ -818,12 +861,13 @@
           "bnb:0x2A2A180373391915738aB1F89a1B258893361964",
           "bnb:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "bnb:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xb569137978f6ba75a0699f5705387e7edfb57b91148ec72cf983174cd674ea6c",
         "getChainId": 56,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 6,
+        "nonce": 7,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -926,7 +970,7 @@
       "template": "apex-omni/ZkLink_LZEscrow",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0xb4138259cf80065144e8d21d34b6ed64c712eb7cb3b14889a51a8bacf0ce219e"
+        "0x6a794a0dc17d3cb1963090a37f7b96d7a0ac88e12506aa7ec39fa74eb7bddfc4"
       ],
       "proxyType": "ZkLink proxy",
       "description": "A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.",
@@ -935,10 +979,18 @@
       "sinceBlock": 20037300,
       "values": {
         "$admin": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
-        "$implementation": [
-          "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c",
-          "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F"
+        "$bytecodeAddresses": [
+          "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
+          "eth:0x7777777777777777777777777777777777777777",
+          "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
         ],
+        "$implementation": [
+          "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+        ],
+        "$precompiles": ["ecrecover"],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 4,
         "DEFAULT_FEE_ADDRESS": "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
@@ -946,13 +998,13 @@
         "gateway": "eth:0x0000000000000000000000000000000000000000",
         "getMaster": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
         "getNoticePeriod": 0,
-        "getTarget": "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c",
+        "getTarget": "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "eth:0xF9f8794A2D9885C36D06aA25fc25a8cAda276B94",
-        "periphery": "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F",
+        "periphery": "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616",
         "syncServices": {
           "9": "eth:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453"
         },
@@ -982,7 +1034,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1009,8 +1061,8 @@
       },
       "implementationNames": {
         "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82": "Proxy",
-        "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c": "ZkLink",
-        "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F": "ZkLinkPeriphery"
+        "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": "ZkLink",
+        "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": "ZkLinkPeriphery"
       }
     },
     {
@@ -1028,6 +1080,7 @@
       "sinceTimestamp": 1689406727,
       "sinceBlock": 17697369,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -1039,6 +1092,8 @@
           "eth:0x522b8Df4c9965934654CFebbf20882005c33cE18",
           "eth:0xd8F26118505417Ef6468Ac8A2AE1E5117245Db92"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xdea3734fcf6eac004498be36cd83f3eb4ffee19eb4144d6d3bc2861ee5d0ea74",
         "getChainId": 1,
@@ -1127,6 +1182,8 @@
       "sinceBlock": 20037292,
       "values": {
         "$admin": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xD6C54b6BC87BCB5F96De3fA8538c548f47829a08",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1152,6 +1209,10 @@
       "sinceTimestamp": 1785955823,
       "sinceBlock": 25690628,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
+          "eth:0x43616c6c6572206973206E6f74207A6b4C696E6b"
+        ],
         "$immutable": true,
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 4,
@@ -1221,6 +1282,7 @@
       "sinceTimestamp": 1718456123,
       "sinceBlock": 20097326,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -1231,12 +1293,14 @@
           "eth:0x2A2A180373391915738aB1F89a1B258893361964",
           "eth:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x218e0fdaf5d4b4715b7d3ba1d0bc9e311d24032da77fa47ba9ce87d0a1c037c5",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 6,
+        "nonce": 7,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1248,15 +1312,17 @@
       "name": "UpgradeGatekeeper",
       "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "eth:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731383,
       "sinceBlock": 20037302,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getMaster": "eth:0xF9f8794A2D9885C36D06aA25fc25a8cAda276B94",
         "mainContract": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
@@ -1265,9 +1331,20 @@
           "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 1
+        "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": "UpgradeGatekeeper"
@@ -1292,6 +1369,7 @@
       "sinceBlock": 66060398,
       "values": {
         "$admin": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+        "$adminProvenance": "slot",
         "$implementation": "mantle:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1317,10 +1395,12 @@
       "name": "UpgradeGatekeeper",
       "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "mantle:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251194,
       "sinceBlock": 66060441,
@@ -1333,9 +1413,20 @@
           "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 0
+        "versionId": 1
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": "UpgradeGatekeeper"
@@ -1353,7 +1444,7 @@
       "template": "apex-omni/ZkLink_LZEscrow",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0xb1ce2609627d70aae43da70e3afe85837f4884708a70f8e9e9062549b310432e"
+        "0x9ec2dd2f10288f1828744187b4ae99825ad9227a0c8d960f4b88838cdcb5d6ce"
       ],
       "proxyType": "ZkLink proxy",
       "description": "A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.",
@@ -1363,8 +1454,8 @@
       "values": {
         "$admin": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
         "$implementation": [
-          "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca",
-          "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2"
+          "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
         ],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 12,
@@ -1373,13 +1464,13 @@
         "gateway": "mantle:0x0000000000000000000000000000000000000000",
         "getMaster": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
         "getNoticePeriod": 0,
-        "getTarget": "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca",
+        "getTarget": "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "mantle:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED",
-        "periphery": "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2",
+        "periphery": "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616",
         "syncServices": {
           "9": "mantle:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453"
         },
@@ -1409,7 +1500,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1436,8 +1527,8 @@
       },
       "implementationNames": {
         "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c": "Proxy",
-        "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca": "ZkLink",
-        "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2": "ZkLinkPeriphery"
+        "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": "ZkLink",
+        "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": "ZkLinkPeriphery"
       }
     },
     {
@@ -1480,12 +1571,13 @@
           "mantle:0x2A2A180373391915738aB1F89a1B258893361964",
           "mantle:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "mantle:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x5acebc4f701521fe8b0c518f05a8b05870afa794a71584a332684f5c39ef6fc1",
         "getChainId": 5000,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 2,
+        "nonce": 3,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1581,7 +1673,91 @@
       "function transferMastership(address _newMaster)",
       "function upgradeTarget(address newTarget)"
     ],
-    "arb1:0x23871561330080828507dED34d23FEF5EdE7053C": [
+    "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": [
+      "constructor(address _mainContract)",
+      "event NewUpgradable(uint256 indexed versionId, address indexed upgradeable)",
+      "event NoticePeriodStart(uint256 indexed versionId, address[] newTargets, uint256 noticePeriod)",
+      "event UpgradeCancel(uint256 indexed versionId)",
+      "event UpgradeComplete(uint256 indexed versionId, address[] newTargets)",
+      "function addUpgradeable(address addr)",
+      "function cancelUpgrade()",
+      "function finishUpgrade()",
+      "function getMaster() view returns (address master)",
+      "function mainContract() view returns (address)",
+      "function managedContracts(uint256) view returns (address)",
+      "function nextTargets(uint256) view returns (address)",
+      "function noticePeriodFinishTimestamp() view returns (uint256)",
+      "function startUpgrade(address[] newTargets)",
+      "function transferMastership(address _newMaster)",
+      "function upgradeStatus() view returns (uint8)",
+      "function versionId() view returns (uint256)"
+    ],
+    "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgradeTarget(address newTarget)"
+    ],
+    "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
+      "event AddedOwner(address owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address handler)",
+      "event ChangedGuard(address guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
+      "event RemovedOwner(address owner)",
+      "event SafeModuleTransaction(address module, address to, uint256 value, bytes data, uint8 operation)",
+      "event SafeMultiSigTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, bytes additionalInfo)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a": [
+      "function initialize(bytes)",
+      "function verifyAggregatedBlockProof(uint256[] _recursiveInput, uint256[] _proof, uint8[] _vkIndexes, uint256[] _individualVksInputs, uint256[16] _subProofsLimbs) view returns (bool)",
+      "function verifyExitProof(bytes32 _rootHash, uint8 _chainId, uint32 _accountId, uint8 _subAccountId, bytes32 _owner, uint16 _tokenId, uint16 _srcTokenId, uint128 _amount, uint256[] _proof) view returns (bool)",
+      "function verify_serialized_proof(uint256[] public_inputs, uint256[] serialized_proof, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)",
+      "function verify_serialized_proof_with_recursion(uint256[] public_inputs, uint256[] serialized_proof, uint256 recursive_vks_root, uint8 max_valid_index, uint8[] recursive_vks_indexes, uint256[] individual_vks_inputs, uint256[16] subproofs_limbs, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)"
+    ],
+    "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28": [
       "constructor(address _periphery)",
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
@@ -1649,34 +1825,10 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)"
     ],
-    "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": [
-      "constructor(address _mainContract)",
-      "event NewUpgradable(uint256 indexed versionId, address indexed upgradeable)",
-      "event NoticePeriodStart(uint256 indexed versionId, address[] newTargets, uint256 noticePeriod)",
-      "event UpgradeCancel(uint256 indexed versionId)",
-      "event UpgradeComplete(uint256 indexed versionId, address[] newTargets)",
-      "function addUpgradeable(address addr)",
-      "function cancelUpgrade()",
-      "function finishUpgrade()",
-      "function getMaster() view returns (address master)",
-      "function mainContract() view returns (address)",
-      "function managedContracts(uint256) view returns (address)",
-      "function nextTargets(uint256) view returns (address)",
-      "function noticePeriodFinishTimestamp() view returns (uint256)",
-      "function startUpgrade(address[] newTargets)",
-      "function transferMastership(address _newMaster)",
-      "function upgradeStatus() view returns (uint8)",
-      "function versionId() view returns (uint256)"
+    "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
+      "constructor(address _singleton)"
     ],
-    "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgradeTarget(address newTarget)"
-    ],
-    "arb1:0x3203E813930bD710043c1d899fE38dD359307352": [
+    "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb": [
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
       "event BlockExecuted(uint32 indexed blockNumber)",
@@ -1753,68 +1905,7 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)",
       "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
-      "function withdrawPendingBalanceWithCall(address _owner, address _tokenAddress, uint128 _amount, bytes _data, uint32 _accountIdOfNonce, uint8 _subAccountIdOfNonce, uint32 _nonce, bool _callTarget)",
       "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
-    ],
-    "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
-      "event AddedOwner(address owner)",
-      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
-      "event ChangedFallbackHandler(address handler)",
-      "event ChangedGuard(address guard)",
-      "event ChangedThreshold(uint256 threshold)",
-      "event DisabledModule(address module)",
-      "event EnabledModule(address module)",
-      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
-      "event ExecutionFromModuleFailure(address indexed module)",
-      "event ExecutionFromModuleSuccess(address indexed module)",
-      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
-      "event RemovedOwner(address owner)",
-      "event SafeModuleTransaction(address module, address to, uint256 value, bytes data, uint8 operation)",
-      "event SafeMultiSigTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, bytes additionalInfo)",
-      "event SafeReceived(address indexed sender, uint256 value)",
-      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
-      "event SignMsg(bytes32 indexed msgHash)",
-      "function VERSION() view returns (string)",
-      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
-      "function approveHash(bytes32 hashToApprove)",
-      "function approvedHashes(address, bytes32) view returns (uint256)",
-      "function changeThreshold(uint256 _threshold)",
-      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
-      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
-      "function disableModule(address prevModule, address module)",
-      "function domainSeparator() view returns (bytes32)",
-      "function enableModule(address module)",
-      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
-      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
-      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
-      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
-      "function getChainId() view returns (uint256)",
-      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
-      "function getOwners() view returns (address[])",
-      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
-      "function getThreshold() view returns (uint256)",
-      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
-      "function isModuleEnabled(address module) view returns (bool)",
-      "function isOwner(address owner) view returns (bool)",
-      "function nonce() view returns (uint256)",
-      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
-      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
-      "function setFallbackHandler(address handler)",
-      "function setGuard(address guard)",
-      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
-      "function signedMessages(bytes32) view returns (uint256)",
-      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
-      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
-    ],
-    "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a": [
-      "function initialize(bytes)",
-      "function verifyAggregatedBlockProof(uint256[] _recursiveInput, uint256[] _proof, uint8[] _vkIndexes, uint256[] _individualVksInputs, uint256[16] _subProofsLimbs) view returns (bool)",
-      "function verifyExitProof(bytes32 _rootHash, uint8 _chainId, uint32 _accountId, uint8 _subAccountId, bytes32 _owner, uint16 _tokenId, uint16 _srcTokenId, uint128 _amount, uint256[] _proof) view returns (bool)",
-      "function verify_serialized_proof(uint256[] public_inputs, uint256[] serialized_proof, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)",
-      "function verify_serialized_proof_with_recursion(uint256[] public_inputs, uint256[] serialized_proof, uint256 recursive_vks_root, uint8 max_valid_index, uint8[] recursive_vks_indexes, uint256[] individual_vks_inputs, uint256[16] subproofs_limbs, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)"
-    ],
-    "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
-      "constructor(address _singleton)"
     ],
     "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
       "constructor(address _zklink, address _endpoint)",
@@ -1909,83 +2000,6 @@
       "function transferMastership(address _newMaster)",
       "function upgradeTarget(address newTarget)"
     ],
-    "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12": [
-      "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
-      "event BlockCommit(uint32 indexed blockNumber)",
-      "event BlockExecuted(uint32 indexed blockNumber)",
-      "event BlockProven(uint32 indexed blockNumber)",
-      "event BlockSynced(uint32 indexed blockNumber)",
-      "event BlocksRevert(uint32 totalBlocksVerified, uint32 totalBlocksCommitted)",
-      "event ExodusMode()",
-      "event FactAuth(address indexed sender, uint32 nonce, bytes fact)",
-      "event FactAuthResetTime(address indexed sender, uint32 nonce, uint256 time)",
-      "event NewGovernor(address newGovernor)",
-      "event NewPriorityRequest(address sender, uint64 serialId, uint8 opType, bytes pubData, uint256 expirationBlock)",
-      "event NewToken(uint16 indexed tokenId, address indexed token, uint8 decimals)",
-      "event ReceiveSlaverSyncHash(uint8 slaverChainId, bytes32 syncHash)",
-      "event SendMasterSyncHash(uint32 blockNumber, bytes32 syncHash)",
-      "event SendSlaverSyncHash(bytes32 syncHash)",
-      "event SetGateway(address indexed newGateway)",
-      "event SetSyncService(uint8 chainId, address newSyncService)",
-      "event TokenPausedUpdate(uint16 indexed token, bool paused)",
-      "event ValidatorStatusUpdate(address indexed validatorAddress, bool isActive)",
-      "event Withdrawal(uint16 indexed tokenId, uint128 amount)",
-      "event WithdrawalCall(bytes32 indexed withdrawHash)",
-      "event WithdrawalL1(bytes32 indexed withdrawHash)",
-      "event WithdrawalPending(uint16 indexed tokenId, bytes32 indexed recepient, uint128 amount)",
-      "event WithdrawalPendingL1(bytes32 indexed withdrawHash)",
-      "function ALL_CHAINS() view returns (uint256)",
-      "function CHAIN_ID() view returns (uint8)",
-      "function DEFAULT_FEE_ADDRESS() view returns (address)",
-      "function MASTER_CHAIN_ID() view returns (uint8)",
-      "function MAX_CHAIN_ID() view returns (uint8)",
-      "function MIN_CHAIN_ID() view returns (uint8)",
-      "function acceptERC20(address receiver, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce)",
-      "function acceptETH(address receiver, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable",
-      "function accepts(bytes32) view returns (address)",
-      "function activateExodusMode()",
-      "function addToken(uint16 _tokenId, address _tokenAddress, uint8 _decimals)",
-      "function authFacts(address, uint32) view returns (bytes32)",
-      "function authFactsResetTimer(address, uint32) view returns (uint256)",
-      "function cancelOutstandingDepositsForExodusMode(uint64 _n, bytes[] _depositsPubdata)",
-      "function chainSyncServiceMap(uint8) view returns (address)",
-      "function changeGovernor(address _newGovernor)",
-      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
-      "function estimateWithdrawToL1Fee(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) view returns (uint256 nativeFee)",
-      "function exodusMode() view returns (bool)",
-      "function firstPriorityRequestId() view returns (uint64)",
-      "function gateway() view returns (address)",
-      "function getPendingBalance(bytes32 _address, uint16 _tokenId) view returns (uint128)",
-      "function networkGovernor() view returns (address)",
-      "function pendingL1Withdraws(bytes32) view returns (bool)",
-      "function pendingWithdrawWithCalls(bytes32) view returns (bool)",
-      "function performedExodus(uint32, uint8, uint16, uint16) view returns (bool)",
-      "function priorityRequests(uint64) view returns (bytes20 hashedPubData, uint64 expirationBlock, uint8 opType)",
-      "function receiveBlockConfirmation(uint32 blockNumber)",
-      "function revertBlocks(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _latestCommittedBlock, tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash)[] _blocksToRevert)",
-      "function sendSyncHash(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _block) payable",
-      "function setAuthPubkeyHash(bytes _pubkeyHash, uint32 _nonce)",
-      "function setGateway(address _gateway)",
-      "function setSyncService(uint8 _chainId, address _syncService)",
-      "function setTokenPaused(uint16 _tokenId, bool _tokenPaused)",
-      "function setValidator(address _validator, bool _active)",
-      "function storedBlockHashes(uint32) view returns (bytes32)",
-      "function syncServiceMap(address) view returns (bool)",
-      "function synchronizedChains(uint8) view returns (bytes32)",
-      "function tokenIds(address) view returns (uint16)",
-      "function tokens(uint16) view returns (bool registered, bool paused, address tokenAddress, uint8 decimals)",
-      "function totalBlocksCommitted() view returns (uint32)",
-      "function totalBlocksExecuted() view returns (uint32)",
-      "function totalBlocksProven() view returns (uint32)",
-      "function totalBlocksSynchronized() view returns (uint32)",
-      "function totalCommittedPriorityRequests() view returns (uint64)",
-      "function totalOpenPriorityRequests() view returns (uint64)",
-      "function validators(address) view returns (bool)",
-      "function verifier() view returns (address)",
-      "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
-      "function withdrawPendingBalanceWithCall(address _owner, address _tokenAddress, uint128 _amount, bytes _data, uint32 _accountIdOfNonce, uint8 _subAccountIdOfNonce, uint32 _nonce, bool _callTarget)",
-      "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
-    ],
     "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": [
       "constructor(address _mainContract)",
       "event NewUpgradable(uint256 indexed versionId, address indexed upgradeable)",
@@ -2005,15 +2019,7 @@
       "function upgradeStatus() view returns (uint8)",
       "function versionId() view returns (uint256)"
     ],
-    "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
-      "constructor(address _singleton)"
-    ],
-    "base:0xbb205c59a53cA04D86D2c6858cC9f82603275ADC": [
-      "function initialize(bytes)",
-      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
-      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
-    ],
-    "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66": [
+    "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": [
       "constructor(address _periphery)",
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
@@ -2081,50 +2087,7 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)"
     ],
-    "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgradeTarget(address newTarget)"
-    ],
-    "base:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
-      "constructor(address _zklink, address _endpoint)",
-      "event MessageFailed(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
-      "event NewGovernor(address indexed newGovernor)",
-      "event SetMinDstGas(uint16 lzChainId, uint256 minDstGas)",
-      "event UpdateDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes destination)",
-      "function ALL_CHAINS() view returns (uint256)",
-      "function CHAIN_ID() view returns (uint8)",
-      "function DEFAULT_FEE_ADDRESS() view returns (address)",
-      "function MASTER_CHAIN_ID() view returns (uint8)",
-      "function MAX_CHAIN_ID() view returns (uint8)",
-      "function MIN_CHAIN_ID() view returns (uint8)",
-      "function changeGovernor(address _newGovernor)",
-      "function confirmBlock(uint8 destZkLinkChainId, uint32 blockNumber) payable",
-      "function destinations(uint16) view returns (bytes)",
-      "function endpoint() view returns (address)",
-      "function estimateConfirmBlockFee(uint8 destZkLinkChainId, uint32 blockNumber) view returns (uint256 nativeFee)",
-      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
-      "function failedMessages(uint16, bytes, uint64) view returns (bytes32)",
-      "function forceResumeReceive(uint16 _srcChainId, bytes _srcAddress)",
-      "function governor() view returns (address)",
-      "function lzChainIdToZKLinkChainId(uint16) view returns (uint8)",
-      "function lzReceive(uint16 srcChainId, bytes srcPath, uint64 nonce, bytes payload)",
-      "function minDstGasLookup(uint16) view returns (uint256)",
-      "function nonblockingLzReceive(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
-      "function retryMessage(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload) payable",
-      "function sendSyncHash(bytes32 syncHash) payable",
-      "function setConfig(uint16 _version, uint16 _chainId, uint256 _configType, bytes _config)",
-      "function setDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes contractAddr)",
-      "function setMinDstGas(uint16 lzChainId, uint256 minDstGas)",
-      "function setReceiveVersion(uint16 _version)",
-      "function setSendVersion(uint16 _version)",
-      "function zkLinkChainIdToLZChainId(uint8) view returns (uint16)",
-      "function zklink() view returns (address)"
-    ],
-    "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716": [
+    "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": [
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
       "event BlockExecuted(uint32 indexed blockNumber)",
@@ -2198,8 +2161,58 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)",
       "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
-      "function withdrawPendingBalanceWithCall(address _owner, address _tokenAddress, uint128 _amount, bytes _data, uint32 _accountIdOfNonce, uint8 _subAccountIdOfNonce, uint32 _nonce, bool _callTarget)",
       "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
+    ],
+    "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
+      "constructor(address _singleton)"
+    ],
+    "base:0xbb205c59a53cA04D86D2c6858cC9f82603275ADC": [
+      "function initialize(bytes)",
+      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
+      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
+    ],
+    "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgradeTarget(address newTarget)"
+    ],
+    "base:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
+      "constructor(address _zklink, address _endpoint)",
+      "event MessageFailed(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
+      "event NewGovernor(address indexed newGovernor)",
+      "event SetMinDstGas(uint16 lzChainId, uint256 minDstGas)",
+      "event UpdateDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes destination)",
+      "function ALL_CHAINS() view returns (uint256)",
+      "function CHAIN_ID() view returns (uint8)",
+      "function DEFAULT_FEE_ADDRESS() view returns (address)",
+      "function MASTER_CHAIN_ID() view returns (uint8)",
+      "function MAX_CHAIN_ID() view returns (uint8)",
+      "function MIN_CHAIN_ID() view returns (uint8)",
+      "function changeGovernor(address _newGovernor)",
+      "function confirmBlock(uint8 destZkLinkChainId, uint32 blockNumber) payable",
+      "function destinations(uint16) view returns (bytes)",
+      "function endpoint() view returns (address)",
+      "function estimateConfirmBlockFee(uint8 destZkLinkChainId, uint32 blockNumber) view returns (uint256 nativeFee)",
+      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
+      "function failedMessages(uint16, bytes, uint64) view returns (bytes32)",
+      "function forceResumeReceive(uint16 _srcChainId, bytes _srcAddress)",
+      "function governor() view returns (address)",
+      "function lzChainIdToZKLinkChainId(uint16) view returns (uint8)",
+      "function lzReceive(uint16 srcChainId, bytes srcPath, uint64 nonce, bytes payload)",
+      "function minDstGasLookup(uint16) view returns (uint256)",
+      "function nonblockingLzReceive(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
+      "function retryMessage(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload) payable",
+      "function sendSyncHash(bytes32 syncHash) payable",
+      "function setConfig(uint16 _version, uint16 _chainId, uint256 _configType, bytes _config)",
+      "function setDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes contractAddr)",
+      "function setMinDstGas(uint16 lzChainId, uint256 minDstGas)",
+      "function setReceiveVersion(uint16 _version)",
+      "function setSendVersion(uint16 _version)",
+      "function zkLinkChainIdToLZChainId(uint8) view returns (uint16)",
+      "function zklink() view returns (address)"
     ],
     "bnb:0x1202e0557A23531D09015C802e993d6423685FfB": [
       "constructor(address target, bytes targetInitializationParameters)",
@@ -2259,7 +2272,31 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
-    "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028": [
+    "bnb:0x54dB01A8D4C7A6404fD234A009e89418b16796dB": [
+      "function initialize(bytes)",
+      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
+      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
+    ],
+    "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": [
+      "constructor(address _mainContract)",
+      "event NewUpgradable(uint256 indexed versionId, address indexed upgradeable)",
+      "event NoticePeriodStart(uint256 indexed versionId, address[] newTargets, uint256 noticePeriod)",
+      "event UpgradeCancel(uint256 indexed versionId)",
+      "event UpgradeComplete(uint256 indexed versionId, address[] newTargets)",
+      "function addUpgradeable(address addr)",
+      "function cancelUpgrade()",
+      "function finishUpgrade()",
+      "function getMaster() view returns (address master)",
+      "function mainContract() view returns (address)",
+      "function managedContracts(uint256) view returns (address)",
+      "function nextTargets(uint256) view returns (address)",
+      "function noticePeriodFinishTimestamp() view returns (uint256)",
+      "function startUpgrade(address[] newTargets)",
+      "function transferMastership(address _newMaster)",
+      "function upgradeStatus() view returns (uint8)",
+      "function versionId() view returns (uint256)"
+    ],
+    "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": [
       "constructor(address _periphery)",
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
@@ -2327,77 +2364,7 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)"
     ],
-    "bnb:0x54dB01A8D4C7A6404fD234A009e89418b16796dB": [
-      "function initialize(bytes)",
-      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
-      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
-    ],
-    "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": [
-      "constructor(address _mainContract)",
-      "event NewUpgradable(uint256 indexed versionId, address indexed upgradeable)",
-      "event NoticePeriodStart(uint256 indexed versionId, address[] newTargets, uint256 noticePeriod)",
-      "event UpgradeCancel(uint256 indexed versionId)",
-      "event UpgradeComplete(uint256 indexed versionId, address[] newTargets)",
-      "function addUpgradeable(address addr)",
-      "function cancelUpgrade()",
-      "function finishUpgrade()",
-      "function getMaster() view returns (address master)",
-      "function mainContract() view returns (address)",
-      "function managedContracts(uint256) view returns (address)",
-      "function nextTargets(uint256) view returns (address)",
-      "function noticePeriodFinishTimestamp() view returns (uint256)",
-      "function startUpgrade(address[] newTargets)",
-      "function transferMastership(address _newMaster)",
-      "function upgradeStatus() view returns (uint8)",
-      "function versionId() view returns (uint256)"
-    ],
-    "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgradeTarget(address newTarget)"
-    ],
-    "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
-      "constructor(address _singleton)"
-    ],
-    "bnb:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
-      "constructor(address _zklink, address _endpoint)",
-      "event MessageFailed(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
-      "event NewGovernor(address indexed newGovernor)",
-      "event SetMinDstGas(uint16 lzChainId, uint256 minDstGas)",
-      "event UpdateDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes destination)",
-      "function ALL_CHAINS() view returns (uint256)",
-      "function CHAIN_ID() view returns (uint8)",
-      "function DEFAULT_FEE_ADDRESS() view returns (address)",
-      "function MASTER_CHAIN_ID() view returns (uint8)",
-      "function MAX_CHAIN_ID() view returns (uint8)",
-      "function MIN_CHAIN_ID() view returns (uint8)",
-      "function changeGovernor(address _newGovernor)",
-      "function confirmBlock(uint8 destZkLinkChainId, uint32 blockNumber) payable",
-      "function destinations(uint16) view returns (bytes)",
-      "function endpoint() view returns (address)",
-      "function estimateConfirmBlockFee(uint8 destZkLinkChainId, uint32 blockNumber) view returns (uint256 nativeFee)",
-      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
-      "function failedMessages(uint16, bytes, uint64) view returns (bytes32)",
-      "function forceResumeReceive(uint16 _srcChainId, bytes _srcAddress)",
-      "function governor() view returns (address)",
-      "function lzChainIdToZKLinkChainId(uint16) view returns (uint8)",
-      "function lzReceive(uint16 srcChainId, bytes srcPath, uint64 nonce, bytes payload)",
-      "function minDstGasLookup(uint16) view returns (uint256)",
-      "function nonblockingLzReceive(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
-      "function retryMessage(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload) payable",
-      "function sendSyncHash(bytes32 syncHash) payable",
-      "function setConfig(uint16 _version, uint16 _chainId, uint256 _configType, bytes _config)",
-      "function setDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes contractAddr)",
-      "function setMinDstGas(uint16 lzChainId, uint256 minDstGas)",
-      "function setReceiveVersion(uint16 _version)",
-      "function setSendVersion(uint16 _version)",
-      "function zkLinkChainIdToLZChainId(uint8) view returns (uint16)",
-      "function zklink() view returns (address)"
-    ],
-    "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F": [
+    "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": [
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
       "event BlockExecuted(uint32 indexed blockNumber)",
@@ -2471,8 +2438,53 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)",
       "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
-      "function withdrawPendingBalanceWithCall(address _owner, address _tokenAddress, uint128 _amount, bytes _data, uint32 _accountIdOfNonce, uint8 _subAccountIdOfNonce, uint32 _nonce, bool _callTarget)",
       "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
+    ],
+    "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgradeTarget(address newTarget)"
+    ],
+    "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
+      "constructor(address _singleton)"
+    ],
+    "bnb:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
+      "constructor(address _zklink, address _endpoint)",
+      "event MessageFailed(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
+      "event NewGovernor(address indexed newGovernor)",
+      "event SetMinDstGas(uint16 lzChainId, uint256 minDstGas)",
+      "event UpdateDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes destination)",
+      "function ALL_CHAINS() view returns (uint256)",
+      "function CHAIN_ID() view returns (uint8)",
+      "function DEFAULT_FEE_ADDRESS() view returns (address)",
+      "function MASTER_CHAIN_ID() view returns (uint8)",
+      "function MAX_CHAIN_ID() view returns (uint8)",
+      "function MIN_CHAIN_ID() view returns (uint8)",
+      "function changeGovernor(address _newGovernor)",
+      "function confirmBlock(uint8 destZkLinkChainId, uint32 blockNumber) payable",
+      "function destinations(uint16) view returns (bytes)",
+      "function endpoint() view returns (address)",
+      "function estimateConfirmBlockFee(uint8 destZkLinkChainId, uint32 blockNumber) view returns (uint256 nativeFee)",
+      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
+      "function failedMessages(uint16, bytes, uint64) view returns (bytes32)",
+      "function forceResumeReceive(uint16 _srcChainId, bytes _srcAddress)",
+      "function governor() view returns (address)",
+      "function lzChainIdToZKLinkChainId(uint16) view returns (uint8)",
+      "function lzReceive(uint16 srcChainId, bytes srcPath, uint64 nonce, bytes payload)",
+      "function minDstGasLookup(uint16) view returns (uint256)",
+      "function nonblockingLzReceive(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload)",
+      "function retryMessage(uint16 srcChainId, bytes srcAddress, uint64 nonce, bytes payload) payable",
+      "function sendSyncHash(bytes32 syncHash) payable",
+      "function setConfig(uint16 _version, uint16 _chainId, uint256 _configType, bytes _config)",
+      "function setDestination(uint8 zkLinkChainId, uint16 lzChainId, bytes contractAddr)",
+      "function setMinDstGas(uint16 lzChainId, uint256 minDstGas)",
+      "function setReceiveVersion(uint16 _version)",
+      "function setSendVersion(uint16 _version)",
+      "function zkLinkChainIdToLZChainId(uint8) view returns (uint16)",
+      "function zklink() view returns (address)"
     ],
     "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82": [
       "constructor(address target, bytes targetInitializationParameters)",
@@ -2485,7 +2497,7 @@
     "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF": [
       "constructor(address _singleton)"
     ],
-    "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c": [
+    "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": [
       "constructor(address _periphery)",
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
@@ -2552,6 +2564,82 @@
       "function totalOpenPriorityRequests() view returns (uint64)",
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)"
+    ],
+    "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": [
+      "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
+      "event BlockCommit(uint32 indexed blockNumber)",
+      "event BlockExecuted(uint32 indexed blockNumber)",
+      "event BlockProven(uint32 indexed blockNumber)",
+      "event BlockSynced(uint32 indexed blockNumber)",
+      "event BlocksRevert(uint32 totalBlocksVerified, uint32 totalBlocksCommitted)",
+      "event ExodusMode()",
+      "event FactAuth(address indexed sender, uint32 nonce, bytes fact)",
+      "event FactAuthResetTime(address indexed sender, uint32 nonce, uint256 time)",
+      "event NewGovernor(address newGovernor)",
+      "event NewPriorityRequest(address sender, uint64 serialId, uint8 opType, bytes pubData, uint256 expirationBlock)",
+      "event NewToken(uint16 indexed tokenId, address indexed token, uint8 decimals)",
+      "event ReceiveSlaverSyncHash(uint8 slaverChainId, bytes32 syncHash)",
+      "event SendMasterSyncHash(uint32 blockNumber, bytes32 syncHash)",
+      "event SendSlaverSyncHash(bytes32 syncHash)",
+      "event SetGateway(address indexed newGateway)",
+      "event SetSyncService(uint8 chainId, address newSyncService)",
+      "event TokenPausedUpdate(uint16 indexed token, bool paused)",
+      "event ValidatorStatusUpdate(address indexed validatorAddress, bool isActive)",
+      "event Withdrawal(uint16 indexed tokenId, uint128 amount)",
+      "event WithdrawalCall(bytes32 indexed withdrawHash)",
+      "event WithdrawalL1(bytes32 indexed withdrawHash)",
+      "event WithdrawalPending(uint16 indexed tokenId, bytes32 indexed recepient, uint128 amount)",
+      "event WithdrawalPendingL1(bytes32 indexed withdrawHash)",
+      "function ALL_CHAINS() view returns (uint256)",
+      "function CHAIN_ID() view returns (uint8)",
+      "function DEFAULT_FEE_ADDRESS() view returns (address)",
+      "function MASTER_CHAIN_ID() view returns (uint8)",
+      "function MAX_CHAIN_ID() view returns (uint8)",
+      "function MIN_CHAIN_ID() view returns (uint8)",
+      "function acceptERC20(address receiver, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce)",
+      "function acceptETH(address receiver, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable",
+      "function accepts(bytes32) view returns (address)",
+      "function activateExodusMode()",
+      "function addToken(uint16 _tokenId, address _tokenAddress, uint8 _decimals)",
+      "function authFacts(address, uint32) view returns (bytes32)",
+      "function authFactsResetTimer(address, uint32) view returns (uint256)",
+      "function cancelOutstandingDepositsForExodusMode(uint64 _n, bytes[] _depositsPubdata)",
+      "function chainSyncServiceMap(uint8) view returns (address)",
+      "function changeGovernor(address _newGovernor)",
+      "function estimateSendSyncHashFee(bytes32 syncHash) view returns (uint256 nativeFee)",
+      "function estimateWithdrawToL1Fee(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) view returns (uint256 nativeFee)",
+      "function exodusMode() view returns (bool)",
+      "function firstPriorityRequestId() view returns (uint64)",
+      "function gateway() view returns (address)",
+      "function getPendingBalance(bytes32 _address, uint16 _tokenId) view returns (uint128)",
+      "function networkGovernor() view returns (address)",
+      "function pendingL1Withdraws(bytes32) view returns (bool)",
+      "function pendingWithdrawWithCalls(bytes32) view returns (bool)",
+      "function performedExodus(uint32, uint8, uint16, uint16) view returns (bool)",
+      "function priorityRequests(uint64) view returns (bytes20 hashedPubData, uint64 expirationBlock, uint8 opType)",
+      "function receiveBlockConfirmation(uint32 blockNumber)",
+      "function revertBlocks(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _latestCommittedBlock, tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash)[] _blocksToRevert)",
+      "function sendSyncHash(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _block) payable",
+      "function setAuthPubkeyHash(bytes _pubkeyHash, uint32 _nonce)",
+      "function setGateway(address _gateway)",
+      "function setSyncService(uint8 _chainId, address _syncService)",
+      "function setTokenPaused(uint16 _tokenId, bool _tokenPaused)",
+      "function setValidator(address _validator, bool _active)",
+      "function storedBlockHashes(uint32) view returns (bytes32)",
+      "function syncServiceMap(address) view returns (bool)",
+      "function synchronizedChains(uint8) view returns (bytes32)",
+      "function tokenIds(address) view returns (uint16)",
+      "function tokens(uint16) view returns (bool registered, bool paused, address tokenAddress, uint8 decimals)",
+      "function totalBlocksCommitted() view returns (uint32)",
+      "function totalBlocksExecuted() view returns (uint32)",
+      "function totalBlocksProven() view returns (uint32)",
+      "function totalBlocksSynchronized() view returns (uint32)",
+      "function totalCommittedPriorityRequests() view returns (uint64)",
+      "function totalOpenPriorityRequests() view returns (uint64)",
+      "function validators(address) view returns (bool)",
+      "function verifier() view returns (address)",
+      "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
+      "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
     ],
     "eth:0xD6C54b6BC87BCB5F96De3fA8538c548f47829a08": [
       "function initialize(bytes)",
@@ -2672,74 +2760,6 @@
       "function upgradeStatus() view returns (uint8)",
       "function versionId() view returns (uint256)"
     ],
-    "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca": [
-      "constructor(address _periphery)",
-      "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
-      "event BlockCommit(uint32 indexed blockNumber)",
-      "event BlockExecuted(uint32 indexed blockNumber)",
-      "event BlockProven(uint32 indexed blockNumber)",
-      "event BlockSynced(uint32 indexed blockNumber)",
-      "event BlocksRevert(uint32 totalBlocksVerified, uint32 totalBlocksCommitted)",
-      "event ExodusMode()",
-      "event FactAuth(address indexed sender, uint32 nonce, bytes fact)",
-      "event FactAuthResetTime(address indexed sender, uint32 nonce, uint256 time)",
-      "event NewGovernor(address newGovernor)",
-      "event NewPriorityRequest(address sender, uint64 serialId, uint8 opType, bytes pubData, uint256 expirationBlock)",
-      "event NewToken(uint16 indexed tokenId, address indexed token, uint8 decimals)",
-      "event ReceiveSlaverSyncHash(uint8 slaverChainId, bytes32 syncHash)",
-      "event SendMasterSyncHash(uint32 blockNumber, bytes32 syncHash)",
-      "event SendSlaverSyncHash(bytes32 syncHash)",
-      "event SetGateway(address indexed newGateway)",
-      "event SetSyncService(uint8 chainId, address newSyncService)",
-      "event TokenPausedUpdate(uint16 indexed token, bool paused)",
-      "event ValidatorStatusUpdate(address indexed validatorAddress, bool isActive)",
-      "event Withdrawal(uint16 indexed tokenId, uint128 amount)",
-      "event WithdrawalCall(bytes32 indexed withdrawHash)",
-      "event WithdrawalL1(bytes32 indexed withdrawHash)",
-      "event WithdrawalPending(uint16 indexed tokenId, bytes32 indexed recepient, uint128 amount)",
-      "event WithdrawalPendingL1(bytes32 indexed withdrawHash)",
-      "function ALL_CHAINS() view returns (uint256)",
-      "function CHAIN_ID() view returns (uint8)",
-      "function DEFAULT_FEE_ADDRESS() view returns (address)",
-      "function MASTER_CHAIN_ID() view returns (uint8)",
-      "function MAX_CHAIN_ID() view returns (uint8)",
-      "function MIN_CHAIN_ID() view returns (uint8)",
-      "function acceptERC20(address receiver, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce)",
-      "function acceptETH(address receiver, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable",
-      "function accepts(bytes32) view returns (address)",
-      "function authFacts(address, uint32) view returns (bytes32)",
-      "function authFactsResetTimer(address, uint32) view returns (uint256)",
-      "function chainSyncServiceMap(uint8) view returns (address)",
-      "function commitCompressedBlocks(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _lastCommittedBlockData, tuple(bytes32 newStateHash, bytes publicData, tuple(bytes ethWitness, uint32 publicDataOffset)[] onchainOperations, uint32 blockNumber)[] _newBlocksData)",
-      "function depositERC20(address _token, uint104 _amount, bytes32 _zkLinkAddress, uint8 _subAccountId, bool _mapping)",
-      "function depositETH(bytes32 _zkLinkAddress, uint8 _subAccountId) payable",
-      "function executeCompressedBlocks(tuple(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) storedBlock, bytes[] pendingOnchainOpsPubdata)[] _blocksData)",
-      "function exodusMode() view returns (bool)",
-      "function firstPriorityRequestId() view returns (uint64)",
-      "function gateway() view returns (address)",
-      "function getNoticePeriod() pure returns (uint256)",
-      "function initialize(bytes initializationParameters)",
-      "function isReadyForUpgrade() view returns (bool)",
-      "function networkGovernor() view returns (address)",
-      "function pendingL1Withdraws(bytes32) view returns (bool)",
-      "function pendingWithdrawWithCalls(bytes32) view returns (bool)",
-      "function performedExodus(uint32, uint8, uint16, uint16) view returns (bool)",
-      "function periphery() view returns (address)",
-      "function priorityRequests(uint64) view returns (bytes20 hashedPubData, uint64 expirationBlock, uint8 opType)",
-      "function storedBlockHashes(uint32) view returns (bytes32)",
-      "function syncServiceMap(address) view returns (bool)",
-      "function synchronizedChains(uint8) view returns (bytes32)",
-      "function tokenIds(address) view returns (uint16)",
-      "function tokens(uint16) view returns (bool registered, bool paused, address tokenAddress, uint8 decimals)",
-      "function totalBlocksCommitted() view returns (uint32)",
-      "function totalBlocksExecuted() view returns (uint32)",
-      "function totalBlocksProven() view returns (uint32)",
-      "function totalBlocksSynchronized() view returns (uint32)",
-      "function totalCommittedPriorityRequests() view returns (uint64)",
-      "function totalOpenPriorityRequests() view returns (uint64)",
-      "function validators(address) view returns (bool)",
-      "function verifier() view returns (address)"
-    ],
     "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0": [
       "constructor(address target, bytes targetInitializationParameters)",
       "function getMaster() view returns (address master)",
@@ -2825,15 +2845,75 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
-    "mantle:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
-      "constructor(address _singleton)"
+    "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1": [
+      "constructor(address _periphery)",
+      "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
+      "event BlockCommit(uint32 indexed blockNumber)",
+      "event BlockExecuted(uint32 indexed blockNumber)",
+      "event BlockProven(uint32 indexed blockNumber)",
+      "event BlockSynced(uint32 indexed blockNumber)",
+      "event BlocksRevert(uint32 totalBlocksVerified, uint32 totalBlocksCommitted)",
+      "event ExodusMode()",
+      "event FactAuth(address indexed sender, uint32 nonce, bytes fact)",
+      "event FactAuthResetTime(address indexed sender, uint32 nonce, uint256 time)",
+      "event NewGovernor(address newGovernor)",
+      "event NewPriorityRequest(address sender, uint64 serialId, uint8 opType, bytes pubData, uint256 expirationBlock)",
+      "event NewToken(uint16 indexed tokenId, address indexed token, uint8 decimals)",
+      "event ReceiveSlaverSyncHash(uint8 slaverChainId, bytes32 syncHash)",
+      "event SendMasterSyncHash(uint32 blockNumber, bytes32 syncHash)",
+      "event SendSlaverSyncHash(bytes32 syncHash)",
+      "event SetGateway(address indexed newGateway)",
+      "event SetSyncService(uint8 chainId, address newSyncService)",
+      "event TokenPausedUpdate(uint16 indexed token, bool paused)",
+      "event ValidatorStatusUpdate(address indexed validatorAddress, bool isActive)",
+      "event Withdrawal(uint16 indexed tokenId, uint128 amount)",
+      "event WithdrawalCall(bytes32 indexed withdrawHash)",
+      "event WithdrawalL1(bytes32 indexed withdrawHash)",
+      "event WithdrawalPending(uint16 indexed tokenId, bytes32 indexed recepient, uint128 amount)",
+      "event WithdrawalPendingL1(bytes32 indexed withdrawHash)",
+      "function ALL_CHAINS() view returns (uint256)",
+      "function CHAIN_ID() view returns (uint8)",
+      "function DEFAULT_FEE_ADDRESS() view returns (address)",
+      "function MASTER_CHAIN_ID() view returns (uint8)",
+      "function MAX_CHAIN_ID() view returns (uint8)",
+      "function MIN_CHAIN_ID() view returns (uint8)",
+      "function acceptERC20(address receiver, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce)",
+      "function acceptETH(address receiver, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable",
+      "function accepts(bytes32) view returns (address)",
+      "function authFacts(address, uint32) view returns (bytes32)",
+      "function authFactsResetTimer(address, uint32) view returns (uint256)",
+      "function chainSyncServiceMap(uint8) view returns (address)",
+      "function commitCompressedBlocks(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) _lastCommittedBlockData, tuple(bytes32 newStateHash, bytes publicData, tuple(bytes ethWitness, uint32 publicDataOffset)[] onchainOperations, uint32 blockNumber)[] _newBlocksData)",
+      "function depositERC20(address _token, uint104 _amount, bytes32 _zkLinkAddress, uint8 _subAccountId, bool _mapping)",
+      "function depositETH(bytes32 _zkLinkAddress, uint8 _subAccountId) payable",
+      "function executeCompressedBlocks(tuple(tuple(uint32 blockNumber, uint32 blockSequence, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, bytes32 syncHash) storedBlock, bytes[] pendingOnchainOpsPubdata)[] _blocksData)",
+      "function exodusMode() view returns (bool)",
+      "function firstPriorityRequestId() view returns (uint64)",
+      "function gateway() view returns (address)",
+      "function getNoticePeriod() pure returns (uint256)",
+      "function initialize(bytes initializationParameters)",
+      "function isReadyForUpgrade() view returns (bool)",
+      "function networkGovernor() view returns (address)",
+      "function pendingL1Withdraws(bytes32) view returns (bool)",
+      "function pendingWithdrawWithCalls(bytes32) view returns (bool)",
+      "function performedExodus(uint32, uint8, uint16, uint16) view returns (bool)",
+      "function periphery() view returns (address)",
+      "function priorityRequests(uint64) view returns (bytes20 hashedPubData, uint64 expirationBlock, uint8 opType)",
+      "function storedBlockHashes(uint32) view returns (bytes32)",
+      "function syncServiceMap(address) view returns (bool)",
+      "function synchronizedChains(uint8) view returns (bytes32)",
+      "function tokenIds(address) view returns (uint16)",
+      "function tokens(uint16) view returns (bool registered, bool paused, address tokenAddress, uint8 decimals)",
+      "function totalBlocksCommitted() view returns (uint32)",
+      "function totalBlocksExecuted() view returns (uint32)",
+      "function totalBlocksProven() view returns (uint32)",
+      "function totalBlocksSynchronized() view returns (uint32)",
+      "function totalCommittedPriorityRequests() view returns (uint64)",
+      "function totalOpenPriorityRequests() view returns (uint64)",
+      "function validators(address) view returns (bool)",
+      "function verifier() view returns (address)"
     ],
-    "mantle:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7": [
-      "function initialize(bytes)",
-      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
-      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
-    ],
-    "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2": [
+    "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616": [
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
       "event BlockExecuted(uint32 indexed blockNumber)",
@@ -2907,8 +2987,15 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)",
       "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
-      "function withdrawPendingBalanceWithCall(address _owner, address _tokenAddress, uint128 _amount, bytes _data, uint32 _accountIdOfNonce, uint8 _subAccountIdOfNonce, uint32 _nonce, bool _callTarget)",
       "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
+    ],
+    "mantle:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
+      "constructor(address _singleton)"
+    ],
+    "mantle:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7": [
+      "function initialize(bytes)",
+      "function verifyAggregatedBlockProof(uint256[], uint256[], uint8[], uint256[], uint256[16]) pure returns (bool)",
+      "function verifyExitProof(bytes32, uint8, uint32, uint8, bytes32, uint16, uint16, uint128, uint256[]) pure returns (bool)"
     ],
     "mantle:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
       "constructor(address _zklink, address _endpoint)",
@@ -2948,27 +3035,22 @@
   },
   "usedTemplates": {
     "apex-omni/LZSyncHashBridgeV2": "0x511be2caa5510cf6a7961c2ec6ee693bd4f56295ac3214d0bbac82f93dd33c92",
+    "apex-omni/UpgradeGatekeeper": "0xd02dcc7e866a29123860346648c85900d7145b0b39cd466beb1feee03b2c02aa",
     "apex-omni/ZkLink_LZEscrow": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "apex-omni/ZkLink_main": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": {
-    "arbitrum": 510633521,
-    "base": 52030779,
-    "bsc": 125085405,
-    "ethereum": 26096904,
-    "mantle": 101360296
+    "arbitrum": 532318363,
+    "base": 68960161,
+    "bsc": 138700782,
+    "ethereum": 26606165,
+    "mantle": 104426047
   },
-  "permissionsConfigHash": "0x30bf35d1bfbf0698a1732703d396ae60fa76ccdee6be6b114265fe97072745d4",
+  "permissionsConfigHash": "0xf274d6803612dc1a07318b32619afcfad65aa83ad098380f9c37f2eae84151ec",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
@@ -2995,6 +3077,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3010,6 +3098,29 @@
           "from": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
+          "role": "admin",
+          "via": [
+            { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+          "role": ".getMaster",
+          "via": [
+            { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3024,13 +3135,7 @@
       ]
     },
     "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
@@ -3045,6 +3150,12 @@
     },
     "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
         {
           "permission": "interact",
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
@@ -3062,6 +3173,29 @@
           "from": "base:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
+          "role": "admin",
+          "via": [
+            { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
+          "role": ".getMaster",
+          "via": [
+            { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3076,13 +3210,7 @@
       ]
     },
     "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
@@ -3097,6 +3225,12 @@
     },
     "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
         {
           "permission": "interact",
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
@@ -3114,6 +3248,29 @@
           "from": "bnb:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
+          "role": "admin",
+          "via": [
+            { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
+          "role": ".getMaster",
+          "via": [
+            { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3146,17 +3303,40 @@
           "from": "eth:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
+          "role": ".getMaster",
+          "via": [
+            { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+          "role": ".getMaster"
         }
       ]
     },
     "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
@@ -3170,13 +3350,7 @@
       ]
     },
     "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
@@ -3203,6 +3377,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3218,6 +3398,29 @@
           "from": "mantle:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
+          "role": "admin",
+          "via": [
+            { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
+          "role": ".getMaster",
+          "via": [
+            { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+          "role": ".getMaster"
         }
       ]
     }

@@ -27,8 +27,10 @@ import { getTokenGraphs } from './features/tokens/getTokenGraphs'
 import { ErrorHandler } from './middlewares/ErrorHandler'
 import { LlmsLinkHeaderMiddleware } from './middlewares/LlmsLinkHeaderMiddleware'
 import { MetricsMiddleware } from './middlewares/MetricsMiddleware'
+import { RequestContextMiddleware } from './middlewares/RequestContextMiddleware'
 import { RequestIdMiddleware } from './middlewares/RequestIdMiddleware'
 import { SafeSendHandler } from './middlewares/SafeSendHandler'
+import { TrailingSlashMiddleware } from './middlewares/TrailingSlashMiddleware'
 import { loadPagePreloads } from './PagePreloads'
 import { flushLogsBeforeExit } from './processHealth'
 import { createApiRouter } from './routers/ApiRouter'
@@ -113,6 +115,7 @@ export function createServer(baseLogger: Logger, options: ServerOptions) {
   app.use(timeout('25s'))
   app.use(SafeSendHandler)
   app.use(RequestIdMiddleware())
+  app.use(RequestContextMiddleware())
   app.use(MetricsMiddleware())
 
   // After the metrics middleware, so requests for markdown are logged like page requests.
@@ -127,6 +130,9 @@ export function createServer(baseLogger: Logger, options: ServerOptions) {
   app.get('/health', (_, res) => {
     res.status(200).send('OK')
   })
+
+  // After the API routers, so API calls with a trailing slash are still answered directly.
+  app.use(TrailingSlashMiddleware())
 
   // Last, because the page router ends with a catch-all 404 page.
   if (options.dev) {

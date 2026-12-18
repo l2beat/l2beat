@@ -9,7 +9,7 @@ import {
   type EVMTransaction,
   type HttpClient,
   MulticallV3Client,
-  RpcClientCompat,
+  RpcClient,
 } from '@l2beat/shared'
 import { assert, EthereumAddress, unique } from '@l2beat/shared-pure'
 import type { TokenDbClient } from '@l2beat/token-backend'
@@ -50,7 +50,7 @@ type Dependencies = {
 }
 
 export class ExampleRunner {
-  private readonly rpcClientCache: Map<string, RpcClientCompat | RpcReplay> =
+  private readonly rpcClientCache: Map<string, RpcClient | RpcReplay> =
     new Map()
 
   private inputs: ExampleInputs
@@ -310,7 +310,7 @@ export class ExampleRunner {
       })
     }
 
-    return RpcClientCompat.create(base)
+    return RpcClient.create(base)
   }
 
   private async getMulticallClient(chain: string) {

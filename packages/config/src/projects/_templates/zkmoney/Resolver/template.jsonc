@@ -3,6 +3,11 @@
   "displayName": "Resolver",
   "category": "core",
   "description": "ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "VERIFIER": "fixed",
+    "NAME_REGISTRY": "fixed"
+  },
   "fields": {
     "ensNode": {
       "description": "ENS node of zk.money.",

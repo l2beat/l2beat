@@ -1,5 +1,5 @@
 import type { GasFeesChainId } from '@l2beat/shared-pure'
-import { utcDay } from '../days'
+import { utcDay } from '~/utils/dates'
 import type { GasFeesDay } from './getGasFeesDays'
 
 /** Until this day Mantle's gas held the cost of posting data to Ethereum */

@@ -2,9 +2,21 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.",
   "fields": {
-    "owner": { "severity": "HIGH" },
+    "owner": {
+      "severity": "HIGH",
+      // only the owner can schedule proposals, which wait at least minDelay
+      "permissions": [{ "type": "act", "delay": "{{minDelay}}" }]
+    },
     "pendingOwner": { "severity": "HIGH" },
-    "securityCouncil": { "severity": "HIGH" },
+    "securityCouncil": {
+      "severity": "HIGH",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "execute proposals scheduled by the owner immediately, without waiting for the minimum delay."
+        }
+      ]
+    },
     "minDelay": { "severity": "HIGH" },
     "scheduledTransparentCount": {
       "description": "Number of scheduled transparent proposals",

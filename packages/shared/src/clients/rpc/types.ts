@@ -1,12 +1,5 @@
-import {
-  assert,
-  type Bytes,
-  type EthereumAddress,
-  HEX_REGEX,
-} from '@l2beat/shared-pure'
+import { assert, type Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import { v as z } from '@l2beat/validate'
-
-export const RpcResponse = z.object({ id: z.string(), result: z.unknown() })
 
 export const Quantity = {
   decode: z.string().transform((s) => {
@@ -88,42 +81,6 @@ export const EVMTransaction = z
     blockNumber: raw.blockNumber,
   }))
 
-export const EVMTransactionResponse = z.object({
-  result: EVMTransaction,
-})
-
-const EVMTransactionReceipt = z.object({
-  blockHash: z.string().optional(),
-  gasUsed: Quantity.decode.optional(),
-  // nullable on zetachain
-  effectiveGasPrice: z
-    .union([Quantity.decode, z.null()])
-    .transform((price) => price ?? undefined)
-    .optional(),
-  // 1 on success, 0 on revert; absent before Byzantium
-  status: Quantity.decode.transform((n) => Number(n)).optional(),
-  logs: z.array(
-    z.object({
-      address: z.string(),
-      topics: z.array(z.string()),
-      data: z.string(),
-      logIndex: Quantity.decode.transform((n) => Number(n)),
-    }),
-  ),
-})
-
-export const EVMTransactionReceiptResponse = z.object({
-  result: EVMTransactionReceipt,
-})
-
-export const EVMTransactionReceiptsResponse = z.array(
-  EVMTransactionReceiptResponse,
-)
-
-export const EVMBlockReceiptsResponse = z.object({
-  result: z.union([z.array(EVMTransactionReceipt), z.null()]),
-})
-
 const _EVMBlock = {
   timestamp: Quantity.decode.transform((n) => Number(n)),
   hash: z.string(),
@@ -143,30 +100,10 @@ const _EVMBlock = {
 export type EVMBlock = z.infer<typeof EVMBlock>
 export const EVMBlock = z.object(_EVMBlock)
 
-export const EVMBlockResponse = z.object({
-  result: EVMBlock,
-})
-
 export type EVMBlockWithTransactions = z.infer<typeof EVMBlockWithTransactions>
 const EVMBlockWithTransactions = z.object({
   ..._EVMBlock,
   transactions: z.array(EVMTransaction),
-})
-
-export const EVMBlockWithTransactionsResponse = z.object({
-  result: EVMBlockWithTransactions,
-})
-
-export const EVMBalanceResponse = z.object({
-  result: Quantity.decode,
-})
-
-export const MaxPriorityFeePerGasResponse = z.object({
-  result: Quantity.decode,
-})
-
-export const BlockNumberResponse = z.object({
-  result: Quantity.decode.transform((n) => Number(n)),
 })
 
 export type EVMFeeHistory = z.infer<typeof EVMFeeHistory>
@@ -180,26 +117,10 @@ export const EVMFeeHistory = z.object({
   reward: z.array(z.array(Quantity.decode)).optional(),
 })
 
-export const EVMFeeHistoryResponse = z.object({
-  result: EVMFeeHistory,
-})
-
-export const EVMCallResponse = z.object({
-  result: z.string().check((s) => HEX_REGEX.test(s), 'Invalid hex string'),
-})
-
 export interface CallParameters {
   to: EthereumAddress
   input: Bytes
 }
-
-export type RPCError = z.infer<typeof RPCError>
-export const RPCError = z.object({
-  error: z.object({
-    code: z.number(),
-    message: z.string(),
-  }),
-})
 
 export type EVMLog = z.infer<typeof EVMLog>
 export const EVMLog = z.object({
@@ -218,9 +139,4 @@ export const EVMLog = z.object({
     // Some logs return 0x0 as block timestamp, which is invalid
     .transform((n) => (n === 0n ? undefined : Number(n)))
     .optional(),
-})
-
-export type EVMLogsResponse = z.infer<typeof EVMLogsResponse>
-export const EVMLogsResponse = z.object({
-  result: z.array(EVMLog),
 })

@@ -17,17 +17,19 @@ export interface BackoffOptions {
   random: () => number
   isPermanentError: (error: unknown) => boolean
   retryCallback: (attempts: number, error: unknown) => void
+  maxAttempts?: number
 }
 
 export async function callWithBackoff<T>(
   call: () => Promise<T>,
   options: BackoffOptions,
 ): Promise<T> {
-  for (let attempts = 1; attempts <= BACKOFF_ATTEMPTS_MAX; attempts++) {
+  const maxAttempts = options.maxAttempts ?? BACKOFF_ATTEMPTS_MAX
+  for (let attempts = 1; attempts <= maxAttempts; attempts++) {
     try {
       return await call()
     } catch (error) {
-      if (options.isPermanentError(error)) {
+      if (options.isPermanentError(error) || attempts === maxAttempts) {
         throw error
       }
       const result = shouldRetry(attempts, error)

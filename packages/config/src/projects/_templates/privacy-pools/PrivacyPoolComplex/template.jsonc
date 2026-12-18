@@ -4,6 +4,14 @@
   "critical": true,
   "category": "core",
   "description": "ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable privacy pool escrowing user ERC20 commitments."
+  },
+  "dependencies": {
+    "WITHDRAWAL_VERIFIER": "fixed",
+    "RAGEQUIT_VERIFIER": "fixed"
+  },
   "ignoreInWatchMode": [
     "currentRoot",
     "currentRootIndex",

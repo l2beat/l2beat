@@ -271,6 +271,7 @@ function senderDay(
     timestamp: YESTERDAY,
     sender,
     maximumAmount,
+    depositCount: 1,
   }
 }
 

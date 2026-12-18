@@ -12,6 +12,7 @@ import { DefiTvlSection } from './sections/defi/DefiTvlSection'
 import { LiquidStakingSection } from './sections/defi/LiquidStakingSection'
 import type { LiquidStakingYieldAndExitSectionProps } from './sections/defi/LiquidStakingYieldAndExitSection'
 import { ExternalDependenciesSection } from './sections/ExternalDependenciesSection'
+import type { EconomicsSectionProps } from './sections/economics/EconomicsSection'
 import { GardenCropsSection } from './sections/GardenCropsSection'
 import { GrissiniRiskAnalysisSection } from './sections/GrissiniRiskAnalysisSection'
 import { GroupSection } from './sections/GroupSection'
@@ -31,7 +32,9 @@ import { PermissionsSection } from './sections/permissions/PermissionsSection'
 import { PrivacyAdversariesSection } from './sections/privacy/PrivacyAdversariesSection'
 import { PrivacyAdviceSection } from './sections/privacy/PrivacyAdviceSection'
 import { PrivacyAnonymitySetSection } from './sections/privacy/PrivacyAnonymitySetSection'
+import { PrivacyApprovedListSection } from './sections/privacy/PrivacyApprovedListSection'
 import { PrivacyAssetsBreakdownSection } from './sections/privacy/PrivacyAssetsBreakdownSection'
+import { PrivacyExitWindowSection } from './sections/privacy/PrivacyExitWindowSection'
 import { PrivacyFlowsSection } from './sections/privacy/PrivacyFlowsSection'
 import { ProgramHashesSection } from './sections/program-hashes/ProgramHashesSection'
 import { RiskAnalysisSection } from './sections/RiskAnalysisSection'
@@ -60,9 +63,12 @@ interface ProjectDetailsProps {
    * Sections that only one page shows, passed in by that page so their code
    * stays out of every other project page (see e2e/nav-perf).
    */
-  pageSections?: {
-    LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
-  }
+  pageSections?: PageSections
+}
+
+interface PageSections {
+  LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
+  EconomicsSection?: ComponentType<EconomicsSectionProps>
 }
 
 export function ProjectDetails(props: ProjectDetailsProps) {
@@ -425,12 +431,17 @@ function renderSection(
         />
       )
     case 'LiquidStakingYieldAndExitSection': {
-      const Section = props.pageSections?.LiquidStakingYieldAndExitSection
-      if (!Section) {
-        throw new Error('Page did not provide the section', {
-          cause: { type: item.type },
-        })
-      }
+      const Section = getPageSection(props, item.type)
+      return (
+        <Section
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    }
+    case 'EconomicsSection': {
+      const Section = getPageSection(props, item.type)
       return (
         <Section
           key={item.props.id}
@@ -455,6 +466,14 @@ function renderSection(
           {...item.props}
         />
       )
+    case 'PrivacyApprovedListSection':
+      return (
+        <PrivacyApprovedListSection
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
     case 'PrivacyAdversariesSection':
       return (
         <PrivacyAdversariesSection
@@ -466,6 +485,14 @@ function renderSection(
     case 'PrivacyAdviceSection':
       return (
         <PrivacyAdviceSection
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    case 'PrivacyExitWindowSection':
+      return (
+        <PrivacyExitWindowSection
           key={item.props.id}
           {...{ nested, sectionOrder }}
           {...item.props}
@@ -490,4 +517,15 @@ function renderSection(
     default:
       assertUnreachable(item)
   }
+}
+
+function getPageSection<K extends keyof PageSections>(
+  props: ProjectDetailsProps,
+  type: K,
+): NonNullable<PageSections[K]> {
+  const Section = props.pageSections?.[type]
+  if (!Section) {
+    throw new Error('Page did not provide the section', { cause: { type } })
+  }
+  return Section
 }

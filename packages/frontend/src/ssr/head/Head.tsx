@@ -1,11 +1,11 @@
 import { SITE_NAME } from '~/consts/siteName'
 import { env } from '~/env'
+import { OVERPAY_ADDRESS_PARAM } from '~/pages/gas-fees/paths'
 import { jsonForInlineScript } from '~/utils/jsonForInlineScript'
 import type { Manifest } from '~/utils/Manifest'
 import { FontStyles } from './FontStyles'
 import { fonts } from './fonts'
 import type { Metadata } from './getMetadata'
-import { speculationRules } from './speculationRules'
 
 export interface HeadProps {
   manifest: Manifest
@@ -16,6 +16,14 @@ const size = {
   width: 1200,
   height: 630,
 }
+
+/**
+ * An OpenPanel event filter that cuts the fragment off a tracked page URL
+ * when it holds an address. The overpay check keeps the checked address after
+ * the # so that it stays in the reader's browser; analytics sends the whole
+ * URL on with every event.
+ */
+const DROP_ADDRESS_FRAGMENT = `function(e){var p=e&&e.payload&&e.payload.properties;var i=p&&typeof p.__path==='string'?p.__path.indexOf('#'):-1;if(i>=0){try{if(new URLSearchParams(p.__path.slice(i+1)).has('${OVERPAY_ADDRESS_PARAM}'))p.__path=p.__path.slice(0,i)}catch(_){p.__path=p.__path.slice(0,i)}}return true}`
 
 export function Head({ manifest, metadata }: HeadProps) {
   return (
@@ -71,12 +79,6 @@ export function Head({ manifest, metadata }: HeadProps) {
           }}
         />
       ))}
-      <script
-        type="speculationrules"
-        dangerouslySetInnerHTML={{
-          __html: jsonForInlineScript(speculationRules),
-        }}
-      />
       {env.CLIENT_SIDE_OPENPANEL_CLIENT_ID && (
         <>
           <script
@@ -88,6 +90,7 @@ export function Head({ manifest, metadata }: HeadProps) {
                     trackScreenViews: true,
                     trackOutgoingLinks: true,
                     trackAttributes: true,
+                    filter: ${DROP_ADDRESS_FRAGMENT},
                   });`,
             }}
           />

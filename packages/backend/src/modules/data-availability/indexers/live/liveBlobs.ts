@@ -1,5 +1,5 @@
 import { SLOT_SECONDS } from '@l2beat/shared-pure'
-import { Retries } from '@l2beat/uif'
+import { Retries } from '../../../../tools/uif/Retries'
 
 /**
  * Blocks kept back from the head: about 25 hours, so that a whole day back

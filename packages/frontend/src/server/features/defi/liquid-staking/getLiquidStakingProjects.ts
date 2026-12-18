@@ -1,24 +1,21 @@
 import type { Project } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
+import { getLiquidStakingSyncedSince } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 
 export type LiquidStakingProject = Project<
   'defiInfo' | 'liquidStaking',
-  'display' | 'statuses'
+  'display' | 'statuses' | 'milestones'
 >
 
 /** Protocols listed with `liquidStakingListing` have neither display nor statuses. */
 export function getLiquidStakingProjects(): Promise<LiquidStakingProject[]> {
   return ps.getProjects({
     select: ['defiInfo', 'liquidStaking'],
-    optional: ['display', 'statuses'],
+    optional: ['display', 'statuses', 'milestones'],
   })
 }
-
-/** The indexer snapshots hourly, so a day without one means it is behind. */
-const SYNCED_WITHIN = UnixTime.DAY
 
 /**
  * The tracked protocols whose snapshots have caught up with now. One still
@@ -35,7 +32,7 @@ export async function getSyncedProjectIds(
   const synced =
     await getDb().liquidStakingSnapshot.getProjectIdsWithSnapshotsSince(
       tracked,
-      UnixTime(UnixTime.now() - SYNCED_WITHIN),
+      getLiquidStakingSyncedSince(),
     )
   return new Set(synced)
 }

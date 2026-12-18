@@ -83,6 +83,8 @@
     --editor-active-line: rgba(255, 255, 255, 0.05);
     --editor-active-line-number: #c6c6c6;
     --editor-selection-match: rgba(173, 214, 255, 0.15);
+    --editor-ruler-selection-match: rgba(173, 214, 255, 0.65);
+    --editor-ruler-search-match: #fe8019;
     --editor-bracket-match: rgba(0, 100, 0, 0.3);
     --editor-search-match: rgba(234, 92, 0, 0.33);
     --editor-search-match-selected: rgba(81, 92, 106, 1);
@@ -168,6 +170,8 @@
   --editor-active-line: rgba(60, 40, 20, 0.05);
   --editor-active-line-number: #1e1a16;
   --editor-selection-match: rgba(60, 120, 200, 0.15);
+  --editor-ruler-selection-match: rgba(60, 120, 200, 0.65);
+  --editor-ruler-search-match: #ea5c00;
   --editor-bracket-match: rgba(0, 120, 0, 0.18);
   --editor-search-match: rgba(234, 92, 0, 0.25);
   --editor-search-match-selected: rgba(170, 190, 215, 1);

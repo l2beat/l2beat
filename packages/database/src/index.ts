@@ -4,6 +4,14 @@ export {
   type KyselyLogEvent,
   type Transaction,
 } from './kysely'
+export {
+  createQueryLogger,
+  getRequestContext,
+  type RequestContext,
+  runInBackground,
+  runWithRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './queryLogging'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
@@ -30,6 +38,7 @@ export type {
 } from './repositories/AggregatedInteropTransferRepository'
 export type {
   AggregatedL2CostRecord,
+  ProjectSummedL2CostRecord,
   SummedL2CostRecord,
 } from './repositories/AggregatedL2CostRepository'
 export type { AggregatedLivenessRecord } from './repositories/AggregatedLivenessRepository'
@@ -51,6 +60,7 @@ export type {
 export type { CountedUopsRecord } from './repositories/CountedUopsRepository'
 export type { CropAttestationRecord } from './repositories/CropAttestationRepository'
 export type { CurrentPriceRecord } from './repositories/CurrentPriceRepository'
+export type { CurveVerifyingTxsDailyRecord } from './repositories/CurveVerifyingTxsDailyRepository'
 export type {
   BucketedDataAvailabilityRecord,
   DataAvailabilityRecord,
@@ -67,6 +77,10 @@ export type {
   DeployedTokenUpdateable,
 } from './repositories/DeployedTokenRepository'
 export type { DiscoveryCacheRecord } from './repositories/DiscoveryCacheRepository'
+export type {
+  EthereumStakingCompaniesDailyRecord,
+  StakingCompanyRecord,
+} from './repositories/EthereumStakingCompaniesDailyRepository'
 export type { EthereumStakingDailyRecord } from './repositories/EthereumStakingDailyRepository'
 export type { EthereumSupplyDailyRecord } from './repositories/EthereumSupplyDailyRepository'
 export type {
@@ -171,15 +185,21 @@ export type {
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
+export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,
   PrivacyAnonymitySetSenderDayRecord,
 } from './repositories/PrivacyAnonymitySetEventRepository'
 export type {
+  PrivacyApprovedListUpdateRecord,
+  PrivacyApprovedListUpdateSummaryRecord,
+} from './repositories/PrivacyApprovedListUpdateRepository'
+export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,
+  PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'

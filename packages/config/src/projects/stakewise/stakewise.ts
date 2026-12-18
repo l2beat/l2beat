@@ -1,3 +1,4 @@
+import { isBurnAddress } from '@l2beat/discovery'
 import {
   ChainSpecificAddress,
   formatSeconds,
@@ -103,23 +104,45 @@ const redeemInterval = duration(
   number('OsTokenRedeemer', 'exitQueueUpdateDelay'),
 )
 
-// DAO: a Safe, plus a SafeSnap (Reality) module through which token votes
-// execute after the question timeout and the cooldown.
-const daoSafe = safe('StakeWise DAO Multisig')
 const opsSafe = safe('StakeWise Operations Multisig')
-const voteDelay = duration(
-  number('StakeWise DAO RealityModule', 'questionTimeout') +
-    number('StakeWise DAO RealityModule', 'questionCooldown'),
+
+// DAO: a Safe that no one can sign for, so it acts only through its SafeSnap
+// (Reality) module, which executes a token vote after the question timeout and
+// the cooldown. A signer or another module would make the page's text wrong.
+const daoSigners = discovery
+  .getContractValue<ChainSpecificAddress[]>(
+    'StakeWise DAO Multisig',
+    '$members',
+  )
+  .filter((owner) => !isBurnAddress(owner))
+const daoModules = discovery.getContractValue<string[]>(
+  'StakeWise DAO Multisig',
+  'GnosisSafe_modules',
 )
+if (daoSigners.length > 0 || daoModules.length !== 1) {
+  throw new Error(
+    'stakewise: the DAO no longer acts only through Reality.eth, update the text',
+  )
+}
+// Applies to new proposals. Question 0xe65398d1b12908edd1e9b09792723f5e86c01e63bf7345259e96a2b969a4f594
+// was asked before the timeout was raised and keeps 1 day. Once it is answered,
+// drop the sentence about it from detailedDescription.md.
+const questionTimeoutSeconds = number(
+  'StakeWise DAO RealityModule',
+  'questionTimeout',
+)
+const questionCooldownSeconds = number(
+  'StakeWise DAO RealityModule',
+  'questionCooldown',
+)
+const questionTimeout = duration(questionTimeoutSeconds)
+const cooldown =
+  questionCooldownSeconds === 0
+    ? 'with no further cooldown'
+    : `after a cooldown of ${duration(questionCooldownSeconds)}`
 const bond = `${Math.round(
   wad(value('StakeWise DAO RealityModule', 'minimumBond')),
 ).toLocaleString('en-US')} SWISE`
-const questionTimeout = duration(
-  number('StakeWise DAO RealityModule', 'questionTimeout'),
-)
-const questionCooldown = duration(
-  number('StakeWise DAO RealityModule', 'questionCooldown'),
-)
 // Only an arbitrator contract that calls the oracle's arbitration functions
 // can rule. A Reality.eth instance never does, so with one as the arbitrator
 // a dispute ends only when no one outbids the last bond.
@@ -130,7 +153,7 @@ const arbitrator = value(
 const arbitration = ['RealityETH', 'RealityETH_ERC20'].some(
   (name) => discovery.getContract(name).address.toLowerCase() === arbitrator,
 )
-  ? 'No arbitrator can rule, so disputes are settled only by outbidding the bond.'
+  ? 'No arbitrator can rule on a dispute.'
   : 'An arbitrator contract can settle disputes.'
 
 // osETH redemption fee, taken when a holder enters the queue.
@@ -152,7 +175,7 @@ export const stakewise: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description: `StakeWise is a marketplace of staking vaults with one liquid token, ${osETH}, minted against vault shares. Vaults are permissionless and hold their own ETH, but an oracle committee reports every vault's balance and the ${osETH} reward rate, and a DAO multisig can change the collateral rules, the oracle set and the approved vault code, and register any contract as a vault, without delay.`,
+    description: `StakeWise is a marketplace of staking vaults with one liquid token, ${osETH}, minted against vault shares. Vaults are permissionless and hold their own ETH, but an oracle committee reports every vault's balance and the ${osETH} reward rate, and the SWISE DAO can change the collateral rules, the oracle set and the approved vault code, and register any contract as a vault, after a Reality.eth challenge period of ${questionTimeout}.`,
     detailedDescription: readProjectMarkdown(
       'stakewise',
       'detailedDescription',
@@ -173,11 +196,11 @@ export const stakewise: BaseProject = {
         redeemInterval,
         redeemFee,
         maxRedeemFee,
-        daoSafe,
         opsSafe,
         questionTimeout,
-        questionCooldown,
+        cooldown,
         bond,
+        arbitration,
       },
     ),
     links: {
@@ -298,28 +321,38 @@ export const stakewise: BaseProject = {
         value: oracleThreshold,
         secondLine: `${formatSeconds(rewardsDelaySeconds)} · ≤${rateCapYear}/yr`,
         sentiment: 'warning',
-        description: `${oracleThreshold} oracles report at most once every ${rewardsInterval}. The ${osETH} rate never falls and is capped at ${rateCapYear} a year unless the DAO multisig replaces the Keeper, but each vault's reported balance has no cap. If the oracles stop, vault exit queues stop while the rate keeps growing.`,
+        description: `${oracleThreshold} oracles report at most once every ${rewardsInterval}. The ${osETH} rate never falls and is capped at ${rateCapYear} a year unless the DAO replaces the Keeper, but each vault's reported balance has no cap. If the oracles stop, vault exit queues stop while the rate keeps growing.`,
       },
       exit: {
         value: 'Redemption queue',
         secondLine: `${formatSeconds(number('OsTokenRedeemer', 'exitQueueUpdateDelay'))} batches · no pause`,
         sentiment: 'warning',
-        description: `${osETH} holders queue in the redeemer, paid in batches at least ${redeemInterval} apart by redeeming staker positions that a ${opsSafe} multisig selects. The queue moves only when positions are redeemed or someone buys queued ${osETH}. The DAO multisig can set a fee of up to ${maxRedeemFee} and replace the redeemer.`,
+        description: `${osETH} holders queue in the redeemer, paid in batches at least ${redeemInterval} apart by redeeming staker positions that a ${opsSafe} multisig selects. The queue moves only when positions are redeemed or someone buys queued ${osETH}. The DAO can set a fee of up to ${maxRedeemFee} and replace the redeemer.`,
       },
       upgrades: {
-        value: `${daoSafe} multisig`,
-        secondLine: 'no delay · no veto',
-        sentiment: 'bad',
-        description: `Core contracts cannot be upgraded, but the ${daoSafe} DAO multisig changes oracles, collateral rules and approved vault code, and can register any contract as a vault, with no delay. SWISE votes can also execute through SafeSnap after ${voteDelay}. Holders have no veto.`,
+        value: 'SWISE DAO',
+        secondLine: `${formatSeconds(questionTimeoutSeconds + questionCooldownSeconds)} · no veto`,
+        sentiment: 'warning',
+        description: `Core contracts cannot be upgraded, but the DAO can change oracles, collateral rules and approved vault code, and register any contract as a vault, after a Reality.eth challenge period of ${questionTimeout}. Holders have no veto.`,
       },
     },
   },
+  milestones: [
+    {
+      title: 'StakeWise V3 launch',
+      url: 'https://stakewise.medium.com/announcing-the-launch-of-stakewise-v3-55effc24dbe4',
+      date: '2023-11-28T00:00:00Z',
+      description:
+        'StakeWise V3 vaults go live on mainnet, and stakers can mint osETH.',
+      type: 'general',
+    },
+  ],
   externalDependencies: [
     {
       type: 'not-tracked',
       name: 'Reality.eth',
       icon: 'reality',
-      description: `The DAO's SafeSnap module executes proposals through Reality.eth's bonded answer oracle: an answer backed by at least ${bond} that no one outbids for ${questionTimeout} can push any transaction through the DAO multisig ${questionCooldown} later, unless the DAO multisig invalidates it first. ${arbitration}`,
+      description: `The DAO acts only through Reality.eth's bonded answer oracle: a yes answer backed by at least ${bond} that no one outbids for ${questionTimeout} can push any transaction through the DAO's Safe, ${cooldown}. Until then anyone can counter it by doubling the bond. ${arbitration}`,
     },
   ],
   permissions: discovery.getDiscoveredPermissions(),
@@ -328,7 +361,7 @@ export const stakewise: BaseProject = {
     risks: [
       {
         category: 'Funds can be stolen if',
-        text: `the oracle quorum reports false vault balances, or the DAO multisig changes the oracle set, replaces the Keeper or registers its own contract as a vault, which can mint unbacked ${osETH} and burn anyone's.`,
+        text: `the oracle quorum reports false vault balances, or a proposal that no one outbids on Reality.eth changes the oracle set, replaces the Keeper or registers a contract as a vault that can mint unbacked ${osETH} and burn anyone's.`,
         isCritical: true,
       },
       {

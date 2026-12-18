@@ -1,6 +1,6 @@
+import type { ApiAgentGraph, ApiAgentLayout } from '@l2beat/discoui/api-types'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import type { ApiAgentGraph, ApiAgentLayout } from '../types'
 import { describeGraph, describeLayout, resolveLanes } from './nodeView'
 import type { AgentEntry } from './resolveRef'
 import { ToolError } from './toolError'

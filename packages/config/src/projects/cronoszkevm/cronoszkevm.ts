@@ -78,8 +78,8 @@ export const cronoszkevm: ScalingProject = zkStackL2({
       ],
       references: [
         {
-          title: 'ExecutorFacet - _commitOneBatch() function',
-          url: 'https://etherscan.io/address/0x0597CaA8A823A699d7CD9E62B5E5d4153FF82691#code#F1#L60',
+          title: 'CommitterFacet - _commitOneBatchEra() function',
+          url: 'https://etherscan.io/address/0xc188e345d448770750f0b40Cde84E9eCF327430A#code',
         },
       ],
     },

@@ -6,12 +6,13 @@ import {
 } from '../../common/privacyAdversaries'
 import type { PrivacyExposureMap } from '../../types'
 
-const ENGINE =
-  'https://github.com/Railgun-Community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/'
 // Railgun names no reference wallet. The cells are rated with RailOxide, the
 // most private released open-source client we found.
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/'
+  'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/'
+// The Railgun library the pinned RailOxide release builds on.
+const RAILGUN_RUST =
+  'https://github.com/triamazikamno/railgun-rust/blob/f5b18218b59f040b611ff6fe7bc14fd34423c412/crates/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -33,12 +34,18 @@ export function railgunAdversaries(upgradeDelay: string) {
         sentiment: 'good',
         exposureShort:
           'Everything inside the pool is hidden, including which shield funds which unshield.',
-        exposureContinued: `${S.entryExitPublic('Shields and unshields')} DeFi bundles unshield to an adapter in cleartext.`,
+        exposureContinued: `${S.entryExitPublic('Shields and unshields')} DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.`,
         interior: INTERIOR,
         sources: [
           { contract: 'RailgunSmartWallet', title: 'Shield and unshield' },
-          { contract: 'RelayAdapt', title: 'DeFi bundles' },
-          { contract: 'RelayAdapt7702_1F74', title: 'Swap accounts' },
+          {
+            contract: 'RelayAdapt7702_1F74',
+            title: 'DeFi bundles and swap accounts',
+          },
+          {
+            title: "A note to the sender's own address carries two equal keys",
+            url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
+          },
         ],
       },
       chainAnalyst: {
@@ -75,11 +82,11 @@ export function railgunAdversaries(upgradeDelay: string) {
         sources: [
           {
             title: 'An endpoint can bypass Tor',
-            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L800-L808`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L831-L839`,
           },
           {
             title: 'Each request goes only to endpoints whose roles allow it',
-            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L830-L869`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L861-L900`,
           },
           {
             title: 'Sensitive reads go over their own isolated route',
@@ -87,11 +94,11 @@ export function railgunAdversaries(upgradeDelay: string) {
           },
           {
             title: 'An isolated route never shares a Tor circuit',
-            url: `${RAILOXIDE}crates/wallet-ops/src/http.rs#L844-L857`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/http/context.rs#L197-L210`,
           },
           {
             title: 'A custom RPC list replaces the public pool',
-            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L267-L278`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L274-L285`,
           },
         ],
       },
@@ -116,29 +123,35 @@ export function railgunAdversaries(upgradeDelay: string) {
         ],
       },
       futureAdversary: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         exposureShort:
-          'Whoever breaks elliptic-curve cryptography decrypts every note sent to a 0zk address they know.',
+          "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
         exposureContinued:
-          'A user who gives theirs to payers depends on each of them keeping it private.',
+          "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
         interior: {
-          sender: 'atRisk',
-          recipient: 'atRisk',
-          amount: 'atRisk',
-          asset: 'atRisk',
-          linkage: {
-            verdict: 'atRisk',
-            note: "Private only while the user's 0zk address stays unshared.",
-          },
+          sender: 'exposed',
+          recipient: 'exposed',
+          amount: 'exposed',
+          asset: 'exposed',
+          linkage: 'exposed',
         },
         sources: [
           {
-            title: 'Shared key derivation (Ed25519 ECDH)',
-            url: `${ENGINE}utils/keys-utils.ts#L186-L224`,
+            title: 'The shield key is a hash of a wallet signature',
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L182-L203`,
           },
           {
-            title: 'AES-GCM note encryption',
-            url: `${ENGINE}utils/encryption/aes.ts#L24-L40`,
+            title:
+              "A shield stores the recipient's viewing key under the shield key",
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L205-L245`,
+          },
+          {
+            title: 'One scalar blinds both viewing keys of a note',
+            url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
+          },
+          {
+            title: "The sender's viewing key opens sent notes too",
+            url: `${RAILGUN_RUST}railgun-wallet/src/notes.rs#L174-L187`,
           },
         ],
       },
@@ -146,7 +159,7 @@ export function railgunAdversaries(upgradeDelay: string) {
     advice: [
       {
         name: 'Set up',
-        text: `Before unlocking RailOxide, set a ${toolLink('ethereumNode', 'local Ethereum node')} as the direct endpoint for reads, and keep one public endpoint for submissions.`,
+        text: `Run \`flatpak mask --user io.github.triamazikamno.RailOxide\`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a ${toolLink('ethereumNode', 'local Ethereum node')} as the direct endpoint for reads, and keep one public endpoint for submissions.`,
         against: ['networkObserver'],
         outside: true,
       },
@@ -154,11 +167,6 @@ export function railgunAdversaries(upgradeDelay: string) {
         name: 'Shield',
         text: 'Shield a token many others shield, since an unshield hides only among shields of the same token.',
         against: ['chainAnalyst'],
-      },
-      {
-        name: 'Receive',
-        text: 'Share your 0zk address privately, and only with payers you trust to keep it.',
-        against: ['futureAdversary'],
       },
       {
         name: 'Wait',

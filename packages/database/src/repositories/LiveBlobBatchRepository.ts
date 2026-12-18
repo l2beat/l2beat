@@ -1,4 +1,4 @@
-import { ProjectId } from '@l2beat/shared-pure'
+import { blobFeeEth, ProjectId } from '@l2beat/shared-pure'
 import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { LiveBlobBatch } from '../kysely/generated/types'
@@ -27,6 +27,8 @@ export interface LivePostedRecord {
   lastSlot: number
   /** Blobs of every batch the project had in `lastSlot` */
   lastBlobs: number
+  /** What the blobs cost at the blob base fee of their blocks. Null while a block of theirs is stored without a fee */
+  feeEth: number | null
 }
 
 /** A project's blobs over the `bucket`-th run of `bucketSlots` slots from genesis */
@@ -107,21 +109,27 @@ export class LiveBlobBatchRepository extends BaseRepository {
       batches: string
       lastSlot: number
       lastBlobs: string
+      blobsTimesFee: string | null
     }>`
       SELECT
         "projectId",
         sum(blobs) AS blobs,
         count(*) AS batches,
         max(slot) AS "lastSlot",
-        sum(blobs) FILTER (WHERE slot = "projectLastSlot") AS "lastBlobs"
+        sum(blobs) FILTER (WHERE slot = "projectLastSlot") AS "lastBlobs",
+        CASE WHEN count("blobBaseFee") = count(*)
+          THEN sum(blobs::numeric * "blobBaseFee")
+        END AS "blobsTimesFee"
       FROM (
         SELECT
           "projectId",
-          slot,
+          batch.slot,
           blobs,
-          max(slot) OVER (PARTITION BY "projectId") AS "projectLastSlot"
-        FROM "LiveBlobBatch"
-        WHERE slot >= ${fromSlot}
+          "blobBaseFee",
+          max(batch.slot) OVER (PARTITION BY "projectId") AS "projectLastSlot"
+        FROM "LiveBlobBatch" batch
+        LEFT JOIN "LiveBlock" block ON block.slot = batch.slot
+        WHERE batch.slot >= ${fromSlot}
       ) batches
       GROUP BY "projectId"
     `.execute(this.db)
@@ -131,6 +139,10 @@ export class LiveBlobBatchRepository extends BaseRepository {
       batches: Number(row.batches),
       lastSlot: row.lastSlot,
       lastBlobs: Number(row.lastBlobs),
+      feeEth:
+        row.blobsTimesFee === null
+          ? null
+          : blobFeeEth(BigInt(row.blobsTimesFee)),
     }))
   }
 

@@ -1,3 +1,190 @@
+Generated with discovered.json: 0x7b3decd5b1036226a061f0ab533556a52d14a5e4
+
+# Diff at Mon, 14 Dec 2026 17:54:03 GMT:
+
+- id: ccb75800
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796293672
+- current timestamp: 1796293672
+
+## Description
+
+Started tracking the HypernativeGuard set as transaction guard on the Safe (the guard was deployed earlier and nothing changed on chain), along with backfilled Ethereum bytecode scan, EIP-1967 admin provenance, and Safe guard fields.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293672 (main branch discovery), not current.
+
+```diff
+    contract Paradex Multisig (eth:0x0a64d3D7747549aF6d65C225D56ac8f71e436B93) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract StarkgateManager (eth:0x279b87139f2e89D7ce44c3056D2876fDEAB29BAE) [starknet/StarkgateManager] {
+    +++ description: Acts as a central contract to manage StarkGate bridge escrows (add new ones, deactivate existing, change configs) when given the Manager role from the respective escrows.
+      values.$bytecodeAddresses:
++        ["eth:0x18E9dBD860CdaeDEb6B300D2eaD78C620E94B02D","eth:0x43414E4e4F545f4445504c4f595f425249444745","eth:0x554E45585045435445445F494E49545F44415441","eth:0xc23D17BaeE6b2026d0e76914feD78d24b25548e3"]
+    }
+```
+
+```diff
+    contract StarkgateRegistry (eth:0xc50E4DF59aad8Ab494d10d2B66a90C9F0298f280) [starknet/StarkgateRegistry] {
+    +++ description: A simple registry that maps tokens to their StarkGate escrows. It also keeps a list of tokens that are blocked from being added to StarkGate.
+      values.$bytecodeAddresses:
++        ["eth:0x18e9DBD860cdAEDEB6B3535441524B474154455f","eth:0x554E45585045435445445F494E49545F44415441","eth:0x61D146CfE95Dc5Ba6d9c5d9C83c39C1bff018bD3","eth:0x7472795f322E305f31535441524B474154455f52"]
+    }
+```
+
+```diff
+    contract USDC Bridge (eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 0% of the locked funds per 24 hours.
+      values.$bytecodeAddresses:
++        ["eth:0x13505617d09053105390d157D15610d151511151","eth:0x18e9dbd860cdAedeb6b357495448445241574c5f","eth:0x494E56414C49445F4D4553534147455F44415441","eth:0x554E45585045435445445F494E49545F44415441","eth:0xDcbD52FFaF81BF0aA5bD38B0c15F60345e8Eec86"]
+    }
+```
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      values.$bytecodeAddresses:
++        ["eth:0x1393D7D35154d4d051d157D513d7D0D05390D153","eth:0x13D55517D3D197d093d5539117d410565313D051","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x554E45585045435445445F494E49545F44415441","eth:0x9961D34D3baE6914635c882e8FE382e14E0F172A"]
+    }
+```
+
+```diff
+    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0xC03C342bfbb90884c505ae75c2a7fdc476e75a33"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract HypernativeGuard (eth:0xC03C342bfbb90884c505ae75c2a7fdc476e75a33) [N/A]
+    +++ description: None
+```
+
+Generated with discovered.json: 0x94e4ad3294a702f3466cd6ca76a25f245742cdbc
+
+# Diff at Mon, 07 Dec 2026 10:11:21 GMT:
+
+- id: 09d137cb
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796293672
+- current timestamp: 1796293672
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293672 (main branch discovery), not current.
+
+```diff
+    contract Paradex Multisig (eth:0x0a64d3D7747549aF6d65C225D56ac8f71e436B93) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract USDC Bridge (eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 0% of the locked funds per 24 hours.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xd1931586f516c29fee1322150edfdd0fc33a298a
+
+# Diff at Thu, 03 Dec 2026 10:29:02 GMT:
+
+- id: 4f535555
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1792751394
+- current timestamp: 1796293672
+
+## Description
+
+- Starknet OS and aggregator program hashes updated from v0.14.2 to new versions not found in public StarkWare sources (sequencer, cairo-lang), so they are unverified.
+- Paradex Multisig 2 removed one signer (3/5 -> 3/4).
+
+## Watched changes
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
++++ description: Human-readable label for the current Starknet aggregator program hash.
++++ severity: HIGH
+      values.aggregatorHashMapped:
+-        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++        "2154850070971689496993993857683666895385615703841223453237288966161254412130"
++++ description: Cairo aggregator program hash used in the SHARP fact key when the program output declares aggregator mode. The output must also name the current Starknet OS hash. A malicious aggregator could fabricate the transition output attributed to otherwise valid OS executions.
++++ severity: HIGH
+      values.aggregatorProgramHash:
+-        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++        "2154850070971689496993993857683666895385615703841223453237288966161254412130"
++++ description: Previous Starknet aggregator program hashes emitted on each governance update. The current value is exposed separately as `aggregatorProgramHash`.
+      values.aggregatorProgramHashHistory.5:
++        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++++ description: Starknet OS program hash. In direct mode it is included in the SHARP fact key; in aggregator mode the aggregator's public output must contain this exact OS hash. A malicious OS program could prove arbitrary state transitions. Update the program-hash catalog and liveness tracking whenever this changes.
++++ severity: HIGH
+      values.programHash:
+-        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++        "1126902664320542508177912213368247992055704214727318109842834788788517774212"
++++ description: Previous Starknet OS program hashes emitted on each governance update. The current value is exposed separately as `programHash`.
+      values.programHashHistory.9:
++        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++++ description: Human-readable label for the current Starknet OS program hash.
++++ severity: HIGH
+      values.programHashMapped:
+-        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++        "1126902664320542508177912213368247992055704214727318109842834788788517774212"
+    }
+```
+
+```diff
+    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0xdaA9c7160E33d7c5C7D292f452c074Ec60f5C199"
+      values.multisigThreshold:
+-        "3 of 5 (60%)"
++        "3 of 4 (75%)"
+    }
+```
+
 Generated with discovered.json: 0xbbb473b351933ee981c858948dc353c0adcf499c
 
 # Diff at Sat, 24 Oct 2026 16:41:07 GMT:
