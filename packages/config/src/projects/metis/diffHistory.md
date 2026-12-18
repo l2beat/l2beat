@@ -1,3 +1,178 @@
+Generated with discovered.json: 0x8573c9344d96400b1af08d4a0111572fa67a73bc
+
+# Diff at Fri, 18 Dec 2026 17:16:48 GMT:
+
+- id: 5b5a4479
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1767796662
+- current timestamp: 1797614142
+
+## Description
+
+Metis said on 2026-12-16 that it had detected a chain reorganization and suspended its bridge (https://www.tokenpost.com/news/technology/76561); on L1 the messenger kept relaying withdrawals until the upgrade of 2026-12-17 12:11 UTC. Its L2 history shows what happened that night.
+
+L2 block 23529878 (02:00 UTC, https://andromeda-explorer.metis.io/block/23529878) contains twelve L1-to-L2 queue transactions, queue indexes 41907-41918, that are not the transactions of the L1 queue. When the block was produced the CanonicalTransactionChain queue ended at index 41906 (a deposit by eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0 at 01:46 UTC, https://etherscan.io/tx/0xe42818f2aab562edb684e4d4b99734e975acfa79bef5c923f37cc66538811830); indexes 41907-41910 were enqueued later, from 03:25 UTC, by other deposits, and the L1 queue still has 41911 elements. The first six claim origin 0x4200…0010 (the L2StandardBridge) and call mint() on the L2 tokens, crediting eth:0x52425e1d… with 405.1 ETH, 3,857,966 USDC, 1,305,048 USDT, 194,703 DAI, 3,037.86 BUSD and 0.4786 WBTC, about 99% of the L1StandardBridge's balance of each. The other six claim eth:0x52425e1d… as origin and initiate withdrawals of all of it to that address. L2 block 23529900 (02:05 UTC) contains five more, from 0x4200…0007, that call passMessageToL1 directly and record withdrawals of 6,391,382 METIS, 3,838,874 USDC, 1,304,430 USDT, 193,725 DAI and 403.07 ETH to eth:0xFc3b99420f503B6BEeABc0BC33A37F6083f6C6E4. The last StateCommitmentChain batch (49608, posted at 06:24 UTC) ends before these blocks, so none of these withdrawals can be proven yet.
+
+Four StateCommitmentChain batches posted on 2026-12-15, 49581 and 49589-49591, covering L2 blocks 23,520,399-23,521,199 and 23,526,083-23,527,187, commit to state roots that differ from Metis's current history: their posted roots are not the Merkle root of the stateRoot of each L2 block they cover, while the neighbouring batches' roots are. Once their 7-day window passed, around 2026-12-22, withdrawals could have been proven against them.
+- 49581 (https://etherscan.io/tx/0xf98e1b3dc639145d79a6cb47df7759fdecb4af672d0089c2a99f551bea918d6d): posted 0xa597c45b…, recomputed 0xd85cdb9c…
+- 49589 (https://etherscan.io/tx/0xae3a1d1e3bb4ef66399f920ddf0958b454b18c04a2e74f3fdb8b0e635adb633b): posted 0x66c6a39b…, recomputed 0x8e0c8f4d…
+- 49590 (https://etherscan.io/tx/0x95a5783446689b6420ec1744918531618804ca35fb7769b9e99da315996938aa): posted 0x476e5755…, recomputed 0x6218f175…
+- 49591 (https://etherscan.io/tx/0x27589e606668e39093eefc6e7cc303f4d3b0d3f675d78c15f520044e056498ee): posted 0x1d0c44d8…, recomputed 0xffa7ec86…
+
+The Metis Security Council then upgraded the L1CrossDomainMessenger three times through Lib_AddressManager. The implementations are unverified; what they do comes from a reconstruction of their source, the verified previous implementation plus the changes below, which recompiles with the same settings to the deployed runtime and creation code of all three, metadata hash aside.
+- 2026-12-17 12:11 UTC, eth:0x1726ddeB41a42E771E716c92a99849d25E156F86: paused() is true from the upgrade on, until unpause() is called. While paused, deposits from the L1StandardBridge revert ("Messenger: deposits paused"), and relays revert too, through the whenNotPaused check the previous code already had. pause() and unpause() move from the messenger's owner, the zero address, to the owner of Lib_AddressManager, the Security Council (pauseAuthority).
+- 2026-12-17 16:37 UTC, eth:0x891f3a15e880f757385575c4703890b04eB475aF: the same owner of Lib_AddressManager can block or unblock any recipient of withdrawals through the L1StandardBridge (recipientBlockAuthority, blockedWithdrawalRecipients). The upgrade transaction (https://etherscan.io/tx/0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0) blocks eth:0x52425e1d… and, through a function that accepts only this exact list, 14 messages (blockedMessages): the 11 withdrawals above and 3 sent since by eth:0xA6f18e1A384787E6Af44988031bdB26E256671CB. With the messenger's owner at the zero address, they cannot be unblocked without another upgrade.
+- 2026-12-18 10:12 UTC, eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D: withdrawals proven against the four batches above revert ("Messenger: blocked SCC batch").
+
+A deposit now reverts with "Messenger: deposits paused", and replaying the last relay (2026-12-17 09:33 UTC) reverts with "Pausable: paused". The upgrades add no way to move escrowed funds; as owner of Lib_AddressManager, the Security Council can still replace the implementation at any time.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [N/A] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
+      template:
+-        "metis/L1CrossDomainMessenger"
+      sourceHashes:
+-        ["0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7","0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"]
+      values.$bytecodeAddresses.0:
++        "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff"
+      values.$bytecodeAddresses.1:
++        "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9"
+      values.$bytecodeAddresses.3:
++        "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b"
+      values.$bytecodeAddresses.5:
++        "eth:0x4200000000000000000000000000000000000010"
+      values.$bytecodeAddresses.6:
++        "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
+      values.$bytecodeAddresses.7:
++        "eth:0x891f3a15e880f757385575c4703890b04eB475aF"
+      values.$bytecodeAddresses.8:
++        "eth:0x918778e825747a892b17C66fe7D24C618262867d"
+      values.$bytecodeAddresses.9:
++        "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6"
+      values.$bytecodeAddresses.10:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      values.$implementation:
+-        "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F"
++        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"
+      values.$pastUpgrades.2:
++        ["2026-12-17T12:11:59.000Z","0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc",["eth:0x1726ddeB41a42E771E716c92a99849d25E156F86"]]
+      values.$pastUpgrades.3:
++        ["2026-12-17T16:37:47.000Z","0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0",["eth:0x891f3a15e880f757385575c4703890b04eB475aF"]]
+      values.$pastUpgrades.4:
++        ["2026-12-18T10:12:47.000Z","0x6e7692753d2a2ad15fa2d6bebc84f96d535303143c57fbb53cc0d7810fc89897",["eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"]]
+      values.$upgradeCount:
+-        2
++        5
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.0:
++        "0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.1:
++        "0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.2:
++        "0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.3:
++        "0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.4:
++        "0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.5:
++        "0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.6:
++        "0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.7:
++        "0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.8:
++        "0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.9:
++        "0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.10:
++        "0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.11:
++        "0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.12:
++        "0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb"
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages.13:
++        "0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"
++++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
+      values.blockedWithdrawalRecipients.0:
++        "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
+      values.pauseAuthority:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        false
++        true
+      values.recipientBlockAuthority:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      implementationNames.eth:0xc1Ce5240B42AB158027095f658d530F9989b414F:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D:
++        ""
+      unverified:
++        true
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"block (censor) or unblock withdrawals through the L1StandardBridge to any recipient.","role":".recipientBlockAuthority"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"pause and unpause the contract, which stops deposits through the L1StandardBridge and all withdrawals.","role":".pauseAuthority"}
+    }
+```
+
+## Source code changes
+
+```diff
+.../L1CrossDomainMessenger.sol => /dev/null        | 4070 --------------------
+ 1 file changed, 4070 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
+      description:
+-        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function."
++        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1."
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages:
++        []
++++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
+      values.blockedWithdrawalRecipients:
++        []
+      values.pauseAuthority:
++        "eth:0x0000000000000000000000000000000000000000"
+      values.recipientBlockAuthority:
++        "eth:0x0000000000000000000000000000000000000000"
+      fieldMeta:
++        {"blockedWithdrawalRecipients":{"description":"Recipients that withdrawals through the L1StandardBridge can no longer be sent to."},"paused":{"description":"True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."},"blockedMessages":{"description":"Hashes of L2 to L1 messages that can no longer be relayed."}}
+    }
+```
+
 Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a
 
 # Diff at Mon, 14 Dec 2026 17:53:05 GMT:

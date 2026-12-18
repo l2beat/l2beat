@@ -37,7 +37,9 @@
     "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": "LockingInfo",
     "eth:0x735Aad08c5eF7620b6422E85613f8335Ec07b573": "EquilibriaStakingPool",
     "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": "RewardEscrowerMultisig",
-    "eth:0x5fF5316CD1C015970eEC83D34a69E504B577a5bb": "unverified_MVM_FraudVerifier"
+    "eth:0x5fF5316CD1C015970eEC83D34a69E504B577a5bb": "unverified_MVM_FraudVerifier",
+    // implementation unverified since the upgrades of 2026-12-17/18
+    "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": "L1CrossDomainMessenger"
   },
   "overrides": {
     "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": {
@@ -62,7 +64,113 @@
       "ignoreInWatchMode": ["totalLocked", "totalRewardsLiquidated"]
     },
     "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": {
-      "ignoreMethods": ["xDomainMessageSender"]
+      // the template no longer matches the unverified implementation
+      "description": "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.",
+      "category": "core",
+      "ignoreMethods": ["xDomainMessageSender"],
+      // The implementation is unverified, so discovery has no ABI to call: the
+      // fields below use explicit signatures. They come from a reconstruction
+      // of its source (the verified previous implementation plus the changes),
+      // which recompiles with the same settings to the deployed runtime and
+      // creation code, metadata hash aside.
+      "fields": {
+        // Zero, so blockMessage() and allowMessage() cannot be called: the
+        // blocked messages stay blocked unless the implementation changes.
+        "owner": {
+          "handler": {
+            "type": "call",
+            "method": "function owner() view returns (address)",
+            "args": []
+          }
+        },
+        "libAddressManager": {
+          "handler": {
+            "type": "call",
+            "method": "function libAddressManager() view returns (address)",
+            "args": []
+          }
+        },
+        // pause() and unpause() (since the upgrade of block 26649977) and
+        // setWithdrawalRecipientBlocked() (since the upgrade of block
+        // 26651304) require the caller to be libAddressManager.owner().
+        // Before those blocks the fields read the zero address, so historical
+        // rediscovery grants no permission the code did not have yet.
+        "pauseAuthority": {
+          "handler": {
+            "type": "call",
+            "address": "{{ libAddressManager }}",
+            "method": "function owner() view returns (address)",
+            "args": []
+          },
+          "edit": [
+            "if",
+            ["<", ["env", "blockNumber"], 26649977],
+            "eth:0x0000000000000000000000000000000000000000"
+          ],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "pause and unpause the contract, which stops deposits through the L1StandardBridge and all withdrawals."
+            }
+          ]
+        },
+        "recipientBlockAuthority": {
+          "handler": {
+            "type": "call",
+            "address": "{{ libAddressManager }}",
+            "method": "function owner() view returns (address)",
+            "args": []
+          },
+          "edit": [
+            "if",
+            ["<", ["env", "blockNumber"], 26651304],
+            "eth:0x0000000000000000000000000000000000000000"
+          ],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "block (censor) or unblock withdrawals through the L1StandardBridge to any recipient."
+            }
+          ]
+        },
+        "blockedWithdrawalRecipients": {
+          "description": "Recipients that withdrawals through the L1StandardBridge can no longer be sent to.",
+          "handler": {
+            "type": "event",
+            "select": "recipient",
+            "ignoreRelative": true,
+            "add": {
+              "event": "event WithdrawalRecipientBlockChanged(address indexed recipient, bool blocked)",
+              "where": ["=", "#blocked", true]
+            },
+            "remove": {
+              "event": "event WithdrawalRecipientBlockChanged(address indexed recipient, bool blocked)",
+              "where": ["=", "#blocked", false]
+            }
+          }
+        },
+        "paused": {
+          "description": "True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().",
+          "handler": {
+            "type": "call",
+            "method": "function paused() view returns (bool)",
+            "args": []
+          }
+        },
+        "blockedMessages": {
+          "description": "Hashes of L2 to L1 messages that can no longer be relayed.",
+          "handler": {
+            "type": "event",
+            "select": "_xDomainCalldataHash",
+            "add": {
+              "event": "event MessageBlocked(bytes32 indexed _xDomainCalldataHash)"
+            },
+            "remove": {
+              "event": "event MessageAllowed(bytes32 indexed _xDomainCalldataHash)"
+            }
+          }
+        }
+      }
     },
     "eth:0xB2e2060A179e67cA4299Cc79fA337B98791DE069": {
       "ignoreMethods": ["get", "chain_under_challenge"]
