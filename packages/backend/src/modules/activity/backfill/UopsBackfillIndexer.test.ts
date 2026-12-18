@@ -402,6 +402,37 @@ describeDatabase(UopsBackfillIndexer.name, (db) => {
     expect(messages).toEqual([])
   })
 
+  // Why: a newer deployment with other rules skipped a day for an
+  // unexpected decrease and moved on. An older one, still running the first
+  // request, then published the decrease the newer one had turned down.
+  it('publishes no decrease for an older deployment once a newer one forbids it', async () => {
+    const veto = { ...range, id: 'new-veto', allowDecrease: false }
+    const changed = { ...project, adjustCountHash: 'changed' }
+    const older = await start()
+
+    // The newer deployment arrives while the older one recounts the day
+    onBlock = async (n) => {
+      if (n !== 11) return
+      onBlock = async () => {}
+      const newer = runner(changed, [range, veto])
+      await newer.initialize()
+      await expect(newer.update(first, first)).toBeRejectedWith(/does not run/)
+    }
+    await expect(older.update(first, first)).toBeRejectedWith(/does not run/)
+    // and on a fresh try, after the newer one
+    await expect(older.update(first, first)).toBeRejectedWith(/does not run/)
+    expect((await published()).days[0].uopsCount).toEqual(3)
+    expect(await cursor('new-veto')).toEqual(null)
+
+    // Cancelling the first request hands its days to the newer deployment
+    const cancelling = runner(changed, [{ ...range, cancelled: true }, veto])
+    await cancelling.initialize()
+    await cancelling.update(first, first)
+    await older.update(first, first)
+    expect((await published()).days[0].uopsCount).toEqual(3)
+    expect(await cursor('new-veto')).toEqual(first)
+  })
+
   // Why: a request whose rules changed is still unfinished for the older
   // deployment that runs it. If its replacement published their shared days,
   // the older deployment would recount them again under the old rules.
