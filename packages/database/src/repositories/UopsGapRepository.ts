@@ -147,6 +147,24 @@ export class UopsGapRepository extends BaseRepository {
   }
 
   /**
+   * Forgets the calldata of the project's examples from the block on. Their
+   * blocks are being replaced, and whether a gap is fixed must not be read
+   * from a call that may not be in the chain any more
+   */
+  async forgetCalldataFrom(
+    projectId: ProjectId,
+    blockNumber: number,
+  ): Promise<number> {
+    const result = await this.db
+      .updateTable('UopsGap')
+      .set({ exampleCalldata: null })
+      .where('projectId', '=', projectId.toString())
+      .where('exampleBlockNumber', '>=', blockNumber)
+      .executeTakeFirst()
+    return Number(result.numUpdatedRows)
+  }
+
+  /**
    * Takes the gaps Discord was not told about, for the caller alone to tell:
    * of callers asking at once, each gap is returned to one. A claim made
    * before `abandonedBefore` with nothing sent can be taken again
