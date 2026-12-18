@@ -33,5 +33,11 @@
     "hash": "0x8f21dbc160582c568a2a925ddad1b2bb889a9f72bac2067c6e72d43b662ef538",
     "address": "eth:0xc040F392E52Cb6970CA8E110c280fE24E07C5e2c",
     "blockNumber": 24305724
+  },
+  "DisputeGameFactory_v1_4_0_hashkey": {
+    "hash": "0x62241120a080fd6bc8d1e6fb0a4365148bc59dfcb33c7703b2afcd0a61408f96",
+    "address": "eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c",
+    "chain": "ethereum",
+    "blockNumber": 26639934
   }
 }

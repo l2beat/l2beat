@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x04e1745199db49bb6cc7942550587f894d107614
+
+# Diff at Fri, 18 Dec 2026 15:46:25 GMT:
+
+- id: 0aafe845
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1797289629
+- current timestamp: 1797608686
+
+## Description
+
+currentRequiredStake falls back to the 0.1 ETH baseStake. The required stake rises while the oldest unconfirmed node is past its deadline, so this follows the confirmation backlog, not a config change.
+
+## Watched changes
+
+```diff
+    contract RollupProxy (eth:0x6fa8b24c85409A4fcb541c9964766862aA007f39) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.currentRequiredStake:
+-        "200000000000000000"
++        "100000000000000000"
+    }
+```
+
 Generated with discovered.json: 0xe4b1fffd42131334a4b06c51acffeec2807c50b4
 
 # Diff at Tue, 15 Dec 2026 23:35:18 GMT:

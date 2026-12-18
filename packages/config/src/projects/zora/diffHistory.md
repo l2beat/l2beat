@@ -1,3 +1,29 @@
+Generated with discovered.json: 0x6cab6bc7b1981f93794493505797950f18d7f287
+
+# Diff at Fri, 18 Dec 2026 15:42:32 GMT:
+
+- id: 4aa35f0b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1796906280
+- current timestamp: 1797608486
+
+## Description
+
+Zora Multisig 1 adds a signer and goes from 2/10 to 2/11.
+
+## Watched changes
+
+```diff
+    contract Zora Multisig 1 (eth:0xC72aE5c7cc9a332699305E29F68Be66c73b60542) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x4b705D1195EF91423CAE924dCC69C92B29B05ea8"
+      values.multisigThreshold:
+-        "2 of 10 (20%)"
++        "2 of 11 (18%)"
+    }
+```
+
 Generated with discovered.json: 0x520f254dbd7777842f744e797a95217b29643a78
 
 # Diff at Tue, 15 Dec 2026 09:18:28 GMT:

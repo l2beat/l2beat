@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x71c8d9f94f3c162a36c28b8c832f9431524b95b1
+
+# Diff at Fri, 18 Dec 2026 16:14:03 GMT:
+
+- id: 73715748
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1793199364
+- current timestamp: 1793199364
+
+## Description
+
+Permissions remodelled after the node rotation in chainlink's ETH/USD and rETH/ETH feeds, which this project reads.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793199364 (main branch discovery), not current.
+
+```diff
+    external contract (eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"},{"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"}]
+    }
+```
+
+```diff
+    external contract (eth:0x52b6D55A50118914BF8B7DbE0225258F92C89C0B) {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"}
+    }
+```
+
+```diff
+    external contract (eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"},{"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"}]
+    }
+```
+
+```diff
+    external contract (eth:0xE62Efa5462961055757C63931a15601545E4d273) {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"}
+    }
+```
+
+```diff
+    external contract (eth:0xF38326579519377178725A741C35999E8051e907) {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.","role":".getTransmitters"}
+    }
+```
+
+```diff
+    external contract (eth:0xf4B2220EFFc3955b627E52389673418324F5d1CA) {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d","description":"sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.","role":".ocrConfig"}
+    }
+```
+
 Generated with discovered.json: 0x58ba350a18b34c3485316314975c237bc3d83f7b
 
 # Diff at Mon, 14 Dec 2026 17:53:03 GMT:

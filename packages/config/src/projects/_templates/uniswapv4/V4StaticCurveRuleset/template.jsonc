@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "V4StaticCurveRuleset",
+  "description": "Protocol-fee ruleset for Uniswap v4 pools that prices a pool's LP fee on a piecewise-linear schedule (the fee buckets). The schedule is fixed at deployment and has no admin. It reverts for dynamic-fee pools, so their fee update fails and they keep the fee last applied to them.",
+  "fields": {
+    "feeBucket": {
+      "handler": {
+        "type": "array",
+        "method": "function feeBucket(uint256 index) view returns (uint24 lpFeeFloor, uint24 alphaPips, uint32 betaPips)",
+        "length": "{{ feeBucketsLength }}"
+      },
+      "description": "Fee schedule ascending by LP-fee floor: within a bucket the per-direction fee is alphaPips + betaPips * (lpFee - lpFeeFloor) / 1e6, in hundredths of a basis point."
+    }
+  }
+}

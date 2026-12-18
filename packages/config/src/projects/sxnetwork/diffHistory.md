@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xdf12bac9e50181c0aa0d44ce478f17ee27836668
+
+# Diff at Fri, 18 Dec 2026 16:03:11 GMT:
+
+- id: d56cddbd
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1794868716
+- current timestamp: 1797609691
+
+## Description
+
+CalderaMultisig replaces one signer. The update monitor also showed $adminProvenance, $bytecodeAddresses, $precompiles and $safeGuard disappearing; this run keeps them, so that came from the monitor's run, not from onchain changes.
+
+## Watched changes
+
+```diff
+    contract CalderaMultisig (eth:0xa4C325e25215C1fB2405EB28d81d2dFdbfC8D24C) [GnosisSafe] {
+    +++ description: None
+      values.$members.2:
+-        "eth:0xceB13236BA93f2a822Ea400EB2d6132E62bE9E84"
++        "eth:0x96F8A506F96605C7B1d786E68AF18ab92339fD91"
+    }
+```
+
 Generated with discovered.json: 0xe09972066609eac43c7ce56d732b0ae62ae89016
 
 # Diff at Mon, 14 Dec 2026 17:53:21 GMT:

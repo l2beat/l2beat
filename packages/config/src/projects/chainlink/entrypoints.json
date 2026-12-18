@@ -155,11 +155,6 @@
       "type": "Contract",
       "project": "chainlink"
     },
-    "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": {
-      "name": "ChainlinkAuthorizedForwarder",
-      "type": "Contract",
-      "project": "chainlink"
-    },
     "eth:0x990cfBBDc5aeB794B657b4309017F84479e8Eb7D": {
       "name": "ChainlinkAuthorizedForwarder",
       "type": "Contract",
@@ -239,6 +234,12 @@
       "name": "ChainlinkAuthorizedForwarder",
       "type": "Contract",
       "project": "chainlink"
+    },
+    "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": {
+      "name": "ChainlinkAuthorizedForwarder",
+      "type": "Contract",
+      "project": "chainlink",
+      "isLegacy": true
     }
   }
 }

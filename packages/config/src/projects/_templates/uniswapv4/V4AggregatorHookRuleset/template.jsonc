@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "V4AggregatorHookRuleset",
+  "description": "Protocol-fee ruleset for Uniswap v4 aggregator hook pools. A pair whose two currencies share the same non-zero ID is a stable pair and pays STABLE_PAIR_FEE, any other pair pays VOLATILE_PAIR_FEE, both divided by the hook's own protocol-fee multiplier. The fees are fixed at deployment; the owner assigns the currency IDs.",
+  "fields": {
+    "owner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "assigns the currency IDs in the V4AggregatorHookRuleset, which decide whether an aggregator hook pool pays the stable-pair or the volatile-pair protocol fee."
+        }
+      ],
+      "severity": "HIGH"
+    },
+    "currencyIds": {
+      "handler": {
+        "type": "event",
+        "select": "id",
+        "groupBy": "currency",
+        "set": { "event": "CurrencyIdUpdated" }
+      },
+      "description": "ID of each currency, keyed by currency address. Two currencies with the same non-zero ID form a stable pair."
+    }
+  }
+}

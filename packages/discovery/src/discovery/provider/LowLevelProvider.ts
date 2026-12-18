@@ -425,6 +425,26 @@ export async function rpcWithRetries<T>(
   }
 }
 
+// An eth_getLogs range the RPC always refuses: the response is too big, or, on
+// Nitro nodes, it spans more blocks than allowed. Retrying the same range cannot
+// help; BatchingAndCachingProvider splits it instead.
+function isLogRangeCapped(message: string): boolean {
+  return (
+    message.includes('Log response size exceeded') ||
+    message.includes('narrow the block range')
+  )
+}
+
+// A range worth splitting. Alchemy also answers a range that is too slow to
+// scan with a timeout that asks for a smaller range; a retry can pass that one,
+// so it is still retried, but splitting helps too.
+export function isLogRangeTooLarge(message: string): boolean {
+  return (
+    isLogRangeCapped(message) ||
+    message.includes('Consider reducing your block range')
+  )
+}
+
 function isServerError(e: unknown): boolean {
   const parsed = topLevelEthersError.safeParse(e)
   if (parsed.success) {
@@ -443,7 +463,7 @@ function isServerError(e: unknown): boolean {
       isServerError ||= topError.status >= 400
       isServerError ||=
         topError.code === 'SERVER_ERROR' &&
-        !topError.message?.includes('Log response size exceeded')
+        !isLogRangeCapped(topError.message ?? '')
       isServerError ||= topError.code === 'TIMEOUT'
     }
 

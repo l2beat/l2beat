@@ -242,6 +242,37 @@ describe(LowLevelProvider.name, () => {
     ).toBeRejectedWith(topErrorMessage)
   })
 
+  it('does not retry when a Nitro node caps the block range', async () => {
+    const topErrorMessage =
+      'processing response error (body="{"jsonrpc":"2.0","id":87,"error":{"code":-32602,"message":"query spans 141240477 blocks (0 to 141240476), but only 10000000 are allowed for this request; narrow the block range"}}'
+
+    const error = makeEthersError(topErrorMessage, {
+      reason: 'processing response error',
+      code: 'SERVER_ERROR',
+      error: makeEthersError(
+        'query spans 141240477 blocks (0 to 141240476), but only 10000000 are allowed for this request; narrow the block range',
+        { code: -32602, data: undefined },
+      ),
+      requestBody: '{}',
+      requestMethod: 'POST',
+      url: 'https://',
+    })
+    const ethersProvider = mockObject<providers.JsonRpcProvider>({
+      getLogs: mockFn().throwsOnce(error),
+    })
+    const provider = new LowLevelProvider(
+      ethersProvider,
+      ethersProvider,
+      ETHERSCAN_PROVIDER,
+      COINGECKO_CLIENT,
+    )
+
+    await expect(
+      provider.getLogs(EthereumAddress.random(), [], 0, 141240476),
+    ).toBeRejectedWith(topErrorMessage)
+    expect(ethersProvider.getLogs).toHaveBeenCalledTimes(1)
+  })
+
   const errors = [
     makeEthersError('timeout', {
       code: TIMEOUT,

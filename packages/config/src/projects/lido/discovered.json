@@ -1,6 +1,6 @@
 {
   "name": "lido",
-  "timestamp": 1797289629,
+  "timestamp": 1797608807,
   "configHash": "0xcf728eb1482e741f68de320b6abcce23dfcb2ceecd1ecca255d99753d084b2af",
   "entries": [
     {
@@ -25,8 +25,8 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "get_deposit_count": "0x48aa270000000000",
-        "get_deposit_root": "0x979d697132404b26af437e928903b08a5db2bafd2bfe1ab781cbef2b2c58b19e"
+        "get_deposit_count": "0x1eaf270000000000",
+        "get_deposit_root": "0x67da128b4b9ceea1526f3b578dc9abc2a921f6b295c370b2d225b9086aeb3764"
       },
       "implementationNames": {
         "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa": "DepositContract"
@@ -362,9 +362,9 @@
         "GENESIS_TIME": 1606824023,
         "getConsensusContract": "eth:0x7FaDB6358950c5fAA66Cb5EB8eE5147De3df355a",
         "getConsensusReport": {
-          "hash": "0xc87402dcfc3947fc63be3309d9faf2f383bb42205fd35ca52f8b75d288a99c3a",
-          "refSlot": 15871679,
-          "processingDeadlineTime": 1797301451,
+          "hash": "0xb6f25ee9a50f645607948ae0d01d666d7aa227bd58795626d3fcc98c364e0f06",
+          "refSlot": 15897599,
+          "processingDeadlineTime": 1797612491,
           "processingStarted": true
         },
         "getConsensusVersion": 5,
@@ -378,16 +378,16 @@
         },
         "getMaxValidatorsPerReport": 600,
         "getProcessingState": {
-          "currentFrameRefSlot": 15871679,
-          "processingDeadlineTime": 1797301451,
-          "dataHash": "0xc87402dcfc3947fc63be3309d9faf2f383bb42205fd35ca52f8b75d288a99c3a",
+          "currentFrameRefSlot": 15897599,
+          "processingDeadlineTime": 1797612491,
+          "dataHash": "0xb6f25ee9a50f645607948ae0d01d666d7aa227bd58795626d3fcc98c364e0f06",
           "dataSubmitted": true,
           "dataFormat": 2,
           "requestsCount": 0,
           "requestsSubmitted": 0
         },
         "getResumeSinceTimestamp": 1684163759,
-        "getTotalRequestsProcessed": 165722,
+        "getTotalRequestsProcessed": 166568,
         "isPaused": false,
         "MANAGE_CONSENSUS_CONTRACT_ROLE": "0x04a0afbbd09d5ad397fc858789da4f8edd59f5ca5098d70faa490babee945c3b",
         "MANAGE_CONSENSUS_VERSION_ROLE": "0xc31b1e4b732c5173dc51d519dfa432bad95550ecc4b0f9a61c2a558a2a8e4341",
@@ -580,7 +580,7 @@
         "distributionDataHistoryCount": 1,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311",
-        "pendingSharesToDistribute": "61420399560916922",
+        "pendingSharesToDistribute": "148043148382275019",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x4e939B8c69e53900b2330A8C68e29953118Ca1C7",
         "proxy__getIsOssified": false,
@@ -735,9 +735,9 @@
           "exitedValidatorEthAmountLimit": 32,
           "externalPendingBalanceCapEth": 300
         },
-        "getReportDataCount": 145,
+        "getReportDataCount": 149,
         "isPostMigrationFirstReportDone": true,
-        "lastReportTimestamp": 1797249611,
+        "lastReportTimestamp": 1797595211,
         "lastVaultBalanceAfterTransfer": 0,
         "MAX_BALANCE_EXIT_REQUESTED_PER_REPORT_IN_ETH_ROLE": "0x4943a281310045e6adfe0c785297f2d8dda39aa308297aa8d59b1cd427298e51",
         "MAX_CL_BALANCE_DECREASE_MANAGER_ROLE": "0x8f6844ca724706bfaf6fda925e1311e63ff0d58e56ea4522f293c021b4ce68db",
@@ -797,7 +797,7 @@
         "getEscrowState": 1,
         "getMinAssetsLockDuration": 18000,
         "getNextWithdrawalBatch": [],
-        "getRageQuitSupport": 1194268,
+        "getRageQuitSupport": 1193925,
         "getSignallingEscrowDetails": {
           "totalStETHLockedShares": 9198714211247,
           "totalStETHClaimedETH": 0,
@@ -880,8 +880,8 @@
           "maxConsolidationRequestsLimit": 2900,
           "consolidationsPerFrame": 1,
           "frameDurationInSec": 30,
-          "prevConsolidationRequestsLimit": 26,
-          "currentConsolidationRequestsLimit": 129
+          "prevConsolidationRequestsLimit": 11,
+          "currentConsolidationRequestsLimit": 160
         },
         "getResumeSinceTimestamp": 0,
         "GI_FIRST_VALIDATOR_CURR": "0x0000000000000000000000000000000000000000000000000096000000000028",
@@ -929,7 +929,7 @@
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
           "eth:0x1555f8A94fC27A06C6610D00157216fa8783EA91",
-          "eth:0x2d55aD2742d98961D0c6E68C6372a19614357708",
+          "eth:0x71915506EDB2A48B670DfC59f235220926A59322",
           "eth:0xDbB7D7941d1340CB3ba862dF3A0f18084b5a69Ad",
           "eth:0x28939ef21690Fe8358E93d661d1ce6d7fA9154F3",
           "eth:0x21b82AA7149c8Fd0562E78b740937442FfD43094",
@@ -943,13 +943,18 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 45,
+        "nonce": 46,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
         "eth:0x18A1065c81b0Cc356F1b1C843ddd5E14e4AefffF": "SafeProxy",
         "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
       }
+    },
+    {
+      "address": "eth:0x1902C98583CE1ec467242fB013FD941C8841C390",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x19aC7c69e5F1AC95b8d49b30Cbb79e81f1ab0dba",
@@ -1507,11 +1512,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x2d55aD2742d98961D0c6E68C6372a19614357708",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1594,7 +1594,7 @@
           "eth:0x2e59A20f205bB85a89C53f1936454680651E618e"
         ],
         "voteCreators": ["eth:0xf73a1260d222f447210581DDf212D915c09a3249"],
-        "votesLength": 208,
+        "votesLength": 209,
         "voteTime": 432000
       },
       "implementationNames": {
@@ -1784,7 +1784,7 @@
         "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "SET_BOND_CURVE_ROLE": "0x645c9e6d2a86805cb5a28b1e4751c0dab493df7cf935070ce405489ba1a7bf72",
-        "totalBondShares": "2776796264103403860324",
+        "totalBondShares": "2784715423958345095816",
         "WITHDRAWAL_QUEUE": "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
@@ -1888,14 +1888,14 @@
         "distributionDataHistoryCount": 10,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
-        "pendingSharesToDistribute": 0,
+        "pendingSharesToDistribute": "77612842442679515849",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x7C8FEE1dcC95Df60fC9b5BE7603c28Eb3af16753",
         "proxy__getIsOssified": false,
         "rebateRecipient": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "RECOVERER_ROLE": "0xb3e25b5404b87e5a838579cb5d7481d61ad96ee284d38ec1e97c07ba64e7f6fc",
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "totalClaimableShares": "238350898473114848639",
+        "totalClaimableShares": "151396279117757810621",
         "treeRoot": "0x46ba6f08abef94a66a94375cdf7c442f1f44352f3879e2ff1b43054784938e2b"
       },
       "implementationNames": {
@@ -2707,7 +2707,7 @@
         "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "SET_BOND_CURVE_ROLE": "0x645c9e6d2a86805cb5a28b1e4751c0dab493df7cf935070ce405489ba1a7bf72",
-        "totalBondShares": "25785504252682176779759",
+        "totalBondShares": "25774383191216256215773",
         "WITHDRAWAL_QUEUE": "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
@@ -2940,7 +2940,7 @@
         "getRecoveryVault": "eth:0x0000000000000000000000000000000000000000",
         "getRewardDistributionState": 2,
         "getStakingModuleSummary": {
-          "totalExitedValidators": 339305,
+          "totalExitedValidators": 344759,
           "totalDepositedValidators": 459720,
           "depositableValidatorsCount": 15917
         },
@@ -3181,12 +3181,12 @@
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
         "latestReportData": {
-          "timestamp": 1797249611,
-          "refSlot": 15868799,
-          "treeRoot": "0x43c1871b872b1cba7e36136542d8bd2f80c4ad8efb30c0cbd46183a2e42fa16a",
-          "reportCid": "QmRGRw1bAgEn2phgHieGLbnVy3exauMYrKdoauP8LNXH6f"
+          "timestamp": 1797595211,
+          "refSlot": 15897599,
+          "treeRoot": "0x1b926e0f35938ada92696e25ee350116d79c95bbdc944ce1f78a6e155cf4b3c8",
+          "reportCid": "QmSsAa6wjDGDcDhbF3u1xMjFnRcA3NbedA4FB78pwzk5iU"
         },
-        "latestReportTimestamp": 1797249611,
+        "latestReportTimestamp": 1797595211,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "MAX_LIDO_FEE_RATE_PER_SECOND": "10000000000000000000",
         "MAX_QUARANTINE_PERIOD": 2592000,
@@ -3570,8 +3570,8 @@
           "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb"
         ],
         "$immutable": true,
-        "getCumulativeRevenueUSD": "11817591637105294584052264",
-        "lastReportTimestamp": 1797249611,
+        "getCumulativeRevenueUSD": "12222908954096727359580899",
+        "lastReportTimestamp": 1797595211,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "ORACLE_ROUTER": "eth:0x79ef3a538200Fe4981D67E7e886bfb36D4Cb5a31",
         "pendingRevenueStEth": 0,
@@ -3909,6 +3909,11 @@
         "eth:0x71093efF8D8599b5fA340D665Ad60fA7C80688e4": "HashConsensus"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0x71915506EDB2A48B670DfC59f235220926A59322",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "EmergencyBrakesEthereum",
@@ -4250,7 +4255,7 @@
           "length": 32,
           "head": 5
         },
-        "getTotalModuleStake": "11254838946856000000000",
+        "getTotalModuleStake": "11255176736025000000000",
         "getType": "0x636f6d6d756e6974792d6f6e636861696e2d7631000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -4380,10 +4385,10 @@
         "DOMAIN_SEPARATOR": "0xd4a8ff90a402dc7d4fcbf60f5488291263c743ccff180e139f47d139cedfd5fe",
         "name": "Wrapped liquid staked Ether 2.0",
         "stETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "stEthPerToken": "1251865383635604226",
+        "stEthPerToken": "1252425158551904094",
         "symbol": "wstETH",
-        "tokensPerStEth": "798807933402432217",
-        "totalSupply": "3728415950237017575492094"
+        "tokensPerStEth": "798450903969570113",
+        "totalSupply": "3758139314608097501037534"
       },
       "implementationNames": {
         "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0": "WstETH"
@@ -4469,8 +4474,8 @@
             "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f"
           ],
           "lastReportedRefSlots": [
-            15871679, 15871679, 15871679, 15871679, 15871679, 15871679,
-            15871679, 15871679, 15871679
+            15897599, 15897599, 15887519, 15893279, 15894719, 15896159,
+            15897599, 15897599, 15897599
           ]
         },
         "getQuorum": 5,
@@ -4629,27 +4634,27 @@
         "GENESIS_TIME": 1606824023,
         "getConsensusContract": "eth:0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288",
         "getConsensusReport": {
-          "hash": "0xb3fa9d37e1640fa6337595dd800b1c1bf0f0f9f115b5fd5b8ef31c985ca0f495",
-          "refSlot": 15868799,
-          "processingDeadlineTime": 1797336011,
+          "hash": "0x005c9f67618456b77500d0babf36cb065fb2237ed06a555c0a964f2e4c737a78",
+          "refSlot": 15897599,
+          "processingDeadlineTime": 1797681611,
           "processingStarted": true
         },
         "getConsensusVersion": 6,
         "getContractVersion": 5,
         "getCurrentFrame": {
-          "refSlot": 15868799,
-          "refSlotTimestamp": 1797249611
+          "refSlot": 15897599,
+          "refSlotTimestamp": 1797595211
         },
         "getProcessingState": {
-          "currentFrameRefSlot": 15868799,
-          "processingDeadlineTime": 1797336011,
-          "mainDataHash": "0xb3fa9d37e1640fa6337595dd800b1c1bf0f0f9f115b5fd5b8ef31c985ca0f495",
+          "currentFrameRefSlot": 15897599,
+          "processingDeadlineTime": 1797681611,
+          "mainDataHash": "0x005c9f67618456b77500d0babf36cb065fb2237ed06a555c0a964f2e4c737a78",
           "mainDataSubmitted": true,
-          "extraDataHash": "0x87ae3b26af8df76abaeb427ca0a25acde9245c13641a12f00dbc4032a27c7bfe",
+          "extraDataHash": "0x4ce58b741238b9eddd85a71d2a30cf23196a4d29c994bbcf2755d89ebf56391c",
           "extraDataFormat": 1,
           "extraDataSubmitted": true,
-          "extraDataItemsCount": 1,
-          "extraDataItemsSubmitted": 1
+          "extraDataItemsCount": 2,
+          "extraDataItemsSubmitted": 2
         },
         "LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "MANAGE_CONSENSUS_CONTRACT_ROLE": "0x04a0afbbd09d5ad397fc858789da4f8edd59f5ca5098d70faa490babee945c3b",
@@ -4926,9 +4931,9 @@
         "finalizers": ["eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"],
         "getBaseURI": "https://wq-api.lido.fi/v1/nft",
         "getContractVersion": 1,
-        "getLastFinalizedRequestId": 143883,
-        "getLastRequestId": 144726,
-        "getLockedEtherAmount": "30732682235476453049772",
+        "getLastFinalizedRequestId": 143970,
+        "getLastRequestId": 144989,
+        "getLockedEtherAmount": "26891418727133573077858",
         "getNFTDescriptorAddress": "eth:0x0000000000000000000000000000000000000000",
         "getResumeSinceTimestamp": 1684163759,
         "isBunkerModeActive": false,
@@ -4954,8 +4959,8 @@
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
         "symbol": "unstETH",
-        "unfinalizedRequestNumber": 843,
-        "unfinalizedStETH": "307962762837528096205399",
+        "unfinalizedRequestNumber": 1019,
+        "unfinalizedStETH": "331570819057055408329997",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
       "implementationNames": {
@@ -6091,7 +6096,7 @@
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
           "eth:0x8ecd93982FfbB2f937ADa6c6e50d1950974081C0",
-          "eth:0xF3d5Fdb50154B1b3047F311485780Baa1D770492",
+          "eth:0x1902C98583CE1ec467242fB013FD941C8841C390",
           "eth:0x8aA493BcD7f989caD67dd3CB48A4c2E6b40FeDB0",
           "eth:0x620bD63538Bf10a87214b6187f5bc85926C2971f",
           "eth:0x5da409e1cbDABeC67471dB01Ff956f804bb8879f",
@@ -6105,7 +6110,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 86,
+        "nonce": 87,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -6526,7 +6531,7 @@
         ],
         "$immutable": true,
         "CONSOLIDATION_REQUEST_PREDEPLOY_ADDRESS": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
-        "getConsolidationRequestFee": 9,
+        "getConsolidationRequestFee": 310693,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb"
       },
       "implementationNames": {
@@ -6659,17 +6664,17 @@
           "verifyingContract": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
         },
         "getBalanceStats": {
-          "clValidatorsBalanceAtLastReport": "9628040209365100000000000",
-          "clPendingBalanceAtLastReport": "5630000000000000000000",
+          "clValidatorsBalanceAtLastReport": "9627121920472445000000000",
+          "clPendingBalanceAtLastReport": "7168000000000000000000",
           "depositedSinceLastReport": "1024000000000000000000",
           "depositedForCurrentReport": 0
         },
         "getBeaconStat": {
-          "depositedValidators": 504585,
-          "beaconValidators": 504585,
-          "beaconBalance": "9633670209365100000000000"
+          "depositedValidators": 504713,
+          "beaconValidators": 504713,
+          "beaconBalance": "9634289920472445000000000"
         },
-        "getBufferedEther": "2006899989689601396399",
+        "getBufferedEther": "8464876370031433649118",
         "getContractVersion": 4,
         "getCurrentStakeLimit": "150000000000000000000000",
         "getDepositableEther": 0,
@@ -6677,7 +6682,7 @@
         "getDepositsReserveTarget": "1024000000000000000000",
         "getEIP712StETH": "eth:0x8F73e4C2A6D852bb4ab2A45E6a9CF5715b3228B7",
         "getEVMScriptRegistry": "eth:0x853cc0D5917f49B57B8e9F89e491F5E18919093A",
-        "getExternalEther": "5648352699442767572224",
+        "getExternalEther": "5650878375286906942588",
         "getExternalShares": "4511948946969926520407",
         "getFee": 999,
         "getFeeDistribution": {
@@ -6688,7 +6693,7 @@
         "getInitializationBlock": 11473216,
         "getLidoLocator": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "getMaxExternalRatioBP": 3000,
-        "getMaxMintableExternalShares": "3294576607330440978772515",
+        "getMaxMintableExternalShares": "3295524007347936599352899",
         "getRecoveryVault": "eth:0x0000000000000000000000000000000000000000",
         "getStakeLimitFullInfo": {
           "isStakingPaused_": false,
@@ -6696,14 +6701,14 @@
           "currentStakeLimit": "150000000000000000000000",
           "maxStakeLimit": "150000000000000000000000",
           "maxStakeLimitGrowthBlocks": 6400,
-          "prevStakeLimit": "149998840000000000000000",
-          "prevStakeBlockNumber": 26631655
+          "prevStakeLimit": "149999590000000000000000",
+          "prevStakeBlockNumber": 26658123
         },
-        "getTotalPooledEther": "9642349462054232368968623",
-        "getTotalShares": "7702385246927595372203892",
+        "getTotalPooledEther": "9649429675217763340591706",
+        "getTotalShares": "7704595846968418486891456",
         "getTreasury": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "getWithdrawalCredentials": "0x010000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
-        "getWithdrawalsReserve": "2006899989689601396399",
+        "getWithdrawalsReserve": "8464876370031433649118",
         "hasInitialized": true,
         "implementation": "eth:0x028271E30a695c0527A0C50cA30603feD004cDb0",
         "isDepositable": false,
@@ -6739,7 +6744,7 @@
         ],
         "stakingPausers": [],
         "symbol": "stETH",
-        "totalSupply": "9642349462054232368968623"
+        "totalSupply": "9649429675217763340591706"
       },
       "fieldMeta": {
         "getFeeDistribution": {
@@ -7271,7 +7276,7 @@
         "$upgradeCount": 3,
         "CONSOLIDATION_GATEWAY": "eth:0x17be979344f2c2cC806229a532D92f8742C10462",
         "CONSOLIDATION_REQUEST": "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
-        "getConsolidationRequestFee": 9,
+        "getConsolidationRequestFee": 310693,
         "getContractVersion": 3,
         "getWithdrawalRequestFee": 1,
         "implementation": "eth:0xfB4521BD151BFB45DB6045D2d07e58e0f597e340",
@@ -7348,7 +7353,7 @@
         "createPaymentPermissionManagers": [
           "eth:0x2e59A20f205bB85a89C53f1936454680651E618e"
         ],
-        "currentPeriodId": 72,
+        "currentPeriodId": 73,
         "EXECUTE_PAYMENTS_ROLE": "0x563165d3eae48bcb0a092543ca070d989169c98357e9a1b324ec5da44bab75fd",
         "executePaymentPermissionManagers": [
           "eth:0x2e59A20f205bB85a89C53f1936454680651E618e"
@@ -7377,9 +7382,9 @@
         "periodPermissionManagers": [
           "eth:0x2e59A20f205bB85a89C53f1936454680651E618e"
         ],
-        "periodsLength": 73,
+        "periodsLength": 74,
         "proxyType": 2,
-        "transactionsNextIndex": 920,
+        "transactionsNextIndex": 921,
         "vault": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
       },
       "implementationNames": {
@@ -8197,7 +8202,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "availableBalance": "10448096172406821856",
+        "availableBalance": "10529657573124055023",
         "beaconChainDepositsPaused": true,
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "depositor": "eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3",
@@ -8479,8 +8484,8 @@
             "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f"
           ],
           "lastReportedRefSlots": [
-            15861599, 15861599, 15861599, 15868799, 15868799, 15868799,
-            15868799, 15868799, 15854399
+            15897599, 15897599, 15861599, 15897599, 15897599, 15897599,
+            15897599, 15897599, 15897599
           ]
         },
         "getQuorum": 5,
@@ -8659,14 +8664,14 @@
         "distributionDataHistoryCount": 15,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x4D4074628678Bd302921c20573EEa1ed38DdF7FB",
-        "pendingSharesToDistribute": "62464549572835036941",
+        "pendingSharesToDistribute": "80786824340242774992",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x936da7cDB7eed1084d294E23eA1d7Ad72DCcfE0E",
         "proxy__getIsOssified": false,
         "rebateRecipient": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "RECOVERER_ROLE": "0xb3e25b5404b87e5a838579cb5d7481d61ad96ee284d38ec1e97c07ba64e7f6fc",
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "totalClaimableShares": "207012275377668427158",
+        "totalClaimableShares": "200731163644683450932",
         "treeRoot": "0xf095a3af0b80896e25f2194ebe7f9715f0d2047514a13fab350974f5a2804760"
       },
       "implementationNames": {
@@ -8817,127 +8822,127 @@
         "getActiveNodeOperatorsCount": 46,
         "getDepositAllocationTargets": {
           "currentValidators": [
-            159, 0, 137, 232, 242, 217, 0, 41, 140, 225, 141, 33, 185, 272, 147,
-            0, 228, 146, 197, 147, 0, 0, 136, 143, 186, 239, 178, 100, 63, 244,
-            0, 224, 64, 142, 233, 257, 245, 0, 157, 262, 162, 41, 173, 0, 256,
-            221
+            155, 0, 136, 263, 242, 301, 0, 41, 140, 222, 139, 33, 184, 272, 141,
+            0, 218, 146, 194, 145, 0, 0, 136, 143, 180, 236, 177, 99, 62, 240,
+            0, 224, 64, 141, 230, 255, 240, 0, 154, 259, 158, 40, 164, 0, 256,
+            218
           ],
           "targetValidators": [
-            200, 0, 200, 200, 200, 168, 0, 32, 200, 200, 190, 10, 200, 200, 200,
-            0, 200, 200, 200, 200, 0, 0, 200, 200, 200, 200, 200, 120, 80, 200,
-            0, 160, 40, 200, 200, 200, 200, 0, 200, 200, 166, 34, 200, 0, 200,
-            200
+            201, 0, 201, 201, 201, 169, 0, 32, 201, 201, 191, 10, 201, 201, 201,
+            0, 201, 201, 201, 201, 0, 0, 201, 201, 201, 201, 201, 120, 80, 201,
+            0, 161, 40, 201, 201, 201, 201, 0, 201, 201, 167, 34, 201, 0, 201,
+            201
           ]
         },
         "getInitializedVersion": 2,
         "getNodeOperatorDepositInfoToUpdateCount": 0,
         "getNodeOperatorsCount": 46,
-        "getNonce": 1125,
+        "getNonce": 1139,
         "getResumeSinceTimestamp": 1784904479,
         "getStakingModuleSummary": {
           "totalExitedValidators": 273,
-          "totalDepositedValidators": 5027,
-          "depositableValidatorsCount": 170
+          "totalDepositedValidators": 5145,
+          "depositableValidatorsCount": 52
         },
         "getTopUpAllocationTargets": {
           "currentAllocations": [
-            "264620631974508000000000",
+            "259660847016888000000000",
             0,
-            "266953347477552000000000",
-            "256928000000000000000000",
-            "261154122535534000000000",
-            "218715783985853000000000",
+            "264009347477552000000000",
+            "257920000000000000000000",
+            "259234290085340000000000",
+            "221403783985853000000000",
             0,
             "41254400000000000000000",
             "261346594228781000000000",
-            "261122130008154000000000",
-            "230117946024572000000000",
-            "36462520852789000000000",
-            "267106366190352000000000",
+            "259106130008154000000000",
+            "227351546024572000000000",
+            "36316920852789000000000",
+            "264194366190352000000000",
             "261026306590477000000000",
             "262758877265501000000000",
             0,
-            "256534439988055000000000",
+            "256505141273476000000000",
             "262563354200180000000000",
             "260614136505843000000000",
-            "266663862822081000000000",
+            "263719862822081000000000",
             0,
             0,
-            "266756888549444000000000",
+            "264964888549444000000000",
             "261924621457146000000000",
-            "261116429289599000000000",
-            "262567111496740000000000",
-            "267148554804473000000000",
-            "173362254879713000000000",
-            "93735196840740000000000",
-            "266581225885293000000000",
+            "257149147637072000000000",
+            "260583425676045000000000",
+            "264236554804473000000000",
+            "171615054879713000000000",
+            "92570396840740000000000",
+            "263797533064382000000000",
             0,
             "208352238258823000000000",
             "51968000000000000000000",
-            "267304136165722000000000",
-            "262597013170777000000000",
-            "259106118799343000000000",
-            "261218120252405000000000",
+            "264424136165722000000000",
+            "260613013170777000000000",
+            "261122118799343000000000",
+            "255170120252405000000000",
             0,
-            "256495882989199000000000",
+            "262449132765194000000000",
             "259106180734676000000000",
-            "236028627054637000000000",
-            "24684936317367000000000",
-            "263108127593961000000000",
+            "227980947054637000000000",
+            "28573072359904000000000",
+            "263108285122633000000000",
             0,
             "261506759819456000000000",
-            "262587355143680000000000"
+            "260603719994954000000000"
           ],
           "targetAllocations": [
-            "262521169701618969696969",
+            "261236522785920545454545",
             0,
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "220517782549359934545454",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "219438679140173258181818",
             0,
-            "42003387152259035151515",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "249395111216538021212121",
-            "13126058485080948484848",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
+            "41797843645747287272727",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "248174696646624518181818",
+            "13061826139296027272727",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
             0,
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
             0,
             0,
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "157512701820971381818181",
-            "105008467880647587878787",
-            "262521169701618969696969",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "156741913671552327272727",
+            "104494609114368218181818",
+            "261236522785920545454545",
             0,
-            "210016935761295175757575",
-            "52504233940323793939393",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "262521169701618969696969",
+            "208989218228736436363636",
+            "52247304557184109090909",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "261236522785920545454545",
             0,
-            "262521169701618969696969",
-            "262521169701618969696969",
-            "217892570852343744848484",
-            "44628598849275224848484",
-            "262521169701618969696969",
+            "261236522785920545454545",
+            "261236522785920545454545",
+            "216826313912314052727272",
+            "44410208873606492727272",
+            "261236522785920545454545",
             0,
-            "262521169701618969696969",
-            "262521169701618969696969"
+            "261236522785920545454545",
+            "261236522785920545454545"
           ]
         },
-        "getTotalModuleStake": "4809918600153426000000000",
+        "getTotalModuleStake": "4942053251935378000000000",
         "getType": "0x637572617465642d6f6e636861696e2d76320000000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -9144,16 +9149,16 @@
         ],
         "EXIT_PENALTIES": "eth:0x06cd61045f958A209a0f8D746e103eCc625f4193",
         "FEE_DISTRIBUTOR": "eth:0xD99CC66fEC647E68294C6477B40fC7E0F6F618D0",
-        "getActiveNodeOperatorsCount": 649,
+        "getActiveNodeOperatorsCount": 650,
         "getInitializedVersion": 3,
         "getNodeOperatorDepositInfoToUpdateCount": 0,
-        "getNodeOperatorsCount": 649,
-        "getNonce": 7691,
+        "getNodeOperatorsCount": 650,
+        "getNonce": 7884,
         "getResumeSinceTimestamp": 1729872203,
         "getStakingModuleSummary": {
-          "totalExitedValidators": 3633,
-          "totalDepositedValidators": 27722,
-          "depositableValidatorsCount": 3
+          "totalExitedValidators": 3853,
+          "totalDepositedValidators": 27732,
+          "depositableValidatorsCount": 0
         },
         "getTopUpQueue": {
           "enabled": false,
@@ -9161,7 +9166,7 @@
           "length": 0,
           "head": 0
         },
-        "getTotalModuleStake": "774688000000000000000000",
+        "getTotalModuleStake": "769184000000000000000000",
         "getType": "0x636f6d6d756e6974792d6f6e636861696e2d7631000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -9516,7 +9521,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "availableBalance": "2912045202588623056",
+        "availableBalance": "2524809700363897797",
         "beaconChainDepositsPaused": false,
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "depositor": "eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3",
@@ -9659,7 +9664,7 @@
         "getContractVersion": 1,
         "getCoverSharesBurnt": "14684898881648297203",
         "getExcessStETH": 0,
-        "getNonCoverSharesBurnt": "15202140183160715600710350",
+        "getNonCoverSharesBurnt": "15215512360130776313992300",
         "getSharesRequestedToBurn": { "coverShares": 0, "nonCoverShares": 0 },
         "isMigrationAllowed": false,
         "LIDO": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
@@ -9894,15 +9899,26 @@
         "getMotion": [],
         "getMotions": [
           {
-            "id": 1235,
-            "evmScriptFactory": "eth:0xbD08f9D6BF1D25Cc7407E4855dF1d46C2043B3Ea",
+            "id": 1236,
+            "evmScriptFactory": "eth:0x1F809D2cb72a5Ab13778811742050eDa876129b6",
             "creator": "eth:0xe2A682A9722354D825d1BbDF372cC86B2ea82c8C",
             "duration": 259200,
-            "startDate": 1797239435,
-            "snapshotBlock": 26627531,
+            "startDate": 1797524255,
+            "snapshotBlock": 26651204,
             "objectionsThreshold": 50,
             "objectionsAmount": 0,
-            "evmScriptHash": "0xd49d3b976bc48de673ec9b623bdbc85800a01db2c314f84a6e2da4cd0d95120f"
+            "evmScriptHash": "0x81ce673b977df1d709012c6e6670f11357d797d36314f002b82b2e3a8fd5ef9a"
+          },
+          {
+            "id": 1237,
+            "evmScriptFactory": "eth:0xd30Dc38EdEfc21875257e8A3123503075226E14B",
+            "creator": "eth:0xe2A682A9722354D825d1BbDF372cC86B2ea82c8C",
+            "duration": 259200,
+            "startDate": 1797524255,
+            "snapshotBlock": 26651204,
+            "objectionsThreshold": 50,
+            "objectionsAmount": 0,
+            "evmScriptHash": "0x8ee0cb92aaa3bc9203888bea7565dcba74d2aba5c32dd66bb53580cfac5f541b"
           }
         ],
         "governanceToken": "eth:0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32",
@@ -9929,11 +9945,6 @@
     },
     {
       "address": "eth:0xF37FeF00Fe67956E9870114815c42F0Cc18373ce",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0xF3d5Fdb50154B1b3047F311485780Baa1D770492",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -10554,15 +10565,15 @@
               "name": "curated-onchain-v1",
               "lastDepositAt": 1792162907,
               "lastDepositBlock": 26205862,
-              "exitedValidatorsCount": 339305,
+              "exitedValidatorsCount": 344759,
               "priorityExitShareThreshold": 0,
               "maxDepositsPerBlock": 150,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 3890182300491224
+              "validatorsBalanceGwei": 3752066288327111
             },
             "summary": {
-              "totalExitedValidators": 339305,
+              "totalExitedValidators": 344759,
               "totalDepositedValidators": 459720,
               "depositableValidatorsCount": 15917
             }
@@ -10585,7 +10596,7 @@
               "maxDepositsPerBlock": 150,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 160045022924857
+              "validatorsBalanceGwei": 160021886224164
             },
             "summary": {
               "totalExitedValidators": 7079,
@@ -10594,8 +10605,8 @@
             }
           },
           {
-            "nodeOperatorsCount": 649,
-            "activeNodeOperatorsCount": 649,
+            "nodeOperatorsCount": 650,
+            "activeNodeOperatorsCount": 650,
             "state": {
               "id": 3,
               "stakingModuleAddress": "eth:0xdA7dE2ECdDfccC6c3AF10108Db212ACBBf9EA83F",
@@ -10604,19 +10615,19 @@
               "stakeShareLimit": 900,
               "status": 0,
               "name": "Community Staking",
-              "lastDepositAt": 1797081791,
-              "lastDepositBlock": 26614428,
-              "exitedValidatorsCount": 3633,
+              "lastDepositAt": 1797511547,
+              "lastDepositBlock": 26650146,
+              "exitedValidatorsCount": 3853,
               "priorityExitShareThreshold": 1080,
               "maxDepositsPerBlock": 30,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 772869034778243
+              "validatorsBalanceGwei": 769734046221289
             },
             "summary": {
-              "totalExitedValidators": 3633,
-              "totalDepositedValidators": 27722,
-              "depositableValidatorsCount": 3
+              "totalExitedValidators": 3853,
+              "totalDepositedValidators": 27732,
+              "depositableValidatorsCount": 0
             }
           },
           {
@@ -10630,19 +10641,19 @@
               "stakeShareLimit": 10000,
               "status": 0,
               "name": "curated-onchain-v2",
-              "lastDepositAt": 1797263759,
-              "lastDepositBlock": 26629552,
+              "lastDepositAt": 1797601679,
+              "lastDepositBlock": 26657631,
               "exitedValidatorsCount": 273,
               "priorityExitShareThreshold": 10000,
               "maxDepositsPerBlock": 100,
               "minDepositBlockDistance": 75,
               "withdrawalCredentialsType": 2,
-              "validatorsBalanceGwei": 4794770457093453
+              "validatorsBalanceGwei": 4934037538108402
             },
             "summary": {
               "totalExitedValidators": 273,
-              "totalDepositedValidators": 5027,
-              "depositableValidatorsCount": 170
+              "totalDepositedValidators": 5145,
+              "depositableValidatorsCount": 52
             }
           },
           {
@@ -10663,7 +10674,7 @@
               "maxDepositsPerBlock": 30,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 2,
-              "validatorsBalanceGwei": 10173394077323
+              "validatorsBalanceGwei": 11262161591479
             },
             "summary": {
               "totalExitedValidators": 0,
@@ -10675,30 +10686,30 @@
         "getContractVersion": 4,
         "getMaxTopUpPerBlockGwei": 3200000000000,
         "getModuleValidatorsBalance": [
-          "3890182300491224000000000",
-          "160045022924857000000000",
-          "772869034778243000000000",
-          "4794770457093453000000000",
-          "10173394077323000000000"
+          "3752066288327111000000000",
+          "160021886224164000000000",
+          "769734046221289000000000",
+          "4934037538108402000000000",
+          "11262161591479000000000"
         ],
         "getStakingFeeAggregateDistribution": {
-          "modulesFee": "4022899802873818188",
-          "treasuryFee": "5977100197126181808",
+          "modulesFee": "4029188180259270122",
+          "treasuryFee": "5970811819740729873",
           "basePrecision": "100000000000000000000"
         },
         "getStakingModuleActiveValidatorsCount": [
-          120415, 5000, 24089, 4754, 37
+          114961, 5000, 23879, 4872, 37
         ],
         "getStakingModuleIds": [1, 2, 3, 4, 5],
         "getStakingModuleIsActive": [true, true, true, true, true],
         "getStakingModuleIsDepositsPaused": [false, false, false, false, false],
         "getStakingModuleIsStopped": [false, false, false, false, false],
         "getStakingModuleLastDepositBlock": [
-          26205862, 24687607, 26614428, 26629552, 26593645
+          26205862, 24687607, 26650146, 26657631, 26593645
         ],
         "getStakingModuleMaxDepositsPerBlock": [150, 150, 30, 100, 30],
         "getStakingModuleMinDepositBlockDistance": [25, 25, 25, 75, 25],
-        "getStakingModuleNonce": [19314, 1130, 7691, 1125, 154],
+        "getStakingModuleNonce": [19318, 1130, 7884, 1139, 154],
         "getStakingModules": [
           {
             "id": 1,
@@ -10710,12 +10721,12 @@
             "name": "curated-onchain-v1",
             "lastDepositAt": 1792162907,
             "lastDepositBlock": 26205862,
-            "exitedValidatorsCount": 339305,
+            "exitedValidatorsCount": 344759,
             "priorityExitShareThreshold": 0,
             "maxDepositsPerBlock": 150,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 3890182300491224
+            "validatorsBalanceGwei": 3752066288327111
           },
           {
             "id": 2,
@@ -10732,7 +10743,7 @@
             "maxDepositsPerBlock": 150,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 160045022924857
+            "validatorsBalanceGwei": 160021886224164
           },
           {
             "id": 3,
@@ -10742,14 +10753,14 @@
             "stakeShareLimit": 900,
             "status": 0,
             "name": "Community Staking",
-            "lastDepositAt": 1797081791,
-            "lastDepositBlock": 26614428,
-            "exitedValidatorsCount": 3633,
+            "lastDepositAt": 1797511547,
+            "lastDepositBlock": 26650146,
+            "exitedValidatorsCount": 3853,
             "priorityExitShareThreshold": 1080,
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 772869034778243
+            "validatorsBalanceGwei": 769734046221289
           },
           {
             "id": 4,
@@ -10759,14 +10770,14 @@
             "stakeShareLimit": 10000,
             "status": 0,
             "name": "curated-onchain-v2",
-            "lastDepositAt": 1797263759,
-            "lastDepositBlock": 26629552,
+            "lastDepositAt": 1797601679,
+            "lastDepositBlock": 26657631,
             "exitedValidatorsCount": 273,
             "priorityExitShareThreshold": 10000,
             "maxDepositsPerBlock": 100,
             "minDepositBlockDistance": 75,
             "withdrawalCredentialsType": 2,
-            "validatorsBalanceGwei": 4794770457093453
+            "validatorsBalanceGwei": 4934037538108402
           },
           {
             "id": 5,
@@ -10783,29 +10794,29 @@
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 2,
-            "validatorsBalanceGwei": 10173394077323
+            "validatorsBalanceGwei": 11262161591479
           }
         ],
         "getStakingModulesCount": 5,
         "getStakingModuleStateAccounting": [
           {
-            "validatorsBalanceGwei": 3890182300491224,
-            "exitedValidatorsCount": 339305
+            "validatorsBalanceGwei": 3752066288327111,
+            "exitedValidatorsCount": 344759
           },
           {
-            "validatorsBalanceGwei": 160045022924857,
+            "validatorsBalanceGwei": 160021886224164,
             "exitedValidatorsCount": 7079
           },
           {
-            "validatorsBalanceGwei": 772869034778243,
-            "exitedValidatorsCount": 3633
+            "validatorsBalanceGwei": 769734046221289,
+            "exitedValidatorsCount": 3853
           },
           {
-            "validatorsBalanceGwei": 4794770457093453,
+            "validatorsBalanceGwei": 4934037538108402,
             "exitedValidatorsCount": 273
           },
           {
-            "validatorsBalanceGwei": 10173394077323,
+            "validatorsBalanceGwei": 11262161591479,
             "exitedValidatorsCount": 0
           }
         ],
@@ -10870,14 +10881,14 @@
             "minDepositBlockDistance": 25
           },
           {
-            "lastDepositAt": 1797081791,
-            "lastDepositBlock": 26614428,
+            "lastDepositAt": 1797511547,
+            "lastDepositBlock": 26650146,
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25
           },
           {
-            "lastDepositAt": 1797263759,
-            "lastDepositBlock": 26629552,
+            "lastDepositAt": 1797601679,
+            "lastDepositBlock": 26657631,
             "maxDepositsPerBlock": 100,
             "minDepositBlockDistance": 75
           },
@@ -10906,17 +10917,17 @@
           ],
           "stakingModuleIds": [1, 2, 3, 4, 5],
           "stakingModuleFees": [
-            "1414165059102628882",
-            "132982430022826685",
-            "481636356707244051",
-            "1992002672539579526",
-            2113284501539044
+            "1364087015582371726",
+            "132975888367111092",
+            "479728450047622196",
+            "2050057152643296819",
+            2339673618868289
           ],
-          "totalFee": "9999999999999999996",
+          "totalFee": "9999999999999999995",
           "precisionPoints": "100000000000000000000"
         },
         "getTotalFeeE4Precision": 999,
-        "getTotalModulesValidatorsBalance": "9628040209365100000000000",
+        "getTotalModulesValidatorsBalance": "9627121920472445000000000",
         "getWithdrawalCredentials": "0x010000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
         "INITIAL_DEPOSIT_SIZE": "32000000000000000000",
         "LIDO": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
@@ -19586,8 +19597,8 @@
     "lido/wstETH": "0x9b708a05879c062566a96f737bd9998af0ceda3a51a54456a93cd24fd4c4dfdf",
     "lido/WstETHReferralStaker": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0x4528ba20af0e3e023d4213c253e775c8404953dade77a4370873f021c3e0db0f",
+  "usedBlockNumbers": { "ethereum": 26658221 },
+  "permissionsConfigHash": "0xe5548025b59e564cf95c54484b590278f51daf0a56a10cf0c460b2ba13862ba4",
   "permissions": {
     "eth:0x0194Ab59A22b6787ef7529954142B269824551d2": {
       "receivedPermissions": [

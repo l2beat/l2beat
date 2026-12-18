@@ -1,6 +1,6 @@
 {
   "name": "hashkey",
-  "timestamp": 1791965742,
+  "timestamp": 1797610202,
   "configHash": "0xe1d2cbcff7382821a6b6becaa9678339ac420d416a97d59a6e010631d82862a3",
   "entries": [
     {
@@ -61,7 +61,7 @@
       "template": "opstack/DisputeGameFactory",
       "sourceHashes": [
         "0x7913a1d7d0c47796c94eb6f8fd87a89ae9f2716eda57c9be4fd2b27c70bed617",
-        "0x71f885d54da5ae8946517f732e71a54a05ab52a31144d3f43ed472f9388388dd"
+        "0x62241120a080fd6bc8d1e6fb0a4365148bc59dfcb33c7703b2afcd0a61408f96"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them.",
@@ -78,20 +78,30 @@
         "$admin": "eth:0x7986eD289935A0F47FC434C00cDE309fE2c51f1C",
         "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
-        "$implementation": "eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D",
+        "$implementation": "eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c",
         "$pastUpgrades": [
           [
             "2024-12-16T11:07:59.000Z",
             "0x2127945406db892b80c53ecca4038f8cd8a09bf34609bedab1abbeec104b985e",
             ["eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D"]
+          ],
+          [
+            "2026-12-16T02:35:11.000Z",
+            "0x3caa7586d141331da3083bf196ca812319fe7033f993a5c29c782acd081c4bff",
+            ["eth:0xDaE06e9361BB1D8B8e3b3c2a3d1c4627E425ae62"]
+          ],
+          [
+            "2026-12-16T02:36:35.000Z",
+            "0xe147e5de61541919210db00b73883a792ea3e12788f675cbf6e80fd831d85f51",
+            ["eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 3,
         "challengerFromDGF": "UNRESOLVED",
         "game1337": "eth:0x0000000000000000000000000000000000000000",
         "game2000": "eth:0x0000000000000000000000000000000000000000",
         "game42": "eth:0x0000000000000000000000000000000000000000",
-        "gameCount": 1722,
+        "gameCount": 3281,
         "gameImpls": [
           "eth:0xC3E7f3606aeAC543bD268a637c6847E92d69B8aA",
           "eth:0xE38135e20BA018a5542C83De258d80d6883Da8A3",
@@ -103,11 +113,14 @@
         ],
         "initBondGame42": 0,
         "initBonds": [0, 0, 0, 0, 0],
-        "owner": "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c",
-        "permissionedGameArgs": "EXPECT_REVERT",
-        "permissionedGamesTotal": 1722,
+        "initVersion": 1,
+        "owner": "eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696",
+        "permissionedGameArgs": "0x",
+        "permissionedGamesTotal": 3281,
         "proposerFromDGF": "UNRESOLVED",
-        "version": "1.0.1-beta.1",
+        "proxyAdmin": "eth:0x7986eD289935A0F47FC434C00cDE309fE2c51f1C",
+        "proxyAdminOwner": "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f",
+        "version": "1.4.0",
         "wethFromDGF": "UNRESOLVED"
       },
       "fieldMeta": {
@@ -121,7 +134,7 @@
       },
       "implementationNames": {
         "eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50": "Proxy",
-        "eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D": "DisputeGameFactory"
+        "eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c": "DisputeGameFactory"
       },
       "usedTypes": [
         { "typeCaster": "SliceAddress", "arg": { "offset": 124 } },
@@ -679,7 +692,7 @@
         ],
         "$upgradeCount": 1,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292621476",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292621537",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -751,14 +764,24 @@
             "2024-12-16T11:08:11.000Z",
             "0xe2e1492dc5adea04088b786ca327df8addc15e95b1714c442dc9aee0b96da2ea",
             ["eth:0xB8566D805b8DD2E2EC41542A2dc4Af96855f75d8"]
+          ],
+          [
+            "2026-12-16T02:38:11.000Z",
+            "0x72aff06101e205cce6f8beb9ce2b29bd0af4e5ac2f314edb7e6f49d31cc75eea",
+            ["eth:0x914C18ABD79bdeA98135457A8169F13359F93289"]
+          ],
+          [
+            "2026-12-16T02:39:23.000Z",
+            "0x5971030622517f40ad80c44985d7c34e9be654f24e429db21d6e7b75c1ccf2b1",
+            ["eth:0xB8566D805b8DD2E2EC41542A2dc4Af96855f75d8"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 3,
         "config": "eth:0xfd1255b6c09D939E7F3896A16C32CDBCD6F8B40A",
         "decimals": 18,
         "delay": 604800,
         "name": "Wrapped Ether",
-        "owner": "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c",
+        "owner": "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f",
         "symbol": "WETH",
         "totalSupply": 0,
         "version": "1.1.1-beta.2"
@@ -1126,15 +1149,15 @@
           ]
         ],
         "$upgradeCount": 3,
-        "balance": "75824829935749654817874724",
+        "balance": "75832262429859165252023427",
         "disputeGameFactory": "eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50",
         "disputeGameFinalityDelaySeconds": 302400,
         "guardian": "eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9",
         "l2Sender": "eth:0x000000000000000000000000000000000000dEaD",
         "params": {
           "prevBaseFee": 1000000000,
-          "prevBoughtGas": 100000,
-          "prevBlockNum": 26181982
+          "prevBoughtGas": 200000,
+          "prevBlockNum": 26656439
         },
         "paused": false,
         "proofMaturityDelaySeconds": 302400,
@@ -1552,32 +1575,6 @@
     "eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9": [
       "constructor(address _singleton)"
     ],
-    "eth:0x71442A5586bde0f5EfD6588D01c2B2820D9D236D": [
-      "constructor()",
-      "error GameAlreadyExists(bytes32 uuid)",
-      "error IncorrectBondAmount()",
-      "error NoImplementation(uint32 gameType)",
-      "event DisputeGameCreated(address indexed disputeProxy, uint32 indexed gameType, bytes32 indexed rootClaim)",
-      "event ImplementationSet(address indexed impl, uint32 indexed gameType)",
-      "event InitBondUpdated(uint32 indexed gameType, uint256 indexed newBond)",
-      "event Initialized(uint8 version)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)",
-      "function findLatestGames(uint32 _gameType, uint256 _start, uint256 _n) view returns (tuple(uint256 index, bytes32 metadata, uint64 timestamp, bytes32 rootClaim, bytes extraData)[] games_)",
-      "function gameAtIndex(uint256 _index) view returns (uint32 gameType_, uint64 timestamp_, address proxy_)",
-      "function gameCount() view returns (uint256 gameCount_)",
-      "function gameImpls(uint32) view returns (address)",
-      "function games(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) view returns (address proxy_, uint64 timestamp_)",
-      "function getGameUUID(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) pure returns (bytes32 uuid_)",
-      "function initBonds(uint32) view returns (uint256)",
-      "function initialize(address _owner)",
-      "function owner() view returns (address)",
-      "function renounceOwnership()",
-      "function setImplementation(uint32 _gameType, address _impl)",
-      "function setInitBond(uint32 _gameType, uint256 _initBond)",
-      "function transferOwnership(address newOwner)",
-      "function version() view returns (string)"
-    ],
     "eth:0x7447b25b91336127042CC6899B2C15668a1Ab8BA": [
       "constructor(address _oracle)",
       "error InvalidMemoryProof()",
@@ -1608,6 +1605,45 @@
     ],
     "eth:0x899F07862D3A03F70E07b7f01183934b485d2e97": [
       "constructor(address _addressManager, string _implementationName)"
+    ],
+    "eth:0xa3dC45E5F983b510458ffD496f2cb4c19BdE422c": [
+      "constructor()",
+      "error GameAlreadyExists(bytes32 uuid)",
+      "error IncorrectBondAmount()",
+      "error NoImplementation(uint32 gameType)",
+      "error ProxyAdminOwnedBase_NotProxyAdmin()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOrProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_NotResolvedDelegateProxy()",
+      "error ProxyAdminOwnedBase_NotSharedProxyAdminOwner()",
+      "error ProxyAdminOwnedBase_ProxyAdminNotFound()",
+      "error ReinitializableBase_ZeroInitVersion()",
+      "event DisputeGameCreated(address indexed disputeProxy, uint32 indexed gameType, bytes32 indexed rootClaim)",
+      "event ImplementationArgsSet(uint32 indexed gameType, bytes args)",
+      "event ImplementationSet(address indexed impl, uint32 indexed gameType)",
+      "event InitBondUpdated(uint32 indexed gameType, uint256 indexed newBond)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function create(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) payable returns (address proxy_)",
+      "function findLatestGames(uint32 _gameType, uint256 _start, uint256 _n) view returns (tuple(uint256 index, bytes32 metadata, uint64 timestamp, bytes32 rootClaim, bytes extraData)[] games_)",
+      "function gameArgs(uint32) view returns (bytes)",
+      "function gameAtIndex(uint256 _index) view returns (uint32 gameType_, uint64 timestamp_, address proxy_)",
+      "function gameCount() view returns (uint256 gameCount_)",
+      "function gameImpls(uint32) view returns (address)",
+      "function games(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) view returns (address proxy_, uint64 timestamp_)",
+      "function getGameUUID(uint32 _gameType, bytes32 _rootClaim, bytes _extraData) pure returns (bytes32 uuid_)",
+      "function initBonds(uint32) view returns (uint256)",
+      "function initVersion() view returns (uint8)",
+      "function initialize(address _owner)",
+      "function owner() view returns (address)",
+      "function proxyAdmin() view returns (address)",
+      "function proxyAdminOwner() view returns (address)",
+      "function renounceOwnership()",
+      "function setImplementation(uint32 _gameType, address _impl)",
+      "function setImplementation(uint32 _gameType, address _impl, bytes _args)",
+      "function setInitBond(uint32 _gameType, uint256 _initBond)",
+      "function transferOwnership(address newOwner)",
+      "function version() view returns (string)"
     ],
     "eth:0xB8566D805b8DD2E2EC41542A2dc4Af96855f75d8": [
       "constructor(uint256 _delay)",
@@ -2027,8 +2063,8 @@
     "opstack/SuperchainConfigFake": "0x159f809db0f23240c435b95879e5d69a807ac5f4bedb61ce4bdb57dcd4a92ccc",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26189479 },
-  "permissionsConfigHash": "0x344d354018772615fb21d605d0dfaad23256e8db9c1cb50cbde59de16a29ab64",
+  "usedBlockNumbers": { "ethereum": 26658337 },
+  "permissionsConfigHash": "0x53b1a1a925d66ba20bd9e30c1232e98cd9904307ea28ee34da255d3382060864",
   "permissions": {
     "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f": {
       "receivedPermissions": [
@@ -2040,6 +2076,12 @@
           "via": [
             { "address": "eth:0x7986eD289935A0F47FC434C00cDE309fE2c51f1C" }
           ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xBb70D595147A141e268532BFEF61A8c25054d26D",
+          "description": "can pull funds from the contract in case of emergency.",
+          "role": ".owner"
         },
         {
           "permission": "upgrade",
@@ -2142,6 +2184,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50",
+          "description": "set the dispute game implementation and initial bond for any game type.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x43F8DeFe3E9286D152E91BB16a248808E7247198",
           "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
           "role": ".owner"
@@ -2150,18 +2198,6 @@
     },
     "eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c": {
       "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x04Ec030f362CE5A0b5Fe2d4B4219f287C2EBDE50",
-          "description": "set the dispute game implementation and initial bond for any game type.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xBb70D595147A141e268532BFEF61A8c25054d26D",
-          "description": "can pull funds from the contract in case of emergency.",
-          "role": ".owner"
-        },
         {
           "permission": "interact",
           "from": "eth:0xd9c31D15f2c649e525C2574bC025b3CAafAaf6fe",

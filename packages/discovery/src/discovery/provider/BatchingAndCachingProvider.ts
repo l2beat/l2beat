@@ -17,6 +17,7 @@ import type { CacheEntry } from './DiscoveryCache'
 import type { RawProviders } from './IProvider'
 import {
   HELD_TOKENS_FILTER_MAX,
+  isLogRangeTooLarge,
   type LowLevelProvider,
   type RawContractDeployment,
 } from './LowLevelProvider'
@@ -955,7 +956,7 @@ async function getAllLogs(
   try {
     return await provider.getLogs(address, topics, fromBlock, toBlock)
   } catch (e) {
-    if (e instanceof Error && isRangeTooLarge(e)) {
+    if (e instanceof Error && isLogRangeTooLarge(e.message)) {
       const midPoint = fromBlock + Math.floor((toBlock - fromBlock) / 2)
       const [a, b] = await Promise.all([
         getAllLogs(provider, address, topics, fromBlock, midPoint),
@@ -965,16 +966,6 @@ async function getAllLogs(
     }
     throw e
   }
-}
-
-// Alchemy answers a range that is too slow to scan, rather than too big to
-// return, with a timeout that asks for a smaller range; splitting helps
-// with both.
-function isRangeTooLarge(error: Error): boolean {
-  return (
-    error.message.includes('Log response size exceeded') ||
-    error.message.includes('Consider reducing your block range')
-  )
 }
 
 // The error itself is not logged: ethers puts the RPC URL in it, API key
