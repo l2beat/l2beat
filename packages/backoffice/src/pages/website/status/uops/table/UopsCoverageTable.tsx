@@ -35,7 +35,7 @@ export function UopsCoverageTable({
     ],
     initialPageSizeOption: 'all',
     getRowId,
-    searchPlaceholder: 'Search chains, selectors and contracts',
+    searchPlaceholder: 'Search projects, selectors and contracts',
   })
 
   const selected = data.find((row) => getRowId(row) === selectedRowId)

@@ -10,11 +10,10 @@ import {
 const columnHelper = createColumnHelper<UopsCoverageRow>()
 
 export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
-  columnHelper.accessor((row) => row.projectId ?? row.chain, {
-    id: 'chain',
-    header: 'Chain',
+  columnHelper.accessor('projectId', {
+    header: 'Project',
     cell: ({ getValue }) => <span className="font-medium">{getValue()}</span>,
-    meta: { csvHeader: 'Chain', filter: { kind: 'select' } },
+    meta: { csvHeader: 'Project', filter: { kind: 'select' } },
   }),
   columnHelper.accessor('kind', {
     header: 'Kind',
@@ -27,7 +26,7 @@ export const uopsCoverageColumns: TableOptions<UopsCoverageRow>['columns'] = [
     ),
     meta: { csvHeader: 'Selector' },
   }),
-  columnHelper.accessor((row) => row.analysis.signature ?? '', {
+  columnHelper.accessor((row) => row.signature ?? '', {
     id: 'signature',
     header: 'Method',
     cell: ({ getValue }) => (

@@ -20,8 +20,8 @@ import { DayTxsCountService } from './services/txs/DayTxsCountService'
 import { SlotTxsCountService } from './services/txs/SlotTxsCountService'
 import { createActivityTrpcRouter } from './trpc/router'
 import { SignatureDatabase } from './trpc/SignatureDatabase'
+import { UopsCoverageCleaner } from './UopsCoverageCleaner'
 import { UopsCoverageNotifier } from './UopsCoverageNotifier'
-import { UopsCoverageWriter } from './UopsCoverageWriter'
 import { assessCount } from './utils/assessCount'
 
 export function initActivityModule({
@@ -69,10 +69,6 @@ export function initActivityModule({
             assessCount: assessCount(project.activityConfig.adjustCount),
           },
           logger,
-        )
-        providers.uopsCoverage.setAdjustment(
-          project.chainName,
-          assessCount(project.activityConfig.adjustCount),
         )
 
         const rpc = project.followHead
@@ -229,11 +225,7 @@ export function initActivityModule({
 
   // also with no follower, so blocks stored before it was turned off go too
   const cleaner = new LiveActivityCleaner(database, logger)
-  const uopsCoverageWriter = new UopsCoverageWriter(
-    providers.uopsCoverage,
-    database,
-    logger,
-  )
+  const uopsCoverageCleaner = new UopsCoverageCleaner(database, logger)
   const uopsNotifications = config.notifications && config.notifications.uops
   const uopsCoverageNotifier = uopsNotifications
     ? new UopsCoverageNotifier(
@@ -264,7 +256,7 @@ export function initActivityModule({
         }),
       )
       cleaner.start()
-      uopsCoverageWriter.start()
+      uopsCoverageCleaner.start()
       uopsCoverageNotifier?.start()
       for (const follower of headFollowers) {
         follower.start()

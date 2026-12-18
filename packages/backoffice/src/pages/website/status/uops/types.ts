@@ -2,17 +2,16 @@ import type { BackendRouterOutputs } from '@l2beat/backend/trpc'
 
 export type UopsCoverage = BackendRouterOutputs['activity']['uopsCoverage']
 export type UopsCoverageRow = UopsCoverage['rows'][number]
+export type UopsGap = BackendRouterOutputs['activity']['uopsGap']
 
 /** What fixing the row starts from */
 export function getNextStep(row: UopsCoverageRow): string {
   if (row.kind === 'contract') return 'check the contract'
-  if (row.ruleExists) return 'fix the rule'
-  if (row.analysis.missing === 'too rare to analyse') return 'too rare'
-  return row.analysis.rule ? 'draft rule' : 'account code'
+  return row.ruleExists ? 'fix the rule' : 'write a rule'
 }
 
 export function getRowId(row: UopsCoverageRow): string {
-  return `${row.chain}:${row.kind}:${row.contract}:${row.selector}`
+  return `${row.projectId}:${row.kind}:${row.contract}:${row.selector}`
 }
 
 export function formatShare(share: number | undefined): string {

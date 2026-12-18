@@ -349,11 +349,10 @@ describe(RpcUopsAnalyzer.name, () => {
   })
 
   // Why: nobody reviews UOPS coverage by hand, so the counter itself has to
-  // report each call it counts as one only because it does not read it,
+  // tell each call it counts as one only because it does not read it,
   // without changing the published count.
-  describe('reporting what it cannot read', () => {
-    it('reports user operations sent to account methods no rule reads', () => {
-      const { analyzer, unread, counted } = observed()
+  describe('telling what it cannot read', () => {
+    it('returns the user operations sent to account methods no rule reads, per gap', () => {
       const known = encodeFunctionData({
         abi: parseAbi(['function execute(address,uint256,bytes)']),
         args: [ADDRESS, 0n, '0x'],
@@ -367,30 +366,40 @@ describe(RpcUopsAnalyzer.name, () => {
             data: handleOps([known, '0xdeadbeef00']),
             hash: '0xbundle',
           },
+          {
+            to: ENTRY_POINT_ADDRESS_0_7_0,
+            data: handleOps(['0xdeadbeef01']),
+            hash: '0xother',
+          },
         ],
       })
 
-      const result = analyzer.calculateUops(block)
+      const result = new RpcUopsAnalyzer().analyze(block)
 
-      expect(result).toEqual(2)
-      expect(unread).toEqual([
-        {
-          kind: 'account',
-          to: ADDRESS,
-          selector: '0xdeadbeef',
-          calldata: '0xdeadbeef00',
-        },
-      ])
-      expect(counted).toEqual([2])
+      expect(result).toEqual({
+        uops: 3,
+        unreadUops: [
+          {
+            kind: 'account',
+            contract: '',
+            selector: '0xdeadbeef',
+            count: 2,
+            missed: 0,
+            exampleTxHash: '0xbundle',
+            exampleAccount: ADDRESS,
+            exampleCalldata: '0xdeadbeef00',
+          },
+        ],
+      })
     })
 
     // Why: EntryPoint v0.9 went uncounted because the counter only reads
     // EntryPoints on its list, and nothing said so.
-    it('reports a bundle sent to an EntryPoint it does not list', () => {
-      const { analyzer, unread } = observed()
+    it('tells a bundle sent to an EntryPoint it does not list', () => {
+      const unread: UnreadCall[] = []
       const data = handleOps(['0xdeadbeef00'])
 
-      const count = analyzer.mapTransaction(
+      const count = new RpcUopsAnalyzer().mapTransaction(
         { to: UNLISTED, data, hash: '0x1' },
         (call) => unread.push(call),
       )
@@ -402,62 +411,101 @@ describe(RpcUopsAnalyzer.name, () => {
           to: UNLISTED,
           selector: '0x765e827f',
           calldata: data,
-          entries: 1,
+          missed: 0,
         },
       ])
     })
 
-    // Why: a contract gap's share is what its batches held, so the count of
-    // entries has to hold for every batching method, MultiSend's packed bytes
-    // included.
-    it('counts the entries of an unlisted batch', () => {
-      const { analyzer, unread } = observed()
-      const packed = encodePacked(
-        [
-          'uint8',
-          'address',
-          'uint256',
-          'uint256',
-          'bytes',
-          'uint8',
-          'address',
-          'uint256',
-          'uint256',
-          'bytes',
-        ],
-        [0, ADDRESS, 0n, 2n, '0x1234', 0, ADDRESS, 0n, 0n, '0x'],
-      )
-      const multiSend = encodeFunctionData({
-        abi: parseAbi(['function multiSend(bytes transactions)']),
-        args: [packed],
-      })
-      const tryAggregate = encodeFunctionData({
+    // Why: a contract gap's share is what listing the contract would add,
+    // and counting only the batch's own entries showed zero for a v0.6
+    // bundle whose one operation deploys an account and makes three calls.
+    it('tells what the counter would add for an unlisted batch, nested calls included', () => {
+      const unread: UnreadCall[] = []
+      const executeBatch = encodeFunctionData({
         abi: parseAbi([
-          'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+          'function executeBatch(address[] addresses, bytes[] inputs)',
         ]),
         args: [
-          false,
+          [ADDRESS, ADDRESS, ADDRESS],
+          ['0x12345678', '0x12345678', '0x12345678'],
+        ],
+      })
+      const handleAggregatedOps = encodeFunctionData({
+        abi: parseAbi([
+          'struct UserOp { address sender; uint256 nonce; bytes initCode; bytes callData; uint256 callGasLimit; uint256 verificationGasLimit; uint256 preVerificationGas; uint256 maxFeePerGas; uint256 maxPriorityFeePerGas; bytes paymasterAndData; bytes signature; }',
+          'struct OpsPerAggregator { UserOp[] userOps; address aggregator; bytes signature; }',
+          'function handleAggregatedOps(OpsPerAggregator[] opsPerAggregator, address beneficiary)',
+        ]),
+        args: [
           [
-            { target: ADDRESS, callData: '0x' },
-            { target: ADDRESS, callData: '0x' },
-            { target: ADDRESS, callData: '0x' },
+            {
+              userOps: [
+                {
+                  sender: ADDRESS,
+                  nonce: 0n,
+                  initCode: '0xabcdef',
+                  callData: executeBatch,
+                  callGasLimit: 0n,
+                  verificationGasLimit: 0n,
+                  preVerificationGas: 0n,
+                  maxFeePerGas: 0n,
+                  maxPriorityFeePerGas: 0n,
+                  paymasterAndData: EMPTY,
+                  signature: EMPTY,
+                },
+              ],
+              aggregator: ADDRESS,
+              signature: EMPTY,
+            },
           ],
+          ADDRESS,
+        ],
+      })
+      const multiSend = encodeFunctionData({
+        abi: parseAbi(['function multiSend(bytes transactions)']),
+        args: [
+          encodePacked(
+            [
+              'uint8',
+              'address',
+              'uint256',
+              'uint256',
+              'bytes',
+              'uint8',
+              'address',
+              'uint256',
+              'uint256',
+              'bytes',
+            ],
+            [0, ADDRESS, 0n, 2n, '0x1234', 0, ADDRESS, 0n, 0n, '0x'],
+          ),
         ],
       })
 
-      for (const data of [multiSend, tryAggregate]) {
-        analyzer.mapTransaction({ to: UNLISTED, data, hash: '0x1' }, (call) =>
-          unread.push(call),
+      const analyzer = new RpcUopsAnalyzer()
+      for (const data of [handleAggregatedOps, multiSend]) {
+        const count = analyzer.mapTransaction(
+          { to: UNLISTED, data, hash: '0x1' },
+          (call) => unread.push(call),
         )
+        // The published count stays one until the contract is checked
+        expect(count).toEqual(1)
       }
 
-      expect(unread.map((call) => call.entries)).toEqual([2, 3])
+      expect(unread.map((call) => call.missed)).toEqual([3, 1])
+      expect(
+        analyzer.mapTransaction({
+          to: ENTRY_POINT_ADDRESS_0_6_0,
+          data: handleAggregatedOps,
+          hash: '0x1',
+        }),
+      ).toEqual(4)
     })
 
-    it('does not report a batching method it reads', () => {
-      const { analyzer, unread } = observed()
+    it('does not tell a batching method it reads', () => {
+      const unread: UnreadCall[] = []
 
-      analyzer.mapTransaction(
+      new RpcUopsAnalyzer().mapTransaction(
         {
           to: MULTICALL_V3,
           data: MULTICALL_V3_AGGREGATE3_OF_4_CALLS,
@@ -469,11 +517,11 @@ describe(RpcUopsAnalyzer.name, () => {
       expect(unread).toEqual([])
     })
 
-    // Why: four bytes clash by chance, and a report should be a real batch.
-    it('does not report a batching selector whose calldata does not decode', () => {
-      const { analyzer, unread } = observed()
+    // Why: four bytes clash by chance, and a gap should be a real batch.
+    it('does not tell a batching selector whose calldata does not decode', () => {
+      const unread: UnreadCall[] = []
 
-      analyzer.mapTransaction(
+      new RpcUopsAnalyzer().mapTransaction(
         { to: UNLISTED, data: '0x765e827f1234', hash: '0x1' },
         (call) => unread.push(call),
       )
@@ -490,18 +538,6 @@ const ADDRESS: Hex = '0x0000000000000000000000000000000000000001'
 const UNLISTED = '0x00000000000000000000000000000000000000ee'
 const EMPTY: Hex = '0x'
 const ZERO_WORD: Hex = `0x${'0'.repeat(64)}`
-
-function observed() {
-  const unread: UnreadCall[] = []
-  const counted: number[] = []
-  const analyzer = new RpcUopsAnalyzer({
-    onAnalyzed: (_, uops, calls) => {
-      counted.push(uops)
-      unread.push(...calls.map(({ call }) => call))
-    },
-  })
-  return { analyzer, unread, counted }
-}
 
 function handleOps(callDatas: Hex[]): Hex {
   return encodeFunctionData({

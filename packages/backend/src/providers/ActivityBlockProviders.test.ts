@@ -49,6 +49,7 @@ describe(StandardActivityBlockProvider.name, () => {
     })
     const uopsAnalyzer = mockObject<UopsAnalyzer>({
       calculateUops: mockFn().returnsOnce(5),
+      analyze: undefined,
     })
     const provider = new StandardActivityBlockProvider(
       blockProvider,
