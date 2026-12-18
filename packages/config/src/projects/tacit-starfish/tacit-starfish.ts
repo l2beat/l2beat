@@ -80,7 +80,7 @@ assert(
       'TimelockExecutor',
       'opsForwardEnabled',
     ),
-  'The ops multisig must run a call 1 hour after 2 of 5 owners sign, or at once with all 5',
+  'The ops multisig must run a call 1 hour after 2 of 5 owners sign, or immediately with all 5',
 )
 const VERIFIERS = discovery.getContractValue<string[]>(
   'TacitBlocksV2',
@@ -169,7 +169,7 @@ const skipAfter = duration(SKIP_AFTER)
 const reclaimAfter = duration(RECLAIM_AFTER)
 const seatExitDelay = duration(EXIT_DELAY)
 const seatStake = SEAT_STAKE.toLocaleString('en-US')
-const opsApproval = `${duration(OPS_DELAY)} after ${OPS_THRESHOLD} of its ${OPS_OWNERS} owners sign, or at once if all ${OPS_OWNERS} sign`
+const opsApproval = `${duration(OPS_DELAY)} after ${OPS_THRESHOLD} of its ${OPS_OWNERS} owners sign, or immediately if all ${OPS_OWNERS} sign`
 
 // The commit whose block programs rebuild to the keys in the onchain verifiers.
 const TACIT_TREE = `${TACIT_REPOSITORY}/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78`
@@ -210,7 +210,7 @@ export const tacitStarfish: ScalingProject = {
     },
     liveness: {
       explanation:
-        'Tacit Starfish is a ZK rollup that posts state diffs to Ethereum. A block is final once Ethereum accepts the transaction that posts it. That transaction checks the SP1 proof. The Ziren proof is larger, so it is checked in earlier transactions.',
+        'Tacit Starfish is a ZK rollup that posts state diffs to Ethereum. A block is final when Ethereum accepts the transaction that posts it. That transaction checks the SP1 proof. The Ziren proof is larger, so it is checked in earlier transactions.',
     },
   },
   proofSystem: {
@@ -295,11 +295,11 @@ export const tacitStarfish: ScalingProject = {
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
-      description: `A user can post a spend on Ethereum if the leader leaves it out. It is then public. Blocks must take it once it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
+      description: `A user can post a spend on Ethereum if the leader leaves it out. It is then public. Blocks must take it after it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
     },
     proposerFailure: {
       ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),
-      description: `Anyone may submit a block once ${leaderWindow} have passed since the last one. A block needs a Ziren and an SP1 proof, and the code of both provers is published. If blocks stop anyway, users can force a spend through Ethereum. Once it has been overdue for 30 days, anyone can freeze the chain, and users withdraw with Merkle proofs.`,
+      description: `Anyone may submit a block if ${leaderWindow} have passed since the last one. A block needs a Ziren and an SP1 proof, and the code of both provers is published. If blocks stop anyway, users can force a spend through Ethereum. After it has been overdue for 30 days, anyone can freeze the chain, and users withdraw with Merkle proofs.`,
     },
   },
   stage: getRollupStage(
@@ -364,7 +364,7 @@ export const tacitStarfish: ScalingProject = {
     },
     forceTransactions: {
       name: 'Users can force spends through Ethereum',
-      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order once they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned. A forced spend is public, with the address that posted it.`,
+      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned. A forced spend is public, with the address that posted it.`,
       references: [
         {
           title: 'TacitBlocksV2.sol on Etherscan',
@@ -393,7 +393,7 @@ export const tacitStarfish: ScalingProject = {
       },
       {
         name: 'Exit without a prover',
-        description: `Anyone can freeze the chain for good once a forced spend has been overdue for 30 days and blocks have stopped for 8 days or keep skipping spends. If blocks still land but serve the queue too slowly, the wait grows by 7.5 minutes for each spend queued ahead, up to 335 more days. A chain with no forced spend never freezes. Once it is frozen, each user reveals two keys that identify their notes, waits 1 day, and proves each note with Merkle proofs to get paid. The user must register this exit 1 hour before revealing the keys, and can do so before the freeze. The keys cannot spend the notes, but they link all past spends of that user. A deposit that no block has taken can be returned after ${reclaimAfter}, or at once after a freeze.`,
+        description: `Anyone can freeze the chain for good when a forced spend has been overdue for 30 days and blocks have stopped for 8 days or keep skipping spends. If blocks still land but serve the queue too slowly, the wait grows by 7.5 minutes for each spend queued ahead, up to 335 more days. A chain with no forced spend never freezes. After the freeze, each user reveals two keys that identify their notes, waits 1 day, and proves each note with Merkle proofs to get paid. The user must register this exit 1 hour before revealing the keys, and can do so before the freeze. The keys cannot spend the notes, but they link all past spends of that user. A deposit that no block has taken can be returned after ${reclaimAfter}, or immediately after a freeze.`,
         references: [
           {
             title: 'TacitBlocksV2.sol on Etherscan',
@@ -417,7 +417,7 @@ export const tacitStarfish: ScalingProject = {
     categories: [
       {
         title: 'Validity proofs',
-        description: `Ethereum accepts a block only if two proofs are valid. Ziren makes a STARK that uses only hashes. It is too large for one transaction, so the Ziren verifier checks it over several earlier transactions. SP1 makes a Groth16 proof over the BN254 curve. ${BN254_ADVISORY} If BN254 is broken, only the Ziren proof keeps invalid blocks out.\n\nBoth prove the same block program, compiled for two virtual machines. One broken proof system does not let an invalid block through, but a broken block program does. The ${OPS_NAME} can remove the SP1 verifier with 7 days of notice. It can remove the Ziren verifier only once the chain is stuck: it has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.`,
+        description: `Ethereum accepts a block only if two proofs are valid. Ziren makes a STARK that uses only hashes. It is too large for one transaction, so the Ziren verifier checks it over several earlier transactions. SP1 makes a Groth16 proof over the BN254 curve. ${BN254_ADVISORY} If BN254 is broken, only the Ziren proof keeps invalid blocks out.\n\nBoth prove the same block program, compiled for two virtual machines. One broken proof system does not let an invalid block through, but a broken block program does. The ${OPS_NAME} can remove the SP1 verifier with 7 days of notice. It can remove the Ziren verifier only when the chain is stuck: it has retired the chain, and a forced spend has waited at least 8 days with no block landing. One verifier always stays, and none can be added.`,
         references: [
           {
             title: 'ZirenBlockVerifier.sol on Etherscan',
@@ -485,12 +485,12 @@ export const tacitStarfish: ScalingProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          description: `All 5 owners of the ${OPS_NAME} can replace TAC inside the chain with a new token at once, or 2 of them after ${formatSeconds(OPS_DELAY, { fullUnit: true })}. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
+          description: `All 5 owners of the ${OPS_NAME} can replace TAC inside the chain with a new token immediately, or 2 of them after ${formatSeconds(OPS_DELAY, { fullUnit: true })}. ETH, DAI and wstETH leave only by a proven block or the exodus.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
           description:
-            'tacit.finance serves the app at each visit and can change it at once, and the page keeps the wallet key for 7 days.',
+            'tacit.finance serves the app at each visit and can change it at any time, and the page keeps the wallet key for 7 days.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
@@ -525,7 +525,7 @@ export const tacitStarfish: ScalingProject = {
     risks: [
       {
         category: 'Funds can be lost if',
-        text: `the ${OPS_NAME} replaces TAC inside the chain with a new token. It can do so once, ${opsApproval}. TAC already deposited then stays locked, and TAC holders are paid in the new token.`,
+        text: `the ${OPS_NAME} replaces TAC inside the chain with a new token. It can do so ${opsApproval}. TAC already deposited then stays locked, and TAC holders are paid in the new token.`,
       },
     ],
     programHashes: [

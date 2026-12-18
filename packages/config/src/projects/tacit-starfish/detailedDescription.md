@@ -24,7 +24,7 @@ All keys derive from one signature of the user's wallet over a fixed message. Wh
 
 ### Post-quantum design
 
-Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. The sign-in undoes this for privacy. The account key comes from a wallet signature, which an attacker who breaks elliptic curves can repeat once that wallet has sent a transaction.
+Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. The sign-in undoes this for privacy. The account key comes from a wallet signature, which an attacker who breaks elliptic curves can repeat after that wallet has sent a transaction.
 
 ### App
 
