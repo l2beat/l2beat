@@ -106,6 +106,7 @@ describeDatabase(UopsCoverageNotifier.name, (db) => {
       {
         ...key,
         firstSeen: DAY,
+        lastSeen: DAY,
         exampleTxHash: '0x1',
         exampleBlockNumber: 1,
         exampleAccount: null,

@@ -72,12 +72,12 @@ export class UopsCoverageNotifier {
         await this.$.discord.sendMessage(message)
       } catch (error) {
         // Not sent, so the next run can claim them again
-        await this.$.db.uopsGaps.releaseAlerts(left.map(toKey))
+        await this.$.db.uopsGaps.releaseAlerts(left.map(toKey), now)
         throw error
       }
       // If this fails the gaps stay claimed, and are told again once the
       // claim is old: a second message is better than none
-      await this.$.db.uopsGaps.markAlertsSent(told.map(toKey), now)
+      await this.$.db.uopsGaps.markAlertsSent(told.map(toKey), now, now)
       left = left.slice(told.length)
     }
     if (untold.length > 0) {

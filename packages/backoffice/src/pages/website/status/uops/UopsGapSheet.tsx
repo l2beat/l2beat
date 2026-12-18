@@ -59,6 +59,8 @@ function Gap({ row }: { row: UopsCoverageRow }) {
     }),
   )
   const analysis = gap?.analysis
+  // The call the calldata below is of, once it is read
+  const example = gap?.example ?? row.example
 
   return (
     <>
@@ -77,15 +79,15 @@ function Gap({ row }: { row: UopsCoverageRow }) {
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4 text-sm">
         <NextStep row={row} gap={gap} />
         <Field label="Example transaction">
-          {row.example.url ? (
-            <ExternalLink className="font-mono" href={row.example.url}>
-              {row.example.txHash}
+          {example.url ? (
+            <ExternalLink className="font-mono" href={example.url}>
+              {example.txHash}
             </ExternalLink>
           ) : (
-            <span className="font-mono">{row.example.txHash}</span>
+            <span className="font-mono">{example.txHash}</span>
           )}{' '}
           <span className="text-muted-foreground">
-            in block {row.example.blockNumber}
+            in block {example.blockNumber}
           </span>
         </Field>
         {row.contract ? (
@@ -93,9 +95,9 @@ function Gap({ row }: { row: UopsCoverageRow }) {
             <span className="font-mono">{row.contract}</span>
           </Field>
         ) : null}
-        {row.example.account ? (
+        {example.account ? (
           <Field label="Smart account">
-            <span className="font-mono">{row.example.account}</span>
+            <span className="font-mono">{example.account}</span>
           </Field>
         ) : null}
         {isLoading ? <LoadingState /> : null}

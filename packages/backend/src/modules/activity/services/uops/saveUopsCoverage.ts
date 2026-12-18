@@ -65,16 +65,21 @@ export async function saveUopsCoverage(
 
       // Blocks ascend, so the last example with calldata is the newest
       const stored = gaps.get(key)
-      if (!stored || call.exampleCalldata !== null) {
-        gaps.set(key, {
-          ...gap,
-          firstSeen: stored?.firstSeen ?? timestamp,
-          exampleTxHash: call.exampleTxHash,
-          exampleBlockNumber: block.number,
-          exampleAccount: call.exampleAccount,
-          exampleCalldata: call.exampleCalldata,
-        })
-      }
+      const example =
+        stored && call.exampleCalldata === null
+          ? stored
+          : {
+              ...gap,
+              exampleTxHash: call.exampleTxHash,
+              exampleBlockNumber: block.number,
+              exampleAccount: call.exampleAccount,
+              exampleCalldata: call.exampleCalldata,
+            }
+      gaps.set(key, {
+        ...example,
+        firstSeen: stored?.firstSeen ?? timestamp,
+        lastSeen: timestamp,
+      })
     }
   }
 

@@ -7,6 +7,8 @@ import type { UnreadUopsKind, UopsGapKey } from './UnreadUopsRepository'
 export interface UopsGapRecord extends UopsGapKey {
   /** The UTC day of the first block it was seen in */
   firstSeen: UnixTime
+  /** The UTC day of the last block it was seen in */
+  lastSeen: UnixTime
   exampleTxHash: string
   exampleBlockNumber: number
   /** The smart account the example user operation called */
@@ -19,8 +21,15 @@ export interface UopsGapRecord extends UopsGapKey {
 export interface UopsGapTotals extends Omit<UopsGapRecord, 'exampleCalldata'> {
   count: number
   missed: number
-  /** The last of the days it was seen on */
+  /** The last of those days it was seen on */
   lastSeen: UnixTime
+}
+
+export interface UopsGapExample extends UopsGapKey {
+  txHash: string
+  blockNumber: number
+  account: string | null
+  calldata: string | null
 }
 
 function toRow(record: UopsGapRecord): Insertable<UopsGap> {
@@ -28,6 +37,7 @@ function toRow(record: UopsGapRecord): Insertable<UopsGap> {
     ...record,
     projectId: record.projectId.toString(),
     firstSeen: UnixTime.toDate(record.firstSeen),
+    lastSeen: UnixTime.toDate(record.lastSeen),
   }
 }
 
@@ -54,6 +64,7 @@ export class UopsGapRepository extends BaseRepository {
             .columns(['projectId', 'kind', 'contract', 'selector'])
             .doUpdateSet({
               firstSeen: sql`least("UopsGap"."firstSeen", excluded."firstSeen")`,
+              lastSeen: sql`greatest("UopsGap"."lastSeen", excluded."lastSeen")`,
               exampleTxHash: newerExample<string>('exampleTxHash'),
               exampleBlockNumber: newerExample<number>('exampleBlockNumber'),
               exampleAccount: newerExample<string | null>('exampleAccount'),
@@ -67,7 +78,7 @@ export class UopsGapRepository extends BaseRepository {
 
   /**
    * The gaps seen on the days, with their counts summed over them. Without
-   * the examples' calldata, which findExample reads for one gap
+   * the examples' calldata, which getExamples reads
    */
   async getSeenInRange(
     fromInclusive: UnixTime,
@@ -111,27 +122,28 @@ export class UopsGapRepository extends BaseRepository {
     }))
   }
 
-  /** The gap's example call */
-  async findExample(key: UopsGapKey): Promise<
-    | {
-        txHash: string
-        blockNumber: number
-        account: string | null
-        calldata: string | null
-      }
-    | undefined
-  > {
-    const row = await this.db
+  /** The gaps' example calls, for those of the gaps that are stored */
+  async getExamples(keys: UopsGapKey[]): Promise<UopsGapExample[]> {
+    if (keys.length === 0) return []
+    const rows = await this.db
       .selectFrom('UopsGap')
       .select([
+        'projectId',
+        'kind',
+        'contract',
+        'selector',
         'exampleTxHash as txHash',
         'exampleBlockNumber as blockNumber',
         'exampleAccount as account',
         'exampleCalldata as calldata',
       ])
-      .where((eb) => isOneOf(eb, [key]))
-      .executeTakeFirst()
-    return row
+      .where((eb) => isOneOf(eb, keys))
+      .execute()
+    return rows.map((row) => ({
+      ...row,
+      projectId: ProjectId(row.projectId),
+      kind: row.kind as UnreadUopsKind,
+    }))
   }
 
   /**
@@ -165,44 +177,48 @@ export class UopsGapRepository extends BaseRepository {
     }))
   }
 
-  /** Discord was told, so the gaps are never claimed again */
-  async markAlertsSent(keys: UopsGapKey[], now: UnixTime): Promise<void> {
+  /**
+   * Discord was told, so the gaps are never claimed again. Only for the
+   * claim made at `claimedAt`: one that grew old may be another caller's now
+   */
+  async markAlertsSent(
+    keys: UopsGapKey[],
+    claimedAt: UnixTime,
+    now: UnixTime,
+  ): Promise<void> {
     if (keys.length === 0) return
     await this.db
       .updateTable('UopsGap')
       .set({ alertSentAt: UnixTime.toDate(now) })
       .where((eb) => isOneOf(eb, keys))
+      .where('alertClaimedAt', '=', UnixTime.toDate(claimedAt))
       .execute()
   }
 
-  /** Nothing was sent, so the gaps can be claimed again at once */
-  async releaseAlerts(keys: UopsGapKey[]): Promise<void> {
+  /**
+   * Nothing was sent, so the gaps can be claimed again at once. Only for
+   * the claim made at `claimedAt`
+   */
+  async releaseAlerts(keys: UopsGapKey[], claimedAt: UnixTime): Promise<void> {
     if (keys.length === 0) return
     await this.db
       .updateTable('UopsGap')
       .set({ alertClaimedAt: null })
       .where((eb) => isOneOf(eb, keys))
+      .where('alertClaimedAt', '=', UnixTime.toDate(claimedAt))
       .where('alertSentAt', 'is', null)
       .execute()
   }
 
-  /** Deletes the gaps no day of UnreadUops holds any more */
-  async deleteUnseen(): Promise<number> {
+  /**
+   * Deletes the gaps last seen before the day. By the gap's own row and
+   * not the days UnreadUops holds: a sighting saved while the delete runs
+   * updates the row, which the delete then reads again and keeps
+   */
+  async deleteUnseen(before: UnixTime): Promise<number> {
     const result = await this.db
       .deleteFrom('UopsGap')
-      .where((eb) =>
-        eb.not(
-          eb.exists(
-            eb
-              .selectFrom('UnreadUops as u')
-              .select('u.timestamp')
-              .whereRef('u.projectId', '=', 'UopsGap.projectId')
-              .whereRef('u.kind', '=', 'UopsGap.kind')
-              .whereRef('u.contract', '=', 'UopsGap.contract')
-              .whereRef('u.selector', '=', 'UopsGap.selector'),
-          ),
-        ),
-      )
+      .where('lastSeen', '<', UnixTime.toDate(before))
       .executeTakeFirst()
     return Number(result.numDeletedRows)
   }

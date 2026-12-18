@@ -7,7 +7,7 @@ const INTERVAL_MS = UnixTime.DAY * 1000
 /** Long enough for first seen to tell a new gap from an old one */
 const KEEP_DAYS = 90
 
-/** Deletes the days of UOPS coverage too old to matter, and the gaps only they held */
+/** Deletes the days of UOPS coverage too old to matter, and the gaps not seen since */
 export class UopsCoverageCleaner extends TimeLoop {
   constructor(
     private readonly db: Database,
@@ -22,7 +22,7 @@ export class UopsCoverageCleaner extends TimeLoop {
       UnixTime.toStartOf(UnixTime.now(), 'day') - KEEP_DAYS * UnixTime.DAY
     await this.db.unreadUops.deleteBefore(before)
     await this.db.countedUops.deleteBefore(before)
-    const gaps = await this.db.uopsGaps.deleteUnseen()
+    const gaps = await this.db.uopsGaps.deleteUnseen(before)
     this.logger.info('Deleted old UOPS coverage', { gaps })
   }
 }

@@ -261,6 +261,7 @@ export type {
 } from './repositories/UnreadUopsRepository'
 export type { UopsBackfillCheckpointRecord } from './repositories/UopsBackfillCheckpointRepository'
 export type {
+  UopsGapExample,
   UopsGapRecord,
   UopsGapTotals,
 } from './repositories/UopsGapRepository'
