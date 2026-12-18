@@ -22,15 +22,31 @@ export const FieldDependency = v.union([
 export type RawPermissionConfiguration = v.infer<
   typeof RawPermissionConfiguration
 >
-export const RawPermissionConfiguration = v.strictObject({
-  type: Permission,
-  delay: v.union([v.number(), v.string()]).default(0),
-  description: v.string().optional(),
-  condition: v.string().optional(),
-  role: v.string().optional(),
-  mutates: v.array(v.string()).optional(),
-  retires: v.boolean().optional(),
-})
+export const RawPermissionConfiguration = v
+  .strictObject({
+    type: Permission,
+    delay: v.union([v.number(), v.string()]).default(0),
+    description: v.string().optional(),
+    condition: v.string().optional(),
+    gatedBy: v.string().optional(),
+    role: v.string().optional(),
+    mutates: v.array(v.string()).optional(),
+    retires: v.boolean().optional(),
+  })
+  .check(
+    (p) => p.gatedBy === undefined || p.gatedBy.trim().length > 0,
+    'gatedBy must be a non-empty field name',
+  )
+  .check(
+    (p) => p.gatedBy === undefined || p.type === 'upgrade',
+    'gatedBy is only supported on upgrade permissions',
+  )
+  .check(
+    (p) =>
+      p.gatedBy === undefined ||
+      (p.condition !== undefined && p.condition.trim().length > 0),
+    'gatedBy requires a non-empty condition describing the gate',
+  )
 
 export type ContractPermissionField = v.infer<typeof ContractPermissionField>
 export const _ContractPermissionField = {

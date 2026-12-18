@@ -14,6 +14,7 @@ export class HandlerExecutor {
     address: ChainSpecificAddress,
     abi: string[],
     config: StructureContractConfig,
+    proxyResults: HandlerResult[] = [],
   ): Promise<{
     results: HandlerResult[]
     values: Record<string, ContractValue | undefined> | undefined
@@ -21,7 +22,12 @@ export class HandlerExecutor {
     usedTypes: DiscoveryCustomType[]
   }> {
     const handlers = getHandlers(abi, config)
-    const results = await executeHandlers(provider, handlers, address)
+    const results = await executeHandlers(
+      provider,
+      handlers,
+      address,
+      proxyResults,
+    )
     const { values, errors, usedTypes } = decodeHandlerResults(
       provider.chain,
       results,

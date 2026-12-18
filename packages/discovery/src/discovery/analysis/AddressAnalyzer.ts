@@ -170,9 +170,6 @@ export class AddressAnalyzer {
         ? getLibraries(provider.chain, sources)
         : []
 
-    const { results, values, errors, usedTypes } =
-      await this.handlerExecutor.execute(provider, address, sources.abi, config)
-
     const proxyResults = Object.entries(proxy.values).map(
       ([field, value]): HandlerResult => ({
         field,
@@ -180,6 +177,15 @@ export class AddressAnalyzer {
         ...(isZeroSafeGuard(field, value) ? { ignoreRelative: true } : {}),
       }),
     )
+
+    const { results, values, errors, usedTypes } =
+      await this.handlerExecutor.execute(
+        provider,
+        address,
+        sources.abi,
+        config,
+        proxyResults,
+      )
 
     const libraryResults: HandlerResult[] =
       libraries.length > 0 ? [{ field: '$libraries', value: libraries }] : []

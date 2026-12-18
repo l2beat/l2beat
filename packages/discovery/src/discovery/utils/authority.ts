@@ -16,6 +16,7 @@ import type {
 } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
+import { interpolateString } from './interpolateString'
 
 interface IndexedReceivedPermission {
   receiver: ChainSpecificAddress
@@ -23,6 +24,7 @@ interface IndexedReceivedPermission {
 }
 
 const SAFE_PROXY_TYPE = 'gnosis safe'
+const ZODIAC_MODULE_PROXY_TYPE = 'gnosis safe zodiac module'
 
 /**
  * Derives 3-valued executable authority (`active` | `none` | `unverified`)
@@ -96,6 +98,34 @@ export function deriveContractAuthority(
     )
   }
 
+  const isZodiacModuleUnblocked = (entry: EntryParameters): boolean => {
+    if (entry.proxyType !== ZODIAC_MODULE_PROXY_TYPE) return true
+    const rawGuard = entry.values?.['ZodiacModule_guard']
+    if (typeof rawGuard !== 'string') return false
+    try {
+      return isZeroAddress(ChainSpecificAddress(rawGuard))
+    } catch {
+      return false
+    }
+  }
+
+  const zodiacModuleTargets = (
+    moduleEntry: EntryParameters,
+    targetAddress: ChainSpecificAddress,
+  ): boolean => {
+    if (moduleEntry.proxyType !== ZODIAC_MODULE_PROXY_TYPE) return true
+    const rawTarget = moduleEntry.values?.['ZodiacModule_target']
+    if (typeof rawTarget !== 'string') return false
+    try {
+      return (
+        ChainSpecificAddress(rawTarget).toLowerCase() ===
+        targetAddress.toLowerCase()
+      )
+    } catch {
+      return false
+    }
+  }
+
   // Least fixpoint 1: proven-live actors and the final live origins that can
   // reach each contract via unconditional `act` chains.
   const live = new Set<string>()
@@ -125,7 +155,8 @@ export function deriveContractAuthority(
     }
     if (
       permissionsByAddress.get(key)?.canActIndependently === true &&
-      isSafeGuardNonBlocking(entry)
+      isSafeGuardNonBlocking(entry) &&
+      isZodiacModuleUnblocked(entry)
     ) {
       live.add(key)
       addOrigin(key, entry.address)
@@ -163,6 +194,14 @@ export function deriveContractAuthority(
       for (const { receiver, perm } of directByFrom.get(key) ?? []) {
         if (perm.permission !== 'act') continue
         if (perm.condition !== undefined) continue
+        const receiverEntry = byLower.get(receiver.toLowerCase())
+        if (
+          receiverEntry !== undefined &&
+          (!isZodiacModuleUnblocked(receiverEntry) ||
+            !zodiacModuleTargets(receiverEntry, entry.address))
+        ) {
+          continue
+        }
         const origins = liveOrigins.get(receiver.toLowerCase())
         if (!origins) continue
         for (const origin of origins) {
@@ -180,12 +219,24 @@ export function deriveContractAuthority(
   const canBeLive = (addr: ChainSpecificAddress): boolean =>
     !isBurnAddress(addr)
 
-  const isPermissionUnconditionallyActive = (
-    item: IndexedReceivedPermission,
-  ): boolean => {
-    if (!live.has(item.receiver.toLowerCase())) return false
-    if (item.perm.condition !== undefined) return false
-    for (const hop of item.perm.via ?? []) {
+  const hasActiveViaPath = (item: IndexedReceivedPermission): boolean => {
+    const receiverKey = item.receiver.toLowerCase()
+    if (!live.has(receiverKey)) return false
+    const via = item.perm.via ?? []
+    const receiverEntry = byLower.get(receiverKey)
+    if (receiverEntry !== undefined) {
+      if (!isZodiacModuleUnblocked(receiverEntry)) return false
+      const lastHop = via[via.length - 1]
+      if (
+        lastHop !== undefined &&
+        !zodiacModuleTargets(receiverEntry, lastHop.address)
+      ) {
+        return false
+      }
+    }
+    for (let i = 0; i < via.length; i++) {
+      const hop = via[i]
+      if (hop === undefined) continue
       if (hop.condition !== undefined) return false
       const hopEntry = byLower.get(hop.address.toLowerCase())
       if (
@@ -194,9 +245,23 @@ export function deriveContractAuthority(
       ) {
         return false
       }
+      if (hopEntry !== undefined) {
+        if (!isZodiacModuleUnblocked(hopEntry)) return false
+        const targetHop = i > 0 ? via[i - 1] : undefined
+        if (
+          targetHop !== undefined &&
+          !zodiacModuleTargets(hopEntry, targetHop.address)
+        ) {
+          return false
+        }
+      }
     }
     return true
   }
+
+  const isPermissionUnconditionallyActive = (
+    item: IndexedReceivedPermission,
+  ): boolean => item.perm.condition === undefined && hasActiveViaPath(item)
 
   const summarizeAuthority = (
     matching: IndexedReceivedPermission[],
@@ -301,11 +366,91 @@ export function deriveContractAuthority(
       return true
     })
 
-    const generalUpgrade = summarizeAuthority(
+    const baseUpgrade = summarizeAuthority(
       matchingUpgradePerms,
       rawUpgradeHolders,
       upgradeUnresolved,
     )
+
+    let generalUpgrade: AuthoritySummary = baseUpgrade
+    if (
+      explicitGeneralUpgradeFields.some((f) => f.perm.gatedBy !== undefined)
+    ) {
+      const upgradeRoleFields = new Map<string, Set<string>>()
+      for (const { field, perm } of explicitGeneralUpgradeFields) {
+        const expectedRole = perm.role ?? '.' + field
+        let fields = upgradeRoleFields.get(expectedRole)
+        if (!fields) {
+          fields = new Set()
+          upgradeRoleFields.set(expectedRole, fields)
+        }
+        fields.add(field)
+      }
+
+      const gatedActiveActors: ChainSpecificAddress[] = []
+      for (const { field, perm } of explicitGeneralUpgradeFields) {
+        if (perm.gatedBy === undefined) continue
+        if (
+          field === '$admin' &&
+          proxyAuth.kind !== 'verified' &&
+          !explicitNonAdminUpgradeRoles.has(perm.role ?? '.' + field)
+        ) {
+          continue
+        }
+        if (
+          entry.errors?.[field] !== undefined ||
+          entry.errors?.[perm.gatedBy] !== undefined
+        ) {
+          continue
+        }
+        const expectedRole = perm.role ?? '.' + field
+        if ((upgradeRoleFields.get(expectedRole)?.size ?? 0) > 1) {
+          continue
+        }
+
+        const gateAddrs = toAddressArray(entry.values?.[perm.gatedBy])
+        if (gateAddrs.length === 0) continue
+        const gateActors: ChainSpecificAddress[] = []
+        let allGatesLive = true
+        for (const gateAddr of gateAddrs) {
+          const origins = liveOrigins.get(gateAddr.toLowerCase())
+          if (!origins || origins.size === 0) {
+            allGatesLive = false
+            break
+          }
+          for (const origin of origins) {
+            gateActors.push(origin)
+          }
+        }
+        if (!allGatesLive || gateActors.length === 0) continue
+
+        const expectedCondition = interpolateString(perm.condition, entry)
+        const holderActors = matchingUpgradePerms
+          .filter(
+            (item) =>
+              item.perm.role === expectedRole &&
+              item.perm.condition === expectedCondition &&
+              hasActiveViaPath(item),
+          )
+          .map((item) => item.receiver)
+
+        if (holderActors.length > 0) {
+          gatedActiveActors.push(...holderActors, ...gateActors)
+        }
+      }
+
+      if (gatedActiveActors.length > 0) {
+        generalUpgrade = {
+          status: 'active',
+          actors: unique([
+            ...(baseUpgrade.status === 'active'
+              ? (baseUpgrade.actors ?? [])
+              : []),
+            ...gatedActiveActors,
+          ]).sort(),
+        }
+      }
+    }
 
     // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
     // and standalone retirement authority (from `permissions[].retires`).

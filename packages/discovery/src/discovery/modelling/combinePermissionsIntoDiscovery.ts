@@ -135,11 +135,15 @@ function buildPermissionEntry(
     permissionEntry.directlyReceivedPermissions = directlyReceivedPermissions
   }
 
+  const unguardedUpgradeTargets =
+    permissionsOutput.eoasWithUpgradePermissions
+      ?.filter((e) => e.eoa === receiver)
+      .map((e) => e.from) ?? []
   if (
-    permissionsOutput.eoasWithUpgradePermissions?.includes(receiver) &&
+    unguardedUpgradeTargets.length > 0 &&
     !isZeroAddress(receiver) &&
     !isAlias(receiver, allAddresses) &&
-    upgradesCriticalContract(receivedPermissions, clusterEntries)
+    upgradesCriticalContract(unguardedUpgradeTargets, clusterEntries)
   ) {
     permissionEntry.eoaWithUpgradePermissions = true
   }
@@ -148,13 +152,9 @@ function buildPermissionEntry(
 }
 
 function upgradesCriticalContract(
-  receivedPermissions: ReceivedPermission[] | undefined,
+  upgradeTargets: ChainSpecificAddress[],
   clusterEntries: EntryParameters[],
 ): boolean {
-  const upgradeTargets =
-    receivedPermissions
-      ?.filter((p) => p.permission === 'upgrade')
-      .map((p) => p.from) ?? []
   return upgradeTargets.some((target) => {
     // Skipping stubs for the same reason reachability does: a project carries a
     // Reference for an address its module owns in full, the stub has no

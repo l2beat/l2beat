@@ -8,11 +8,14 @@ export async function executeHandlers(
   provider: IProvider,
   handlers: Handler[],
   address: ChainSpecificAddress,
+  initialResults: HandlerResult[] = [],
 ): Promise<HandlerResult[]> {
   const results: HandlerResult[] = []
   const batches = orderByDependencies(handlers)
   for (const batch of batches) {
-    const fields = Object.fromEntries(results.map((r) => [r.field, r]))
+    const fields = Object.fromEntries(
+      [...initialResults, ...results].map((r) => [r.field, r]),
+    )
     const batchResults = await Promise.all(
       batch.map(async (x) => {
         try {

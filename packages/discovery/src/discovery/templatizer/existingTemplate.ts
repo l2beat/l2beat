@@ -17,6 +17,7 @@ import type {
 } from '../config/StructureConfig'
 import type { StructureContractConfig } from '../config/structureUtils'
 import type { HandlerExecutor } from '../handlers/HandlerExecutor'
+import type { ContractValue } from '../output/types'
 import type { IProvider } from '../provider/IProvider'
 import { runTemplateFields } from './draft/dryRun'
 
@@ -54,6 +55,7 @@ export async function analyzeExistingTemplate(
   config: StructureContractConfig,
   abi: string[],
   templateId: string,
+  proxyValues: Record<string, ContractValue | undefined> = {},
 ): Promise<ExistingTemplate> {
   const template = templateService.loadContractTemplate(templateId)
   const { errors } = await runTemplateFields(
@@ -62,6 +64,7 @@ export async function analyzeExistingTemplate(
     abi,
     config,
     template,
+    proxyValues,
   )
   const fields = Object.keys(template.fields)
   return {
