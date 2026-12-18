@@ -52,9 +52,11 @@ export function extractStarfishDepositFlow(
 
 // A block pays every exit of its spends in one list, which also holds the
 // leader's tips: one exit per asset to the address the block names. Tips come
-// out of spends that stay inside, so they are no withdrawals. The contract's
-// own Withdrawn event cannot serve here, since it also fires for the part of
-// a deposit that the block hands back.
+// out of spends that stay inside, so they are no withdrawals. The block
+// program sorts the list after adding the tips, so a user's exit to the tip
+// address looks like a tip and is left out too. The contract's own Withdrawn
+// event cannot serve here, since it also fires for the part of a deposit that
+// the block hands back.
 export function extractStarfishWithdrawalFlow(
   log: PrivacyRpcLog,
   asset: number,
