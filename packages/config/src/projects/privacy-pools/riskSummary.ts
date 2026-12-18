@@ -27,6 +27,10 @@ export const privacyPoolsRiskSummary = definePrivacyRisks({
       text: 'both relayers Ambire lists refuse a withdrawal, which leaves its Kohaku paymaster route, marked onchain, or a public ragequit.',
       see: ['chainAnalyst'],
     },
+    // One C core tests about 10,400 candidate keys a second, so one pass over
+    // 2^53 costs about 27,000 core-years and finds about three quarters of the
+    // accounts created with the 53-bit keys.
+    'a user withdrew from an account created before the March 2026 key fix, whose 53-bit keys a large search can recover to link its withdrawals.',
     {
       text: "the private account opens in the depositing profile or before the ASP approves the deposit, so Ambire's RPC gets both sides.",
       see: ['privilegedInsider'],
