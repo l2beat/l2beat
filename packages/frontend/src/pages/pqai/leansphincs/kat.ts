@@ -10,7 +10,7 @@ import { decodeSignature } from './crypto/serialization'
 /**
  * Known-answer test vector from `formal/Tests/Spec.lean` in
  * `ethereum/lean-sphincs` (standard profile, `b = 10`): seed `0x80..0x9f`
- * (32 bytes) signing message `0xa0..0xc3` (36 bytes).
+ * (32 bytes) signing message `0xa0..0xc7` (40 bytes).
  */
 export const KAT = {
   seed: fromHex(kat.seed),
@@ -29,7 +29,7 @@ export const KAT_COUNTERS = [
 ] as const
 
 /** Digest attempts needed for the KAT randomizer `R` to hit a kept top leaf. */
-export const KAT_RANDOMIZER_TRIALS = 53
+export const KAT_RANDOMIZER_TRIALS = 877
 
 /** Permutations signing the KAT took from a prepared key (grinding + 3 counter searches). */
 export const KAT_SIGN_PERMUTATIONS =

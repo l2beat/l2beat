@@ -109,7 +109,7 @@ export function Signer() {
       {state.status === 'running' && (
         <div className="flex flex-col gap-2">
           <Bar
-            label={`Public key: building the 1,024 kept top leaves + 8 surrogates, ${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations`}
+            label={`Public key: building the 1,024 kept top leaves + 10 surrogates, ${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations`}
             fraction={state.keyGen}
           />
           <Bar
@@ -126,7 +126,7 @@ export function Signer() {
           <div className="grid gap-2 md:grid-cols-2">
             <Field
               label="Message"
-              detail={`Keccak-256 of “${signed.text}” || 4 zero bytes, ${MESSAGE_LEN} bytes`}
+              detail={`SHAKE256 of “${signed.text}”, ${MESSAGE_LEN} bytes`}
             >
               <Hex bytes={signed.message} />
             </Field>
@@ -169,7 +169,7 @@ export function Signer() {
           </div>
           <p className="text-paragraph-14 md:text-paragraph-15">
             {signed.reusedKey
-              ? 'Reused the cached 36,990-byte top-tree state from this key. '
+              ? 'Reused the cached 41,140-byte top-tree state from this key. '
               : `Key generation took ${formatSeconds(signed.keyGenMs)} (${formatNumberWithCommas(KEYGEN_PERMUTATIONS)} permutations). `}
             Signing took {formatSeconds(signed.signMs)}:{' '}
             {formatNumberWithCommas(signPermutations ?? 0)} permutations, of

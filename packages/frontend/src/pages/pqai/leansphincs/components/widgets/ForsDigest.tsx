@@ -15,8 +15,8 @@ export function ForsDigest({
   return (
     <div className="overflow-x-auto border-divider border-t pt-2.5">
       <p className="mb-1.5 text-label-value-12 text-secondary">
-        Zooming into the highlighted first 5 bytes (40 bits = Trees 0–3,
-        repeated 4× across bytes 0–19):
+        Zooming into the highlighted first 5 bytes (40 bits = Trees 0–3, the
+        first 4 of 17 trees across the first 170 bits of bytes 0–21):
       </p>
       <div className="grid min-w-[520px] grid-cols-[repeat(40,minmax(12px,1fr))] gap-y-1 text-center font-mono">
         {/* Row 1: 10 hex digits (each spans 4 bit columns) */}

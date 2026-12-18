@@ -8,7 +8,7 @@ function shade(d: number) {
   return 'bg-brand/60 font-semibold text-primary'
 }
 
-/** The 36 base-16 digits (0..15) of a WOTS+C encoding, darker for higher digits. */
+/** The 40 base-16 digits (0..15) of a WOTS+C encoding, darker for higher digits. */
 export function DigitStrip({
   digits,
   selected,
@@ -20,7 +20,7 @@ export function DigitStrip({
 }) {
   return (
     <span className="flex flex-col gap-1">
-      <span className="grid grid-cols-[repeat(12,minmax(0,1fr))] gap-0.5 sm:grid-cols-[repeat(18,minmax(0,1fr))] md:grid-cols-[repeat(36,minmax(0,1fr))]">
+      <span className="grid grid-cols-[repeat(10,minmax(0,1fr))] gap-0.5 sm:grid-cols-[repeat(20,minmax(0,1fr))] md:grid-cols-[repeat(40,minmax(0,1fr))]">
         {digits.map((d, i) => {
           const isSelected = selected === i
           const cellClass = cn(

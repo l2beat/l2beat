@@ -2,7 +2,7 @@
  * The walkthroughs, which also seed the builder. Research's copy, following
  * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
-import { eip8141 } from '../../article/content/sources'
+import { eip8141, pr } from '../../article/content/sources'
 import type { FrameSpec } from '../frames'
 
 export const EXAMPLES_INTRO =
@@ -38,7 +38,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '70-byte claim (2-byte header + 36-byte public key + 32-byte msg) + 5,646-byte signature',
+  data: '82-byte claim (2-byte header + 40-byte public key + 40-byte msg) + 6,772-byte signature, as proposed in PR #12932',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -79,7 +79,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         short: 'Post-quantum transfer',
         frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
         explanation:
-          'Frame 0 verifies the 5,646-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+          'Frame 0 verifies the 6,772-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
         mempool: 'Relayed.',
       },
     ],
@@ -225,4 +225,4 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
 
 export const EXAMPLES = EXAMPLE_GROUPS.flatMap((group) => group.examples)
 
-export const EXAMPLE_SOURCES = [eip8141('examples', 'examples')]
+export const EXAMPLE_SOURCES = [eip8141('examples', 'examples'), pr(12932)]

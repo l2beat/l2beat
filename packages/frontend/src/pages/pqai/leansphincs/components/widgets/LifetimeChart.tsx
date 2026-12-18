@@ -20,16 +20,16 @@ const PROFILE_META: Record<
   }
 > = {
   standard: {
-    label: 'Standard (340K limit)',
+    label: 'Standard (130.7K limit)',
     from: 13,
     to: 24,
     xTicks: [14, 16, 18, 20, 22, 24],
     limit: PROVED_LIMITS.standard,
     limitExp: Math.log2(PROVED_LIMITS.standard),
-    defaultExp: 18,
+    defaultExp: 16,
   },
   automated: {
-    label: 'Automated (32.6M limit)',
+    label: 'Automated (34.0M limit)',
     from: 19,
     to: 30,
     xTicks: [20, 22, 24, 26, 28, 30],
@@ -39,7 +39,7 @@ const PROFILE_META: Record<
   },
 }
 
-const MAX_BITS = 180
+const MAX_BITS = 200
 const HEIGHT = 240
 const LEFT = 34
 const BOTTOM = 26
@@ -79,7 +79,7 @@ export function LifetimeChart() {
   const line = points
     .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.exp)},${y(p.bits)}`)
     .join(' ')
-  const yTicks = [0, 40, 80, 120, 160]
+  const yTicks = [0, 40, 80, 120, 160, 200]
 
   // The proved label sits under its line, where the curve and the marker never
   // go. It has to end before the limit, so on a plot too narrow for that in
@@ -238,8 +238,8 @@ export function LifetimeChart() {
         {count <= meta.limit
           ? ` Within the proved ${TARGET_BITS}-bit SUF-CMA limit of ${formatNumberWithCommas(meta.limit)} signatures.`
           : ` Past ${formatNumberWithCommas(meta.limit)} signatures the Lean 4 proof no longer applies.`}
-        {bits > 144 &&
-          ' Above 144 bits, brute-forcing a single 18-byte hash costs less than the cover attack.'}
+        {bits > 160 &&
+          ' Above 160 bits, brute-forcing a single 20-byte hash costs less than the cover attack.'}
       </Verdict>
     </WidgetFrame>
   )

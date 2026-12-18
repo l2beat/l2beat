@@ -15,6 +15,7 @@ import {
   FLAT_TREE_KEYGEN_PERMUTATIONS,
   KEYGEN_PERMUTATIONS,
   LOWER_TREES_SIGN_PERMUTATIONS,
+  laptopTime,
   secretKeyStateBytes,
 } from '../../crypto/cost'
 import { MetricTile, Pill, WidgetFrame } from './ui'
@@ -58,44 +59,44 @@ const STATS: Record<
 > = {
   standard: {
     keygen: formatPerms(KEYGEN_PERMUTATIONS),
-    keygenNote: 'Tens of ms on a laptop, under a minute on a hardware wallet',
+    keygenNote: `About ${laptopTime(KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(STANDARD_BYTES),
-    cachedNote: 'Kept top subtree + 8 surrogates',
+    cachedNote: `Kept top subtree + ${SURROGATES} surrogates`,
     signing: `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms`,
     signingNote: 'Only 2 small lower trees built on the fly',
     summary:
-      'Only the leftmost 1,024 top leaves are built at key generation. Eight SHAKE256 surrogates stand in for the skipped right side, and the middle and bottom layers sit behind WOTS+C signatures so they are only built on demand when signing.',
+      'Only the leftmost 1,024 top leaves are built at key generation. Ten SHAKE256 surrogates stand in for the skipped right side, and the middle and bottom layers sit behind WOTS+C signatures so they are only built on demand when signing.',
   },
   automated: {
     keygen: formatPerms(AUTOMATED_KEYGEN_PERMUTATIONS),
-    keygenNote: 'A few seconds on a laptop, hours on a hardware wallet',
+    keygenNote: `About ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(AUTOMATED_BYTES),
-    cachedNote: 'Full height-18 top tree cached',
+    cachedNote: `Full height-${TOP_HEIGHT} top tree cached`,
     signing: `${formatNumberWithCommas(LOWER_TREES_SIGN_PERMUTATIONS)} perms`,
     signingNote: 'Only 2 small lower trees built on the fly',
     summary:
-      'The entire height-18 top tree is built at key generation with no surrogates. Signature links still isolate the 268 million bottom keys from PK.root so key generation never touches the middle or bottom layers.',
+      'The entire height-20 top tree is built at key generation with no surrogates. Signature links still isolate the 1.07 billion bottom keys from PK.root so key generation never touches the middle or bottom layers.',
   },
   flat: {
     keygen: formatPerms(FLAT_TREE_KEYGEN_PERMUTATIONS),
-    keygenNote: 'Hours on a laptop, months on a hardware wallet',
+    keygenNote: `About ${laptopTime(FLAT_TREE_KEYGEN_PERMUTATIONS)} of hashing on one laptop core`,
     cached: formatBytes(FLAT_BYTES),
-    cachedNote: 'Every node of a height-28 tree',
+    cachedNote: `Every node of a height-${HEIGHT} tree`,
     signing: '0 lower trees',
     signingNote: 'No extra WOTS+C signatures needed',
     summary:
-      'In a single height-28 Merkle tree, every one of the 268,435,456 bottom leaves is hashed into PK.root. You cannot compute PK.root without computing all 268 million leaves up front.',
+      'In a single height-30 Merkle tree, every one of the 1,073,741,824 bottom leaves is hashed into PK.root. You cannot compute PK.root without computing all 1.07 billion leaves up front.',
   },
 }
 
-/** Interactive diagram comparing a flat height-28 tree, an automated 3-layer hypertree, and a pruned standard hypertree. */
+/** Interactive diagram comparing a flat height-30 tree, an automated 3-layer hypertree, and a pruned standard hypertree. */
 export function HypertreePruning() {
   const [mode, setMode] = useState<Mode>('standard')
   const info = STATS[mode]
 
   return (
     <WidgetFrame
-      title="How stacking and pruning shrink key generation by 260,000×"
+      title="How stacking and pruning shrink key generation by 1,000,000×"
       hint="Switch between a single flat tree, the automated 3-layer hypertree, and the pruned standard profile to see what key generation builds versus what signing computes on demand."
     >
       <div className="flex flex-wrap gap-1.5">
@@ -117,10 +118,10 @@ export function HypertreePruning() {
           role="img"
           aria-label={
             mode === 'flat'
-              ? 'Single flat height-28 Merkle tree with all 268 million leaves built at key generation'
+              ? 'Single flat height-30 Merkle tree with all 1.07 billion leaves built at key generation'
               : mode === 'automated'
-                ? 'Three-layer hypertree: full height-18 top tree built at key generation, linked by WOTS+C signatures to one middle tree and one bottom tree built at signing'
-                : 'Pruned three-layer hypertree: leftmost 1,024 leaves of the top tree built at key generation, 8 SHAKE256 surrogates replacing the skipped right side, linked by WOTS+C signatures to one middle and one bottom tree built at signing'
+                ? 'Three-layer hypertree: full height-20 top tree built at key generation, linked by WOTS+C signatures to one middle tree and one bottom tree built at signing'
+                : 'Pruned three-layer hypertree: leftmost 1,024 leaves of the top tree built at key generation, 10 SHAKE256 surrogates replacing the skipped right side, linked by WOTS+C signatures to one middle and one bottom tree built at signing'
           }
         >
           {mode === 'flat' ? <FlatTreeSvg /> : <HypertreeSvg mode={mode} />}
@@ -185,10 +186,10 @@ function FlatTreeSvg() {
         Height {HEIGHT}
       </text>
       <text x={12} y={184} className="fill-secondary text-[11px]">
-        268,435,456 leaves
+        1,073,741,824 leaves
       </text>
 
-      {/* Full height-28 triangle */}
+      {/* Full height-30 triangle */}
       <polygon
         points="418,30 188,296 648,296"
         className="fill-brand/15 stroke-brand"
@@ -203,7 +204,7 @@ function FlatTreeSvg() {
         textAnchor="middle"
         className="fill-primary font-mono font-semibold text-[11px]"
       >
-        PK.root (18 B)
+        PK.root ({N} B)
       </text>
 
       {/* Center explanation in the wide lower half of the triangle */}
@@ -213,7 +214,7 @@ function FlatTreeSvg() {
         textAnchor="middle"
         className="fill-primary font-semibold text-[12px]"
       >
-        268,435,456 leaves (2²⁸)
+        1,073,741,824 leaves (2³⁰)
       </text>
       <text
         x={418}
@@ -229,7 +230,7 @@ function FlatTreeSvg() {
         textAnchor="middle"
         className="fill-brand font-semibold text-[12px]"
       >
-        ~148B Keccak permutations
+        ~659B Keccak permutations
       </text>
 
       {/* Bottom leaf strip */}
@@ -260,7 +261,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
   const activeBotX = activeMidX + 12
 
   // Geometrically exact binary-tree halving for the top tree spanning x = 176..656 (width 480, root x = 416):
-  // shows the top 3 exact binary splits, followed by a dotted 5-level continuation down to the kept h = 10 subtree.
+  // shows the top 3 exact binary splits, followed by a dotted 7-level continuation down to the kept h = 10 subtree.
   const prunedSplits = [
     {
       parentX: 416,
@@ -305,7 +306,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
         1 tree{DOT_SEPARATOR}height {TOP_HEIGHT}
       </text>
       <text x={12} y={88} className="fill-secondary text-[11px]">
-        {pruned ? '1,024 kept / 262,144' : '262,144 leaves'}
+        {pruned ? '1,024 kept / 1,048,576' : '1,048,576 leaves'}
       </text>
 
       <text
@@ -316,7 +317,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
         MIDDLE LAYER
       </text>
       <text x={12} y={198} className="fill-secondary text-[11px]">
-        262,144 trees{DOT_SEPARATOR}h = {LOWER_HEIGHT}
+        1,048,576 trees{DOT_SEPARATOR}h = {LOWER_HEIGHT}
       </text>
       <text x={12} y={214} className="fill-secondary text-[11px]">
         32 leaves each
@@ -330,10 +331,10 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
         BOTTOM LAYER
       </text>
       <text x={12} y={290} className="fill-secondary text-[11px]">
-        8,388,608 trees{DOT_SEPARATOR}h = {LOWER_HEIGHT}
+        33,554,432 trees{DOT_SEPARATOR}h = {LOWER_HEIGHT}
       </text>
       <text x={12} y={306} className="fill-secondary text-[11px]">
-        2²⁸ leaves total
+        2³⁰ leaves total
       </text>
 
       {/* --- TOP TREE (y = 24..130, x = 176..656, root = 416) --- */}
@@ -376,7 +377,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             </g>
           ))}
 
-          {/* Dotted continuation slanting down-left for the remaining 5 pruned levels (h = 15 down to h = 10) */}
+          {/* Dotted continuation slanting down-left for the remaining 7 pruned levels (h = 17 down to h = 10) */}
           <line
             x1={206}
             y1={83}
@@ -402,7 +403,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             2¹⁰
           </text>
 
-          {/* Ellipsis dots between the kept 2^10 triangle and the 3 shown gray triangles for the 5 smaller skipped subtrees */}
+          {/* Ellipsis dots between the kept 2^10 triangle and the 3 shown gray triangles for the 7 smaller skipped subtrees */}
           {[218, 224, 230].map((cx) => (
             <circle
               key={cx}
@@ -420,7 +421,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             textAnchor="middle"
             className="fill-brand-deep font-semibold text-[10.5px]"
           >
-            8 surrogates (3 shown)
+            10 surrogates (3 shown)
           </text>
           <text
             x={536}
@@ -428,7 +429,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             textAnchor="middle"
             className="fill-secondary text-[10px]"
           >
-            + 5 more levels down to h = 10
+            + 7 more levels down to h = 10
           </text>
           <text
             x={536}
@@ -436,12 +437,12 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             textAnchor="middle"
             className="fill-secondary text-[10px]"
           >
-            261,120 leaves skipped
+            1,047,552 leaves skipped
           </text>
         </>
       ) : (
         <>
-          {/* Full height-18 top tree built at keygen */}
+          {/* Full height-20 top tree built at keygen */}
           <polygon
             points="416,30 176,130 656,130"
             className="fill-brand/18 stroke-brand"
@@ -453,7 +454,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             textAnchor="middle"
             className="fill-primary font-semibold text-[11.5px]"
           >
-            All 262,144 leaves built at keygen
+            All 1,048,576 leaves built at keygen
           </text>
           <text
             x={416}
@@ -461,7 +462,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
             textAnchor="middle"
             className="fill-secondary text-[11px]"
           >
-            144.7M perms{DOT_SEPARATOR}no surrogates needed
+            643.8M perms{DOT_SEPARATOR}no surrogates needed
           </text>
         </>
       )}
@@ -474,7 +475,7 @@ function HypertreeSvg({ mode }: { mode: 'standard' | 'automated' }) {
         textAnchor="middle"
         className="fill-primary font-mono font-semibold text-[11px]"
       >
-        PK.root (18 B)
+        PK.root ({N} B)
       </text>
 
       {/* Active leaf in top tree */}

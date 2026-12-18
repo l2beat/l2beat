@@ -15,42 +15,42 @@ const LAYERS: StackLayer[] = [
   {
     id: 'pk',
     tag: 'PUBLIC KEY',
-    title: 'PK.root (18 bytes)',
+    title: 'PK.root (20 bytes)',
     detail:
-      'Root of the height-18 top Merkle tree, paired with 18-byte P (PK.seed)',
-    size: '36 B public key',
+      'Root of the height-20 top Merkle tree, paired with 20-byte P (PK.seed)',
+    size: '40 B public key',
   },
   {
     id: 'hypertree',
     tag: '3-LAYER HYPERTREE',
-    title: 'Top (height 18) → Middle (height 5) → Bottom (height 5)',
+    title: 'Top (height 20) → Middle (height 5) → Bottom (height 5)',
     detail:
-      '$2^{28}$ bottom leaves. Standard keys prune the top tree to $2^{10}$ kept leaves plus 8 surrogates.',
-    size: '3 Merkle paths (504 B)',
+      '$2^{30}$ bottom leaves. Standard keys prune the top tree to $2^{10}$ kept leaves plus 10 surrogates.',
+    size: '3 Merkle paths (600 B)',
   },
   {
     id: 'wots',
     tag: 'ONE-TIME SIGNATURES',
     title: 'WOTS+C leaf keys (inside every tree layer)',
     detail:
-      '36 hash chains of 16 positions (15 hash steps), and a 4-byte counter chosen so the 36 base-16 digits sum to 340.',
-    size: '3 × 652 B = 1,956 B',
+      '40 hash chains of 16 positions (15 hash steps), and a 4-byte counter chosen so the 40 base-16 digits sum to 375.',
+    size: '3 × 804 B = 2,412 B',
   },
   {
     id: 'fors',
     tag: 'FEW-TIME SIGNATURE',
     title: 'FORS instance (under each bottom leaf)',
     detail:
-      '16 Merkle trees of 1,024 leaves each. Safely absorbs multiple random messages landing on the same bottom leaf.',
-    size: '16 × 198 B = 3,168 B',
+      '17 Merkle trees of 1,024 leaves each. Safely absorbs multiple random messages landing on the same bottom leaf.',
+    size: '17 × 220 B = 3,740 B',
   },
   {
     id: 'digest',
     tag: 'MESSAGE + R',
     title: '32-byte digest from 1 Keccak-256 call',
     detail:
-      'Bytes 0–23 pick the 28-bit index idx (which FORS instance and tree path) plus 16 FORS leaves.',
-    size: '18 B randomizer R',
+      'Bytes 0–26 pick the 30-bit index idx (which FORS instance and tree path) plus 17 FORS leaves.',
+    size: '20 B randomizer R',
   },
 ]
 
@@ -65,7 +65,7 @@ const TITLES: Record<ArchitectureFocus, { title: string; hint: string }> = {
   },
   hypertree: {
     title: 'Where the hypertree sits in the stack',
-    hint: 'Level 3 zooms into the three stacked layers of Merkle trees connecting $2^{28}$ bottom leaves up to PK.root.',
+    hint: 'Level 3 zooms into the three stacked layers of Merkle trees connecting $2^{30}$ bottom leaves up to PK.root.',
   },
   fors: {
     title: 'Where FORS sits in the stack',
