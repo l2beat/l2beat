@@ -4,7 +4,7 @@
   // changes (e.g. the 2025-06-04 test signer removal) could not affect Taiko. Template used only by taiko.
   "critical": { "sinceTimestamp": 1749196415 },
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
-  "description": "An optimistic governance module. Standard proposals pass and can be executed unless {{minVetoPercent}}% of votable TAIKO veto them within {{governanceSettings_timelockPeriod_fmt}}. Emergency proposals can be executed without delay.",
+  "description": "An optimistic governance module. Standard proposals pass unless {{minVetoPercent}}% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks {{governanceSettings_timelockPeriod_fmt}} after that date. Emergency proposals can be executed without delay.",
   "ignoreMethods": [
     "getProposal",
     "bridgedVotingPower",
