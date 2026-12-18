@@ -3339,7 +3339,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   '0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28': {
     title: 'Ziren block program of Tacit Starfish',
     description:
-      'The same block program, compiled for Ziren. The key is fixed in a helper contract of the onchain verifier.',
+      'The same block program, compiled for Ziren. The key is fixed in a kernel contract of the onchain verifier.',
     programUrl:
       'https://github.com/z0r0z/tacit/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78/contracts/starfish/ziren-block/guest',
     proverSystemProject: ProjectId('starfishprover'),
