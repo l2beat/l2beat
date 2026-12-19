@@ -39,13 +39,7 @@ There is a handy script for it: `pnpm tokens:verify`
 
 ### How to review a privacy project?
 
-Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define the action, deployment and recovery path in `scope` and the five roles in `parties.ts` using [defineParties](src/common/parties.ts). Keep the privacy promise, reference app, verification details and steps in `privacyInfo`. Follow the same released client throughout and identify any separate recovery client.
-
-- **See**. Name the secret, who learns it and how. For counts, give the cohort, date or block, filters and source.
-- **Stop**. Test a refusal and the loss of all providers in that role. Rate the worse outcome, including the work needed to run a fallback. Check that the data, tools and fees are available in time. A refund cannot restore the original action.
-- **Take**. Check what remains exposed after each confirmation. Yellow can lose the entire action. Count access to other balances, lasting permissions or a blocked last exit as red before applying the notice rule.
-
-Link each applicable power to the evidence for its decisive condition. Use the reference app for release and delivery claims. Pin source lines for behavior and link deployed permissions for authority. Mark an unverified dependency `UnderReview` unless established harm already determines the rating.
+Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define the action, deployment and recovery path in `scope` and the five roles in `parties.ts` using [defineParties](src/common/parties.ts). Each cell links its evidence in `sources` and stays `UnderReview` while a necessary step is unverified. Keep the privacy promise, reference app, verification details and steps in `privacyInfo`.
 
 ### How to list a liquid staking protocol before reviewing it?
 

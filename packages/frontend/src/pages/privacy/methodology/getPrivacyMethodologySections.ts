@@ -49,7 +49,7 @@ export function getPrivacyMethodologySections() {
       'A project can improve one power while another keeps the slice red. For example, letting users submit a ballot without a service signature removes a veto even if administrators can still upgrade the escrow.',
       heading(3, 'Time to leave'),
       'Notice is the time you have to start leaving before a party can use its power. Start at the first public warning. Subtract the time to finish an exit without help, a vote or a buyer. You need the data, tools and any required bond. An existing power or blocked exit gives zero notice.',
-      `With ${NOTICE_DAYS.yellow} days to react, See and Take are at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, both become green. Leaving cannot undo past disclosure. A ten-day delay with four days needed to withdraw leaves only six days to react.`,
+      `With ${NOTICE_DAYS.yellow} days to react, every power is at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, every power becomes green. Leaving cannot undo past disclosure. A ten-day delay with four days needed to withdraw leaves only six days to react.`,
       heading(3, 'Hiding in a crowd'),
       'Count users who could plausibly have taken this action. Filter by time, asset, amount and eligibility. Exclude decoys. Fewer than 1,000 means at best yellow and fewer than 50 means red. Use yellow when credible estimates straddle a threshold.',
       'A measured count needs a date or block and a reproducible filter. When it is missing, report that limit alongside any independently established exposure. An operator who can isolate a user can break privacy even in a large pool.',

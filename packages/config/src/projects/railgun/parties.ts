@@ -155,11 +155,14 @@ export function railgunParties(v: {
         sources: [{ section: 'upgrades-and-governance' }],
       },
       stop: {
-        sentiment: 'bad',
-        text: `RAIL voters can block new deposits of a token after ${notice}. A pause can also block withdrawals.`,
+        sentiment,
+        text: `After ${notice}, RAIL voters can block shields and unshields of one token or pause the whole pool.`,
         sources: [
           { section: 'upgrades-and-governance' },
-          { contract: 'RailgunSmartWallet' },
+          {
+            contract: 'RailgunSmartWallet',
+            title: 'The token blocklist applies to shields and unshields',
+          },
         ],
       },
       take: v.keySetterAuthorized
