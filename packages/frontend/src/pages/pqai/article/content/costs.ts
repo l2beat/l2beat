@@ -1,12 +1,13 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { EIP_8141_SPEC, eip, type Source } from './sources'
+import { EIP_8141_SPEC, eip, pr, type Source } from './sources'
 import type { TableData } from './table'
 
 /**
- * What a post-quantum signature costs without aggregation, as research
- * measured it on 12 Dec 2026 against EIP-8141 as hegota-devnet-0 froze it.
- * The inputs are below; the totals are worked out from them, so each figure
- * can be checked by hand.
+ * What a post-quantum signature costs without aggregation, measured against
+ * mainnet block 26,613,440 using EIP-8141 (17 Dec 2026) with the 160-bit
+ * leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932).
+ * The inputs are below, and the totals are worked out from them so each
+ * figure can be checked by hand.
  */
 const MEASURED_AT_BLOCK = 26613440
 
@@ -17,25 +18,26 @@ const GAS_TARGET = 100_000_000
 /** A plain ETH transfer today, the most common gas use in the measured block. */
 const PLAIN_TRANSFER_GAS = 21_000
 
-const SIGNATURE_BYTES = { secp256k1: 65, leanSphincs: 5_646 }
+const SIGNATURE_BYTES = { secp256k1: 65, leanSphincs: 6_772 }
 
-/** A plain ETH transfer from a minimal leanSPHINCS account: the transaction
- *  pays its frame-byte floor, which is more than its standard gas. */
+/** A plain 1 ETH transfer from a minimal leanSPHINCS account: the transaction
+ *  pays its frame-byte floor, which is more than its standard gas. The amount
+ *  sets the width of the sender frame's value, so it moves the floor slightly. */
 const PQ_TRANSFER = {
   baseGas: 12_000,
-  /** The proof frame, the signature included, RLP-encoded. */
-  proofFrameBytes: 5_781,
+  /** The proof frame (82-byte claim + 6,772-byte signature), RLP-encoded. */
+  proofFrameBytes: 6_889,
   verifyAndSenderFrameBytes: 49,
-  verificationGas: 21_200,
-  /** What it would pay without the floor, verification included. */
-  standardGas: 135_412,
+  verificationGas: 23_500,
+  /** What it would pay without the floor: 19,425 overhead + 109,184 data + 23,600 proof + 167 minimal VERIFY (100 warm + 67 opcodes/mem for MSTORE, HASCLAIM(0x81a3, 0, 82), APPROVE) + 3,000 cold recipient. */
+  standardGas: 155_376,
   /** The floor with the account's check at the public mempool's cap, as a
    *  higher execution limit lengthens the verify frame's encoding. */
-  maxInMempool: 385_248,
+  maxInMempool: 456_160,
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as frozen for hegota-devnet-0 (PR #12912, 11 Dec 2026). Figures remain subject to final Hegotá ratification and audit.'
+  'Based on EIP-8141 as of 17 Dec 2026 with the 160-bit, 6,772-byte leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932, 23,500 verification gas proposed). The same devnet’s draft scope also has a 9,000 base cost (open PR #12966) and a cheaper floor for signature bytes (open PR #12973), which would lower the gas cost of each transfer. All of it remains subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string
@@ -100,7 +102,7 @@ export const SIGNATURE_SIZE: CostFigure = {
   today: SIGNATURE_BYTES.secp256k1,
   withPq: SIGNATURE_BYTES.leanSphincs,
   unit: 'B',
-  sources: [EIP_8141_SPEC],
+  sources: [pr(12932)],
 }
 
 export const COST_FIGURES: CostFigure[] = [
@@ -109,8 +111,8 @@ export const COST_FIGURES: CostFigure[] = [
     label: 'Gas for a plain ETH transfer',
     today: PLAIN_TRANSFER_GAS,
     withPq: PQ_TRANSFER_GAS,
-    note: `From a minimal smart account. Carrying ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)} bytes of signature triggers the frame-byte gas floor, so verifying it adds no gas on top (up to ${formatNumberWithCommas(PQ_TRANSFER.maxInMempool)} gas at the public mempool’s cap on validation).`,
-    sources: [EIP_8141_SPEC, eip(7976), MEASURED_BLOCK],
+    note: `Sending 1 ETH from a minimal smart account. Carrying ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)} bytes of signature triggers the frame-byte gas floor, so verifying it adds no gas on top (up to ${formatNumberWithCommas(PQ_TRANSFER.maxInMempool)} gas at the public mempool’s cap on validation).`,
+    sources: [EIP_8141_SPEC, pr(12932), eip(7976), MEASURED_BLOCK],
   },
   {
     label: 'Plain transfers per block',
@@ -122,4 +124,4 @@ export const COST_FIGURES: CostFigure[] = [
 ]
 
 /** The transfer's breakdown, for the markdown page. */
-export const PQ_TRANSFER_EXPLAINER = `A plain ETH transfer from a minimal leanSPHINCS account uses three frames: a proof frame, a verify frame and a sender frame. A transaction pays the larger of its standard gas and its frame-byte floor (${FLOOR_GAS_PER_BYTE} gas a byte, EIP-7976). Its standard gas, the ${formatNumberWithCommas(PQ_TRANSFER.verificationGas)} gas leanSPHINCS check included, comes to ${formatNumberWithCommas(PQ_TRANSFER.standardGas)}, so the floor sets the cost. Assumes a public key with no zero bytes and a recipient that exists but was not yet touched.`
+export const PQ_TRANSFER_EXPLAINER = `A plain ETH transfer from a minimal leanSPHINCS account uses three frames: a proof frame, a verify frame and a sender frame. A transaction pays the larger of its standard gas and its frame-byte floor (${FLOOR_GAS_PER_BYTE} gas a byte, EIP-7976). Its standard gas, the ${formatNumberWithCommas(PQ_TRANSFER.verificationGas)} gas leanSPHINCS check included, comes to ${formatNumberWithCommas(PQ_TRANSFER.standardGas)}, so the floor sets the cost. These figures use the ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)}-byte signature and verification gas proposed in open EIP-8141 PR #12932, not yet the merged spec. They assume a 1 ETH transfer, a public key with no zero bytes and a recipient that exists but was not yet touched.`

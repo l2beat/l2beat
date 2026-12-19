@@ -57,6 +57,7 @@ export type {
   ChainRecord,
   ChainUpdateable,
 } from './repositories/ChainRepository'
+export type { CountedUopsRecord } from './repositories/CountedUopsRepository'
 export type { CropAttestationRecord } from './repositories/CropAttestationRepository'
 export type { CurrentPriceRecord } from './repositories/CurrentPriceRepository'
 export type { CurveVerifyingTxsDailyRecord } from './repositories/CurveVerifyingTxsDailyRepository'
@@ -252,6 +253,18 @@ export type {
 } from './repositories/TvsCoverageDismissalRepository'
 export type { TvsEscrowValueRecord } from './repositories/TvsEscrowValueRepository'
 export type { TvsPriceRecord } from './repositories/TvsPriceRepository'
+export type {
+  BlockUnreadUops,
+  UnreadUopsKind,
+  UnreadUopsRecord,
+  UopsGapKey,
+} from './repositories/UnreadUopsRepository'
+export type { UopsBackfillCheckpointRecord } from './repositories/UopsBackfillCheckpointRepository'
+export type {
+  UopsGapExample,
+  UopsGapRecord,
+  UopsGapTotals,
+} from './repositories/UopsGapRepository'
 export type { UpdateDiffRecord } from './repositories/UpdateDiffRepository'
 export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository'
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'

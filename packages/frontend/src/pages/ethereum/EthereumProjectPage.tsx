@@ -7,11 +7,14 @@ import { projectDetailsToNavigationSections } from '~/components/projects/naviga
 import { ProjectDetails } from '~/components/projects/ProjectDetails'
 import { ProjectHeader } from '~/components/projects/ProjectHeader'
 import { ProjectSummaryBars } from '~/components/projects/ProjectSummaryBars'
+import { EconomicsSection } from '~/components/projects/sections/economics/EconomicsSection'
 import { StickyMobileSectionNavigation } from '~/components/section-navigation/StickyMobileSectionNavigation'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { EthereumProjectSummary } from '~/pages/ethereum/components/EthereumProjectSummary'
 import type { EthereumProjectPageEntry } from '~/server/features/data-availability/project/getEthereumProjectEntry'
+
+const PAGE_SECTIONS = { EconomicsSection }
 
 interface Props extends AppLayoutProps {
   entry: EthereumProjectPageEntry
@@ -55,7 +58,10 @@ export function EthereumProjectPage({ entry, queryState, ...props }: Props) {
                 <div className="row-start-2 w-full">
                   <EthereumProjectSummary project={entry} />
                   <HighlightableLinkContextProvider>
-                    <ProjectDetails items={entry.sections} />
+                    <ProjectDetails
+                      items={entry.sections}
+                      pageSections={PAGE_SECTIONS}
+                    />
                   </HighlightableLinkContextProvider>
                 </div>
 

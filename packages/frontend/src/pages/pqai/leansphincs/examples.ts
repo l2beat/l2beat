@@ -18,7 +18,6 @@ import {
   adrsSurrogate,
   adrsWotsPrf,
 } from './crypto/address'
-import { concatBytes } from './crypto/bytes'
 import {
   CHAIN_LENGTH,
   COUNTER_LEN,
@@ -31,7 +30,7 @@ import {
   V,
 } from './crypto/constants'
 import { forsTreeIndex } from './crypto/fors'
-import { keccak256 } from './crypto/keccak'
+import { shake256 } from './crypto/keccak'
 import {
   bottomOffset,
   forsOffset,
@@ -86,7 +85,7 @@ export function pathSiblings(leaf: number, height: number) {
 
 export type PartId = 'randomizer' | 'fors' | 'bottom' | 'middle' | 'top'
 
-/** The parts of a 5,646-byte signature, in order. */
+/** The parts of a 6,772-byte signature, in order. */
 export const SIGNATURE_PARTS: {
   id: PartId
   name: string
@@ -108,7 +107,7 @@ export const SIGNATURE_PARTS: {
     offset: forsOffset,
     size: FORS_TREES * TREE_OPENING_SIZE,
     holds:
-      '16 openings of 198 bytes, tree 0 first: the 18-byte secret of the leaf the digest picked, then its 10 siblings (180 bytes) from the bottom up.',
+      '17 openings of 220 bytes, tree 0 first: the 20-byte secret of the leaf the digest picked, then its 10 siblings (200 bytes) from the bottom up.',
   },
   {
     id: 'bottom',
@@ -116,7 +115,7 @@ export const SIGNATURE_PARTS: {
     offset: bottomOffset,
     size: middleOffset - bottomOffset,
     holds:
-      'The 4-byte counter, 36 chain values (648 bytes), and 5 siblings (90 bytes). Signs the FORS public key.',
+      'The 4-byte counter, 40 chain values (800 bytes), and 5 siblings (100 bytes). Signs the FORS public key.',
   },
   {
     id: 'middle',
@@ -124,7 +123,7 @@ export const SIGNATURE_PARTS: {
     offset: middleOffset,
     size: topOffset - middleOffset,
     holds:
-      'The 4-byte counter, 36 chain values (648 bytes), and 5 siblings (90 bytes). Signs the bottom tree’s root.',
+      'The 4-byte counter, 40 chain values (800 bytes), and 5 siblings (100 bytes). Signs the bottom tree’s root.',
   },
   {
     id: 'top',
@@ -132,7 +131,7 @@ export const SIGNATURE_PARTS: {
     offset: topOffset,
     size: SIG_SIZE - topOffset,
     holds:
-      'The 4-byte counter, 36 chain values (648 bytes), and 18 siblings (324 bytes, of which the top 8 are surrogates in the standard profile). Signs the middle tree’s root.',
+      'The 4-byte counter, 40 chain values (800 bytes), and 20 siblings (400 bytes), with the top 10 replaced by surrogates in the standard profile. Signs the middle tree’s root.',
   },
 ]
 
@@ -168,13 +167,13 @@ export const TAMPERS: Tamper[] = [
   {
     id: 'message',
     label: 'The message',
-    description: 'The last bit of the 36-byte message',
+    description: 'The last bit of the 40-byte message',
     apply: flip('message', MESSAGE_LEN - 1),
   },
   {
     id: 'randomizer',
     label: 'R',
-    description: 'A bit of the 18-byte randomizer R',
+    description: 'A bit of the 20-byte randomizer R',
     apply: flip('signature', 0),
   },
   {
@@ -210,7 +209,7 @@ export const TAMPERS: Tamper[] = [
   {
     id: 'root',
     label: 'PK.root',
-    description: 'The last bit of PK.root, in the 36-byte public key',
+    description: 'The last bit of PK.root, in the 40-byte public key',
     apply: flip('publicKey', 2 * N - 1),
   },
 ]
@@ -252,7 +251,7 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
     },
     {
       type: 'wotsPk',
-      what: 'The Merkle leaf of the bottom one-time key, hashed from its 36 chain ends.',
+      what: 'The Merkle leaf of the bottom one-time key, hashed from its 40 chain ends.',
       adrs: adrsPk(bottom),
       words: ['Word 2', 'Word 3'],
     },
@@ -269,7 +268,7 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
     },
     {
       type: 'forsTree',
-      what: `The node at height ${FORS_NODE_HEIGHT} above leaf ${leaf} of FORS tree ${FORS_TREE}. Its index counts across all 16 trees.`,
+      what: `The node at height ${FORS_NODE_HEIGHT} above leaf ${leaf} of FORS tree ${FORS_TREE}. Its index counts across all 17 trees.`,
       adrs: adrsFors(
         idx,
         FORS_NODE_HEIGHT,
@@ -279,19 +278,19 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
     },
     {
       type: 'forsRoots',
-      what: `The FORS public key of instance ${formatNumberWithCommas(idx)}, hashed from its 16 roots.`,
+      what: `The FORS public key of instance ${formatNumberWithCommas(idx)}, hashed from its 17 roots.`,
       adrs: adrsRoots(idx),
       words: ['Word 2', 'Word 3'],
     },
     {
       type: 'wotsPrf',
-      what: 'Derives all 36 chain starts of the bottom key in one SHAKE256 call (648 bytes). Only the signer makes this call.',
+      what: 'Derives all 40 chain starts of the bottom key in one SHAKE256 call (800 bytes). Only the signer makes this call.',
       adrs: adrsWotsPrf(bottom),
       words: ['Word 2', 'Word 3'],
     },
     {
       type: 'forsPrf',
-      what: `Derives all 1,024 leaf secrets of FORS tree ${FORS_TREE} in one SHAKE256 call (18,432 bytes), addressed by the tree’s first leaf. Only the signer makes this call.`,
+      what: `Derives all 1,024 leaf secrets of FORS tree ${FORS_TREE} in one SHAKE256 call (20,480 bytes), addressed by the tree’s first leaf. Only the signer makes this call.`,
       adrs: adrsForsPrf(idx, forsTreeIndex(FORS_TREE, 0, 0)),
       words: ['Word 2', 'First leaf'],
     },
@@ -303,13 +302,13 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
     },
     {
       type: 'surrogate',
-      what: 'Derives the 8 surrogate sibling hashes above the kept height-10 subtree of the top tree in one SHAKE256 call (standard profile). Only key generation makes this call.',
+      what: 'Derives the 10 surrogate sibling hashes above the kept height-10 subtree of the top tree in one SHAKE256 call (standard profile). Only key generation makes this call.',
       adrs: adrsSurrogate(),
       words: ['Word 2', 'Word 3'],
     },
     {
       type: 'keys',
-      what: 'Derives P (18 bytes) and SK.prf (32 bytes) from SK.seed and the pruning profile in one SHAKE256 call. Only key generation makes this call.',
+      what: 'Derives P (20 bytes) and SK.prf (32 bytes) from SK.seed and the pruning profile in one SHAKE256 call. Only key generation makes this call.',
       adrs: adrsKeys(),
       words: ['Word 2', 'Word 3'],
     },
@@ -317,11 +316,8 @@ export function addressExamples(trace: VerifyTrace): AddressExample[] {
   return examples.map((e) => ({ ...e, name: ADRS_TYPE_NAME[e.type] }))
 }
 
-/** The message a frame transaction signs for `text`: EIP-8141 pads its
- *  32-byte hash with 4 trailing zero bytes to 36 bytes. */
+/** The 40-byte message the demos sign for `text`: `SHAKE256(text, 40)`, with the
+ *  algorithm and length of EIP-8141's signing hash, which hashes a transaction. */
 export function frameMessage(text: string) {
-  return concatBytes(
-    keccak256(new TextEncoder().encode(text)),
-    new Uint8Array(4),
-  )
+  return shake256(new TextEncoder().encode(text), MESSAGE_LEN)
 }

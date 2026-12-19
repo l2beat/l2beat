@@ -42,11 +42,11 @@ const DOCS = 'https://docs.privacypools.com/'
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH or USDC, pay another user and redeem the yield shares on Ethereum. The payment steps include a swap into a different pool asset.',
+      'Deposit ETH or USDC on Ethereum, swap into the other asset and pay a registered user. The recipient redeems the yield shares. Both accounts use wallet signatures.',
     public: {
       see: {
         sentiment: 'warning',
-        text: 'Anyone can narrow the possible deposits by checking which ones were approved before the payment. A recipient also sees a private label.',
+        text: 'The public relay fee reveals which asset you sent. A recipient can hash each note’s label and find the first approved list containing that hash.',
         sources: [
           { section: 'privacy-approved-list' },
           { contract: 'PoolVault' },
@@ -138,25 +138,26 @@ export function privacyPoolsV2Parties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'You can submit a withdrawal directly. The app fetches approved deposits from 0xbow. We have not verified recovery of a matching list without that server.',
+        sentiment: 'warning',
+        text: 'If 0xbow’s relayer or LI.FI stops, you need custom software, the approved list and the ASP’s current public key. Paying gas from linked addresses can expose the payment.',
         sources: [
           {
-            contract: 'PoolVault',
-            title: 'transact checks the caller against the proof',
+            title: 'The app needs the ASP’s public key for each deposit',
+            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
           },
           {
-            title: 'Withdrawal construction',
-            url:
-              MONOREPO +
-              'packages/core-sdk/src/services/poolSessions/PoolSessionWithdraw.ts',
+            title: 'Ethereum transfers always use the relayer',
+            url: WEBSITE + 'components/transfer-modal-provider.tsx#L552-L560',
           },
-          { contract: 'ASPRegistry' },
           {
-            title: 'App uses the HTTP list provider',
-            url: WEBSITE + 'services/sdk-setup.ts#L488-L490',
+            title: 'The withdrawal screen requests a binding fee quote',
+            url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
           },
-          { section: 'privacy-approved-list' },
+          {
+            title: 'Swap and redeem both assets with simulated approvals',
+            checked: '2026-12-19',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
+          },
         ],
       },
       take: {
@@ -191,7 +192,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'bad',
-        text: 'The ASP can exclude your deposit. A vault pause also stops private spending. Both leave a public exit. An Aave reserve freeze stops new deposits.',
+        text: 'The ASP can reject either deposit, before or after the swap. Rejection or a vault pause leaves only a public exit. An Aave reserve freeze stops new deposits.',
         sources: [
           { section: 'upgrades-and-governance' },
           {

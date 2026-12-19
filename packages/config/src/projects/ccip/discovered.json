@@ -64721,7 +64721,7 @@
     "optimism": 159693765,
     "polygonpos": 97520559
   },
-  "permissionsConfigHash": "0x315b315c4b06c6019533f406e6277142d932c8d66f0fbd1f8504fb8bcc5017a6",
+  "permissionsConfigHash": "0xa58812f6ee5f8060a36bdc3479d65976905ef0247a060962a143ccecf85c5329",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -67318,7 +67318,8 @@
         {
           "permission": "upgrade",
           "from": "eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE",
-          "role": "admin"
+          "description": "upgrade the GatewayWallet implementation.",
+          "role": ".owner"
         }
       ]
     },
@@ -68358,7 +68359,8 @@
         {
           "permission": "upgrade",
           "from": "eth:0x2222222d7164433c4C09B0b0D809a9b52C04C205",
-          "role": "admin"
+          "description": "upgrade the GatewayMinter implementation.",
+          "role": ".owner"
         }
       ]
     },

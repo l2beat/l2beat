@@ -6,17 +6,23 @@ import { scaleLinear } from '@tanstack/charts/scales/linear'
  *   nice ticks;
  * - `auto`: from the minimum to the maximum, grown to nice ticks;
  * - `autoIfSingle`: `auto` with one series drawn on the axis, else `zero`;
+ * - `fit`: from 0 (or the minimum, if negative) to the maximum, ending at the
+ *   data with the nice ticks inside, for values on both sides of zero;
  * - `[min, max]`: fixed bounds, where `'auto'` takes the data's.
  */
 export type YDomain =
   | 'zero'
   | 'auto'
   | 'autoIfSingle'
+  | 'fit'
   | readonly [number | 'auto', number | 'auto']
 
 export interface YAxisTicksOptions {
   domain?: YDomain
-  /** Room above a fixed domain's top, as a share of its height. */
+  /**
+   * Room above a fixed or `fit` domain's top, as a share of its height; a
+   * `fit` domain also gets it below a negative bottom.
+   */
   headroom?: number
   /**
    * Compact linear by default; pass d3's `scaleSymlog` for a log axis, which
@@ -60,6 +66,11 @@ export function getYAxisTicks(
   let hi: number
   if (typeof domain === 'string') {
     ;[lo, hi] = domain === 'auto' ? [min, max] : [Math.min(0, min), max]
+    if (domain === 'fit') {
+      const room = (hi - lo) * (axis.headroom ?? 0)
+      hi += room
+      if (lo < 0) lo -= room
+    }
   } else {
     lo = domain[0] === 'auto' ? min : domain[0]
     hi = domain[1] === 'auto' ? max : domain[1]
@@ -76,6 +87,16 @@ export function getYAxisTicks(
     return {
       domain: [lo, hi],
       ticks: axis.ticks ?? getFixedDomainTicks(lo, hi, count, axis.integer),
+    }
+  }
+  if (domain === 'fit') {
+    // Multiples of a 1, 2 or 5 step, so zero is one when the domain spans it
+    const ticks = scaleLinear().domain([lo, hi]).ticks(count)
+    return {
+      domain: [lo, hi],
+      ticks:
+        axis.ticks ??
+        (axis.integer ? ticks.filter((t) => Number.isInteger(t)) : ticks),
     }
   }
   const ticks = axis.ticks ?? getNiceTicks(lo, hi, count, axis.integer)

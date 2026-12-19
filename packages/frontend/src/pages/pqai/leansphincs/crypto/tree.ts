@@ -47,7 +47,7 @@ export function leaves(
 /**
  * Build a full Merkle subtree of height `height` (defaults to the full layer
  * height) starting at leaf 0 of `tree` on `layer`. Used for lower trees
- * (height 5) and for the kept subtree of height `b` (10 or 18) of the top tree.
+ * (height 5) and for the kept subtree of height `b` (10 or 20) of the top tree.
  */
 export function buildTree(
   H: Hash,

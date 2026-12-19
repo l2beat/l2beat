@@ -372,12 +372,13 @@ export const lighter: ScalingProject = {
   },
   milestones: [
     {
-      title: 'Proofs move to BLS12-381 with own trusted setup',
+      title: 'Proofs move from BN254 to BLS12-381',
       url: 'https://etherscan.io/tx/0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b',
       date: '2026-12-10T00:00:00Z',
       description:
-        "Proofs wrapped over BLS12-381; trusted setup extends Filecoin's with one Lighter contribution.",
+        'While BLS12-381 is a safer curve than BN254, the trusted setup shrinks from 176 participants to 20.',
       type: 'general',
+      postQuantum: { updateId: 'de4f0be2' },
     },
     {
       title: 'Security Council redirects stolen withdrawals',

@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x5d05bf9bfaf82ec42a459740ab462c71e25ff016
+
+# Diff at Thu, 17 Dec 2026 11:03:37 GMT:
+
+- id: d803a236
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@40bbd2c5225bcd2d95f57b0f5868d879bb5c7fc0 block: 1796919156
+- current timestamp: 1797504839
+
+## Description
+
+Fetching L2PauseController source hash from soucify now. Contract code is the same.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
++        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
+    }
+```
+
 Generated with discovered.json: 0x278cbe1ad5caf2e2d0a177c36c8d42766e01ec8a
 
 # Diff at Tue, 15 Dec 2026 16:37:51 GMT:

@@ -3,7 +3,8 @@ import type { Method, Operation } from '../../types'
 import { defineMethod } from '../defineMethod'
 import { SAFE_EXEC_TRANSACTION_SIGNATURE } from './const'
 
-export const SAFE_methods: Method[] = [
+/** Read on the contracts in SAFE_MULTI_SEND_ADDRESSES */
+export const SAFE_MULTI_SEND_methods: Method[] = [
   defineMethod(
     'function multiSend(bytes memory transactions)',
     ([transactions]) => {
@@ -20,6 +21,10 @@ export const SAFE_methods: Method[] = [
     },
     'Safe:MultiSendCallOnly1.3.0',
   ),
+]
+
+export const SAFE_methods: Method[] = [
+  ...SAFE_MULTI_SEND_methods,
   defineMethod(
     SAFE_EXEC_TRANSACTION_SIGNATURE,
     ([to, , data]) => {

@@ -77,35 +77,36 @@ export const zkmoneyParties = defineParties({
   servers: {
     see: {
       sentiment: 'warning',
-      text: "Alchemy, under Aztec Labs' key, sees deposit addresses and withdrawals in one session without your own node.",
+      text: 'The v5 node sees the note hashes and nullifiers your wallet checks together for a refund. Your own archive keeps these queries local.',
       sources: [
         {
-          title: 'Endpoint settings: Aztec node, L1 RPC and enclave only',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/endpointOverrides.ts#L1-L16`,
+          title: 'Proof requests in the shipped v5 refund client',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
-          title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L95-L109`,
-        },
-        {
-          title: 'Saved endpoints replace the default Aztec node and L1 RPC',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/env.ts#L407-L412`,
-        },
-        {
-          title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipaStealth.ts#L88-L109`,
+          title: 'Desktop lets you choose the old network node',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54',
         },
       ],
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'Desktop 0.5.0 cannot refund. We have not verified an independent recovery using the frozen state without Aztec Labs’ services.',
+      text: 'If Aztec Labs stops serving its snapshot, you need another archive of the frozen state. We verified sample records, but have yet to restore a full archive independently.',
       sources: [
         {
-          title: 'Recovery client',
+          title: 'Desktop lets you choose a separate node for the old network',
           url:
-            ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+            ZKMONEY_RELEASE + 'packages/web-wallet/src/config/env.ts#L417-L437',
+        },
+        {
+          title: 'Wallet release, archived blobs and both Ethereum portals',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+        },
+        {
+          contract: 'ZkMoneyPortal',
+          title: 'refundFrozenNotes checks the proof against the frozen root',
         },
         { section: 'upgrades-and-governance' },
       ],
@@ -118,21 +119,17 @@ export const zkmoneyParties = defineParties({
           title: 'Choice between migration and Ethereum payout',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+            'packages/sdk/src/services/migration/sourceGenerationRuntime.ts#L49-L72',
         },
         {
-          title: 'Ethereum payout contract',
+          title: 'The v5 client selects the executor from the deployment list',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L740-L778',
-        },
-        {
-          title: 'The payout contract comes from the fetched list',
-          url: `${ZKMONEY_RELEASE}packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L691-L708`,
+            'packages/generation-v5/adapter/index.ts#L884-L930',
         },
         {
           title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_RELEASE}packages/core/src/oxide/index.ts#L108-L113`,
+          url: `${ZKMONEY_RELEASE}packages/core/src/oxide/index.ts#L108-L145`,
         },
         {
           title: 'The passkey signs the payout contract with the refund',
@@ -154,7 +151,7 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Only Aztec Labs can sign sUSDS refunds. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
+      text: 'sUSDS refunds depend on existing signers while the approved image is unavailable. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
       sources: [
         {
           title: 'The image list has no download for the sUSDS image',
@@ -165,7 +162,7 @@ export const zkmoneyParties = defineParties({
     take: {
       sentiment: 'bad',
       verdict: 'Can block exits',
-      text: 'Without a registered signature, the portal keeps your funds. Only Aztec Labs has the approved sUSDS image. DAI holders can register a replacement on AWS Nitro.',
+      text: 'Without a registered signature, the portal keeps your funds. The missing sUSDS image prevents holders from registering their own replacement.',
       sources: [
         { contract: 'ZkMoneyPortal_sUSDS', title: 'Refund signature check' },
         { contract: 'ZkMoneyPortal' },

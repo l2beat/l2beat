@@ -135,6 +135,14 @@ export class ConfigModel {
     return this.overrides[id]?.getFieldPermissions(fieldName)
   }
 
+  getFieldDependency(id: string, fieldName: string) {
+    return this.overrides[id]?.getFieldDependency(fieldName)
+  }
+
+  getFieldMutators(id: string, targetField: string): string[] {
+    return this.overrides[id]?.getFieldMutators(targetField) ?? []
+  }
+
   setFieldHandler(
     id: string,
     fieldName: string,
@@ -198,6 +206,18 @@ export class ConfigModel {
 
   getDescription(id: string) {
     return this.overrides[id]?.description
+  }
+
+  getDependencies(id: string) {
+    return this.overrides[id]?.dependencies
+  }
+
+  getRetirement(id: string) {
+    return this.overrides[id]?.retirement
+  }
+
+  getNonBlockingSafeGuardFor(id: string) {
+    return this.overrides[id]?.nonBlockingSafeGuardFor
   }
 
   private getOverride(id: string) {

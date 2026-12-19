@@ -13,6 +13,7 @@ import { IncidentMilestoneIcon } from '~/icons/IncidentMilestone'
 import { cn } from '~/utils/cn'
 import { formatDate } from '~/utils/dates'
 import { Markdown } from '../../markdown/Markdown'
+import { PostQuantumTag } from '../PostQuantumTag'
 import { ProjectSection } from './ProjectSection'
 import type { ProjectSectionProps } from './types'
 
@@ -95,9 +96,12 @@ function MilestonesBase(props: {
                 />
               )}
               <style.Icon className="-left-8 absolute" />
-              <p className="font-semibold text-label-value-16 md:text-label-value-18">
-                {milestone.title}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <p className="font-semibold text-label-value-16 md:text-label-value-18">
+                  {milestone.title}
+                </p>
+                {milestone.postQuantum && <PostQuantumTag />}
+              </div>
               <p className="mt-1.5 font-medium text-label-value-14 text-secondary md:mt-1">
                 {formatDate(milestone.date.slice(0, 10))}
               </p>

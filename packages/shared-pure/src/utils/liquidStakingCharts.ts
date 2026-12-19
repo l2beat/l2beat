@@ -57,7 +57,7 @@ export interface LiquidStakingYieldPoint extends LiquidStakingChartPoint {
 }
 
 /** Yields and the network line are measured over this many days. */
-const LIQUID_STAKING_YIELD_WINDOW_DAYS = 30
+export const LIQUID_STAKING_YIELD_WINDOW_DAYS = 30
 
 /**
  * The exit the cost is measured for. A protocol's instant exit counts only
@@ -683,7 +683,8 @@ function averageWaitByDay(
   )
 }
 
-class NetworkSeries {
+/** The network's stake and yield, from the daily staking rows. */
+export class NetworkSeries {
   private readonly byTimestamp: Map<number, EthereumStakingDayLike>
 
   constructor(days: EthereumStakingDayLike[]) {

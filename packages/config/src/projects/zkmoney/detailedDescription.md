@@ -2,9 +2,13 @@ zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Bot
 
 ### Recovering funds
 
-Desktop 0.5.0 cannot request a refund. In the [recovery client](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561), you choose an Ethereum payout or migration to zk.money on Aztec v6. Your passkey authorizes a different payout contract for each route. The client reads its address from a list controlled by Aztec Labs.
+Desktop 0.5.0 cannot request a refund. In the [recovery client](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/sdk/src/services/migration/sourceGenerationRuntime.ts#L49-L72), you choose an Ethereum payout or migration to zk.money on Aztec v6. Your passkey authorizes a different payout contract for each route. The client reads its address from a list controlled by Aztec Labs.
 
-A refund publishes the amount on Ethereum. The portal checks a proof against the frozen state and requires a registered enclave signature. An enclave is an isolated program running on AWS Nitro. It reads the refund it signs.
+For a note refund, the portal checks that you held unspent notes at the freeze. It also requires a registered enclave’s signature. The enclave is an isolated program on AWS Nitro that reads the refund it signs. The refund amount becomes public on Ethereum.
+
+### Choosing a recovery node
+
+In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54) under Settings → Endpoints. Changing it starts a fresh scan. Choose a node that can prove which notes existed at the freeze and whether anyone had spent them. The wallet also requests a proof against the next block’s header.
 
 ### Who can sign?
 

@@ -25,7 +25,7 @@
     "eth:0xc371fD8C4AB7F585BDCA7aA19c2A680a70920c98": {
       "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"]
     },
-    "eth:0x695F652b03470F396789cF007278F922e1726B94": {
+    "eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE": {
       "fields": {
         "proposer": {
           "permissions": [

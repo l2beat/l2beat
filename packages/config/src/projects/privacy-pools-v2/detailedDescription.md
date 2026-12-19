@@ -1,46 +1,54 @@
-Privacy Pools v2 by 0xbow lets you deposit ETH, USDC or USDT, then send, swap, earn Aave yield and withdraw without a visible link to the deposit. Only deposits that 0xbow's association set provider (ASP) approves can be spent privately. Depositors, recipients, amounts and timing at the pool's edges stay public.
+You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent. Deposit and withdrawal addresses, amounts and timing stay public.
 
-Users trust 0xbow, which runs the ASP, the only relayer and the website, and a multisig that can upgrade every core contract without delay. The ASP can withhold or revoke approval for any deposit. Users also trust Aave, which holds the assets behind the yield shares. Exiting is permissionless: a note's owner can ragequit it from the vault, losing their privacy, unless that multisig blocks it.
+0xbow runs the website, the only relayer the app offers and the association set provider (ASP). The ASP decides which deposits you can spend privately and can revoke approval at any time. A multisig can upgrade every core contract without delay. Aave holds the assets behind the yield shares.
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address and carrying the label of its deposit. The PoolVault holds all assets and a state tree of note commitments and spent nullifiers. The Keystore holds each account's registration: a hash of its nullifying key, its auth policy and an X25519 viewing public key. The ASPRegistry holds the latest root of the approved labels. USDC, USDT and ETH enter as yield shares, ppUSDC, ppUSDT and ppETH, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address and carrying the label of its deposit. The PoolVault holds all assets and a state tree of note commitments and spent nullifiers. For each account, the Keystore records a nullifying key hash, an authorization policy and an X25519 viewing public key. The ASPRegistry holds the latest root of the approved list. USDC, USDT and ETH enter as yield shares, ppUSDC, ppUSDT and ppETH, which wrap Aave v3 deposits.
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note created from those funds inherits. Only the depositor and the ASP, and in some cases the recipient, can tie a label to its deposit. Notes from different deposits never merge. The [approved list](#privacy-approved-list), controlled by the ASP, determines which labels can be spent privately.
+Each deposit gets a label, a private ID that every note created from those funds inherits. Notes from different deposits keep separate labels even when they fund the same payment. The [approved list](#privacy-approved-list), controlled by the ASP, contains hashes of approved labels and decoys. The depositor encrypts the data linking the label to the deposit for the ASP. A recipient can narrow the search if only one deposit fits the approval window.
 
 ### Flow
 
-1. **Register.** Two transactions from your wallet add your account to the Keystore and publish your viewing public key.
-2. **Shield.** You deposit through the Entrypoint. USDC, USDT and ETH pass through a PPRouter that supplies Aave and deposits the shares. Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.
-3. **Approval.** The ASP screens the depositor, adds the label's hash to its list and posts the root onchain, with the list on IPFS.
-4. **Send.** A transact proof spends your notes and creates one for the recipient, encrypted to their viewing key and published onchain, plus change for you. An unregistered recipient gets a claim link instead. 0xbow's relayer submits the proof and takes its fee as a public withdrawal.
-5. **Withdraw.** The relayer pays any address, minus its fee. Change stays as a note.
+1. **Register.** Two transactions add your account and your public viewing key to the Keystore.
+2. **Shield.** The router supplies your assets to Aave and deposits shares through the Entrypoint.
+3. **Approval.** The ASP adds your label’s hash to its list on IPFS and posts the root onchain.
+4. **Send.** Your proof spends notes and returns change. Registered recipients get one encrypted note per label. Unregistered recipients need a claim link. The relayer takes its fee publicly.
+5. **Withdraw.** The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet. Contract wallets and signers that cannot sign the same way twice can use a passkey instead. The derived account key can be exported from the app. Sharing the viewing private key reveals every incoming note, a receipt reveals one payment. The revocable key can be rotated, and the old one stays valid for {{rootLiveness}}. Losing both the signing wallet and the exported account key leaves the notes unspendable.
+You can recover direct payments with the same wallet signature or your exported account key. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/sdk-provider.tsx#L4009-L4041) cannot export that key. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+
+Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#check-which-payments-need-a-backup) if you request payment without registering a viewing key or leave “Include my wallet address” unchecked. The account key and shared link alone cannot restore those payments.
 
 ### App
 
-The rated app is the website's v1.9.0 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool's events whole from the ASP but offers only 0xbow's relayer. Its connection settings route requests through Tor, with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Its Nym option fails to connect, because the app pins an older Nym client than the onchain record names. Privacy Pools v2 is deployed on BNB Chain, Citrea, Optimism, Base, Arbitrum and Robinhood Chain, which ETHBEAT does not track.
+The rated app is the website's v1.9.0 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool’s full event history and approved list from 0xbow.
+
+ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arbitrum or Robinhood Chain.
+
+### Network privacy
+
+The app’s connection settings route requests through Tor, with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Its Nym option fails to connect, because the app pins an older Nym client than the onchain record names.
 
 ### Swaps and yield
 
-The yield shares keep a fixed share count while their value grows, so the share count encodes the exchange rate on the deposit day. Withdraw-and-swap sends the withdrawn asset through LI.FI to another token or chain, with the route bound into the proof. A reshield swaps into another pool asset and deposits again in the same transaction, as a fresh deposit that needs approval again. Losses in the underlying Aave reserve also affect the shares.
+As yield accrues, each share gains value while the number of shares stays fixed. A known deposit amount and share count reveal the exchange rate at deposit. Withdraw-and-swap sends the withdrawn asset through LI.FI to another token or chain, with the route bound into the proof. A reshield swaps into another pool asset and deposits it again in the same transaction. The new deposit needs its own approval. Losses in the underlying Aave reserve also affect the shares.
 
 ### Exits
 
-**Ragequit.** The note's current owner can take out its full value, approved or not, directly from the vault, also while it is paused. It publishes the owner, the amount, the label and the commitment, which names the transaction that created the note.
+**Ragequit.** The owner can withdraw a note’s full value in shares without approval, even during a pause. Ragequit reveals the owner, amount, label and the commitment that identifies the transaction that created the note. A full state tree blocks this exit.
 
 **Claim link.** A payment to an unregistered address can only be claimed with the link the payer holds. Until then the funds can neither move nor exit.
 
-**Relaying.** The contracts accept a proof from any address, and no relayer can change its recipient. A relayer other than 0xbow's needs the user's own build of the website or another client.
+**Direct withdrawal.** Anyone can submit a proof to the ETH or USDC router. The proof fixes the recipient. Submitting it yourself requires another client.
 
 ### Compliance
 
-The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. A rejected deposit can leave only by ragequit.
+The ASP screens each depositor under 0xbow’s due diligence rules. Revoking a deposit’s approval blocks private spending of every note that inherits its label.
 
 ### Fees
 
@@ -48,4 +56,4 @@ Deposits pay no vetting fee, though the multisig can [set one](#upgrades-and-gov
 
 ### Anonymity set
 
-One vault holds every asset, but a withdrawal names its asset. The set is therefore the ASP-approved deposits of that asset whose notes hold at least the withdrawn amount. Notes that transfers and reshields created from them count too. We count every depositor of the asset, approved or not.
+A withdrawal reveals the asset and amount. Several notes can fund one withdrawal, so each deposit need only cover its share. Only approved labels qualify. The chart counts all depositors of that asset, including those whose deposits the ASP rejected.

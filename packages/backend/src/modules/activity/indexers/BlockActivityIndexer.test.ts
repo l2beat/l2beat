@@ -248,6 +248,15 @@ function mockDatabaseWith(overrides: Partial<Database>) {
     syncMetadata: mockObject<Database['syncMetadata']>({
       updateSyncedUntil: mockFn().resolvesTo(undefined),
     }),
+    unreadUops: mockObject<Database['unreadUops']>({
+      deleteByProjectFrom: mockFn().resolvesTo(0),
+    }),
+    countedUops: mockObject<Database['countedUops']>({
+      deleteByProjectFrom: mockFn().resolvesTo(0),
+    }),
+    uopsGaps: mockObject<Database['uopsGaps']>({
+      forgetCalldataFrom: mockFn().resolvesTo(0),
+    }),
     ...overrides,
   })
 }

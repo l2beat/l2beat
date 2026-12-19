@@ -34,10 +34,10 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
-import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
 import type { HeatmapSeries } from '../costOfExitHeatmap'
@@ -50,6 +50,7 @@ import {
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
 import { getProtocolMilestones } from '../liquidStakingMilestones'
+import { getProjectColors } from '../projectColors'
 import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
@@ -87,6 +88,7 @@ export const LIQUID_STAKING_RANGE_OPTIONS: {
 export function LiquidStakingCharts({
   projects,
   tvlLatest,
+  stakingCompanies,
   defaultRange,
 }: {
   projects: (LiquidStakingChartProject &
@@ -95,6 +97,7 @@ export function LiquidStakingCharts({
       'risks' | 'hasTrackedExit' | 'hiddenInCharts' | 'milestones'
     >)[]
   tvlLatest: CompleteTvlBreakdown | undefined
+  stakingCompanies: StakingCompanies | undefined
   defaultRange: ChartRange
 }) {
   const [range, setRange] = useState<ChartRange>(defaultRange)
@@ -150,6 +153,7 @@ export function LiquidStakingCharts({
           projects={projects}
           projectSeries={projectSeries}
           latest={tvlLatest}
+          stakingCompanies={stakingCompanies}
           range={range}
           rangePreset={rangePreset}
         />
@@ -245,11 +249,11 @@ function useMarkStuck(
 export function getProjectSeries(
   projects: LiquidStakingChartProject[],
 ): LiquidStakingChartSeries[] {
-  const colors = generateAccessibleColors(projects.length)
-  return projects.map((project, i) => ({
+  const colorOf = getProjectColors(projects)
+  return projects.map((project) => ({
     key: project.id,
     label: <ProjectLabel project={project} />,
-    color: colors[i] ?? 'var(--secondary)',
+    color: colorOf(project.id),
   }))
 }
 

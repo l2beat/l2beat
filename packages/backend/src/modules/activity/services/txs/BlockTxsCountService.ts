@@ -57,11 +57,6 @@ export class BlockTxsCountService {
       }
     }
 
-    return {
-      txsCount,
-      uopsCount,
-      timestamp: block.timestamp,
-      number: block.number,
-    }
+    return { ...block, txsCount, uopsCount }
   }
 }

@@ -130,7 +130,7 @@ function Steps({ trace }: { trace: VerifyTrace }) {
         {trace.digest && (
           <Row
             label="Digest"
-            detail="32 bytes from R, the public key, the parameter frame and the message (bytes 0–23 read)"
+            detail="32 bytes from R, the public key, the parameter frame and the message (bytes 0–26 read)"
           >
             <Hex bytes={trace.digest} />
           </Row>

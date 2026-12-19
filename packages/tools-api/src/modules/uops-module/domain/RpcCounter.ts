@@ -146,7 +146,10 @@ export class RpcCounter implements Counter {
           tx.data,
         ),
         hash: tx.hash,
-        operationsCount: countedOperation.count,
+        // A batch with no calls is still a transaction someone sent, and
+        // the backend counts no transaction for less than one operation.
+        // Only here at the root: an empty batch inside another adds nothing.
+        operationsCount: Math.max(1, countedOperation.count),
         details: countedOperation,
         includesBatch,
         includesUnknown,

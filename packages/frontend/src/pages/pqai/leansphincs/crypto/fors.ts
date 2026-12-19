@@ -1,6 +1,6 @@
 /**
  * FORS (`formal/Scheme/Spec.lean`, FIPS 205 §8): the few-time signature under
- * each bottom leaf, 16 trees of 1,024 leaves. Instance `idx` sits at the bottom
+ * each bottom leaf, 17 trees of 1,024 leaves. Instance `idx` sits at the bottom
  * key `(0, tree, leaf)`. Each tree derives all 1,024 of its leaf secrets in one
  * SHAKE256 call (`FORS_PRF`), hashes each into a leaf, and climbs to its root.
  */
@@ -21,7 +21,7 @@ import { packDigests } from './types'
 
 /** The opening of one FORS tree at one leaf. */
 export interface TreeOpening {
-  /** The 18-byte secret of the leaf the digest picked. */
+  /** The 20-byte secret of the leaf the digest picked. */
   secret: Uint8Array
   /** The leaf's 10 sibling hashes, from height 0 up. */
   path: Uint8Array[]
@@ -69,7 +69,7 @@ export function forsNodeHash(
     )
 }
 
-/** `FORS_ROOTS`: hash the 16 roots (tree 0 first) into the 18-byte FORS public key (328 B in). */
+/** `FORS_ROOTS`: hash the 17 roots (tree 0 first) into the 20-byte FORS public key (382 B in). */
 export function forsPkFromRoots(
   H: Hash,
   pkSeed: Uint8Array,
@@ -100,7 +100,7 @@ export function treeOpen(
   }
 }
 
-/** `forsSign`: open all 16 FORS trees and compute the FORS public key. */
+/** `forsSign`: open all 17 FORS trees and compute the FORS public key. */
 export function forsSign(
   H: Hash,
   pkSeed: Uint8Array,
@@ -138,7 +138,7 @@ export function treeRecover(
   )
 }
 
-/** `forsPkFromSig`: recover the FORS public key from all 16 openings. */
+/** `forsPkFromSig`: recover the FORS public key from all 17 openings. */
 export function forsRecover(
   H: Hash,
   pkSeed: Uint8Array,

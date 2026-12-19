@@ -1,7 +1,7 @@
 {
   "name": "shared-zk-stack",
-  "timestamp": 1796919129,
-  "configHash": "0xb1f4f2d37d1f0c62c6e724c4c5d0af3a528f8f48b7eea51c1f0c8d773591c97f",
+  "timestamp": 1797503547,
+  "configHash": "0x6000176e8993a0bf09306ac21750dfb01483b876f8320f9fa24a8d63fcdcfa01",
   "entries": [
     {
       "address": "eth:0x0B2E7ffbcD1E3e6f5034555Fb638889FE7564709",
@@ -714,9 +714,35 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x310E84b3063bBC5C86ED4Bf4D25E2fc3DF1B9735",
-      "type": "EOA",
-      "proxyType": "EOA"
+      "name": "EraVerifierAirbender_v34",
+      "address": "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33",
+      "type": "Contract",
+      "template": "shared-zk-stack/L1VerifierPlonk",
+      "sourceHashes": [
+        "0x8514a007e8a8236a88d1bff04ee9f3070449864d3d0f680783e9815c0c63ee1a"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies a zk-SNARK proof using an implementation of the PlonK proof system.",
+      "critical": true,
+      "deployerAddress": "eth:0xaB75E283274247b43a1f220885850ebEFa399B88",
+      "sinceTimestamp": 1795624079,
+      "sinceBlock": 26493391,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
+        "verificationKeyHash": "0x010341d99e6160d17066647958842379db9a01ad25507692d7a93595d42a470f"
+      },
+      "fieldMeta": {
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "keccak256 hash of the verification keys."
+        }
+      },
+      "implementationNames": {
+        "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33": "AirbenderVerifierPlonk"
+      }
     },
     {
       "address": "eth:0x3133781381bC58564D5e9888c208ED0b7BD7721F",
@@ -1025,7 +1051,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 299,
+        "nonce": 300,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1796,6 +1822,49 @@
       "proxyType": "EOA"
     },
     {
+      "name": "EraMultiProofVerifier_v34",
+      "address": "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9",
+      "type": "Contract",
+      "template": "shared-zk-stack/EraMultiProofVerifier",
+      "sourceHashes": [
+        "0xd8b234245498aad37f773075014471e90caf0961fc2cb06300ea5e8464072725"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533 and one by eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33, unless the chain admin disabled one of the two proof systems in the diamond of the chain.",
+      "critical": true,
+      "deployerAddress": "eth:0xaB75E283274247b43a1f220885850ebEFa399B88",
+      "sinceTimestamp": 1795624091,
+      "sinceBlock": 26493392,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33",
+          "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533"
+        ],
+        "$immutable": true,
+        "acceptedProofType": 4,
+        "AIRBENDER_VERIFIER": "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33",
+        "BOOJUM_VERIFIER": "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533",
+        "IS_TESTNET_VERIFIER": false,
+        "supportedProofSystems": 3,
+        "verificationKeyHash": "0x1249034b17ca9e88509ad078b8e7b507a6643c134adaf0770f4d1d023e3baff0"
+      },
+      "fieldMeta": {
+        "BOOJUM_VERIFIER": { "severity": "HIGH" },
+        "AIRBENDER_VERIFIER": { "severity": "HIGH" },
+        "supportedProofSystems": {
+          "severity": "HIGH",
+          "description": "Bitmask of the proof systems that have a verifier here: 1 is Boojum, 2 is Airbender, 3 is both."
+        },
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "Verification key hash of the Boojum verifier ONLY (backwards compatibility)."
+        }
+      },
+      "implementationNames": {
+        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": "EraMultiProofVerifier"
+      }
+    },
+    {
       "address": "eth:0xAf0B2B58289857e9A6Cf91Fd30410dDcad9D9B28",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1861,6 +1930,11 @@
     },
     {
       "address": "eth:0xBab69188f07F2569A41C5B875e147216D974eB3e",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xBAEAAAAd23d2C46665B95A4Fd7A16303AFD45747",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -2112,10 +2186,10 @@
       "template": "shared-zk-stack/ChainTypeManager_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x1d92720bdf1d51f5fc897423a6e0c1a6ca645d21cd0d41c0679bd4dacc9688a2"
+        "0xb454a3fbc796e7a3f865ee308271e0ee9f91b15ffa2d17e97b860005980e4840"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,33,0.",
+      "description": "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1.",
       "critical": true,
       "deployerAddress": "eth:0x71d84c3404a6ae258E6471d4934B96a2033F9438",
       "sinceTimestamp": 1717520663,
@@ -2128,7 +2202,7 @@
           "eth:0x456A572539d9D9697fFD68954A7a039682D99557",
           "eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9"
         ],
-        "$implementation": "eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734",
+        "$implementation": "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7",
         "$pastUpgrades": [
           [
             "2024-06-04T17:04:23.000Z",
@@ -2169,15 +2243,20 @@
             "2026-11-03T10:08:59.000Z",
             "0x2b77fe3ec567013163f431bb8a39e3b1db06b5288f6a05c4cd946513a257da50",
             ["eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734"]
+          ],
+          [
+            "2026-12-16T12:09:59.000Z",
+            "0xb08f355a40f9c6287ed63386c22ab135a44f2499806a183e983ea3da6028d1d9",
+            ["eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7"]
           ]
         ],
-        "$upgradeCount": 8,
+        "$upgradeCount": 9,
         "admin": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063",
         "BRIDGE_HUB": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
-        "currentProtocolVersionVerifier": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
-        "getSemverProtocolVersion": [0, 33, 0],
-        "initialCutHash": "0x51d870a86c347912cd3999bbceb76f491e1984d0728c9faae7000009e7f20512",
-        "initialForceDeploymentHash": "0x5a7a068cf085071451bc01005aebf994e7931ee14abf216b732e6d49c6225e54",
+        "currentProtocolVersionVerifier": "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9",
+        "getSemverProtocolVersion": [0, 34, 1],
+        "initialCutHash": "0x43158a109eb8aa861a1e9375901da18233f088621538f55a49fa899cff320798",
+        "initialForceDeploymentHash": "0x593ba57f53875466fd5f70bbb6a17b3ce3b90f607b9ff95646ee650094d19b19",
         "INTEROP_CENTER": "eth:0x000000000000000000000000000000000001000d",
         "isZKsyncOS": false,
         "L1_BYTECODES_SUPPLIER": "eth:0x456A572539d9D9697fFD68954A7a039682D99557",
@@ -2185,7 +2264,7 @@
         "owner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "PERMISSIONLESS_VALIDATOR": "eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9",
-        "protocolVersion": 141733920768,
+        "protocolVersion": 146028888065,
         "protocolVersionDeadlines": {
           "107374182400": 0,
           "111669149696": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
@@ -2198,13 +2277,15 @@
           "124554051589": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
           "128849018880": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
           "128849018881": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
-          "141733920768": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+          "141733920768": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "146028888065": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
         },
         "protocolVersionVerifiers": {
-          "141733920768": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711"
+          "141733920768": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
+          "146028888065": "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
         },
         "serverNotifierAddress": "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31",
-        "storedBatchZero": "0xe9e995f50b1f9821d8a795e04251a672743f90e46493220d53b3e1a53c576e07",
+        "storedBatchZero": "0x62a9f8d4dd1ba99e1bc1bf06f2003c9202516aedccb7779a502e7d5217254db7",
         "upgradeCutHashes": {
           "103079215104": "0xf267ae1a526fef4f09da470ec30963dbba540314012bcfac298723bde5de6ea1",
           "103079215105": "0x731f41b8959c48bcaa629a388ed2b7ff77397088da3e2c65b46fa4717a52d941",
@@ -2219,7 +2300,8 @@
           "124554051588": "0xcb7a67360236f5f45f26b6e2c0a6e7d40eb22a392684fea77ff1708d63b013ab",
           "124554051589": "0x755ade6e5e161c27fea06d372bb81d27eb3044be5821c6791a80fd8008a1c790",
           "128849018880": "0x48728a854324de3ab2a1df5daa37a7f79266fe7c4b106711c43de639e35b6a7d",
-          "128849018881": "0x19d207216f2c81fd65e836643f9dcdc6afba8daa4797240859f9517e0f1cc0eb"
+          "128849018881": "0x19d207216f2c81fd65e836643f9dcdc6afba8daa4797240859f9517e0f1cc0eb",
+          "141733920768": "0x1f9dc3cc5636f8318c61f664b58859dcc081ba3c97eddeb1f989e692b3c2e454"
         },
         "validatorTimelock": "eth:0x8c0Bfc04AdA21fd496c55B8C50331f904306F564",
         "validatorTimelockPostV29": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776"
@@ -2261,7 +2343,7 @@
       },
       "implementationNames": {
         "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C": "TransparentUpgradeableProxy",
-        "eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734": "EraChainTypeManager"
+        "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7": "EraChainTypeManager"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -2285,7 +2367,7 @@
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
           "eth:0xf10697cd80FFc0A70bc8E9ab03D6D6596cc143E0",
-          "eth:0x310E84b3063bBC5C86ED4Bf4D25E2fc3DF1B9735"
+          "eth:0xBAEAAAAd23d2C46665B95A4Fd7A16303AFD45747"
         ],
         "$precompiles": ["ecrecover"],
         "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
@@ -2294,7 +2376,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
-        "nonce": 26,
+        "nonce": 27,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -2557,7 +2639,7 @@
         "0xac99f73391e8d8423a346e6ae9fd96045e039113d173e2996496a6c9b51c4504"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.",
+      "description": "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.",
       "critical": true,
       "deployerAddress": "eth:0x043DA37F21c4C83b97b546724c75600c2D0C9E16",
       "sinceTimestamp": 1738855967,
@@ -3000,6 +3082,37 @@
       }
     },
     {
+      "name": "EraVerifierFflonk_v34",
+      "address": "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533",
+      "type": "Contract",
+      "template": "shared-zk-stack/L1VerifierFflonk",
+      "sourceHashes": [
+        "0xc8b6dbccbd0ec25f646cf9e65cd2af27af3a38c715f1a2776be93ae979f71dca"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies a zk-SNARK proof using an implementation of the fflonk proof system.",
+      "critical": true,
+      "deployerAddress": "eth:0xaB75E283274247b43a1f220885850ebEFa399B88",
+      "sinceTimestamp": 1795624067,
+      "sinceBlock": 26493390,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
+        "verificationKeyHash": "0x1249034b17ca9e88509ad078b8e7b507a6643c134adaf0770f4d1d023e3baff0"
+      },
+      "fieldMeta": {
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "keccak256 hash of the verification keys."
+        }
+      },
+      "implementationNames": {
+        "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533": "EraVerifierFflonk"
+      }
+    },
+    {
       "name": "ProxyAdmin",
       "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938",
       "type": "Contract",
@@ -3048,25 +3161,25 @@
           },
           "PROPOSER_ROLE": {
             "adminRole": "TIMELOCK_ADMIN_ROLE",
-            "members": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"]
+            "members": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"]
           },
           "EXECUTOR_ROLE": {
             "adminRole": "TIMELOCK_ADMIN_ROLE",
-            "members": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"]
+            "members": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"]
           },
           "CANCELLER_ROLE": {
             "adminRole": "TIMELOCK_ADMIN_ROLE",
-            "members": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"]
+            "members": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"]
           }
         },
-        "Canceller": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"],
+        "Canceller": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"],
         "CANCELLER_ROLE": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "Executor": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"],
+        "Executor": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"],
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
         "getMinDelay": 0,
         "getMinDelay_formatted": "0s",
-        "Proposer": ["zksync:0x76705327e682F2d96943280D99464Ab61219e34f"],
+        "Proposer": ["zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4"],
         "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
         "TIMELOCK_ADMIN_ROLE": "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
         "timelockAdminAC": ["zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"]
@@ -3088,6 +3201,99 @@
       "address": "zksync:0x0B2E7ffbcD1E3e6f5034555Fb638889FE7564709",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "ZkProtocolUpgradeVetoGovernor",
+      "address": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+      "type": "Contract",
+      "template": "shared-zk-stack/ZkProtocolUpgradeVetoGovernor",
+      "sourceHashes": [
+        "0x8e696cc803220795967130e4abde8c1b6cbdb514ae992261a9cd37a8be3d7da4"
+      ],
+      "proxyType": "immutable",
+      "description": "Optimistic governor for protocol upgrades (ZIPs). Only the council governor zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc can submit proposals, which pass by default after a 1d delay and a 5d veto period. Delegated ZK tokens can veto a proposal with 630M votes. Reaching 50% of that threshold extends the veto period once by 4d. The veto guardian can veto a proposal alone. The veto override role can revive any vetoed proposal within 14d after the veto period ends.",
+      "critical": { "sinceTimestamp": 1797425248 },
+      "ignoreInWatchMode": ["clock"],
+      "deployerAddress": "zksync:0xec170F443645dd9b42C3F13B133B7e46f9309eC4",
+      "sinceTimestamp": 1796349933,
+      "sinceBlock": 73214315,
+      "values": {
+        "$immutable": true,
+        "BALLOT_TYPEHASH": "0xf2aad550cf55f045cb27e9c559f9889fdfb6e6cdaa032301d6ea397784ae51d7",
+        "clock": 1797503528,
+        "CLOCK_MODE": "mode=timestamp",
+        "COUNCIL": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+        "COUNTING_MODE": "support=veto&quorum=veto",
+        "currentVetoThreshold": "630000000000000000000000000",
+        "currentVetoThreshold_MTokens": "630",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "ZKsync Protocol Upgrade Veto Governor",
+          "version": "1",
+          "chainId": 324,
+          "verifyingContract": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "EXTENDED_BALLOT_TYPEHASH": "0x3e83946653575f9a39005e1545185629e92736b7528ab20ca3816f315424a811",
+        "guardianVetoedProposals": [],
+        "minorVetoExtensionThresholdDenominator": 100,
+        "minorVetoExtensionThresholdPct": 50,
+        "name": "ZKsync Protocol Upgrade Veto Governor",
+        "owner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+        "proposalCreatedCount": 0,
+        "proposalQueuedCount": 0,
+        "proposalThreshold": 0,
+        "timelock": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+        "token": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+        "version": "1",
+        "vetoGuardian": "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B",
+        "vetoOverriddenProposals": [],
+        "vetoOverrideDuration": 1209600,
+        "vetoOverrideDuration_formatted": "14d",
+        "vetoOverrideRole": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+        "votingDelay": 86400,
+        "votingDelay_formatted": "1d",
+        "votingPeriod": 432000,
+        "votingPeriod_formatted": "5d",
+        "votingPeriodExtension": 345600,
+        "votingPeriodExtension_formatted": "4d"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "COUNCIL": { "severity": "HIGH" },
+        "vetoGuardian": { "severity": "MEDIUM" },
+        "vetoOverrideRole": { "severity": "MEDIUM" },
+        "timelock": { "severity": "HIGH" },
+        "currentVetoThreshold": { "severity": "HIGH" },
+        "currentVetoThreshold_MTokens": { "severity": "HIGH" },
+        "votingDelay": { "severity": "HIGH" },
+        "votingDelay_formatted": { "severity": "HIGH" },
+        "votingPeriod": {
+          "severity": "HIGH",
+          "description": "Time during which token holders can vote to veto a proposal."
+        },
+        "votingPeriod_formatted": { "severity": "HIGH" },
+        "votingPeriodExtension": { "severity": "HIGH" },
+        "votingPeriodExtension_formatted": { "severity": "HIGH" },
+        "minorVetoExtensionThresholdPct": {
+          "severity": "HIGH",
+          "description": "Share of the veto threshold (in percent) that triggers the one-time extension of the veto period."
+        },
+        "vetoOverrideDuration": { "severity": "HIGH" },
+        "vetoOverrideDuration_formatted": { "severity": "HIGH" },
+        "guardianVetoedProposals": {
+          "description": "Proposals vetoed by the veto guardian."
+        },
+        "vetoOverriddenProposals": {
+          "description": "Vetoed proposals revived by the veto override role."
+        }
+      },
+      "implementationNames": {
+        "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": "ZkProtocolUpgradeVetoGovernor"
+      },
+      "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 24 } }],
+      "category": { "name": "Governance", "priority": 3 }
     },
     {
       "name": "ZkTokenGovernor",
@@ -3113,7 +3319,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796919126,
+        "clock": 1797503528,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -3161,6 +3367,64 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "CouncilERC20",
+      "address": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+      "type": "Contract",
+      "template": "shared-zk-stack/CouncilERC20",
+      "sourceHashes": [
+        "0xe882d9e7715c0966330d9eec0ca2646c464bace2f7b064f1cdd13d2a76b50604"
+      ],
+      "proxyType": "immutable",
+      "description": "Non-transferable token that represents the 8 council seats with voting power in the protocol upgrade council governor. A member can hold at most 1 seat and cannot delegate it.",
+      "critical": { "sinceTimestamp": 1797425248 },
+      "ignoreInWatchMode": ["clock"],
+      "deployerAddress": "zksync:0xec170F443645dd9b42C3F13B133B7e46f9309eC4",
+      "sinceTimestamp": 1796349915,
+      "sinceBlock": 73214303,
+      "values": {
+        "$immutable": true,
+        "clock": 1797503528,
+        "CLOCK_MODE": "mode=timestamp",
+        "decimals": 18,
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "ZKsync Protocol Upgrade Council Seat",
+          "version": "1",
+          "chainId": 324,
+          "verifyingContract": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "MAX_TOKENS_PER_MEMBER": "1000000000000000000",
+        "MAX_TOKENS_PER_MEMBER_seats": "1",
+        "members": [
+          "zksync:0xe38dc029623f0af56BdC46E5318610E257d6b760",
+          "zksync:0x870Ec9631E28ee6C8b304e238E9b6890a99ab8aA",
+          "zksync:0x305798C076B64Be35Aa6367C6632b79e29D0113A",
+          "zksync:0x356cF4Ac9fA86F0a9dDdc62e48082FE5Cd14bE7b",
+          "zksync:0x3043bF9c9A512d20Dda2c2b2C3D69AF6f7Fcd5B1",
+          "zksync:0x9BC8d216d63b38c390e465D664FEb63B67659c13",
+          "zksync:0xdbc2E250cBA867D6619Bed342Ca3Eca7b71e8b82",
+          "zksync:0x46fc9a8A72456c84F42c5c9e5df46984c0078B15"
+        ],
+        "name": "ZKsync Protocol Upgrade Council Seat",
+        "owner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+        "symbol": "ZKPUC",
+        "totalSupply": "8000000000000000000",
+        "totalSupply_seats": "8"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "MAX_TOKENS_PER_MEMBER": { "severity": "HIGH" },
+        "MAX_TOKENS_PER_MEMBER_seats": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7": "CouncilERC20"
+      },
+      "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 18 } }],
+      "category": { "name": "Governance", "priority": 3 }
+    },
+    {
       "address": "zksync:0x441e5c8910Ef39996B2D01499509861228cbc2d1",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3169,6 +3433,78 @@
       "address": "zksync:0x56B3120c32AE9C3188fafc5Cc542F9c53B0b2222",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "ZkProtocolUpgradeCouncilGovernor",
+      "address": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+      "type": "Contract",
+      "template": "shared-zk-stack/ZkProtocolUpgradeCouncilGovernor",
+      "sourceHashes": [
+        "0x7eb759df2aec947b885ff8d91acc768025ba96a20c01c4d1c6c16beac86603c8"
+      ],
+      "proxyType": "immutable",
+      "description": "Governor through which the holders of council seats (zksync:0x397558336796b6BD704946C4da1A7885e00a28f7) propose and approve protocol upgrades (ZIPs). 1 seat is enough to propose. After a 1d delay, a proposal passes as soon as 2 seats vote for it within the 3d voting period. Votes against a proposal have no effect. Passed proposals are forwarded to zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4, where they can be vetoed.",
+      "critical": { "sinceTimestamp": 1797425248 },
+      "ignoreInWatchMode": ["clock"],
+      "deployerAddress": "zksync:0xec170F443645dd9b42C3F13B133B7e46f9309eC4",
+      "sinceTimestamp": 1796349931,
+      "sinceBlock": 73214313,
+      "values": {
+        "$immutable": true,
+        "BALLOT_TYPEHASH": "0xf2aad550cf55f045cb27e9c559f9889fdfb6e6cdaa032301d6ea397784ae51d7",
+        "clock": 1797503528,
+        "CLOCK_MODE": "mode=timestamp",
+        "councilVetoGovernor": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+        "COUNTING_MODE": "support=bravo&quorum=bravo",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "ZKsync Protocol Upgrade Council",
+          "version": "1",
+          "chainId": 324,
+          "verifyingContract": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "EXTENDED_BALLOT_TYPEHASH": "0x3e83946653575f9a39005e1545185629e92736b7528ab20ca3816f315424a811",
+        "name": "ZKsync Protocol Upgrade Council",
+        "owner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+        "proposalCreatedCount": 0,
+        "proposalQueuedCount": 0,
+        "proposalThreshold": "1000000000000000000",
+        "proposalThreshold_seats": "1",
+        "QUORUM": "2000000000000000000",
+        "QUORUM_seats": "2",
+        "token": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+        "version": "1",
+        "votingDelay": 86400,
+        "votingDelay_formatted": "1d",
+        "votingPeriod": 259200,
+        "votingPeriod_formatted": "3d"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "councilVetoGovernor": { "severity": "HIGH" },
+        "token": { "severity": "HIGH" },
+        "QUORUM": { "severity": "HIGH" },
+        "QUORUM_seats": {
+          "severity": "HIGH",
+          "description": "Number of council seats that have to vote for a proposal. One seat is 1e18 tokens."
+        },
+        "proposalThreshold": { "severity": "HIGH" },
+        "proposalThreshold_seats": { "severity": "HIGH" },
+        "votingDelay": { "severity": "HIGH" },
+        "votingDelay_formatted": { "severity": "HIGH" },
+        "votingPeriod": { "severity": "HIGH" },
+        "votingPeriod_formatted": { "severity": "HIGH" },
+        "proposalQueuedCount": {
+          "description": "Number of approved proposals forwarded to the veto governor."
+        }
+      },
+      "implementationNames": {
+        "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": "ZkProtocolUpgradeCouncilGovernor"
+      },
+      "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 18 } }],
+      "category": { "name": "Governance", "priority": 3 }
     },
     {
       "name": "ZkToken",
@@ -3264,7 +3600,7 @@
         },
         "BURNER_ADMIN_ROLE": "0xc8d1ad9d415224b751d781cc8214ccfe7c47716e13229475443f04f1ebddadc6",
         "BURNER_ROLE": "0x3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a848",
-        "clock": 1796919126,
+        "clock": 1797503528,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -3294,6 +3630,69 @@
       }
     },
     {
+      "name": "SupermajorityTimelockController",
+      "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+      "type": "Contract",
+      "template": "shared-zk-stack/TimelockController",
+      "sourceHashes": [
+        "0x435b83590e2df10c9b8d322fbd8ab760b3fcdaa1b2aa4cb5cb22abd406093798"
+      ],
+      "proxyType": "immutable",
+      "description": "Timelock contract allowing the queueing of transactions with a minimum delay of 1d.",
+      "critical": { "sinceTimestamp": 1797425248 },
+      "deployerAddress": "zksync:0xec170F443645dd9b42C3F13B133B7e46f9309eC4",
+      "sinceTimestamp": 1796349630,
+      "sinceBlock": 73214271,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": []
+          },
+          "TIMELOCK_ADMIN_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B"]
+          },
+          "PROPOSER_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"]
+          },
+          "EXECUTOR_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"]
+          },
+          "CANCELLER_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"]
+          }
+        },
+        "Canceller": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"],
+        "CANCELLER_ROLE": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "Executor": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"],
+        "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+        "getMinDelay": 86400,
+        "getMinDelay_formatted": "1d",
+        "Proposer": ["zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718"],
+        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "TIMELOCK_ADMIN_ROLE": "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+        "timelockAdminAC": ["zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B"]
+      },
+      "fieldMeta": {
+        "getMinDelay": { "severity": "HIGH" },
+        "getMinDelay_formatted": { "severity": "HIGH" },
+        "accessControl": { "severity": "MEDIUM" },
+        "timelockAdminAC": { "severity": "MEDIUM" },
+        "Proposer": { "severity": "MEDIUM" },
+        "Canceller": { "severity": "MEDIUM" },
+        "Executor": { "severity": "MEDIUM" }
+      },
+      "implementationNames": {
+        "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": "TimelockController"
+      }
+    },
+    {
       "address": "zksync:0x610e45F112e0c8a9aA7137677C83E7A198A1b991",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3302,73 +3701,6 @@
       "address": "zksync:0x64FEca7976955a512aB9159f91E7dD1D55425293",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "ZkProtocolGovernor",
-      "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f",
-      "type": "Contract",
-      "template": "shared-zk-stack/ZkGovernor",
-      "sourceHashes": [
-        "0x7bd7df251f36f314d964fb08a119290db4ef9d3727546ee37f5dbe00e973fc4b"
-      ],
-      "proxyType": "immutable",
-      "description": "Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.",
-      "critical": true,
-      "ignoreInWatchMode": ["clock"],
-      "deployerAddress": "zksync:0x478A1eBE665396ce0F2F87aB0F057aC273451B92",
-      "sinceTimestamp": 1723144920,
-      "sinceBlock": 41196850,
-      "values": {
-        "$immutable": true,
-        "accessControl": {
-          "DEFAULT_ADMIN_ROLE": {
-            "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": []
-          }
-        },
-        "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796919126,
-        "CLOCK_MODE": "mode=timestamp",
-        "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
-        "currentQuorum": "630000000000000000000000000",
-        "currentQuorum_MTokens": "630",
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "ZkProtocolGovernor",
-          "version": "1",
-          "chainId": 324,
-          "verifyingContract": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "EXTENDED_BALLOT_TYPEHASH": "0xb3b3f3b703cd84ce352197dcff232b1b5d3cfb2025ce47cf04742d0651f1af88",
-        "lateQuorumVoteExtension": 259200,
-        "name": "ZkProtocolGovernor",
-        "proposalCreatedCount": 22,
-        "proposalQueuedCount": 20,
-        "proposalThreshold": "21000000000000000000000000",
-        "proposalThreshold_MTokens": "21",
-        "state": [],
-        "timelock": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-        "token": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
-        "version": "1",
-        "votingDelay": 259200,
-        "votingPeriod": 604800
-      },
-      "fieldMeta": {
-        "proposalThreshold": { "severity": "HIGH" },
-        "currentQuorum": { "severity": "HIGH" },
-        "currentQuorum_MTokens": { "severity": "HIGH" },
-        "proposalThreshold_MTokens": { "severity": "HIGH" },
-        "votingDelay": { "severity": "HIGH" },
-        "votingPeriod": { "severity": "HIGH" },
-        "lateQuorumVoteExtension": { "severity": "HIGH" }
-      },
-      "implementationNames": {
-        "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": "ZkProtocolGovernor"
-      },
-      "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 24 } }],
-      "category": { "name": "Governance", "priority": 3 }
     },
     {
       "address": "zksync:0xA10fcD4B012467FAC48ce63838B7bE56AB16bE52",
@@ -3398,7 +3730,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796919126,
+        "clock": 1797503528,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -3627,6 +3959,73 @@
         "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": "GnosisSafeProxy",
         "zksync:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": "GnosisSafeL2"
       }
+    },
+    {
+      "name": "ZkSupermajorityGovernor",
+      "address": "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718",
+      "type": "Contract",
+      "template": "shared-zk-stack/ZkGovernor",
+      "sourceHashes": [
+        "0xdd17cee0b4083592e690189b9ca4eb2ced7ac983ef6bce111c6938d4646daaca"
+      ],
+      "proxyType": "immutable",
+      "description": "Governance contract allowing for token voting (simple majority) with the ZK token through delegates. It controls the veto override role of the ZkProtocolUpgradeVetoGovernor, which can revive vetoed protocol upgrade proposals. At least 21M ZK tokens are necessary to start a proposal and a 1,260M quorum of voted tokens must be met to succeed.",
+      "critical": { "sinceTimestamp": 1797425248 },
+      "ignoreInWatchMode": ["clock"],
+      "deployerAddress": "zksync:0xec170F443645dd9b42C3F13B133B7e46f9309eC4",
+      "sinceTimestamp": 1796349633,
+      "sinceBlock": 73214273,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": []
+          }
+        },
+        "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
+        "clock": 1797503528,
+        "CLOCK_MODE": "mode=timestamp",
+        "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
+        "currentQuorum": "1260000000000000000000000000",
+        "currentQuorum_MTokens": "1,260",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "ZKsync Supermajority Governor",
+          "version": "1",
+          "chainId": 324,
+          "verifyingContract": "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "EXTENDED_BALLOT_TYPEHASH": "0xb3b3f3b703cd84ce352197dcff232b1b5d3cfb2025ce47cf04742d0651f1af88",
+        "lateQuorumVoteExtension": 259200,
+        "name": "ZKsync Supermajority Governor",
+        "proposalCreatedCount": 0,
+        "proposalQueuedCount": 0,
+        "proposalThreshold": "21000000000000000000000000",
+        "proposalThreshold_MTokens": "21",
+        "state": [],
+        "timelock": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+        "token": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+        "version": "1",
+        "votingDelay": 86400,
+        "votingPeriod": 604800
+      },
+      "fieldMeta": {
+        "proposalThreshold": { "severity": "HIGH" },
+        "currentQuorum": { "severity": "HIGH" },
+        "currentQuorum_MTokens": { "severity": "HIGH" },
+        "proposalThreshold_MTokens": { "severity": "HIGH" },
+        "votingDelay": { "severity": "HIGH" },
+        "votingPeriod": { "severity": "HIGH" },
+        "lateQuorumVoteExtension": { "severity": "HIGH" }
+      },
+      "implementationNames": {
+        "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": "ZkProtocolGovernor"
+      },
+      "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 24 } }],
+      "category": { "name": "Governance", "priority": 3 }
     }
   ],
   "abis": {
@@ -3702,97 +4101,6 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
-    ],
-    "eth:0x1bD52FDBcd714FFc48C7cE9E8437572102174734": [
-      "constructor(address _bridgehub, address _interopCenter, address _l1BytecodesSupplier, address _permissionlessValidator)",
-      "error AdminZero()",
-      "error ChainAlreadyLive()",
-      "error GenesisBatchCommitmentZero()",
-      "error GenesisBatchHashZero()",
-      "error GenesisIndexStorageZero()",
-      "error GenesisUpgradeZero()",
-      "error HashMismatch(bytes32 expected, bytes32 actual)",
-      "error InitialForceDeploymentMismatch(bytes32 forceDeploymentHash, bytes32 initialForceDeploymentHash)",
-      "error MigrationsNotPaused()",
-      "error NotAPatchUpgrade(uint256 oldProtocolVersion, uint256 newProtocolVersion)",
-      "error OutdatedProtocolVersion(uint256 protocolVersion, uint256 currentProtocolVersion)",
-      "error SlotOccupied()",
-      "error Unauthorized(address caller)",
-      "error ZeroAddress()",
-      "event GenesisUpgrade(address indexed _zkChain, tuple(uint256 txType, uint256 from, uint256 to, uint256 gasLimit, uint256 gasPerPubdataByteLimit, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, uint256 paymaster, uint256 nonce, uint256 value, uint256[4] reserved, bytes data, bytes signature, uint256[] factoryDeps, bytes paymasterInput, bytes reservedDynamic) _l2Transaction, uint256 indexed _protocolVersion)",
-      "event Initialized(uint8 version)",
-      "event NewAdmin(address indexed oldAdmin, address indexed newAdmin)",
-      "event NewChainCreationParams(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) newInitialCut, bytes32 newInitialCutHash, bytes forceDeploymentsData, bytes32 forceDeploymentHash)",
-      "event NewPendingAdmin(address indexed oldPendingAdmin, address indexed newPendingAdmin)",
-      "event NewProtocolVersion(uint256 indexed oldProtocolVersion, uint256 indexed newProtocolVersion)",
-      "event NewProtocolVersionVerifier(uint256 indexed protocolVersion, address indexed verifier)",
-      "event NewServerNotifier(address indexed oldServerNotifier, address indexed newServerNotifier)",
-      "event NewUpgradeCutData(uint256 indexed protocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCutData)",
-      "event NewUpgradeCutHash(uint256 indexed protocolVersion, bytes32 indexed upgradeCutHash)",
-      "event NewValidatorTimelock(address indexed oldValidatorTimelock, address indexed newValidatorTimelock)",
-      "event NewValidatorTimelockPostV29(address indexed oldValidatorTimelockPostV29, address indexed newvalidatorTimelockPostV29)",
-      "event NewZKChain(uint256 indexed _chainId, address indexed _zkChainContract)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event UpdateProtocolVersionDeadline(uint256 indexed protocolVersion, uint256 deadline)",
-      "function BRIDGE_HUB() view returns (address)",
-      "function INTEROP_CENTER() view returns (address)",
-      "function L1_BYTECODES_SUPPLIER() view returns (address)",
-      "function PERMISSIONLESS_VALIDATOR() view returns (address)",
-      "function acceptAdmin()",
-      "function acceptOwnership()",
-      "function admin() view returns (address)",
-      "function changeFeeParams(uint256 _chainId, tuple(uint8 pubdataPricingMode, uint32 batchOverheadL1Gas, uint32 maxPubdataPerBatch, uint32 maxL2GasPerBatch, uint32 priorityTxMaxPubdata, uint64 minimalL2GasPrice) _newFeeParams)",
-      "function createNewChain(uint256 _chainId, bytes32 _baseTokenAssetId, address _admin, bytes _initData, bytes[] _factoryDeps) returns (address zkChainAddress)",
-      "function createNewPatchUpgrade(uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier, address _upgradeContract)",
-      "function deactivatePriorityMode(uint256 _chainId)",
-      "function executeUpgrade(uint256 _chainId, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
-      "function forwardedBridgeBurn(uint256 _chainId, bytes _data) view returns (bytes ctmForwardedBridgeMintData)",
-      "function forwardedBridgeConfirmTransferResult(uint256, uint8, bytes32, address, bytes)",
-      "function forwardedBridgeMint(uint256 _chainId, bytes _ctmData) returns (address chainAddress)",
-      "function freezeChain(uint256 _chainId)",
-      "function getChainAdmin(uint256 _chainId) view returns (address)",
-      "function getHyperchain(uint256 _chainId) view returns (address)",
-      "function getProtocolVersion(uint256 _chainId) view returns (uint256)",
-      "function getSemverProtocolVersion() view returns (uint32, uint32, uint32)",
-      "function getZKChain(uint256 _chainId) view returns (address)",
-      "function getZKChainLegacy(uint256 _chainId) view returns (address chainAddress)",
-      "function initialCutHash() view returns (bytes32)",
-      "function initialForceDeploymentHash() view returns (bytes32)",
-      "function initialize(tuple(address owner, address validatorTimelock, tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) chainCreationParams, uint256 protocolVersion, address verifier, address serverNotifier) _initializeData)",
-      "function isZKsyncOS() pure returns (bool)",
-      "function l1GenesisUpgrade() view returns (address)",
-      "function newChainCreationParamsBlock(uint256 protocolVersion) view returns (uint256)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function protocolVersion() view returns (uint256)",
-      "function protocolVersionDeadline(uint256 _protocolVersion) view returns (uint256)",
-      "function protocolVersionIsActive(uint256 _protocolVersion) view returns (bool)",
-      "function protocolVersionVerifier(uint256 protocolVersion) view returns (address)",
-      "function renounceOwnership()",
-      "function revertBatches(uint256 _chainId, uint256 _newLastBatch)",
-      "function serverNotifierAddress() view returns (address)",
-      "function setChainCreationParams(tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) _chainCreationParams)",
-      "function setLegacyValidatorTimelock(address _validatorTimelock)",
-      "function setNewVersionUpgrade(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier)",
-      "function setPendingAdmin(address _newPendingAdmin)",
-      "function setPorterAvailability(uint256 _chainId, bool _zkPorterIsAvailable)",
-      "function setPriorityTxMaxGasLimit(uint256 _chainId, uint256 _maxGasLimit)",
-      "function setProtocolVersionDeadline(uint256 _protocolVersion, uint256 _timestamp)",
-      "function setProtocolVersionVerifier(uint256 _protocolVersion, address _verifier)",
-      "function setServerNotifier(address _serverNotifier)",
-      "function setTokenMultiplier(uint256 _chainId, uint128 _nominator, uint128 _denominator)",
-      "function setUpgradeDiamondCut(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion)",
-      "function setValidator(uint256 _chainId, address _validator, bool _active)",
-      "function setValidatorTimelockPostV29(address _validatorTimelockPostV29)",
-      "function storedBatchZero() view returns (bytes32)",
-      "function transferOwnership(address newOwner)",
-      "function unfreezeChain(uint256 _chainId)",
-      "function upgradeChainFromVersion(uint256 _chainId, uint256 _oldProtocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
-      "function upgradeCutDataBlock(uint256 protocolVersion) view returns (uint256)",
-      "function upgradeCutHash(uint256 protocolVersion) view returns (bytes32 cutHash)",
-      "function validatorTimelock() view returns (address)",
-      "function validatorTimelockPostV29() view returns (address)"
     ],
     "eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd": [
       "error BlobCommitmentNotPublished()",
@@ -4120,6 +4428,10 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33": [
+      "function verificationKeyHash() pure returns (bytes32 vkHash)",
+      "function verify(uint256[], uint256[]) view returns (bool)"
     ],
     "eth:0x34Ea62D4b9bBB8AD927eFB6ab31E3Ab3474aC93a": [
       "constructor(address _singleton)"
@@ -4895,6 +5207,24 @@
     "eth:0x9B8Be3278B7F0168D82059eb6BAc5991DcdfA803": [
       "constructor(address _singleton)"
     ],
+    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": [
+      "constructor(address _boojumVerifier, address _airbenderVerifier)",
+      "error AirbenderVerificationFailed()",
+      "error BoojumVerificationFailed()",
+      "error InvalidDisabledProofSystemsMask(uint8 mask)",
+      "error InvalidProofFormat()",
+      "error InvalidPublicInputsLength()",
+      "error UnknownVerifierType()",
+      "function AIRBENDER_VERIFIER() view returns (address)",
+      "function BOOJUM_VERIFIER() view returns (address)",
+      "function IS_TESTNET_VERIFIER() pure returns (bool)",
+      "function acceptedProofType() pure returns (uint256)",
+      "function requiredProofSystems(uint8 _disabledProofSystems) view returns (uint8 required)",
+      "function supportedProofSystems() view returns (uint8 supported)",
+      "function verificationKeyHash() view returns (bytes32)",
+      "function verificationKeyHash(uint256 _verifierType) view returns (bytes32)",
+      "function verify(uint256[] _publicInputs, uint256[] _proof) view returns (bool)"
+    ],
     "eth:0xaD417a02cD56e535703404DEd7C8c5BaFE088DEE": [
       "constructor(address _l2ProtocolGovernor, address _eraChainTypeManager, address _zksyncOSChainTypeManager, address _bridgeHub, address _l1Nullifier, address _l1AssetRouter, address _l1NativeTokenVault, address _chainAssetHandler, uint256 _eraChainId)",
       "error InvalidInitialization()",
@@ -5120,6 +5450,98 @@
       "function upgrade(address proxy, address implementation)",
       "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
     ],
+    "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7": [
+      "constructor(address _bridgehub, address _interopCenter, address _l1BytecodesSupplier, address _permissionlessValidator)",
+      "error AdminZero()",
+      "error ChainAlreadyLive()",
+      "error GenesisAirbenderBatchCommitmentZero()",
+      "error GenesisBatchCommitmentZero()",
+      "error GenesisBatchHashZero()",
+      "error GenesisIndexStorageZero()",
+      "error GenesisUpgradeZero()",
+      "error HashMismatch(bytes32 expected, bytes32 actual)",
+      "error InitialForceDeploymentMismatch(bytes32 forceDeploymentHash, bytes32 initialForceDeploymentHash)",
+      "error MigrationsNotPaused()",
+      "error NotAPatchUpgrade(uint256 oldProtocolVersion, uint256 newProtocolVersion)",
+      "error OutdatedProtocolVersion(uint256 protocolVersion, uint256 currentProtocolVersion)",
+      "error SlotOccupied()",
+      "error Unauthorized(address caller)",
+      "error ZeroAddress()",
+      "event GenesisUpgrade(address indexed _zkChain, tuple(uint256 txType, uint256 from, uint256 to, uint256 gasLimit, uint256 gasPerPubdataByteLimit, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, uint256 paymaster, uint256 nonce, uint256 value, uint256[4] reserved, bytes data, bytes signature, uint256[] factoryDeps, bytes paymasterInput, bytes reservedDynamic) _l2Transaction, uint256 indexed _protocolVersion)",
+      "event Initialized(uint8 version)",
+      "event NewAdmin(address indexed oldAdmin, address indexed newAdmin)",
+      "event NewChainCreationParams(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) newInitialCut, bytes32 newInitialCutHash, bytes forceDeploymentsData, bytes32 forceDeploymentHash)",
+      "event NewPendingAdmin(address indexed oldPendingAdmin, address indexed newPendingAdmin)",
+      "event NewProtocolVersion(uint256 indexed oldProtocolVersion, uint256 indexed newProtocolVersion)",
+      "event NewProtocolVersionVerifier(uint256 indexed protocolVersion, address indexed verifier)",
+      "event NewServerNotifier(address indexed oldServerNotifier, address indexed newServerNotifier)",
+      "event NewUpgradeCutData(uint256 indexed protocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCutData)",
+      "event NewUpgradeCutHash(uint256 indexed protocolVersion, bytes32 indexed upgradeCutHash)",
+      "event NewValidatorTimelock(address indexed oldValidatorTimelock, address indexed newValidatorTimelock)",
+      "event NewValidatorTimelockPostV29(address indexed oldValidatorTimelockPostV29, address indexed newvalidatorTimelockPostV29)",
+      "event NewZKChain(uint256 indexed _chainId, address indexed _zkChainContract)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event UpdateProtocolVersionDeadline(uint256 indexed protocolVersion, uint256 deadline)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function INTEROP_CENTER() view returns (address)",
+      "function L1_BYTECODES_SUPPLIER() view returns (address)",
+      "function PERMISSIONLESS_VALIDATOR() view returns (address)",
+      "function acceptAdmin()",
+      "function acceptOwnership()",
+      "function admin() view returns (address)",
+      "function changeFeeParams(uint256 _chainId, tuple(uint8 pubdataPricingMode, uint32 batchOverheadL1Gas, uint32 maxPubdataPerBatch, uint32 maxL2GasPerBatch, uint32 priorityTxMaxPubdata, uint64 minimalL2GasPrice) _newFeeParams)",
+      "function createNewChain(uint256 _chainId, bytes32 _baseTokenAssetId, address _admin, bytes _initData, bytes[] _factoryDeps) returns (address zkChainAddress)",
+      "function createNewPatchUpgrade(uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier, address _upgradeContract)",
+      "function deactivatePriorityMode(uint256 _chainId)",
+      "function executeUpgrade(uint256 _chainId, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
+      "function forwardedBridgeBurn(uint256 _chainId, bytes _data) view returns (bytes ctmForwardedBridgeMintData)",
+      "function forwardedBridgeConfirmTransferResult(uint256, uint8, bytes32, address, bytes)",
+      "function forwardedBridgeMint(uint256 _chainId, bytes _ctmData) returns (address chainAddress)",
+      "function freezeChain(uint256 _chainId)",
+      "function getChainAdmin(uint256 _chainId) view returns (address)",
+      "function getHyperchain(uint256 _chainId) view returns (address)",
+      "function getProtocolVersion(uint256 _chainId) view returns (uint256)",
+      "function getSemverProtocolVersion() view returns (uint32, uint32, uint32)",
+      "function getZKChain(uint256 _chainId) view returns (address)",
+      "function getZKChainLegacy(uint256 _chainId) view returns (address chainAddress)",
+      "function initialCutHash() view returns (bytes32)",
+      "function initialForceDeploymentHash() view returns (bytes32)",
+      "function initialize(tuple(address owner, address validatorTimelock, tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, bytes32 genesisAirbenderBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) chainCreationParams, uint256 protocolVersion, address verifier, address serverNotifier) _initializeData)",
+      "function isZKsyncOS() pure returns (bool)",
+      "function l1GenesisUpgrade() view returns (address)",
+      "function newChainCreationParamsBlock(uint256 protocolVersion) view returns (uint256)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function protocolVersion() view returns (uint256)",
+      "function protocolVersionDeadline(uint256 _protocolVersion) view returns (uint256)",
+      "function protocolVersionIsActive(uint256 _protocolVersion) view returns (bool)",
+      "function protocolVersionVerifier(uint256 protocolVersion) view returns (address)",
+      "function renounceOwnership()",
+      "function revertBatches(uint256 _chainId, uint256 _newLastBatch)",
+      "function serverNotifierAddress() view returns (address)",
+      "function setChainCreationParams(tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, bytes32 genesisAirbenderBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) _chainCreationParams)",
+      "function setLegacyValidatorTimelock(address _validatorTimelock)",
+      "function setNewVersionUpgrade(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier)",
+      "function setPendingAdmin(address _newPendingAdmin)",
+      "function setPorterAvailability(uint256 _chainId, bool _zkPorterIsAvailable)",
+      "function setPriorityTxMaxGasLimit(uint256 _chainId, uint256 _maxGasLimit)",
+      "function setProtocolVersionDeadline(uint256 _protocolVersion, uint256 _timestamp)",
+      "function setProtocolVersionVerifier(uint256 _protocolVersion, address _verifier)",
+      "function setServerNotifier(address _serverNotifier)",
+      "function setTokenMultiplier(uint256 _chainId, uint128 _nominator, uint128 _denominator)",
+      "function setUpgradeDiamondCut(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion)",
+      "function setValidator(uint256 _chainId, address _validator, bool _active)",
+      "function setValidatorTimelockPostV29(address _validatorTimelockPostV29)",
+      "function storedBatchZero() view returns (bytes32)",
+      "function transferOwnership(address newOwner)",
+      "function unfreezeChain(uint256 _chainId)",
+      "function upgradeChainFromVersion(uint256 _chainId, uint256 _oldProtocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
+      "function upgradeCutDataBlock(uint256 protocolVersion) view returns (uint256)",
+      "function upgradeCutHash(uint256 protocolVersion) view returns (bytes32 cutHash)",
+      "function validatorTimelock() view returns (address)",
+      "function validatorTimelockPostV29() view returns (address)"
+    ],
     "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45": [
       "error ZeroAddress()",
       "event DAPairUpdated(address indexed l1DAValidator, address indexed l2DAValidator, bool status)",
@@ -5176,6 +5598,10 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533": [
+      "function verificationKeyHash() pure returns (bytes32)",
+      "function verify(uint256[], uint256[]) view returns (bool)"
     ],
     "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938": [
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
@@ -5277,6 +5703,136 @@
       "function supportsInterface(bytes4 interfaceId) view returns (bool)",
       "function updateDelay(uint256 newDelay)"
     ],
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": [
+      "constructor(tuple(string name, address token, uint48 votingDelay, uint32 votingPeriod, uint256 proposalThreshold, address vetoGuardian, address vetoOverrideRole, uint48 vetoOverrideDuration, uint48 votingPeriodExtension, uint16 votingPeriodExtensionThresholdPct, uint256 vetoThresholdNumerator, address timelock, address governorAdmin, address council) _params, uint256 _initialVetoThreshold)",
+      "error CheckpointUnorderedInsertion()",
+      "error FailedCall()",
+      "error GovernorAlreadyCastVote(address voter)",
+      "error GovernorAlreadyQueuedProposal(uint256 proposalId)",
+      "error GovernorDisabledDeposit()",
+      "error GovernorExtendVetoPeriod_InvalidThreshold(uint16 minorVetoExtensionThresholdPct)",
+      "error GovernorInsufficientProposerVotes(address proposer, uint256 votes, uint256 threshold)",
+      "error GovernorInvalidProposalLength(uint256 targets, uint256 calldatas, uint256 values)",
+      "error GovernorInvalidSignature(address voter)",
+      "error GovernorInvalidVetoThresholdFraction(uint256 vetoThresholdNumerator, uint256 vetoThresholdDenominator)",
+      "error GovernorInvalidVoteParams()",
+      "error GovernorInvalidVoteType()",
+      "error GovernorInvalidVotingPeriod(uint256 votingPeriod)",
+      "error GovernorNonexistentProposal(uint256 proposalId)",
+      "error GovernorNotQueuedProposal(uint256 proposalId)",
+      "error GovernorOnlyExecutor(address account)",
+      "error GovernorQueueNotImplemented()",
+      "error GovernorRestrictedProposer(address proposer)",
+      "error GovernorUnableToCancel(uint256 proposalId, address account)",
+      "error GovernorUnexpectedProposalState(uint256 proposalId, uint8 current, bytes32 expectedStates)",
+      "error GovernorVetoGuardian_Unauthorized()",
+      "error InvalidAccountNonce(address account, uint256 currentNonce)",
+      "error InvalidShortString()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error StringTooLong(string str)",
+      "error VetoOverrideOutsideWindow(uint256 proposalId, uint48 currentTimepoint)",
+      "error VetoOverrideUnauthorizedAccount(address caller)",
+      "error VetoOverrideUnexpectedState(uint256 proposalId, uint8 currentState)",
+      "error ZkProtocolUpgradeVetoGovernor__InvalidVetoThreshold()",
+      "error ZkProtocolUpgradeVetoGovernor__ProposalThresholdNotZero()",
+      "error ZkProtocolUpgradeVetoGovernor__VetoThresholdFractionDisabled()",
+      "event EIP712DomainChanged()",
+      "event MinorVetoExtensionThresholdPctSet(uint256 oldVotingPeriodExtensionThresholdPct, uint256 newVotingPeriodExtensionThresholdPct)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event ProposalCanceled(uint256 proposalId)",
+      "event ProposalCreated(uint256 proposalId, address proposer, address[] targets, uint256[] values, string[] signatures, bytes[] calldatas, uint256 voteStart, uint256 voteEnd, string description)",
+      "event ProposalExecuted(uint256 proposalId)",
+      "event ProposalExtended(uint256 indexed proposalId, uint256 extendedDeadline)",
+      "event ProposalQueued(uint256 proposalId, uint256 etaSeconds)",
+      "event ProposalThresholdSet(uint256 oldProposalThreshold, uint256 newProposalThreshold)",
+      "event ProposalVetoedByGuardian(uint256 indexed proposalId)",
+      "event TimelockChange(address oldTimelock, address newTimelock)",
+      "event VetoGuardianModified(address indexed oldVetoGuardian, address indexed newVetoGuardian)",
+      "event VetoOverridden(uint256 proposalId)",
+      "event VetoOverrideDurationSet(uint48 oldVetoOverrideDuration, uint48 newVetoOverrideDuration)",
+      "event VetoOverrideRoleSet(address indexed oldVetoOverrideRole, address indexed newVetoOverrideRole)",
+      "event VetoThresholdNumeratorUpdated(uint256 oldVetoThresholdNumerator, uint256 newVetoThresholdNumerator)",
+      "event VetoThresholdSet(uint256 oldVetoThreshold, uint256 newVetoThreshold)",
+      "event VoteCast(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason)",
+      "event VoteCastWithParams(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason, bytes params)",
+      "event VotingDelaySet(uint256 oldVotingDelay, uint256 newVotingDelay)",
+      "event VotingPeriodExtensionSet(uint256 oldVotingPeriodExtension, uint256 newVotingPeriodExtension)",
+      "event VotingPeriodSet(uint256 oldVotingPeriod, uint256 newVotingPeriod)",
+      "function BALLOT_TYPEHASH() view returns (bytes32)",
+      "function CLOCK_MODE() view returns (string)",
+      "function COUNCIL() view returns (address)",
+      "function COUNTING_MODE() pure returns (string)",
+      "function EXTENDED_BALLOT_TYPEHASH() view returns (bytes32)",
+      "function cancel(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function castVote(uint256 proposalId, uint8 support) returns (uint256)",
+      "function castVoteBySig(uint256 proposalId, uint8 support, address voter, bytes signature) returns (uint256)",
+      "function castVoteWithReason(uint256 proposalId, uint8 support, string reason) returns (uint256)",
+      "function castVoteWithReasonAndParams(uint256 proposalId, uint8 support, string reason, bytes params) returns (uint256)",
+      "function castVoteWithReasonAndParamsBySig(uint256 proposalId, uint8 support, address voter, string reason, bytes params, bytes signature) returns (uint256)",
+      "function clock() view returns (uint48)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function execute(address[] _targets, uint256[] _values, bytes[] _calldatas, bytes32 _descriptionHash) payable returns (uint256)",
+      "function getProposalId(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) view returns (uint256)",
+      "function getVotes(address account, uint256 timepoint) view returns (uint256)",
+      "function getVotesWithParams(address account, uint256 timepoint, bytes params) view returns (uint256)",
+      "function guardianVetoed(uint256) view returns (bool)",
+      "function hasVoted(uint256 _proposalId, address _account) view returns (bool)",
+      "function hashProposal(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) pure returns (uint256)",
+      "function isVetoOverridden(uint256 proposalId) view returns (bool)",
+      "function minorVetoExtensionThresholdDenominator() view returns (uint256)",
+      "function minorVetoExtensionThresholdPct(uint256 _timepoint) view returns (uint256)",
+      "function minorVetoExtensionThresholdPct() view returns (uint256)",
+      "function name() view returns (string)",
+      "function nonces(address owner) view returns (uint256)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
+      "function overrideVeto(uint256 _proposalId)",
+      "function owner() view returns (address)",
+      "function proposalDeadline(uint256 _proposalId) view returns (uint256)",
+      "function proposalEta(uint256 proposalId) view returns (uint256)",
+      "function proposalNeedsQueuing(uint256 _proposalId) view returns (bool)",
+      "function proposalProposer(uint256 proposalId) view returns (address)",
+      "function proposalSnapshot(uint256 proposalId) view returns (uint256)",
+      "function proposalThreshold() view returns (uint256)",
+      "function proposalVotes(uint256 _proposalId) view returns (uint256)",
+      "function propose(address[] _targets, uint256[] _values, bytes[] _calldatas, string _description) returns (uint256)",
+      "function queue(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function quorum(uint256) view returns (uint256)",
+      "function relay(address target, uint256 value, bytes data) payable",
+      "function renounceOwnership()",
+      "function setMinorVetoExtensionThresholdPct(uint16 _newMinorVetoExtensionThresholdPct)",
+      "function setProposalThreshold(uint256 newProposalThreshold)",
+      "function setVetoGuardian(address _vetoGuardian)",
+      "function setVetoOverrideDuration(uint48 _vetoOverrideDuration)",
+      "function setVetoOverrideRole(address _vetoOverrideRole)",
+      "function setVetoThreshold(uint256 _newVetoThreshold)",
+      "function setVotingDelay(uint48 newVotingDelay)",
+      "function setVotingPeriod(uint32 newVotingPeriod)",
+      "function setVotingPeriodExtension(uint48 _newVoteExtensionFraction)",
+      "function state(uint256 _proposalId) view returns (uint8)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function timelock() view returns (address)",
+      "function token() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateTimelock(address newTimelock)",
+      "function updateVetoThresholdNumerator(uint256 newVetoThresholdNumerator)",
+      "function version() view returns (string)",
+      "function vetoByGuardian(uint256 _proposalId)",
+      "function vetoGuardian() view returns (address)",
+      "function vetoOverrideDuration() view returns (uint48)",
+      "function vetoOverrideRole() view returns (address)",
+      "function vetoThreshold(uint256 _timepoint) view returns (uint256)",
+      "function vetoThresholdDenominator() view returns (uint256)",
+      "function vetoThresholdNumerator() view returns (uint256)",
+      "function vetoThresholdNumerator(uint256 timepoint) view returns (uint256)",
+      "function votingDelay() view returns (uint256)",
+      "function votingPeriod() view returns (uint256)",
+      "function votingPeriodExtension(uint256 _timepoint) view returns (uint256)",
+      "function votingPeriodExtension() view returns (uint256)"
+    ],
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": [
       "constructor(tuple(string name, address token, address timelock, uint48 initialVotingDelay, uint32 initialVotingPeriod, uint256 initialProposalThreshold, uint224 initialQuorum, uint64 initialVoteExtension, address vetoGuardian, address proposeGuardian, bool isProposeGuarded) _params)",
       "error Empty()",
@@ -5350,6 +5906,62 @@
       "function voteWeightCast(uint256 _proposalId, address _account) view returns (uint128)",
       "function votingDelay() view returns (uint256)",
       "function votingPeriod() view returns (uint256)"
+    ],
+    "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7": [
+      "constructor(string _name, string _symbol, address _admin, uint256 _maxTokensPerMember)",
+      "error CheckpointUnorderedInsertion()",
+      "error CouncilERC20_MaxTokensPerMemberExceeded()",
+      "error CouncilERC20_OperationNotSupported()",
+      "error CouncilERC20_ZeroValue()",
+      "error ERC20ExceededSafeSupply(uint256 increasedSupply, uint256 cap)",
+      "error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed)",
+      "error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed)",
+      "error ERC20InvalidApprover(address approver)",
+      "error ERC20InvalidReceiver(address receiver)",
+      "error ERC20InvalidSender(address sender)",
+      "error ERC20InvalidSpender(address spender)",
+      "error ERC5805FutureLookup(uint256 timepoint, uint48 clock)",
+      "error ERC6372InconsistentClock()",
+      "error InvalidAccountNonce(address account, uint256 currentNonce)",
+      "error InvalidShortString()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error StringTooLong(string str)",
+      "error VotesExpiredSignature(uint256 expiry)",
+      "event Approval(address indexed owner, address indexed spender, uint256 value)",
+      "event DelegateChanged(address indexed delegator, address indexed fromDelegate, address indexed toDelegate)",
+      "event DelegateVotesChanged(address indexed delegate, uint256 previousVotes, uint256 newVotes)",
+      "event EIP712DomainChanged()",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Transfer(address indexed from, address indexed to, uint256 value)",
+      "function CLOCK_MODE() pure returns (string)",
+      "function MAX_TOKENS_PER_MEMBER() view returns (uint256)",
+      "function allowance(address owner, address spender) view returns (uint256)",
+      "function approve(address spender, uint256 value) returns (bool)",
+      "function balanceOf(address account) view returns (uint256)",
+      "function burn(address _account, uint256 _value)",
+      "function checkpoints(address account, uint32 pos) view returns (tuple(uint48 _key, uint208 _value))",
+      "function clock() view returns (uint48)",
+      "function decimals() view returns (uint8)",
+      "function delegate(address) pure",
+      "function delegateBySig(address, uint256, uint256, uint8, bytes32, bytes32) pure",
+      "function delegates(address account) view returns (address)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function getPastTotalSupply(uint256 timepoint) view returns (uint256)",
+      "function getPastVotes(address account, uint256 timepoint) view returns (uint256)",
+      "function getVotes(address account) view returns (uint256)",
+      "function mint(address _account, uint256 _value)",
+      "function name() view returns (string)",
+      "function nonces(address owner) view returns (uint256)",
+      "function numCheckpoints(address account) view returns (uint32)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function symbol() view returns (string)",
+      "function totalSupply() view returns (uint256)",
+      "function transfer(address to, uint256 value) returns (bool)",
+      "function transferFrom(address from, address to, uint256 value) returns (bool)",
+      "function transferOwnership(address newOwner)"
     ],
     "zksync:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
       "event AddedOwner(address owner)",
@@ -5461,78 +6073,153 @@
       "function transfer(address to, uint256 amount) returns (bool)",
       "function transferFrom(address from, address to, uint256 amount) returns (bool)"
     ],
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": [
+      "constructor(string _name, address _councilToken, address _councilVetoGovernor, address _governorAdmin, tuple(uint48 initialVotingDelay, uint32 initialVotingPeriod, uint256 initialProposalThreshold, uint256 initialQuorumFraction, uint256 initialSuperQuorumFraction) _params, uint256 _quorumSeats)",
+      "error FailedCall()",
+      "error GovernorAlreadyCastVote(address voter)",
+      "error GovernorAlreadyQueuedProposal(uint256 proposalId)",
+      "error GovernorDisabledDeposit()",
+      "error GovernorInsufficientProposerVotes(address proposer, uint256 votes, uint256 threshold)",
+      "error GovernorInvalidProposalLength(uint256 targets, uint256 calldatas, uint256 values)",
+      "error GovernorInvalidQuorumFraction(uint256 quorumNumerator, uint256 quorumDenominator)",
+      "error GovernorInvalidQuorumTooLarge(uint256 quorumNumerator, uint256 superQuorumNumerator)",
+      "error GovernorInvalidSignature(address voter)",
+      "error GovernorInvalidSuperQuorumFraction(uint256 superQuorumNumerator, uint256 denominator)",
+      "error GovernorInvalidSuperQuorumTooSmall(uint256 superQuorumNumerator, uint256 quorumNumerator)",
+      "error GovernorInvalidVoteParams()",
+      "error GovernorInvalidVoteType()",
+      "error GovernorInvalidVotingPeriod(uint256 votingPeriod)",
+      "error GovernorNonexistentProposal(uint256 proposalId)",
+      "error GovernorNotQueuedProposal(uint256 proposalId)",
+      "error GovernorOnlyExecutor(address account)",
+      "error GovernorQueueNotImplemented()",
+      "error GovernorRestrictedProposer(address proposer)",
+      "error GovernorUnableToCancel(uint256 proposalId, address account)",
+      "error GovernorUnexpectedProposalState(uint256 proposalId, uint8 current, bytes32 expectedStates)",
+      "error InvalidAccountNonce(address account, uint256 currentNonce)",
+      "error InvalidShortString()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error StringTooLong(string str)",
+      "error ZkProtocolUpgradeCouncilGovernor__InvalidQuorumSeats()",
+      "error ZkProtocolUpgradeCouncilGovernor__QuorumFractionDisabled()",
+      "event CouncilVetoGovernorSet(address indexed oldVetoGovernor, address indexed newVetoGovernor)",
+      "event EIP712DomainChanged()",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event ProposalCanceled(uint256 proposalId)",
+      "event ProposalCreated(uint256 proposalId, address proposer, address[] targets, uint256[] values, string[] signatures, bytes[] calldatas, uint256 voteStart, uint256 voteEnd, string description)",
+      "event ProposalExecuted(uint256 proposalId)",
+      "event ProposalQueued(uint256 proposalId, uint256 etaSeconds)",
+      "event ProposalThresholdSet(uint256 oldProposalThreshold, uint256 newProposalThreshold)",
+      "event QuorumNumeratorUpdated(uint256 oldQuorumNumerator, uint256 newQuorumNumerator)",
+      "event SuperQuorumNumeratorUpdated(uint256 oldSuperQuorumNumerator, uint256 newSuperQuorumNumerator)",
+      "event VoteCast(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason)",
+      "event VoteCastWithParams(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason, bytes params)",
+      "event VotingDelaySet(uint256 oldVotingDelay, uint256 newVotingDelay)",
+      "event VotingPeriodSet(uint256 oldVotingPeriod, uint256 newVotingPeriod)",
+      "function BALLOT_TYPEHASH() view returns (bytes32)",
+      "function CLOCK_MODE() pure returns (string)",
+      "function COUNTING_MODE() pure returns (string)",
+      "function EXTENDED_BALLOT_TYPEHASH() view returns (bytes32)",
+      "function QUORUM() view returns (uint256)",
+      "function cancel(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function castVote(uint256 proposalId, uint8 support) returns (uint256)",
+      "function castVoteBySig(uint256 proposalId, uint8 support, address voter, bytes signature) returns (uint256)",
+      "function castVoteWithReason(uint256 proposalId, uint8 support, string reason) returns (uint256)",
+      "function castVoteWithReasonAndParams(uint256 proposalId, uint8 support, string reason, bytes params) returns (uint256)",
+      "function castVoteWithReasonAndParamsBySig(uint256 proposalId, uint8 support, address voter, string reason, bytes params, bytes signature) returns (uint256)",
+      "function clock() view returns (uint48)",
+      "function councilVetoGovernor() view returns (address)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function execute(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) payable returns (uint256)",
+      "function getProposalId(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) view returns (uint256)",
+      "function getVotes(address account, uint256 timepoint) view returns (uint256)",
+      "function getVotesWithParams(address account, uint256 timepoint, bytes params) view returns (uint256)",
+      "function hasVoted(uint256 proposalId, address account) view returns (bool)",
+      "function hashProposal(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) pure returns (uint256)",
+      "function name() view returns (string)",
+      "function nonces(address owner) view returns (uint256)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
+      "function owner() view returns (address)",
+      "function proposalDeadline(uint256 proposalId) view returns (uint256)",
+      "function proposalEta(uint256 _proposalId) view returns (uint256)",
+      "function proposalNeedsQueuing(uint256 _proposalId) view returns (bool)",
+      "function proposalProposer(uint256 proposalId) view returns (address)",
+      "function proposalSnapshot(uint256 proposalId) view returns (uint256)",
+      "function proposalThreshold() view returns (uint256)",
+      "function proposalVotes(uint256 _proposalId) view returns (uint256 againstVotes, uint256 forVotes, uint256 abstainVotes)",
+      "function propose(address[] _targets, uint256[] _values, bytes[] _calldatas, string _description) returns (uint256)",
+      "function queue(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function quorum(uint256) view returns (uint256)",
+      "function quorumDenominator() view returns (uint256)",
+      "function quorumNumerator(uint256 timepoint) view returns (uint256)",
+      "function quorumNumerator() view returns (uint256)",
+      "function relay(address target, uint256 value, bytes data) payable",
+      "function renounceOwnership()",
+      "function setCouncilVetoGovernor(address _newCouncilVetoGovernor)",
+      "function setProposalThreshold(uint256 _newProposalThreshold)",
+      "function setVotingDelay(uint48 _newVotingDelay)",
+      "function setVotingPeriod(uint32 _newVotingPeriod)",
+      "function state(uint256 _proposalId) view returns (uint8)",
+      "function superQuorum(uint256) view returns (uint256)",
+      "function superQuorumNumerator() view returns (uint256)",
+      "function superQuorumNumerator(uint256 timepoint) view returns (uint256)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function token() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateQuorumNumerator(uint256 newQuorumNumerator)",
+      "function updateSuperQuorumNumerator(uint256 newSuperQuorumNumerator)",
+      "function version() view returns (string)",
+      "function votingDelay() view returns (uint256)",
+      "function votingPeriod() view returns (uint256)"
+    ],
     "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": [
-      "constructor(string _name, address _token, address _timelock, uint48 _initialVotingDelay, uint32 _initialVotingPeriod, uint256 _initialProposalThreshold, uint224 _initialQuorum, uint64 _initialVoteExtension)",
-      "error Empty()",
-      "error InvalidShortString()",
-      "error StringTooLong(string str)",
-      "event EIP712DomainChanged()",
-      "event LateQuorumVoteExtensionSet(uint64 oldVoteExtension, uint64 newVoteExtension)",
-      "event ProposalCanceled(uint256 proposalId)",
-      "event ProposalCreated(uint256 proposalId, address proposer, address[] targets, uint256[] values, string[] signatures, bytes[] calldatas, uint256 voteStart, uint256 voteEnd, string description)",
-      "event ProposalExecuted(uint256 proposalId)",
-      "event ProposalExtended(uint256 indexed proposalId, uint64 extendedDeadline)",
-      "event ProposalQueued(uint256 proposalId, uint256 eta)",
-      "event ProposalThresholdSet(uint256 oldProposalThreshold, uint256 newProposalThreshold)",
-      "event QuorumUpdated(uint256 oldQuorum, uint256 newQuorum)",
-      "event TimelockChange(address oldTimelock, address newTimelock)",
-      "event VoteCast(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason)",
-      "event VoteCastWithParams(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason, bytes params)",
-      "event VotingDelaySet(uint256 oldVotingDelay, uint256 newVotingDelay)",
-      "event VotingPeriodSet(uint256 oldVotingPeriod, uint256 newVotingPeriod)",
-      "function BALLOT_TYPEHASH() view returns (bytes32)",
-      "function CLOCK_MODE() view returns (string)",
-      "function COUNTING_MODE() pure returns (string)",
-      "function EXTENDED_BALLOT_TYPEHASH() view returns (bytes32)",
-      "function cancel(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
-      "function castVote(uint256 proposalId, uint8 support) returns (uint256)",
-      "function castVoteBySig(uint256 proposalId, uint8 support, uint8 v, bytes32 r, bytes32 s) returns (uint256)",
-      "function castVoteWithReason(uint256 proposalId, uint8 support, string reason) returns (uint256)",
-      "function castVoteWithReasonAndParams(uint256 proposalId, uint8 support, string reason, bytes params) returns (uint256)",
-      "function castVoteWithReasonAndParamsBySig(uint256 _proposalId, uint8 _support, string _reason, bytes _params, uint8 _v, bytes32 _r, bytes32 _s) returns (uint256)",
-      "function clock() view returns (uint48)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function execute(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) payable returns (uint256)",
-      "function fractionalVoteNonce(address) view returns (uint128)",
-      "function getVotes(address account, uint256 timepoint) view returns (uint256)",
-      "function getVotesWithParams(address account, uint256 timepoint, bytes params) view returns (uint256)",
-      "function hasVoted(uint256 proposalId, address account) view returns (bool)",
-      "function hashProposal(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) pure returns (uint256)",
-      "function lateQuorumVoteExtension() view returns (uint64)",
-      "function name() view returns (string)",
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": [
+      "constructor(uint256 minDelay, address[] proposers, address[] executors, address admin)",
+      "event CallExecuted(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data)",
+      "event CallSalt(bytes32 indexed id, bytes32 salt)",
+      "event CallScheduled(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data, bytes32 predecessor, uint256 delay)",
+      "event Cancelled(bytes32 indexed id)",
+      "event MinDelayChange(uint256 oldDuration, uint256 newDuration)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function CANCELLER_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function EXECUTOR_ROLE() view returns (bytes32)",
+      "function PROPOSER_ROLE() view returns (bytes32)",
+      "function TIMELOCK_ADMIN_ROLE() view returns (bytes32)",
+      "function cancel(bytes32 id)",
+      "function execute(address target, uint256 value, bytes payload, bytes32 predecessor, bytes32 salt) payable",
+      "function executeBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) payable",
+      "function getMinDelay() view returns (uint256)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getTimestamp(bytes32 id) view returns (uint256)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function hashOperation(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt) pure returns (bytes32)",
+      "function hashOperationBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) pure returns (bytes32)",
+      "function isOperation(bytes32 id) view returns (bool)",
+      "function isOperationDone(bytes32 id) view returns (bool)",
+      "function isOperationPending(bytes32 id) view returns (bool)",
+      "function isOperationReady(bytes32 id) view returns (bool)",
       "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
       "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
       "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
-      "function proposalDeadline(uint256 _proposalId) view returns (uint256)",
-      "function proposalEta(uint256 proposalId) view returns (uint256)",
-      "function proposalProposer(uint256 proposalId) view returns (address)",
-      "function proposalSnapshot(uint256 proposalId) view returns (uint256)",
-      "function proposalThreshold() view returns (uint256)",
-      "function proposalVotes(uint256 proposalId) view returns (uint256 againstVotes, uint256 forVotes, uint256 abstainVotes)",
-      "function propose(address[] targets, uint256[] values, bytes[] calldatas, string description) returns (uint256)",
-      "function queue(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
-      "function quorum(uint256 _voteStart) view returns (uint256)",
-      "function relay(address target, uint256 value, bytes data) payable",
-      "function setLateQuorumVoteExtension(uint64 newVoteExtension)",
-      "function setProposalThreshold(uint256 newProposalThreshold)",
-      "function setQuorum(uint224 _amount)",
-      "function setVotingDelay(uint256 newVotingDelay)",
-      "function setVotingPeriod(uint256 newVotingPeriod)",
-      "function state(uint256 _proposalId) view returns (uint8)",
-      "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
-      "function timelock() view returns (address)",
-      "function token() view returns (address)",
-      "function updateTimelock(address newTimelock)",
-      "function version() view returns (string)",
-      "function voteWeightCast(uint256 proposalId, address account) view returns (uint128)",
-      "function votingDelay() view returns (uint256)",
-      "function votingPeriod() view returns (uint256)"
+      "function renounceRole(bytes32 role, address account)",
+      "function revokeRole(bytes32 role, address account)",
+      "function schedule(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function scheduleBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function updateDelay(uint256 newDelay)"
     ],
     "zksync:0xB99860AD8B1de3376d8b4c5f4D52Efa46e413A8c": [
       "constructor(tuple(string name, address token, address timelock, uint48 initialVotingDelay, uint32 initialVotingPeriod, uint256 initialProposalThreshold, uint224 initialQuorum, uint64 initialVoteExtension, address vetoGuardian) _params)",
@@ -5695,6 +6382,73 @@
     ],
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": [
       "constructor(address _singleton)"
+    ],
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": [
+      "constructor(string _name, address _token, address _timelock, uint48 _initialVotingDelay, uint32 _initialVotingPeriod, uint256 _initialProposalThreshold, uint224 _initialQuorum, uint64 _initialVoteExtension)",
+      "error Empty()",
+      "error InvalidShortString()",
+      "error StringTooLong(string str)",
+      "event EIP712DomainChanged()",
+      "event LateQuorumVoteExtensionSet(uint64 oldVoteExtension, uint64 newVoteExtension)",
+      "event ProposalCanceled(uint256 proposalId)",
+      "event ProposalCreated(uint256 proposalId, address proposer, address[] targets, uint256[] values, string[] signatures, bytes[] calldatas, uint256 voteStart, uint256 voteEnd, string description)",
+      "event ProposalExecuted(uint256 proposalId)",
+      "event ProposalExtended(uint256 indexed proposalId, uint64 extendedDeadline)",
+      "event ProposalQueued(uint256 proposalId, uint256 eta)",
+      "event ProposalThresholdSet(uint256 oldProposalThreshold, uint256 newProposalThreshold)",
+      "event QuorumUpdated(uint256 oldQuorum, uint256 newQuorum)",
+      "event TimelockChange(address oldTimelock, address newTimelock)",
+      "event VoteCast(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason)",
+      "event VoteCastWithParams(address indexed voter, uint256 proposalId, uint8 support, uint256 weight, string reason, bytes params)",
+      "event VotingDelaySet(uint256 oldVotingDelay, uint256 newVotingDelay)",
+      "event VotingPeriodSet(uint256 oldVotingPeriod, uint256 newVotingPeriod)",
+      "function BALLOT_TYPEHASH() view returns (bytes32)",
+      "function CLOCK_MODE() view returns (string)",
+      "function COUNTING_MODE() pure returns (string)",
+      "function EXTENDED_BALLOT_TYPEHASH() view returns (bytes32)",
+      "function cancel(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function castVote(uint256 proposalId, uint8 support) returns (uint256)",
+      "function castVoteBySig(uint256 proposalId, uint8 support, uint8 v, bytes32 r, bytes32 s) returns (uint256)",
+      "function castVoteWithReason(uint256 proposalId, uint8 support, string reason) returns (uint256)",
+      "function castVoteWithReasonAndParams(uint256 proposalId, uint8 support, string reason, bytes params) returns (uint256)",
+      "function castVoteWithReasonAndParamsBySig(uint256 _proposalId, uint8 _support, string _reason, bytes _params, uint8 _v, bytes32 _r, bytes32 _s) returns (uint256)",
+      "function clock() view returns (uint48)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function execute(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) payable returns (uint256)",
+      "function fractionalVoteNonce(address) view returns (uint128)",
+      "function getVotes(address account, uint256 timepoint) view returns (uint256)",
+      "function getVotesWithParams(address account, uint256 timepoint, bytes params) view returns (uint256)",
+      "function hasVoted(uint256 _proposalId, address _account) view returns (bool)",
+      "function hashProposal(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) pure returns (uint256)",
+      "function lateQuorumVoteExtension() view returns (uint64)",
+      "function name() view returns (string)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
+      "function proposalDeadline(uint256 _proposalId) view returns (uint256)",
+      "function proposalEta(uint256 proposalId) view returns (uint256)",
+      "function proposalProposer(uint256 proposalId) view returns (address)",
+      "function proposalSnapshot(uint256 proposalId) view returns (uint256)",
+      "function proposalThreshold() view returns (uint256)",
+      "function proposalVotes(uint256 _proposalId) view returns (uint256 againstVotes, uint256 forVotes, uint256 abstainVotes)",
+      "function propose(address[] targets, uint256[] values, bytes[] calldatas, string description) returns (uint256)",
+      "function queue(address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash) returns (uint256)",
+      "function quorum(uint256 _voteStart) view returns (uint256)",
+      "function relay(address target, uint256 value, bytes data) payable",
+      "function setLateQuorumVoteExtension(uint64 newVoteExtension)",
+      "function setProposalThreshold(uint256 newProposalThreshold)",
+      "function setQuorum(uint224 _amount)",
+      "function setVotingDelay(uint256 newVotingDelay)",
+      "function setVotingPeriod(uint256 newVotingPeriod)",
+      "function state(uint256 _proposalId) view returns (uint8)",
+      "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
+      "function timelock() view returns (address)",
+      "function token() view returns (address)",
+      "function updateTimelock(address newTimelock)",
+      "function version() view returns (string)",
+      "function voteWeightCast(uint256 _proposalId, address _account) view returns (uint128)",
+      "function votingDelay() view returns (uint256)",
+      "function votingPeriod() view returns (uint256)"
     ]
   },
   "usedTemplates": {
@@ -5705,9 +6459,11 @@
     "shared-zk-stack/ChainAssetHandler_v31": "0x22a704b8df8cc5c8813134d9e668b489fb87d20b8a669ce7b7c85f8046383729",
     "shared-zk-stack/ChainRegistrationSender": "0x9c034c60d17f05c6ce5bf60a17e402d2233b77439d6c74ff0a8151e8a6e982a3",
     "shared-zk-stack/ChainTypeManager_v31": "0xeb707c1765ac33e7605fed599bfb01e601f8f7c6f233f50f97ddcc240cb69781",
+    "shared-zk-stack/CouncilERC20": "0x0efe898b74295aa70c4544e6ebbebe76b5e94d3298925d2366f8b1e86f01bbd7",
     "shared-zk-stack/CTMDeploymentTracker": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
     "shared-zk-stack/DualVerifier": "0x9378cf0ffe4ba30c57c7c2d9c7eefefc31c62efe9c6be4c177a9fbc3fedd4970",
     "shared-zk-stack/EmergencyUpgradeBoard": "0x5d993054ccbcab9d253bf3fe8b62b914fac9a92a827f135ecf53c9e88a05867d",
+    "shared-zk-stack/EraMultiProofVerifier": "0x9a0696eb34dfa27357b0c3685a673280c5cee09aba09687761f64b7fa9a1c5bc",
     "shared-zk-stack/L1AssetRouter": "0xc1bb5a7fd2afe6899ca1e9385569467241167cd21964c21604e55e2864b76ab9",
     "shared-zk-stack/L1AssetTracker": "0x2b472b10384f8534765dab6c641085e02a0a0bdcf732d5739e2220694e28077f",
     "shared-zk-stack/L1GenesisUpgrade": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
@@ -5726,11 +6482,13 @@
     "shared-zk-stack/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
     "shared-zk-stack/TimelockController": "0x9a466d2cc7edb27614635131d89d13bec970b1edf3178b0bc7bc30c0cffa37f3",
     "shared-zk-stack/ZkGovernor": "0x51ba866a9d12efeb61d756c8ef90321681698f04c843151d998c525df97bbd6e",
+    "shared-zk-stack/ZkProtocolUpgradeCouncilGovernor": "0x8d25c28f2721a2d8614a0d88526a84fbcff5378dce40daa87e3c084a39eb9a8e",
+    "shared-zk-stack/ZkProtocolUpgradeVetoGovernor": "0x989db96b53dd72ef2a18f27464781f2f6b28dc81704a5243eb877bc5d65438d6",
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5",
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
-  "usedBlockNumbers": { "ethereum": 26600915, "zksync2": 73323394 },
-  "permissionsConfigHash": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4",
+  "usedBlockNumbers": { "ethereum": 26649481, "zksync2": 73391638 },
+  "permissionsConfigHash": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [
@@ -5883,6 +6641,33 @@
           "permission": "interact",
           "from": "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45",
           "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
           "role": ".owner",
           "via": [
             { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
@@ -6275,6 +7060,24 @@
         },
         {
           "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
@@ -6347,6 +7150,53 @@
         }
       ]
     },
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "description": "start (queue) upgrades.",
+          "role": ".L2_PROTOCOL_GOVERNOR",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "role": ".Executor"
+        }
+      ]
+    },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
         {
@@ -6402,50 +7252,30 @@
         }
       ]
     },
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": {
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "description": "start (queue) upgrades.",
-          "role": ".L2_PROTOCOL_GOVERNOR",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "cancel queued transactions.",
-          "role": ".Canceller"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "execute transactions that are ready.",
-          "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "propose transactions.",
-          "role": ".Proposer"
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones.",
+          "role": ".COUNCIL"
         }
-      ],
+      ]
+    },
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": {
       "directlyReceivedPermissions": [
         {
-          "permission": "act",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "role": ".Executor"
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC"
         }
       ]
     },
@@ -6507,6 +7337,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "veto protocol upgrade proposals before and during the veto period.",
+          "role": ".vetoGuardian"
+        },
+        {
+          "permission": "interact",
           "from": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf",
           "description": "cancel proposals while they are pending (after having been proposed) or active (during the voting period).",
           "role": ".VETO_GUARDIAN"
@@ -6542,6 +7378,61 @@
           "delay": 259200,
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
+        }
+      ]
+    },
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "role": ".Executor"
         }
       ]
     }

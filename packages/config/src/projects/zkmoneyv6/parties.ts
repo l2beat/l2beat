@@ -104,18 +104,25 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'You can bypass screening by submitting a withdrawal yourself. We have not verified independent fee payment and contract discovery if Aztec Labs disappears.',
+      text: 'Desktop screens the recipient before you can start a withdrawal. You can submit a proven withdrawal yourself once an enclave signs. We have not verified a new payment and withdrawal without Aztec Labs’ services.',
       sources: [
         { contract: 'OxidePortal' },
         {
-          title: 'Endpoint overrides',
+          title: 'Screening and fee sponsorship before the withdrawal starts',
           url:
             ZKMONEY_REPO +
-            'packages/web-wallet/src/config/endpointOverrides.ts#L18',
+            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L718-L742',
         },
         {
-          title: 'Portal and deposit factory selection',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+          title:
+            'The client needs a proven withdrawal and an enclave signature',
+          url:
+            ZKMONEY_REPO +
+            'packages/sdk/src/oxide/withdrawal/withdrawFinalizationCall.ts#L133-L187',
+        },
+        {
+          title: 'Checking fee payment, the withdrawal proof and the signer',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
         },
       ],
     },
@@ -153,7 +160,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Bypassing a censoring Aztec committee also requires a bond, selection and a block proof.',
+      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Aztec’s escape hatch requires a bond, selection and a block proof.',
       sources: [
         {
           contract: 'TeeRegistry',
@@ -165,7 +172,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'Aztec’s bonded escape hatch',
-          url: 'https://github.com/l2beat/l2beat/blob/d54316f0878141b6e825e38f96129530ad65a04a/packages/config/src/projects/aztecnetwork/aztecnetwork.ts#L637-L641',
+          url: 'https://github.com/l2beat/l2beat/blob/2fdfb735f35d3ca1562723ce81893cc4afb9f5f6/packages/config/src/projects/aztecnetworkv6/censorshipResistance.md#blanket-censorship',
         },
       ],
     },

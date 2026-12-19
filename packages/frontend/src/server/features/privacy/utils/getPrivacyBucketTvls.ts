@@ -16,18 +16,31 @@ export function getPrivacyBucketTvls(
   const latestByTokenId = new Map(
     tokenValues.map((value) => [value.tokenId, value.timestamp]),
   )
+  return getBucketValues(
+    tokens,
+    tvsConfig,
+    escrowValues.filter((e) => latestByTokenId.get(e.tokenId) === e.timestamp),
+  )
+}
+
+/**
+ * Value of each bucket's pool, by bucket id, summed over the given escrow
+ * values. Pass rows of one timestamp per token, or a bucket counts twice.
+ */
+export function getBucketValues(
+  tokens: ProjectPrivacyToken[],
+  tvsConfig: Pick<TvsToken, 'id' | 'symbol'>[],
+  escrowValues: TvsEscrowValueRecord[],
+): Map<string, number> {
   const symbolByTokenId = new Map<string, string>(
     tvsConfig.map((t) => [t.id, t.symbol]),
-  )
-  const latest = escrowValues.filter(
-    (e) => latestByTokenId.get(e.tokenId) === e.timestamp,
   )
 
   const result = new Map<string, number>()
   for (const token of tokens) {
     for (const bucket of token.buckets) {
       const { chain, address } = getPrivacyBucketAddress(bucket.address)
-      const rows = latest.filter(
+      const rows = escrowValues.filter(
         (e) =>
           symbolByTokenId.get(e.tokenId) === token.token.symbol &&
           e.chain === chain &&

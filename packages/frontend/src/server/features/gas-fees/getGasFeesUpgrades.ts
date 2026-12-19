@@ -1,6 +1,8 @@
 import type { Milestone } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
-import { GAS_FEES_FIRST_DAY, utcDay } from './days'
+import { utcDay } from '~/utils/dates'
+import { NETWORK_UPGRADES } from '../ethereum/networkUpgrades'
+import { GAS_FEES_FIRST_DAY } from './days'
 
 export interface NextUpgrade {
   title: string
@@ -28,14 +30,7 @@ const NEXT: NextUpgrade = {
 }
 
 const OWN: PastUpgrade[] = [
-  {
-    id: 'fusaka',
-    kind: 'upgrade',
-    title: 'Fusaka',
-    summary: 'PeerDAS: much more blob space for L2s.',
-    url: 'https://eips.ethereum.org/EIPS/eip-7607',
-    timestamp: utcDay('2025-12-03'),
-  },
+  ...NETWORK_UPGRADES.map((u): PastUpgrade => ({ ...u, kind: 'upgrade' })),
   {
     id: 'gas-limit-60m',
     kind: 'gasLimit',

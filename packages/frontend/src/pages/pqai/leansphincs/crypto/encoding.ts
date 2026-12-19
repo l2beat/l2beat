@@ -1,14 +1,14 @@
 /**
  * The WOTS+C target-sum code (`digits` in `formal/Scheme/Spec.lean`, ePrint
- * 2022/778). The first 18 bytes (144 bits) of a Keccak-256 encoding hash give
- * 36 digits of 4 bits (0..15), read most significant nibble first, and it is a
- * codeword when they sum to `T = 340`.
+ * 2022/778). The first 20 bytes (160 bits) of a Keccak-256 encoding hash give
+ * 40 digits of 4 bits (0..15), read most significant nibble first, and it is a
+ * codeword when they sum to `T = 375`.
  */
 
 import { N, TARGET_SUM, V } from './constants'
 
 /**
- * The 36 4-bit digits of an 18-byte (or 32-byte) encoding hash, most
+ * The 40 4-bit digits of a 20-byte (or 32-byte) encoding hash, most
  * significant nibble first (`digits` in `Spec.lean`).
  */
 export function codewordDigits(d: Uint8Array): number[] {
@@ -30,7 +30,7 @@ export function digitSum(x: readonly number[]): number {
   return sum
 }
 
-/** The 36 digits of an encoding hash when they sum to `TARGET_SUM`, else `null`. */
+/** The 40 digits of an encoding hash when they sum to `TARGET_SUM`, else `null`. */
 export function codeword(d: Uint8Array): number[] | null {
   const x = codewordDigits(d)
   return digitSum(x) === TARGET_SUM ? x : null

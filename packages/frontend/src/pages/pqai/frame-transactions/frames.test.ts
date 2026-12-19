@@ -118,7 +118,7 @@ describe(simulate.name, () => {
     const relayed = (proofs: number) =>
       simulate([...Array<FrameSpec>(proofs).fill(pq), SELF_VERIFY]).mempool
         ?.relayed
-    // 21,200 to verify and 100 to enter each proof, plus 100 for the sender.
+    // 23,500 to verify and 100 to enter each proof, plus 100 for the sender.
     expect(relayed(4)).toEqual(true)
     expect(relayed(5)).toEqual(false)
   })
@@ -177,9 +177,9 @@ describe(simulate.name, () => {
 
   it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {
     const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
-    const valid = simulate([...Array<FrameSpec>(45).fill(pq), SELF_VERIFY])
+    const valid = simulate([...Array<FrameSpec>(38).fill(pq), SELF_VERIFY])
     expect(valid.invalid).toEqual(undefined)
-    const overCap = simulate([...Array<FrameSpec>(46).fill(pq), SELF_VERIFY])
+    const overCap = simulate([...Array<FrameSpec>(39).fill(pq), SELF_VERIFY])
     expect(overCap.invalid).not.toEqual(undefined)
     expect(overCap.invalid?.frame).toEqual(undefined)
   })

@@ -139,4 +139,43 @@ describe('ContractConfigModel', () => {
       expect(string).not.toInclude('description')
     })
   })
+
+  describe('mutability metadata', () => {
+    it('reads dependencies, retirement, nonBlockingSafeGuardFor, and field mutators', () => {
+      const model = ContractConfigModel.fromRawJsonc(`{
+        "retirement": { "kind": "user", "reason": "Holds user funds." },
+        "nonBlockingSafeGuardFor": "safe",
+        "dependencies": {
+          "hasher": "fixed",
+          "executor": "$self",
+          "caller": false
+        },
+        "fields": {
+          "gov": {
+            "permissions": [
+              { "type": "interact", "mutates": ["verifier1", "tacToken"] }
+            ]
+          },
+          "admin": {
+            "permissions": [
+              { "type": "interact", "mutates": ["verifier1"] }
+            ]
+          }
+        }
+      }`)
+
+      expect(model.retirement).toEqual({
+        kind: 'user',
+        reason: 'Holds user funds.',
+      })
+      expect(model.nonBlockingSafeGuardFor).toEqual('safe')
+      expect(model.getFieldDependency('hasher')).toEqual('fixed')
+      expect(model.getFieldDependency('executor')).toEqual('$self')
+      expect(model.getFieldDependency('caller')).toEqual(false)
+      expect(model.getFieldDependency('unknown')).toEqual(undefined)
+      expect(model.getFieldMutators('verifier1')).toEqual(['admin', 'gov'])
+      expect(model.getFieldMutators('tacToken')).toEqual(['gov'])
+      expect(model.getFieldMutators('hasher')).toEqual([])
+    })
+  })
 })

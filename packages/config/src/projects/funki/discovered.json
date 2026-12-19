@@ -1,7 +1,7 @@
 {
   "name": "funki",
   "timestamp": 1797289000,
-  "configHash": "0x71a6492b61e22d2aacc35499ca6981feceb2113501d926a1947cdd4c2df511d1",
+  "configHash": "0x6f367164ef888f49bb50e431b23f6c04ba3239a724b1754108cbc82a6981ef9b",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -2484,7 +2484,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26631651 },
-  "permissionsConfigHash": "0x47dad5e39191e17259d2f286fccf72bf521db5383a44da70cb27f169f66c6480",
+  "permissionsConfigHash": "0xa23cebaff462c5f0b45c084db18335aef8c48d86b7eb6e70257757ee4d7069fa",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -2590,6 +2590,16 @@
           "permission": "act",
           "from": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x75A1A0516210b0334978015aED65828F9FC9EBB5": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE",
+          "description": "Allowed to challenge or delete state roots proposed by a Proposer.",
+          "role": ".challenger"
         }
       ]
     },
@@ -2764,6 +2774,16 @@
           "permission": "act",
           "from": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92",
           "role": ".GnosisSafe_modules"
+        }
+      ]
+    },
+    "eth:0xC7D3aa57b99D244F13ba49bdA70c519Df56F0496": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE",
+          "description": "Allowed to post new state roots of the current layer to the host chain.",
+          "role": ".proposer"
         }
       ]
     },

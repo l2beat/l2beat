@@ -15,13 +15,14 @@ export function formatBits(bits: number) {
   return `${bits.toFixed(1)} bits`
 }
 
-/** "29,397 years", "3.4 years", "124 days", "9.4 hours". */
+/** "29,397 years", "3.4 years", "124 days", "1.5 days", "9.4 hours". */
 export function formatDuration(seconds: number) {
   const days = seconds / 86_400
   const years = days / 365.25
   if (years >= 10) return `${formatNumberWithCommas(Math.floor(years))} years`
   if (years >= 1) return `${(Math.floor(years * 10) / 10).toFixed(1)} years`
-  if (days >= 1) return `${formatNumberWithCommas(Math.floor(days))} days`
+  if (days >= 10) return `${formatNumberWithCommas(Math.floor(days))} days`
+  if (days >= 1) return `${(Math.floor(days * 10) / 10).toFixed(1)} days`
   const hours = seconds / 3_600
   if (hours >= 1) return `${(Math.floor(hours * 10) / 10).toFixed(1)} hours`
   const minutes = Math.max(1, Math.floor(seconds / 60))

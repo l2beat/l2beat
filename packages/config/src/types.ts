@@ -415,6 +415,12 @@ interface BaseMilestone {
   linkLabel?: string
   date: string
   description?: string
+  /** Marks a step off cryptography a quantum computer could break. The
+   *  milestone is tagged "PQ-related" on the project's page and listed under
+   *  Progress on /pqai, so the project needs a `pq.json`. With `updateId`, the
+   *  `id` of an entry in the project's `diffHistory.md`, that discovery update
+   *  is tagged too and /pqai links to it as the step's onchain evidence. */
+  postQuantum?: true | { updateId: string }
 }
 
 interface GeneralMilestone extends BaseMilestone {
@@ -2451,6 +2457,8 @@ export interface ProjectDiscoveryUpdate {
   isHighSeverity: boolean
   changeCount: number
   sections: ProjectDiscoveryUpdateSection[]
+  /** Derived: a milestone marked `postQuantum` names this update. */
+  postQuantum?: true
 }
 
 export type ProjectDiscoveryUpdateSectionKind =
@@ -2957,10 +2965,10 @@ export type ProjectPostQuantumContract = {
       replacedVia: PostQuantumMechanismRef[]
     }
   | {
-      /** A Safe or an EOA that holds a permission: its signers have to move
-       *  to new keys. */
+      /** A Gnosis Safe, recognized Safe-fork multisig, or EOA that holds a
+       *  permission: its signers have to move to new keys. */
       kind: 'signerMigration'
-      actorType: 'safe' | 'eoa'
+      actorType: 'safe' | 'multisig' | 'eoa'
     }
   | {
       /** Discovery can prove neither of the above. */

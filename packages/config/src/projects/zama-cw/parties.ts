@@ -23,7 +23,7 @@ export function zamaCwParties(v: {
     public: {
       see: {
         sentiment: 'warning',
-        text: "An account's balance is bounded by its public wraps and unwraps.",
+        text: 'If a new address wraps 100 USDC and receives nothing else, anyone can tell that its first payment is at most 100 cUSDC.',
         sources: [
           {
             title: 'Wrap event carries the clear amount',
@@ -38,11 +38,6 @@ export function zamaCwParties(v: {
             url: `${OZ}ERC7984.sol#L202-L209`,
           },
           {
-            contract: 'SteakcUSDCDepositBatcher',
-            title:
-              'Batchers log every depositor and unwrap each batch total publicly',
-          },
-          {
             title:
               'ERC-7984: public sender, recipient and encrypted amount per transfer',
             url: 'https://eips.ethereum.org/EIPS/eip-7984',
@@ -51,11 +46,6 @@ export function zamaCwParties(v: {
             title:
               'Explorer linking unwraps to their wraps: 95% link to a single wrap (October 2026)',
             url: 'https://sekuba.github.io/zama-graph/',
-          },
-          {
-            contract: 'ConfidentialSwap',
-            title:
-              'Market makers decrypt each order and its decoys through a shared delegation',
           },
         ],
       },
@@ -77,10 +67,6 @@ export function zamaCwParties(v: {
           {
             title: 'Balance reads use a device ML-KEM key pair',
             url: `${SDK}credentials/keypair-vault.ts#L118-L133`,
-          },
-          {
-            title: 'Sharing vault balances with Merkl is on by default',
-            url: 'https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim',
           },
         ],
       },
@@ -114,11 +100,11 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'The app requires Zama’s screening and relay. The Gateway accepts direct requests for a fee. Completing a transfer without the relay remains unverified.',
+        text: 'Zama screens users and relays their requests. The Gateway accepts another payer. We have not verified a fresh payment and payout without Zama’s relay.',
         sources: [
           {
-            contract: 'ProtocolPayment',
-            title: 'ZAMA fees charged to the sender',
+            title: 'Checking the encryption materials, Gateway fees and payout',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
           },
           {
             title: 'The relay address is fixed in the app',
@@ -131,14 +117,8 @@ export function zamaCwParties(v: {
             checked: '2026-12-16',
           },
           {
-            contract: 'InputVerification',
-            title:
-              'verifyProofRequest takes inputs from any sender that pays the ZAMA fee',
-          },
-          {
-            contract: 'Decryption',
-            title:
-              'Decryption requests come from any sender that pays the ZAMA fee',
+            contract: 'ProtocolPayment',
+            title: 'The Gateway collects ZAMA from the caller',
           },
         ],
       },
@@ -169,16 +149,11 @@ export function zamaCwParties(v: {
             title: 'Observer gets a wildcard delegation without expiration',
             url: `${WRAPPER}#L395-L403`,
           },
-          {
-            contract: 'ConfidentialSwap',
-            title:
-              'The compliance address decrypts every intent, quote and settlement',
-          },
         ],
       },
       stop: {
         sentiment: 'bad',
-        text: `Encrypted inputs need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessor signatures. The cUSDC wrapper enforces USDC’s blacklist. Any Gateway pauser can halt transfers.`,
+        text: `Encrypted inputs need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessor signatures. A Gateway pauser can stop new requests. The cUSDC wrapper checks USDC’s blacklist again after the burn, before paying out.`,
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
           { contract: 'InputVerification' },

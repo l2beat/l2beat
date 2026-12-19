@@ -4,13 +4,13 @@ Every withdrawal and refund needs a zk proof and a signature from a live AWS Nit
 
 ### Architecture
 
-The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signer co-signs it. A forged proof alone cannot release the funds.
+The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signer co-signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and tip amount. The caller chooses who receives the tip.
 
 ### Flow
 
 1. **Deposit.** You fund a deposit address called a SIPA on Ethereum. Anyone can sweep the funds into the portal. Reusing the address links deposits. USDC converts to DAI through Maker’s PSM and USDT through Curve. Aztec credits private notes after fees.
 2. **Pay.** The wallet looks up your contact’s Aztec address in the registry and sends a private transfer.
-3. **Withdraw.** A relayer submits the withdrawal. After an hour you can submit it yourself. A swap escrow can pay USDC, USDT or ETH and provide ETH for gas.
+3. **Withdraw.** You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum. A swap escrow can pay USDC, USDT or ETH and provide ETH for gas.
 
 ### Keys
 
@@ -22,7 +22,7 @@ Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave.
 
 ### Other routes
 
-A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings. Its account service learns which account is open on every launch.
+A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings.
 
 The hosted wallet reloads code on every visit. Its owner can read viewing keys and request harmful passkey signatures through misleading prompts.
 
@@ -50,17 +50,19 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Exits
 
+**Delayed withdrawal.** For a plain DAI payout, Desktop offers manual submission after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L43-L103). The portal itself has no one-hour timer. You need ETH for gas and a registered enclave signature.
+
 **Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum. An invalid execution or refund proof would also have to get past the enclave checks to release funds.
 
 ### Compliance
 
-The assessed wallet screens withdrawal recipients through Predicate, via zk.money, and stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate, and self-submitted sweeps and withdrawals skip it. Screening happens only in these offchain services.
+Desktop checks withdrawal recipients through Predicate via zk.money before burning any notes. A refusal or outage stops the withdrawal at this step. The relayer separately screens token movements against OFAC and optionally Predicate. Submitting a sweep or a proven withdrawal yourself skips only the relayer’s check.
 
 ### Fees
 
 A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
 
-Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. Modified code can pay with the account's own Fee Juice.
+Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. The account contract accepts Aztec’s fee token, Fee Juice, directly. Paying directly requires a different client. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
 
 ### Limits
 

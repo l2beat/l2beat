@@ -1,6 +1,12 @@
-import { useEffect, useMemo } from 'react'
+import { Fragment, useEffect, useMemo } from 'react'
 import { useParams } from 'react-router'
-import type { ApiAddressEntry, ApiProjectContract } from '../../../api/types'
+import type {
+  AddressFieldValue,
+  ApiAddressEntry,
+  ApiContractMutability,
+  ApiProjectContract,
+  ApiReplacementStep,
+} from '../../../api/types'
 import { ActionNeededState } from '../../../components/ActionNeededState'
 import { AddressIcon } from '../../../components/AddressIcon'
 import { ErrorState } from '../../../components/ErrorState'
@@ -216,6 +222,18 @@ function Display({
         )}
         {'critical' in selected && selected.critical !== undefined && (
           <OssificationStatus critical={selected.critical} />
+        )}
+        {'mutability' in selected && selected.mutability !== undefined && (
+          <MutabilityStatus
+            mutability={selected.mutability}
+            selectedAddress={selected.address}
+          />
+        )}
+        {'fields' in selected && (
+          <>
+            <RetirementStatus selected={selected} />
+            <SafeGuardStatus selectedAddress={selected.address} />
+          </>
         )}
         <Category />
       </div>
@@ -436,6 +454,279 @@ function OssificationStatus(props: {
         {since && <span className="text-coffee-300">since {since}</span>}
         {until && <span className="text-coffee-300">until {until}</span>}
       </div>
+    </WithHeadline>
+  )
+}
+
+function MutabilityStatus(props: {
+  mutability: ApiContractMutability
+  selectedAddress: string
+}) {
+  const select = usePanelStore((s) => s.select)
+  const revealField = usePanelStore((s) => s.revealField)
+  const { mutability, selectedAddress } = props
+
+  const jumpToField = (address: string, name: string) => {
+    if (address !== selectedAddress) {
+      select([address])
+    }
+    revealField({ address, name })
+  }
+
+  return (
+    <WithHeadline headline="Mutability">
+      <div className="space-y-0.5">
+        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+          <span className={toMutabilityColor(mutability.verdict)}>
+            {toMutabilityLabel(mutability.verdict)}
+          </span>
+          {mutability.verdict === 'upgradeable' &&
+            mutability.actors &&
+            mutability.actors.length > 0 && (
+              <>
+                <span className="text-coffee-400">by</span>
+                <InlineAddressList addresses={mutability.actors} />
+              </>
+            )}
+          {mutability.verdict === 'immutable' &&
+            mutability.blockedBy &&
+            mutability.blockedBy.length > 0 && (
+              <>
+                <span className="text-coffee-400">blocked by</span>
+                <InlineAddressList addresses={mutability.blockedBy} />
+              </>
+            )}
+        </div>
+        {mutability.verdict === 'replaceable' &&
+          mutability.replacedVia &&
+          mutability.replacedVia.length > 0 && (
+            <ul className="space-y-0.5 text-coffee-300">
+              {mutability.replacedVia.map((step, i) => (
+                <ReplacementStepRow
+                  key={`${step.via.address}-${step.field ?? ''}-${step.operation}-${i}`}
+                  step={step}
+                  onFieldClick={jumpToField}
+                />
+              ))}
+            </ul>
+          )}
+        {mutability.verdict === 'unknown' &&
+          mutability.reasons &&
+          mutability.reasons.length > 0 && (
+            <ul className="space-y-0.5 text-[11px] text-coffee-300">
+              {mutability.reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          )}
+      </div>
+    </WithHeadline>
+  )
+}
+
+function ReplacementStepRow(props: {
+  step: ApiReplacementStep
+  onFieldClick: (address: string, field: string) => void
+}) {
+  const { step, onFieldClick } = props
+  const field = step.field
+  const canJumpToField = step.via.addressType !== 'Unknown'
+  const fieldBadge =
+    field !== undefined ? (
+      canJumpToField ? (
+        <button
+          type="button"
+          onClick={() => onFieldClick(step.via.address, field)}
+          className="rounded-xs bg-aux-orange/15 px-1 text-aux-orange hover:bg-aux-orange/25 hover:underline"
+          title={`Jump to ${field}`}
+        >
+          {field}
+        </button>
+      ) : (
+        <span className="rounded-xs bg-aux-orange/15 px-1 text-aux-orange">
+          {field}
+        </span>
+      )
+    ) : null
+
+  return (
+    <li className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+      {step.operation === 'overwrite' && (
+        <>
+          <span className="text-coffee-400">set</span>
+          {fieldBadge}
+          <span className="text-coffee-400">in</span>
+          <AddressDisplay value={step.via} />
+        </>
+      )}
+      {step.operation === 'upgrade' && (
+        <>
+          <span className="text-coffee-400">upgrade</span>
+          <AddressDisplay value={step.via} />
+          {fieldBadge}
+        </>
+      )}
+      {step.operation === 'retire' && (
+        <>
+          <span className="text-coffee-400">retire</span>
+          <AddressDisplay value={step.via} />
+        </>
+      )}
+      {step.actors && step.actors.length > 0 && (
+        <>
+          <span className="text-coffee-400">by</span>
+          <InlineAddressList addresses={step.actors} />
+        </>
+      )}
+    </li>
+  )
+}
+
+function InlineAddressList(props: { addresses: AddressFieldValue[] }) {
+  return (
+    <span className="inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+      {props.addresses.map((addr, i) => (
+        <Fragment key={addr.address}>
+          {i > 0 && <span className="text-coffee-400">,</span>}
+          <AddressDisplay value={addr} />
+        </Fragment>
+      ))}
+    </span>
+  )
+}
+
+function toMutabilityLabel(verdict: ApiContractMutability['verdict']): string {
+  switch (verdict) {
+    case 'upgradeable':
+      return 'Upgradeable'
+    case 'replaceable':
+      return 'Replaceable'
+    case 'immutable':
+      return 'Immutable'
+    case 'unknown':
+      return 'Unknown'
+  }
+}
+
+function toMutabilityColor(verdict: ApiContractMutability['verdict']): string {
+  switch (verdict) {
+    case 'upgradeable':
+      return 'font-medium text-aux-green'
+    case 'replaceable':
+      return 'font-medium text-aux-cyan'
+    case 'immutable':
+      return 'font-medium text-aux-pink'
+    case 'unknown':
+      return 'font-medium text-coffee-400'
+  }
+}
+
+const NON_PROXY_TYPES = new Set([
+  'immutable',
+  'EIP1167 proxy',
+  'EOA',
+  'EIP7702 EOA',
+  'gnosis safe zodiac module',
+])
+
+function RetirementStatus(props: { selected: ApiProjectContract }) {
+  const { configModel, templateModel, isPending } = useConfigModels()
+  if (isPending) {
+    return null
+  }
+
+  const fromConfig = configModel.retirement
+  const fromTemplate = templateModel.retirement
+  const explicit = fromConfig ?? fromTemplate
+  const isStateless = props.selected.fields.some(
+    (f) =>
+      f.name === '$stateless' &&
+      f.value.type === 'boolean' &&
+      f.value.value === true,
+  )
+  const isNonProxy =
+    props.selected.proxyType === undefined ||
+    NON_PROXY_TYPES.has(props.selected.proxyType)
+
+  if (!explicit) {
+    if (!isStateless || !isNonProxy || props.selected.type === 'Unverified') {
+      return null
+    }
+    return (
+      <WithHeadline headline="Retirement">
+        <span className="text-aux-teal">protocol</span>{' '}
+        <span className="text-coffee-400">(stateless)</span>
+      </WithHeadline>
+    )
+  }
+
+  return (
+    <WithHeadline headline="Retirement">
+      <div className="space-y-0.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span
+            className={
+              explicit.kind === 'user'
+                ? 'font-medium text-aux-pink'
+                : 'font-medium text-aux-teal'
+            }
+            title={
+              fromConfig !== undefined
+                ? 'set in the config'
+                : 'set in the template'
+            }
+          >
+            {explicit.kind}
+            {fromConfig !== undefined && (
+              <span className="select-none align-super font-mono font-semibold text-[9px] text-aux-cyan leading-none">
+                C
+              </span>
+            )}
+          </span>
+          {explicit.kind === 'protocol' && explicit.standalone && (
+            <span className="rounded-xs bg-aux-yellow/15 px-1 text-[10px] text-aux-yellow">
+              standalone
+            </span>
+          )}
+        </div>
+        {explicit.reason && (
+          <p className="font-sans text-[13px] text-coffee-300 leading-[18px]">
+            {explicit.reason}
+          </p>
+        )}
+      </div>
+    </WithHeadline>
+  )
+}
+
+function SafeGuardStatus(props: { selectedAddress: string }) {
+  const { configModel, templateModel, isPending } = useConfigModels()
+  const revealField = usePanelStore((s) => s.revealField)
+  if (isPending) {
+    return null
+  }
+  const fromConfig = configModel.nonBlockingSafeGuardFor
+  const fieldName = fromConfig ?? templateModel.nonBlockingSafeGuardFor
+  if (!fieldName) {
+    return null
+  }
+  return (
+    <WithHeadline headline="Safe guard">
+      <span className="text-coffee-300">non-blocking for </span>
+      <button
+        type="button"
+        onClick={() =>
+          revealField({ address: props.selectedAddress, name: fieldName })
+        }
+        className="rounded-xs bg-aux-orange/15 px-1 text-aux-orange hover:bg-aux-orange/25 hover:underline"
+      >
+        {fieldName}
+      </button>
+      {fromConfig !== undefined && (
+        <span className="select-none align-super font-mono font-semibold text-[9px] text-aux-cyan leading-none">
+          C
+        </span>
+      )}
     </WithHeadline>
   )
 }

@@ -248,6 +248,7 @@ describe(toPageData.name, () => {
     const data = toPageData({
       affected: [],
       migrated: [{ ...project('a', []), migratedAt: 123 }],
+      progress: [],
       reviewedProjects: 1,
       trackedProjects: 1,
     })
@@ -294,6 +295,7 @@ function projects(affected: PostQuantumProject[]): PostQuantumProjects {
   return {
     affected,
     migrated: [],
+    progress: [],
     reviewedProjects: affected.length,
     trackedProjects: 10,
   }
