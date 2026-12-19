@@ -1,6 +1,21 @@
 # Checking the cUSDC relay’s role
 
-A caller can pay for a Gateway request and reconstruct the proof Ethereum accepts from public logs. Two checks separate the caller’s role from the operators’ responses.
+A replacement relay needs the encryption files, a way to pay the Gateway and fresh responses from the operators. The checks below use separate historical examples.
+
+## Check the encryption materials
+
+On [Ethereum](https://etherscan.io/address/0xf102cC9A9D2174630c394f5b7B7D63104E348daa#readProxyContract) at block 26,663,007, read `getActiveKeyId()` and `getActiveCrsId()`. The second identifies the common reference string used to prove that an input is well formed.
+
+Call `getKeyMaterials(id)` and `getCrsMaterials(id)` with the corresponding IDs. Repeat both lookups on the [Gateway](https://explorer.mainnet.zama.org/address/0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3) at block 5,023,100 using the Ethereum IDs. Each list of 13 storage locations and its digests matched across chains.
+
+| Material | ID | Digest |
+| --- | --- | --- |
+| Public key (type 1) | `0x0400000000000000000000000000000000000000000000000000000000000001` | `0xe0aaddcd04518fb4383b11e65ab18a2ba352a925c0b9d9c2a8a7bec9c95d0160` |
+| Common reference string | `0x0500000000000000000000000000000000000000000000000000000000000001` | `0x857e3be5645a92cfa17b6b8698ff1c3d07cec90a68cdc1e6edb72cb5dcc56a0a` |
+
+To check a copy, follow the [SDK’s verification routine](https://unpkg.com/@fhevm/sdk@0.13.9/core/key/verifyFheEncryptionKeyBytes-p.ts). It takes 32 bytes of SHAKE256 over the ASCII prefix `PDAT_KEY` or `PDAT_CRS` followed by the file bytes.
+
+On 19 December 2026 the [relay’s file lookup](https://relayer.mainnet.zama.org/v2/keyurl) rejected an unauthenticated request. The contracts identify the storage locations, but we have not independently retrieved and verified the files.
 
 ## Reconstruct the proofs
 
@@ -15,6 +30,18 @@ Use the following transactions from 19 December 2026. Match requests to response
 1. For each input, concatenate the handle count and signature count (one byte each), handles, signatures and request extra data. Preserve event order. Both proofs match the wrapper’s calldata byte for byte.
 2. Match the handle in the public decryption request to the unwrap ID. Concatenate the one-byte signature count, signatures and response extra data. The result matches the final proof. The decoded result matches the USDC transfer of 7,718,043,948 base units.
 3. Check the ZAMA transfers in the three request receipts. The same address paid all three fees. The transfer callback also emitted a reverse transfer. The logs establish proof acceptance alone. They cannot establish what the recipient kept.
+
+## Check a plain transfer
+
+Use the first row’s sender, recipient, handle and reconstructed proof. At Ethereum block 26,662,787, simulate `confidentialTransfer(address,bytes32,bytes)` on the [cUSDC wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code) with `eth_call` from that sender. This tests the payment route without invoking a callback.
+
+The wrapper accepted the proof and returned an encrypted amount handle. In `_update`, a failed balance check selects encrypted zero. Neither a successful call nor a transfer event proves that the recipient received a positive amount.
+
+## Finish the payout from another address
+
+Re-encode the third row’s `finalizeUnwrap` using the original unwrap ID, 7,718,043,948 base units and the reconstructed proof. Call the wrapper from `0x0000000000000000000000000000000000001234` with historical `eth_call`. The call succeeded at Ethereum block 26,662,793. After settlement at 26,662,794 it reverted with `InvalidUnwrapRequest` (`0xd1630f8e`).
+
+The wrapper pays the address recorded for the request. It checks the recipient, original holder and operator against the blocklist again, even though the burn already happened.
 
 ## Change the payer locally
 
