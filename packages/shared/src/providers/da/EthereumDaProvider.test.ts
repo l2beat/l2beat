@@ -97,6 +97,13 @@ describe(EthereumDaProvider.name, () => {
                 from: '0xsequencer',
                 to: '0xinbox',
               },
+              {
+                hash: '0xwithoutlogs',
+                type: '3',
+                blobVersionedHashes: ['0x04'],
+                from: '0xsequencer',
+                to: '0xinbox',
+              },
             ],
           })
           .given(2, true as unknown as false)
@@ -120,6 +127,12 @@ describe(EthereumDaProvider.name, () => {
             blockNumber: 1,
             blockHash: '0xhash1',
             topics: ['0xother'],
+          },
+          {
+            transactionHash: '0xblobs',
+            blockNumber: 1,
+            blockHash: '0xhash1',
+            topics: ['0xtopic1', '0xtopic3'],
           },
         ]),
       })
@@ -145,8 +158,16 @@ describe(EthereumDaProvider.name, () => {
               txHash: '0xblobs',
               from: '0xsequencer',
               to: '0xinbox',
-              topics: ['0xtopic1', '0xtopic2'],
+              topics: ['0xtopic1', '0xtopic2', '0xtopic1', '0xtopic3'],
               blobs: 3,
+            },
+            {
+              txIndex: 2,
+              txHash: '0xwithoutlogs',
+              from: '0xsequencer',
+              to: '0xinbox',
+              topics: [],
+              blobs: 1,
             },
           ],
         },
