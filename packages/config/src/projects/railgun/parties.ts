@@ -107,17 +107,27 @@ export function railgunParties(v: {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'You can spend validated notes yourself using an unlinked gas wallet. We have not verified how to spend a new note if the PPoI service disappears.',
+        sentiment: 'warning',
+        text: 'RailOxide requires a valid PPoI even if you pay for gas. Without the list service, both parties may need custom software to spend new notes.',
         sources: [
           {
-            title: 'RailOxide filters spendable notes by PPoI status',
-            url: RAILOXIDE + 'crates/wallet-ops/src/utxos.rs#L90-L98',
+            title:
+              'RailOxide excludes unverified notes before planning a spend',
+            url: RAILOXIDE + 'crates/wallet-ops/src/utxos.rs#L178-L196',
           },
           {
-            title: 'Builder endpoints for sponsored submissions',
-            url:
-              RAILOXIDE + 'crates/wallet-ops/src/settings/effective.rs#L12-L15',
+            title: 'Missing list status makes a note ineligible',
+            url: RAILGUN_RUST + 'core/src/utxo.rs#L110-L116',
+          },
+          {
+            contract: 'RailgunSmartWallet',
+            title: 'validateTransaction checks the spend proof without a PPoI',
+          },
+          {
+            title:
+              'Reproduce a private payment and unshield without a list service',
+            checked: '2026-12-18',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md',
           },
         ],
       },
