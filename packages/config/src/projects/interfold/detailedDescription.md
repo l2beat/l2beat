@@ -1,4 +1,4 @@
-CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. Anyone can open a CRISP vote, and Interfold's governance votes on its proposals with it. A voter picks an option, and only the totals per option are decrypted. Every address that receives a ballot, and its voting power, stays public.
+CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. Anyone can open a vote. Interfold uses CRISP for governance. A voter picks an option, and only the totals per option are decrypted. Ballot holders’ addresses and voting power stay public.
 
 Voters trust the committee of {{committeeMembers}} ciphernodes drawn for each vote, any {{decryptionThreshold}} of whom can decrypt every ballot. They also trust Interfold, which hosts the app and runs the CRISP server that must sign every ballot. Two Interfold multisigs change the protocol instantly, see [upgrades and governance](#upgrades-and-governance).
 
@@ -8,7 +8,7 @@ Each vote is one E3 (encrypted execution environment), a computation over encryp
 
 ### Flow
 
-1. **Request.** A requester, such as a governance proposal, opens a CRISP vote, picks a committee size at or above Interfold's minimum and pays for its E3. Voting power is fixed at that moment.
+1. **Request.** The requester opens a CRISP vote and pays for its E3. The committee size must meet Interfold’s minimum. Voting power is fixed at that moment.
 2. **Vote.** Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
 3. **Mask.** Anyone can add an encrypted zero to any eligible address, and it looks like a vote. The app sends masks only when the voter adds them.
 4. **Re-vote.** A later ballot from your wallet replaces the earlier one.

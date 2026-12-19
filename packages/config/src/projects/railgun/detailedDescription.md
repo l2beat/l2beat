@@ -23,7 +23,7 @@ RailOxide routes sensitive calls over separate Tor circuits. It builds Private P
 
 ### Swaps
 
-The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh swap account as its adapter. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order, which the app sends over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account ties the setup to the swap, and an unfilled order to the later spend of its notes.
+The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order. The app sends it over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account links the delegation to the swap. Published nullifiers link unfilled orders to later spends.
 
 ### Compliance
 

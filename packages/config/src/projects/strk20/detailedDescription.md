@@ -1,6 +1,6 @@
-STRK-20 lets the user shield any ERC-20 token on Starknet, send it privately, use it in DeFi and withdraw it to any address. Senders, amounts and which deposit funds which withdrawal stay hidden inside the pool. Deposits, withdrawals, the first payment to each new contact and DeFi calls are public.
+STRK-20 lets you shield ERC-20 tokens on Starknet, send them privately, use DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden inside the pool. Deposits, withdrawals, the first payment to each new contact and DeFi calls are public.
 
-Users trust the holder of the auditor key, which can decrypt every user's history, and the holder of the screener key, which approves deposits. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) and the contract that owns every shadow account without delay. Leaving needs StarkWare's sequencer, which alone checks proofs and includes pool transactions.
+Users trust the holder of the auditor key, which can decrypt every user's history, and the holder of the screener key, which approves deposits. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) and the contract that owns every shadow account without delay. Only StarkWare’s sequencer checks proofs and includes pool transactions, including withdrawals.
 
 ### Architecture
 
@@ -23,7 +23,11 @@ The user's Starknet account signs every action, and their viewing key decrypts t
 
 ### App
 
-The app is an open-source Chromium extension that Starknet Holdings publishes. Each GitHub release carries the store build as a zip, which Chrome loads unpacked in developer mode. That install holds its own wallet and does not update itself. By default the app talks to Starknet Holdings' gateway, which forwards note discovery to StarkWare's discovery service and relayed transactions to AVNU's paymaster. Starknet Holdings' Starkscan serves activity, NFTs and staking. The settings point the RPC, discovery service, prover and paymaster elsewhere. The gateway stays the fallback RPC, and every shield to the user's own balance asks it for sponsorship. A self-run discovery service and [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) (heavy hardware) keep the viewing key from the gateway for transfers and withdrawals. Deposits need a prover with screening credentials, which receives it.
+Starknet Holdings publishes an open-source Chromium extension. Each GitHub release includes the store build as a zip. Load it unpacked in Chrome’s developer mode to keep the built-in wallet from updating automatically.
+
+### Network
+
+By default the app talks to Starknet Holdings' gateway, which forwards note discovery to StarkWare's discovery service and relayed transactions to AVNU's paymaster. Starknet Holdings' Starkscan serves activity, NFTs and staking. You can change the RPC, discovery service, prover and paymaster. The gateway stays the fallback RPC, and every shield to the user's own balance asks it for sponsorship. A self-run discovery service and [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) (heavy hardware) keep the viewing key from the gateway for transfers and withdrawals. Deposits need a prover with screening credentials, which receives it.
 
 ### Compliance
 

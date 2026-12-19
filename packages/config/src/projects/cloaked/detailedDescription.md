@@ -10,11 +10,11 @@ The app creates the user's keys in their browser, from a passkey, a wallet signa
 
 1. **Request an address.** The app, the API or a lookup of your name asks Cloaked for a new address. For name lookups, Cloaked's server signs the answer, so a payer has to trust that the address is yours.
 2. **Receive.** Each address is a plain account that only your spending key can control.
-3. **Send.** Cloaked picks addresses with enough balance and prepares the transaction, your app signs it, and Cloaked submits it. Change goes to a fresh address in the same transaction, and a send that uses several addresses shows onchain that they belong together.
+3. **Send.** Cloaked selects funded addresses and prepares the transaction. Your app signs it and Cloaked submits it. Change goes to a fresh address. Spending from several addresses together links them publicly.
 
 ### App
 
-The app reads balances through Cloaked's servers. Alchemy, under Cloaked's key, gets the app's reads of a linked ENS name, the tokens and contracts it reviews, and addresses it recovers from Privacy Pools. Reown, WalletConnect's maker, gets the IP and Cloaked's project id whenever a sign-in or approval opens. The payment page a shared link opens loads its font from Google, which learns the payee's Cloaked name and the payer's IP. The email login runs on Web3Auth's page, which loads hCaptcha, Google Analytics and Segment. The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) recreates the user's address keys offline.
+The app reads balances through Cloaked's servers. The app uses Cloaked’s Alchemy key to look up linked ENS names, tokens, contracts and addresses recovered from Privacy Pools. Reown, WalletConnect's maker, gets the IP and Cloaked's project id whenever a sign-in or approval opens. The payment page a shared link opens loads its font from Google, which learns the payee's Cloaked name and the payer's IP. The email login runs on Web3Auth's page, which loads hCaptcha, Google Analytics and Segment. The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) recreates the user's address keys offline.
 
 ### Incognito
 
