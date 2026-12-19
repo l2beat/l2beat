@@ -43,9 +43,9 @@ export function zamaCwParties(v: {
             url: 'https://eips.ethereum.org/EIPS/eip-7984',
           },
           {
-            title:
-              'Explorer linking unwraps to their wraps: 95% link to a single wrap (October 2026)',
+            title: 'Explore the public amounts at wrapping and unwrapping',
             url: 'https://sekuba.github.io/zama-graph/',
+            checked: '2026-12-19',
           },
         ],
       },
@@ -144,6 +144,7 @@ export function zamaCwParties(v: {
             title:
               'The key is secret-shared among the operators and holds while at most a third collude',
             url: 'https://docs.zama.org/protocol/protocol/overview/kms',
+            checked: '2026-12-19',
           },
           {
             title: 'Observer gets a wildcard delegation without expiration',

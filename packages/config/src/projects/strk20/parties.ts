@@ -11,8 +11,6 @@ const BRAMBLE =
   'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const WALLET_API =
   'https://github.com/starknet-io/types-js/blob/0b483f51f4bc33c7253b209a25136d9d6ec1bc41/src/wallet-api/methods.ts'
-const POOL =
-  'https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a'
 
 export const strk20Parties = defineParties({
   scope:
@@ -20,9 +18,13 @@ export const strk20Parties = defineParties({
   public: {
     see: {
       sentiment: 'warning',
-      text: 'USDC has fewer than 1,000 depositors. STRK has a larger crowd.',
+      text: 'By 19 December 2026, 1,053 addresses had deposited USDC. Excluding addresses that received at least 90% back leaves 575 for USDC and 1,985 for STRK.',
       sources: [
-        { title: 'PrivacyPool contract on Voyager', url: POOL },
+        {
+          title:
+            'Deposits and withdrawals through Starknet block 19,750,999 on 19 December 2026',
+          url: 'https://github.com/l2beat/l2beat/blob/9d81f76585eb506d4e54e677e5faf84f6625694a/packages/config/src/projects/strk20/verificationSteps-anonymity.md',
+        },
         {
           title: 'Channel opening carries the recipient address',
           url: SNP + 'packages/privacy/src/actions.cairo#L329-L334',
@@ -137,7 +139,7 @@ export const strk20Parties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'The screener can refuse deposits from Starknet addresses. StarkWare’s sequencer can exclude any pool transaction. Users cannot force inclusion.',
+      text: 'The screener can refuse deposits from Starknet addresses. StarkWare can omit your transaction. Starknet’s Security Council can intervene but has no deadline.',
       sources: [
         {
           title: 'Deposits require a fresh screening attestation',
@@ -145,20 +147,21 @@ export const strk20Parties = defineParties({
         },
         {
           title: 'Starknet inclusion and recovery',
-          url: 'https://ethbeat.org/layer2s/projects/starknet',
+          url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
+          checked: '2026-12-19',
         },
       ],
     },
     take: {
       sentiment: 'bad',
-      text: 'Without StarkWare’s sequencer you cannot withdraw. The governance multisig can also upgrade the pool immediately.',
+      text: 'You cannot force Starknet to include a withdrawal. The governance multisig can upgrade the pool immediately.',
       sources: [
         { section: 'upgrades-and-governance' },
         {
           title: 'Starknet inclusion and recovery',
-          url: 'https://ethbeat.org/layer2s/projects/starknet',
+          url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
+          checked: '2026-12-19',
         },
-        { title: 'Starknet pool', url: POOL },
       ],
     },
   },

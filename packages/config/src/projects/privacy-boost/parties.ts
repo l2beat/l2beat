@@ -71,8 +71,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: "The operator's server gets the login wallet and each private send's recipient, and Alchemy the wallet that submits a withdrawal.",
         sources: [
           {
-            title: 'Operator endpoint',
+            title:
+              'The operator publishes the Base gateway and registry addresses',
             url: 'https://base.privacyboost.io/api/v1/info',
+            checked: '2026-12-19',
           },
           {
             title:

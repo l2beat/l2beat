@@ -20,12 +20,10 @@ export const cloakedParties = defineParties({
           url: STEALTH + 'shared/genStealthAddress.ts#L17-L58',
         },
         {
-          title: 'Input selection, Advanced Control and change',
+          title:
+            'Advanced Control lets you avoid linking addresses in one send',
           url: HOW_IT_WORKS + '#sending-funds',
-        },
-        {
-          title: 'A multi-address send links those addresses',
-          url: HOW_IT_WORKS + '#what-is-visible-onchain',
+          checked: '2026-12-19',
         },
         {
           title: 'Deterministic ephemeral keys stay offchain',

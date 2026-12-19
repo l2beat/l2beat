@@ -20,6 +20,7 @@ export function payyParties(multisig: string) {
           {
             title: 'Spend graph explorer built from Payy blocks',
             url: 'https://sekuba.github.io/payy-graph/',
+            checked: '2026-12-19',
           },
           {
             title:
@@ -50,8 +51,9 @@ export function payyParties(multisig: string) {
             url: PAYY + 'pkg/guild-interface/src/mint.rs#L56-L90',
           },
           {
-            title: 'Wallet FAQ: the deposit address forwards to the bridge',
+            title: 'The wallet forwards deposits to the bridge',
             url: 'https://docs.payy.network/payy-wallet/payy-wallet-faq',
+            checked: '2026-12-19',
           },
         ],
       },
@@ -175,6 +177,7 @@ export function payyParties(multisig: string) {
           {
             title: 'Inferring amounts from the spend graph',
             url: 'https://sekuba.github.io/payy-graph/',
+            checked: '2026-12-19',
           },
           {
             title: 'Note commitment and owner address are Poseidon hashes',
