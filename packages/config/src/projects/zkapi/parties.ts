@@ -133,7 +133,7 @@ export function zkapiParties(
       },
       take: {
         sentiment: 'bad',
-        text: `The owner can block new escapes until active notes expire after about ${v.noteTtl}. It can then direct the balance to its treasury. The operator has ${v.challengePeriod} to cancel a pending escape with a matching request proof. It can then withhold the next signed balance.`,
+        text: `The owner can block new escapes until notes expire after about ${v.noteTtl}, then send the balance to its treasury. The operator has ${v.challengePeriod} to cancel a pending escape with a matching request proof. It can then withhold the next signed balance.`,
         sources: [
           {
             contract: 'ZkApiVault',

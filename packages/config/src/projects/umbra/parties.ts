@@ -13,7 +13,7 @@ export const umbraParties = defineParties({
   public: {
     see: {
       sentiment: 'good',
-      text: 'Any registered recipient could be behind a stealth address.',
+      text: 'A payment could belong to anyone registered when it was sent. Reusing a withdrawal address can identify the recipient.',
       sources: [
         {
           contract: 'Umbra',
@@ -27,10 +27,6 @@ export const umbraParties = defineParties({
           title:
             'Matching decrypts the secret with the viewing key and checks the stealth address',
           url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L701-L715',
-        },
-        {
-          contract: 'StealthKeyRegistry',
-          title: 'Each registration is public with its block',
         },
         {
           title:

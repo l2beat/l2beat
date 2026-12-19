@@ -16,7 +16,7 @@ const CIRCUITS =
 
 const WITHDRAWAL_SIZES = {
   title: 'ETH withdrawals by amount through Ethereum block 26,659,296',
-  url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
+  url: 'https://github.com/l2beat/l2beat/blob/1d2ec208d38504601896a6d4eaaf1ed40986d3e5/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
 }
 
 export function privacyPoolsParties(multisig: string) {
@@ -46,6 +46,7 @@ export function privacyPoolsParties(multisig: string) {
           {
             title: 'Ambire release archive and checksums',
             url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.2',
+            checked: '2026-12-19',
           },
         ],
       },
@@ -107,7 +108,7 @@ export function privacyPoolsParties(multisig: string) {
           {
             title: 'Reproduce a direct withdrawal and recovery of change',
             checked: '2026-12-18',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/0c86b613eff449d96bf43b8b29de0aa4d74ca298/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
           },
         ],
       },

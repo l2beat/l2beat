@@ -104,7 +104,7 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'Checking the encryption materials, Gateway fees and payout',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/43b7ed9ac1aca4e1c9aacb6ebb92a5de1bd355a9/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
           },
           {
             title: 'The relay address is fixed in the app',
@@ -207,7 +207,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay and get paid inside the confidential token, since wraps and unwraps show their amounts. Skip swaps and vaults. Swap quotes disclose the amount to Zama and set the minimum payout. Vaults share balances with Merkl by default.',
+    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps because quotes disclose the amount to Zama. Avoid vaults that share balances with Merkl by default.',
   },
   {
     name: 'Unwrap',

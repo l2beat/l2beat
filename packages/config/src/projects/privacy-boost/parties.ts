@@ -74,13 +74,16 @@ export function privacyBoostParties(multisig: string, delay: string) {
             title: 'Operator endpoint',
             url: 'https://base.privacyboost.io/api/v1/info',
           },
-          { title: 'SDK 1.2.5, configured with one server URL', url: SDK },
+          {
+            title:
+              'SDK 1.2.5 fetches the enclave key from its configured server',
+            url: SDK,
+          },
           {
             title:
               'The compiled core builds and sends every request, its Rust source is unpublished',
             url: SDK + '?activeTab=code',
           },
-          { title: 'SDK fetches the enclave key from the endpoint', url: SDK },
         ],
       },
       stop: {

@@ -156,7 +156,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           {
             title: 'Swap and redeem both assets with simulated approvals',
             checked: '2026-12-19',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/c9a1f4ccb1638d365b9d0e307c923d9c08e302de/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
           },
         ],
       },
@@ -203,7 +203,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       take: {
         sentiment: 'bad',
-        text: `The ${multisig} Safe can upgrade the vault immediately. It can also lower the tree limit. Once the tree fills, ragequit fails. An Aave reserve pause blocks redemption of the shares you recover.`,
+        text: `The ${multisig} Safe can upgrade the vault immediately. It can lower the tree limit, blocking ragequit once the tree fills. An Aave reserve pause blocks redemption of the shares you recover.`,
         sources: [
           {
             contract: 'PoolVault',

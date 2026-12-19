@@ -215,7 +215,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Share a fresh Safe address for each payment on each chain. A resolver can redirect payments by name. Leave auto-earn off so its relayers cannot move funds into vaults. Label payments by payer.',
+    text: 'Share a fresh Safe address for each payment on each chain and label it by payer. A resolver can redirect payments by name. Leave auto-earn off so its relayers cannot move funds into vaults.',
   },
   {
     name: 'Spend',

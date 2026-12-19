@@ -11,7 +11,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const CIRCUITS =
   'https://github.com/tornadocash/tornado-core/blob/a533ad9ffb62163a42d4fa9a09984c5dd4e5c41d/circuits/'
 export const RECIPE =
-  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
+  'https://github.com/l2beat/l2beat/blob/83a6c60b4c865197aca0fac4ed4476e9d955498e/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
 const APP =
   'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
 
@@ -25,11 +25,10 @@ export function tornadoCashParties(governanceDelay: number) {
         sentiment: 'good',
         text: 'A relayed withdrawal hides among all unspent deposits of its pool.',
         sources: [
-          { contract: 'Pool_1_ETH', title: '1 ETH pool' },
           { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
           {
             contract: 'Pool_1_ETH',
-            title: 'withdraw: any relayer, paid from the withdrawn amount',
+            title: 'The 1 ETH pool pays the chosen relayer from the withdrawal',
           },
           {
             title: 'Tutela (arXiv:2201.06811)',
