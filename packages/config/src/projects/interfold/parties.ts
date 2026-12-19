@@ -24,7 +24,7 @@ export function interfoldParties(v: {
         text: 'Totals per option can reveal how a voter with outsized weight voted.',
         sources: [
           {
-            contract: 'CRISPProgram',
+            contract: 'CRISPProgramV4',
             title: 'Inputs carry only a commitment to the ciphertext',
           },
           {
@@ -142,7 +142,7 @@ export function interfoldParties(v: {
               CRISP +
               'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
           },
-          { contract: 'CRISPProgram' },
+          { contract: 'CRISPProgramV4' },
           {
             title: 'Ballot submission',
             url:

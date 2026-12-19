@@ -68,10 +68,10 @@ export const SCOPE_LABELS: Record<ApprovalScope, string> = {
   both: 'Approves execution and payment',
 }
 
-/** Gas of the protocol verifiers. A STARK checked by a contract needs more than MAX_VERIFY_GAS. */
+/** Gas of the protocol verifiers (160-bit leanSPHINCS per open PR #12932). A STARK checked by a contract needs more than MAX_VERIFY_GAS. */
 const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
   secp256k1: 3_000,
-  leanSphincs: 21_200,
+  leanSphincs: 23_500,
 }
 
 /**
@@ -90,10 +90,10 @@ const MAX_VERIFY_GAS = 100_000
 const MAX_TX_GAS = 16_777_216
 const FRAME_TX_INTRINSIC_COST = 12_000
 const FLOOR_GAS_PER_BYTE = 64
-/** Minimum RLP byte lengths of protocol proof frames (64-byte claim + proof + RLP framing). */
+/** Minimum RLP byte lengths of protocol proof frames (66-to-82-byte claim + proof + RLP framing). */
 const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
-  secp256k1: 162,
-  leanSphincs: 5_781,
+  secp256k1: 164,
+  leanSphincs: 6_889,
 }
 const MIN_OTHER_FRAME_RLP_BYTES = 9
 

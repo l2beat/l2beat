@@ -1,8 +1,10 @@
 import type {
+  AddressFieldValue,
   ApiAbiEntry,
   ApiAddressEntry,
   ApiAddressReference,
   ApiAddressType,
+  ApiContractMutability,
   ApiProjectChain,
   ApiProjectContract,
   ApiProjectResponse,
@@ -14,6 +16,8 @@ import {
   type ColorContract,
   type ConfigReader,
   type ContractConfig,
+  type ContractMutabilityOutput,
+  computeProjectMutability,
   type DiscoveryOutput,
   type EntryParameters,
   get$Implementations,
@@ -68,8 +72,26 @@ export function getProject(
       ? reachableAddresses
       : toAddressSet(getReachableEntries(allEntries, entrypoints, maxDepth))
 
+  const mutabilityByAddress = computeProjectMutability(
+    project,
+    configReader,
+    templateService,
+  )
+
   const response: ApiProjectResponse = { entries: [] }
   const meta = getMeta([...ownedEntries.values()].flat())
+  const includedAddresses = new Set(
+    [...ownedEntries.values()]
+      .flat()
+      .filter((e) => reachableAddresses.has(e.address))
+      .filter(
+        (e) =>
+          e.type === 'Contract' ||
+          (e.type === 'EOA' &&
+            ChainSpecificAddress.address(e.address) !== EthereumAddress.ZERO),
+      )
+      .map((e) => e.address),
+  )
   for (const { config, discovery } of data) {
     // Match ProjectDiscovery: contracts and permissions come from reachable
     // entries only, so the UI must not show what the site drops.
@@ -107,6 +129,8 @@ export function getProject(
           discovery.abis,
           template,
           withinDepthAddresses,
+          includedAddresses,
+          mutabilityByAddress.get(entry.address),
         )
       })
       .sort(orderAddressEntries)
@@ -261,6 +285,8 @@ function contractFromDiscovery(
   abis: DiscoveryOutput['abis'],
   template: ApiProjectContract['template'],
   withinDepthAddresses: ReadonlySet<ChainSpecificAddress>,
+  includedAddresses: ReadonlySet<ChainSpecificAddress>,
+  mutability: ContractMutabilityOutput | undefined,
 ): ApiProjectContract {
   const getFieldInfo = (name: string): Omit<Field, 'name' | 'value'> => {
     const field = contractConfig.fields[name]
@@ -298,6 +324,7 @@ function contractFromDiscovery(
     template: template,
     proxyType: contract.proxyType,
     critical: contractColorConfig.critical,
+    mutability: toApiMutability(mutability, meta, includedAddresses),
     description: contract.description,
     referencedBy: [],
     address: contract.address,
@@ -309,6 +336,66 @@ function contractFromDiscovery(
     })),
     implementationNames: contract.implementationNames,
     isReachable: withinDepthAddresses.has(contract.address),
+  }
+}
+
+function toAddressFieldValue(
+  address: ChainSpecificAddress,
+  meta: Record<string, { name?: string; type: ApiAddressType }>,
+  includedAddresses: ReadonlySet<ChainSpecificAddress>,
+): AddressFieldValue {
+  const entry = meta[address]
+  return {
+    type: 'address',
+    name: entry?.name,
+    address,
+    addressType: includedAddresses.has(address)
+      ? (entry?.type ?? 'Unknown')
+      : 'Unknown',
+  }
+}
+
+function toApiMutability(
+  mutability: ContractMutabilityOutput | undefined,
+  meta: Record<string, { name?: string; type: ApiAddressType }>,
+  includedAddresses: ReadonlySet<ChainSpecificAddress>,
+): ApiContractMutability | undefined {
+  if (mutability === undefined) {
+    return undefined
+  }
+  return {
+    verdict: mutability.verdict,
+    ...(mutability.actors
+      ? {
+          actors: mutability.actors.map((a) =>
+            toAddressFieldValue(a, meta, includedAddresses),
+          ),
+        }
+      : {}),
+    ...(mutability.replacedVia
+      ? {
+          replacedVia: mutability.replacedVia.map((step) => ({
+            via: toAddressFieldValue(step.via, meta, includedAddresses),
+            ...(step.field !== undefined ? { field: step.field } : {}),
+            operation: step.operation,
+            ...(step.actors
+              ? {
+                  actors: step.actors.map((a) =>
+                    toAddressFieldValue(a, meta, includedAddresses),
+                  ),
+                }
+              : {}),
+          })),
+        }
+      : {}),
+    ...(mutability.blockedBy
+      ? {
+          blockedBy: mutability.blockedBy.map((a) =>
+            toAddressFieldValue(a, meta, includedAddresses),
+          ),
+        }
+      : {}),
+    ...(mutability.reasons ? { reasons: mutability.reasons } : {}),
   }
 }
 

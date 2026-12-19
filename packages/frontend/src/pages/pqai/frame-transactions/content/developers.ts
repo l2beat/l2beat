@@ -60,7 +60,7 @@ export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
 ]
 
 export const MEMPOOL_ALLOWED = [
-  'Transaction fields, including the signature hash',
+  'Transaction fields exposed by `TXPARAM`, and verified claims through `HASCLAIM`',
   'The sender’s nonce, code and storage',
   'The factory’s code, in a deploy frame',
   'Other contracts’ code, as verifiers or through calls',
@@ -92,19 +92,19 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). [PR #12882](https://github.com/ethereum/EIPs/pull/12882) is under review to drop `witness_hash` so the transaction hash omits raw proofs while remaining distinct from the signature hash.',
+    body: 'The canonical signing hash is `SHAKE256(preimage, 40)` (its first 32 bytes form the 32-byte signature hash), omitting raw proof bytes and committing only to their length. The transaction hash binds the 32-byte signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). Open [PR #12882](https://github.com/ethereum/EIPs/pull/12882) and [PR #12974](https://github.com/ethereum/EIPs/pull/12974) propose dropping `witness_hash`.',
   },
   {
     title: 'Bind account approval to the signature hash',
-    body: 'Account validation should pass `TXPARAM(SIG_HASH)` as `msg` in `HASCLAIM(verifier, key, msg)`. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message during account validation lets an attacker replay the proof alongside different frames.',
+    body: 'Account validation should write a claim in memory with an all-zero `msg` (32 bytes for `secp256k1` or 40 bytes for 160-bit `leanSPHINCS`) and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical `SHAKE256` signature hash of that length. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied 32- or 40-byte zero messages unless you intend to check the signature hash.',
   },
   {
     title: 'Hardcode verifiers by address',
     body: 'Never accept a verifier address from user input or rely on `EXTCODEHASH` checks, because an earlier frame or upgrade could alter its code.',
   },
   {
-    title: 'Audit `tx.origin` assumptions',
-    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently.',
+    title: 'Audit `tx.origin` and `SELFDESTRUCT` assumptions',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. In addition, `SELFDESTRUCT` (`0xFF`) reverts the current call frame inside any frame transaction, even when used only to sweep ETH.',
   },
   {
     title: 'Queue one transaction per sender',
@@ -112,7 +112,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
+    body: 'Under the 160-bit parameters scheduled for `hegota-devnet-1`, leanSPHINCS specifies at most 130,687 signing requests per standard key or 33,981,680 per automated key, counting repeats and failed requests across devices. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
   },
 ]
 
@@ -120,7 +120,10 @@ export const CHECKLIST_SOURCES = [
   eip8141('receipt encoding', 'receipt-encoding'),
   eip8141('backwards compatibility', 'backwards-compatibility'),
   eip8141('security considerations', 'security-considerations'),
+  eip8141('SELFDESTRUCT', 'selfdestruct'),
   pr(12882),
+  pr(12932),
+  pr(12974),
 ]
 
 export const OPCODES_INTRO =
@@ -142,7 +145,7 @@ const OPCODES: {
     code: '0xb0',
     name: 'TXPARAM',
     gas: '2',
-    does: 'Reads a transaction field, such as the signature hash.',
+    does: 'Reads a transaction field, such as sender, nonce, or frame count.',
   },
   {
     code: '0xb1',
@@ -165,8 +168,8 @@ const OPCODES: {
   {
     code: '0xb4',
     name: 'HASCLAIM',
-    gas: '3',
-    does: 'Tests whether a proof frame proved `(verifier, key, msg)`.',
+    gas: '3 + 3/word + mem',
+    does: 'Tests whether a proof frame proved the claim at memory `[offset, offset + length)`.',
   },
 ]
 
@@ -176,9 +179,10 @@ export const OPCODES_TABLE: TableData = {
 }
 
 export const OPCODES_SNIPPET = [
-  '// Minimal VERIFY frame for a leanSPHINCS smart account (Yul pseudocode)',
-  'let sigHash := txparam(0x08) // TXPARAM_SIG_HASH',
-  'let ok := hasclaim(0x81a3, sload(PUBKEY_SLOT), sigHash) // LEANSPHINCS_VERIFIER',
+  '// Minimal VERIFY frame for a 160-bit leanSPHINCS smart account (Yul pseudocode)',
+  '// Uses the merged zero-msg rule with the 40-byte sizes proposed in open PR #12932',
+  '// Write 82-byte claim to memory[0..82): 0x2828 (k=40, m=40) || 40-byte pk || 40 zero bytes',
+  'let ok := hasclaim(0x81a3, 0, 82) // LEANSPHINCS_VERIFIER, offset, length',
   'if iszero(ok) { revert(0, 0) }',
   'approve(0, 0, 0x03) // offset, length, APPROVE_EXECUTION_AND_PAYMENT',
 ].join('\n')
@@ -189,4 +193,5 @@ export const OPCODES_NOTE =
 export const OPCODES_SOURCES = [
   eip8141('introspection', 'introspection'),
   eip8141('HASCLAIM', 'hasclaim-instruction-0xb4'),
+  pr(12932),
 ]

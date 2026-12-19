@@ -174,6 +174,14 @@
       "transaction": "0xecb56e767f21112a85a2507563a05e62a0cdec18c540b8c43b4403db406631ac",
       "updateId": "0c1fbcaa",
       "reason": "Token governance replaced: a ZkTokenGovernor proposal execution moved the PROPOSER, EXECUTOR and CANCELLER roles of the ZkTokenTimelockController from the old ZkTokenGovernor 0xb83F…5746 to the redeployed ZkTokenGovernor 0x1C52…caFf, whose veto guardian is the 3/6 ZK Foundation Era Multisig instead of the L1 Guardians (RoleGranted/RoleRevoked events on ZKsync Era)."
+    },
+    {
+      "timestamp": 1797425248,
+      "type": "state",
+      "contract": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+      "transaction": "0xb997fe2bcce93fa18a904e03a93325f5cd93a73c0db6628cdf054a1a8c14d763",
+      "updateId": "8acf3834",
+      "reason": "ZIP-21, optimistic protocol governance: a ZkProtocolGovernor proposal execution moved the PROPOSER, EXECUTOR and CANCELLER roles of the ProtocolTimelockController from the ZkProtocolGovernor 0x7670…e34f to the ZkProtocolUpgradeVetoGovernor 0x1A53…1cB4. Protocol upgrades no longer need a ZK token vote: 2 of 8 council seats approve them and ZK token holders can only veto them (RoleGranted/RoleRevoked events on ZKsync Era)."
     }
   ]
 }

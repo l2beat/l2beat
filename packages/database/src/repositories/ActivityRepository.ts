@@ -43,6 +43,52 @@ export function toRow(record: ActivityRecord): Insertable<Activity> {
 }
 
 export class ActivityRepository extends BaseRepository {
+  async lockDay(projectId: ProjectId, day: UnixTime) {
+    const rows = await this.db
+      .selectFrom('Activity')
+      .selectAll()
+      .where('projectId', '=', projectId)
+      .where('timestamp', '>=', UnixTime.toDate(day))
+      .where('timestamp', '<', UnixTime.toDate(day + UnixTime.DAY))
+      .orderBy('timestamp')
+      .forUpdate()
+      .execute()
+    return rows.map(toRecord)
+  }
+
+  /**
+   * The last day whose blocks all lie below `block`. Earlier days are over
+   * too, also those with no row.
+   */
+  async getLastDayEndingBefore(
+    projectId: ProjectId,
+    block: number,
+  ): Promise<UnixTime | undefined> {
+    const row = await this.db
+      .selectFrom('Activity')
+      .select('timestamp')
+      .where('projectId', '=', projectId)
+      .where('end', '<', block)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .executeTakeFirst()
+    return row && UnixTime.fromDate(row.timestamp)
+  }
+
+  async updateUopsCount(
+    projectId: ProjectId,
+    timestamp: UnixTime,
+    uopsCount: number,
+  ) {
+    const result = await this.db
+      .updateTable('Activity')
+      .set({ uopsCount })
+      .where('projectId', '=', projectId)
+      .where('timestamp', '=', UnixTime.toDate(timestamp))
+      .executeTakeFirst()
+    return result.numUpdatedRows === 1n
+  }
+
   async getAll(): Promise<ActivityRecord[]> {
     const rows = await this.db.selectFrom('Activity').selectAll().execute()
     return rows.map(toRecord)

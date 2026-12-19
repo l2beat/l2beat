@@ -1,7 +1,7 @@
 /**
- * WOTS+C one-time signatures (`formal/Scheme/Spec.lean`): 36 hash chains of
- * 16 positions (0..15). Key `K = (l, tau, e)` signs an 18-byte value `M` with
- * the least 4-byte counter `c` whose 36 4-bit digits sum to `T = 340`, and
+ * WOTS+C one-time signatures (`formal/Scheme/Spec.lean`): 40 hash chains of
+ * 16 positions (0..15). Key `K = (l, tau, e)` signs a 20-byte value `M` with
+ * the least 4-byte counter `c` whose 40 4-bit digits sum to `T = 375`, and
  * reveals chain `i` at the position its digit names.
  */
 
@@ -13,7 +13,7 @@ import { type Hash, type Secrets, th } from './tweakableHash'
 import { type OtsKey, packDigests, toByte } from './types'
 import { findFirst, chain as wotsChain } from './wots'
 
-/** `wotsSecrets`: all `V = 36` chain starts from one SHAKE256 call. */
+/** `wotsSecrets`: all `V = 40` chain starts from one SHAKE256 call. */
 export function chainStarts(secrets: Secrets, key: OtsKey): Uint8Array[] {
   return secrets(V, adrsWotsPrf(key))
 }
@@ -49,7 +49,7 @@ export function chain(
   )
 }
 
-/** `WOTS_PK`: hash the 36 chain ends into the one-time key's Merkle leaf. */
+/** `WOTS_PK`: hash the 40 chain ends into the one-time key's Merkle leaf. */
 export function otsLeafHash(
   H: Hash,
   pkSeed: Uint8Array,
@@ -74,8 +74,8 @@ export function otsPublicLeaf(
 }
 
 /**
- * The 18-byte prefix (144 bits = 36 4-bit digits) of
- * `Keccak-256(P | adrs(layer, tree, ENCODING, leaf) | M | BE_32(c))` (62 bytes in).
+ * The 20-byte prefix (160 bits = 40 4-bit digits) of
+ * `Keccak-256(P | adrs(layer, tree, ENCODING, leaf) | M | BE_32(c))` (66 bytes in).
  */
 export function encodingDigest(
   H: Hash,
@@ -92,7 +92,7 @@ export function encodingDigest(
   )
 }
 
-/** The 36-digit codeword a counter gives `msg`, or `null` if the digits do not sum to 340. */
+/** The 40-digit codeword a counter gives `msg`, or `null` if the digits do not sum to 375. */
 export function encode(
   H: Hash,
   pkSeed: Uint8Array,
@@ -121,7 +121,7 @@ export function findCounter(
 }
 
 /**
- * `wotsSign`: the least counter `c < 2^32` whose digits sum to `T = 340`, and
+ * `wotsSign`: the least counter `c < 2^32` whose digits sum to `T = 375`, and
  * chain `i` revealed at position `x_i`. Returns `null` if none is found.
  */
 export function otsSign(
@@ -143,7 +143,7 @@ export function otsSign(
 
 /**
  * `wotsPkFromSig`: the Merkle leaf a claimed one-time signature leads to, or
- * `null` when the counter's digits do not sum to `T = 340`.
+ * `null` when the counter's digits do not sum to `T = 375`.
  */
 export function otsLeaf(
   H: Hash,

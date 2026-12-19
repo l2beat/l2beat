@@ -8,6 +8,20 @@ import { NotFoundOnRpcError, RpcClient } from './RpcClient'
 
 describe(RpcClient.name, () => {
   describe(RpcClient.create.name, () => {
+    it('reads the rate of the underlying HTTP limiter', () => {
+      const rpc = RpcClient.create({
+        url: 'http://localhost',
+        chain: 'ethereum',
+        http: new HttpClient(),
+        logger: Logger.SILENT,
+        callsPerMinute: 120,
+        retryStrategy: 'TEST',
+      })
+      expect(rpc.getRateLimit()).toEqual({
+        queueLength: 0,
+        effectiveCallsPerMinute: 120,
+      })
+    })
     it('does not retry a block the RPC has not got', async () => {
       const results = [null]
       const requests = await countRequests(results, (client) =>

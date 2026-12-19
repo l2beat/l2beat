@@ -129,7 +129,7 @@ export const FRAME_PIPELINE = [
   {
     tag: 'Proof frame',
     title: 'leanSPHINCS signature',
-    detail: '5,646 B verified natively for 21,200 gas',
+    detail: '6,772 B verified natively for 23,500 gas (proposed)',
   },
   {
     tag: 'Verify frame',
@@ -169,10 +169,10 @@ export const NEW_STACK: StackPiece[] = [
   {
     tags: ['Lean 4 spec & proofs'],
     title: 'leanSPHINCS',
-    role: 'The hash-based signature scheme built on Keccak-256',
+    role: 'The hash-based signature scheme built on Keccak',
     summary:
-      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 21,200 gas, with 5,646-byte signatures until block-wide aggregation ships.',
-    sources: [pr(12672, 8504), LEAN_SPHINCS_REPO],
+      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 23,500 gas (proposed for hegota-devnet-1), with 6,772-byte signatures until block-wide aggregation ships.',
+    sources: [pr(12932), LEAN_SPHINCS_REPO],
     guide: {
       label: 'Explore leanSPHINCS level by level',
       href: LEANSPHINCS_PATH,

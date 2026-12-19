@@ -67,16 +67,44 @@ const upgradeWaitOrExpireS = discovery.getContractValue<number>(
   'ProtocolUpgradeHandler',
   'UPGRADE_WAIT_OR_EXPIRE_PERIOD',
 )
-const protVotingDelayS = discovery.getContractValue<number>(
-  'ZkProtocolGovernor',
+const councilSeats = discovery.getContractValue<string[]>(
+  'CouncilERC20',
+  'members',
+).length
+const councilQuorum = discovery.getContractValue<string>(
+  'ZkProtocolUpgradeCouncilGovernor',
+  'QUORUM_seats',
+)
+const councilVotingDelayS = discovery.getContractValue<number>(
+  'ZkProtocolUpgradeCouncilGovernor',
   'votingDelay',
 )
-const protVotingPeriodS = discovery.getContractValue<number>(
-  'ZkProtocolGovernor',
+const councilVotingPeriodS = discovery.getContractValue<number>(
+  'ZkProtocolUpgradeCouncilGovernor',
   'votingPeriod',
 )
-const protLateQuorumExtensionS = discovery.getContractValue<number>(
-  'ZkProtocolGovernor',
+const vetoDelayS = discovery.getContractValue<number>(
+  'ZkProtocolUpgradeVetoGovernor',
+  'votingDelay',
+)
+const vetoPeriodS = discovery.getContractValue<number>(
+  'ZkProtocolUpgradeVetoGovernor',
+  'votingPeriod',
+)
+const vetoPeriodExtensionS = discovery.getContractValue<number>(
+  'ZkProtocolUpgradeVetoGovernor',
+  'votingPeriodExtension',
+)
+const vetoThresholdM = discovery.getContractValue<string>(
+  'ZkProtocolUpgradeVetoGovernor',
+  'currentVetoThreshold_MTokens',
+)
+const vetoOverrideQuorumM = discovery.getContractValue<string>(
+  'ZkSupermajorityGovernor',
+  'currentQuorum_MTokens',
+)
+const vetoOverrideLateQuorumExtensionS = discovery.getContractValue<number>(
+  'ZkSupermajorityGovernor',
   'lateQuorumVoteExtension',
 )
 const tokenVotingDelayS = discovery.getContractValue<number>(
@@ -96,10 +124,10 @@ const tokenTlDelayS = discovery.getContractValue<number>(
   'getMinDelay',
 )
 const proposalThresholdM =
-  discovery.getContractValueBigInt('ZkProtocolGovernor', 'proposalThreshold') /
+  discovery.getContractValueBigInt('ZkTokenGovernor', 'proposalThreshold') /
   1000000000000000000000000n // result: M of tokens
 const quorumM =
-  discovery.getContractValueBigInt('ZkProtocolGovernor', 'currentQuorum') /
+  discovery.getContractValueBigInt('ZkTokenGovernor', 'currentQuorum') /
   1000000000000000000000000n // result: M of tokens
 const zkMaxSupply = formatNumber(
   Number(discovery.getContractValueBigInt('ZkToken', 'maxSupply') / 10n ** 18n),
@@ -112,15 +140,17 @@ const zkTotalSupply = formatNumber(
 // wall-clock timelines for the governance profile (excluding cross-chain
 // message latency and the ValidatorTimelock batch execution delay)
 const fastestNormalUpgradeD = Math.round(
-  (protVotingDelayS +
-    protVotingPeriodS +
+  (councilVotingDelayS +
+    vetoDelayS +
+    vetoPeriodS +
     legalVetoStandardS +
     upgradeDelayPeriodS) /
     86400,
 )
 const zkFoundationFallbackUpgradeD = Math.round(
-  (protVotingDelayS +
-    protVotingPeriodS +
+  (councilVotingDelayS +
+    vetoDelayS +
+    vetoPeriodS +
     legalVetoStandardS +
     upgradeWaitOrExpireS +
     upgradeDelayPeriodS) /
@@ -221,23 +251,31 @@ export const zksync2: ScalingProject = zkStackL2({
   associatedTokens: ['ZK'],
   governanceInfo: {
     securityCouncil: {
-      Composition: `**${scApprovalThreshold}/${scMemberCount}** to approve upgrades · **${scSoftFreezeThreshold}/${scMemberCount}** soft freeze · **${scHardFreezeThreshold}/${scMemberCount}** hard freeze, unfreeze and emergency approval. No fixed terms: members serve until replaced via Protocol Governor proposal.`,
+      Composition: `**${scApprovalThreshold}/${scMemberCount}** to approve upgrades · **${scSoftFreezeThreshold}/${scMemberCount}** soft freeze · **${scHardFreezeThreshold}/${scMemberCount}** hard freeze, unfreeze and emergency approval. No fixed terms: members serve until replaced via a protocol upgrade. The same organizations hold the ${councilSeats} council seats on ZKsync Era that propose protocol upgrades.`,
       'Members public': `**Mapped** — ${scMemberCount} representatives of different orgs + signer addresses [published in Schedule 3](https://docs.zknation.io/zksync-governance-procedures/schedule-3-zksync-security-council).`,
       Charter:
         '[ZKsync Governance Procedures, Schedules 2–3](https://docs.zknation.io/zksync-governance-procedures/schedule-3-zksync-security-council) + bylaws of the ZKsync Security Council entity.',
-      'Can bypass DAO?': `**Freeze yes, upgrade no (alone)** — can unilaterally and immideately freeze the protocol: ${formatSeconds(softFreezeS)} soft freeze (${scSoftFreezeThreshold}/${scMemberCount}) or ${formatSeconds(hardFreezeS)} hard freeze (${scHardFreezeThreshold}/${scMemberCount}). Emergency upgrades also require the ${zkFoundationStats} ZK Foundation Multisig.`,
-      'DAO can override SC?': `**Partially** — the Token Assembly can pass a Protocol Governor proposal replacing SC members, but it needs SC approval (${scApprovalThreshold}/${scMemberCount}) or the ${zkFoundationStats} ZK Foundation Multisig as fallback. No unconditional tokenholder path.`,
+      'Can bypass DAO?': `**Freeze and upgrade (if not vetoed)** — can unilaterally and immediately freeze the protocol: ${formatSeconds(softFreezeS)} soft freeze (${scSoftFreezeThreshold}/${scMemberCount}) or ${formatSeconds(hardFreezeS)} hard freeze (${scHardFreezeThreshold}/${scMemberCount}). Its members can also propose (${councilQuorum}/${councilSeats}) and approve (${scApprovalThreshold}/${scMemberCount}) a standard upgrade without a token vote, but token holders can veto it. Emergency upgrades also require the ${zkFoundationStats} ZK Foundation Multisig.`,
+      'DAO can override SC?': `**Veto only** — the Token Assembly can veto standard protocol upgrades with ${vetoThresholdM}M ZK, but cannot propose them, so it has no path to replace SC members. Emergency upgrades cannot be vetoed.`,
     },
     upgrades: {
       'Normal upgrade path': {
         steps: [
-          { description: 'ZIP submission on L2' },
+          { description: 'ZIP submission by a council member on L2' },
           {
-            description: `${formatSeconds(protVotingDelayS)} voting delay`,
+            description: `${formatSeconds(councilVotingDelayS)} voting delay`,
             isWait: true,
           },
           {
-            description: `${formatSeconds(protVotingPeriodS)} vote (late quorum +${formatSeconds(protLateQuorumExtensionS)})`,
+            description: `≤${formatSeconds(councilVotingPeriodS)} council vote, which passes as soon as ${councilQuorum}/${councilSeats} members vote for it`,
+          },
+          {
+            description: `${formatSeconds(vetoDelayS)} delay`,
+            isWait: true,
+          },
+          {
+            description: `${formatSeconds(vetoPeriodS)} veto period (extendable by ${formatSeconds(vetoPeriodExtensionS)}), in which ${vetoThresholdM}M ZK or the ${zkFoundationEraStats} ZK Foundation Era Multisig can veto`,
+            isWait: true,
           },
           { description: 'L2→L1 message to the ProtocolUpgradeHandler' },
           {
@@ -257,7 +295,7 @@ export const zksync2: ScalingProject = zkStackL2({
         note: `Fastest ≈ **${fastestNormalUpgradeD} days** from submission; ZK Foundation fallback path ≈ **${zkFoundationFallbackUpgradeD} days**.`,
       },
       'Emergency upgrade path': `**${scMainThreshold}/${scMemberCount} SC + ${zkFoundationStats} ZK Foundation Multisig, instant**.`,
-      'Exit window': `**~${exitWindowD} days** after the vote closes when the SC approves promptly (${formatSeconds(legalVetoStandardS)} veto window + ${formatSeconds(upgradeDelayPeriodS)} timelock). **0** for emergency upgrades.`,
+      'Exit window': `**~${exitWindowD} days** after the L2 veto period ends when the SC approves promptly (${formatSeconds(legalVetoStandardS)} offchain-veto window + ${formatSeconds(upgradeDelayPeriodS)} timelock). **0** for emergency upgrades.`,
       'Token Program path': {
         steps: [
           {
@@ -284,9 +322,9 @@ export const zksync2: ScalingProject = zkStackL2({
     tokenGovernance: {
       'Governance token': `\`ZK\` — ${zkMaxSupply} maximum mintable supply, ${zkTotalSupply} currently minted, 1 delegated token = 1 vote. ZK tokens need to be delegated for voting, but are not locked.`,
       'Voting venue':
-        '[ZKsync Governance Portal](https://vote.zknation.io/dao) powered by Cactus (formerly Tally). Three OpenZeppelin Governors on ZKsync Era: Protocol, Token, GovOps, each with its own timelock.',
-      'Proposal threshold': `**${proposalThresholdM},000,000 ZK** delegated (0.1% of the ${zkMaxSupply} max mintable supply), identical for all three governors.`,
-      Quorum: `**${quorumM},000,000 ZK** (3% of max mintable supply) for all three governors. Simple majority of For vs Against; abstentions don't count. Late-quorum extension: +${formatSeconds(protLateQuorumExtensionS)} (Protocol), +${formatSeconds(tokenLateQuorumExtensionS)} (Token/GovOps).`,
+        '[ZKsync Governance Portal](https://vote.zknation.io/dao) powered by Cactus (formerly Tally). Token holders vote in four governors on ZKsync Era: Protocol Veto (veto protocol upgrades), Supermajority (override a veto), Token and GovOps.',
+      'Proposal threshold': `**${proposalThresholdM},000,000 ZK** delegated (0.1% of the ${zkMaxSupply} max mintable supply) for the Token, GovOps and Supermajority governors. Only council members can propose protocol upgrades.`,
+      Quorum: `**${quorumM},000,000 ZK** (3% of max mintable supply) for Token and GovOps proposals, and ${vetoOverrideQuorumM}M ZK (6%) to override a veto. Simple majority of For vs Against; abstentions don't count. Late-quorum extension: +${formatSeconds(tokenLateQuorumExtensionS)} (Token/GovOps), +${formatSeconds(vetoOverrideLateQuorumExtensionS)} (Supermajority). Protocol upgrades pass without a token quorum unless ${vetoThresholdM}M ZK (3%) veto them.`,
       'Execution model':
         '**On-chain payload · Permissionless execute.** Protocol proposals travel via L2→L1 message and are permissionlessly executed on Ethereum after review + timelock; Token proposals execute permissionlessly on Era after their timelock.',
     },
@@ -855,6 +893,23 @@ export const zksync2: ScalingProject = zkStackL2({
     },
   ],
   milestones: [
+    {
+      title: 'Validator multisig moves to one-time keys',
+      url: 'https://etherscan.io/tx/0xd7638832035594c79c0069b0097936d1958757d4f390a72166f980b612796943',
+      date: '2026-12-16T00:00:00Z',
+      description:
+        'Each key approves only one batch execution, so its public key stays hidden until used. Still ECDSA.',
+      type: 'general',
+      postQuantum: { updateId: '978b2914' },
+    },
+    {
+      title: 'Optimistic protocol governance',
+      url: 'https://cactushq.xyz/gov/zksync/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f',
+      date: '2026-12-16T00:00:00Z',
+      description:
+        'ZIP-21 replaces the token vote on protocol upgrades with a council vote that token holders can veto.',
+      type: 'general',
+    },
     {
       title: 'Guardians dissolved',
       url: 'https://www.tally.xyz/gov/zksync/proposal/50493255232415902362620838873379866057752952721482013941205421986273471752436?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f',

@@ -94,19 +94,19 @@ describe('leanSPHINCS', () => {
     })
 
     it('counts SHAKE256 permutations', () => {
-      expect(shake256Permutations(72, 50)).toEqual(1)
-      expect(shake256Permutations(72, 648)).toEqual(5)
-      expect(shake256Permutations(72, 18_432)).toEqual(136)
+      expect(shake256Permutations(74, 52)).toEqual(1)
+      expect(shake256Permutations(74, 800)).toEqual(6)
+      expect(shake256Permutations(74, 20_480)).toEqual(151)
     })
   })
 
   describe('constants', () => {
     it('match the sizes and costs in formal/Scheme/Spec.lean', () => {
-      expect(SIG_SIZE).toEqual(5646)
-      expect(VERIFY_HASH_CALLS).toEqual(812)
-      expect(VERIFY_PERMUTATIONS).toEqual(829)
-      expect(KEYGEN_PERMUTATIONS).toEqual(565_258)
-      expect(AUTOMATED_KEYGEN_PERMUTATIONS).toEqual(144_703_488)
+      expect(SIG_SIZE).toEqual(6772)
+      expect(VERIFY_HASH_CALLS).toEqual(900)
+      expect(VERIFY_PERMUTATIONS).toEqual(920)
+      expect(KEYGEN_PERMUTATIONS).toEqual(628_748)
+      expect(AUTOMATED_KEYGEN_PERMUTATIONS).toEqual(643_825_664)
     })
   })
 
@@ -135,46 +135,47 @@ describe('leanSPHINCS', () => {
   })
 
   describe(codewordDigits.name, () => {
-    it('reads 36 four-bit digits, most significant nibble first', () => {
-      const digest = new Uint8Array(18)
+    it('reads 40 four-bit digits, most significant nibble first', () => {
+      const digest = new Uint8Array(20)
       digest[0] = 0x1a
-      digest[17] = 0xf0
+      digest[19] = 0xf0
       const digits = codewordDigits(digest)
-      expect(digits.length).toEqual(36)
+      expect(digits.length).toEqual(40)
       expect(digits.slice(0, 2)).toEqual([1, 10])
-      expect(digits.slice(34)).toEqual([15, 0])
+      expect(digits.slice(38)).toEqual([15, 0])
       expect(digitSum(digits)).toEqual(26)
       expect(codeword(digest)).toEqual(null)
-      // 16 digits of 9 (144) + 19 digits of 10 (190) + 1 digit of 6 = 340
-      const valid = new Uint8Array(18)
-      valid.fill(0x9a, 0, 16)
-      valid[16] = 0xaa
-      valid[17] = 0xa6
-      expect(digitSum(codewordDigits(valid))).toEqual(340)
+      // 18 digits of 9 (162) + 21 digits of 10 (210) + 1 digit of 3 = 375
+      const valid = new Uint8Array(20)
+      valid.fill(0x9a, 0, 18)
+      valid[18] = 0xaa
+      valid[19] = 0xa3
+      expect(digitSum(codewordDigits(valid))).toEqual(375)
       expect(codeword(valid)).not.toEqual(null)
     })
   })
 
   describe(digestFields.name, () => {
-    it('splits 32 bytes into 16 FORS leaves, a 23-bit tree and a 5-bit leaf', () => {
+    it('splits 32 bytes into 17 FORS leaves, a 25-bit tree and a 5-bit leaf', () => {
       const digest = new Uint8Array(32)
-      // Leaf 0 is the top 10 bits, leaf 15 ends at bit 159.
+      // Leaf 0 is the top 10 bits, leaf 16 occupies bits 160..169 (low 6 bits of byte 21 unread).
       digest[0] = 0xff
       digest[1] = 0xc0
-      digest[19] = 0x01
-      // Top bit of byte 20 is unread; low 23 bits of bytes 20..22 are tree.
-      digest[20] = 0x82
-      digest[21] = 0x00
-      digest[22] = 0x05
-      // Top 3 bits of byte 23 are unread; low 5 bits are bottom leaf.
-      digest[23] = 0xe7
+      digest[21] = 0x40
+      // Top 7 bits of byte 22 are unread; low 25 bits of bytes 22..25 are tree.
+      digest[22] = 0xff
+      digest[23] = 0x02
+      digest[24] = 0x00
+      digest[25] = 0x05
+      // Top 3 bits of byte 26 are unread; low 5 bits are bottom leaf.
+      digest[26] = 0xe7
       const fields = digestFields(digest)
       expect(fields.leaves[0]).toEqual(1023)
-      expect(fields.leaves[15]).toEqual(1)
-      expect(fields.leaves.slice(1, 15)).toEqual(new Array(14).fill(0))
-      expect(fields.tree).toEqual(0x02_0005)
+      expect(fields.leaves[16]).toEqual(1)
+      expect(fields.leaves.slice(1, 16)).toEqual(new Array(15).fill(0))
+      expect(fields.tree).toEqual(0x0102_0005)
       expect(fields.leaf).toEqual(7)
-      expect(fields.idx).toEqual(0x02_0005 * 32 + 7)
+      expect(fields.idx).toEqual(0x0102_0005 * 32 + 7)
     })
   })
 
@@ -197,9 +198,9 @@ describe('leanSPHINCS', () => {
     it('signs byte for byte with signWithSecretKey', () => {
       expect(toHex(signed.signature)).toEqual(kat.signature)
       const [bottom, middle, top] = signed.counters
-      expect(signed.counters).toEqual([3982, 1574, 127])
+      expect(signed.counters).toEqual([1762, 59, 204])
       expect(signed.trials).toEqual([bottom + 1, middle + 1, top + 1])
-      expect(signed.randomizerTrials).toEqual(53)
+      expect(signed.randomizerTrials).toEqual(877)
     })
 
     it('matches standalone sign(seed, message) byte for byte', () => {
@@ -225,20 +226,20 @@ describe('leanSPHINCS', () => {
       )
     })
 
-    it('traces 812 hash calls and 829 permutations', () => {
+    it('traces 900 hash calls and 920 permutations', () => {
       const trace = verifyTrace(PUBLIC_KEY, MESSAGE, SIGNATURE)
       expect(trace.valid).toEqual(true)
       expect(trace.failedAt).toEqual(null)
-      expect(trace.totals).toEqual({ hashCalls: 812, permutations: 829 })
+      expect(trace.totals).toEqual({ hashCalls: 900, permutations: 920 })
       expect(TRACE_STEPS.map((s) => trace.steps[s].permutations)).toEqual([
-        1, 176, 3, 3, 600, 18, 28,
+        1, 187, 3, 3, 675, 21, 30,
       ])
       expect(TRACE_STEPS.map((s) => trace.steps[s].hashCalls)).toEqual([
-        1, 176, 1, 3, 600, 3, 28,
+        1, 187, 1, 3, 675, 3, 30,
       ])
       expect(trace.digest?.length).toEqual(32)
-      expect(trace.fors.length).toEqual(16)
-      expect(trace.layers.map((l) => l.digitSum)).toEqual([340, 340, 340])
+      expect(trace.fors.length).toEqual(17)
+      expect(trace.layers.map((l) => l.digitSum)).toEqual([375, 375, 375])
       expect(trace.layers.map((l) => l.counter)).toEqual(signed.counters)
       expect(trace.computedRoot).toEqual(trace.expectedRoot)
       expect(trace.forsPublicKey).toEqual(trace.layers[0]?.message ?? null)
@@ -290,7 +291,7 @@ describe('leanSPHINCS', () => {
       },
       {
         name: 'a wrong PK.root',
-        publicKey: flipBit(PUBLIC_KEY, 35),
+        publicKey: flipBit(PUBLIC_KEY, 39),
         failedAt: 'bottom',
       },
     ]
@@ -307,7 +308,7 @@ describe('leanSPHINCS', () => {
         expect(trace.valid).toEqual(false)
         expect(trace.failedAt).toEqual(c.failedAt)
         if (c.failedAt === 'root') {
-          expect(trace.totals.hashCalls).toEqual(812)
+          expect(trace.totals.hashCalls).toEqual(900)
         } else {
           expect(trace.layers.at(-1)?.layer).toEqual(c.failedAt)
           expect(trace.layers.at(-1)?.isCodeword).toEqual(false)

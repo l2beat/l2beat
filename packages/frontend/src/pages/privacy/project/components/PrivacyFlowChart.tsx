@@ -203,6 +203,7 @@ function PrivacyFlowChartTooltip({
     <ChartTooltipWrapper>
       <ChartTooltipTitle>
         {formatRange(label, Math.min(end, countedTo ?? end))}
+        {row.isRunning && ', so far'}
       </ChartTooltipTitle>
       <HorizontalSeparator className="my-2" />
       <div className="flex flex-col gap-2">

@@ -18,6 +18,7 @@ export const BN254_FLOWS_DATA_NOTES = {
   paragraphs: [
     'Value secured is in USD and moves with token prices. Net flow does not: it is deposits minus withdrawals, each at its price at the time.',
     'Deposits and withdrawals count from the advisory, for the tokens we index in each protocol. Hourly figures count them up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
+    'A protocol with more than one pool, such as Tornado Cash with a pool for each token and amount, lists the same figures for each pool. A pool’s value secured is what its contract holds.',
   ],
 }
 
@@ -26,11 +27,11 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since, in the tokens it counts. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since, in the tokens it counts. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. So do pools: where they are marked “Hourly data”, they need not add up to their live protocol’s figures. The newest figures can still change when Ethereum replaces a block or an hour gets its final price.'
 
 /** Only for the page: its markdown has no charts. */
 export const BN254_FLOWS_CHARTS_NOTE =
-  'Charts ending today include live data when available. Shaded periods exclude flows from protocols marked “Hourly data” after the last hour indexed for all protocols. The dashed lines show deposits and withdrawals so far in the current hour, six-hour period or day.'
+  'Charts ending today include live data when available. Deposits and withdrawals since the last hourly figures leave out protocols marked “Hourly data”. Without live data, shaded periods are not yet indexed for every protocol. The dashed lines show deposits and withdrawals so far in the current hour, six-hour period or day.'
 
 /** Only for the page: its markdown has no single flows. */
 export const BN254_RECENT_FLOWS_NOTE =
@@ -68,13 +69,23 @@ export function getFreshnessNote({
 export function getLiveFreshnessNote({
   protocols,
   tvsTimestamp,
+  flowsUntil,
   head,
   hourlyProtocolIds,
 }: LiveBn254Tracker) {
   const hourly = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
+  const withPools = getNames(
+    protocols,
+    (p) => p.pools !== undefined && !hourlyProtocolIds.includes(p.id),
+  )
   return [
     `Deposits and withdrawals counted to ${at(head.timestamp)}. Value secured is the ${at(tvsTimestamp)} hourly value, plus the deposits and minus the withdrawals since then in the tokens it counts. Later price moves are not included.`,
     ...(hourly ? [`Hourly data only: ${hourly}.`] : []),
+    ...(withPools && flowsUntil !== undefined
+      ? [
+          `The pools of ${withPools} have hourly data: deposits and withdrawals counted to ${at(flowsUntil)}, value as of ${at(tvsTimestamp)}.`,
+        ]
+      : []),
     ...getMissingValueNote(protocols),
     ...getAwaitingFlowsNote(protocols),
   ].join(' ')

@@ -3,9 +3,9 @@
  * FIPS 205 §9.1 and §9.2). Every field has a fixed size, so an encoding is the
  * fields concatenated, and decoding checks the total length only.
  *
- *     signature = [ R: 18 | FORS: 3168 | bottom: 742 | middle: 742 | top: 976 ]
- *     FORS      = 16 openings, each [ secret: 18 | 10 path nodes: 180 ]
- *     layer     = [ counter: 4 | 36 chain values: 648 | h siblings: 18 h ]
+ *     signature = [ R: 20 | FORS: 3740 | bottom: 904 | middle: 904 | top: 1204 ]
+ *     FORS      = 17 openings, each [ secret: 20 | 10 path nodes: 200 ]
+ *     layer     = [ counter: 4 | 40 chain values: 800 | h siblings: 20 h ]
  *
  * leanSPHINCS puts each layer's counter before its chain values.
  */
@@ -36,22 +36,22 @@ import {
 } from './types'
 import type { LayerSignature, PublicKey, Signature } from './verify'
 
-/** `encodePublicKey`: `P | PK.root`, 36 bytes. */
+/** `encodePublicKey`: `P | PK.root`, 40 bytes. */
 export function encodePublicKey(pk: PublicKey): Uint8Array {
   return concatBytes(pk.pkSeed, pk.root)
 }
 
-/** `treeOpeningBytes`: the 18-byte secret, then 10 path nodes from height 0 up. */
+/** `treeOpeningBytes`: the 20-byte secret, then 10 path nodes from height 0 up. */
 export function treeOpeningBytes(opening: TreeOpening): Uint8Array {
   return concatBytes(opening.secret, ...opening.path)
 }
 
-/** `encodeFors`: the 16 openings, tree 0 first, 3,168 bytes. */
+/** `encodeFors`: the 17 openings, tree 0 first, 3,740 bytes. */
 export function encodeFors(openings: readonly TreeOpening[]): Uint8Array {
   return concatBytes(...openings.map(treeOpeningBytes))
 }
 
-/** `encodeLayerSignature`: `BE_32(c)`, the 36 chain values, then the siblings from the leaf up. */
+/** `encodeLayerSignature`: `BE_32(c)`, the 40 chain values, then the siblings from the leaf up. */
 export function encodeLayerSignature(sig: LayerSignature): Uint8Array {
   return concatBytes(
     toByte(COUNTER_LEN, sig.counter),
@@ -60,7 +60,7 @@ export function encodeLayerSignature(sig: LayerSignature): Uint8Array {
   )
 }
 
-/** `encodeSignature`: 5,646 bytes. */
+/** `encodeSignature`: 6,772 bytes. */
 export function encodeSignature(sig: Signature): Uint8Array {
   return concatBytes(
     sig.randomizer,
@@ -71,7 +71,7 @@ export function encodeSignature(sig: Signature): Uint8Array {
   )
 }
 
-/** `decodePublicKey`: every 36-byte string is a public key. */
+/** `decodePublicKey`: every 40-byte string is a public key. */
 export function decodePublicKey(bytes: Uint8Array): PublicKey {
   if (bytes.length !== PUB_KEY_SIZE) {
     throw new SphincsError('badPublicKeySize', bytes.length)
@@ -79,7 +79,7 @@ export function decodePublicKey(bytes: Uint8Array): PublicKey {
   return { pkSeed: bytes.slice(0, N), root: bytes.slice(N, 2 * N) }
 }
 
-/** `treeOpeningOfBytes`: one opening from its 198 bytes, the path at 18. */
+/** `treeOpeningOfBytes`: one opening from its 220 bytes, the path at 20. */
 export function treeOpeningOfBytes(bytes: Uint8Array): TreeOpening {
   return {
     secret: bytes.slice(0, N),
@@ -87,7 +87,7 @@ export function treeOpeningOfBytes(bytes: Uint8Array): TreeOpening {
   }
 }
 
-/** `decodeFors`: the 16 openings from the 3,168 bytes at an offset, tree `kappa` at `198 kappa`. */
+/** `decodeFors`: the 17 openings from the 3,740 bytes at an offset, tree `kappa` at `220 kappa`. */
 export function decodeFors(bytes: Uint8Array, offset: number): TreeOpening[] {
   return splitChunks(
     bytes.subarray(offset, offset + FORS_TREES * TREE_OPENING_SIZE),
@@ -95,7 +95,7 @@ export function decodeFors(bytes: Uint8Array, offset: number): TreeOpening[] {
   ).map(treeOpeningOfBytes)
 }
 
-/** `decodeLayerSignature`: the counter, the 36 chain values at 4, the siblings at 652. */
+/** `decodeLayerSignature`: the counter, the 40 chain values at 4, the siblings at 804. */
 export function decodeLayerSignature(
   layer: Layer,
   bytes: Uint8Array,
@@ -110,16 +110,16 @@ export function decodeLayerSignature(
   }
 }
 
-/** `forsOffset`: the FORS openings follow the randomizer, at 18. */
+/** `forsOffset`: the FORS openings follow the randomizer, at 20. */
 export const forsOffset = RANDOMIZER_LEN
-/** `bottomOffset`: the bottom layer follows the 16 openings, at 3,186. */
+/** `bottomOffset`: the bottom layer follows the 17 openings, at 3,760. */
 export const bottomOffset = forsOffset + FORS_TREES * TREE_OPENING_SIZE
-/** `middleOffset`: at 3,928. */
+/** `middleOffset`: at 4,664. */
 export const middleOffset = bottomOffset + layerSigSize(LOWER_HEIGHT)
-/** `topOffset`: at 4,670; the top layer ends the signature. */
+/** `topOffset`: at 5,568; the top layer ends the signature. */
 export const topOffset = middleOffset + layerSigSize(LOWER_HEIGHT)
 
-/** `decodeSignature`: every 5,646-byte string decodes; decoding does not verify. */
+/** `decodeSignature`: every 6,772-byte string decodes; decoding does not verify. */
 export function decodeSignature(bytes: Uint8Array): Signature {
   if (bytes.length !== SIG_SIZE) {
     throw new SphincsError('badSignatureSize', bytes.length)

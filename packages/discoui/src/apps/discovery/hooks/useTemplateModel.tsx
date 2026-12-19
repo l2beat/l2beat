@@ -93,6 +93,14 @@ export function useTemplateModel({ templateId, files }: Props) {
     return templateModel.getFieldPermissions(fieldName)
   }
 
+  const getFieldDependency = (fieldName: string) => {
+    return templateModel.getFieldDependency(fieldName)
+  }
+
+  const getFieldMutators = (targetField: string) => {
+    return templateModel.getFieldMutators(targetField)
+  }
+
   const setFieldDescription = (
     fieldName: string,
     description: string | undefined,
@@ -184,6 +192,8 @@ export function useTemplateModel({ templateId, files }: Props) {
     getFieldDescription,
     setFieldDescription,
     getFieldPermissions,
+    getFieldDependency,
+    getFieldMutators,
     setFieldHandler,
     getFieldHandler,
     getFieldHandlerString,
@@ -208,6 +218,9 @@ export function useTemplateModel({ templateId, files }: Props) {
     ignoreInWatchMode: templateModel.ignoreInWatchMode,
     category: templateModel.category,
     description: templateModel.description,
+    dependencies: templateModel.dependencies,
+    retirement: templateModel.retirement,
+    nonBlockingSafeGuardFor: templateModel.nonBlockingSafeGuardFor,
 
     isInSync,
     isSyncPending: saveMutation.isPending,

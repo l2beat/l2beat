@@ -1,3 +1,38 @@
+Generated with discovered.json: 0xe3d79d65db8f8d53efe96e9242421eac45a1d839
+
+# Diff at Thu, 17 Dec 2026 09:54:27 GMT:
+
+- id: dd1ee3c5
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289000
+- current timestamp: 1797289000
+
+## Description
+
+Update stale PermissionedDisputeGame override address to the active contract so proposer and challenger permissions apply.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289000 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x75A1A0516210b0334978015aED65828F9FC9EBB5) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challenger"}]
+    }
+```
+
+```diff
+    EOA (eth:0xC7D3aa57b99D244F13ba49bdA70c519Df56F0496) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x63A70Bb5e1C613B5D2fCA1dac70C1408A271C0bE","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposer"}]
+    }
+```
+
 Generated with discovered.json: 0xaa97690a847ae001eeaf3d9de7cb4207ecf0e509
 
 # Diff at Tue, 15 Dec 2026 00:25:57 GMT:

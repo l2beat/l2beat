@@ -23,6 +23,7 @@ export async function getActivityConfig(
         id: p.id,
         chainName: p.chainConfig.name,
         followHead: flags.isEnabled('activity', 'live', p.id),
+        explorerUrl: p.chainConfig.explorerUrl,
         activityConfig: {
           ...p.activityConfig,
           ...(p.activityConfig.type === 'block'

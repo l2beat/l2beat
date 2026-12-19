@@ -25,6 +25,7 @@ import { ChevronIcon } from '~/icons/Chevron'
 import type { ProjectOssificationView } from '~/server/features/projects/ossification/getProjectOssification'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
+import { PostQuantumTag } from '../PostQuantumTag'
 import { OssificationDetails } from './ossification/OssificationDetails'
 import { ProjectSection } from './ProjectSection'
 import { SubsectionHeading } from './Subsection'
@@ -247,6 +248,7 @@ export function UpdateCard({
                   : 'High severity'}
               </span>
             )}
+            {update.postQuantum && <PostQuantumTag />}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <div className="flex items-baseline gap-1">

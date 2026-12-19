@@ -80,7 +80,7 @@ const DEMO_KEYS: Record<Profile, GrindKey> = (() => {
     automated: {
       pkSeed: auto.pkSeed,
       skPrf: auto.skPrf,
-      // A stand-in root, so the page doesn't build 2^18 leaves on load.
+      // A stand-in root, so the page doesn't build 2^20 leaves on load.
       root: keccak256(auto.pkSeed).subarray(0, N),
       keptHeight: AUTOMATED_KEPT_HEIGHT,
     },
@@ -128,7 +128,7 @@ function column(i: number) {
   )
 }
 
-/** Live randomizer `R` grinding on real Keccak-256 and the resulting 28-bit index split. */
+/** Live randomizer `R` grinding on real Keccak-256 and the resulting 30-bit index split. */
 export function HypertreeIndex() {
   const [text, setText] = useState(PRESETS[0] ?? 'Send 1 ETH to Alice')
   const [profile, setProfile] = useState<Profile>('standard')
@@ -148,8 +148,8 @@ export function HypertreeIndex() {
 
   return (
     <WidgetFrame
-      title="Live randomizer R search and 28-bit index split"
-      hint="Type any message to watch real Keccak-256 derive starting R0 from the signer’s secret key, grind R until the first 8 bits hit 00000000 for the standard profile, and split the resulting 28-bit idx across all three layers. The automated demo uses a stand-in PK.root so the browser skips building 262,144 top leaves on load."
+      title="Live randomizer R search and 30-bit index split"
+      hint="Type any message to watch real Keccak-256 derive starting R0 from the signer’s secret key, grind R until the first 10 bits hit 0000000000 for the standard profile, and split the resulting 30-bit idx across all three layers. The automated demo uses a stand-in PK.root so the browser skips building 1,048,576 top leaves on load."
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
@@ -217,7 +217,7 @@ function SearchResult({
               ? result.trials === 1
                 ? `top leaf ${formatNumberWithCommas(result.r0TopLeaf)} < 1,024`
                 : `top leaf ${formatNumberWithCommas(result.r0TopLeaf)} ≥ 1,024`
-              : `top leaf ${formatNumberWithCommas(result.r0TopLeaf)} of 262,144`
+              : `top leaf ${formatNumberWithCommas(result.r0TopLeaf)} of 1,048,576`
           }
         >
           <Hex bytes={result.r0} />
@@ -241,15 +241,16 @@ function SearchResult({
           </span>{' '}
           of <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>
           {isStandard
-            ? ` (top leaf ${formatNumberWithCommas(topLeaf)} < 1,024, first 8 bits forced to 00000000)`
-            : ` (top leaf ${formatNumberWithCommas(topLeaf)} of 262,144)`}
+            ? ` (top leaf ${formatNumberWithCommas(topLeaf)} < 1,024, first 10 bits forced to 0000000000)`
+            : ` (top leaf ${formatNumberWithCommas(topLeaf)} of 1,048,576)`}
           :
         </p>
-        <div className="mt-2 grid grid-cols-[repeat(18,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))] gap-x-px gap-y-1 sm:grid-cols-[repeat(18,16px)_8px_repeat(5,16px)_8px_repeat(5,16px)]">
+        <div className="mt-2 grid grid-cols-[repeat(20,minmax(11px,1fr))_6px_repeat(5,minmax(11px,1fr))_6px_repeat(5,minmax(11px,1fr))] gap-x-px gap-y-1 sm:grid-cols-[repeat(20,16px)_8px_repeat(5,16px)_8px_repeat(5,16px)]">
           {LAYERS.map((l, g) => {
             const start = g === 0 ? 0 : TOP_HEIGHT + (g - 1) * LOWER_HEIGHT
             return bits.slice(start, start + l.height).map((bit, i) => {
-              const forcedZero = isStandard && g === 0 && i < 8
+              const forcedZero =
+                isStandard && g === 0 && i < TOP_HEIGHT - STANDARD_KEPT_HEIGHT
               return (
                 <span
                   key={`${l.layer}-${i}`}

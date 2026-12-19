@@ -125,6 +125,11 @@
       "type": "Contract",
       "project": "shared-zk-stack"
     },
+    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": {
+      "name": "EraMultiProofVerifier_v34",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
     "eth:0xB7aC3A79A23B148c85fba259712c5A1e7ad0ca44": {
       "name": "GnosisSafe",
       "type": "Contract",
@@ -215,8 +220,23 @@
       "type": "Contract",
       "project": "shared-zk-stack"
     },
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": {
+      "name": "ZkProtocolUpgradeVetoGovernor",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "name": "ZkTokenGovernor",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
+    "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7": {
+      "name": "CouncilERC20",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": {
+      "name": "ZkProtocolUpgradeCouncilGovernor",
       "type": "Contract",
       "project": "shared-zk-stack"
     },
@@ -225,8 +245,8 @@
       "type": "Contract",
       "project": "shared-zk-stack"
     },
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
-      "name": "ZkProtocolGovernor",
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": {
+      "name": "SupermajorityTimelockController",
       "type": "Contract",
       "project": "shared-zk-stack"
     },
@@ -254,6 +274,17 @@
       "name": "ZK Foundation Era Multisig",
       "type": "Contract",
       "project": "shared-zk-stack"
+    },
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": {
+      "name": "ZkSupermajorityGovernor",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
+    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
+      "name": "ZkProtocolGovernor",
+      "type": "Contract",
+      "project": "shared-zk-stack",
+      "isLegacy": true
     },
     "eth:0x015318c16AE443a20DE0A776dB06a59F0D279057": {
       "name": "GnosisSafe",

@@ -47,6 +47,7 @@ import { DailyChecksRedirect } from './pages/website/daily-checks/DailyChecksRed
 import { InteropAggregatesPage } from './pages/website/interop-aggregates/InteropAggregatesPage'
 import { DaTrackingStatusPage } from './pages/website/status/da-tracking/DaTrackingStatusPage'
 import { TrackedTxsStatusPage } from './pages/website/status/tracked-txs/TrackedTxsStatusPage'
+import { UopsCoverageStatusPage } from './pages/website/status/uops/UopsCoverageStatusPage'
 import { TRPCReactProvider } from './react-query/trpc'
 
 const TokenRelationsGraphPage = lazy(() =>
@@ -143,6 +144,10 @@ function EnvironmentScopedApp() {
             <Route
               path="/website/status/da-tracking"
               element={<DaTrackingStatusPage />}
+            />
+            <Route
+              path="/website/status/uops"
+              element={<UopsCoverageStatusPage />}
             />
             <Route
               path="/website/daily-checks"

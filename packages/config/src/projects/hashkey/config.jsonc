@@ -3,6 +3,11 @@
   "name": "hashkey",
   "import": ["../globalConfig.jsonc"],
   "initialAddresses": ["eth:0xe7Aa79B59CAc06F9706D896a047fEb9d3BDA8bD3"],
+  "names": {
+    "eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f": "Hashkey Multisig 2",
+    "eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696": "Hashkey Multisig 3",
+    "eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9": "Hashkey Multisig 4"
+  },
   "overrides": {
     "eth:0x679A65aD62972Ea3561F40A12e93CcA6f79F35E6": {
       // AddressManager of this chain: its owner can repoint the ResolvedDelegateProxy implementations

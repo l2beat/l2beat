@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x7419435be1b4a3cf1a111d18fa1435e666a81643
+
+# Diff at Thu, 17 Dec 2026 09:55:23 GMT:
+
+- id: adb2f945
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289000
+- current timestamp: 1797289000
+
+## Description
+
+Move proposer and challenger permissions from stale PermissionedDisputeGame address to DisputeGameFactory CWIA fields.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289000 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x2307278fC8aB0005974A6DeD2FA6d1187333a223) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x069c4c579671f8c120b1327a73217D01Ea2EC5ea","description":"Allowed to post new state roots of the current layer to the host chain.","role":".proposerFromDGF"}]
+    }
+```
+
+```diff
+    contract Alchemy Multisig 1 (eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x069c4c579671f8c120b1327a73217D01Ea2EC5ea","description":"Allowed to challenge or delete state roots proposed by a Proposer.","role":".challengerFromDGF"}
+    }
+```
+
 Generated with discovered.json: 0x47ecdeb697a406f0dbde2ea243ce925e8190380c
 
 # Diff at Tue, 15 Dec 2026 00:26:15 GMT:

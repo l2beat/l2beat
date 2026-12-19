@@ -15,9 +15,9 @@ const PK_SEED = KAT.publicKey.subarray(0, N)
 const KEY = otsKeyOfIndex('bottom', 0)
 /** Counters tried per animation frame: about half a second for an average search. */
 const PER_FRAME = 60
-const MIN_SUM = 190
-const MAX_SUM = 350
-const AVERAGE = 270
+const MIN_SUM = 215
+const MAX_SUM = 385
+const AVERAGE = 300
 
 interface Search {
   counter: number
@@ -110,7 +110,7 @@ export function CounterSearch() {
   return (
     <WidgetFrame
       title="Search for a valid counter"
-      hint={`Each step hashes your 18-byte value with the next counter through real Keccak-256 in your browser and sums the ${V} base-16 digits. The search halts at the first sum of ${TARGET_SUM}.`}
+      hint={`Each step hashes your ${N}-byte value with the next counter through real Keccak-256 in your browser and sums the ${V} base-16 digits. The search halts at the first sum of ${TARGET_SUM}. The chart shows sums from ${MIN_SUM} to ${MAX_SUM}, which leaves out a few rare ones.`}
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
@@ -220,7 +220,7 @@ function Histogram({ histogram }: { histogram: number[] }) {
   const slot = width / bins
   const x = (sum: number) => (sum - MIN_SUM + 0.5) * slot
   const plot = HEIGHT - AXIS
-  const ticks = [200, 235, 270, 305, 340]
+  const ticks = [225, 250, 275, 300, 325, 350, 375]
   const averageLabel = `Average ${AVERAGE}`
   const targetLabel = `Target ${TARGET_SUM}`
   // The average's label reads right of its line and the target's left of its

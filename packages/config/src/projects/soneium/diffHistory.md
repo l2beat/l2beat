@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x7c96e52e1b66e369995ce9153acccdfce402759b
+
+# Diff at Thu, 17 Dec 2026 09:55:10 GMT:
+
+- id: 1347e305
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289000
+- current timestamp: 1797289000
+
+## Description
+
+Move proposer permission from stale PermissionedDisputeGame address to DisputeGameFactory game5Proposer.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289000 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x49Cc743aE58FB4ae6cb8F72f000960da5b299B37) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0","description":"Allowed to post new state roots of the current layer to the host chain.","role":".game5Proposer"}]
+    }
+```
+
 Generated with discovered.json: 0x600f277a6ca27ad07af4674308978a62e38a8858
 
 # Diff at Tue, 15 Dec 2026 17:07:47 GMT:

@@ -85,6 +85,14 @@ export function useConfigModel({ project, config, selectedAddress }: Props) {
     return configModel.getFieldPermissions(selectedAddress, fieldName)
   }
 
+  const getFieldDependency = (fieldName: string) => {
+    return configModel.getFieldDependency(selectedAddress, fieldName)
+  }
+
+  const getFieldMutators = (targetField: string) => {
+    return configModel.getFieldMutators(selectedAddress, targetField)
+  }
+
   const setFieldDescription = (
     fieldName: string,
     description: string | undefined,
@@ -191,6 +199,8 @@ export function useConfigModel({ project, config, selectedAddress }: Props) {
     getFieldDescription,
     setFieldDescription,
     getFieldPermissions,
+    getFieldDependency,
+    getFieldMutators,
     setFieldHandler,
     getFieldHandler,
     getFieldHandlerString,
@@ -210,6 +220,10 @@ export function useConfigModel({ project, config, selectedAddress }: Props) {
     ignoreInWatchMode: configModel.getIgnoreInWatchMode(selectedAddress),
     category: configModel.getCategory(selectedAddress),
     description: configModel.getDescription(selectedAddress),
+    dependencies: configModel.getDependencies(selectedAddress),
+    retirement: configModel.getRetirement(selectedAddress),
+    nonBlockingSafeGuardFor:
+      configModel.getNonBlockingSafeGuardFor(selectedAddress),
 
     isInSync,
     isSyncPending: saveMutation.isPending,

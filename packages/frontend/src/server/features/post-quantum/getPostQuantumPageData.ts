@@ -11,6 +11,7 @@ import {
   POST_QUANTUM_TIER_LABELS,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getTvsUsd, hasTrackedTvs } from '~/pages/pqai/dashboard/postQuantumTvs'
+import type { PostQuantumProgressEntry } from './getPostQuantumProgress'
 import {
   getCachedPostQuantumProjects,
   getPrimitives,
@@ -92,6 +93,8 @@ export interface PostQuantumSummary {
 export interface PostQuantumPageData {
   entries: PostQuantumEntry[]
   migrated: PostQuantumMigratedEntry[]
+  /** Every reviewed project's steps, newest first. */
+  progress: PostQuantumProgressEntry[]
   summary: PostQuantumSummary
 }
 
@@ -109,6 +112,7 @@ export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
       href: p.href,
       migratedAt: p.migratedAt ?? 0,
     })),
+    progress: projects.progress,
     summary: getPostQuantumSummary(projects),
   }
 }
@@ -326,7 +330,15 @@ function toSignerGroup(
   const listed = ofKind(contracts, 'signerMigration')
   return toGroup(
     listed.length,
-    listed.map((c) => `${c.name} (${c.actorType === 'eoa' ? 'EOA' : 'Safe'})`),
+    listed.map((c) => {
+      const label =
+        c.actorType === 'eoa'
+          ? 'EOA'
+          : c.actorType === 'multisig'
+            ? 'Multisig'
+            : 'Safe'
+      return `${c.name} (${label})`
+    }),
   )
 }
 

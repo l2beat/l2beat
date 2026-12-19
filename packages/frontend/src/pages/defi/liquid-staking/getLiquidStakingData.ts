@@ -2,6 +2,7 @@ import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { LIQUID_STAKING_DESCRIPTION } from '~/consts/summaryPageDescriptions'
 import { loadLiquidStakingEntries } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import { getStakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import { getLatestComplete } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import { getItemListStructuredData } from '~/ssr/head/structured-data/getItemListStructuredData'
@@ -15,15 +16,21 @@ export async function getLiquidStakingData(
   url: string,
   cache: InMemoryCache,
 ): Promise<RenderData> {
-  const { appLayoutProps, entries, tvlLatest, defaultChartRange, queryState } =
-    await cache.get(
-      {
-        key: ['defi', 'liquid-staking', 'data'],
-        ttl: 5 * 60,
-        staleWhileRevalidate: 25 * 60,
-      },
-      getCachedData,
-    )
+  const {
+    appLayoutProps,
+    entries,
+    tvlLatest,
+    stakingCompanies,
+    defaultChartRange,
+    queryState,
+  } = await cache.get(
+    {
+      key: ['defi', 'liquid-staking', 'data'],
+      ttl: 5 * 60,
+      staleWhileRevalidate: 25 * 60,
+    },
+    getCachedData,
+  )
 
   return {
     head: {
@@ -52,6 +59,7 @@ export async function getLiquidStakingData(
         ...appLayoutProps,
         entries,
         tvlLatest,
+        stakingCompanies,
         defaultChartRange,
         queryState,
       },
@@ -94,6 +102,7 @@ async function getCachedData() {
     entries,
     // Every range ends today, so the default one's latest day is the latest.
     tvlLatest: getLatestComplete(tvlChart),
+    stakingCompanies: await getStakingCompanies(entries),
     defaultChartRange,
     queryState: helpers.dehydrate(),
   }

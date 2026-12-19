@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x40853a26e03a643de707224fe54fa0c2d7f959ca
+
+# Diff at Thu, 17 Dec 2026 10:59:14 GMT:
+
+- id: a0d54892
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796906280
+- current timestamp: 1796906280
+
+## Description
+
+Remove duplicate verifier5Manual, verifier6Manual, and verifier7Manual fields and redundant owner override on RiscZeroVerifierRouter.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796906280 (main branch discovery), not current.
+
+```diff
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
+      values.verifier5Manual:
+-        "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698"
+      values.verifier6Manual:
+-        "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696"
+      values.verifier7Manual:
+-        "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782"
+    }
+```
+
 Generated with discovered.json: 0x9f8d1b970a8be1a6858f85089d3af2ce2985cfcc
 
 # Diff at Wed, 16 Dec 2026 11:49:36 GMT:

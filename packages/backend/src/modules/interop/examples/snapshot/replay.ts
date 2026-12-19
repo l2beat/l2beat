@@ -29,6 +29,10 @@ interface Dependencies {
 }
 
 export class RpcReplay implements Omit<RpcClient, 'ethRpcClient'> {
+  getRateLimit() {
+    return undefined
+  }
+
   chain: string
   constructor(private readonly $: Dependencies) {
     this.chain = $.chain
