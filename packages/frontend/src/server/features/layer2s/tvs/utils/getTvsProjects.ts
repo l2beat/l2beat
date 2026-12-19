@@ -16,8 +16,9 @@ export async function getTvsProjects(
   },
 ): Promise<TvsProject[]> {
   const projects = await ps.getProjects({
-    select: ['statuses', 'tvsConfig'],
-    optional: ['chainConfig', 'scalingInfo', 'tvsInfo'],
+    select: ['statuses'],
+    optional: ['scalingInfo', 'tvsInfo'],
+    where: ['tvsConfig'],
     whereNot: options?.withoutArchived ? ['archivedAt'] : undefined,
   })
 

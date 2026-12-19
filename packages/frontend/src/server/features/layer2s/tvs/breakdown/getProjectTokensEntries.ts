@@ -65,13 +65,19 @@ export async function getProjectTokensEntries(
   }
 
   const db = getDb()
-  const latestTimestamp = await getLatestTvsTimestamp()
+  const timestamp = await getLatestTvsTimestamp()
 
   const [projects, tokenValues] = await Promise.all([
     ps.getProjects({
       select: ['chainConfig'],
     }),
-    db.tvsTokenValue.getByProjectAtOrBefore(project.id, latestTimestamp),
+    db.tvsTokenValue.getAtOrBefore(
+      project.tvsConfig.map(({ id }) => ({
+        projectId: project.id,
+        tokenId: id,
+        timestamp,
+      })),
+    ),
   ])
   // The 7d changes need values exactly seven days apart, so count back from
   // each value's own hour, not the latest
