@@ -116,9 +116,15 @@ export function PostQuantumHeadline({
             </span>
             {hasTvsNote && (
               <span className="text-label-value-13 tabular-nums">
-                {totalTvs > 0
-                  ? `${formatCurrency(totalTvs, 'usd')} project TVS sum`
-                  : 'no project TVS sum'}
+                {totalTvs > 0 ? (
+                  <>
+                    {formatCurrency(totalTvs, 'usd')}
+                    {/* On phones the title beside it says it is TVS. */}
+                    <span className="max-sm:sr-only"> project TVS</span> sum
+                  </>
+                ) : (
+                  'no project TVS sum'
+                )}
                 {tvsCaveats.length > 0 && (
                   <span className="text-secondary">
                     {` (${tvsCaveats.join(', ')})`}
@@ -163,13 +169,13 @@ export function PostQuantumHeadline({
               )
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-label-value-12">
             {KINDS.map((kind) => {
               const projectsCount = summary.projectsByTier[kind.key]
               const tierTvs = summary.tvsByTier[kind.key]
               return (
                 <Tooltip key={kind.key}>
-                  <TooltipTrigger className="inline-flex items-center gap-1.5">
+                  <TooltipTrigger className="inline-flex items-center gap-1">
                     <span
                       aria-hidden
                       className="size-2.5 shrink-0 rounded-[2px]"

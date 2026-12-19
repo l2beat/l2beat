@@ -55,9 +55,9 @@ function render(chart: Chart, progress: PostQuantumProgressEntry[] = []) {
 describe(renderPostQuantumMarkdown.name, () => {
   it('qualifies the signer tier and leaves the cause of an incomplete scan open', () => {
     const result = render([])
-    expect(result).toInclude('Only signers identified: 1 project')
+    expect(result).toInclude('Signers only: 1 project')
     expect(result).toInclude(
-      'Migration path: Only signers identified (The precompile scan was incomplete',
+      'Migration path: Signers only (The precompile scan was incomplete',
     )
     expect(result).not.toInclude('dynamic jump')
     expect(result).not.toInclude('custom multisigs')
