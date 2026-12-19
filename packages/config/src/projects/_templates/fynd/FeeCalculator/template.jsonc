@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "FeeCalculator",
+  "description": "Computes the fees the router takes from a swap's output, the router's share of a client's fee and its share of output above the expected amount.",
+  "category": "core",
+  "fields": {
+    "accessControl": { "handler": { "type": "accessControl" } },
+    "feeSetters": {
+      "handler": {
+        "type": "accessControl",
+        "pickRoleMembers": "ROUTER_FEE_SETTER_ROLE"
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "set the router's fee on output, its share of client fees and its share of output above the expected amount, each up to 100%."
+        }
+      ]
+    }
+  }
+}

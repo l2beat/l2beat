@@ -27,6 +27,7 @@ import { etherfi } from '../projects/etherfi/etherfi'
 import { fluidkey } from '../projects/fluidkey/fluidkey'
 import { freetunnel } from '../projects/freetunnel/freetunnel'
 import { fusionplus } from '../projects/fusionplus/fusionplus'
+import { fynd } from '../projects/fynd/fynd'
 import { gaszip } from '../projects/gaszip/gaszip'
 import { gateway } from '../projects/gateway/gateway'
 import { hinkal } from '../projects/hinkal/hinkal'
@@ -149,6 +150,7 @@ export const refactored: BaseProject[] = [
   // defi
   liquityv2,
   chainlink,
+  fynd,
   uniswapv2,
   uniswapv3,
   lido,

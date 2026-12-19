@@ -1,0 +1,56 @@
+{
+  "BebopFallbackExecutor": {
+    "hash": "0x533e6ca8838677ef721b504af8a09719379431b5ec90fe60b367eda333f5070c",
+    "address": "eth:0x17D76E5EDbf549CE2AE7e106285b847f77dc1A6b",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "FallbackExecutor": {
+    "hash": "0x42ec4cbed617db5422d6c487ff233f842ede9407e56c76f8af645846ad1273dc",
+    "address": "eth:0x355d1D7bd40330c235e1132de8D2314b956584c9",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "HashflowFallbackExecutor": {
+    "hash": "0x79ce2d7e0de50b5ecb52c2c006157cb09293cc450c4990fc17c578f401230d86",
+    "address": "eth:0x61d575bE001Aa88A0C5F5D2DD0Ac3bD087969892",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "HashflowFallbackExecutor_27035e25": {
+    "hash": "0x27035e2576256f4298c5dd74181078016e5d7a3bd5a7af4def89685a88407067",
+    "address": "eth:0xd2D7794bF5b6266Ba6C753BD3dc392a90a8b6a28",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LiquoriceFallbackExecutor": {
+    "hash": "0x86e326bf5272ada106a17fd4a056d976b4a68287f149a9e6559d10d72f70a22c",
+    "address": "eth:0x8c54853D51BB615db48FCeA9A8cc8257847f1458",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "MetricFallbackExecutor": {
+    "hash": "0x2409e5d8f170a08a0b2beb683d4cb44e0419e9eb76cbdd80d0180401103dbeaf",
+    "address": "eth:0x3067880b419209FC6e961F08E0cDFfC1F21d2873",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "MetricFallbackExecutor_7834e68b": {
+    "hash": "0x7834e68b9052529899ae4b01a733d09703a643fe42ea2666cea452813a458bf5",
+    "address": "eth:0xB4a03a16BB9489c89F3F51bB5Ca5602485Ad7436",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "NativeFallbackExecutor": {
+    "hash": "0x01629afcee75b478e2bca583ada2320fb1057f8070381acbfeba3296189fe5f1",
+    "address": "eth:0x2A0E54de4f120b6596a036B37646332E4DDce7C9",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "PropAMMFallbackExecutor": {
+    "hash": "0x62a1844a1b5c5c3dbe1dcd2269403a1a1ec60b71656caef7bd84a66cd2babdf7",
+    "address": "eth:0x71990c2e2124e6A50283A2F906B3D2E7B9141804",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  }
+}

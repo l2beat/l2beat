@@ -1,0 +1,74 @@
+{
+  "BebopFallbackRouter": {
+    "hash": "0x4c78ea6a78b8d0a8ff25b53f11bdad0236303fd6aa56dc34302fbd986741770e",
+    "address": "eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "BebopFallbackRouter_78e90336": {
+    "hash": "0x78e90336bc14d825686144c7a18bfc9b8cc94d5a2549f8238247223680d76c33",
+    "address": "eth:0xE51A1f575671364f295f61F121992788631553a1",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "HashflowFallbackRouter": {
+    "hash": "0x53910f4f151aa2822408c027e356f768c5c4820db3ead1e4761f63a2e21419e1",
+    "address": "eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "HashflowFallbackRouter_0fd1553a": {
+    "hash": "0x0fd1553a32fde97eb4157260865a5cd73ff6664cdd10e5726ea930b5bbb485a4",
+    "address": "eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LiquoriceFallbackRouter": {
+    "hash": "0x021ef47e6831aae5ed74477053d260a970546441b8e9fba9184ea0373c65fd2c",
+    "address": "eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LiquoriceFallbackRouter_40a746ed": {
+    "hash": "0x40a746edab51b90ea1351bdd10c0b4748471994bf3f9ffb8913c4fcb449576fc",
+    "address": "eth:0x97ae425fa0416B9F7910424b52B934eC7b126000",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "MetricFallbackRouter": {
+    "hash": "0x18973d54a97b26cb1036df204ff7f6ce1a99a0c4fcdd40a3f7989239b805fdf1",
+    "address": "eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "MetricFallbackRouter_234605e8": {
+    "hash": "0x234605e84ccdb090ddf7b582f5fe6d288a30f9448885f8888b37db2f9e77d343",
+    "address": "eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "NativeFallbackRouter": {
+    "hash": "0xf892ea567ee68d8161be4ca9228975846da5d420f6a18bcc92f58ca5779c4fc0",
+    "address": "eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "NativeFallbackRouter_3ec7f8ef": {
+    "hash": "0x3ec7f8efe050b3924c5ceda606e4763416d95b0f90889644a59d96a87999e738",
+    "address": "eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "PropAMMFallbackRouter": {
+    "hash": "0xbe687a60243a0934218533890b94d16022fd6aa3d06159648db9f503563eb41c",
+    "address": "eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "TychoFallbackRouter": {
+    "hash": "0xddb9892473acaae5ffde185f82a1b8af8dc2dbe023646647cc3beff7c1aa8413",
+    "address": "eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  }
+}
