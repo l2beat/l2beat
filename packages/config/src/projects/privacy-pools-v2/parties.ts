@@ -42,7 +42,7 @@ const DOCS = 'https://docs.privacypools.com/'
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH or USDC, pay another user and redeem the yield shares on Ethereum. The payment steps include a swap into a different pool asset.',
+      'Deposit ETH or USDC on Ethereum, swap into the other asset and pay a registered user. The recipient redeems the yield shares. Both accounts use wallet signatures.',
     public: {
       see: {
         sentiment: 'warning',
@@ -138,12 +138,12 @@ export function privacyPoolsV2Parties(multisig: string) {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'The app needs 0xbow’s relayer. With simulated ASP approval, we recovered a direct ppETH payment and withdrew ETH without the relayer. Preparing a fresh swap without 0xbow or LI.FI remains unverified.',
+        sentiment: 'warning',
+        text: 'If 0xbow’s relayer or LI.FI stops, you need custom software, the approved list and the ASP’s current public key. Paying gas from linked addresses can expose the payment.',
         sources: [
           {
-            title: 'The app uses 0xbow’s HTTP service for approved labels',
-            url: WEBSITE + 'services/sdk-setup.ts#L482-L521',
+            title: 'The app needs the ASP’s public key for each deposit',
+            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
           },
           {
             title: 'Ethereum transfers always use the relayer',
@@ -154,7 +154,7 @@ export function privacyPoolsV2Parties(multisig: string) {
             url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
           },
           {
-            title: 'Recover notes, test a payment and check a USDC to ETH swap',
+            title: 'Swap and redeem both assets with simulated approvals',
             checked: '2026-12-19',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
           },
@@ -192,7 +192,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'bad',
-        text: 'The ASP can exclude your deposit. A vault pause also stops private spending. Both leave a public exit. An Aave reserve freeze stops new deposits.',
+        text: 'The ASP can reject either deposit, before or after the swap. Rejection or a vault pause leaves only a public exit. An Aave reserve freeze stops new deposits.',
         sources: [
           { section: 'upgrades-and-governance' },
           {

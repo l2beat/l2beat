@@ -20,7 +20,7 @@ Each deposit gets a label, a private ID that every note created from those funds
 
 ### Keys
 
-You can recover direct payments with the same wallet signature or your exported account key. If your wallet cannot repeat a signature, you can use a passkey when creating the account. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+You can recover direct payments with the same wallet signature or your exported account key. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/sdk-provider.tsx#L4009-L4041) cannot export that key. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
 
 Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#check-which-payments-need-a-backup) if you request payment without registering a viewing key or leave “Include my wallet address” unchecked. The account key and shared link alone cannot restore those payments.
 
@@ -44,7 +44,7 @@ As yield accrues, each share gains value while the number of shares stays fixed.
 
 **Claim link.** A payment to an unregistered address can only be claimed with the link the payer holds. Until then the funds can neither move nor exit.
 
-**Direct withdrawal.** Anyone can submit a proof to the ETH router. The proof fixes the recipient. Submitting it yourself requires another client.
+**Direct withdrawal.** Anyone can submit a proof to the ETH or USDC router. The proof fixes the recipient. Submitting it yourself requires another client.
 
 ### Compliance
 

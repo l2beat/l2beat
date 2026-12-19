@@ -1,6 +1,6 @@
 # Checking recovery in Privacy Pools v2
 
-We rebuilt the pool and account trees from Ethereum logs. On a fork, we simulated deposit approval and tested a ppETH payment, recovery and redemption. The rated path also includes a swap that gives the payment a new deposit label.
+We used the released SDK, Ethereum logs and a custom swap contract to complete payments in both directions on an Ethereum fork. Neither 0xbow’s relayer nor the LI.FI API took part. We used a saved ASP public key and simulated both deposit approvals. A real payment still depends on the ASP publishing both approvals.
 
 ## Retrieve the list independently
 
@@ -100,6 +100,40 @@ In [block 26,650,573](https://etherscan.io/tx/0x083d5310c8d92711361f31fc073c22af
 
 Call [RelaySwaps.executeUnwrapped](https://etherscan.io/address/0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8#code) with the original transaction input, zero value and sender `0x0000000000000000000000000000000000001234` using `eth_call`. At block 26,650,572 it succeeded. At 26,650,573 it returned `PoolVault_CommitmentAlreadyUsed`. Another sender could submit the prepared route. The receipt cannot establish how the route was obtained or whether the ASP approved the new label.
 
-## What remains open
+## Prepare a fresh reshield without 0xbow or LI.FI APIs
 
-Build a fresh swap without 0xbow’s services or the LI.FI API. Check whether the ASP accepts the new deposit and publishes its label hash. The ASP’s discretion belongs under Keyholders. Check that funding gas and submitting each transaction preserve the separation between depositor and recipient. The fork supplied gas independently to each test account.
+### What to save
+
+A new deposit needs the ASP’s public key to encrypt the data for screening. The [app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/sdk-setup.ts#L599-L610) checks its [public feed](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/public-asp-cache.ts#L73-L90) and a configured fallback. The onchain list root authenticates the list, not this key.
+
+On 19 December 2026 the [public endpoint](https://api-v2.0xbow.io/public-key) returned `0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34`. This is a historical test input. With the provider offline, `ASPClient.getASPPublicKey()` raised `ASPUnavailable`. Passing the saved key as `publicKey` let the SDK return it without calling the provider. If the ASP rotates the key, users need a current copy.
+
+### What to replay
+
+Start each direction on a fresh copy of the same fork. Use the account setup and proof files above. Give the deposit, swap, private transfer and redemption separate gas payers. Use another address to receive the final payout.
+
+1. Verify all 11,129 list entries against the pinned root. For each test deposit, use `utils.encodeASPCipherText` with the saved key. Supply `noteAddressHash`, `tokenId`, `value`, `depositSecret` and metadata `0x0`. Check the ciphertext against `LabelRegistered`.
+2. Simulate approvals one at a time. Append the first label hash to the list and rebuild its root. Before changing the registry, confirm that a swap using this root fails with `PoolVault_InvalidASPRoot`. The fork’s registry stub returns the new root and emits the supplied ciphertext on `registerLabel`. Keep all other contracts intact.
+3. Prepare a fresh deposit proof for the destination shares with a new label. Fix the deposit calldata in a disposable contract and bind its address as the recipient of the withdrawal proof. Use [Uniswap v3](https://etherscan.io/address/0xE592427A0AEce92De3Edee1F18E0157C05861564#code) `exactInputSingle` on the WETH/USDC pair with fee 500. Send any excess to the swap submitter. Check the vault’s share balances before and after the transaction.
+4. Recover both change and the new note from the same receipt using the sender’s account key. Check that the two labels differ. Append the second label hash and repeat the rejection check with the payment proof before updating the simulated root.
+5. Pay the recipient and redeem as in the direct test. Verify the recipient’s note carries the second label. Match the payout address’s balance increase to the withdrawal event.
+
+| Check | ETH to USDC | USDC to ETH |
+| --- | ---: | ---: |
+| Initial deposit | 0.1 ppETH | 150 ppUSDC |
+| Shares redeemed for the swap | 0.08 ppETH | 120 ppUSDC |
+| Swap input | 0.080240455801333642 ETH | 121.079133 USDC |
+| Amount used for the new deposit | 119.061148 USDC | 0.080240456505357916 WETH |
+| Excess paid to the swap submitter | 0.941427 USDC | 0.000639105070153551 WETH |
+| New note | 118 ppUSDC | 0.08 ppETH |
+| Private payment | 80 ppUSDC | 0.05 ppETH |
+| Sender’s change from the payment | 38 ppUSDC | 0.03 ppETH |
+| Recipient’s payout | 80.719422 USDC | 0.050150285755863605 ETH |
+
+For ETH input, the test contract swapped the ETH it received from the router and called [PPRouterUSDC.depositExactShares](https://etherscan.io/address/0xe76E793d776c1e207aD7a7fa7C57d27420d85110#code). For USDC input, first buy test USDC on the fork with 0.12 ETH and approve the USDC router. The test contract called the USDC router to redeem, swapped into WETH and called [PPRouterETH.depositExactShares](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code). Each swap and new deposit settled in one transaction.
+
+### What the test establishes
+
+We checked the swap and payment calldata and logs for both registered addresses, the initial payer and the final payout address. None appeared. The swap publicly links the withdrawal to the new deposit. The recipient sees the new label. Timing, amounts or common gas funding can still link the parties.
+
+The fork funded the gas accounts independently. It did not test live screening, ASP key rotation or the continued availability of the IPFS file. The ASP can stop either deposit as a Keyholder. The Servers rating covers the work of replacing the services while the ASP continues to approve deposits.
