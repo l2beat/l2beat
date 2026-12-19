@@ -77,38 +77,31 @@ export const zkmoneyParties = defineParties({
   servers: {
     see: {
       sentiment: 'warning',
-      text: "Alchemy, under Aztec Labs' key, sees deposit addresses and withdrawals in one session without your own node.",
+      text: 'The v5 node sees the note hashes and nullifiers your wallet checks together for a refund. Your own archive keeps these queries local.',
       sources: [
         {
-          title: 'Endpoint settings: Aztec node, L1 RPC and enclave only',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/endpointOverrides.ts#L1-L16`,
+          title: 'Proof requests in the shipped v5 refund client',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
-          title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L95-L109`,
-        },
-        {
-          title: 'Saved endpoints replace the default Aztec node and L1 RPC',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/env.ts#L407-L412`,
-        },
-        {
-          title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipaStealth.ts#L88-L109`,
+          title: 'Desktop lets you choose the old network node',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54',
         },
       ],
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'Desktop 0.13.0 needs historical Aztec data to build a refund proof. The Ethereum portals store the root. We have not verified recovery without Aztec Labs’ copy of the data.',
+      text: 'If Aztec Labs stops serving its snapshot, you need another archive of the frozen state. We verified sample records, but have yet to restore a full archive independently.',
       sources: [
         {
-          title: 'The v5 client selects the block each portal froze at',
+          title: 'Desktop lets you choose a separate node for the old network',
           url:
-            ZKMONEY_RELEASE +
-            'packages/generation-v5/adapter/index.ts#L344-L367',
+            ZKMONEY_RELEASE + 'packages/web-wallet/src/config/env.ts#L417-L437',
         },
         {
-          title: 'Checking the frozen state against both Ethereum portals',
+          title: 'Wallet release, archived blobs and both Ethereum portals',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
         },
         {
