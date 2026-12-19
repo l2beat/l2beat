@@ -6,10 +6,10 @@ import { eip8141, pr } from '../../article/content/sources'
 import type { FrameSpec } from '../frames'
 
 export const EXAMPLES_INTRO =
-  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix**, running until payment is approved, while plain rows run during **execution**. Each card also notes whether the public mempool relays it, using rules we cover in detail further down.'
+  'Each example lists its frames in run order. Shaded rows belong to the **validation prefix** (running until payment is approved), plain rows run during **execution**, and each card notes whether the public mempool relays it.'
 
 export const BUILDER_INTRO =
-  'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules covered further down.'
+  'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules.'
 
 export interface ExampleFrame extends FrameSpec {
   /** Names the target where the generic name says too little. */
@@ -38,7 +38,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '82-byte claim (2-byte header + 40-byte public key + 40-byte msg) + 6,772-byte signature, as proposed in PR #12932',
+  data: '82-byte claim + 6,772-byte signature (PR #12932)',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -79,7 +79,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         short: 'Post-quantum transfer',
         frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
         explanation:
-          'Frame 0 verifies the 6,772-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+          'Frame 0 verifies the 6,772-byte leanSPHINCS signature natively. In frame 1, the account’s code checks that verified claim and executes `APPROVE`, allowing frame 2 to transfer ETH. The account is only truly post-quantum once no old secp256k1 key can act for it.',
         mempool: 'Relayed.',
       },
     ],
@@ -193,7 +193,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         explanation:
           'Payment approval does not have to happen before the first `SENDER` frame, only execution approval does. Here, a brand-new address with zero ETH withdraws funds from a privacy pool in frame 2, then uses that freshly received ETH to approve gas payment in frame 3. If frame 3 fails, the entire transaction (including the withdrawal) is invalid.',
         mempool:
-          'Not relayed: frame 2 runs before anyone has paid for gas, which falls outside the four shapes the public mempool allows, detailed further down. The transaction is still valid onchain and can be included via a private mempool.',
+          'Not relayed: frame 2 runs before anyone has paid for gas, outside the four public mempool shapes. Still valid onchain through a private mempool.',
       },
       {
         id: 'app-proof',
@@ -215,9 +215,9 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
           },
         ],
         explanation:
-          'Proof frames are not limited to account signatures, as covered in the next section. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application checks that verified claim via an opcode without ever touching the raw STARK bytes.',
+          'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application checks that verified claim via `HASCLAIM` without touching the raw STARK bytes.',
         mempool:
-          'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit, detailed further down. The transaction is still valid onchain and can reach a block through a private mempool.',
+          'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit. Still valid onchain through a private mempool.',
       },
     ],
   },

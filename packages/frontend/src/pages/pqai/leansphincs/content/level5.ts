@@ -23,7 +23,7 @@ export const LEVEL_5: Level = {
     { kind: 'widget', widget: 'verifier' },
     {
       kind: 'prose',
-      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at a codeword check rather than at the final `PK.root` comparison. Why? Because each layer’s 4-byte counter was mined specifically for the exact 20-byte hash produced by the layer below it. Flipping a layer’s own counter almost always trips that same layer’s codeword check, while altering a single bit lower down feeds a different 20-byte value into the next layer, whose 40 digits have only a 1-in-2,017 chance of still summing to 375 under the original counter. Corruptions inside the top layer’s own chain values or Merkle path always make it all the way to the final `PK.root` check, while earlier corruptions almost always trip the next layer’s codeword check. Tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check.',
+      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at a codeword check rather than at the final `PK.root` comparison. Each layer’s 4-byte counter was mined for the exact 20-byte hash produced below it, so flipping a counter trips its own codeword check, and altering any earlier bit feeds a different 20-byte value into the next layer (only a 1-in-2,017 chance of still summing to 375). Only corruptions in the top layer’s chain values or Merkle path always reach `PK.root`, while tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check.',
     },
     { kind: 'heading', text: 'Live signer' },
     {
