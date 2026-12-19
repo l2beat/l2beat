@@ -77,7 +77,7 @@ export const metis: ScalingProject = {
       'L1CrossDomainMessenger',
       'paused',
     )
-      ? 'The canonical bridge is paused: deposits through the L1StandardBridge and all withdrawals (message relays) through the L1CrossDomainMessenger revert. Metis L2 blocks of 2026-12-16 contain L1-to-L2 messages that are not in the L1 queue.'
+      ? 'The canonical bridge is paused: deposits through the L1StandardBridge and all withdrawals (message relays) through the L1CrossDomainMessenger revert. Metis L2 blocks of 2026-12-15 and 2026-12-16 contain L1-to-L2 messages that are not in the L1 queue.'
       : undefined,
     description:
       'Metis Andromeda is an EVM-equivalent solution originally forked from Optimism OVM. It uses a decentralized Sequencer pool running Tendermint consensus and MPC module to sign transaction batches.',
@@ -412,8 +412,8 @@ export const metis: ScalingProject = {
     },
     {
       title: 'Unbacked L1-to-L2 messages, bridge paused',
-      url: 'https://andromeda-explorer.metis.io/block/23529878',
-      date: '2026-12-16T00:00:00Z',
+      url: 'https://andromeda-explorer.metis.io/block/23520500',
+      date: '2026-12-15T00:00:00Z',
       description:
         'L2 blocks include L1-to-L2 messages not in the L1 queue. The messenger is paused on 2026-12-17.',
       type: 'incident',
