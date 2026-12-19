@@ -363,7 +363,7 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: '2026-12-21',
-    title: 'hegota-devnet-1 cut and launch (Dec 21 to 23)',
+    title: 'hegota-devnet-1 launch (Dec 21 to 23)',
     description:
       'Second joint CL+EL Hegotá devnet carrying RLP + 40-byte SHAKE256 signing hashes, 160-bit leanSPHINCS and leanXMSS, 9,000 base cost, 48 gas/byte proof floor, and VOUCH (EIP-8565).',
     sources: [call('acde', 251, '00:27:09'), devnetSpec('hegota-devnet-1')],
