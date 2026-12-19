@@ -28,31 +28,32 @@ export type PrivacyMethodologySections = ReturnType<
 export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
-      'The Sovereignty rosette asks who can see your private activity, stop you from using an app or take control of your funds.',
-      'A pool can hide which deposit funded a withdrawal even when both amounts are public. The example below shows what each observer learns. Its timing counter measures how often two or fewer coins remain. We rate real projects by the number of plausible users.',
+      'Who can see your private activity, stop you from using an app or take your funds? The Sovereignty rosette shows what each party can do.',
+      'A pool can hide which deposit funded a withdrawal even when both amounts are public. Try the example below to see how timing narrows the possibilities. The counter tracks how often at most two coins fit. For a real withdrawal, we count plausible users.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Sovereignty'),
-      `Each assessment names the action, deployment and asset. For privacy projects, we also name the secret and the [steps](#${PRIVACY_ADVICE_ANCHOR}) we assume you follow. We trace one released app through settlement. If recovery needs a different client, it must accept the state the first app leaves behind. We exclude optional features only if skipping them preserves the outcome and leaves no authority behind.`,
-      'We assume ordinary Ethereum inclusion, finality and gas paid from a wallet you choose. We flag when that wallet must have no public link to you. We describe unavoidable limits of Ethereum separately. We count every dependency the design adds, including a required chain, asset or service.',
+      `We name the action, deployment and asset we rate. For privacy projects, we say what should stay private and which [steps](#${PRIVACY_ADVICE_ANCHOR}) we assume you follow.`,
+      'We trace the action from a released app through settlement. A recovery tool must work with the account and funds you already have. We exclude a feature only if you can skip it, get the same result and leave no permissions behind.',
+      'We assume Ethereum includes and finalizes transactions normally and you can pay gas from a wallet you choose. We flag when the wallet must have no public link to you. We explain Ethereum’s own limits separately and rate each chain, asset or service the project requires.',
       heading(3, 'Three powers'),
       bulletList([
-        '**See** — Can the role learn the promised secret? Green means the secret stays hidden. Yellow means partial disclosure or protection requiring substantial effort. Red means disclosure or too few plausible users.',
-        '**Stop** — Can you still finish in time? Green means you can continue with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you lose the action or its essential privacy.',
-        '**Take** — What can you lose? Green means the role cannot take control. Yellow can cost the entire payment or change your vote. Red puts existing balances, lasting permissions or your last way out at risk.',
+        '**See** — Can this party learn what you expect to keep private? Green means the information stays private. Yellow means partial disclosure or substantial effort to protect it. Red means disclosure or too few plausible users.',
+        '**Stop** — Can you finish in time if this party refuses to help? Green means you can finish with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you lose the action or the privacy essential to it.',
+        '**Take** — How much control can you lose? Green means the party cannot take control. Yellow can cost you a whole payment or change your vote. Red puts existing balances, lasting permissions or your last way out at risk.',
       ]),
-      'For Stop, test one refusal and then the disappearance of every provider in that role. Use the worse result. You can run your own node. Writing software takes substantial effort. Check that the tools, data and fees are available together before the deadline. A public refund cannot complete a private payment.',
-      'For Take, ask what the party could still spend if you stopped after the next confirmation. A swap provider can keep the amount in transit even if it promises refunds. An unused allowance that reaches other funds counts as lasting authority. Give a wallet credit only for effects you can check independently before signing.',
-      'We link the evidence for each power. When a necessary step remains unverified, we mark it unreviewed. A demonstrated risk still counts even when another route remains untested.',
+      'For Stop, we check what happens if one provider refuses you and if every provider in that role disappears. The worse result counts. You need working tools, the right data and a way to pay fees before the deadline. A public refund recovers funds but cannot complete a private payment.',
+      'For Take, ask what the party could spend if you stopped using the app after the next confirmation. A swap provider may control the entire payment in transit. An unused allowance can also expose other funds. A wallet protects you only against effects you can check independently before signing.',
+      'Each rating links to its evidence. A missing check leaves the power unreviewed unless the evidence already establishes the risk.',
       heading(3, 'Reading a slice'),
-      'Each slice shows the highest known risk for one role. Ties favor Take, then See, then Stop. A question mark means evidence is missing. It overrides green, but a known yellow or red risk stays visible. A dash means the power does not apply.',
-      'A project can improve one power while another keeps the slice red. For example, letting users submit a ballot without a service signature removes a veto even if administrators can still upgrade the escrow.',
+      'Each slice shows the highest known risk for one role. On a tie, the label gives priority to Take, then See, then Stop. Missing evidence replaces green with a question mark. A known yellow or red risk stays visible. A dash means the power does not apply.',
+      'A project can remove one power while another keeps the slice red. For example, letting voters submit ballots directly can remove a service’s veto even while administrators retain control of the escrow.',
       heading(3, 'Time to leave'),
-      'Notice is the time you have to start leaving before a party can use its power. Start at the first public warning. Subtract the time to finish an exit without help, a vote or a buyer. You need the data, tools and any required bond. An existing power or blocked exit gives zero notice.',
-      `With ${NOTICE_DAYS.yellow} days to react, every power is at most yellow. Take limited to one action becomes green. With ${NOTICE_DAYS.green} days, every power becomes green. Leaving cannot undo past disclosure. A ten-day delay with four days needed to withdraw leaves only six days to react.`,
+      'Notice measures how long you have to start an exit. Count from the first public warning until the party can act. Subtract the time needed to finish leaving without help, a vote or a buyer. You must have the data, tools and any required bond. A blocked exit or a power already available gives zero notice.',
+      `A ten-day delay with four days needed to withdraw leaves six days to react. With ${NOTICE_DAYS.yellow} days to react, a delayed power is at most yellow. Take turns green if it affects only one action. With ${NOTICE_DAYS.green} days, any delayed power turns green. Leaving cannot undo past disclosure.`,
       heading(3, 'Hiding in a crowd'),
-      'Count users who could plausibly have taken this action. Filter by time, asset, amount and eligibility. Exclude decoys. Fewer than 1,000 means at best yellow and fewer than 50 means red. Use yellow when credible estimates straddle a threshold.',
-      'A measured count needs a date or block and a reproducible filter. When it is missing, report that limit alongside any independently established exposure. An operator who can isolate a user can break privacy even in a large pool.',
+      'How many users could plausibly have taken the same action? We filter by time, asset, amount and eligibility and exclude decoys. With fewer than 50 candidates, See is red. With 50 to 999, it is at best yellow. Reaching 1,000 clears this test alone. We use yellow when credible estimates fall on both sides of a threshold.',
+      'We give the date or block and explain how to reproduce the count. A rating for one withdrawal amount may not hold for a larger one. Where the count is missing, we say so and report any exposure we can establish independently.',
     ]),
     parties: joinBlocks([
       heading(2, 'Five roles'),
@@ -61,23 +62,23 @@ export function getPrivacyMethodologySections() {
           (id) => `**${PARTIES[id].label}** — ${PARTIES[id].description}`,
         ),
       ),
-      'One operator can hold several positions. Changing code belongs to App. Refusing to serve it belongs to Servers. A signature that another client can bypass belongs to Servers. One the protocol requires belongs to Keyholders.',
-      'Name the smallest group that can act. Check whether different committees share signers. Combine information available to the same operator across roles. Attribute a joint power to the role with the decisive permission.',
-      'A provider can combine content, sessions and timing. Test what it can learn by changing inputs, too. A list keeper who can isolate one real deposit can identify the next withdrawal, however long the list looks.',
-      'Codebreaker See (Archive) asks what someone could learn from archived public data if elliptic curves, pairings and RSA broke. It includes what the public already sees.',
-      'Codebreaker Take (Trusted setup) reports [trusted setup risk](#trusted-setup). A compromised setup could allow forged proofs. Check whether a separate signature still protects the payout. A dash means there is no trusted setup. Software bugs and future signature forgery fall outside this test.',
+      'One operator can fill several roles. Changing the code you run falls under App. Refusing to serve it falls under Servers. A service signature that another client can bypass falls under Servers. A signature the protocol requires falls under Keyholders.',
+      'We identify the smallest group that can act and check for shared signers across committees. We combine what the same operator learns in different roles. When several parties must act together, we rate the role with the decisive permission.',
+      'A provider can link requests by their contents, session or timing. It can also influence what you reveal. If a list contains just one real deposit, the operator can identify it when you withdraw, even among thousands of decoys.',
+      'Codebreaker See (Archive) covers what a future observer could learn from public records if elliptic curves, pairings and RSA broke. It includes everything Public can see today.',
+      'Codebreaker Take covers [trusted setups](#trusted-setup). We also check whether a separate signature protects payouts if someone can forge proofs. This rating excludes software bugs and future signature forgery.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
       `<h2 id="${PRIVACY_IP_HIDING_ROUTES_ANCHOR}">IP-hiding routes</h2>`,
-      "An IP-hiding route hides the user's IP from the services an app calls. Our advice names one where an app needs it. Its entry sees the user's IP, and its exit sees the destination. We list a route when it passes three checks:",
+      'An IP-hiding route keeps your IP address from the services an app contacts. The entry sees your IP address and the exit sees the destination. We check each route against three conditions.',
       bulletList([
         "It carries all of the app's traffic, and the exit gets no identifier that links connections.",
-        'One operator or hosting company holds both the entry and the exit of at most 1% of connections, at every location we test.',
+        'At each location we test, no single operator or hosting company controls both ends of more than 1% of connections.',
         "Its client's source and node list are public.",
       ]),
-      'A route is decentralised when any two operators or hosting companies together hold the entry and the exit of at most 10% of connections.',
-      `The routes that pass are listed under [Routes](#${PRIVACY_ROUTES_ANCHOR}).`,
+      'We call a route decentralised if no two operators or hosting companies together control both ends of more than 10% of connections.',
+      `See the [routes we recommend](#${PRIVACY_ROUTES_ANCHOR}).`,
     ]),
 
     // A raw heading, since markdown headings render without an id to link.
@@ -88,47 +89,47 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Fresh address'),
       'Exit to an address with no history and no public link to you, and use a new one for every exit.',
       heading(3, 'Separate wallet'),
-      "Keep the fresh address in a different wallet app, created from its own seed. A wallet app can send every address it holds to its servers, and look up the next addresses of its seed. Spending from the fresh address later shows that app's fingerprint, so a common app on default settings blends in best.",
+      'Keep the fresh address in a separate wallet app with its own seed. Some wallets send their servers all the addresses they manage, including unused ones. Your spending can reveal which wallet you use. A common wallet with default settings makes you less distinctive.',
       heading(3, 'Relayers'),
       "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address then needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address.",
       heading(3, 'Timing and amounts'),
       `Avoid withdrawing immediately or after a predictable delay. Vary the wait and check whether other people have deposited and withdrawn comparable amounts. We count activity over ${ANONYMITY_SET_WINDOW_DAYS} days. Waiting that long cannot hide a distinctive amount or create cover in a quiet pool.`,
       heading(3, 'Sessions'),
-      "Give each step its own network session, so no service ties the steps by IP, cookie or login. Tor Browser's New Identity starts one. With an ip-hiding route covering all traffic, reconnect it for a new exit and open the app in a private window, which starts without cookies or stored site data. An app that loads every wallet it holds ties them in one session, so remove the deposit wallet before the exit.",
+      'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing back into the same account can link both sessions. Remove the deposit wallet before exiting if the app loads all your wallets together.',
       heading(3, 'Wallet in Tor Browser'),
-      "Tor Browser ships no wallet. A wallet extension installed in it, like MetaMask, sends all its traffic through Tor and keeps its accounts across restarts. Every site can see that a wallet is installed, which sets this browser apart from other Tor Browsers. Keep only the account a step needs in it, since the wallet's servers see every account it holds. A phone wallet joined through WalletConnect is the alternative, but it shows the phone's IP to the WalletConnect relay and to the wallet's own RPC, unless the phone runs a route too.",
+      'Tor Browser comes without a wallet. A wallet extension such as MetaMask can make your browser stand out to websites. The extension keeps its accounts across restarts. Keep only the account you need for this step. If you use WalletConnect, the phone needs its own IP-hiding route. Otherwise the relay and the wallet’s RPC provider can see the phone’s IP address.',
       heading(3, 'Own node'),
-      `An app that reads the chain through a hosted service tells it which addresses or notes you hold. A local [Ethereum node](#${PRIVACY_TOOLS.ethereumNode.anchor}) answers those reads without a third party. A transaction it sends shows its IP to the node's peers, so send transactions through an IP-hiding route, or run the node behind one. Set the node as the endpoint in the app, and in the depositing wallet if advised.`,
+      `A hosted endpoint can learn which addresses or notes you look up. A local [Ethereum node](#${PRIVACY_TOOLS.ethereumNode.anchor}) answers those requests on your machine. Set it as the endpoint in the app and, where advised, in your depositing wallet. The node’s peers see its IP address when it broadcasts transactions. Use an IP-hiding route for submissions or run the node behind one.`,
       heading(3, 'App delivery'),
-      `A hosted website can serve different code at any time, to you alone. An onchain name, like an ENS record, serves whatever its owner or governance points it to. Load the [reviewed release](#${PRIVACY_REFERENCE_APP_ANCHOR}) by the hash or contract address the steps name. For an IPFS hash, use your own IPFS node, since a public gateway can serve other code. [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}) serves it at http://localhost:8080/ipfs/ followed by the hash. Where the build reproduces, building it from the reviewed source we point at gives the same release without IPFS.`,
+      `A website can send different code to one visitor. The owner of an ENS name can change where it points. Load the [reviewed release](#${PRIVACY_REFERENCE_APP_ANCHOR}) using the hash or contract address in the steps. A public IPFS gateway can substitute other code. With [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}), open http://localhost:8080/ipfs/ followed by the hash. For reproducible builds, you can also build the reviewed source yourself.`,
       // A raw heading, since markdown headings render without an id to link.
       `<h3 id="${PRIVACY_ROUTES_ANCHOR}">Routes</h3>`,
-      `These routes pass the [IP-hiding route checks](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}) and are decentralised, listed by the effort they take. Our steps name the lightest one that works with the app. Use Tor Browser for a website, and a route that carries all traffic for a native app.`,
+      `The routes below meet our [IP-hiding](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}) and decentralisation requirements. We list the easiest first and recommend the simplest one that works with each app. Use Tor Browser for a website and a route that covers all traffic for a native app.`,
       toolList('route'),
       heading(3, 'Tools'),
-      'Our steps link every outside app they name to its entry, here or among the routes above. Each entry has the official download and why we chose the app.',
+      'Each tool below has an official download link and a reason we recommend it.',
       toolList('tool'),
     ]),
 
     referenceApp: joinBlocks([
       // A raw heading, since markdown headings render without an id to link.
       `<h2 id="${PRIVACY_REFERENCE_APP_ANCHOR}">Reference app</h2>`,
-      'We choose a released app that supports the assessed action and minimizes disclosure. Each page identifies the release and describes other clients we checked. A workaround that requires a different app gets a separate explanation.',
-      'Each reference app shows how its code reaches the user and what the user can check, most checkable first.',
+      'Of the released apps we checked, we choose the one that reveals the least while completing the assessed action. Each project page names the release, compares other clients and explains when recovery requires a different app.',
+      'First, check how you get the app and whether you can identify the reviewed version.',
       bulletList(
         Object.values(DELIVERY.kinds).map(
-          (kind) => `**${kind.label}**: ${kind.description}`,
+          (kind) => `**${kind.label}** — ${kind.description}`,
         ),
       ),
-      'It also shows whether the app comes from public source.',
+      'Next, check whether the release matches public source code.',
       bulletList(
         Object.values(DELIVERY.sources).map(
-          (source) => `**${source.label}**: ${source.description}`,
+          (source) => `**${source.label}** — ${source.description}`,
         ),
       ),
       `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**.`,
       'Public source alone cannot protect a hosted app. Verify the release hash when loading or installing it and compare binaries with a public rebuild.',
-      'Installation, hash checks and running a local Ethereum node count as ordinary effort. Examples of substantial effort include developer work, a second operating system and combining that node with an external privacy route.',
+      'Installing an app, checking its hash and running a local Ethereum node count as ordinary effort. Writing software, using a second operating system or combining a node with an external privacy route takes substantial effort.',
     ]),
 
     categories: joinBlocks([
@@ -141,11 +142,11 @@ export function getPrivacyMethodologySections() {
       'The [privacy summary](/privacy/summary) groups projects by privacy goal. Each group starts in alphabetical order. Select See, Stop or Take to compare one power across roles. Open a rating to check the action and its evidence.',
       'The anonymity set column measures recent activity. A particular payment may have far fewer plausible senders. One person may also control several addresses.',
       bulletList([
-        `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
+        `**Anonymity set** — For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
         'Value locked measures funds in the protocol. Volume counts deposits over the last 30 days.',
       ]),
       '<h3 id="trusted-setup">Trusted setup</h3>',
-      `A compromised ceremony can let someone forge proofs. The project page lists the ceremonies and links their evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}. Without a relevant setup, this power is inapplicable.`,
+      `A compromised ceremony can let someone forge proofs. Each project page lists its ceremonies and links to the evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}. A dash means the project uses no relevant trusted setup.`,
     ]),
   }
 }
@@ -161,7 +162,7 @@ function toolList(kind: PrivacyTool['kind']) {
       .filter((tool) => tool.kind === kind)
       .map(
         (tool) =>
-          `<span id="${tool.anchor}"></span>**${tool.head}**: ${tool.text}`,
+          `<span id="${tool.anchor}"></span>**${tool.head}** — ${tool.text}`,
       ),
   )
 }
