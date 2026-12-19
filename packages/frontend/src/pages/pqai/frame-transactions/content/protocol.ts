@@ -148,7 +148,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, upstream `ethereum/lean-sphincs` merged a standalone 160-bit Geas assembly verifier on December 17 (PR #120) and tagged its `v0.1` pre-release on December 18 at ~80.8k warm gas on Prague (`80,783` to `80,861` measured, down from `91,330` worst case in Solidity), fitting under the cap even without a precompile. On December 18, PR #12617 merged to keep frame data costs out of `MAX_VERIFY_GAS` (superseding PR #12972), while Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) remains open and core developers kept the cap at 100,000 gas pending devnet-1 benchmarks.',
+    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, `ethereum/lean-sphincs` `v0.1` includes a standalone 160-bit Geas assembly verifier at ~80.8k warm gas on Prague (`80,783` to `80,861` measured), fitting under the cap even without a precompile. Frame data costs are now excluded from `MAX_VERIFY_GAS`, while Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) stays open pending devnet-1 benchmarks.',
     sources: [
       pr(12644),
       pr(12617),
@@ -166,8 +166,8 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Proof frames, signing hash, and witness-free transaction hashes',
-    status: 'Base cost, proof floor, and MAX_VERIFY_GAS merged Dec 18 to 19',
-    body: 'On December 17, PR #12931 (carrying PR #12930’s claim layout), PR #12954, and PR #12958 merged 66-to-130-byte proof claims (1-byte length prefixes `k`, `m` for 32-to-64-byte keys and messages), memory-slice `HASCLAIM(verifier, offset, length)`, the 40-byte `SHAKE256` canonical signing hash, direct 36-byte `leanSPHINCS` public keys, and the removal of `TXPARAM(0x08)`. On December 18 and 19, three more EIP-8141 updates merged: PR #12966 lowered `FRAME_TX_INTRINSIC_COST` to `9,000` gas, PR #12617 excluded frame data costs from `MAX_VERIFY_GAS` (closing PR #12972), and PR #12919 lowered the floor rate for protocol-verifier proof bytes to `48` gas/byte (closing PR #12973). Both native verifiers still require a 32-byte `msg` at the pinned commit, while open PR #12932 proposes moving `leanSPHINCS` to 40 bytes (`secp256k1` stays at 32 bytes). PR #12974 closed unmerged on December 19, leaving PR #12882 (witness-free transaction hashes) and PR #12907 (restricting `APPROVE` to `VERIFY` frames) open.',
+    status: 'Core claim and pricing rules merged, witness-free hashes open',
+    body: 'Variable-length proof claims, memory-slice `HASCLAIM`, the 40-byte `SHAKE256` signing hash, the `9,000`-gas base cost, the `48`-gas/byte protocol-verifier proof floor, and `MAX_VERIFY_GAS` data exclusion have all merged into EIP-8141. What remains open: moving `LEANSPHINCS_VERIFIER` from 32-byte to 40-byte messages (PR #12932, while `secp256k1` stays at 32 bytes), dropping `witness_hash` from transaction hashes (PR #12882, after PR #12974 closed unmerged), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
     sources: [
       pr(12931),
       pr(12954),
@@ -183,7 +183,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: '144-bit in devnet-0, 160-bit for devnet-1',
-    body: 'EIP-8141 currently keeps `LEANSPHINCS_VERIFIER` at 144-bit (`5,646`-byte signatures, `36`-byte public keys, `21,200` verification gas) pending PR #12932 (`23,500` gas proposed at 160-bit). Upstream `ethereum/lean-sphincs` moved to 160-bit / 20-byte hashes in PR #90 (`6,772`-byte signatures, `40`-byte keys and messages, FORS 17x10, and Lean-verified limits of 130,687 standard or 33,981,680 automated requests), replaced the Solidity verifier with standalone Geas assembly in PR #120, added single- and multi-user QRPM SUF-CMA proofs in PR #113 (December 17), and tagged its `v0.1` pre-release on December 18 (~80.8k warm gas on Prague, `80,783` to `80,861` measured). The scheme remains under audit ahead of `hegota-devnet-1`.',
+    body: 'EIP-8141 still specifies 144-bit `LEANSPHINCS_VERIFIER` (`5,646`-byte signatures, `36`-byte keys, `21,200` gas) pending PR #12932 (`23,500` gas proposed at 160-bit). Upstream `ethereum/lean-sphincs` tagged its 160-bit `v0.1` pre-release on December 18 (`6,772`-byte signatures, `40`-byte keys and messages, 130,687 standard or 33,981,680 automated signing requests, QRPM proofs, and a ~80.8k warm-gas Geas EVM verifier on Prague). The scheme remains under audit ahead of `hegota-devnet-1`.',
     sources: [
       pr(12912),
       pr(12932),
@@ -213,7 +213,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'EOA key retirement',
     status: 'EIP-7851 scheduled for Hegotá at ACDE #251',
-    body: 'At ACDE #251 on December 17, core developers scheduled EIP-7851 (`SETSELFDELEGATE`, opcode `0xA7`) for Hegotá (moving directly from DFI) and formally declined EIP-8298 (`SETCODEFROM`). On the same day, PR #12947 merged to allow `SETSELFDELEGATE` in initcode during contract creation (`CREATE`, `CREATE2`, or a creation transaction, including inside a deploy frame). PR #12803 (`set-key` on the default account) and PR #12921 (atomic delegate + sweep test vectors) remain open.',
+    body: 'At ACDE #251 on December 17, core developers scheduled EIP-7851 (`SETSELFDELEGATE`, opcode `0xA7`) for Hegotá, declined EIP-8298 (`SETCODEFROM`), and merged initcode support during contract creation. Open follow-ups cover `set-key` on the default account (PR #12803) and atomic delegate-and-sweep test vectors (PR #12921).',
     sources: [
       call('acde', 251, '00:42:15'),
       call('acde', 251, '01:39:21'),
@@ -227,7 +227,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Claims signed by retired keys',
     status: 'EIP-8151 scheduled, SECP256K1_VERIFIER still unaffected',
-    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, ACDE #251 on December 17 scheduled EIP-8151 for Hegotá and urged apps on `ecRecover`-only flows to review impact early. PR #12854 and PR #12964 set base `ecRecover` cost to `2,800` gas (`3,000` warm, `5,900` cold) while keeping EIP-7702 authorization recovery at `3,000` gas, and PR #12967 merged on December 17 to remove the obsolete `TXPARAM(0x08)` digest split and canonical paymaster signer rule from EIP-8151. To keep `TSTORE` frame-scoped, researchers chose a dedicated `VOUCH` opcode (EIP-8565, provisional `0xa5`, `100` gas, merged December 18 via PR #12965 and superseding precompile PR #12949), which is now included in the `hegota-devnet-1` draft spec in place of `TSTORE` vouching.',
+    body: 'Even after an account migrates via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts that trust `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users should withdraw from affected paymasters before migrating. For `ecRecover`, EIP-8151 is scheduled for Hegotá at `2,800` base gas (`3,000` warm, `5,900` cold, with EIP-7702 authorization recovery still `3,000`), and EIP-8565 merged a dedicated `VOUCH` opcode (`0xa5` provisional, `100` gas) for `hegota-devnet-1` in place of `TSTORE` vouching.',
     sources: [
       call('acde', 251, '00:42:39'),
       eip8141('accounts after set-delegate', 'accounts-after-set-delegate'),
@@ -245,7 +245,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Companion EIPs, SELFDESTRUCT, and SSZ framing',
     status: 'Companions declined, RLP in devnet-1, SSZ vs RLP decision Dec 29',
-    body: 'At ACDE #251 on December 17, core developers formally declined non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906) for Hegotá, while PR #12946 banned `SELFDESTRUCT` inside frame transactions (leading ACDE #251 to demote EIP-4758 from CFI to PFI instead of DFI, not intended for inclusion and kept only as a fallback until the revert rule is confirmed safe). `hegota-devnet-1` will use RLP with the 40-byte `SHAKE256` signing hash, and the SSZ vs RLP decision (PR #12845) was deferred to the December 29 ACDE. EIP-8141 still reserves an empty `nonce_keys` field for future keyed nonces.',
+    body: 'At ACDE #251 on December 17, core developers declined non-PQ companion EIPs (keyed nonces EIP-8250, recent roots EIP-8272, and transaction assertions EIP-7906) for Hegotá and banned `SELFDESTRUCT` inside frame transactions (demoting EIP-4758 to PFI as a fallback). `hegota-devnet-1` uses RLP with the 40-byte `SHAKE256` signing hash, while SSZ vs RLP (PR #12845) is deferred to December 29. EIP-8141 still reserves an empty `nonce_keys` field for future keyed nonces.',
     sources: [
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:39:21'),
@@ -312,14 +312,14 @@ export const TIMELINE: DatedEvent[] = [
     date: '2026-12-11',
     title: 'leanSPHINCS frozen and P256_VERIFIER removed',
     description:
-      'PR #12912 froze LEANSPHINCS_VERIFIER on 5,646-byte ethereum/lean-sphincs at 21,200 gas and removed P256_VERIFIER, following set-delegate default code (PR #12853) and unified frame-byte floor pricing.',
+      'LEANSPHINCS_VERIFIER frozen on 144-bit ethereum/lean-sphincs (5,646 B, 21,200 gas) and P256_VERIFIER removed.',
     sources: [pr(12853), pr(12912)],
   },
   {
     date: '2026-12-14',
     title: 'hegota-devnet-0 launched and 160-bit bump merged',
     description:
-      'hegota-devnet-0 launched with 100% participation on the 144-bit frozen spec, while upstream ethereum/lean-sphincs moved to 160-bit (6,772-byte) parameters for devnet-1.',
+      'hegota-devnet-0 launched on the 144-bit spec while upstream ethereum/lean-sphincs moved to 160-bit (6,772 B) for devnet-1.',
     sources: [
       call('acdt', 107, '00:21:12'),
       call('acdt', 107, '00:21:56'),
@@ -331,9 +331,9 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: '2026-12-17',
-    title: 'ACDE #251 scope set and 5 EIP-8141 commits merged',
+    title: 'ACDE #251 scope set and proof-claim updates merged',
     description:
-      'EIP-7851 and EIP-8151 were scheduled for Hegotá while companion EIPs (7906, 8250, 8272, 8298) were declined. Five commits merged 40-byte SHAKE256 signing hashes, variable-length claims, memory-slice HASCLAIM, banning SELFDESTRUCT, SETSELFDELEGATE in initcode, and dropping TXPARAM(0x08).',
+      'EIP-7851 and EIP-8151 scheduled for Hegotá, companion EIPs declined, and 40-byte SHAKE256 signing hashes, variable claims, and SELFDESTRUCT ban merged.',
     sources: [
       call('acde', 251, '00:42:15'),
       call('acde', 251, '00:42:39'),
@@ -348,7 +348,7 @@ export const TIMELINE: DatedEvent[] = [
     date: '2026-12-19',
     title: 'Frame pricing lowered and VOUCH opcode merged',
     description:
-      'On December 18 and 19, EIP-8141 lowered base cost to 9,000 gas (PR #12966), excluded frame data costs from MAX_VERIFY_GAS (PR #12617), and cut the protocol-verifier proof floor to 48 gas/byte (PR #12919). EIP-8565 (VOUCH opcode, PR #12965) merged for hegota-devnet-1, and ethereum/lean-sphincs tagged v0.1.',
+      'EIP-8141 cut base cost to 9,000 gas, excluded data from MAX_VERIFY_GAS, and lowered the proof floor to 48 gas/byte. EIP-8565 (VOUCH) merged and lean-sphincs tagged v0.1.',
     sources: [
       pr(12966),
       pr(12617),
@@ -365,14 +365,14 @@ export const TIMELINE: DatedEvent[] = [
     date: '2026-12-21',
     title: 'hegota-devnet-1 launch (Dec 21 to 23)',
     description:
-      'Second joint CL+EL Hegotá devnet carrying RLP + 40-byte SHAKE256 signing hashes, 160-bit leanSPHINCS and leanXMSS, 9,000 base cost, 48 gas/byte proof floor, and VOUCH (EIP-8565).',
+      'Second joint CL+EL Hegotá devnet with 160-bit leanSPHINCS and leanXMSS, lower frame pricing, and VOUCH (EIP-8565).',
     sources: [call('acde', 251, '00:27:09'), devnetSpec('hegota-devnet-1')],
   },
   {
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Target for Hegotá spec freeze (if safe) and the SSZ vs RLP decision, following a final round the week of December 21 on EIP-8563 (keccak-f, default in) and additional verifiers (default out).',
+      'Target for Hegotá spec freeze and the SSZ vs RLP decision, after a final week-of-Dec-21 check on EIP-8563 (keccak-f) and extra verifiers.',
     sources: [
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:17:46'),
