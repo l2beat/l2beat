@@ -1,5 +1,6 @@
 import type { ProjectDefiCategory, ProjectRedWarning } from '@l2beat/config'
 import type { ProjectId } from '@l2beat/shared-pure'
+import { PARTIES } from '~/components/parties/partiesUi'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
@@ -7,6 +8,7 @@ import { env } from '~/env'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { getProjectOssification } from '~/server/features/projects/ossification/getProjectOssification'
+import { resolvePartySources } from '~/server/features/projects/resolvePartySources'
 import { ps } from '~/server/projects'
 import type { SsrHelpers } from '~/trpc/server'
 import { manifest } from '~/utils/Manifest'
@@ -67,6 +69,7 @@ export async function getDefiProjectEntry(
     slug,
     select: ['display', 'statuses', 'defiInfo'],
     optional: [
+      'parties',
       'contracts',
       'permissions',
       'tvsConfig',
@@ -156,6 +159,7 @@ export async function getDefiProjectEntry(
     sections.push(gardenCropsSection)
   }
 
+  const sovereigntyIndex = sections.length
   if (
     project.display.detailedDescription ||
     (project.display.references && project.display.references.length > 0)
@@ -278,6 +282,18 @@ export async function getDefiProjectEntry(
         id: 'contracts',
         title: 'Smart contracts',
         discoUi,
+      },
+    })
+  }
+
+  if (project.parties) {
+    sections.splice(sovereigntyIndex, 0, {
+      type: 'PartiesSection',
+      props: {
+        id: PARTIES.sectionId,
+        title: PARTIES.title,
+        parties: resolvePartySources(project.parties, sections),
+        isUnderReview,
       },
     })
   }

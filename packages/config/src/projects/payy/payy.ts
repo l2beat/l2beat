@@ -18,17 +18,13 @@ import {
 import { BADGES } from '../../common/badges'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { ScalingProject } from '../../internalTypes'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { payyAdversaries } from './adversaries'
-import { payyRiskSummary } from './riskSummary'
+
+import { payyParties } from './parties'
 
 const discovery = new ProjectDiscovery('payy')
 const archivedAt = UnixTime(1790244000) // 2026-09-24T10:00:00Z, first full hour after the last settlement, network halted since
@@ -256,6 +252,7 @@ export const payy: ScalingProject = {
       multisigStats: discovery.getMultisigStats('PayyMultisig'),
     }),
   },
+  parties: payyParties(discovery.getMultisigStats('PayyMultisig')),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -278,42 +275,18 @@ export const payy: ScalingProject = {
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "The PayyMultisig can instantly upgrade the rollup, and no withdrawal settles without Payy's sole prover.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'Payy ships store updates of a closed app that holds the spending key.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Payy holds the key to every payment link and ramp note it creates.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Withdrawals must be included in a proven state update by the permissioned Payy operators. There is no mechanism for users to exit on Ethereum if the operators halt.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Transaction data is not posted anywhere public, so the state cannot be rebuilt independently.',
-    },
+    software:
+      'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Transaction data is not posted anywhere public, so the state cannot be rebuilt independently.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: payyAdversaries,
-    riskSummary: payyRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides note amounts and owners. Which notes fund which, and every deposit and withdrawal, are public.',
+    },
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('payy', 'upgradesAndGovernance', {
         multisigStats: discovery.getMultisigStats('PayyMultisig'),

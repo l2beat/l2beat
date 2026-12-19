@@ -11,11 +11,7 @@ import { utils } from 'ethers'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -27,8 +23,7 @@ import type {
   ZkMoneyFundingParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zkMoneyAdversaries } from './adversaries'
-import { zkMoneyRiskSummary } from './riskSummary'
+import { zkmoneyParties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoney')
 
@@ -359,6 +354,7 @@ export const zkmoney: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zkmoneyParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     // Kept at the release the cells were rated on while the portals were live.
@@ -403,47 +399,23 @@ export const zkmoney: BaseProject = {
     runsOn: [ProjectId('aztecnetwork')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "The Desktop bundle that holds the user's keys is not rebuilt from the source.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The reviewed release builds no refund and takes no transaction from a server.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. The approved sUSDS image is absent from the documented public downloads. The assessed wallet requires modification to replace zk.money services.',
-      },
-    }),
     // Hosted wallet build on 2026-12-16: 1157d19e, public tag v0.1.32 of
     // aztec-labs-eng/zkmoney. The DAI privacy reference is Desktop v0.5.0.
     // Oxide's enclave image recipe and snapshot service are public since
     // 2026-12 (a534df2f, not rebuilt). The sUSDS image 52b123e5 is in no public ref.
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The Ethereum contracts, wallets, DAI enclave image recipe, frozen-chain snapshot service and circuit sources are public. The refund and resolver verifiers match the published circuits. The DAI enclave image is not rebuilt from its recipe, and the sUSDS enclave image and its source are unpublished. Verification instructions cover the refund and resolver circuits and the DAI and sUSDS tokens pinned by their Ethereum portals.',
-    },
+    software:
+      'The Ethereum contracts, wallets, DAI enclave image recipe, frozen-chain snapshot service and circuit sources are public. The refund and resolver verifiers match the published circuits. The DAI enclave image is not rebuilt from its recipe, and the sUSDS enclave image and its source are unpublished. Verification instructions cover the refund and resolver circuits and the DAI and sUSDS tokens pinned by their Ethereum portals.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: zkMoneyAdversaries,
-    riskSummary: zkMoneyRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides senders, amounts and the link between deposits and withdrawals inside the ledger. Names, deposits and withdrawals are public.',
+    },
+
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'zkmoney',

@@ -12,11 +12,7 @@ import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -26,8 +22,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { RECIPE, tornadoCashAdversaries } from './adversaries'
-import { tornadoCashRiskSummary } from './riskSummary'
+import { RECIPE, tornadoCashAdvice, tornadoCashParties } from './parties'
 
 const discovery = new ProjectDiscovery('tornado-cash')
 
@@ -48,9 +43,6 @@ const BABYJUBJUB_SUBGROUP_ORDER =
   2736030358979909402780800718157159386076813972158567259200215660948447373041n
 const ELLIPTIC_CURVE_BREAK_PASS_RATE =
   1 - Math.exp(-Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER))
-const ELLIPTIC_CURVE_BREAK_PASS_PERCENT = `${Math.round(
-  ELLIPTIC_CURVE_BREAK_PASS_RATE * 100,
-)}%`
 
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
@@ -96,7 +88,6 @@ const tornStaked = discovery.getContractValueBigInt(
 
 // From proposal to execution, the shortest time any governance change takes.
 const governanceDelay = votingDelay + votingPeriod + executionDelay
-const upgradeDelay = formatSeconds(governanceDelay, { fullUnit: true })
 
 const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
@@ -106,7 +97,7 @@ const stakeLockPeriod = formatSeconds(
 // CID from torndao777-eng/classic-ui 4b1fbc4 with verificationSteps-app.md
 // (the DAO's recipe with two download fixes) on 2026-12-10. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
-// reproducibility text is checked.
+// software description is checked.
 const REBUILT_APP_CID =
   'bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace'
 const appCid = contenthashToCid(
@@ -332,6 +323,7 @@ export const tornadoCash: BaseProject = {
       },
     ],
   },
+  parties: tornadoCashParties(governanceDelay),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     anonymitySetEllipticCurveBreak: {
@@ -392,39 +384,16 @@ export const tornadoCash: BaseProject = {
         extractor: 'tornadoCashWithdrawal',
       })),
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
-          description: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient, relayer or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
-    },
+
+    software:
+      'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
-    adversaries: tornadoCashAdversaries(
-      upgradeDelay,
-      REBUILT_APP_CID,
-      ELLIPTIC_CURVE_BREAK_PASS_PERCENT,
-    ),
-    riskSummary: tornadoCashRiskSummary({
-      upgradeDelay,
-    }),
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal. Everything else is public.',
+    },
+    advice: tornadoCashAdvice(REBUILT_APP_CID),
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('tornado-cash', 'upgradesAndGovernance'),
       governanceInfo: {

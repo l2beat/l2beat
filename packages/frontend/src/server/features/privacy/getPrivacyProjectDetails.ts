@@ -2,16 +2,14 @@ import type {
   Milestone,
   PrivacyAttribute,
   PrivacyCategory,
-  PrivacyExitWindow,
-  PrivacyRiskGroup,
-  PrivacySummaryValue,
   ProjectContracts,
   ProjectDiscoveryUpdate,
   ProjectDisplay,
   ProjectGarden,
+  ProjectParties,
   ProjectPermissions,
-  ProjectPrivacyAdversaries,
   ProjectPrivacyApprovedList,
+  ProjectPrivacyInfo,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
   ProjectUpgradesAndGovernance,
@@ -82,17 +80,17 @@ export interface PrivacyProjectDetails {
   ossificationHistory?: OssificationHistory
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
   category: PrivacyCategory
-  exitWindow: PrivacyExitWindow
-  adversaries: ProjectPrivacyAdversaries
+  promise: ProjectPrivacyInfo['promise']
+  advice?: ProjectPrivacyInfo['advice']
+  software: string
+  parties: ProjectParties
   referenceApp?: ProjectPrivacyReferenceApp
-  reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
   ellipticCurveBreakNote: string | undefined
   /** Set when the project's approved list is followed, see `ProjectPrivacyApprovedList`. */
   approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
-  riskSummary?: PrivacyRiskGroup[]
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   attributes: PrivacyAttribute[]
   milestones: Milestone[]
@@ -316,10 +314,11 @@ export async function getPrivacyProjectDetails(
     ossificationHistory: project.ossificationHistory,
     trustedSetups: project.trustedSetups,
     category: project.privacyInfo.category,
-    exitWindow: project.privacyInfo.exitWindow,
-    adversaries: project.privacyInfo.adversaries,
+    promise: project.privacyInfo.promise,
+    advice: project.privacyInfo.advice,
+    software: project.privacyInfo.software,
+    parties: project.parties,
     referenceApp: project.privacyInfo.referenceApp,
-    reproducibility: project.privacyInfo.reproducibility,
     anonymitySetType: getPrivacyAnonymitySetType(project),
     ellipticCurveBreakNote:
       project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
@@ -328,7 +327,6 @@ export async function getPrivacyProjectDetails(
     detailedDescription:
       project.privacyInfo.detailedDescription ??
       project.display.detailedDescription,
-    riskSummary: project.privacyInfo.riskSummary,
     upgradesAndGovernance: project.privacyInfo.upgradesAndGovernance,
     attributes: project.privacyInfo.attributes ?? [],
     milestones: [...(project.milestones ?? [])].sort(

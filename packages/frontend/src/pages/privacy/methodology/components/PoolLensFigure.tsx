@@ -1,4 +1,3 @@
-import type { PrivacyAdversarySentiment } from '@l2beat/config'
 import * as Tabs from '@radix-ui/react-tabs'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
@@ -15,7 +14,6 @@ import { useThemeTokens } from '~/hooks/useThemeTokens'
 import { useTracking } from '~/hooks/useTracking'
 import { cn } from '~/utils/cn'
 import { prepareCanvas } from '~/utils/prepareCanvas'
-import { PRIVACY_ADVERSARY_VERDICT } from '../../adversaries/privacyAdversaryUi'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import type { PrivacyMethodologyFigureData } from '../getPrivacyMethodologyFigureData'
 import { MethodologyFigure } from './MethodologyFigure'
@@ -28,16 +26,17 @@ import {
   type PoolScene,
   stepPoolScene,
 } from './poolLensScene'
-import { getPoolVerdicts } from './poolVerdicts'
-
-type PoolVerdicts = ReturnType<typeof getPoolVerdicts>
+import type { PoolSentiment } from './poolVerdicts'
+import { getPoolVerdicts, POOL_VERDICT } from './poolVerdicts'
 
 import { useFigureAutoplay } from './useFigureAutoplay'
+
+type PoolVerdicts = ReturnType<typeof getPoolVerdicts>
 
 const INTERVAL_MS = 9000
 
 const INITIAL_DESIGN: PoolDesign = {
-  linksDeposit: false,
+  canChangeApp: false,
   traffic: 0.38,
   publicRpc: false,
   viewingKeys: true,
@@ -60,7 +59,7 @@ export function PoolLensFigure({
 
 const caughtShares = new Map<number, number>()
 
-/** Same traffic, same answer: the estimate is a random run. */
+/** Reuse each simulation as the slider moves back and forth. */
 function cachedCaughtShare(traffic: number) {
   const key = Math.round(traffic * 50) / 50
   let share = caughtShares.get(key)
@@ -73,9 +72,9 @@ function cachedCaughtShare(traffic: number) {
 
 function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
   const { step, pick, animate, reducedMotion, containerProps } =
-    useFigureAutoplay(data.adversaries.length, INTERVAL_MS)
+    useFigureAutoplay(data.parties.length, INTERVAL_MS)
   const { track } = useTracking()
-  const adversary = data.adversaries[step] ?? data.adversaries[0]
+  const party = data.parties[step] ?? data.parties[0]
 
   const [design, setDesign] = useState(INITIAL_DESIGN)
   const sceneRef = useRef<PoolScene>(undefined)
@@ -106,8 +105,8 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
     })
   }, [step, reducedMotion])
 
-  if (!adversary) return null
-  const verdict = verdicts[adversary.id]
+  if (!party) return null
+  const verdict = verdicts[party.id]
 
   const change = (next: Partial<PoolDesign>) => {
     pick(step)
@@ -117,17 +116,17 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
   return (
     <Tabs.Root
       {...containerProps}
-      value={adversary.id}
+      value={party.id}
       onValueChange={(id) => {
-        pick(data.adversaries.findIndex((a) => a.id === id))
-        track('tabsChanged', { name: 'privacyPoolAdversary', value: id })
+        pick(data.parties.findIndex((a) => a.id === id))
+        track('tabsChanged', { name: 'privacyPoolParty', value: id })
       }}
     >
       <Tabs.List
         ref={tabsRef}
         className="scrollbar-hide -mx-4 relative flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
       >
-        {data.adversaries.map(({ id, label }, i) => {
+        {data.parties.map(({ id, label }, i) => {
           const current = i === step
           return (
             <Tabs.Trigger
@@ -155,10 +154,10 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
       </Tabs.List>
       {/* One panel that follows the tab, so the canvas is never remounted.
           It holds controls, so it needs no tab stop of its own. */}
-      <Tabs.Content value={adversary.id} tabIndex={-1} className="outline-none">
-        <DesignControl lens={adversary.id} design={design} onChange={change} />
+      <Tabs.Content value={party.id} tabIndex={-1} className="outline-none">
+        <DesignControl lens={party.id} design={design} onChange={change} />
         <PoolCanvas
-          lens={adversary.id}
+          lens={party.id}
           design={design}
           scene={scene}
           running={animate}
@@ -169,35 +168,35 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
             data={data}
             verdicts={verdicts}
             visited={visited}
-            selected={adversary.label}
+            selected={party.label}
           />
           <div
-            key={adversary.id}
+            key={party.id}
             className="motion-safe:fade-in motion-safe:slide-in-from-bottom-1 min-w-0 flex-1 motion-safe:animate-in motion-safe:duration-300"
           >
             <p className="font-bold text-label-value-16">
-              {adversary.label}:{' '}
+              {party.label}:{' '}
               <SentimentText
                 key={verdict.sentiment}
                 sentiment={verdict.sentiment}
                 vibrant
                 className="motion-safe:fade-in font-bold motion-safe:animate-in"
               >
-                {PRIVACY_ADVERSARY_VERDICT[verdict.sentiment]}
+                {POOL_VERDICT[verdict.sentiment]}
               </SentimentText>
             </p>
             <p className="mt-1 text-paragraph-14">{verdict.sees}</p>
             {verdict.inheritedFrom && (
               <InheritedNote
-                label={adversary.label}
+                label={party.label}
                 from={
-                  data.adversaries.find((a) => a.id === verdict.inheritedFrom)
+                  data.parties.find((a) => a.id === verdict.inheritedFrom)
                     ?.label ?? ''
                 }
                 sentiment={verdict.sentiment}
                 onGo={() =>
                   pick(
-                    data.adversaries.findIndex(
+                    data.parties.findIndex(
                       (a) => a.id === verdict.inheritedFrom,
                     ),
                   )
@@ -205,7 +204,7 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
               />
             )}
             <p className="mt-1 text-paragraph-13 text-secondary">
-              {adversary.label} {adversary.text}
+              {party.label} {party.text}
             </p>
           </div>
         </div>
@@ -214,7 +213,7 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
   )
 }
 
-/** The one design choice the current adversary's verdict depends on. */
+/** The one design choice the current party's verdict depends on. */
 function DesignControl({
   lens,
   design,
@@ -226,21 +225,21 @@ function DesignControl({
 }) {
   let control: ReactNode
   switch (lens) {
-    case 'publicObserver':
+    case 'app':
       control = (
         <Choice
-          name="privacyPoolLinkage"
-          label="Withdrawals can be linked to their deposit"
-          value={design.linksDeposit}
+          name="privacyPoolDelivery"
+          label="The provider can change the app you run"
+          value={design.canChangeApp}
           options={[
             [false, 'No'],
             [true, 'Yes'],
           ]}
-          onChange={(linksDeposit) => onChange({ linksDeposit })}
+          onChange={(canChangeApp) => onChange({ canChangeApp })}
         />
       )
       break
-    case 'chainAnalyst':
+    case 'public':
       control = (
         <label className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-semibold text-label-value-13">
@@ -262,7 +261,7 @@ function DesignControl({
         </label>
       )
       break
-    case 'networkObserver':
+    case 'servers':
       control = (
         <Choice
           name="privacyPoolConnection"
@@ -276,11 +275,11 @@ function DesignControl({
         />
       )
       break
-    case 'privilegedInsider':
+    case 'keyholders':
       control = (
         <Choice
           name="privacyPoolViewingKeys"
-          label="The operator holds viewing keys"
+          label="The protocol grants a viewing key"
           value={design.viewingKeys}
           options={[
             [false, 'No'],
@@ -290,7 +289,7 @@ function DesignControl({
         />
       )
       break
-    case 'futureAdversary':
+    case 'codebreaker':
       control = (
         <Choice
           name="privacyPoolNoteCrypto"
@@ -324,13 +323,13 @@ function InheritedNote({
 }: {
   label: string
   from: string
-  sentiment: PrivacyAdversarySentiment
+  sentiment: PoolSentiment
   onGo: () => void
 }) {
   return (
     <p className="motion-safe:fade-in mt-1 text-label-value-13 text-secondary motion-safe:animate-in">
       <SentimentText sentiment={sentiment} vibrant className="font-bold">
-        {`${PRIVACY_ADVERSARY_VERDICT[sentiment]} anyway:`}
+        {`${POOL_VERDICT[sentiment]} anyway:`}
       </SentimentText>{' '}
       the {label.toLowerCase()} sees everything the {from.toLowerCase()} sees.{' '}
       <button
@@ -443,19 +442,19 @@ function VerdictRosette({
 }) {
   const rosette = useRosetteTooltipContext()
   const setSelected = rosette?.setSelectedRisk
-  const shown = data.adversaries.map(({ id }, i) =>
+  const shown = data.parties.map(({ id }, i) =>
     visited.has(i) ? verdicts[id].sentiment : undefined,
   )
   const key = shown.join()
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for the shown verdicts
   const values: RosetteValue[] = useMemo(
     () =>
-      data.adversaries.map(({ label }, i) => {
+      data.parties.map(({ label }, i) => {
         const sentiment = shown[i]
         return sentiment
           ? {
               name: label,
-              value: PRIVACY_ADVERSARY_VERDICT[sentiment],
+              value: POOL_VERDICT[sentiment],
               sentiment,
             }
           : { name: label, value: 'Not seen yet', sentiment: 'neutral' }
@@ -464,7 +463,7 @@ function VerdictRosette({
   )
   const value = values.find((v) => v.name === selected)
 
-  // The rosette clears its selection on scroll; keep the current adversary.
+  // The rosette clears its selection on scroll; keep the current party.
   const current = rosette?.selectedRisk
   useEffect(() => {
     if (current !== value) setSelected?.(value)

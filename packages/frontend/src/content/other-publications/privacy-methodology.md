@@ -1,7 +1,7 @@
 ---
 title: "How we assess privacy protocols"
 shortTitle: "Privacy methodology"
-description: "The privacy promise, the adversaries each protocol is tested against, the verdicts and the other columns of the privacy summary."
+description: "How Sovereignty measures who can see private activity, stop ordinary use or take control of funds."
 publishedOn: "2026-10-20"
 authorId: l2beat_research
 tag: Research

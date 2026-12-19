@@ -2,15 +2,10 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { strk20Adversaries } from './adversaries'
-import { strk20RiskSummary } from './riskSummary'
+import { strk20Advice, strk20Parties } from './parties'
 
 const STRK20_POOL = {
   chain: 'starknet',
@@ -147,6 +142,7 @@ export const strk20: BaseProject = {
       type: 'general',
     },
   ],
+  parties: strk20Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -213,43 +209,20 @@ export const strk20: BaseProject = {
     trackedOn: ['starknet'],
     tokens: getPrivacyTokens(),
     zkCatalogId: ProjectId('stwo'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "The prover and discovery service are open and self-hostable. StarkWare's permissioned sequencer alone checks client proofs and includes pool transactions, so users cannot exit without it.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble's store build matches a rebuild of its tag.",
-    },
+    software:
+      "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble’s release zip matches a rebuild of its tag.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: strk20Adversaries,
-    riskSummary: strk20RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides amounts, senders and the link between deposit and withdrawal inside the pool. The first payment to each new contact is public.',
+    },
+    advice: strk20Advice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('strk20', 'upgradesAndGovernance'),
     },

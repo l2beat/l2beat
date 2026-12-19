@@ -1,58 +1,32 @@
-zk.money on Aztec v5 let users send DAI privately and move it into sUSDS savings. Funds are escrowed on Ethereum. Names, deposits and withdrawals are public.
+zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Both Ethereum portals froze when Aztec switched to v6. Deposits revert. You can recover existing balances only through refunds.
 
-Every withdrawal and refund needs a zk proof and a signature from a live AWS Nitro enclave (TEE). Each pool's enclave decrypts and reads the operations it handles. Aztec Labs controls names and the contract lists the released wallets use.
+### Recovering funds
 
-The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signer co-signs it. Stealing escrowed funds requires both layers to fail, while a failure of either breaks privacy.
+Desktop 0.5.0 cannot request a refund. In the [recovery client](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/sdk/src/services/migration/sourceGenerationRuntime.ts#L49-L72), you choose an Ethereum payout or migration to zk.money on Aztec v6. Your passkey authorizes a different payout contract for each route. The client reads its address from a list controlled by Aztec Labs.
 
-### Flow
+For a note refund, the portal checks that you held unspent notes at the freeze. It also requires a registered enclave’s signature. The enclave is an isolated program on AWS Nitro that reads the refund it signs. The refund amount becomes public on Ethereum.
 
-1. **Deposit.** You fund an L1 deposit address called a SIPA, and anyone can sweep it into the portal. USDC and USDT are swapped to DAI through Curve. After fees, an Inbox message credits private notes on Aztec. Reusing a SIPA links its deposits.
-2. **Pay.** You add a name as a contact, and the wallet reads its Aztec address from the onchain registry and sends a private transfer.
-3. **Withdraw.** Aztec proves the withdrawal message, an enclave co-signs it and the portal pays out DAI on Ethereum. A swap escrow can instead pay out USDC, USDT or ETH, and give a fresh recipient ETH for gas.
+### Choosing a recovery node
 
-### Keys
+To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54) under Settings → Endpoints to the local URL printed by the service. Changing it starts a fresh scan. The wallet checks which notes you held at the freeze and whether you had spent them.
 
-Accounts sign with a passkey. The released wallet requires a registered name to access an account on a new device.
+### Who can sign?
 
-### App
-The ratings cover DAI payments and sUSDS savings.
+You can run the DAI signer on AWS Nitro. The public archive lacks the version approved for sUSDS, so holders depend on the existing signers.
 
-The Desktop release runs local code. Its endpoint settings accept the user's own Aztec node, Ethereum endpoint and DAI enclave. The sUSDS enclave address is always fetched from Aztec Labs among other addresses in two unsigned contract lists. Replacing them can redirect future deposits and payments.
+### What remains public?
 
-The hosted wallet reloads code on every visit. Its owner can read viewing keys and request harmful passkey signatures through misleading prompts.
+Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings also published the DAI and share amounts through the same escrow. The resolver operator could associate payments made through a name with its owner.
 
-Independent operation remains untested. It requires a modified Desktop build without screening, pointed at self-hosted contract lists. Users would submit Ethereum transactions themselves and register an approved enclave on AWS. New names still require Aztec Labs' signature. The [enclave guide](https://docs.zk.money/docs/run-an-enclave) describes image downloads and registration.
+### Historical fees and limits
 
-### Savings
-Savings hold sUSDS in a second portal with its own L2 token and enclave. A move in withdraws DAI to a deterministic SkyEscrow, which converts it through USDS into sUSDS shares and deposits them into the sUSDS portal. A move out reverses both legs into the DAI portal. Each move publishes its DAI and share amounts, tied by the escrow. The wallet moves sUSDS only to and from the user's own DAI balance.
+A DAI sweep paid {{depositFee}}, or {{registrationSweepFee}} when claiming a name. Registration cost {{registrationFee}} by default, including its sweep fee.
 
-### Names
-Tags such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
-- **L1 deposits:** ENS-compatible wallets resolve a tag to a deposit address through the recipient's chosen resolver operator. The default is a centralized resolver who can link deposits to their tag.
-- **L2 transfers:** wallets read the registered Aztec address when a tag is added as a contact.
+The DAI portal took {{fpcFundingCut}} from deposits and ordinary withdrawals to sponsor Aztec fees. The sUSDS portal took {{susdsFpcFundingCut}}.
 
-Name claims need the domain owner's signature. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
+DAI deposits shared {{depositLimit}} of capacity, refilling over {{depositRefillTime}}. sUSDS deposits shared {{susdsDepositLimit}}, refilling over {{susdsDepositRefillTime}}.
 
-### Resolver
-For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. The assessed wallet can derive its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. Users can choose a custom operator for name payments.
-
-### Exits
-
-**Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portal, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum and use proofs without zero knowledge.
-
-### Compliance
-The assessed wallet sends Ethereum addresses to Predicate through zk.money for screening. Funding a deposit SIPA directly sends none. The relayer screens token movements against OFAC and optionally Predicate, and self-submitted sweeps and withdrawals skip it. Screening happens only in these offchain services.
-
-### Fees and limits
-A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name. Registration costs {{registrationFee}} by default, including its sweep fee.
-
-The DAI portal takes {{fpcFundingCut}} from deposits and ordinary withdrawals to sponsor Aztec fees. The sUSDS portal takes {{susdsFpcFundingCut}}.
-
-Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. Modified code can pay with the account's own Fee Juice.
-
-DAI deposits share {{depositLimit}} of capacity, refilling over {{depositRefillTime}}. sUSDS deposits share {{susdsDepositLimit}}, refilling over {{susdsDepositRefillTime}}.
-
-DAI deposits, payments and withdrawals are capped at {{transactionAmountCap}} each. sUSDS deposits and withdrawals are capped at {{susdsTransactionAmountCap}} each.
+DAI deposits, payments and withdrawals were capped at {{transactionAmountCap}} each. sUSDS deposits and withdrawals were capped at {{susdsTransactionAmountCap}} each.
 
 ### Source verification
-The [token verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits.
+The [token verification steps](https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits.

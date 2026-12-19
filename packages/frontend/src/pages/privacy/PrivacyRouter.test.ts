@@ -1,4 +1,3 @@
-import type { ProjectPrivacyAdversaries } from '@l2beat/config'
 import { type InMemoryCache, ProjectId } from '@l2beat/shared-pure'
 import { expect, mockObject } from 'earl'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -58,8 +57,6 @@ function createRouter() {
   return createPrivacyRouter(manifest, async () => '<html />', cache)
 }
 
-const RISK = { value: 'Value', sentiment: 'good', description: '' } as const
-
 /** Only the heading is asserted: the renderer's own test covers the content. */
 const ENTRY: ProjectPrivacyEntry = {
   id: ProjectId('tornado-cash'),
@@ -80,13 +77,8 @@ const ENTRY: ProjectPrivacyEntry = {
   attributes: [],
   trackedOn: [],
   scalingProjects: [],
-  exitWindow: {
-    ...RISK,
-    channels: { onchain: RISK, app: RISK, servers: RISK },
-    walkawayTest: { passed: true },
-  },
-  trustedSetup: { ...RISK, risk: 'green', label: RISK.value },
-  reproducibility: RISK,
+  promise: 'Hides the link.',
+  sovereignty: [],
   summary: {
     totalValueLockedUsd: undefined,
     totalValueLockedChange7d: undefined,
@@ -95,20 +87,5 @@ const ENTRY: ProjectPrivacyEntry = {
   isUnderReview: false,
   recentUpdatesCount: 0,
   warnings: {},
-  // Every privacy project has one; the risk profile is derived from it.
-  sections: [
-    {
-      type: 'PrivacyAdversariesSection',
-      props: {
-        id: 'privacy-adversaries',
-        title: 'Privacy',
-        adversaries: {
-          promise: { protects: 'linkage', text: '' },
-          adversaries: [],
-          fields: [],
-          cells: {} as ProjectPrivacyAdversaries['cells'],
-        },
-      },
-    },
-  ],
+  sections: [],
 }

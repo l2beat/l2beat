@@ -8,7 +8,7 @@ A note is a private record of ETH, published only as a hash of its value, its ow
 
 ### Deposit addresses
 
-A deposit address is an ordinary address derived from the user's keys. Anyone can pay it, and anyone can sweep its balance into the pool as a note for that user. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature over it by the payee's view key.
+A deposit address is an ordinary address derived from the user's keys. Anyone can pay it, and anyone can sweep its balance into the pool as a note for that user. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature over it by the payee's view key. These addresses release only ETH. Other tokens sent there are stuck.
 
 ### Flow
 
@@ -19,11 +19,13 @@ A deposit address is an ordinary address derived from the user's keys. Anyone ca
 
 ### Keys
 
-All keys derive from one signature of the user's wallet over a fixed message, so whoever obtains that signature controls the funds. Contract wallets cannot sign in. A Tacit address holds the public key of the signature-derived key. It also holds three pool keys: one that checks spends, one behind each note's nullifier and one that payers encrypt memos to. A .wei, .gwei or .eth name can publish the address onchain in its `finance.tacit` text record, so payers can pay the name. Deposit addresses can be found again from the keys alone. Sign-in also takes a pasted 64-character key in place of the signature.
+The app derives every key from one wallet signature over a fixed message. Anyone with that signature controls the funds. Contract wallets cannot sign in. A Tacit address holds the public key of the signature-derived key. Three more keys handle spend checks, note nullifiers and memo encryption. A .wei, .gwei or .eth name can publish the address onchain in its `finance.tacit` text record, so payers can pay the name. Deposit addresses can be found again from the keys alone. Sign-in also takes a pasted 64-character key in place of the signature.
 
 ### App
 
-anon.wei is one HTML page stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitPay8244 contract below. Save it from your own node with `cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html`, check that the file's sha256 is `3b94ab980316470756345dd754cd212dde57067e0ef95dce1531fcaecfde9c08` and serve it from localhost. Its sign-in note sends users to anon.wei.limo, which serves whichever version the Z DAO names. The page checks the proving files against pinned hashes.
+anon.wei is one HTML page stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitPay8244 contract below. Read it from your own node with `cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html`. Check that the file’s SHA-256 is `3b94ab980316470756345dd754cd212dde57067e0ef95dce1531fcaecfde9c08` and serve it from localhost. Its sign-in note sends users to anon.wei.limo, which serves whichever version the Z DAO names. The page checks the proving files against pinned hashes.
+
+### Recognizing withdrawals
 
 The page fills every unused output of a transaction with a dummy note of zero value, while other apps, such as tacit.finance, leave it empty. Onchain, each transaction therefore shows whether anon.wei made it. Sweeps of deposit addresses fill one output in every app, so anon.wei's withdrawals hide among anon.wei's deposits and all sweeps.
 

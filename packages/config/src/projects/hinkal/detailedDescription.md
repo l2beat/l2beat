@@ -15,7 +15,7 @@ Balances are notes, published only as hashes in one tree for all tokens. Spendin
 
 ### Keys
 
-The wallet derives its public accounts and one private account from a recovery phrase. The nullifying key finds the user's notes, decrypts them and computes their nullifiers. The spending key signs each spend on the device. A wallet created with a Google account keeps its encrypted recovery phrase on Hinkal's server.
+The wallet derives its public accounts and one private account from a recovery phrase. The nullifying key finds the user's notes, decrypts them and computes their nullifiers. The spending key signs each spend on the device. A wallet created with a Google account keeps its encrypted recovery phrase on Hinkal's server. Losing the recovery phrase can leave the funds inaccessible.
 
 ### App
 

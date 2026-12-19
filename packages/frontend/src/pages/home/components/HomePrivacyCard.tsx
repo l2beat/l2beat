@@ -1,6 +1,7 @@
 import { formatCurrency } from '@l2beat/shared-pure'
+import { PartiesCell } from '~/components/parties/PartiesCell'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { PrivacyIcon } from '~/icons/pages/Privacy'
-import { PrivacyRosetteCell } from '~/pages/privacy/rosette/PrivacyRosetteCell'
 import type { HomePrivacyData } from '~/server/features/home/getHomePrivacyData'
 import { HOME_CELL_LINK_CLASS } from '../homeStyles'
 import { HomeSparkline } from './charts/HomeSparkline'
@@ -70,12 +71,12 @@ export function HomePrivacyCard({
         columns={[
           {
             id: 'privacy',
-            header: 'Privacy',
+            header: PARTIES.title,
             align: 'center',
             middle: true,
             cell: (protocol) => (
-              <PrivacyRosetteCell
-                adversaries={protocol.adversaries}
+              <PartiesCell
+                values={protocol.parties}
                 href={protocol.href}
                 isUnderReview={protocol.isUnderReview}
                 iconClassName="md:size-6"

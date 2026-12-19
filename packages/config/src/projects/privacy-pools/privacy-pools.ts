@@ -10,11 +10,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -24,8 +20,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyPoolsAdversaries } from './adversaries'
-import { privacyPoolsRiskSummary } from './riskSummary'
+import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
 
@@ -194,6 +189,7 @@ export const privacyPools: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsParties(multisigStats),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {
@@ -274,38 +270,15 @@ export const privacyPools: BaseProject = {
       sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
       extractor: 'privacyPoolsRootUpdated',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The verifiers' keys and Ambire's release zip rebuild from public source and match what runs.",
-    },
+    software:
+      'The verification keys and Ambire’s extension files match a rebuild from public source.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
-    adversaries: privacyPoolsAdversaries,
-    riskSummary: privacyPoolsRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal, for deposits the ASP approves. Everything else is public.',
+    },
+    advice: privacyPoolsAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-pools', 'upgradesAndGovernance', {
         multisigStats,

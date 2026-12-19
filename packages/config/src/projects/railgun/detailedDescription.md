@@ -1,6 +1,6 @@
-Railgun lets the user shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Sender, recipient, token and amount stay hidden inside the pool, including which shield funds which unshield. Shields and unshields are public.
+You shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Sender, recipient, token and amount stay hidden inside the pool, including which shield funds which unshield. Shields and unshields are public.
 
-No operator holds a key into the pool. RAIL stakers govern the core contract through a DAO, whose upgrades wait {{executionDelay}}, and two key setters stage the verification keys its votes authorize. Leaving is permissionless: the user can submit their own unshield at any time.
+No operator holds a key into the pool. RAIL stakers govern the core contract through a DAO. Upgrades wait {{executionDelay}}. Two key setters stage the verification keys that voters authorize. A pause can block withdrawals.
 
 ### Architecture
 
@@ -15,19 +15,23 @@ Balances are encrypted notes in a public tree of commitments. Spending a note pu
 
 ### Keys
 
-The user's wallet derives spending and viewing keys from a recovery phrase. The user can share a read-only viewing key, which discloses all their private transactions.
+The user's wallet derives spending and viewing keys from a recovery phrase. The user can share a read-only viewing key, which discloses all their private transactions. Losing the spending key and its recovery phrase leaves the balance inaccessible.
 
 ### App
 
-The app sends its traffic over built-in Tor, each sensitive call on its own circuit. It builds Private Proofs of Innocence (PPoI) from a local copy of the lists. Instead of a broadcaster, the user can submit from a public account that pays the gas. On Ethereum, a public account without ETH can submit too, and the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
+RailOxide routes sensitive calls over separate Tor circuits. It builds Private Proofs of Innocence (PPoI) from local copies of screening lists. You can submit from a public account that pays for gas. On Ethereum, a public account without ETH can submit too, and the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
 
 ### Swaps
 
-The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh swap account as its adapter. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order, which the app sends over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account ties the setup to the swap, and an unfilled order to the later spend of its notes.
+The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order. The app sends it over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account links the delegation to the swap. Published nullifiers link unfilled orders to later spends.
 
 ### Compliance
 
-Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI, and a transaction the user submits directly skips the check.
+Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI. RailOxide checks the status of each note before selecting it for a payment or unshield.
+
+### If the list service disappears
+
+The contract checks a proof of ownership and a note’s inclusion in the pool. It requires no PPoI. A separate client can recover notes from your phrase and Ethereum logs. The recipient may also need that client to spend the payment. Anyone can see which account submits each transaction. Paying gas from the wallet that shielded the funds can link it to the withdrawal.
 
 ### Fees
 

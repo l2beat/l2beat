@@ -9,11 +9,9 @@ import {
 
 interface Props {
   app: PrivacyReferenceApp
-  /** The privacy section, which lists the commit and the other apps. */
-  href: string
 }
 
-export function PrivacyReferenceAppStat({ app, href }: Props) {
+export function PrivacyReferenceAppStat({ app }: Props) {
   const notes = getReferenceAppNotes(app)
 
   return (
@@ -23,7 +21,14 @@ export function PrivacyReferenceAppStat({ app, href }: Props) {
       valueClassName="flex flex-col gap-0.5 max-md:items-end"
       value={
         <>
-          <a href={href} className="flex items-center gap-1.5 hover:underline">
+          <a
+            href={`#${REFERENCE_APP.detailsId}`}
+            onClick={() => {
+              const details = document.getElementById(REFERENCE_APP.detailsId)
+              if (details instanceof HTMLDetailsElement) details.open = true
+            }}
+            className="flex items-center gap-1.5 hover:underline"
+          >
             <img
               src={app.iconUrl}
               alt=""

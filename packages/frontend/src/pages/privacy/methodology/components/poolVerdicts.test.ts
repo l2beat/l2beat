@@ -1,10 +1,14 @@
-import type { PrivacyAdversarySentiment } from '@l2beat/config'
 import { expect } from 'earl'
-import type { Lens, PoolDesign } from './poolLensScene'
+import {
+  estimateCaughtShare,
+  type Lens,
+  type PoolDesign,
+} from './poolLensScene'
+import type { PoolSentiment } from './poolVerdicts'
 import { getPoolVerdicts } from './poolVerdicts'
 
 const PRIVATE: PoolDesign = {
-  linksDeposit: false,
+  canChangeApp: false,
   traffic: 1,
   publicRpc: false,
   viewingKeys: false,
@@ -19,21 +23,21 @@ function sentiments(design: Partial<PoolDesign>, caughtShare = 0) {
 }
 
 describe(getPoolVerdicts.name, () => {
-  it('rates every adversary good for a private pool', () => {
+  it('rates every party good for a private pool', () => {
     expect(sentiments({})).toEqual({
-      publicObserver: 'good',
-      chainAnalyst: 'good',
-      networkObserver: 'good',
-      privilegedInsider: 'good',
-      futureAdversary: 'good',
+      app: 'good',
+      public: 'good',
+      servers: 'good',
+      keyholders: 'good',
+      codebreaker: 'good',
     })
   })
 
   const flags: [keyof PoolDesign, Lens[]][] = [
-    ['linksDeposit', ['publicObserver', 'chainAnalyst', 'futureAdversary']],
-    ['publicRpc', ['networkObserver']],
-    ['viewingKeys', ['privilegedInsider']],
-    ['ellipticCurves', ['futureAdversary']],
+    ['canChangeApp', ['app']],
+    ['publicRpc', ['servers']],
+    ['viewingKeys', ['keyholders']],
+    ['ellipticCurves', ['codebreaker']],
   ]
   for (const [flag, bad] of flags) {
     it(`${flag} makes ${bad.join(', ')} bad and nobody else`, () => {
@@ -45,7 +49,7 @@ describe(getPoolVerdicts.name, () => {
   }
 
   describe('timing', () => {
-    const cases: [number, PrivacyAdversarySentiment][] = [
+    const cases: [number, PoolSentiment][] = [
       [0, 'good'],
       [0.0099, 'good'],
       [0.01, 'warning'],
@@ -54,35 +58,29 @@ describe(getPoolVerdicts.name, () => {
       [1, 'bad'],
     ]
     for (const [caughtShare, expected] of cases) {
-      it(`rates the chain analyst ${expected} when ${caughtShare} of withdrawals are caught`, () => {
-        expect(sentiments({}, caughtShare).chainAnalyst).toEqual(expected)
+      it(`rates the public ${expected} when ${caughtShare} of withdrawals are caught`, () => {
+        expect(sentiments({}, caughtShare).public).toEqual(expected)
       })
     }
   })
 
-  describe('a stronger adversary is never better than a weaker one', () => {
-    it('the chain analyst inherits a linkable deposit from the public observer', () => {
-      const { chainAnalyst } = getPoolVerdicts(
-        { ...PRIVATE, linksDeposit: true },
-        0,
-      )
-      expect(chainAnalyst.sentiment).toEqual('bad')
-      expect(chainAnalyst.inheritedFrom).toEqual('publicObserver')
-    })
+  it('Codebreaker inherits timing leaks from Public', () => {
+    const { codebreaker } = getPoolVerdicts(PRIVATE, 0.1)
+    expect(codebreaker.sentiment).toEqual('warning')
+    expect(codebreaker.inheritedFrom).toEqual('public')
+  })
+  it('keeps the stronger cryptographic verdict', () => {
+    const { codebreaker } = getPoolVerdicts(
+      { ...PRIVATE, ellipticCurves: true },
+      0.1,
+    )
+    expect(codebreaker.sentiment).toEqual('bad')
+    expect(codebreaker.inheritedFrom).toEqual(undefined)
+  })
+})
 
-    it('the future adversary inherits timing leaks from the chain analyst', () => {
-      const { futureAdversary } = getPoolVerdicts(PRIVATE, 0.1)
-      expect(futureAdversary.sentiment).toEqual('warning')
-      expect(futureAdversary.inheritedFrom).toEqual('chainAnalyst')
-    })
-
-    it('keeps its own verdict when that is at least as bad', () => {
-      const { chainAnalyst, futureAdversary } = getPoolVerdicts(
-        { ...PRIVATE, linksDeposit: true, ellipticCurves: true },
-        0.5,
-      )
-      expect(chainAnalyst.inheritedFrom).toEqual(undefined)
-      expect(futureAdversary.inheritedFrom).toEqual(undefined)
-    })
+describe(estimateCaughtShare.name, () => {
+  it('renders the same timing estimate on the server and client', () => {
+    expect(estimateCaughtShare(0.38)).toEqual(estimateCaughtShare(0.38))
   })
 })

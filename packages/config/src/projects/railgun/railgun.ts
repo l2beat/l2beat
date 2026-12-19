@@ -11,11 +11,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -28,8 +24,7 @@ import {
 } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { railgunAdversaries } from './adversaries'
-import { railgunRiskSummary } from './riskSummary'
+import { railgunAdvice, railgunParties } from './parties'
 
 const discovery = new ProjectDiscovery('railgun')
 
@@ -263,6 +258,10 @@ export const railgun: BaseProject = {
       },
     ],
   },
+  parties: railgunParties({
+    upgradeDelay: executionStartOffset,
+    keySetterAuthorized,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -349,48 +348,21 @@ export const railgun: BaseProject = {
       // to backfill before the first deployment of the sampler.
       sinceTimestamp: UnixTime(1788134400), // 2026-08-31T00:00:00Z
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: keySetterAuthorized
-          ? {
-              ...PRIVACY_EXIT_WINDOW.none,
-              description:
-                'A vote has authorized a key setter, whose owner can install its staged verification keys at once.',
-            }
-          : {
-              ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
-              description: `RAIL stakers can upgrade the pool or authorize a key setter by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} from its call before it can execute.`,
-            },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'RailOxide rebuilds from public source, and masking its updates in Flatpak keeps the reviewed release.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "A swap through NEAR Intents pays a deposit address that only 1Click's signed quote vouches for, and 1Click holds the funds until it delivers.",
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally. RailOxide's release rebuilds from its tag.",
-    },
+
+    software:
+      "The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally. RailOxide's release rebuilds from its tag.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: railgunAdversaries(
-      formatSeconds(executionStartOffset, { fullUnit: true }),
-    ),
-    riskSummary: railgunRiskSummary({
-      executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
-    }),
+    promise: {
+      protects: 'linkage',
+      text: 'Hides everything inside the pool, including which shield funds which unshield. Shields and unshields are public.',
+    },
+    advice: railgunAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
       governanceInfo: {

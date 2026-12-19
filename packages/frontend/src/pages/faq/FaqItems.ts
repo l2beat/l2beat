@@ -24,7 +24,7 @@ const items: { question: string; answer: string | string[] }[] = [
     answer: [
       '- **[Layer 2s](/layer2s/summary)** - risk analysis, Stages, value secured, activity, liveness and costs of Ethereum scaling projects.',
       '- **[Interop](/interop/summary)** - how value moves across chains: cross-chain volumes and flows, protocols compared by bridge type, token frameworks and intent bridges.',
-      '- **[Privacy](/privacy/summary)** - reviews of privacy protocols on Ethereum: what each one hides and from whom, anonymity sets, trusted setups and exit windows, alongside value locked, volume and deposit and withdrawal counts.',
+      '- **[Privacy](/privacy/summary)** - compare Ethereum privacy protocols by what they hide, Sovereignty, anonymity sets, value locked and transaction volume.',
       '- **[ZK Catalog](/zk-catalog)** - the ZK proving systems used by blockchain projects, including their trusted setups and onchain verifiers.',
     ],
   },
@@ -142,9 +142,8 @@ const items: { question: string; answer: string | string[] }[] = [
   {
     question: 'How do you assess privacy protocols?',
     answer: [
-      'We analyze privacy protocols on Ethereum through the CROPS principles: censorship resistance, open source, privacy and security. For each protocol the [Privacy page](/privacy/summary) shows how well it protects you against different adversaries.',
-      'We also check whether a protocol passes the **walkaway test**, meaning users can still fully use it if every centralized participant disappears.',
-      'The [privacy methodology](/publications/privacy-methodology) explains the adversaries, the verdicts and every column of the Privacy page.',
+      'The [Privacy page](/privacy/summary) compares projects that hide the same information. Sovereignty shows who can see that information, interrupt ordinary use or take control of funds.',
+      'The [privacy methodology](/publications/privacy-methodology) explains the five parties, the colours and the steps each assessment assumes.',
     ],
   },
   {

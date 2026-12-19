@@ -26,13 +26,12 @@ import type { LivenessSectionProps } from './liveness/LivenessSection'
 import type { MarkdownSectionProps } from './MarkdownSection'
 import type { MilestonesAndIncidentsSectionProps } from './MilestonesAndIncidentsSection'
 import type { ExtendedProjectSectionProps } from './ProjectSection'
+import type { PartiesSectionProps } from './parties/PartiesSection'
 import type { PermissionsSectionProps } from './permissions/PermissionsSection'
-import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
 import type { PrivacyApprovedListSectionProps } from './privacy/PrivacyApprovedListSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
-import type { PrivacyExitWindowSectionProps } from './privacy/PrivacyExitWindowSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
 import type { ProgramHashesSectionProps } from './program-hashes/ProgramHashesSection'
 import type { RiskAnalysisSectionProps } from './RiskAnalysisSection'
@@ -90,7 +89,7 @@ export type SectionId =
   | 'privacy-approved-list'
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
-  | 'privacy-adversaries'
+  | 'sovereignty'
   | 'stay-private'
   | 'exit-window'
   | 'external-dependencies'
@@ -341,19 +340,14 @@ interface ProjectDetailsPrivacyApprovedListSection {
   props: ProjectDetailsProps<PrivacyApprovedListSectionProps>
 }
 
-interface ProjectDetailsPrivacyAdversariesSection {
-  type: 'PrivacyAdversariesSection'
-  props: ProjectDetailsProps<PrivacyAdversariesSectionProps>
-}
-
 interface ProjectDetailsPrivacyAdviceSection {
   type: 'PrivacyAdviceSection'
   props: ProjectDetailsProps<PrivacyAdviceSectionProps>
 }
 
-interface ProjectDetailsPrivacyExitWindowSection {
-  type: 'PrivacyExitWindowSection'
-  props: ProjectDetailsProps<PrivacyExitWindowSectionProps>
+interface ProjectDetailsPartiesSection {
+  type: 'PartiesSection'
+  props: ProjectDetailsProps<PartiesSectionProps>
 }
 
 interface ProjectDetailsPrivacyAssetsBreakdownSection {
@@ -417,8 +411,7 @@ export type ProjectDetailsSection = {
   | ProjectDetailsPrivacyAnonymitySetSection
   | ProjectDetailsPrivacyApprovedListSection
   | ProjectDetailsPrivacyAssetsBreakdownSection
-  | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection
-  | ProjectDetailsPrivacyExitWindowSection
+  | ProjectDetailsPartiesSection
   | ProjectDetailsExternalDependenciesSection
 )

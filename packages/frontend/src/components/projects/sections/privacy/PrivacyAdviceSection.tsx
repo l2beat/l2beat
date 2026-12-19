@@ -1,47 +1,26 @@
-import type {
-  PrivacyAdversary,
-  PrivacyAdversaryId,
-  PrivacyAdversarySentiment,
-  PrivacyAdviceStep,
-} from '@l2beat/config'
+import type { PrivacyAdviceStep } from '@l2beat/config'
 import upperFirst from 'lodash/upperFirst'
 import { CustomLink } from '~/components/link/CustomLink'
 import { Markdown } from '~/components/markdown/Markdown'
-import {
-  getPrivacyAdversaryBlockId,
-  PRIVACY_CHIP_CLASS_NAME,
-} from '~/pages/privacy/adversaries/privacyAdversaryUi'
-import {
-  ADVICE,
-  getAdviceStepId,
-  getStepAdversaries,
-  getUncoveredAdversaries,
-} from '~/pages/privacy/adviceUi'
+import { ADVICE, getAdviceStepId } from '~/pages/privacy/adviceUi'
+import { PRIVACY_CHIP_CLASS_NAME } from '~/pages/privacy/privacyChips'
 import { cn } from '~/utils/cn'
-import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { ProjectSection } from '../ProjectSection'
 import type { ProjectSectionProps } from '../types'
 import { PrivacyWaitDraw } from './PrivacyWaitDraw'
 
 export interface PrivacyAdviceSectionProps extends ProjectSectionProps {
   steps: PrivacyAdviceStep[]
-  /** In rosette order, which the labels under each step keep. */
-  adversaries: PrivacyAdversary[]
-  /** Each adversary cell's colour, so a step's links match the rosette. */
-  sentiments: Record<PrivacyAdversaryId, PrivacyAdversarySentiment>
   /** The window the anonymity set counts, which a random wait is drawn from. */
   waitWindowDays: number
 }
 
-/** The advice of every adversary cell, as steps in the order the user takes them. */
+/** Steps the privacy assessment assumes, in order. */
 export function PrivacyAdviceSection({
   steps,
-  adversaries,
-  sentiments,
   waitWindowDays,
   ...sectionProps
 }: PrivacyAdviceSectionProps) {
-  const uncovered = getUncoveredAdversaries(steps, adversaries, sentiments)
   return (
     <ProjectSection {...sectionProps}>
       <div className="flex flex-col items-start gap-y-1.5">
@@ -64,7 +43,6 @@ export function PrivacyAdviceSection({
               </span>
               <span className="mt-1 w-0.5 grow rounded-full bg-surface-tertiary group-last:hidden" />
             </div>
-            {/* The adversaries qualify the advice, so they follow it rather than compete with the step name. */}
             <div className="flex min-w-0 grow flex-col pb-7 group-last:pb-0">
               <span className="flex min-h-6 flex-wrap items-center gap-x-2 font-bold text-label-value-16 md:text-label-value-18">
                 {step.name}
@@ -80,63 +58,10 @@ export function PrivacyAdviceSection({
                   <PrivacyWaitDraw windowDays={waitWindowDays} />
                 )}
               </div>
-              <div className="mt-2.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 text-paragraph-13">
-                <span>{ADVICE.againstLabel}:</span>
-                <div className="flex flex-wrap gap-x-4 gap-y-1">
-                  {getStepAdversaries(step, adversaries).map((adversary) => (
-                    <AdversaryLink
-                      key={adversary.id}
-                      adversary={adversary}
-                      sentiment={sentiments[adversary.id]}
-                    />
-                  ))}
-                </div>
-              </div>
             </div>
           </li>
         ))}
       </ol>
-      {uncovered.length > 0 && (
-        <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 border-divider border-t pt-4 text-paragraph-13">
-          <span>{ADVICE.uncoveredLabel}:</span>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {uncovered.map((adversary) => (
-              <AdversaryLink
-                key={adversary.id}
-                adversary={adversary}
-                sentiment={sentiments[adversary.id]}
-              />
-            ))}
-          </div>
-        </div>
-      )}
     </ProjectSection>
-  )
-}
-
-/** Jumps to the adversary's block, coloured like its rosette slice. */
-function AdversaryLink({
-  adversary,
-  sentiment,
-}: {
-  adversary: PrivacyAdversary
-  sentiment: PrivacyAdversarySentiment
-}) {
-  return (
-    <CustomLink
-      href={`#${getPrivacyAdversaryBlockId(adversary.id)}`}
-      // Repeated metadata: underlining every name is noise, colour says link.
-      underline={false}
-      className="inline-flex items-center gap-1.5 hover:underline focus-visible:underline"
-    >
-      <span
-        className={cn(
-          // Centred on the capitals the names start with, not the line box
-          '-translate-y-[1.5px] size-2 shrink-0 rounded-full',
-          sentimentToOpaqueBgColor(sentiment),
-        )}
-      />
-      {adversary.label}
-    </CustomLink>
   )
 }

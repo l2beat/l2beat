@@ -5,6 +5,8 @@ import { VerticalSeparator } from '~/components/core/VerticalSeparator'
 import { HighlightableLinkContextProvider } from '~/components/link/highlightable/HighlightableLinkContext'
 import { PrivacyAttributeTag } from '~/components/PrivacyAttributeTag'
 import { ProjectIconList } from '~/components/ProjectIconList'
+import { PartiesCell } from '~/components/parties/PartiesCell'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { DesktopProjectLinks } from '~/components/projects/links/DesktopProjectLinks'
 import { DesktopProjectNavigation } from '~/components/projects/navigation/DesktopProjectNavigation'
@@ -21,15 +23,9 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
-import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
 import type { ProjectSectionLink } from '~/server/features/projects/getProjectSectionLinks'
 import type { ProjectVersionLinks } from '~/server/features/projects/getProjectVersionLinks'
 import { cn } from '~/utils/cn'
-import {
-  getPrivacyAdversaryRosetteValues,
-  PRIVACY_ADVERSARIES_SECTION_ID,
-} from '../adversaries/privacyAdversaryUi'
-import { PrivacyProjectRiskProfile } from './components/PrivacyProjectRiskProfile'
 import {
   MOBILE_SUMMARY_ROWS,
   PrivacyProjectStats,
@@ -54,7 +50,6 @@ export function PrivacyProjectPage({
 }: Props) {
   const navigationSections = projectDetailsToNavigationSections(entry.sections)
   const isNavigationEmpty = navigationSections.length === 0
-  const adversaries = getPrivacyAdversariesSummary(entry.sections)
 
   return (
     <AppLayout {...props}>
@@ -145,15 +140,27 @@ export function PrivacyProjectPage({
                           />
 
                           <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-                          <PrivacyProjectRiskProfile
-                            trustedSetup={entry.trustedSetup}
-                            exitWindow={entry.exitWindow}
-                            adversaries={adversaries}
-                            href={entry.href}
-                            isUnderReview={entry.isUnderReview}
-                            reproducibility={entry.reproducibility}
-                            className="md:mt-4"
-                          />
+                          <div className="flex items-center gap-4 md:mt-4">
+                            <div className="xl:hidden">
+                              <PartiesCell
+                                values={entry.sovereignty}
+                                href=""
+                                isUnderReview={entry.isUnderReview}
+                                iconClassName="size-12 md:size-14"
+                              />
+                            </div>
+                            <div>
+                              <a
+                                href={`#${PARTIES.sectionId}`}
+                                className="font-bold text-label-value-15 hover:underline"
+                              >
+                                {PARTIES.title}
+                              </a>
+                              <p className="mt-1 text-paragraph-14">
+                                {entry.promise}
+                              </p>
+                            </div>
+                          </div>
 
                           <HorizontalSeparator className="max-md:my-2 md:mt-4" />
                           <div
@@ -200,14 +207,13 @@ export function PrivacyProjectPage({
                             {entry.referenceApp && (
                               <PrivacyReferenceAppStat
                                 app={entry.referenceApp}
-                                href={`#${PRIVACY_ADVERSARIES_SECTION_ID}`}
                               />
                             )}
                           </div>
                         </div>
                         <VerticalSeparator className="mr-8 ml-12 h-[unset] self-stretch max-xl:hidden" />
                         <BigPizzaRosette
-                          values={getPrivacyAdversaryRosetteValues(adversaries)}
+                          values={entry.sovereignty}
                           isUnderReview={entry.isUnderReview}
                           size="small"
                           className="my-auto max-xl:hidden"

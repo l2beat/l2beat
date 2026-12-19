@@ -1,18 +1,13 @@
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { cloakedAdversaries } from './adversaries'
-import { cloakedRiskSummary } from './riskSummary'
+import { cloakedAdvice, cloakedParties } from './parties'
 
 const discovery = new ProjectDiscovery('cloaked')
 
@@ -51,6 +46,7 @@ export const cloaked: BaseProject = {
     },
     badges: [],
   },
+  parties: cloakedParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -92,41 +88,18 @@ export const cloaked: BaseProject = {
       description:
         'Cloaked sends funds to one-time stealth addresses instead of mixing deposits in a shared pool.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'New payment-address generation, ENS resolution, address indexing, transaction construction, and relaying depend on the hosted Cloaked service.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked.',
-    },
+    software:
+      'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked.',
     attributes: [
       PRIVACY_ATTRIBUTES.stealthAddresses,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: cloakedAdversaries,
-    riskSummary: cloakedRiskSummary,
+    promise: {
+      protects: 'recipient',
+      text: 'Hides which account a receiving address belongs to. The payer knows the address it was given; sender, asset, amount and where the funds go next are public.',
+    },
+    advice: cloakedAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('cloaked', 'upgradesAndGovernance'),
     },

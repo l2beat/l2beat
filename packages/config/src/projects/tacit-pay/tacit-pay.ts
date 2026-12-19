@@ -10,11 +10,7 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -29,9 +25,9 @@ import {
   REFERENCE_PAGE,
   TACIT_COMMIT,
   TACIT_REPOSITORY,
-  tacitPayAdversaries,
-} from './adversaries'
-import { tacitPayRiskSummary } from './riskSummary'
+  tacitPayAdvice,
+  tacitPayParties,
+} from './parties'
 
 const discovery = new ProjectDiscovery('tacit-pay')
 
@@ -230,6 +226,7 @@ export const tacitPay: BaseProject = {
       },
     ],
   },
+  parties: tacitPayParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -248,38 +245,20 @@ export const tacitPay: BaseProject = {
         },
       ],
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The pool, its router and verifier are immutable and cannot be paused, and anyone can submit a proof.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The page in the pinned contract cannot change, while the anon.wei name can point elsewhere after a 1-day vote.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The relay cannot change recipient, amount or fee, which the user's spend signature binds.",
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'The contracts, circuit, app and relay are public under MIT, and every contract is verified. The verifier rebuilds from the circuit and the ceremony key, and the deployed app rebuilds byte for byte from its readable source.',
-    },
+
+    software:
+      'The contracts, circuit, app and relay are public under MIT, and every contract is verified. The verifier rebuilds from the circuit and the ceremony key, and the deployed app rebuilds byte for byte from its readable source.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: tacitPayAdversaries,
-    riskSummary: tacitPayRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal, and who pays whom and how much inside the pool. Deposits and withdrawals show address and amount.',
+    },
+    advice: tacitPayAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('tacit-pay', 'upgradesAndGovernance'),
     },

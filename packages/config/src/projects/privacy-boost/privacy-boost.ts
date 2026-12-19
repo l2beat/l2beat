@@ -9,11 +9,7 @@ import {
 import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -23,8 +19,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyBoostAdversaries } from './adversaries'
-import { privacyBoostRiskSummary } from './riskSummary'
+import { privacyBoostAdvice, privacyBoostParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-boost')
 
@@ -387,6 +382,10 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
+  parties: privacyBoostParties(
+    adminMultisigStats,
+    formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
+  ),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -402,35 +401,8 @@ export const privacyBoost: BaseProject = {
     // Pools the hosted wallet serves (docs.privacyboost.io contract addresses).
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Without the TEE operator, deposits and private transfers stop and only forced withdrawals remain.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The circuits and the trusted setup transcripts are published, and every deployed verification key reproduces from them. The source code of the TEE and of the SDK's compiled core is unpublished.",
-    },
+    software:
+      "The circuits and the trusted setup transcripts are published, and every deployed verification key reproduces from them. The source code of the TEE and of the SDK's compiled core is unpublished.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
@@ -438,8 +410,12 @@ export const privacyBoost: BaseProject = {
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: privacyBoostAdversaries,
-    riskSummary: privacyBoostRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides everything inside the ledger, including which deposits fund a withdrawal. Deposits and withdrawals are public.',
+    },
+    advice: privacyBoostAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-boost', 'upgradesAndGovernance', {
         adminMultisigStats,

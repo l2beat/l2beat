@@ -1,5 +1,6 @@
-import type { PrivacySummaryValue } from '@l2beat/config'
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import type { PartySentiment } from '@l2beat/config'
+import { getPartyValue } from '@l2beat/config/build/common/parties'
+import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
@@ -31,11 +32,7 @@ export interface Bn254Protocol extends Bn254ProtocolFigures {
   name: string
   icon: string
   href: string
-  /**
-   * The onchain channel of the exit window rated on the project page. Infinite
-   * means no one can change the code that holds deposits.
-   */
-  exitWindow: PrivacySummaryValue
+  keyholders: { value: string; sentiment: PartySentiment; description: string }
   /**
    * Each pool of a protocol that has more than one, from the hourly figures
    * even when the protocol's are live: the live sums are not kept per pool.
@@ -56,6 +53,20 @@ export interface Bn254Pool {
   /** At the protocol's value timestamp. */
   valueSecured: number | undefined
   flows: Bn254Flows
+}
+
+function getKeyholderControl(
+  project: PrivacyProject,
+): Bn254Protocol['keyholders'] {
+  const take = project.parties.slices
+    .find((s) => s.id === 'keyholders')
+    ?.cells.find((c) => c.verb === 'take')
+  assert(take, 'Missing Keyholders take assessment')
+  return {
+    value: take.verdict ?? getPartyValue('keyholders', take.sentiment, 'take'),
+    sentiment: take.sentiment,
+    description: take.text,
+  }
 }
 
 export interface Bn254Tracker {
@@ -87,7 +98,7 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         href: `/privacy/projects/${project.slug}`,
-        exitWindow: project.privacyInfo.exitWindow.channels.onchain,
+        keyholders: getKeyholderControl(project),
         valueSecured: tvs?.values.get(project.id),
         flows: hasIndexedFlows(project)
           ? (flows.byProject.get(project.id) ?? 'awaiting')

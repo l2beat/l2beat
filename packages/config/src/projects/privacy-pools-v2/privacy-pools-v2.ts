@@ -12,11 +12,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -34,10 +30,10 @@ import { readProjectMarkdown } from '../../utils/readMarkdown'
 import {
   MONOREPO_COMMIT,
   MONOREPO_REPOSITORY,
-  privacyPoolsV2Adversaries,
+  privacyPoolsV2Advice,
+  privacyPoolsV2Parties,
   REFERENCE_APP,
-} from './adversaries'
-import { privacyPoolsV2RiskSummary } from './riskSummary'
+} from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools-v2')
 
@@ -130,7 +126,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Privacy Pools v2 opened to the public on 2026-10-20 after a capped beta. We are still early, so the ratings rest on the design and ignore the small anonymity set.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Only approved deposits can provide cover. We have not measured how many match each payment.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -234,6 +230,7 @@ export const privacyPoolsV2: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsV2Parties(adminThreshold),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -255,43 +252,20 @@ export const privacyPoolsV2: BaseProject = {
       sinceTimestamp: getSinceTimestamp(ASP_REGISTRY),
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release bundle loads by its hash and rebuilds from public source.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
-    },
+    software:
+      "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: privacyPoolsV2Adversaries,
-    riskSummary: privacyPoolsV2RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits the ASP approves. Deposits and withdrawals are public.',
+    },
+    advice: privacyPoolsV2Advice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'privacy-pools-v2',

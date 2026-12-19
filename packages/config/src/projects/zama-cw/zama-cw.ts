@@ -7,19 +7,14 @@ import {
 } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zamaCwAdversaries } from './adversaries'
-import { zamaCwRiskSummary } from './riskSummary'
+import { zamaCwAdvice, zamaCwParties } from './parties'
 
 const discovery = new ProjectDiscovery('zama-cw')
 
@@ -367,6 +362,13 @@ export const zamaCw: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zamaCwParties({
+    kmsKeyThreshold,
+    kmsThreshold,
+    kmsSignerCount,
+    coprocessorThreshold,
+    coprocessorSignerCount,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,
     referenceApp: {
@@ -406,32 +408,7 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason: `Every unwrap needs a decryption signed by ${kmsThreshold} of ${kmsSignerCount} KMS operators, and every input needs ${coprocessorThreshold} of ${coprocessorSignerCount} coprocessors.`,
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description: "Zama's app is closed source.",
-    },
+    software: "Zama's app is closed source.",
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,
       PRIVACY_ATTRIBUTES.privateAmounts,
@@ -442,13 +419,12 @@ export const zamaCw: BaseProject = {
           'Deposits into Morpho vaults and swaps between confidential tokens, with encrypted amounts.',
       },
     ],
-    adversaries: zamaCwAdversaries(kmsKeyThreshold, kmsSignerCount),
-    riskSummary: zamaCwRiskSummary({
-      kmsSignerCount,
-      kmsKeyThreshold,
-      coprocessorThreshold,
-      coprocessorSignerCount,
-    }),
+    promise: {
+      protects: 'amount',
+      text: 'Hides balances and transfer amounts. Senders, recipients and every wrap and unwrap amount are public.',
+    },
+    advice: zamaCwAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('zama-cw', 'upgradesAndGovernance', {
         multisigAStats,
