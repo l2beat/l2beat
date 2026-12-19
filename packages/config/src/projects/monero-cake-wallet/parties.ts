@@ -64,29 +64,16 @@ export const moneroCakeWalletParties = defineParties({
   servers: {
     see: {
       sentiment: 'bad',
-      text: 'Either swap service can demand identification before paying out. A service handling both swaps can match the identities.',
+      text: 'A swap service can ask for identification before paying you. Using the same service twice can link both swaps to your identity.',
       sources: [
         {
-          title: 'Built-in Tor is off unless the user enables it',
-          url: CAKE + 'lib/store/settings_store.dart#L1654',
+          title: 'ChangeNOW can put a swap on hold for identity verification',
+          url: 'https://changenow.io/faq',
+          checked: '2026-12-19',
         },
         {
-          title:
-            'Opening a wallet connects its node and adds the tokens Moralis reports for its address',
-          url: CAKE + 'lib/reactions/on_current_wallet_change.dart#L94-L113',
-        },
-        {
-          title: 'Embedded Tor config: one SocksPort, no isolation flags',
-          url: CAKE + 'cw_core/lib/utils/tor/torch.dart#L65-L70',
-        },
-        {
-          title: 'The Ethereum client binds its proxy setting once',
-          url: CAKE + 'cw_evm/lib/clients/evm_chain_client.dart#L25',
-        },
-        {
-          title:
-            'Breaking Monero: poisoned outputs, the attack by a counterparty on both sides',
-          url: 'https://www.monerooutreach.org/breaking-monero/poisoned-outputs.html',
+          title: 'Exchange providers in Cake Wallet',
+          url: CAKE + 'lib/exchange/provider/',
         },
       ],
     },
@@ -110,8 +97,9 @@ export const moneroCakeWalletParties = defineParties({
         },
         {
           title:
-            'ChangeNOW: automated AML holds, KYC through SumSub, refund minus fees',
-          url: 'https://changenow.io/faq/kyc-aml',
+            'ChangeNOW can hold swaps for identity checks and deduct fees from refunds',
+          url: 'https://changenow.io/faq',
+          checked: '2026-12-19',
         },
       ],
     },
@@ -166,6 +154,7 @@ export const moneroCakeWalletParties = defineParties({
           title:
             'Zero to Monero: one-time addresses, amount encryption and key images (chapters 4 to 6)',
           url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf',
+          checked: '2026-12-19',
         },
       ],
     },

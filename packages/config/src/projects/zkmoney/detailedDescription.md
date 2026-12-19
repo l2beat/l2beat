@@ -12,7 +12,7 @@ In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/
 
 ### Who can sign?
 
-For DAI, the [enclave guide](https://docs.zk.money/docs/run-an-enclave) explains how to register another instance of the approved image. Aztec Labs has not published the approved sUSDS image. Holders of sUSDS depend on the existing signers.
+You can run the DAI signer on AWS Nitro. The public archive lacks the version approved for sUSDS, so holders depend on the existing signers.
 
 ### What remains public?
 

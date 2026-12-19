@@ -24,21 +24,12 @@ export const zcashNearIntentsParties = defineParties({
       text: 'The bridge publishes the Zcash payout. A similar amount returning soon afterwards can link the two swaps.',
       sources: [
         {
-          title:
-            'Custodial bridge mint carries the Ethereum transaction hash in its memo',
-          url: 'https://nearblocks.io/address/eth.omft.near',
-        },
-        {
           title: 'Withdrawal message names the target Zcash address',
           url: BRIDGE + 'api/token_receiver.rs#L12-L18',
         },
         {
           title: 'Payouts are encrypted to an all-zero outgoing viewing key',
           url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
-        },
-        {
-          title: 'Vizor reserves separate addresses for payouts and refunds',
-          url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L211',
         },
         {
           title:
@@ -48,10 +39,6 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'Deposit address derived per quote from the deposit message',
           url: BRIDGE + 'deposit_msg.rs#L50-L53',
-        },
-        {
-          title: 'Bridge change address and UTXO set',
-          url: 'https://nearblocks.io/address/zcash-connector.bridge.near',
         },
       ],
     },

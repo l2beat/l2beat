@@ -166,8 +166,25 @@ export const zkmoneyParties = defineParties({
       text: 'sUSDS refunds depend on existing signers while the approved image is unavailable. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
       sources: [
         {
-          title: 'The image list has no download for the sUSDS image',
-          url: 'https://docs.zk.money/docs/run-an-enclave',
+          title:
+            'The v5 manifest lists a different image measurement (PCR0) for each portal',
+          url: 'https://d1ylrbyes5g693.cloudfront.net/prod.v4.json',
+          checked: '2026-12-19',
+        },
+        {
+          title: 'The public archive lists two images',
+          url: 'https://cdn.oxide.zk.money/enclaves/',
+          checked: '2026-12-19',
+        },
+        {
+          title: 'Image b47c1fc8 matches neither portal',
+          url: 'https://cdn.oxide.zk.money/enclaves/b47c1fc8b5a169f961547e5e7e5542b9625662269c59ea3bd5523936b0ce14fb/measurements.json',
+          checked: '2026-12-19',
+        },
+        {
+          title: 'Image f5839691 matches only the DAI portal',
+          url: 'https://cdn.oxide.zk.money/enclaves/f583969184257d4556ed52974847c7a427e593427fb2784763918b4734055979/measurements.json',
+          checked: '2026-12-19',
         },
       ],
     },

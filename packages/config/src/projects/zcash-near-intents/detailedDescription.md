@@ -4,9 +4,9 @@ Intents Technology runs the 1Click swap service. It holds the Ethereum funds, sc
 
 ### Flow
 
-1. **Deposit.** Send ETH or an ERC-20 to the address in your 1Click quote. The operator moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The mint memo identifies your Ethereum transaction.
+1. **Deposit.** Send ETH or an ERC-20 to the address in your 1Click quote. The operator moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
 2. **Swap to ZEC.** Market makers quote through the operator’s relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
-3. **Receive ZEC.** The connector `zcash-connector.bridge.near` burns the wrapped ZEC. The burn message names your shielded address. The connector requires an all-zero outgoing viewing key, so anyone can read the payout address and amount.
+3. **Receive ZEC.** The [connector](https://nearblocks.io/address/zcash-connector.bridge.near) burns the wrapped ZEC. The burn message names your shielded address. The connector requires an all-zero outgoing viewing key, so anyone can read the payout address and amount.
 4. **Hold or spend.** Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
 5. **Return to Ethereum.** Pay ZEC to the connector’s transparent deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. The operator pays your Ethereum address from its treasury.
 

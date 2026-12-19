@@ -30,7 +30,7 @@ Fluidkey computes a score for each account, partly from its balance. When the us
 
 ### Compliance
 
-Bank transfers through Noah need identity verification. Hide Trail, an optional route for more privacy, sends funds through Houdini and two exchanges, which see the route and can hold the funds.
+For bank transfers, [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification. [Hide Trail](https://docs.fluidkey.com/readme/advanced-privacy/) routes funds through two exchanges that screen transfers and can hold them.
 
 ### Fees
 

@@ -11,7 +11,6 @@ const SARA =
   'https://github.com/fluidkey/sara/blob/e6e4fcd9e718722948b82fa0e819e0c4fca46e0d'
 const DOCS = 'https://docs.fluidkey.com/'
 const WALKTHROUGH = DOCS + 'technical-documentation/technical-walkthrough/'
-const PRIVACY = 'https://www.fluidkey.com/privacy'
 
 export const fluidkeyParties = defineParties({
   scope:
@@ -24,6 +23,7 @@ export const fluidkeyParties = defineParties({
         {
           title: 'Counterfactual receiving Safe and one-time stealth signer',
           url: WALKTHROUGH + '#3-stealth-accounts',
+          checked: '2026-12-19',
         },
         {
           title: 'Safe owner and initialization data determine the address',
@@ -32,6 +32,7 @@ export const fluidkeyParties = defineParties({
         {
           title: 'Labels limit which Safes fund a send',
           url: DOCS + 'readme/labels/',
+          checked: '2026-12-19',
         },
         {
           contract: 'FluidkeyScore',
@@ -40,11 +41,13 @@ export const fluidkeyParties = defineParties({
         {
           title: 'Score claimed in the app, based partly on total balance',
           url: DOCS + 'readme/score/',
+          checked: '2026-12-19',
         },
         {
           title:
             'The score accrues on a stealth address that holds nothing else',
           url: 'https://www.fluidkey.com/blog/fluidkey-score',
+          checked: '2026-12-19',
         },
         {
           contract: 'SmartAccountRelayer',
@@ -52,13 +55,10 @@ export const fluidkeyParties = defineParties({
             "Fluidkey's relayer contract submits every send and auto-earn deposit",
         },
         {
-          title: 'Auto-earn setup records the Safe that installs it',
-          url: EARN + '#L243-L260',
-        },
-        {
           title:
             'Shared derivation path permits the same address on several chains',
           url: WALKTHROUGH + '#3a-stealth-signer-derivation',
+          checked: '2026-12-19',
         },
       ],
     },
@@ -68,14 +68,11 @@ export const fluidkeyParties = defineParties({
       sentiment: 'bad',
       text: 'Fluidkey, or whoever controls app.fluidkey.com, serves closed code at each visit that reads every address.',
       sources: [
+        { section: 'reference-app', title: 'Reviewed Fluidkey web app' },
         {
-          title: 'Served app, build entrypoint-4e96d22b',
-          checked: '2026-11-11',
-          url: 'https://app.fluidkey.com',
-        },
-        {
-          title: 'Web keys are generated through a Privy embedded wallet',
+          title: 'Web sign-ins without an existing wallet use Privy',
           url: DOCS + 'readme/account-set-up/',
+          checked: '2026-12-19',
         },
       ],
     },
@@ -101,8 +98,8 @@ export const fluidkeyParties = defineParties({
           url: KIT + 'extractViewingPrivateKeyNode.ts#L14-L30',
         },
         {
-          title: 'Verification results and identity attributes',
-          url: PRIVACY,
+          section: 'reference-app',
+          title: 'The web app sends the viewing key to Fluidkey at signup',
         },
       ],
     },
@@ -122,16 +119,16 @@ export const fluidkeyParties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'Fluidkey builds the transactions for a send. One confirmation can move funds from every Safe in your account.',
+      text: 'Fluidkey prepares the transfers for your payment. One confirmation signs the entire list, which can include transfers from every Safe.',
       sources: [
         {
-          contract: 'OffchainResolver',
+          section: 'reference-app',
           title:
-            "Name lookups return the signed answer through the payer's RPC",
+            'In the web app, useConfirmAction passes the quoted steps to buildAcceptStepApprovals',
         },
         {
-          title: 'Hide Trail and its exchange intermediaries',
-          url: DOCS + 'readme/advanced-privacy/',
+          contract: 'SmartAccountRelayer',
+          title: 'The relayer submits the signed Safe transactions',
         },
       ],
     },
