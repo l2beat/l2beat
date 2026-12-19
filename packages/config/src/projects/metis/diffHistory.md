@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x5850077e7566d2c3b8616b3c7ca8014c679857f7
+Generated with discovered.json: 0x91c28412eb209193c0ad3b67f272990ea0ce12ba
 
-# Diff at Fri, 18 Dec 2026 18:30:43 GMT:
+# Diff at Sat, 19 Dec 2026 14:12:27 GMT:
 
 - id: 5b5a4479
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,77 +9,28 @@ Generated with discovered.json: 0x5850077e7566d2c3b8616b3c7ca8014c679857f7
 
 ## Description
 
-On December 16, 2026, Metis announced a "chain reorganization" and said it had suspended its bridge with no loss of user funds ([report](https://www.tokenpost.com/news/technology/76561)). On Ethereum, the canonical messenger kept relaying withdrawals until December 17 at 12:11 UTC. As of December 19, Metis has not published an engineering post-mortem or the source code for its emergency L1 upgrades, though it pushed an unmerged `l2geth` patch branch (`fix-enqueue-check`) on December 16 that confirms the underlying bug. This note summarizes the root cause and timeline in plain English, outlines the remaining third-party interpretations, and lists the exact onchain evidence below.
+The Metis Security Council upgraded `L1CrossDomainMessenger` three times via `Lib_AddressManager` on December 17 and 18, 2026 (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`, `eth:0x891f3a15e880f757385575c4703890b04eB475aF`, and `eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`) following forged L1-to-L2 deposits on Metis. Metis has not published source code for these upgrades. The source verified on Etherscan and Sourcify is a third-party reconstruction matching the deployed bytecode aside from the metadata hash.
 
-### How the exploit worked
-
-Normally, L1-to-L2 transactions on Metis originate in Ethereum's deposit queue (`CanonicalTransactionChain`). Between December 12 and 16, an external actor built competing Metis blocks outside Metis's sequencers containing forged L1-to-L2 transactions and forced honest nodes to accept them over P2P. Three design gaps in pre-fix `l2geth` made this possible without compromising a single sequencer operator:
-
-- **Public block-sealing key.** Every Metis Andromeda block is Clique-sealed at difficulty 2 by a single address whose private key Metis published in its own deployment repositories, with documentation describing it as an internal signing key that did not need to be kept secret.
-- **First-transaction-only validation.** Pre-fix `l2geth` verified only the *first* transaction (`tx[0]`) of an incoming P2P block, accepted single-deposit blocks without any sequencer check, and checked deposits only by transaction hash, which omits the `l1TxOrigin` field that execution uses as `msg.sender`.
-- **Longest-chain fork choice.** At equal difficulty per block, `l2geth` follows the highest total difficulty, so a longer valid branch reorganizes honest nodes onto it.
-
-To forge a block, the actor copied a legitimately signed `tx[0]` from an honest block, appended forged L1-origin transactions behind it (spoofing Metis's bridge or MPC multisig as `l1TxOrigin`), sealed the block with the public Clique key, and padded the chain behind it with single-deposit filler blocks replaying a harmless old deposit. Because single-deposit blocks skipped sequencer checks, the attacker's branch outpaced the honest chain and reorged Metis's nodes onto it. Metis's unmerged December 16 `fix-enqueue-check` branch patches these exact checks from block 23,530,029 onward (validating every deposit on P2P import, verifying every sequencer signature, checking each deposit's `l1TxOrigin` against the DTL indexer, and checking MPC signatures on emergency rotations), though no public commit rotates the sealing key.
-
-### What happened
-
-- **December 7 and 12 (contract probing and first forged block).** On December 7, the address that later ran the December 16 drain probed Metis's bridge contracts with reverting calls. On December 12, that same address executed the earliest confirmed forged block, appending an empty L1-origin test transaction after an honest `tx[0]` and incrementing its own L2 nonce. Immediately afterward, six old May 2024 deposits that had never reached L2 were delivered by what appears to be stock `l2geth` re-syncing its deposit queue.
-- **December 15 (six forged mints and filler-block reorgs).** Six externally built blocks minted 25,975 unbacked METIS in escalating steps (from 100 up to 10,000 METIS) across three recipients. Behind each mint, the attacker appended single-deposit filler blocks replaying a reverting December 8 deposit to win fork choice. In the first three mints, the attacker appended 90 filler blocks each time, leaving the chain idle until Metis's consensus layer timed out after three minutes without head growth and forced an emergency sequencer rotation. Starting at the fourth mint, the attacker padded all the way to the end of the current sequencer turn (over a thousand filler blocks each) and included a forged schedule update (spoofing the MPC multisig) to assign the next sequencer turn in advance so block production resumed without triggering a rotation. All filler blocks carried the mint block's timestamp, so the 4-to-53-minute timestamp freezes were idle gaps waiting for the next honest block rather than a sequencer stuck in a loop. Most of the forged METIS moved before anything halted: roughly 5,600 went to an address resembling an exchange deposit collector, 5,000 moved down a wallet chain, ~13,900 stayed in first-hop wallets, and 1,459 was later sold on Metis DEXes for 1.424 WETH and bridged out through Relay. Real assets left Metis DEX liquidity providers for unbacked METIS, contradicting Metis's "no loss" statement.
-- **December 16 (full-scale drain attempt and L1 halt).** At 02:00 UTC, the attacker used the same forged-block method to try to empty ~99% of Ethereum's canonical bridge escrow (~407 ETH, $3.89M USDC, $1.32M USDT, $196k DAI, 0.48 WBTC, and 6.46M METIS). They ran two waves five minutes apart: first minting and immediately withdrawing through the standard bridge (keeping L2 token supplies flat), then bypassing the bridge altogether to write withdrawal records straight into the L2 message passer (emitting zero events) followed by 12 filler blocks replaying their own earlier deposit with a spoofed sender. Four hours later, Metis stopped posting transaction blobs and state roots to Ethereum before any December 16 blocks reached L1, so none of the drain withdrawals can be relayed.
-- **December 17 to 18 (Security Council upgrades).** Metis's L1 messenger had no working pause button because its owner was the zero address, so withdrawals kept relaying until December 17 at 12:11 UTC. Over two days, the Security Council pushed three unverified messenger upgrades: pausing deposits and relays, adding a recipient blocklist and blocking the 14 affected withdrawal messages, and blocking the four divergent December 15 state-root batches.
-
-### Four views of Metis
-
-- **Preconfirmed (Metis RPC and explorer):** contains the December 12 probe, all six December 15 mints, three forged schedule updates, 6,568 attacker-built filler blocks, both December 16 drain waves, 12 spoofed-sender filler blocks, and three small follow-up withdrawals.
-- **Sequenced (L1 EIP-4844 blobs):** matches preconfirmed blocks across the full December 15 window (though Metis's blob format zeroes deposit calldata), then halts before any December 16 blocks reach Ethereum.
-- **Proposed (L1 `StateCommitmentChain`):** four December 15 batches diverge onto a competing branch at the first and last mint, while surrounding batches match preconfirmed blocks. Halts at the same pre-December-16 block as the sequenced chain.
-- **Settled (past the 7-day challenge window):** none of the December 15 batches have settled yet. The four divergent batches are blocked, while the matching batches clear 7 days on December 22 to 23 unblocked (nothing can be relayed while the messenger stays paused). December 16 blocks were never proposed and cannot settle.
-
-### Plausible interpretations
-
-While the `l2geth` exploit mechanism is verified in code and onchain block fingerprints, Metis has not released an official post-mortem. The three points below remain third-party interpretations grounded in `MetisProtocol/mvm` and onchain evidence.
-
-- **Why the proposed state roots disagreed and switched branches.** State is cumulative, so a node deriving purely from Ethereum would diverge at the first forged mint and stay diverged. Instead, the proposed roots diverged at the first mint, jumped back to the preconfirmed chain on the very next batch, matched for several batches (including the first 620 blocks of batch 49589), and diverged again at the sixth mint before jumping back once more. This matches competing branches circulating across L2 nodes while the attacker's filler blocks reorged the network: honest nodes briefly extended a branch without the forged mints before adopting the longer attacker branch. Because `StateCommitmentChain.appendStateBatchByChainId` never verifies batch-to-batch `lastBatchBlockHash` continuity, it silently accepted alternating branches from Metis's single MPC proposer. This branch conflict is the clearest onchain match for the "chain reorganization" Metis reported.
-- **Why the December 16 actor targeted the canonical bridge instead of fast bridges or DEXes.** Almost all real L1 backing sits in `L1StandardBridge` (~$6M+ of ETH and stablecoins plus 6.46M METIS). Metis's onchain DEX and checked bridge pools are orders of magnitude smaller: tens of thousands of dollars per pool, and roughly 1.15 WETH in `RelayDepository` with zero stablecoins. Selling just 1,459 METIS (1.424 WETH) via Relay took five multi-hop DEX trades. Centralized exchanges offered an alternative exit for smaller amounts (consistent with ~5,600 forged METIS sent to an exchange-like collector before the halt), but large unbacked deposits risk freezes. Targeting the canonical bridge was the only path to the full escrow, and Metis's L1 defenses had visible gaps: fraud proofs are permissioned, the messenger had no working pause without a Security Council upgrade, and December 15 state roots had been proposed uninterrupted for ~11.5 hours before the drain.
-- **Why the attacker switched to forged schedule updates at the fourth mint.** In mint 1, calling `commitEpoch` was impossible because the next turn (epoch 4305) was already scheduled. In mints 2 and 3, padding with 90 filler blocks left the chain stalled until Themis timed out after three minutes and issued a `RecommitEpoch` rotation. Starting at mint 4, padding all the way to the end of the current turn without scheduling the next sequencer would leave the next block with no assigned signer and halt block production. Including a forged `commitEpoch` let the newly scheduled sequencer pick up smoothly at the epoch boundary with no rotation triggered.
-
-### Onchain evidence reference
-
-- **Early probing and earliest forged block (2026-12-07 and 2026-12-12):** On December 7 (block 23,499,832), `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` sent one reverting `m.USDC.mint()` call and six reverting `L2StandardBridge.withdrawTo()` calls (0.5 METIS each). On December 12 at 01:39:03 UTC (block 23,512,238), `tx[0]` was a real transaction signed by `0x36f1…`, and `tx[1]` was a forged L1-origin transaction (`queueIndex = 0`, `l1TxOrigin = 0x52425e1d…`, `to = 0x0000…cafe`, empty data, `l1BlockNumber = 26,607,616`, `l1Timestamp = 1`), incrementing `0x52425e1d…`'s L2 nonce from 8 to 9. Blocks 23,512,239-23,512,244 then delivered six previously undelivered May 2024 deposits (queue indices 37017, 37541, 37542, 37604, 37882, and 38081, including 9.99 WETH and 0.035 WETH), followed by a `RecommitEpoch` at block 23,512,245.
-- **Block fingerprints and `l2geth` patch commits:** Across all 9,901 blocks from 23,520,400 to 23,530,300, 3,313 normal blocks carry the stock `geth 1.9.10 / go1.15.13 / linux` header vanity and match each tx's `l1Timestamp` to block time. All six December 15 mint blocks and all 6,568 `41899` filler blocks carry 32 zero bytes in header vanity (which stock `l2geth` cannot emit), and the filler blocks retain the December 8 `l1Timestamp`. December 16 forged blocks (`23,529,878`, `23,529,900`, and 12 `0x…c0de` filler blocks) carry normal vanity but unnormalized metadata (invented `index`, round `l1BlockNumber = 26,640,000` and `l1Timestamp = 1797385000`, and copied `tx[0]` timestamps in `23,529,900` later than the block's own timestamp). Pre-fix `MetisProtocol/mvm` (`develop` at `aec14aec`) validates only `tx[0]` on P2P import (`l2geth/eth/handler.go`), accepts single-deposit blocks without signer checks (`l2geth/core/seq_set.go`), excludes `l1TxOrigin` from transaction hashes (`core/types/transaction.go`), and selects the longest branch by total difficulty (`core/blockchain.go`). Every block is Clique-sealed at difficulty 2 by `0x00000398232E2064F896018496b4b44b3D62751F`. Metis's unmerged `fix-enqueue-check` branch (`699c3558`, `0da521c7`, `ca02f097`, Dec 16) enforces full deposit and sequencer checks, `l1TxOrigin` matching against DTL, and MPC-signed recommits from Andromeda block 23,530,029 (Dec 16 03:28:36 UTC).
-- **December 15 forged mints (08:04-15:27 UTC):** Preconfirmed blocks [23,520,500](https://andromeda-explorer.metis.io/block/23520500), 23,520,659, 23,520,772, 23,521,309, 23,525,285, and 23,526,703 each carried `tx[0]` copied from an honest block (signed by the scheduled epoch signer: `0xaff6…`, `0x36f1…`, `0x6520…`, `0xa233…`, `0xec05…`, and `0xeca7…`) followed by a forged `queueIndex = 1` tx with `l1TxOrigin = 0x4200…0010` (`L2StandardBridge`), minting 100, 100, 2,775, 3,000, 10,000, and 10,000 METIS (25,975 total) to `metis-andromeda:0x13a752671ede4e85164d9935641644c24cf5d802`, `metis-andromeda:0xe4caecc10a3a1f0c5526570ef05463624b61f8d0`, and `metis-andromeda:0x8e7c1e1f2e9e3dde473034d4cb0480987d3954da`. Blocks 23,521,309, 23,525,285, and 23,526,703 also carried forged `queueIndex = 2` `commitEpoch` calls (origin `0x1A9d…2914`, scheduling epochs 4317-4319 and incrementing the MPC's L2 nonce 4686->4689).
-- **December 15 filler blocks, epoch churn, and Dec 15/16 link:** Behind each mint, the attacker appended single-tx filler blocks replaying the reverting December 8 deposit `queueIndex = 41899` (30,643 gas each): 23,520,501-23,520,590 (90), 23,520,660-23,520,749 (90), 23,520,773-23,520,862 (90, followed by two normal `0x6520…` blocks 23,520,863-23,520,864 before recommit 23,520,865), 23,521,310-23,525,031 (3,722), 23,525,286-23,526,531 (1,246), and 23,526,704-23,528,033 (1,330), totaling 6,568 blocks with idle gaps of 4.5, 15, 17, 39, 4, and 53 minutes before the next normal block, alongside 12 `RecommitEpoch` rotations (08:08-11:56 UTC). In addition to the December 12 forged block, `0x52425e1d…` sent 20 self-transfers of `0.001 METIS` in block 23,520,767 (five blocks before mint 3) and 102 more leading into the December 16 drain.
-- **Forged METIS flows:** ~13.9k METIS remains in first-hop EOAs (2,775 untouched in `0xe4ca…f8d0`). From `0x13a7…` and `0x8e7c…`, 99 and 5,496 METIS went to `metis-andromeda:0xc519c75c…db1d5` (nonce 36,881, collecting sweeps from single-use addresses). Another 5,000 METIS moved to `0xdb3ded77…` (4,200 forwarded Dec 16 07:38 UTC). Between 13:37 and 13:41 UTC on Dec 16, `0x8e7c…` sold 1,459 METIS for 1.424 WETH across Metis DEXes into `RelayDepository` (`metis-andromeda:0x59916DA825D2D2eC1BF878D71c88826F6633ecca`) in five transactions ([tx 1](https://andromeda-explorer.metis.io/tx/0xed889db0d45a0318d669cf1c8774965b45933212b6c8e930a91da68c087bddb5), [tx 2](https://andromeda-explorer.metis.io/tx/0xda569a0650fed0b2e7b356e06fc554421b24f523fd65a0160cfcb90e1a3afd19), [tx 3](https://andromeda-explorer.metis.io/tx/0x158e9b29da097de6589db99379bbb5e3ffe9ac35d521e59a46a5594a04b392b7), [tx 4](https://andromeda-explorer.metis.io/tx/0x2b842756ded3eaf422f0a372fbb044dfd947cad98c61868b1688935ba9f502cf), [tx 5](https://andromeda-explorer.metis.io/tx/0xf97dede2afff6924f3418b8cfdf8773b40c505c3984bdcc22d727f23be6d2cb1), plus one revert).
-- **Sequenced chain (batches 69081-69108):** Blobs from `eth:0xaE4d46bD9117Cb017C5185844699c51107cB28a9` to `eth:0xFf00000000000000000000000000000000001088` with commitments from `eth:0x1A9da0aedA630dDf2748a453BF6d92560762D914` (e.g. batch 69081: [commitment](https://etherscan.io/tx/0x44564bf0eeec5176c2801c8b7ad064ecdb3481cec6d569340ea4852cfb946dc5), [blobs](https://etherscan.io/tx/0x48f2c669930f05963737920203d8db5471acd7f85693f0abb4b628f60bd463ba)). All 8,070 blocks (23,520,399-23,528,468) match preconfirmed blocks on tx count, order, `to`, nonce, gas, timestamps, `parentCheck`, sequencer signatures, and `l1TxOrigin`. `SpanBatchLegacyTxData.enqueue()` zeroes `enqueue` data, value, and gasPrice. Public DTL code maps `txNonces` (0-5 for mints, 4686-4688 for epoch commits) to old 2021 CTC entries, though public DTL also has an index offset so live nodes may differ.
-- **Proposed chain (SCC `eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6`, MPC sender `eth:0xf3ceb4c2…9040`):** Four batches diverge from preconfirmed roots at blocks 23,520,500 (700 roots, `lastBatchBlockHash` `0x8eac02d2…` vs. `0xb057149b…`) and 23,526,703 (148, 177, and 160 roots):
-  - Batch 49581 ([tx](https://etherscan.io/tx/0xf98e1b3dc639145d79a6cb47df7759fdecb4af672d0089c2a99f551bea918d6d)): posted `0xa597c45b…`, preconfirmed `0xd85cdb9c…`
-  - Batch 49589 ([tx](https://etherscan.io/tx/0xae3a1d1e3bb4ef66399f920ddf0958b454b18c04a2e74f3fdb8b0e635adb633b)): posted `0x66c6a39b…`, preconfirmed `0x8e0c8f4d…`
-  - Batch 49590 ([tx](https://etherscan.io/tx/0x95a5783446689b6420ec1744918531618804ca35fb7769b9e99da315996938aa)): posted `0x476e5755…`, preconfirmed `0x6218f175…`
-  - Batch 49591 ([tx](https://etherscan.io/tx/0x27589e606668e39093eefc6e7cc303f4d3b0d3f675d78c15f520044e056498ee)): posted `0x1d0c44d8…`, preconfirmed `0xffa7ec86…`
-  Batches 49582-49588 (containing mints 4-5, roots reflecting mints 1-5) and 49592-49608 (containing no mint blocks, roots reflecting all 6) match preconfirmed blocks completely and clear the 7-day `FRAUD_PROOF_WINDOW` between 2026-12-22 14:32 UTC and 2026-12-23 06:24 UTC.
-- **December 16 drain waves and L1 halt:** At 01:46 UTC, `eth:0x52425e1d…` made a real 0.0001 ETH deposit (`queueIndex = 41906`, [tx](https://etherscan.io/tx/0xe42818f2aab562edb684e4d4b99734e975acfa79bef5c923f37cc66538811830)). Block [23,529,878](https://andromeda-explorer.metis.io/block/23529878) (02:00 UTC) ran 12 forged queue txs with `queueIndex` 41907-41918 while L1's queue still ended at 41906 (real deposits 41907-41910 arrived from 03:25 UTC): six minted 405.1 ETH, 3,857,966 USDC, 1,305,048 USDT, 194,703 DAI, 3,037.86 BUSD, and 0.4786 WBTC to `0x52425e1d…`, and six immediately withdrew all of it. Block 23,529,900 (02:05 UTC) ran 5 forged `OVM_L2ToL1MessagePasser.passMessageToL1()` calls (`queueIndex = 1`, origin `0x4200…0007`) recording withdrawals of 6,391,382 METIS, 3,838,874 USDC, 1,304,430 USDT, 193,725 DAI, and 403.07 ETH to `eth:0xFc3b99420f503B6BEeABc0BC33A37F6083f6C6E4`, followed by 12 filler blocks (23,529,901-23,529,912) replaying deposit 41906 with `l1TxOrigin` swapped to `0x…c0de`. At 05:38 UTC, `0x52425e1d…` swept 2.88 METIS to `eth:0xA6f18e1A384787E6Af44988031bdB26E256671CB`, which made 5 reverting attempts (15.03-16.34 METIS) before 3 successful 0.45 METIS withdrawals in blocks 23,530,214-23,530,215. Both L1 chains halted at block 23,528,468 (timestamped 2026-12-15 18:11 UTC): last sequenced batch at 06:17 UTC ([tx](https://etherscan.io/tx/0xa0768540396d15f88e45e4dd2d7670a3144d71f803a5b35d5ad143160f625c05)), last proposed batch at 06:24 UTC ([tx](https://etherscan.io/tx/0x815427022f5ad8ebcc26dbbaa65233c127b8afaf69de7c496825399ce6bcce48)).
-- **Metis pools vs. L1 escrow:** `L1StandardBridge` holds ~407.1 ETH, 3.89M USDC, 1.32M USDT, 196k DAI, 0.48 WBTC, and 6.46M METIS. Checked Metis pools: Netswap `WETH/m.USDC` (`0xF598…`) holds 20.68 WETH and 32.5k `m.USDC`, `m.USDT/m.USDC` (`0x1caD…`) holds 44.5k each, Stargate `m.USDT` (`0x2b60…`) holds 36.2k `m.USDT`, and `RelayDepository` holds 1.15 WETH and zero stables or METIS. Even the largest single holder contracts hold only 36.38 WETH, 131k `m.USDC`, and 415k `m.USDT` (the last two are Gnosis Safes).
-
-### Security Council response and reconstructed source
-
-The Security Council upgraded `L1CrossDomainMessenger` three times through `Lib_AddressManager`. Metis has not published the source code. The source verified on Etherscan ([0x1726…6F86](https://etherscan.io/address/0x1726ddeB41a42E771E716c92a99849d25E156F86#code), [0x891f…75aF](https://etherscan.io/address/0x891f3a15e880f757385575c4703890b04eB475aF#code), [0x7339…3D6D](https://etherscan.io/address/0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D#code)) and as a partial match on Sourcify ([0x1726…6F86](https://repo.sourcify.dev/1/0x1726ddeB41a42E771E716c92a99849d25E156F86), [0x891f…75aF](https://repo.sourcify.dev/1/0x891f3a15e880f757385575c4703890b04eB475aF), [0x7339…3D6D](https://repo.sourcify.dev/1/0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D)) is a third-party reconstruction built from the previous implementation plus the changes below, recompiling to the exact deployed runtime and creation bytecode aside from the metadata hash.
-
-- **2026-12-17 12:11 UTC (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`):** Sets `paused()` to true from the upgrade until `unpause()` is called. While paused, `L1StandardBridge` deposits revert with `"Messenger: deposits paused"` and relays revert with `"Pausable: paused"`. Moves `pause()` and `unpause()` from `owner()` (the zero address) to the `Lib_AddressManager` owner, the Metis Security Council (`pauseAuthority`).
-- **2026-12-17 16:37 UTC (`eth:0x891f3a15e880f757385575c4703890b04eB475aF`):** Grants the `Lib_AddressManager` owner power to block or unblock withdrawal recipients on `L1StandardBridge` (`recipientBlockAuthority`, `blockedWithdrawalRecipients`). The upgrade transaction ([tx](https://etherscan.io/tx/0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0)) blocks `eth:0x52425e1d…` as a recipient and, through a single-purpose function accepting only this exact list, blocks 14 messages (`blockedMessages`): the 11 Dec 16 drain withdrawals plus the 3 later withdrawals by `eth:0xA6f18e1A…`. Because `owner()` remains the zero address, only another upgrade can unblock those messages.
-- **2026-12-18 10:12 UTC (`eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`):** Rejects withdrawals proven against the four divergent SCC batches (49581 and 49589-49591) with `"Messenger: blocked SCC batch"`.
-
-Simulated calls confirm that deposits now revert with `"Messenger: deposits paused"` and replaying the last relay (2026-12-17 09:33 UTC) reverts with `"Pausable: paused"`. The upgrades add no mechanism to move escrowed funds, though the Security Council can still replace the messenger implementation at any time through `Lib_AddressManager`.
+Resulting state:
+- `L1CrossDomainMessenger` is paused (`paused() == true`), causing `L1StandardBridge` deposits and all messenger withdrawals to revert.
+- The Metis Security Council (`Lib_AddressManager` owner) can pause and unpause the contract (`pauseAuthority`) and block or unblock `L1StandardBridge` withdrawal recipients (`recipientBlockAuthority`), with `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` currently blocked.
+- 14 L2-to-L1 message hashes are blocked in `blockedMessages`. Because `owner()` remains the zero address, only another implementation upgrade can unblock them.
+- Withdrawals proven against four `StateCommitmentChain` batches (49581 and 49589-49591) are rejected.
 
 ## Watched changes
 
 ```diff
-    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [N/A] {
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
     +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
       template:
 -        "metis/L1CrossDomainMessenger"
++        "metis/L1CrossDomainMessenger_v2"
       sourceHashes.1:
 -        "0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"
 +        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
+      description:
+-        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function."
++        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1."
       values.$bytecodeAddresses.0:
 +        "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff"
       values.$bytecodeAddresses.1:
@@ -110,65 +61,26 @@ Simulated calls confirm that deposits now revert with `"Messenger: deposits paus
       values.$upgradeCount:
 -        2
 +        5
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.0:
-+        "0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.1:
-+        "0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.2:
-+        "0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.3:
-+        "0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.4:
-+        "0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.5:
-+        "0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.6:
-+        "0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.7:
-+        "0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.8:
-+        "0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.9:
-+        "0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.10:
-+        "0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.11:
-+        "0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.12:
-+        "0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb"
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages.13:
-+        "0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"
-+++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
-      values.blockedWithdrawalRecipients.0:
-+        "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
-      values.pauseAuthority:
--        "eth:0x0000000000000000000000000000000000000000"
-+        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
 +++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
       values.paused:
 -        false
 +        true
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages:
++        ["0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9","0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0","0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d","0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee","0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09","0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038","0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e","0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91","0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8","0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075","0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052","0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d","0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb","0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"]
++++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
+      values.blockedWithdrawalRecipients:
++        ["eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"]
+      values.pauseAuthority:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
       values.recipientBlockAuthority:
--        "eth:0x0000000000000000000000000000000000000000"
 +        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
       implementationNames.eth:0xc1Ce5240B42AB158027095f658d530F9989b414F:
 -        "L1CrossDomainMessenger"
       implementationNames.eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D:
 +        "L1CrossDomainMessenger"
+      fieldMeta:
++        {"blockedWithdrawalRecipients":{"description":"Recipients that withdrawals through the L1StandardBridge can no longer be sent to."},"paused":{"description":"True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."},"blockedMessages":{"description":"Hashes of L2 to L1 messages that can no longer be relayed."}}
     }
 ```
 
@@ -187,33 +99,6 @@ Simulated calls confirm that deposits now revert with `"Messenger: deposits paus
 ```diff
 .../L1CrossDomainMessenger.sol                     | 1175 ++++++++++++--------
  1 file changed, 711 insertions(+), 464 deletions(-)
-```
-
-## Config/verification related changes
-
-Following changes come from updates made to the config file,
-or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1767796662 (main branch discovery), not current.
-
-```diff
-    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger] {
-    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
-      description:
--        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function."
-+        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1."
-+++ description: Hashes of L2 to L1 messages that can no longer be relayed.
-      values.blockedMessages:
-+        []
-+++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
-      values.blockedWithdrawalRecipients:
-+        []
-      values.pauseAuthority:
-+        "eth:0x0000000000000000000000000000000000000000"
-      values.recipientBlockAuthority:
-+        "eth:0x0000000000000000000000000000000000000000"
-      fieldMeta:
-+        {"blockedWithdrawalRecipients":{"description":"Recipients that withdrawals through the L1StandardBridge can no longer be sent to."},"paused":{"description":"True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."},"blockedMessages":{"description":"Hashes of L2 to L1 messages that can no longer be relayed."}}
-    }
 ```
 
 Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a

@@ -1,7 +1,7 @@
 {
   "name": "metis",
   "timestamp": 1797618578,
-  "configHash": "0xe9c41004d16cb3e0acbe8a6e27da2590cccd62874c837fc65b5c2aafb3226db2",
+  "configHash": "0x92a3528b07d74ef8e6825f322c91e322522bc6bebab57c07db00cf1be79b468e",
   "entries": [
     {
       "address": "eth:0x001088E383A00ff4ab36F37f7021Cb6d7B415751",
@@ -17,6 +17,7 @@
       "name": "L1CrossDomainMessenger",
       "address": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
       "type": "Contract",
+      "template": "metis/L1CrossDomainMessenger_v2",
       "sourceHashes": [
         "0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7",
         "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
@@ -2646,6 +2647,7 @@
     "metis/DisputeGameFactory_Metis": "0xcdbcc4615d43ff98023bd06e2e0baa3e022d7540474389a1aab75f0f5d409716",
     "metis/FaultDisputeGame": "0xe7cb199f3d900ff5908cd04e3c606d092392d7a08ab2b909cb532099674f15f3",
     "metis/FaultProofLockingPool": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "metis/L1CrossDomainMessenger_v2": "0x10ab8fbd2234eeb90b0dec0d73738616486d38384f97ffc9ab7407bbb16ff1d5",
     "metis/L1StandardBridge": "0x19d62ad6c44b319ba03c490bad4a34e562dba29a385bde59f6508a29fc7f1fa6",
     "metis/Lib_AddressManager": "0x54f153881f85aee7f617be39b14164ce8c64cc07b94a4d2c75e0089a4bec3e36",
     "metis/LockingInfo": "0xc15ea5bd900a03d035d09672927e12bca9de34dc257c8754a23c4b30be8757ea",
