@@ -1,4 +1,4 @@
-You deposit ETH or ERC-20 tokens and withdraw to a fresh address with no visible link to your deposit. You can withdraw in parts. Only deposits that 0xbow's association set provider (ASP) currently approves can leave privately. Depositors, recipients, amounts and timing stay public.
+You deposit ETH or ERC-20 tokens and withdraw to a fresh address. The withdrawal hides which deposit you spent. You can withdraw in parts. Only deposits that 0xbow's association set provider (ASP) currently approves can leave privately. Depositors, recipients, amounts and timing stay public.
 
 Users trust 0xbow, which runs the ASP, and the {{multisigStats}} multisig that can upgrade the Entrypoint without delay. The ASP can withhold approval for any deposit or remove it at any time. The immutable pools let depositors exit publicly without permission, an option called ragequit.
 
@@ -35,4 +35,4 @@ Direct withdrawals pay no relayer fee.
 
 ### Anonymity set
 
-Each pool has its own set: the approved deposits whose notes hold at least the withdrawn amount. Smaller withdrawals from larger pools hide among more deposits.
+You choose how much to withdraw. A 1 ETH withdrawal could come from a 3 ETH deposit, even if you already withdrew 2 ETH from it. Two 0.5 ETH deposits cannot fund it together. The pool publishes each withdrawal amount, including the relayer’s fee. It hides how much remains from each deposit. Counting approved deposits large enough to cover a withdrawal gives an upper bound on possible sources.

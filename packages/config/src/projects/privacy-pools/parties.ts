@@ -14,30 +14,26 @@ const KOHAKU =
 const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
 
+const WITHDRAWAL_SIZES = {
+  title: 'ETH withdrawals by amount through Ethereum block 26,659,296',
+  url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
+}
+
 export function privacyPoolsParties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH on Ethereum and withdraw to a fresh address after approval. A public ragequit returns funds to the depositor.',
+      'Deposit ETH on Ethereum. After approval, withdraw 0.1 ETH including the relay fee to a fresh address. A public ragequit returns funds to the depositor.',
     public: {
       see: {
         sentiment: 'good',
-        text: 'A withdrawal can come from approved deposits with enough value left to cover it.',
+        text: 'The proof hides which deposit you spent. Over 1,000 addresses made approved deposits large enough to cover 0.1 ETH. Fewer than 1,000 qualified at 1 ETH and fewer than 50 at 20 ETH.',
         sources: [
+          WITHDRAWAL_SIZES,
           { section: 'privacy-approved-list' },
-          { contract: 'PrivacyPoolsEntrypoint' },
           { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
           {
-            contract: 'PrivacyPoolsEntrypoint',
-            title: 'relay: anyone can relay, the fee comes from the withdrawal',
-          },
-          {
-            title:
-              'Blockchain Privacy and Regulatory Compliance (design paper)',
-            url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4563364',
-          },
-          {
-            title: 'Tutela (arXiv:2201.06811)',
-            url: 'https://arxiv.org/abs/2201.06811',
+            contract: 'PrivacyPoolETH',
+            title: 'A withdrawal spends one note and creates one change note',
           },
         ],
       },
@@ -167,6 +163,7 @@ export function privacyPoolsParties(multisig: string) {
         sentiment: 'good',
         text: 'The chain records hashes. The key that derives the note secrets signs no transaction, so a curve break reveals no link.',
         sources: [
+          WITHDRAWAL_SIZES,
           { title: 'Commitment circuit', url: CIRCUITS + 'commitment.circom' },
           {
             title: 'Dedicated signing key',
@@ -203,7 +200,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.relayer('relayer')} ${A.commonAmounts} ${A.freshAddress}`,
+    text: `${A.relayer('relayer')} Choose a common amount such as 0.1 ETH, counting the relay fee. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',
