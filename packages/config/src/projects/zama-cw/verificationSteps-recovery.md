@@ -1,6 +1,6 @@
 # Checking the cUSDC relay’s role
 
-A replacement relay needs the encryption files, a way to pay the Gateway and fresh responses from the operators. The checks below use separate historical examples.
+A replacement relay needs the encryption files, a way to pay the Gateway and fresh responses from the operators. We tested a fresh input on a local fork and checked historical payouts separately.
 
 ## Check the encryption materials
 
@@ -15,7 +15,23 @@ Call `getKeyMaterials(id)` and `getCrsMaterials(id)` with the corresponding IDs.
 
 To check a copy, follow the [SDK’s verification routine](https://unpkg.com/@fhevm/sdk@0.13.9/core/key/verifyFheEncryptionKeyBytes-p.ts). It takes 32 bytes of SHAKE256 over the ASCII prefix `PDAT_KEY` or `PDAT_CRS` followed by the file bytes.
 
-On 19 December 2026 the [relay’s file lookup](https://relayer.mainnet.zama.org/v2/keyurl) rejected an unauthenticated request. The contracts identify the storage locations, but we have not independently retrieved and verified the files.
+On 19 December 2026 the [relay’s file lookup](https://relayer.mainnet.zama.org/v2/keyurl) required an API key. The wallet requested both files from the same host. It appears fifth in the public key list and twelfth in the reference string list.
+
+| File | Path before the ID | Bytes |
+| --- | --- | ---: |
+| [Public key](https://zama-mpc-mainnet-public-833bcdac.s3.eu-central-1.amazonaws.com/PUB-p1/PublicKey/0400000000000000000000000000000000000000000000000000000000000001) | `/PUB-p1/PublicKey/` | 33,018 |
+| [Common reference string](https://zama-mpc-mainnet-public-833bcdac.s3.eu-central-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000001) | `/PUB-p1/CRS/` | 4,571,368 |
+
+Append the corresponding ID without `0x`. Both files downloaded without credentials and matched the onchain digests. Check the active IDs again before using these paths.
+
+## Request a fresh input proof locally
+
+1. Use the TFHE 1.6.2 module in `@fhevm/sdk@0.13.9`. Load the files with `TfheCompactPublicKey.safe_deserialize` and `CompactPkeCrs.safe_deserialize`.
+2. Follow the [SDK’s metadata layout](https://unpkg.com/@fhevm/sdk@0.13.9/core/coprocessor/ZkProofBuilder-p.ts). Concatenate the [cUSDC wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code), test sender `0x0000000000000000000000000000000000001234` and [Ethereum ACL](https://etherscan.io/address/0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6#code) as 20 bytes each. Append Ethereum chain ID 1 as 32 big-endian bytes.
+3. Follow the [encryption routine](https://unpkg.com/@fhevm/sdk@0.13.9/core/modules/encrypt/module/api-p.ts). Create a `CompactCiphertextList.builder` with the public key. Call `push_u64(1000000n)`, then `build_with_proof_packed` with the reference string, metadata and `ZkComputeLoad.Verify`. Call `safe_serialize` on the result. Our sample contained one input in 18,794 bytes.
+4. On a fresh [Gateway fork](#change-the-payer-locally), fund a separate payer with one test ZAMA. Call `verifyProofRequest(1, wrapper, sender, serializedInput, 0x00)`. Without approval it reverted. After approval the fee collector gained one ZAMA. The emitted request matched all five fields.
+
+The Gateway queues a request before operators verify it. The fork produced no operator response. Local verification and expansion also required a separate server key. We did not establish that operators would sign this input.
 
 ## Reconstruct the proofs
 
@@ -52,4 +68,4 @@ Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,0
 3. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for exactly 2.1 ZAMA. Submit both input requests, then call [publicDecryptionRequest](https://explorer.mainnet.zama.org/address/0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) with the third request’s handle array and extra data.
 4. Compare each emitted request with the original. Only the IDs changed. The fee collector gained 1, 1 and 0.1 ZAMA. The payer’s final balance was zero.
 
-The fork reused public inputs and existing ciphertext commitments. It received no new operator signatures. A full recovery test needs independent access to the encryption parameters, Gateway funding and fresh responses through a recipient’s Ethereum payout.
+These three calls reused historical inputs. A full test still needs independent Gateway funding, fresh operator signatures, confirmation of the recipient’s balance and a USDC payout on Ethereum.

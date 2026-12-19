@@ -11,14 +11,38 @@ Compare `resources/web/generations/v5` in the [Linux AppImage](https://github.co
 | `zkmoney-desktop-linux-x86_64.AppImage` | `b19141c64915ca567a9da4ff029a8fe8d844147ed284dededf6ce17cf534c03d` |
 | `generation-v5-aeedab65e3716c119c9815f9713edcc3c5dbd39a-protocol-11-ff7745c01b2a.tar.zst` | `f4eee7a2d944c50a63b709ff22625fec0752ea1c44268fb2fa7dae28f73c966d` |
 
-In the bundle’s `assets/refund_authorization-aWGQ3JOD.js`, find `witnessReferenceBlockNumber`. It adds one to the frozen block number. In `assets/frozen_notes-Btw0xow4.js`, follow that value into `getBlockHashMembershipWitness`. The same file passes each note hash to `getNoteHashMembershipWitness` and each nullifier to `getLowNullifierMembershipWitness`. Both calls use the frozen block hash. A remote node can group these requests by session. A different client could use the archive root directly if its node [supports that query](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/snapshot-service/src/snapshot_world_state_queries.ts#L116-L149).
+In the bundle’s `assets/refund_authorization-aWGQ3JOD.js`, find `witnessReferenceBlockNumber`. It adds one to the frozen block number. In `assets/frozen_notes-Btw0xow4.js`, follow that value into `getBlockHashMembershipWitness`. The same file passes each note hash to `getNoteHashMembershipWitness` and each nullifier to `getLowNullifierMembershipWitness`. Both calls use the frozen block hash. A remote node can group these requests by session.
+
+## Restore the v5 snapshot
+
+The [desktop guide](https://docs.zk.money/docs/desktop#old-network) points to [Arweave](https://arweave.ar.io/MVo3KqBjIuJgZYSmvkZU2_atf1PRKoxQ6DOb4R0DnLI/). On 19 December 2026, arweave.ar.io, ardrive.net and arweave.net served identical checksum lists.
+
+1. Fetch `SHA256SUMS` and the seven files it lists. Check the list’s SHA-256 against `c2b2e32c67e7cfc991c7c9f755ac2820eef9260a581c692d8e1e5a0de21fd6f9`, then run `sha256sum -c SHA256SUMS`. All seven matched. These checks identify the download. Ethereum supplies the trusted roots.
+2. Check the portal addresses in `manifest.json` against the contracts below. Follow the bundle’s `README.md` to serve a local copy. The default uses prebuilt trees. For a full replay, use `bash recover.sh --replay --dir <new-directory>` with your own Ethereum RPC in `L1_RPC_URL`.
+3. Point an empty Aztec 5.2.0 private execution environment (PXE) at the local service. Follow the [sync test](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_wallet.test.ts#L15-L36), replacing the fixture with the downloaded snapshot. With proving disabled, the PXE reached block 160735. At block 140331, [both token classes](./verificationSteps-token.md) matched the class derived from the bundled token artifact.
+
+### Check the block records independently
+
+We used the bundle’s Node service with the prebuilt trees. Its default check compares the trees with the tip and looks up one private log per emitting block. We also rebuilt the archive and note trees from the records and checked every indexed private log.
+
+1. Read the blocks in order with `SnapshotDataSource.getBlocks`, 50 at a time. Recompute each header hash as below. Start the archive with the genesis header hash at index zero. Append the hashes in block order. Pad with zero leaves to depth 30 and hash pairs with prefix 2982624097.
+2. For each transaction, append its note hashes in order and pad to 64 with zeros. Use the same pair hash to depth 42. Check the next free index against each header. Compare the roots at both heights below. The archive roots matched `archiveAt(checkpoint)` on the v5 rollup. The note roots matched the corresponding headers.
+3. Check the [block data commitment](https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/yarn-project/archiver/src/l1/data_retrieval.ts#L120-L135). Start a new `SpongeBlob` per checkpoint. Absorb `block.toBlobFields()` for each block. Squeeze a copy and compare it with that header’s `spongeBlobHash`.
+4. Group private logs by their first field. For each block, call `getPrivateLogsByTags` with that block as the inclusive start and the next as the exclusive end. Compare each result’s fields, transaction hash and position with the block body. All matched.
+
+| Aztec block | Checkpoint | Transactions | Note hashes | Private logs | Blocks with private logs |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 140331 (freeze) | 118925 | 101,773 | 12,768 | 26,993 | 8,249 |
+| 160735 (tip) | 139329 | 101,796 | 12,797 | 27,057 | 8,271 |
+
+These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb2429a1c22e5752c0c91e0d33f92f8d15b0cfb09d189acbef42369b`. We used the supplied nullifier, public data and message trees. We did not replay those three trees from genesis.
 
 ## Verify the state against Ethereum
 
 1. At [Ethereum block 26,663,007](https://etherscan.io/block/26663007), read `$freezeCheckpointNumber()` and `$freezeArchive()` from the [DAI](https://etherscan.io/address/0xdf410ad448A0f7165181FBdB32f8896f4a0d9449#readContract) and [sUSDS](https://etherscan.io/address/0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f#readContract) portals. Both give checkpoint 118925 and root `0x103a50a830507b89a1c34cafa4060a839d437f85df3c63e0e8e6b3f832c545d7`.
-2. Query [the hosted v5 snapshot](https://v5-snapshot.oxide.zk.money) with `aztec_getBlockData` and parameters `[{"archive":"<root>"}]`. Compare with `aztec_getCheckpointsData` using `[{"from":118925,"limit":1}]`. The checkpoint ends at block 140331. The service reported block 160735 as its tip on 19 December 2026.
+2. Query the local snapshot with `aztec_getBlockData` and parameters `[{"archive":"<root>"}]`. Compare with `aztec_getCheckpointsData` using `[{"from":118925,"limit":1}]`. The checkpoint ends at block 140331.
 3. Hash the v5 header fields in serialization order with Poseidon2, prepending 4195546849. Expect `0x12be8c5f16605cdbb761f20ae4989952bbf67676713d7a576040628078f8d59a`.
-4. Call `aztec_getBlockHashMembershipWitness` with `[{"number":140332},"<block hash>"]`. The next header commits to the archive **after** block 140331. Decode the base64 result as a 32-byte big-endian index and 30 sibling fields. Starting at index 140331, hash each pair as `Poseidon2(2982624097, left, right)`, consuming index bits from the lowest up. The result equals both portals’ root.
+4. Call `aztec_getBlockHashMembershipWitness` with `[{"number":140332},"<block hash>"]`. The [service subtracts one](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state_queries.ts#L115-L125) from the numeric argument. It reads the archive at block 140331 without fetching block 140332. Decode the base64 result as a 32-byte big-endian index and 30 sibling fields. Starting at index 140331, hash each pair as `Poseidon2(2982624097, left, right)`, consuming index bits from the lowest up. The result equals both portals’ root.
 5. For a sample absence check, call `aztec_getLowNullifierMembershipWitness` with `[{"hash":"<block hash>"},"<test value>"]`. Use 32 bytes of `0x11`. Check that the returned nullifier and next key strictly bracket that value. Hash the nullifier, next key and next index together with Poseidon2. Decode the sibling path, skipping the four-byte length. From index 913984, fold 42 pairs with prefix 1157584160. The result matches the header’s nullifier root, `0x2b315bf03cd37d16f7f2ac6252398a723aa010e0959174cf0769635b6a503d55`.
 
 ## Compare an independent blob archive
@@ -43,10 +67,10 @@ In the bundle’s `assets/refund_authorization-aWGQ3JOD.js`, find `witnessRefere
 Take the first note hash in each of blocks 129,496 through 129,499. These are public Aztec records. We do not know which application created them or who owned the notes.
 
 1. Each block contains one transaction. Pad its note hashes to 64 leaves with zeros and hash ordered pairs with Poseidon2 prefix 2982624097. This gives the first six levels of each path.
-2. Ask the hosted snapshot for `aztec_getNoteHashMembershipWitness` with `[{"number":<source block>},"<note hash>"]`. Repeat with `{"hash":"<frozen block hash>"}` as the first parameter. Decode the 32-byte index and 42 siblings as for the archive path.
+2. Ask the local snapshot for `aztec_getNoteHashMembershipWitness` with `[{"number":<source block>},"<note hash>"]`. Repeat with `{"hash":"<frozen block hash>"}` as the first parameter. Decode the 32-byte index and 42 siblings as for the archive path.
 3. Expect indices 5,549,824, 5,549,888, 5,549,952 and 5,550,016. The first six siblings matched the blob data in all eight paths. Fold the remaining 36 levels against each source block’s note root and the frozen root `0x2219be2d344e002e640b44866a85c5dad5163e38ee6b380cad7d011db0ebfaad`.
 
-The paths prove inclusion. Establishing that a particular note was unspent also requires its owner’s nullifier and an absence proof at the freeze.
+All eight note paths, the archive path and the sample nullifier path matched the [hosted snapshot](https://v5-snapshot.oxide.zk.money) byte for byte. Establishing that a particular note was unspent also requires its owner’s nullifier and an absence proof at the freeze.
 
 ## Check who can submit an existing proof
 
@@ -61,4 +85,4 @@ For each row, call the corresponding v5 portal directly. For the nested call, de
 
 ## Remaining recovery test
 
-Restore a complete v5 history independently of the hosted snapshot. Replay it and check both portal roots before serving the wallet. The [snapshot verification guide](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/snapshot-service/README.md#L65-L79) explains why checking prebuilt trees alone trusts the supplied block records. Test a fresh owner scan and refund proof with the original service offline. Both historical calls above reused existing enclave signatures.
+The empty wallet had no v5 notes. The remaining test needs a holder to scan for their own notes, produce a new refund proof and obtain an enclave signature. Run the client without Aztec Labs’ hosted services. Both historical calls above reused existing signatures.
