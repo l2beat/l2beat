@@ -242,7 +242,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     title: 'Validator PQ pre-registration',
     refs: [eip(8483)],
     status: 'scheduled',
-    statusNote: 'scheduled at ACDC #193',
+    statusNote: 'ACDC #193, 10 Dec',
     oneLiner:
       'Lets validators and builders commit post-quantum keys before BLS breaks.',
     summary:
