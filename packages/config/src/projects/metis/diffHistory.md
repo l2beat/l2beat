@@ -1,11 +1,11 @@
-Generated with discovered.json: 0x91c28412eb209193c0ad3b67f272990ea0ce12ba
+Generated with discovered.json: 0xc1017e97101e9fa045bb4f567d94acc00f2ebc49
 
-# Diff at Sat, 19 Dec 2026 14:12:27 GMT:
+# Diff at Sat, 19 Dec 2026 14:53:25 GMT:
 
 - id: 5b5a4479
 - author: Luca Donno (<donnoh99@gmail.com>)
 - comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1767796662
-- current timestamp: 1797618578
+- current timestamp: 1797691897
 
 ## Description
 
@@ -16,6 +16,7 @@ Resulting state:
 - The Metis Security Council (`Lib_AddressManager` owner) can pause and unpause the contract (`pauseAuthority`) and block or unblock `L1StandardBridge` withdrawal recipients (`recipientBlockAuthority`), with `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` currently blocked.
 - 14 L2-to-L1 message hashes are blocked in `blockedMessages`. Because `owner()` remains the zero address, only another implementation upgrade can unblock them.
 - Withdrawals proven against four `StateCommitmentChain` batches (49581 and 49589-49591) are rejected.
+- On December 19, 2026, the Metis Security Council also upgraded `LockingInfo` (`eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549`) and `LockingPool` (`eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d`) so forced sequencer exits pay METIS rewards directly on Ethereum while the bridge remains paused, and force-exited three sequencers.
 
 ## Watched changes
 
@@ -85,6 +86,27 @@ Resulting state:
 ```
 
 ```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      sourceHashes.1:
+-        "0x8b6e10cca8888556fcd3263162d736e6fc9167bfd16d4dc1e5d024873d47888f"
++        "0x1879588334c2a25a3b55b69b63c1dc161af51210e858e8ebb0b189865c57857b"
+      values.$implementation:
+-        "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC"
++        "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC:
+-        "LockingInfo"
+      implementationNames.eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549:
++        "LockingInfo"
+    }
+```
+
+```diff
     contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
     +++ description: None
       receivedPermissions.0:
@@ -94,11 +116,34 @@ Resulting state:
     }
 ```
 
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      sourceHashes.1:
+-        "0x915496b47fde4721f0192e6b05a119b0f4c37c0e007183d2af90c9af98f40ff6"
++        "0x039d9e302bdc1cade673638c95d0d765c63587b65c33b08a03d05f491fedf39d"
+      values.$implementation:
+-        "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60"
++        "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60:
+-        "LockingPool"
+      implementationNames.eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d:
++        "MainnetLockingPool"
+    }
+```
+
 ## Source code changes
 
 ```diff
 .../L1CrossDomainMessenger.sol                     | 1175 ++++++++++++--------
- 1 file changed, 711 insertions(+), 464 deletions(-)
+ .../LockingInfo/LockingInfo.sol                    |   88 +-
+ .../LockingPool/MainnetLockingPool.sol}            |  110 +-
+ 3 files changed, 869 insertions(+), 504 deletions(-)
 ```
 
 Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a
