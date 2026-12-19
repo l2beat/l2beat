@@ -104,18 +104,25 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'You can bypass screening by submitting a withdrawal yourself. We have not verified independent fee payment and contract discovery if Aztec Labs disappears.',
+      text: 'Desktop screens the recipient before you can start a withdrawal. You can finish a proven withdrawal yourself. We have not verified a new payment and withdrawal without Aztec Labs’ services.',
       sources: [
         { contract: 'OxidePortal' },
         {
-          title: 'Endpoint overrides',
+          title: 'Screening and fee sponsorship before the withdrawal starts',
           url:
             ZKMONEY_REPO +
-            'packages/web-wallet/src/config/endpointOverrides.ts#L18',
+            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L718-L742',
         },
         {
-          title: 'Portal and deposit factory selection',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+          title:
+            'The client needs a proven withdrawal and an enclave signature',
+          url:
+            ZKMONEY_REPO +
+            'packages/sdk/src/oxide/withdrawal/withdrawFinalizationCall.ts#L133-L187',
+        },
+        {
+          title: 'Checking the contracts and replaying a DAI withdrawal',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
         },
       ],
     },

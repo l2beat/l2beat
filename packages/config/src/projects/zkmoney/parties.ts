@@ -99,13 +99,21 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'Desktop 0.5.0 cannot refund. We have not verified an independent recovery using the frozen state without Aztec Labs’ services.',
+      text: 'Desktop 0.13.0 needs historical Aztec data to build a refund proof. The Ethereum portals store the root. We have not verified recovery without Aztec Labs’ copy of the data.',
       sources: [
         {
-          title: 'Recovery client',
+          title: 'The v5 client selects the block each portal froze at',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+            'packages/generation-v5/adapter/index.ts#L344-L367',
+        },
+        {
+          title: 'Checking the frozen state against both Ethereum portals',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+        },
+        {
+          contract: 'ZkMoneyPortal',
+          title: 'refundFrozenNotes checks the proof against the frozen root',
         },
         { section: 'upgrades-and-governance' },
       ],
@@ -118,21 +126,17 @@ export const zkmoneyParties = defineParties({
           title: 'Choice between migration and Ethereum payout',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L535-L561',
+            'packages/sdk/src/services/migration/sourceGenerationRuntime.ts#L49-L72',
         },
         {
-          title: 'Ethereum payout contract',
+          title: 'The v5 client selects the executor from the deployment list',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L740-L778',
-        },
-        {
-          title: 'The payout contract comes from the fetched list',
-          url: `${ZKMONEY_RELEASE}packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L691-L708`,
+            'packages/generation-v5/adapter/index.ts#L884-L930',
         },
         {
           title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_RELEASE}packages/core/src/oxide/index.ts#L108-L113`,
+          url: `${ZKMONEY_RELEASE}packages/core/src/oxide/index.ts#L108-L145`,
         },
         {
           title: 'The passkey signs the payout contract with the refund',
@@ -154,7 +158,7 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'Only Aztec Labs can sign sUSDS refunds. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
+      text: 'sUSDS refunds depend on existing signers while the approved image is unavailable. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
       sources: [
         {
           title: 'The image list has no download for the sUSDS image',
@@ -165,7 +169,7 @@ export const zkmoneyParties = defineParties({
     take: {
       sentiment: 'bad',
       verdict: 'Can block exits',
-      text: 'Without a registered signature, the portal keeps your funds. Only Aztec Labs has the approved sUSDS image. DAI holders can register a replacement on AWS Nitro.',
+      text: 'Without a registered signature, the portal keeps your funds. The missing sUSDS image prevents holders from registering their own replacement.',
       sources: [
         { contract: 'ZkMoneyPortal_sUSDS', title: 'Refund signature check' },
         { contract: 'ZkMoneyPortal' },
