@@ -1,4 +1,4 @@
-You deposit ETH, USDC or USDT, then send, swap or withdraw without a visible link to your deposit. The funds earn yield on Aave. Depositors, recipients, amounts and timing at the pool’s edges stay public.
+You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent. Deposit and withdrawal addresses, amounts and timing stay public.
 
 0xbow runs the website, the only relayer the app offers and the association set provider (ASP). The ASP decides which deposits you can spend privately and can revoke approval at any time. A multisig can upgrade every core contract without delay. Aave holds the assets behind the yield shares.
 
@@ -12,15 +12,17 @@ Each deposit gets a label, a private ID that every note created from those funds
 
 ### Flow
 
-1. **Register.** Two transactions from your wallet add your account to the Keystore and publish your viewing public key.
-2. **Shield.** A router supplies your ETH, USDC or USDT to Aave and deposits the shares through the Entrypoint. Your address, asset and amount are public.
-3. **Approval.** The ASP screens the depositor, adds the label's hash to its list and posts the root onchain, with the list on IPFS.
-4. **Send.** A proof spends your notes and creates change for you. The recipient gets an encrypted note per contributing label or a claim link if unregistered. The relayer takes its fee as a public withdrawal.
+1. **Register.** Two transactions add your account and your public viewing key to the Keystore.
+2. **Shield.** The router supplies your assets to Aave and deposits shares through the Entrypoint.
+3. **Approval.** The ASP adds your label’s hash to its list on IPFS and posts the root onchain.
+4. **Send.** Your proof spends notes and returns change. Registered recipients get one encrypted note per label. Unregistered recipients need a claim link. The relayer takes its fee publicly.
 5. **Withdraw.** The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet. Contract wallets and signers that cannot sign the same way twice can use a passkey instead. The derived account key can be exported from the app. Sharing the private viewing key reveals every incoming note. A receipt reveals one payment. The revocable key can be rotated, and the old one stays valid for {{rootLiveness}}. Losing both the signing wallet and the exported account key leaves the notes unspendable.
+You can recover direct payments with the same wallet signature or your exported account key. If your wallet cannot repeat a signature, you can use a passkey when creating the account. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+
+Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#check-which-payments-need-a-backup) if you request payment without registering a viewing key or leave “Include my wallet address” unchecked. The account key and shared link alone cannot restore those payments.
 
 ### App
 

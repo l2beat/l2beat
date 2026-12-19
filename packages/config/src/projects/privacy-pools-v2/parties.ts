@@ -139,7 +139,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'The app relies on 0xbow for the approved list and relaying. You can recover the list from IPFS. Restoring notes, paying and withdrawing without those servers remains unverified.',
+        text: 'The app needs 0xbow’s relayer. With simulated ASP approval, we recovered a direct ppETH payment and withdrew ETH without the relayer. Preparing a fresh swap without 0xbow or LI.FI remains unverified.',
         sources: [
           {
             title: 'The app uses 0xbow’s HTTP service for approved labels',
@@ -154,9 +154,8 @@ export function privacyPoolsV2Parties(multisig: string) {
             url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
           },
           {
-            title:
-              'Check the published list and a self-submitted ETH withdrawal',
-            checked: '2026-12-18',
+            title: 'Recover notes, test a payment and check a USDC to ETH swap',
+            checked: '2026-12-19',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
           },
         ],
