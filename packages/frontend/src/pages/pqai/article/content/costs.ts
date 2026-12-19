@@ -39,7 +39,7 @@ const PQ_TRANSFER = {
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 19 Dec 2026 (including the 9,000 base cost from PR #12966 and 48 gas per protocol-verifier proof byte from PR #12919) with the 160-bit, 6,772-byte leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932, 23,500 verification gas proposed). All of it remains subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 19 Dec 2026 and the 160-bit leanSPHINCS parameters for hegota-devnet-1 (open PR #12932), both subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string
