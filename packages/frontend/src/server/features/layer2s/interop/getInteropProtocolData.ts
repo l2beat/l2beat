@@ -88,7 +88,7 @@ export async function getInteropProtocolData(
     }),
     entry: projectEntry,
     flows,
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     transferSize: getTransferSizeChartData(records, [interopProject])?.[0],
   }
 }
@@ -155,7 +155,7 @@ async function getMockInteropProtocolData(
   return {
     entry: entries[0],
     flows,
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     transferSize: undefined,
     topToken: undefined,
   }
