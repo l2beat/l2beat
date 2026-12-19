@@ -9,7 +9,7 @@ Generated with discovered.json: 0xc1017e97101e9fa045bb4f567d94acc00f2ebc49
 
 ## Description
 
-The Metis Security Council upgraded `L1CrossDomainMessenger` three times via `Lib_AddressManager` on December 17 and 18, 2026 (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`, `eth:0x891f3a15e880f757385575c4703890b04eB475aF`, and `eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`) following forged L1-to-L2 deposits on Metis. Metis has not published source code for these upgrades. The source verified on Etherscan and Sourcify is a third-party reconstruction matching the deployed bytecode aside from the metadata hash.
+The Metis Security Council upgraded `L1CrossDomainMessenger` three times via `Lib_AddressManager` on December 17 and 18, 2026 (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`, `eth:0x891f3a15e880f757385575c4703890b04eB475aF`, and `eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`). Metis has not published source code for these upgrades.
 
 Resulting state:
 - `L1CrossDomainMessenger` is paused (`paused() == true`), causing `L1StandardBridge` deposits and all messenger withdrawals to revert.

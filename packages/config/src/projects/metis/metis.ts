@@ -77,7 +77,7 @@ export const metis: ScalingProject = {
       'L1CrossDomainMessenger',
       'paused',
     )
-      ? "The canonical bridge is paused: deposits and withdrawals revert. Since 2026-12-12, blocks served by Metis's RPC include deposits never made on Ethereum. No transaction batches or state roots have been posted to Ethereum since 2026-12-16 06:24 UTC, so all blocks since 2026-12-15 18:11 UTC exist only on Metis's servers."
+      ? "The canonical bridge is paused: deposits and withdrawals revert. Since 2026-12-12, blocks served by Metis's RPC include deposits never made on Ethereum. Blocks after 2026-12-15 18:11 UTC have not been posted to Ethereum."
       : undefined,
     description:
       'Metis Andromeda is an EVM-equivalent solution originally forked from Optimism OVM. It uses a decentralized Sequencer pool running Tendermint consensus and MPC module to sign transaction batches.',
