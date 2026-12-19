@@ -122,7 +122,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'Checking fee payment, the withdrawal proof and the signer',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
+          url: 'https://github.com/l2beat/l2beat/blob/270a33bfd6c68078017f9d4ab2cf4fd29943629a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
         },
       ],
     },

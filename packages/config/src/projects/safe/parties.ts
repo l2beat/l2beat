@@ -18,7 +18,7 @@ export const safeParties = defineParties({
       sources: [
         {
           title: 'Safe transaction hashes computed in the browser',
-          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff41/packages/utils/src/utils/safe-hashes.ts',
+          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff4115989627bc2492a9172a200daa311293/packages/utils/src/utils/safe-hashes.ts',
         },
         { contract: 'Safe_v1_5_0', title: 'Execution by delegatecall' },
       ],
@@ -41,7 +41,7 @@ export const safeParties = defineParties({
       sources: [
         {
           title: 'Safe{Wallet} rebuilds the proposal from gateway data',
-          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff41/apps/web/src/services/tx/extractTxInfo.ts',
+          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff4115989627bc2492a9172a200daa311293/apps/web/src/services/tx/extractTxInfo.ts',
         },
       ],
     },

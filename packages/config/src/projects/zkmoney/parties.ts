@@ -62,8 +62,20 @@ export const zkmoneyParties = defineParties({
     },
     take: {
       sentiment: 'bad',
-      text: 'Desktop chooses which payout contract your passkey authorizes. A malicious build could send the refund elsewhere.',
+      text: 'Desktop does not show which payout contract your passkey authorizes. A malicious build could redirect the refund.',
       sources: [
+        {
+          title: 'Ethereum refund review shows the recipient and amounts',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/web-wallet/src/features/withdraw/OldVersionWithdrawScreen.tsx#L383-L446',
+        },
+        {
+          title: 'Migration review shows balances and passkey confirmations',
+          url:
+            ZKMONEY_RELEASE +
+            'packages/web-wallet/src/features/cutover/sheets.tsx#L26-L68',
+        },
         {
           title: 'Refund authorization',
           url:
@@ -81,7 +93,7 @@ export const zkmoneyParties = defineParties({
       sources: [
         {
           title: 'Proof requests in the shipped v5 refund client',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
+          url: 'https://github.com/l2beat/l2beat/blob/f78b83301a56af07d85a12415ad35a47617b2349/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
           title: 'Desktop lets you choose the old network node',
@@ -102,7 +114,7 @@ export const zkmoneyParties = defineParties({
         },
         {
           title: 'Wallet release, archived blobs and both Ethereum portals',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+          url: 'https://github.com/l2beat/l2beat/blob/f78b83301a56af07d85a12415ad35a47617b2349/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
         },
         {
           contract: 'ZkMoneyPortal',
@@ -113,13 +125,13 @@ export const zkmoneyParties = defineParties({
     },
     take: {
       sentiment: 'warning',
-      text: 'The recovery client takes the payout contract from an unsigned list. Aztec Labs can substitute the contract you authorize for either destination.',
+      text: 'The wallet sets the recipient but loads the payout contract from an unsigned list. Aztec Labs can substitute that contract before you sign.',
       sources: [
         {
-          title: 'Choice between migration and Ethereum payout',
+          title: 'The migration list supplies the executor for the v6 portal',
           url:
             ZKMONEY_RELEASE +
-            'packages/sdk/src/services/migration/sourceGenerationRuntime.ts#L49-L72',
+            'packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L691-L710',
         },
         {
           title: 'The v5 client selects the executor from the deployment list',

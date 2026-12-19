@@ -51,6 +51,7 @@ export const strk20Parties = defineParties({
         {
           title: 'Bramble release archive',
           url: 'https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13',
+          checked: '2026-12-19',
         },
       ],
     },

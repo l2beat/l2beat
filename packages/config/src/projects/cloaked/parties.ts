@@ -13,7 +13,7 @@ export const cloakedParties = defineParties({
   public: {
     see: {
       sentiment: 'good',
-      text: 'Cloaked’s relayers identify its users as a group, without naming the account behind each address.',
+      text: 'A fee payment can identify a Cloaked address. Spending from several addresses together links them onchain.',
       sources: [
         {
           title: 'Address derivation from server-held ephemeral material',
@@ -28,21 +28,14 @@ export const cloakedParties = defineParties({
           url: HOW_IT_WORKS + '#what-is-visible-onchain',
         },
         {
-          title: 'Documented links and change handling',
-          url: HOW_IT_WORKS + '#what-is-visible-onchain',
-        },
-        {
           title: 'Deterministic ephemeral keys stay offchain',
           url: STEALTH + 'shared/deriveDeterministicEphemeralKey.ts#L35-L68',
         },
         {
           title:
-            'Fee Safe payers: 2,631 stealth addresses since launch, 966 in the 90 days to 2026-10-29',
+            '2,631 addresses paid the fee Safe by 29 October 2026, including 966 in the preceding 90 days',
           url: 'https://etherscan.io/address/0x145444c66A32A0464059D400Dc488CCf4704f9B5#internaltx',
-        },
-        {
-          title: 'Relay fee receiver for Privacy Pools withdrawals',
-          url: 'https://api.clkd.xyz/relayer/details?chainId=1&assetAddress=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
+          checked: '2026-10-29',
         },
       ],
     },
@@ -62,7 +55,7 @@ export const cloakedParties = defineParties({
         { section: 'reference-app', title: 'Reference app and build details' },
         {
           title: 'Offline recovery of individual address keys',
-          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d6a138983f33d19c151cb93c81b707ea8b',
         },
       ],
     },
@@ -74,16 +67,13 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title:
-            'Privacy policy: RPC providers such as Alchemy receive personal data',
+            'Cloaked’s privacy policy covers account data and RPC providers',
           url: PRIVACY,
+          checked: '2026-11-20',
         },
         {
           title: 'Viewing key and public spending key shared with the server',
           url: STEALTH + 'client/deriveServerBoundKeys.ts#L16-L53',
-        },
-        {
-          title: 'Privacy policy: retained pool associations and account data',
-          url: PRIVACY,
         },
       ],
     },
@@ -93,7 +83,7 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'Offline recovery of individual address keys',
-          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d6a138983f33d19c151cb93c81b707ea8b',
         },
         { section: 'reference-app', title: 'Reference app and build details' },
       ],
@@ -123,7 +113,7 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'Offline recovery of individual address keys',
-          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d',
+          url: 'https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d6a138983f33d19c151cb93c81b707ea8b',
         },
       ],
     },

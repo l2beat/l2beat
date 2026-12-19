@@ -8,7 +8,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Flow
 
-1. **Deposit.** You fund a deposit address called a SIPA on Ethereum. Anyone can sweep the funds into the portal. Reusing the address links deposits. USDC converts to DAI through Maker’s PSM and USDT through Curve. Aztec credits private notes after fees.
+1. **Deposit.** Fund an Ethereum deposit address called a SIPA. Anyone can sweep the funds into the portal. Reusing the address links deposits. USDC converts to DAI through Maker’s PSM and USDT through Curve. Aztec credits private notes after fees.
 2. **Pay.** The wallet looks up your contact’s Aztec address in the registry and sends a private transfer.
 3. **Withdraw.** You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum. A swap escrow can pay USDC, USDT or ETH and provide ETH for gas.
 

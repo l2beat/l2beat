@@ -127,7 +127,7 @@ export function railgunParties(v: {
             title:
               'Reproduce a private payment and unshield without a list service',
             checked: '2026-12-18',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/e280f03e454c61ab738a84076caae9fb3bd9da29/packages/config/src/projects/railgun/verificationSteps-recovery.md',
           },
         ],
       },
