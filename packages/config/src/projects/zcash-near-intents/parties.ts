@@ -11,15 +11,17 @@ const VIZOR =
   'https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/'
+const RESERVATIONS =
+  'https://github.com/zakura-core/wallet-libraries/blob/d441c8490e5fa4c0fa101d93f6e73206ad2555ca/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap'
 const DOCS = 'https://docs.near-intents.org/'
 
 export const zcashNearIntentsParties = defineParties({
   scope:
-    'Swap an Ethereum asset for ZEC in Vizor on Linux, hold shielded ZEC and swap back to a fresh Ethereum address.',
+    'Swap an Ethereum asset for shielded ZEC and back to a fresh Ethereum address. Use a Vizor software account on Linux with Enhance swap privacy enabled.',
   public: {
     see: {
       sentiment: 'good',
-      text: 'Only the amount and timing of a round trip can pair payout and deposit.',
+      text: 'The bridge publishes the Zcash payout. A similar amount returning soon afterwards can link the two swaps.',
       sources: [
         {
           title:
@@ -35,10 +37,8 @@ export const zcashNearIntentsParties = defineParties({
           url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
         },
         {
-          title: 'Vizor creates a fresh shielded address for every quote',
-          url:
-            VIZOR +
-            'lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L205',
+          title: 'Vizor reserves separate addresses for payouts and refunds',
+          url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L211',
         },
         {
           title:
@@ -78,8 +78,18 @@ export const zcashNearIntentsParties = defineParties({
   servers: {
     see: {
       sentiment: 'bad',
-      text: "The bridge operator gets each quote's addresses and amount and can hold a swap for a compliance review.",
+      text: 'Intents Technology receives both addresses and the amount for each quote. It can link requests when Vizor reuses an unpaid payout address.',
       sources: [
+        {
+          title: 'Quotes include the destination and refund address',
+          url:
+            VIZOR +
+            'lib/src/features/swap/domain/swap_address_plan.dart#L72-L84',
+        },
+        {
+          title: 'Payout addresses can repeat after unpaid quotes expire',
+          url: RESERVATIONS + '/tests/reservations.rs#L84-L103',
+        },
         {
           title: 'Private queries keep transparent lookups from lightwalletd',
           url:
@@ -206,7 +216,7 @@ export const zcashNearIntentsParties = defineParties({
           url: BRIDGE + 'deposit_msg.rs#L26-L28',
         },
         {
-          title: 'Enhance swap privacy gives swaps one-time addresses',
+          title: 'Software accounts can opt into one-time addresses',
           url:
             VIZOR +
             'lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L12-L20',
@@ -233,11 +243,11 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Turn on Tor and Private queries in Vizor before its first sync. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
+    text: `Turn on Tor and Private queries in Vizor before its first sync. For a restore or a large download (256 MiB or more), use a system-wide ${adviceLink('IP-hiding route', 'routes')}.`,
   },
   {
     name: 'Swap in',
-    text: 'Turn on Enhance swap privacy in Vizor before the first swap, which gives each swap a one-time Zcash address. Its key derivation still awaits cryptographic review. Hardware wallet accounts cannot use it.',
+    text: 'Turn on Enhance swap privacy before requesting a quote. Check for the One-time address label beside the ZEC payout. Hardware accounts use regular addresses.',
   },
   {
     name: 'Hold',
@@ -245,6 +255,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back amounts that match no payout. ${A.freshAddress}`,
+    text: `Check the available Ironwood balance. Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
   },
 ]

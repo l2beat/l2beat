@@ -26,7 +26,7 @@ export const zcashNearIntents: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger round trip: Vizor swaps Ethereum funds into shielded ZEC and back through NEAR Intents, which custodies the Ethereum side.',
+      'A shielded ledger on Zcash hides the link between two Ethereum transfers made through Vizor and NEAR Intents.',
     detailedDescription: readProjectMarkdown(
       'zcash-near-intents',
       'detailedDescription',
@@ -155,7 +155,7 @@ export const zcashNearIntents: BaseProject = {
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts are public at the pool edge, so an exit hides among the pool entries that could match it in amount and time.",
     },
     software:
-      "The Verifier, the Zcash bridge, its light client, the ZEC token, the ETH, USDC and USDT bridge tokens and Vizor's Linux release rebuild from public source and match what runs.",
+      'Public source reproduces the Verifier, Zcash bridge, light client and Vizor for Linux. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.zk,
@@ -164,7 +164,7 @@ export const zcashNearIntents: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: "Hides which funds leaving Ethereum come back as which, by passing through Zcash's shielded pool. Everything on Ethereum and NEAR is public.",
+      text: 'Zcash hides the link between the Ethereum deposit and payout. Both swaps are public on NEAR.',
     },
     advice: zcashNearIntentsAdvice,
 
