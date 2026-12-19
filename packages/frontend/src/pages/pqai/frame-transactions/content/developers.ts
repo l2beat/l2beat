@@ -92,7 +92,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The canonical signing hash is `SHAKE256(preimage, 40)` (its first 32 bytes form the 32-byte signature hash), omitting raw proof bytes and committing only to their length. The transaction hash binds the 32-byte signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). Open [PR #12882](https://github.com/ethereum/EIPs/pull/12882) and [PR #12974](https://github.com/ethereum/EIPs/pull/12974) propose dropping `witness_hash`.',
+    body: 'The canonical signing hash is `SHAKE256(preimage, 40)` (its first 32 bytes form the 32-byte signature hash), omitting raw proof bytes and committing only to their length. The transaction hash binds the 32-byte signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). Open [PR #12882](https://github.com/ethereum/EIPs/pull/12882) proposes dropping `witness_hash` (PR #12974 closed unmerged on December 19).',
   },
   {
     title: 'Bind account approval to the signature hash',
@@ -123,7 +123,6 @@ export const CHECKLIST_SOURCES = [
   eip8141('SELFDESTRUCT', 'selfdestruct'),
   pr(12882),
   pr(12932),
-  pr(12974),
 ]
 
 export const OPCODES_INTRO =

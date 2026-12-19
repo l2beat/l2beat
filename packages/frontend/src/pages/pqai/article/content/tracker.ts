@@ -19,7 +19,7 @@ import {
 /** The #pq-cl thread where core developers discussed post-quantum blobs. */
 export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
-export const TRACKER_UPDATED_AT = '2026-12-17'
+export const TRACKER_UPDATED_AT = '2026-12-19'
 
 /** Target date for Hegotá spec freeze and remaining scope decisions (ACDE #252). */
 export const SCOPE_DECISION_DATE = '2026-12-29'
@@ -67,7 +67,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'On December 17, five commits merged into EIP-8141 (up to e20631d9): PR #12931 (carrying PR #12930’s variable-length claim format) added 66-to-130-byte proof claims with 1-byte key and message length prefixes (32 to 64 bytes each), direct 36-byte leanSPHINCS public keys, memory-slice HASCLAIM(verifier, offset, length), and a 40-byte canonical signing hash. PR #12954 switched that signing hash to SHAKE256(preimage, 40), PR #12946 banned SELFDESTRUCT inside frame transactions (leading ACDE #251 to demote EIP-4758 from CFI to PFI instead of DFI, not intended for inclusion and kept only as a fallback until the revert rule is confirmed safe), EIP-7851 PR #12947 allowed SETSELFDELEGATE during contract creation, and PR #12958 dropped the signature hash from TXPARAM now that zero msg in HASCLAIM covers both 32- and 40-byte lengths. At ACDE #251 on December 17, core developers formally declined companion EIPs EIP-7906, EIP-8250, and EIP-8272 for Hegotá and confirmed hegota-devnet-1 (cut December 21, launch December 21 to 23) will use RLP with the 40-byte SHAKE256 signing hash, deferring SSZ vs RLP (PR #12845) to the December 29 ACDE. Open PRs include #12932 (40-byte / 160-bit leanSPHINCS without padding), #12966 (lower intrinsic cost to 9,000), #12972 (exclude data costs from MAX_VERIFY_GAS), #12973 (signature floor pricing), #12974 (use sig hash as tx hash), #12882 (witness-free tx hashes), #12907 (approve only in VERIFY), #12919 (default tx pricing), and #12803 (set-key on the default account).',
+      'On December 17, five commits merged into EIP-8141 (up to e20631d9): PR #12931 (carrying PR #12930’s variable-length claim format) added 66-to-130-byte proof claims with 1-byte key and message length prefixes (32 to 64 bytes each), direct 36-byte leanSPHINCS public keys, memory-slice HASCLAIM(verifier, offset, length), and a 40-byte canonical signing hash. PR #12954 switched that signing hash to SHAKE256(preimage, 40), PR #12946 banned SELFDESTRUCT inside frame transactions (leading ACDE #251 to demote EIP-4758 from CFI to PFI instead of DFI, not intended for inclusion and kept only as a fallback until the revert rule is confirmed safe), EIP-7851 PR #12947 allowed SETSELFDELEGATE during contract creation, and PR #12958 dropped the signature hash from TXPARAM now that zero msg in HASCLAIM covers both 32- and 40-byte lengths. On December 18 and 19, three pricing and mempool commits merged (up to cb3cde07): PR #12966 lowered FRAME_TX_INTRINSIC_COST from 12,000 to 9,000 gas, PR #12617 excluded frame data costs from MAX_VERIFY_GAS (closing PR #12972), and PR #12919 cut the floor rate for protocol-verifier proof bytes from 64 to 48 gas/byte (closing PR #12973). PR #12974 closed unmerged on December 19. At ACDE #251 on December 17, core developers formally declined companion EIPs EIP-7906, EIP-8250, and EIP-8272 for Hegotá and confirmed hegota-devnet-1 (cut December 21, launch December 21 to 23) will use RLP with the 40-byte SHAKE256 signing hash, deferring SSZ vs RLP (PR #12845) to the December 29 ACDE. Open PRs include #12932 (40-byte / 160-bit leanSPHINCS without padding), #12882 (witness-free tx hashes), #12907 (approve only in VERIFY), and #12803 (set-key on the default account).',
     sources: [
       call('acde', 244, '01:37:56'),
       call('acde', 245, '00:23:06'),
@@ -87,15 +87,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12947),
       pr(12954),
       pr(12958),
-      pr(12932),
       pr(12966),
-      pr(12972),
-      pr(12973),
-      pr(12974),
+      pr(12617),
+      pr(12919),
+      pr(12932),
       pr(12845),
       pr(12882),
       pr(12907),
-      pr(12919),
       pr(12803),
       discordThread('allcoredevs', 'ACDE 251', '2026-12-17'),
     ],
@@ -110,7 +108,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on the Keccak permutation, with Keccak-256 for verification and SHAKE256 for deriving secrets. Because it uses no elliptic curves, its security relies only on Keccak. EIP-8141 currently pins the 144-bit ethereum/lean-sphincs specification (5,646-byte signatures, 36-byte public keys, 21,200 verification gas) for hegota-devnet-0, while upstream moved to a 160-bit parameter set (6,772-byte signatures, 40-byte keys) for hegota-devnet-1.',
     latest:
-      'While hegota-devnet-0 runs the frozen 144-bit spec pinned by EIP-8141 PR #12912 (commit e03316dff0, 5,646-byte signatures, 36-byte keys, 21,200 verification gas), upstream ethereum/lean-sphincs moved to 160-bit / 20-byte hashes in PR #90 (6,772-byte signatures, 40-byte keys and messages, FORS 17x10, hypertree 20+5+5, WOTS+C v=40, T=375, and Lean-verified limits of 130,687 standard or 33,981,680 automated signing requests). On December 17, ethereum/lean-sphincs merged PR #120 replacing the Solidity verifier with standalone Geas EVM assembly (~80.9k warm gas on Prague, 80,827 to 80,905 measured, down from 91,330 worst case in Solidity) with a verify(bytes,bytes,bytes)(bool) ABI, and PR #113 adding single-user and multi-user Quantum Random Permutation Model (QRPM) SUF-CMA proofs. EIP-8141 PRs #12931 and #12954 merged the 40-byte SHAKE256 signing hash and direct public keys on December 17, while PR #12932 remains an open draft to wire 40-byte / 160-bit leanSPHINCS (23,500 verification gas proposed) into EIP-8141 for hegota-devnet-1. At ACDE #251 on December 17, a keccak-f[1600] opcode (EIP-8563, PR #12961) was set default in (not yet SFI) while SLH-DSA protocol verifiers (EIP-8562, PR #12945) were placed at PFI, default out, with one more round of decisions targeted for the week of December 21.',
+      'While hegota-devnet-0 runs the frozen 144-bit spec pinned by EIP-8141 PR #12912 (commit e03316dff0, 5,646-byte signatures, 36-byte keys, 21,200 verification gas), upstream ethereum/lean-sphincs moved to 160-bit / 20-byte hashes in PR #90 (6,772-byte signatures, 40-byte keys and messages, FORS 17x10, hypertree 20+5+5, WOTS+C v=40, T=375, and Lean-verified limits of 130,687 standard or 33,981,680 automated signing requests). On December 17, ethereum/lean-sphincs merged PR #120 replacing the Solidity verifier with standalone Geas EVM assembly with a verify(bytes,bytes,bytes)(bool) ABI and PR #113 adding single-user and multi-user Quantum Random Permutation Model (QRPM) SUF-CMA proofs, then tagged its v0.1 pre-release on December 18 (~80.8k warm gas on Prague, 80,783 to 80,861 measured, down from 91,330 worst case in Solidity). EIP-8141 PRs #12931 and #12954 merged the 40-byte SHAKE256 signing hash and direct public keys on December 17, while PR #12932 remains an open draft to wire 40-byte / 160-bit leanSPHINCS (23,500 verification gas proposed) into EIP-8141 for hegota-devnet-1. At ACDE #251 on December 17, a keccak-f[1600] opcode (EIP-8563, PR #12961) was set default in (not yet SFI) while SLH-DSA protocol verifiers (EIP-8562, PR #12945) were placed at PFI, default out, with one more round of decisions targeted for the week of December 21.',
     sources: [
       pr(12714),
       pr(12912),
@@ -124,6 +122,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       call('acdt', 107, '00:21:56'),
       call('pqai', 1, '01:09:25'),
       {
+        label: 'ethereum/lean-sphincs v0.1',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
+      },
+      {
         label: 'ethereum/lean-sphincs PR #90 (160-bit)',
         href: 'https://github.com/ethereum/lean-sphincs/pull/90',
       },
@@ -136,8 +138,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         href: 'https://github.com/ethereum/lean-sphincs/pull/120',
       },
       {
-        label: 'leanVM bindings-v0.24.0-beta.1',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.24.0-beta.1',
+        label: 'leanVM bindings-v0.25.0',
+        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0',
       },
       {
         label: '160-bit security rationale',
@@ -180,19 +182,20 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Prevents the ecrecover precompile from returning any address that holds contract code (excluding EIP-7702 delegations). Once an account migrates permanently, offchain permits and orders signed by its retired secp256k1 key stop working across all ecrecover-based contracts. A vouching rule lets a migrated account authorize a single signature so funds in immutable multisigs are not stranded.',
     latest:
-      'Scheduled for inclusion in Hegotá at ACDE #251 on December 17, with developers urging wallets and apps on ecrecover-only flows to review impact early. On December 17, PR #12964 confirmed EIP-7702 authorization recovery keeps its 3,000-gas cost after PR #12854 lowered base ecrecover gas to 2,800 (3,000 warm, 5,900 cold), PR #12959 clarified migrated account code in the motivation, and PR #12967 merged to remove the obsolete TXPARAM(0x08) digest split and canonical paymaster signer rule from EIP-8151. To keep TSTORE frame-scoped, researchers chose a dedicated VOUCH opcode (EIP-8565, open PR #12965) over a precompile (PR #12949), keeping TSTORE vouching for hegota-devnet-1 and targeting VOUCH for devnet-2.',
+      'Scheduled for inclusion in Hegotá at ACDE #251 on December 17, with developers urging wallets and apps on ecrecover-only flows to review impact early. On December 17, PR #12964 confirmed EIP-7702 authorization recovery keeps its 3,000-gas cost after PR #12854 lowered base ecrecover gas to 2,800 (3,000 warm, 5,900 cold), PR #12959 clarified migrated account code in the motivation, and PR #12967 merged to remove the obsolete TXPARAM(0x08) digest split and canonical paymaster signer rule from EIP-8151. To keep TSTORE frame-scoped, researchers chose a dedicated VOUCH opcode (EIP-8565, provisional 0xa5, 100 gas, merged December 18 via PR #12965 and superseding precompile PR #12949), which is now included in the hegota-devnet-1 draft spec in place of TSTORE vouching.',
     sources: [
       call('acde', 251, '00:42:39'),
       call('acde', 251, '01:47:20'),
       call('pqel', 1, '02:31:11'),
       call('pqai', 1, '00:47:15'),
+      eip(8565),
       pr(12862),
       pr(12891),
       pr(12854),
       pr(12959),
       pr(12964),
       pr(12949),
-      pr(12965, 8565),
+      pr(12965),
       pr(12967),
       discordThread('pq-el', 'EIP-8151 vouching', '2026-12-17'),
       {
@@ -216,16 +219,19 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: 'stays at 100,000 for now',
     oneLiner: 'Caps how much gas validation can spend in the public mempool.',
     summary:
-      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native 160-bit leanSPHINCS verification takes 23,500 gas as proposed in PR #12932 (up from 21,200 on devnet-0), so up to four still fit within the cap. Upstream ethereum/lean-sphincs (PR #120) reports ~80.9k warm gas on Prague (80,827 to 80,905 measured, down from 91,330 worst case in Solidity) for its standalone 160-bit Geas assembly verifier, keeping leanSPHINCS under the cap even in EVM code, whereas a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier (~146,000 gas) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call (~241,000 gas) stay above it.',
+      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native 160-bit leanSPHINCS verification takes 23,500 gas as proposed in PR #12932 (up from 21,200 on devnet-0), so up to four still fit within the cap. Upstream ethereum/lean-sphincs (v0.1 pre-release, December 18) reports ~80.8k warm gas on Prague (80,783 to 80,861 measured, down from 91,330 worst case in Solidity) for its standalone 160-bit Geas assembly verifier, keeping leanSPHINCS under the cap even in EVM code, whereas a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier (~146,000 gas) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call (~241,000 gas) stay above it.',
     latest:
-      'Nethermind proposed raising the cap to 300,000 gas (PR #12644), and PR #12972 opened on December 17 (alongside PR #12617) to keep frame data costs out of MAX_VERIFY_GAS. Core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks on devnet-1 client implementations.',
+      'On December 18, PR #12617 merged to keep frame data costs out of MAX_VERIFY_GAS (closing PR #12972). Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) remains open, and core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks on devnet-1 client implementations.',
     sources: [
       call('aa', 8, '00:30:05'),
       call('aa', 8, '00:45:47'),
       call('pqel', 1, '02:56:15'),
       pr(12644),
       pr(12617),
-      pr(12972),
+      {
+        label: 'ethereum/lean-sphincs v0.1',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
+      },
       {
         label: 'ethereum/lean-sphincs PR #120 (Geas)',
         href: 'https://github.com/ethereum/lean-sphincs/pull/120',
@@ -242,7 +248,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS (EIP-8530). Unregistered validators would be exited at the consensus switch with a 16,384-epoch withdrawal delay.',
     latest:
-      'PR #12927 (80-byte PQ data and consolidations without PQ material) and EIP-8559 (leanXMSS signing protection interchange) merged on December 16. On December 17, ACDE #251 formally declined EIP-8148 (custom sweep threshold) for Hegotá to revisit for Izar, deferred EIP-8560 (limiting attester slashing to 1 validator via a Gloas soft fork) to PQ-CL Breakout #11 on December 18, and noted rapid elliptic-curve cryptanalysis could require prioritizing the CL over the EL as a contingency. Also on December 17, orb-devnet-0 launched, the standalone leanXMSS verifier ABI (verify(bytes,bytes,bytes)) was finalized in ethereum/sys-asm#62 (PR #12962 open for EIP-8483 bytecodes, leanVM 0.25 incoming), and Lodestar benchmarked 1,024 new registrations against 1M validators (~1.4 ms in Zig, ~25 ms in TypeScript). Legacy 0x00 validator stake fell to 268,550 ETH, and consensus-specs#6019 merged on December 17 so Izar locks balances without an execution withdrawal address in state rather than sweeping them to the zero address (separate from the 16,384-epoch exit withdrawal delay for ordinary unregistered validators).',
+      'On December 18, PQ-CL Breakout #11 agreed to disable attester slashings until Izar while keeping proposer slashings, updating EIP-8560 via PR #12982 for confirmation at ACDC #194 on December 22. The same day, EIP-8483 merged PR #12962 (standalone leanXMSS verifier bytecodes alongside ethereum/sys-asm#62 and #63) and PR #12978 (fixed +12,000 BAL allowance for system items), following the leanVM bindings-v0.25.0 release for hegota-devnet-1. Earlier on December 17, ACDE #251 declined EIP-8148 (custom sweep threshold) for Hegotá to revisit for Izar and noted rapid elliptic-curve cryptanalysis could require prioritizing the CL over the EL as a contingency, orb-devnet-0 launched, and consensus-specs#6019 merged so Izar locks legacy 0x00 balances (268,550 ETH) in state rather than sweeping them to the zero address (separate from the 16,384-epoch exit withdrawal delay for ordinary unregistered validators).',
     sources: [
       eip(8530),
       eip(8558),
@@ -255,11 +261,17 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12911),
       pr(12927),
       pr(12962),
+      pr(12978),
+      pr(12982),
       call('acde', 251, '00:07:49'),
       call('acde', 251, '00:13:48'),
       call('acde', 251, '00:24:31'),
       call('pqcl', 10, '00:05:47'),
       call('pqcl', 10, '01:27:39'),
+      {
+        label: 'PQ-CL #11 (Dec 18)',
+        href: 'https://forkcast.org/calls/pqcl/011/',
+      },
       {
         label: 'ACDC #193 (Dec 10)',
         href: 'https://forkcast.org/calls/acdc/193/',
@@ -269,10 +281,15 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         href: 'https://github.com/ethereum/sys-asm/pull/62',
       },
       {
+        label: 'leanVM bindings-v0.25.0',
+        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0',
+      },
+      {
         label: 'consensus-specs#6019',
         href: 'https://github.com/ethereum/consensus-specs/pull/6019',
       },
       discordThread('pq-el', 'EIP-8483 status_progress', '2026-12-17'),
+      discordThread('pq-cl', 'breakout dec 18th', '2026-12-18'),
       discord('pq-cl', '2026-12-17'),
       discord('interop-_', '2026-12-17'),
     ],
@@ -317,7 +334,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'Compresses all post-quantum signatures in a block into one STARK proof.',
     summary:
       'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (6,772 bytes under the 160-bit hegota-devnet-1 parameters, up from 5,646 bytes on devnet-0) stop consuming block space individually.',
-    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 calldata floor (unless base or signature-floor pricing changes). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation. EIP-8288’s draft still has 32-byte key and message fields, so it needs an update to fit the 40-byte ones of 160-bit leanSPHINCS (noted in EIP-8141 PR #12932).`,
+    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under the current EIP-8141 floor (even after the December 18 to 19 base-cost and proof-floor cuts). At the December 15 PQAI community call, developers reiterated that EIP-8288 is planned for a subsequent I* upgrade. Core developers agreed users should only migrate once, so leanSPHINCS parameters are being chosen now to remain compatible with future aggregation. EIP-8288’s draft still has 32-byte key and message fields, so it needs an update to fit the 40-byte ones of 160-bit leanSPHINCS (noted in EIP-8141 PR #12932).`,
     sources: [
       call('aa', 8, '00:16:08'),
       call('focil', 47, '00:17:15'),
@@ -345,31 +362,14 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 
 export const DECISIONS_DUE: DatedEvent[] = [
   {
-    date: '2026-12-18',
-    title:
-      'PQ-CL Breakout #11: Gloas slashing soft fork and Izar consolidations',
-    description:
-      'Deciding the Gloas attester-slashing soft fork (EIP-8560) and ordering of regular vs PQ consolidations at Izar, plus a brief EIP-8559 discussion and time-permitting review of EIP-8394 deposit front-running.',
-    sources: [
-      call('acde', 251, '00:13:48'),
-      eip(8560),
-      eip(8559),
-      eip(8394),
-      discordThread('pq-cl', 'breakout dec 18th', '2026-12-17'),
-      {
-        label: 'PQ-CL #11 agenda',
-        href: 'https://github.com/ethereum/pm/issues/2351',
-      },
-    ],
-  },
-  {
     date: '2026-12-21',
     title: 'hegota-devnet-1 cut and launch (Dec 21 to 23)',
     description:
-      'Second joint CL+EL Hegotá devnet (cut December 21, launch December 21 to 23), carrying RLP framing, the 40-byte SHAKE256 signing hash, and 160-bit leanSPHINCS and leanXMSS.',
+      'Second joint CL+EL Hegotá devnet (cut December 21, launch December 21 to 23), carrying RLP framing, the 40-byte SHAKE256 signing hash, 160-bit leanSPHINCS and leanXMSS, 9,000 base cost, 48 gas/byte proof floor, and VOUCH (EIP-8565).',
     sources: [
       call('acde', 251, '00:27:09'),
       call('acde', 251, '00:30:35'),
+      eip(8565),
       {
         label: 'hegota-devnet-1 spec',
         href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-1',
@@ -378,11 +378,13 @@ export const DECISIONS_DUE: DatedEvent[] = [
   },
   {
     date: '2026-12-22',
-    title: 'ACDC #194: PQ Orbit vs PQ Gasper Q&A',
+    title: 'ACDC #194: PQ Orbit vs PQ Gasper Q&A and EIP-8560',
     description:
-      'All Core Devs Consensus (#194, moved from December 24) holds a public Q&A on choosing PQ Orbit (EIP-8558) vs PQ Gasper for Izar.',
+      'All Core Devs Consensus (#194, moved from December 24) holds a public Q&A on choosing PQ Orbit (EIP-8558) vs PQ Gasper for Izar and reviews PQ-CL Breakout #11’s decision to disable attester slashings until Izar (EIP-8560).',
     sources: [
       call('pqcl', 10, '01:27:39'),
+      eip(8560),
+      pr(12982),
       {
         label: 'ACDC #194 agenda',
         href: 'https://github.com/ethereum/pm/issues/2346',

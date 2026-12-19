@@ -177,9 +177,9 @@ describe(simulate.name, () => {
 
   it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {
     const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
-    const valid = simulate([...Array<FrameSpec>(38).fill(pq), SELF_VERIFY])
+    const valid = simulate([...Array<FrameSpec>(50).fill(pq), SELF_VERIFY])
     expect(valid.invalid).toEqual(undefined)
-    const overCap = simulate([...Array<FrameSpec>(39).fill(pq), SELF_VERIFY])
+    const overCap = simulate([...Array<FrameSpec>(51).fill(pq), SELF_VERIFY])
     expect(overCap.invalid).not.toEqual(undefined)
     expect(overCap.invalid?.frame).toEqual(undefined)
   })
