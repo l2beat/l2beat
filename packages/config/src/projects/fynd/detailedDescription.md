@@ -1,8 +1,8 @@
-Fynd quotes a swap across exchanges. Your wallet sends a single transaction that settles it. The server chooses the trade terms. A multisig controls which contracts can run code inside the router.
+Fynd finds a route to swap tokens across exchanges. Its server chooses the trade terms. A multisig controls which contracts can run code inside the router.
 
 ### From quote to settlement
 
-1. The app sends the token pair, amount, slippage and wallet address to Fynd.
+1. Fynd receives your wallet address, token pair, amount and slippage limit even if you decline the quote.
 2. The server returns the router and Permit2 addresses, input amount and transaction. It sets the route, receiver and minimum output.
 3. Your wallet authorizes spending as described below.
 4. TychoRouterV3 pulls the input, swaps it through each pool, deducts fees and pays the receiver. The transaction reverts if the output after fees falls below the encoded minimum.
@@ -11,7 +11,7 @@ Fynd quotes a swap across exchanges. Your wallet sends a single transaction that
 
 Wallets without code grant Permit2 an unlimited token allowance when needed. A separate signed permit limits the router to the quoted amount. Check both spenders.
 
-Wallets with code approve the router directly for the quoted amount. Cancelling the swap leaves that approval in place. Revoke any unused allowance.
+Wallets with code approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
 
 ### Who controls execution?
 

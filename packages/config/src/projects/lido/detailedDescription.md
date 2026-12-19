@@ -16,7 +16,9 @@ The DAO controls committee membership. Each seat has an owner who can revoke its
 
 Before Lido funds new validators, {{dsmQuorum}} of {{dsmGuardians}} Deposit Security Module guardians must confirm the deposit root and validator keys. This protects against [deposit frontrunning](https://hackmd.io/@lido/HJfjMgW56). Any guardian can pause these deposits. Only the DAO can resume them.
 
-When you request a withdrawal, the queue gives you a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
+You authorize the queue to spend stETH. Your chosen recipient gets a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
+
+The [staking widget](https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/providers/address-validation-provider.tsx#L188-L224) screens your address before signing. If the service fails, the widget checks its local list when available. A [rate limit response](https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/shared/hooks/use-api-address-validation.ts#L37-L54) blocks the action.
 
 ![Lido withdrawal flow](/images/architecture/lido-withdrawals.png#center)
 

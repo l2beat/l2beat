@@ -103,7 +103,7 @@ const emergencyEnd = new Date(
   .slice(0, 10)
 
 const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`
-const upgradeTiming = `DAO upgrades normally take at least ${days(dgSubmitDays + dgScheduleDays)}. In emergency mode, the Emergency Execution Committee can execute a scheduled upgrade ${days(dgSubmitDays)} after submission.`
+const upgradeTiming = `DAO upgrades take at least ${days(dgSubmitDays + dgScheduleDays)} normally or ${days(dgSubmitDays)} if the Emergency Execution Committee acts in emergency mode.`
 const stakeLimit = discovery.getContractValue<{
   maxStakeLimit: string
   maxStakeLimitGrowthBlocks: number

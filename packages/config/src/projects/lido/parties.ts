@@ -5,6 +5,8 @@
 
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
+const WIDGET =
+  'https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/'
 const SDK =
   'https://github.com/lidofinance/lido-ethereum-sdk/blob/b18995fc43483234fb17cfb3212e4daea67300e4/packages/sdk/src/'
 
@@ -21,17 +23,17 @@ export function lidoParties(v: {
     public: {
       see: {
         sentiment: 'neutral',
-        text: 'Stakes, wraps and withdrawal requests are public by design.',
+        text: 'Stake amounts, withdrawal requests and claims are public.',
       },
     },
     app: {
       take: {
         sentiment: 'warning',
-        text: 'A changed page can ask for a different payment or approval. Check the contract, spender, recipient and amount before signing.',
+        text: 'The page can request a different payment or approval. Check the spender on the stETH approval and the owner of the withdrawal request.',
         sources: [
           {
-            title: 'Staking widget source',
-            url: 'https://github.com/lidofinance/ethereum-staking-widget/tree/51d9629f',
+            title: 'The widget supplies the staking and withdrawal addresses',
+            url: WIDGET + 'modules/web3/web3-provider/lido-sdk.tsx#L45-L62',
           },
           {
             contract: 'WithdrawalQueueERC721',
@@ -43,21 +45,24 @@ export function lidoParties(v: {
     servers: {
       stop: {
         sentiment: 'warning',
-        text: 'Lido can block your address in the app. You can stake, request a withdrawal and claim ETH directly through the contracts.',
+        text: 'The widget can reject your address. You can call the contracts directly to stake, request a withdrawal or claim a finalized request.',
         sources: [
           { contract: 'WithdrawalQueueERC721' },
           { contract: 'LidoLocator' },
           {
-            title: 'Widget source at the reviewed release',
-            url: 'https://github.com/lidofinance/ethereum-staking-widget/tree/51d9629f',
+            title: 'Address screening and the local fallback list',
+            url: WIDGET + 'providers/address-validation-provider.tsx#L188-L224',
+          },
+          {
+            title: 'Direct staking, queue entry and claim on an Ethereum fork',
+            url: 'https://github.com/l2beat/l2beat/blob/7687fc0bf651ce8ec9ab8362077e9f412bf7c164/packages/config/src/projects/lido/verificationSteps-recovery.md',
           },
         ],
       },
       take: {
         sentiment: 'good',
-        text: 'The widget builds the calls locally. It checks contract addresses against LidoLocator. The node supplies queue hints for claims.',
+        text: 'The widget builds calls locally and supplies the expected contract addresses to the SDK. Queue hints from the node cannot change who receives ETH.',
         sources: [
-          { contract: 'LidoLocator' },
           {
             title: 'Stake amount and referral',
             url: SDK + 'stake/stake.ts#L227-L254',
@@ -72,8 +77,8 @@ export function lidoParties(v: {
           },
           {
             title:
-              'The staking widget checks the SDK addresses against LidoLocator',
-            url: 'https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629f/modules/web3/web3-provider/lido-sdk.tsx#L45-L62',
+              'The widget supplies the locator and expected addresses to the SDK',
+            url: WIDGET + 'modules/web3/web3-provider/lido-sdk.tsx#L115-L125',
           },
         ],
       },
@@ -101,7 +106,7 @@ export function lidoParties(v: {
       take: {
         sentiment: 'bad',
         verdict: 'Can block exits',
-        text: `New withdrawals need reports from ${v.oracleQuorum} of ${v.oracleMembers} oracle members. You cannot force finalization if they stop. ${v.upgradeTiming} A group exit requires holders to lock ${v.rageQuitPercent}% of stETH.`,
+        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members, new withdrawals cannot finalize. ${v.upgradeTiming} To force a group exit before an upgrade, holders must lock ${v.rageQuitPercent}% of stETH together.`,
         sources: [
           { contract: 'AccountingOracle' },
           { contract: 'WithdrawalQueueERC721' },
