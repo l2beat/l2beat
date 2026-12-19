@@ -93,7 +93,7 @@ export const zkmoneyParties = defineParties({
       sources: [
         {
           title: 'Proof requests in the shipped v5 refund client',
-          url: 'https://github.com/l2beat/l2beat/blob/f78b83301a56af07d85a12415ad35a47617b2349/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
+          url: 'https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
           title: 'Desktop lets you choose the old network node',
@@ -105,7 +105,7 @@ export const zkmoneyParties = defineParties({
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'If Aztec Labs stops serving its snapshot, you need another archive of the frozen state. We verified sample records, but have yet to restore a full archive independently.',
+      text: 'A local copy of the v5 archive on Arweave can answer your wallet’s queries. We have not verified a full refund without Aztec Labs’ servers.',
       sources: [
         {
           title: 'Desktop lets you choose a separate node for the old network',
@@ -113,8 +113,8 @@ export const zkmoneyParties = defineParties({
             ZKMONEY_RELEASE + 'packages/web-wallet/src/config/env.ts#L417-L437',
         },
         {
-          title: 'Wallet release, archived blobs and both Ethereum portals',
-          url: 'https://github.com/l2beat/l2beat/blob/f78b83301a56af07d85a12415ad35a47617b2349/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+          title: 'Local wallet sync, note proofs and both Ethereum portals',
+          url: 'https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
         },
         {
           contract: 'ZkMoneyPortal',
