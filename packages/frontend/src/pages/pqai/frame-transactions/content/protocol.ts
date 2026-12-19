@@ -158,10 +158,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
         label: 'ethereum/lean-sphincs v0.1',
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
       },
-      {
-        label: 'ethereum/lean-sphincs PR #120 (Geas)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/120',
-      },
     ],
   },
   {
@@ -181,18 +177,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
       {
         label: 'ethereum/lean-sphincs v0.1',
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #90 (160-bit)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/90',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #113 (QRPM)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/113',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #120 (Geas)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/120',
       },
       {
         label: 'leanVM bindings-v0.25.0',

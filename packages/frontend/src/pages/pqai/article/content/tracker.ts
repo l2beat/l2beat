@@ -8,7 +8,6 @@ import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { PQ_TRANSFER_GAS } from './costs'
 import {
   call,
-  discord,
   discordThread,
   eip,
   PQAI_2_POST,
@@ -69,33 +68,15 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     latest:
       'EIP-8141 merged variable-length proof claims, memory-slice HASCLAIM, the 40-byte SHAKE256 signing hash, a SELFDESTRUCT ban inside frames, a 9,000-gas base cost, a 48-gas/byte floor for protocol-verifier proofs, and the exclusion of frame data costs from MAX_VERIFY_GAS. At ACDE #251 on December 17, core developers declined companion EIPs (7906, 8250, 8272) for Hegotá and set hegota-devnet-1 (launching December 21 to 23) to use RLP framing, deferring SSZ vs RLP to December 29. Open drafts cover 40-byte / 160-bit leanSPHINCS (PR #12932), witness-free transaction hashes (PR #12882), restricting APPROVE to VERIFY frames (PR #12907), and default-account key setup (PR #12803).',
     sources: [
-      call('acde', 244, '01:37:56'),
       call('acde', 245, '00:23:06'),
-      call('acde', 249, '01:21:23'),
-      call('acde', 251, '00:26:49'),
       call('acde', 251, '00:30:35'),
       call('acde', 251, '01:39:21'),
-      call('acde', 251, '01:44:59'),
       call('pqel', 1, '02:10:05'),
-      pr(12714),
-      pr(12848),
-      pr(12852),
-      pr(12853),
-      pr(12912),
-      pr(12931),
-      pr(12946),
-      pr(12947),
-      pr(12954),
-      pr(12958),
-      pr(12966),
-      pr(12617),
-      pr(12919),
       pr(12932),
       pr(12845),
       pr(12882),
       pr(12907),
       pr(12803),
-      discordThread('allcoredevs', 'ACDE 251', '2026-12-17'),
     ],
   },
   {
@@ -110,32 +91,14 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     latest:
       'Upstream ethereum/lean-sphincs tagged its 160-bit v0.1 pre-release on December 18, including Lean-verified signing limits (130,687 standard or 33,981,680 automated requests), single- and multi-user Quantum Random Permutation Model (QRPM) proofs, and a standalone Geas EVM assembly verifier (~80.8k warm gas on Prague, 80,783 to 80,861 measured, down from 91,330 in Solidity). Open EIP-8141 PR #12932 wires 40-byte / 160-bit leanSPHINCS (23,500 verification gas proposed) into EIP-8141 for hegota-devnet-1. At ACDE #251, a keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) while SLH-DSA protocol verifiers (EIP-8562) were placed at PFI, default out, pending a final round the week of December 21.',
     sources: [
-      pr(12714),
       pr(12912),
-      pr(12931),
-      pr(12954),
-      pr(12932),
       pr(12961, 8563),
       pr(12945, 8562),
       call('acde', 251, '01:20:34'),
-      call('acde', 251, '01:39:39'),
       call('acdt', 107, '00:21:56'),
-      call('pqai', 1, '01:09:25'),
       {
         label: 'ethereum/lean-sphincs v0.1',
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #90 (160-bit)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/90',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #113 (QRPM)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/113',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #120 (Geas)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/120',
       },
       {
         label: 'leanVM bindings-v0.25.0',
@@ -145,7 +108,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         label: '160-bit security rationale',
         href: 'https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775',
       },
-      PQAI_2_POST,
     ],
   },
   {
@@ -161,13 +123,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     sources: [
       call('acde', 251, '00:42:15'),
       call('acde', 251, '01:39:21'),
-      call('pqel', 1, '01:19:44'),
       eip(8298),
-      pr(12871),
-      pr(12853),
-      pr(12884),
-      pr(12903),
-      pr(12947),
       pr(12803),
       pr(12921),
     ],
@@ -186,18 +142,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     sources: [
       call('acde', 251, '00:42:39'),
       call('acde', 251, '01:47:20'),
-      call('pqel', 1, '02:31:11'),
-      call('pqai', 1, '00:47:15'),
       eip(8565),
-      pr(12862),
-      pr(12891),
-      pr(12854),
-      pr(12959),
-      pr(12964),
-      pr(12949),
-      pr(12965),
-      pr(12967),
-      discordThread('pq-el', 'EIP-8151 vouching', '2026-12-17'),
       {
         label: 'hegota-devnet-1 spec',
         href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-1',
@@ -223,18 +168,12 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     latest:
       'On December 18, PR #12617 merged to keep frame data costs out of MAX_VERIFY_GAS (closing PR #12972). Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) remains open, and core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks on devnet-1 client implementations.',
     sources: [
-      call('aa', 8, '00:30:05'),
       call('aa', 8, '00:45:47'),
       call('pqel', 1, '02:56:15'),
-      pr(12644),
       pr(12617),
       {
         label: 'ethereum/lean-sphincs v0.1',
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
-      },
-      {
-        label: 'ethereum/lean-sphincs PR #120 (Geas)',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/120',
       },
     ],
   },
@@ -251,23 +190,9 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'On December 18, PQ-CL Breakout #11 agreed to disable attester slashings until Izar while keeping proposer slashings, updating EIP-8560 for confirmation at ACDC #194 on December 22. EIP-8483 also merged its standalone leanXMSS verifier bytecodes and a fixed +12,000 BAL allowance for system items alongside leanVM bindings-v0.25.0 for hegota-devnet-1. Earlier on December 17, ACDE #251 declined EIP-8148 (custom sweep threshold) for Hegotá, orb-devnet-0 launched, and consensus-specs merged a change so Izar locks legacy 0x00 balances (268,550 ETH) in state rather than sweeping them to the zero address.',
     sources: [
       eip(8530),
-      eip(8558),
-      eip(8559),
       eip(8560),
-      eip(8365),
-      eip(8394),
-      eip(7805),
-      pr(12908),
-      pr(12911),
-      pr(12927),
-      pr(12962),
-      pr(12978),
-      pr(12982),
       call('acde', 251, '00:07:49'),
       call('acde', 251, '00:13:48'),
-      call('acde', 251, '00:24:31'),
-      call('pqcl', 10, '00:05:47'),
-      call('pqcl', 10, '01:27:39'),
       {
         label: 'PQ-CL #11 (Dec 18)',
         href: 'https://forkcast.org/calls/pqcl/011/',
@@ -277,10 +202,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         href: 'https://forkcast.org/calls/acdc/193/',
       },
       {
-        label: 'ethereum/sys-asm#62',
-        href: 'https://github.com/ethereum/sys-asm/pull/62',
-      },
-      {
         label: 'leanVM bindings-v0.25.0',
         href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0',
       },
@@ -288,10 +209,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         label: 'consensus-specs#6019',
         href: 'https://github.com/ethereum/consensus-specs/pull/6019',
       },
-      discordThread('pq-el', 'EIP-8483 status_progress', '2026-12-17'),
       discordThread('pq-cl', 'breakout dec 18th', '2026-12-18'),
-      discord('pq-cl', '2026-12-17'),
-      discord('interop-_', '2026-12-17'),
     ],
   },
   {
@@ -305,11 +223,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Hegotá, with a final round targeted for the week of December 21. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
     sources: [
       call('acde', 247, '01:27:03'),
-      call('acde', 249, '01:07:04'),
       call('acde', 251, '01:17:46'),
       call('acde', 251, '01:20:34'),
-      call('acde', 251, '01:39:39'),
-      call('pqai', 1, '01:35:17'),
       pr(12902),
       pr(12945, 8562),
       pr(12955),
@@ -383,8 +298,8 @@ export const DECISIONS_DUE: DatedEvent[] = [
       'All Core Devs Consensus (#194, moved from December 24) holds a public Q&A on choosing PQ Orbit (EIP-8558) vs PQ Gasper for Izar and reviews PQ-CL Breakout #11’s decision to disable attester slashings until Izar (EIP-8560).',
     sources: [
       call('pqcl', 10, '01:27:39'),
+      eip(8558),
       eip(8560),
-      pr(12982),
       {
         label: 'ACDC #194 agenda',
         href: 'https://github.com/ethereum/pm/issues/2346',
