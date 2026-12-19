@@ -477,7 +477,7 @@ export const DEVNETS: Devnet[] = [
   {
     name: 'hegota-devnet-1',
     status: 'Target Dec 21 to 23',
-    adds: 'RLP + 40-byte SHAKE256 signing hash, 160-bit leanSPHINCS (6,772 B) and leanXMSS, 9,000 base cost, 48 gas/B proof floor, and VOUCH (EIP-8565) (targeting tests-hegota-devnet@v1.0.0)',
+    adds: 'RLP + 40-byte SHAKE256 signing hash, 160-bit leanSPHINCS (6,772 B) and leanXMSS, 9,000 base cost, 48 gas/B proof floor, and VOUCH (EIP-8565)',
     spec: devnetSpec('hegota-devnet-1'),
     sources: [call('acde', 251, '00:27:09'), call('acde', 251, '00:30:35')],
   },

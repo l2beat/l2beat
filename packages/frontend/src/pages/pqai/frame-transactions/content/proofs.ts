@@ -48,7 +48,7 @@ export const PROTOCOL_VERIFIERS_TABLE: TableData = {
 }
 
 export const PROTOCOL_VERIFIERS_NOTE =
-  'Verified natively by Ethereum clients and callable only from `PROOF` frames. The `leanSPHINCS` row shows the 160-bit, 40-byte `msg` (`m = 40`) parameters scheduled for `hegota-devnet-1` in open PR #12932 (`secp256k1` stays at `m = 32`, while EIP-8141 `master` still pins 144-bit `m = 32` at 21,200 gas pending merge). Addresses are provisional.'
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. The `leanSPHINCS` row shows the 160-bit, 40-byte `msg` parameters proposed for `hegota-devnet-1` in open PR #12932 (merged EIP-8141 still pins 144-bit at 21,200 gas). Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
   'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on the resolved `claim || proof` (including the two length bytes) and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'
@@ -56,7 +56,7 @@ export const CONTRACT_VERIFIERS =
 export const PROOF_RATIONALE: { title: string; body: string }[] = [
   {
     title: 'Forward compatibility with aggregation',
-    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth, calldata gas, and verification throughput. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288) can strip individual proofs before block inclusion and replace them with one block-wide aggregate proof without breaking user signatures or changing execution. The EIP-8288 draft still has 32-byte key and message fields, so it needs an update before it can cover 160-bit leanSPHINCS, which uses 40 bytes for each.',
+    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth and gas. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288, once updated to 40-byte keys and messages) can strip individual proofs and replace them with one block-wide aggregate proof without breaking user signatures.',
   },
   {
     title: 'Claim-only protocol verifiers',

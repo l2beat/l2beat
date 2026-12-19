@@ -92,11 +92,11 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The canonical signing hash is `SHAKE256(preimage, 40)` (its first 32 bytes form the 32-byte signature hash), omitting raw proof bytes and committing only to their length. The transaction hash binds the 32-byte signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). Open [PR #12882](https://github.com/ethereum/EIPs/pull/12882) proposes dropping `witness_hash` (PR #12974 closed unmerged on December 19).',
+    body: 'The canonical signing hash is `SHAKE256(preimage, 40)` (its first 32 bytes form the 32-byte signature hash), omitting raw proof bytes and committing only to their length. The transaction hash binds that 32-byte hash with the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). Open [PR #12882](https://github.com/ethereum/EIPs/pull/12882) proposes dropping `witness_hash`.',
   },
   {
     title: 'Bind account approval to the signature hash',
-    body: 'Account validation should write a claim in memory with an all-zero `msg` (32 bytes for `secp256k1` or 40 bytes for 160-bit `leanSPHINCS`) and check it via `HASCLAIM(verifier, offset, length)`. Because `TXPARAM` no longer exposes the signature hash, a zero `msg` of 32 or 40 bytes stands for the canonical `SHAKE256` signature hash of that length. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied 32- or 40-byte zero messages unless you intend to check the signature hash.',
+    body: 'Account validation should check an all-zero `msg` (32 bytes for `secp256k1`, 40 bytes for 160-bit `leanSPHINCS`) via `HASCLAIM(verifier, offset, length)`, which stands for the canonical `SHAKE256` signature hash of that length. Accepting any non-zero `msg` (intended for app proofs, offchain permits, or paymaster quotes) lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied zero messages unless you intend to verify the signature hash.',
   },
   {
     title: 'Hardcode verifiers by address',
