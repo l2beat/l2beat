@@ -1,6 +1,6 @@
 {
   "name": "metis",
-  "timestamp": 1767796662,
+  "timestamp": 1797691897,
   "configHash": "0x92a3528b07d74ef8e6825f322c91e322522bc6bebab57c07db00cf1be79b468e",
   "entries": [
     {
@@ -17,24 +17,33 @@
       "name": "L1CrossDomainMessenger",
       "address": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
       "type": "Contract",
-      "template": "metis/L1CrossDomainMessenger",
+      "template": "metis/L1CrossDomainMessenger_v2",
       "sourceHashes": [
         "0x6e4b297b822bdda2bb8bbf4dde360ee51379af5a0de55c0d726a2d7b68791bf7",
-        "0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"
+        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
       ],
       "proxyType": "resolved delegate proxy",
-      "description": "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function.",
+      "description": "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.",
       "deployerAddress": "eth:0xDD6FFC7D9a4Fb420b637747edc6456340d12d377",
       "sinceTimestamp": 1637076488,
       "sinceBlock": 13627370,
       "values": {
         "$admin": "eth:0xbf1752DE62d825aF0634F514226F881a449874b6",
         "$bytecodeAddresses": [
+          "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
+          "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9",
           "eth:0x1111000000000000000000000000000000001111",
-          "eth:0x4200000000000000000000000000000000000007"
+          "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b",
+          "eth:0x4200000000000000000000000000000000000007",
+          "eth:0x4200000000000000000000000000000000000010",
+          "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0",
+          "eth:0x891f3a15e880f757385575c4703890b04eB475aF",
+          "eth:0x918778e825747a892b17C66fe7D24C618262867d",
+          "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6",
+          "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
         ],
         "$immutable": false,
-        "$implementation": "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F",
+        "$implementation": "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D",
         "$pastUpgrades": [
           [
             "2021-11-16T15:26:15.000Z",
@@ -45,18 +54,65 @@
             "2025-07-23T04:50:23.000Z",
             "0xcbea695d784f8a5c4a51baebf910f7c3f449b48d690b52c937ec1dc1d5458e2b",
             ["eth:0xc1Ce5240B42AB158027095f658d530F9989b414F"]
+          ],
+          [
+            "2026-12-17T12:11:59.000Z",
+            "0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc",
+            ["eth:0x1726ddeB41a42E771E716c92a99849d25E156F86"]
+          ],
+          [
+            "2026-12-17T16:37:47.000Z",
+            "0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0",
+            ["eth:0x891f3a15e880f757385575c4703890b04eB475aF"]
+          ],
+          [
+            "2026-12-18T10:12:47.000Z",
+            "0x6e7692753d2a2ad15fa2d6bebc84f96d535303143c57fbb53cc0d7810fc89897",
+            ["eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 5,
+        "blockedMessages": [
+          "0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9",
+          "0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0",
+          "0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d",
+          "0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee",
+          "0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09",
+          "0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038",
+          "0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e",
+          "0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91",
+          "0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8",
+          "0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075",
+          "0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052",
+          "0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d",
+          "0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb",
+          "0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"
+        ],
+        "blockedWithdrawalRecipients": [
+          "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
+        ],
         "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
         "owner": "eth:0x0000000000000000000000000000000000000000",
-        "paused": false,
+        "pauseAuthority": "eth:0xbf1752DE62d825aF0634F514226F881a449874b6",
+        "paused": true,
+        "recipientBlockAuthority": "eth:0xbf1752DE62d825aF0634F514226F881a449874b6",
         "ResolvedDelegateProxy_addressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
         "ResolvedDelegateProxy_implementationName": "OVM_L1CrossDomainMessenger"
       },
+      "fieldMeta": {
+        "blockedWithdrawalRecipients": {
+          "description": "Recipients that withdrawals through the L1StandardBridge can no longer be sent to."
+        },
+        "paused": {
+          "description": "True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."
+        },
+        "blockedMessages": {
+          "description": "Hashes of L2 to L1 messages that can no longer be relayed."
+        }
+      },
       "implementationNames": {
         "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": "Lib_ResolvedDelegateProxy",
-        "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F": "L1CrossDomainMessenger"
+        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D": "L1CrossDomainMessenger"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -67,7 +123,7 @@
       "template": "metis/LockingInfo",
       "sourceHashes": [
         "0xccb5b222f823953e2082d6174b99d09cb9046c862bb91c6fe6cb57e5289a9738",
-        "0x8b6e10cca8888556fcd3263162d736e6fc9167bfd16d4dc1e5d024873d47888f"
+        "0x1879588334c2a25a3b55b69b63c1dc161af51210e858e8ebb0b189865c57857b"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Contract acting as an escrow for METIS tokens managed by LockingPool.",
@@ -79,7 +135,7 @@
         "$admin": "eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8",
         "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
-        "$implementation": "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC",
+        "$implementation": "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549",
         "$pastUpgrades": [
           [
             "2024-03-13T07:27:47.000Z",
@@ -90,9 +146,14 @@
             "2024-06-29T01:46:35.000Z",
             "0x356768c4abdb1df76773881dc3c4d8ad7af36ac2154baaec83c3f878aedb6b57",
             ["eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC"]
+          ],
+          [
+            "2026-12-19T13:03:11.000Z",
+            "0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",
+            ["eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 3,
         "bridge": "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b",
         "l1Token": "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
         "l2ChainId": 1088,
@@ -103,12 +164,12 @@
         "owner": "eth:0xbf1752DE62d825aF0634F514226F881a449874b6",
         "proxiableUUID": "EXPECT_REVERT",
         "rewardPayer": "eth:0x62478E4eeb4070fE399866aB05e821AB97200947",
-        "totalLocked": "377903051541486363875196",
-        "totalRewardsLiquidated": "52813485122743068876180"
+        "totalLocked": "312986170663071975113927",
+        "totalRewardsLiquidated": "74173007083609120534960"
       },
       "implementationNames": {
         "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": "TransparentUpgradeableProxy",
-        "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC": "LockingInfo"
+        "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549": "LockingInfo"
       }
     },
     {
@@ -134,10 +195,10 @@
         "$bytecodeAddresses": [],
         "$immutable": true,
         "DEFAULT_CHAINID": 1088,
-        "getGlobalMetadata": "0x000000000000000000000000000000000000695e6f3700014e9780",
-        "getGlobalMetadataByChainId": "0x000000000000000000000000000000000000695e6f3700014e9780",
-        "length": 36062,
-        "lengthByChainId": 36062,
+        "getGlobalMetadata": "0x0000000000000000000000000000000000006b222e8b0001670414",
+        "getGlobalMetadataByChainId": "0x0000000000000000000000000000000000006b222e8b0001670414",
+        "length": 49609,
+        "lengthByChainId": 49609,
         "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
         "owner": "StateCommitmentChain"
       },
@@ -572,8 +633,8 @@
         "getLastBlockNumber": 19431495,
         "getLastTimestamp": 1710398153,
         "getNextQueueIndex": 36284,
-        "getNumPendingQueueElements": 4786,
-        "getQueueLength": 41070,
+        "getNumPendingQueueElements": 5627,
+        "getQueueLength": 41911,
         "getTotalBatches": 42647,
         "getTotalElements": 15214530,
         "l2GasDiscountDivisor": 32,
@@ -643,7 +704,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
-        "nonce": 22,
+        "nonce": 26,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -900,12 +961,12 @@
         "earliestDisputedBlockNumber": 0,
         "findEarliestDisputableBatch": [],
         "FRAUD_PROOF_WINDOW": 604800,
-        "getLastSequencerTimestamp": 1767796535,
-        "getLastSequencerTimestampByChainId": 1767796535,
-        "getTotalBatches": 36062,
-        "getTotalBatchesByChainId": 36062,
-        "getTotalElements": 21927808,
-        "getTotalElementsByChainId": 21927808,
+        "getLastSequencerTimestamp": 1797402251,
+        "getLastSequencerTimestampByChainId": 1797402251,
+        "getTotalBatches": 49609,
+        "getTotalBatchesByChainId": 49609,
+        "getTotalElements": 23528468,
+        "getTotalElementsByChainId": 23528468,
         "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
         "MVM_PROPOSER_REGISTRY_NAME": "MVM_ProposerRegistry",
         "SEQUENCER_PUBLISH_WINDOW": 12592000
@@ -1072,7 +1133,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 8 (75%)",
-        "nonce": 3,
+        "nonce": 8,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1108,7 +1169,7 @@
       "template": "metis/LockingPool",
       "sourceHashes": [
         "0xccb5b222f823953e2082d6174b99d09cb9046c862bb91c6fe6cb57e5289a9738",
-        "0x915496b47fde4721f0192e6b05a119b0f4c37c0e007183d2af90c9af98f40ff6"
+        "0x039d9e302bdc1cade673638c95d0d765c63587b65c33b08a03d05f491fedf39d"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.",
@@ -1126,7 +1187,7 @@
         "$admin": "eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8",
         "$adminProvenance": "slot",
         "$bytecodeAddresses": [],
-        "$implementation": "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60",
+        "$implementation": "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d",
         "$pastUpgrades": [
           [
             "2024-03-13T07:28:59.000Z",
@@ -1137,11 +1198,16 @@
             "2024-06-29T01:46:35.000Z",
             "0x356768c4abdb1df76773881dc3c4d8ad7af36ac2154baaec83c3f878aedb6b57",
             ["eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60"]
+          ],
+          [
+            "2026-12-19T13:03:11.000Z",
+            "0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",
+            ["eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 3,
         "BLOCK_REWARD": "12478422370000000",
-        "currentBatch": 191,
+        "currentBatch": 281,
         "escrow": "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48",
         "exitDelayPeriod": 1814400,
         "mpcAddress": "eth:0xD294A6f4287edbFeBF9d57B79ce657BD33bB8b3b",
@@ -1171,31 +1237,31 @@
             "owner": "eth:0x735Aad08c5eF7620b6422E85613f8335Ec07b573",
             "signer": "eth:0x31e623DCb8B43aD4d05aAA6209574cf336980590",
             "rewardRecipient": "eth:0x0Cf6ab3c169B0169E35aD58D350CbACdaF80E139",
-            "status": 2
+            "status": 1
           },
           {
             "owner": "eth:0x66c7674732357b01B3E9a8F94A05C411BeA1767A",
             "signer": "eth:0x36f10B20781bb1E78278e84f3e1E97Acf92FA302",
             "rewardRecipient": "eth:0x810Ef8Aa1326FB1c5Ce57cD79d549CF9B2cC32aF",
-            "status": 2
+            "status": 1
           },
           {
             "owner": "eth:0x490e02f5D3c88Cf3A16d5f265378Af962a5A999E",
             "signer": "eth:0xEc05be638D1941c788244603AEbB5B937cD72C21",
             "rewardRecipient": "eth:0x0Cf6ab3c169B0169E35aD58D350CbACdaF80E139",
-            "status": 2
+            "status": 1
           },
           {
             "owner": "eth:0xb6112C3613B2B6E2dB0ee0216e7D20399777114D",
             "signer": "eth:0x652016b5718cB79d3FA360701F2d30982d7c4D7B",
             "rewardRecipient": "eth:0x0000000000000000000000000000000000000000",
-            "status": 2
+            "status": 1
           },
           {
             "owner": "eth:0xbd3BaD2a57C49E5B3Bb4b05a737cC3673a9E9f55",
             "signer": "eth:0xD4Eec5110Df06888211275594F340C43cD882f00",
             "rewardRecipient": "eth:0x0Cf6ab3c169B0169E35aD58D350CbACdaF80E139",
-            "status": 2
+            "status": 3
           },
           {
             "owner": "eth:0x9D56F28b85Eddc058Fc911e8c6393Bd0BD4835A5",
@@ -1207,7 +1273,7 @@
             "owner": "eth:0x680f8981e28fC48a1ed657895e5642960E0cf3E9",
             "signer": "eth:0x8594f6eB82e4140a3b7A2c045d85f02a6c2DCDf2",
             "rewardRecipient": "eth:0x680f8981e28fC48a1ed657895e5642960E0cf3E9",
-            "status": 2
+            "status": 3
           }
         ],
         "signerUpdateThrottle": 1,
@@ -1216,7 +1282,7 @@
       },
       "implementationNames": {
         "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": "TransparentUpgradeableProxy",
-        "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60": "LockingPool"
+        "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d": "MainnetLockingPool"
       }
     },
     {
@@ -1380,7 +1446,7 @@
       "values": {
         "$immutable": true,
         "l1CrossDomainMessenger": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
-        "messageNonce": 108123
+        "messageNonce": 108478
       },
       "fieldMeta": { "paused": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -1417,7 +1483,7 @@
         "l2Bridge": "metis-andromeda:0x4200000000000000000000000000000000000010",
         "name": "Ether",
         "symbol": "WETH",
-        "totalSupply": "3805553711527701375087"
+        "totalSupply": "407141647696276336882"
       },
       "implementationNames": {
         "metis-andromeda:0x420000000000000000000000000000000000000A": "OVM_ETH"
@@ -1438,7 +1504,7 @@
       "values": {
         "$immutable": true,
         "decimals": 6,
-        "gasPrice": 9393261398,
+        "gasPrice": 29139356094,
         "l1BaseFee": 0,
         "minErc20BridgeCost": "500000000000000000",
         "overhead": 2750,
@@ -1537,7 +1603,7 @@
         "l2Bridge": "metis-andromeda:0x4200000000000000000000000000000000000010",
         "name": "Metis Token",
         "symbol": "Metis",
-        "totalSupply": "6496120701294102317195206"
+        "totalSupply": "6481913425098762048902850"
       },
       "implementationNames": {
         "metis-andromeda:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000": "MVM_Coinbase"
@@ -1552,48 +1618,6 @@
   "abis": {
     "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": [
       "constructor(address _libAddressManager, string _implementationName)"
-    ],
-    "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC": [
-      "event BatchSubmitReward(uint256 _newBatchId)",
-      "event ClaimRewards(uint256 indexed sequencerId, address recipient, uint256 indexed amount, uint256 indexed totalAmount)",
-      "event Initialized(uint8 version)",
-      "event LockUpdate(uint256 indexed sequencerId, uint256 indexed nonce, uint256 indexed newAmount)",
-      "event Locked(address indexed signer, uint256 indexed sequencerId, uint256 nonce, uint256 indexed activationBatch, uint256 amount, uint256 total, bytes signerPubkey)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Relocked(uint256 indexed sequencerId, uint256 amount, uint256 total)",
-      "event SetMaxLock(uint256 _newMaxLock)",
-      "event SetMinLock(uint256 _newMinLock)",
-      "event SetRewardPayer(address _payer)",
-      "event SignerChange(uint256 indexed sequencerId, uint256 nonce, address indexed oldSigner, address indexed newSigner, bytes signerPubkey)",
-      "event UnlockInit(address indexed user, uint256 indexed sequencerId, uint256 nonce, uint256 deactivationBatch, uint256 deactivationTime, uint256 unlockClaimTime, uint256 indexed amount)",
-      "event Unlocked(address indexed user, uint256 indexed sequencerId, uint256 amount, uint256 total)",
-      "event Withdraw(uint256 indexed sequencerId, uint256 amount)",
-      "function bridge() view returns (address)",
-      "function distributeReward(uint256 _batchId, uint256 _totalReward)",
-      "function finalizeUnlock(address _operator, uint256 _seqId, uint256 _amount, uint256 _reward, address _recipient, uint32 _l2gas) payable",
-      "function increaseLocked(uint256 _seqId, uint256 _nonce, address _owner, uint256 _locked, uint256 _incoming, uint256 _fromReward)",
-      "function initManager(address _manager)",
-      "function initialize(address _bridge, address _l1Token, address _l2Token, uint256 _l2ChainId)",
-      "function initializeUnlock(uint256 _seqId, uint256 _reward, uint32 _l2gas, tuple(uint256 amount, uint256 reward, uint256 activationBatch, uint256 updatedBatch, uint256 deactivationBatch, uint256 deactivationTime, uint256 unlockClaimTime, uint256 nonce, address owner, address signer, bytes pubkey, address rewardRecipient, uint8 status) _seq) payable",
-      "function l1Token() view returns (address)",
-      "function l2ChainId() view returns (uint256)",
-      "function l2Token() view returns (address)",
-      "function liquidateReward(uint256 _seqId, uint256 _amount, address _recipient, uint32 _l2gas) payable",
-      "function logSignerChange(uint256 sequencerId, address oldSigner, address newSigner, uint256 nonce, bytes signerPubkey)",
-      "function manager() view returns (address)",
-      "function maxLock() view returns (uint256)",
-      "function minLock() view returns (uint256)",
-      "function newSequencer(uint256 _id, address _owner, address _signer, uint256 _amount, uint256 _batchId, bytes _signerPubkey)",
-      "function owner() view returns (address)",
-      "function renounceOwnership()",
-      "function rewardPayer() view returns (address)",
-      "function setMaxLock(uint256 _maxLock)",
-      "function setMinLock(uint256 _minLock)",
-      "function setRewardPayer(address _payer)",
-      "function totalLocked() view returns (uint256)",
-      "function totalRewardsLiquidated() view returns (uint256)",
-      "function transferOwnership(address newOwner)",
-      "function withdrawLocking(uint256 _seqId, address _owner, uint256 _nonce, uint256 _amount, uint256 _locked)"
     ],
     "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": [
       "constructor(address _logic, address admin_, bytes _data) payable",
@@ -1866,6 +1890,53 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
+    "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549": [
+      "constructor()",
+      "error UnexpectedBridgeFee()",
+      "event BatchSubmitReward(uint256 _newBatchId)",
+      "event ClaimRewards(uint256 indexed sequencerId, address recipient, uint256 indexed amount, uint256 indexed totalAmount)",
+      "event Initialized(uint8 version)",
+      "event LockUpdate(uint256 indexed sequencerId, uint256 indexed nonce, uint256 indexed newAmount)",
+      "event Locked(address indexed signer, uint256 indexed sequencerId, uint256 nonce, uint256 indexed activationBatch, uint256 amount, uint256 total, bytes signerPubkey)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Relocked(uint256 indexed sequencerId, uint256 amount, uint256 total)",
+      "event RewardPaidOnL1(uint256 indexed seqId, address indexed recipient, uint256 amount)",
+      "event SetMaxLock(uint256 _newMaxLock)",
+      "event SetMinLock(uint256 _newMinLock)",
+      "event SetRewardPayer(address _payer)",
+      "event SignerChange(uint256 indexed sequencerId, uint256 nonce, address indexed oldSigner, address indexed newSigner, bytes signerPubkey)",
+      "event UnlockInit(address indexed user, uint256 indexed sequencerId, uint256 nonce, uint256 deactivationBatch, uint256 deactivationTime, uint256 unlockClaimTime, uint256 indexed amount)",
+      "event Unlocked(address indexed user, uint256 indexed sequencerId, uint256 amount, uint256 total)",
+      "event Withdraw(uint256 indexed sequencerId, uint256 amount)",
+      "function bridge() view returns (address)",
+      "function distributeReward(uint256 _batchId, uint256 _totalReward)",
+      "function finalizeUnlock(address _operator, uint256 _seqId, uint256 _amount, uint256 _reward, address _recipient, uint32 _l2gas) payable",
+      "function increaseLocked(uint256 _seqId, uint256 _nonce, address _owner, uint256 _locked, uint256 _incoming, uint256 _fromReward)",
+      "function initManager(address _manager)",
+      "function initialize(address _bridge, address _l1Token, address _l2Token, uint256 _l2ChainId)",
+      "function initializeForcedUnlock(uint256 _seqId, uint256 _reward, tuple(uint256 amount, uint256 reward, uint256 activationBatch, uint256 updatedBatch, uint256 deactivationBatch, uint256 deactivationTime, uint256 unlockClaimTime, uint256 nonce, address owner, address signer, bytes pubkey, address rewardRecipient, uint8 status) _seq) payable",
+      "function initializeUnlock(uint256 _seqId, uint256 _reward, uint32 _l2gas, tuple(uint256 amount, uint256 reward, uint256 activationBatch, uint256 updatedBatch, uint256 deactivationBatch, uint256 deactivationTime, uint256 unlockClaimTime, uint256 nonce, address owner, address signer, bytes pubkey, address rewardRecipient, uint8 status) _seq) payable",
+      "function isForcedExit(uint256 seqId) view returns (bool)",
+      "function l1Token() view returns (address)",
+      "function l2ChainId() view returns (uint256)",
+      "function l2Token() view returns (address)",
+      "function liquidateReward(uint256 _seqId, uint256 _amount, address _recipient, uint32 _l2gas) payable",
+      "function logSignerChange(uint256 sequencerId, address oldSigner, address newSigner, uint256 nonce, bytes signerPubkey)",
+      "function manager() view returns (address)",
+      "function maxLock() view returns (uint256)",
+      "function minLock() view returns (uint256)",
+      "function newSequencer(uint256 _id, address _owner, address _signer, uint256 _amount, uint256 _batchId, bytes _signerPubkey)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function rewardPayer() view returns (address)",
+      "function setMaxLock(uint256 _maxLock)",
+      "function setMinLock(uint256 _minLock)",
+      "function setRewardPayer(address _payer)",
+      "function totalLocked() view returns (uint256)",
+      "function totalRewardsLiquidated() view returns (uint256)",
+      "function transferOwnership(address newOwner)",
+      "function withdrawLocking(uint256 _seqId, address _owner, uint256 _nonce, uint256 _amount, uint256 _locked)"
+    ],
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": [
       "constructor(address _singleton)"
     ],
@@ -1989,6 +2060,44 @@
     ],
     "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": [
       "constructor(address _singleton)"
+    ],
+    "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D": [
+      "constructor()",
+      "event FailedRelayedMessage(bytes32 indexed msgHash)",
+      "event Initialized(uint8 version)",
+      "event MessageAllowed(bytes32 indexed _xDomainCalldataHash)",
+      "event MessageBlocked(bytes32 indexed _xDomainCalldataHash)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event RelayedMessage(bytes32 indexed msgHash)",
+      "event SentMessage(address indexed target, address sender, bytes message, uint256 messageNonce, uint256 gasLimit, uint256 chainId)",
+      "event Unpaused(address account)",
+      "event WithdrawalRecipientBlockChanged(address indexed recipient, bool blocked)",
+      "function allowMessage(bytes32 _xDomainCalldataHash)",
+      "function blockIncidentMessages(bytes32[14] messages)",
+      "function blockMessage(bytes32 _xDomainCalldataHash)",
+      "function blockedMessages(bytes32) view returns (bool)",
+      "function blockedWithdrawalRecipients(address) view returns (bool)",
+      "function checkIncidentState(bool applied, bytes32 runtimeCodehash, bytes32[14] messages) view",
+      "function initialize(address _libAddressManager)",
+      "function libAddressManager() view returns (address)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function relayMessage(address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
+      "function relayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
+      "function relayedMessages(bytes32) view returns (bool)",
+      "function renounceOwnership()",
+      "function replayMessage(address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
+      "function replayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
+      "function resolve(string _name) view returns (address)",
+      "function sendMessage(address _target, bytes _message, uint32 _gasLimit) payable",
+      "function sendMessageViaChainId(uint256 _chainId, address _target, bytes _message, uint32 _gasLimit) payable",
+      "function setWithdrawalRecipientBlocked(address recipient, bool blocked)",
+      "function successfulMessages(bytes32) view returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function unpause()",
+      "function xDomainMessageSender() view returns (address)"
     ],
     "eth:0x789a64284e29d2225430606D3D89a9336870BBbC": [
       "constructor(uint256 _minProposalSize, uint256 _challengePeriod)",
@@ -2259,39 +2368,6 @@
     "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": [
       "constructor(address _singleton)"
     ],
-    "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F": [
-      "constructor()",
-      "event FailedRelayedMessage(bytes32 indexed msgHash)",
-      "event Initialized(uint8 version)",
-      "event MessageAllowed(bytes32 indexed _xDomainCalldataHash)",
-      "event MessageBlocked(bytes32 indexed _xDomainCalldataHash)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event RelayedMessage(bytes32 indexed msgHash)",
-      "event SentMessage(address indexed target, address sender, bytes message, uint256 messageNonce, uint256 gasLimit, uint256 chainId)",
-      "event Unpaused(address account)",
-      "function allowMessage(bytes32 _xDomainCalldataHash)",
-      "function blockMessage(bytes32 _xDomainCalldataHash)",
-      "function blockedMessages(bytes32) view returns (bool)",
-      "function initialize(address _libAddressManager)",
-      "function libAddressManager() view returns (address)",
-      "function owner() view returns (address)",
-      "function pause()",
-      "function paused() view returns (bool)",
-      "function relayMessage(address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
-      "function relayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _messageNonce, tuple(bytes32 stateRoot, tuple(uint256 batchIndex, bytes32 batchRoot, uint256 batchSize, uint256 prevTotalElements, bytes extraData) stateRootBatchHeader, tuple(uint256 index, bytes32[] siblings) stateRootProof, bytes stateTrieWitness, bytes storageTrieWitness) _proof)",
-      "function relayedMessages(bytes32) view returns (bool)",
-      "function renounceOwnership()",
-      "function replayMessage(address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
-      "function replayMessageViaChainId(uint256 _chainId, address _target, address _sender, bytes _message, uint256 _queueIndex, uint32 _oldGasLimit, uint32 _newGasLimit)",
-      "function resolve(string _name) view returns (address)",
-      "function sendMessage(address _target, bytes _message, uint32 _gasLimit) payable",
-      "function sendMessageViaChainId(uint256 _chainId, address _target, bytes _message, uint32 _gasLimit) payable",
-      "function successfulMessages(bytes32) view returns (bool)",
-      "function transferOwnership(address newOwner)",
-      "function unpause()",
-      "function xDomainMessageSender() view returns (address)"
-    ],
     "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -2303,7 +2379,56 @@
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
     ],
-    "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60": [
+    "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": [
+      "constructor()",
+      "event AddedOwner(address owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address handler)",
+      "event ChangedGuard(address guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
+      "event RemovedOwner(address owner)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d": [
       "error NoRewardRecipient()",
       "error NoSuchSeq()",
       "error NotSeqOwner()",
@@ -2363,55 +2488,6 @@
       "function whitelist(address owner) view returns (bool yes)",
       "function withdraw(uint256 _seqId, uint256 _amount)",
       "function withdrawRewards(uint256 _seqId, uint32 _l2Gas) payable"
-    ],
-    "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": [
-      "constructor()",
-      "event AddedOwner(address owner)",
-      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
-      "event ChangedFallbackHandler(address handler)",
-      "event ChangedGuard(address guard)",
-      "event ChangedThreshold(uint256 threshold)",
-      "event DisabledModule(address module)",
-      "event EnabledModule(address module)",
-      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
-      "event ExecutionFromModuleFailure(address indexed module)",
-      "event ExecutionFromModuleSuccess(address indexed module)",
-      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
-      "event RemovedOwner(address owner)",
-      "event SafeReceived(address indexed sender, uint256 value)",
-      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
-      "event SignMsg(bytes32 indexed msgHash)",
-      "function VERSION() view returns (string)",
-      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
-      "function approveHash(bytes32 hashToApprove)",
-      "function approvedHashes(address, bytes32) view returns (uint256)",
-      "function changeThreshold(uint256 _threshold)",
-      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
-      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
-      "function disableModule(address prevModule, address module)",
-      "function domainSeparator() view returns (bytes32)",
-      "function enableModule(address module)",
-      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
-      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
-      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
-      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
-      "function getChainId() view returns (uint256)",
-      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
-      "function getOwners() view returns (address[])",
-      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
-      "function getThreshold() view returns (uint256)",
-      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
-      "function isModuleEnabled(address module) view returns (bool)",
-      "function isOwner(address owner) view returns (bool)",
-      "function nonce() view returns (uint256)",
-      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
-      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
-      "function setFallbackHandler(address handler)",
-      "function setGuard(address guard)",
-      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
-      "function signedMessages(bytes32) view returns (uint256)",
-      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
-      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
     "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738": [
       "constructor(address _logic, address admin_, bytes _data) payable",
@@ -2586,10 +2662,10 @@
     "metis/DisputeGameFactory_Metis": "0xcdbcc4615d43ff98023bd06e2e0baa3e022d7540474389a1aab75f0f5d409716",
     "metis/FaultDisputeGame": "0xe7cb199f3d900ff5908cd04e3c606d092392d7a08ab2b909cb532099674f15f3",
     "metis/FaultProofLockingPool": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "metis/L1CrossDomainMessenger": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
+    "metis/L1CrossDomainMessenger_v2": "0x10ab8fbd2234eeb90b0dec0d73738616486d38384f97ffc9ab7407bbb16ff1d5",
     "metis/L1StandardBridge": "0x19d62ad6c44b319ba03c490bad4a34e562dba29a385bde59f6508a29fc7f1fa6",
     "metis/Lib_AddressManager": "0x54f153881f85aee7f617be39b14164ce8c64cc07b94a4d2c75e0089a4bec3e36",
-    "metis/LockingInfo": "0xc15ea5bd900a03d035d09672927e12bca9de34dc257c8754a23c4b30be8757ea",
+    "metis/LockingInfo": "0xaf9e46c3e174ca110797c58252f092f8b474a0defc9fcb439d20e89bac8076ea",
     "metis/LockingPool": "0x62830e033d07ce22b140604342c80f9ee45e8e75f07f0be34e09bd2ff01454c0",
     "metis/MetisConfig": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "metis/METISToken": "0xe4c7c8a93327a313a78b8443c90b3cfe44501c5ddc41bab647f77de5ff00152f",
@@ -2602,8 +2678,8 @@
     "opstack/Layer2/L2CrossDomainMessenger": "0x6b2f3325184c69786aa4c8225442dd9b795b30aab09628af226705b0b5a30644",
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
-  "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x7de92948bdf60008d0af3e360fcf8a9fc8cecc44e837d06bc9c36ef339a6977b",
+  "usedBlockNumbers": { "ethereum": 26665124, "metis": 23549884 },
+  "permissionsConfigHash": "0x535ce20e2722a2bb1292c9bccdaa8b092d042d07829e9232c10cdd32e59ba122",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [
@@ -2676,6 +2752,18 @@
     },
     "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
+          "description": "block (censor) or unblock withdrawals through the L1StandardBridge to any recipient.",
+          "role": ".recipientBlockAuthority"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
+          "description": "pause and unpause the contract, which stops deposits through the L1StandardBridge and all withdrawals.",
+          "role": ".pauseAuthority"
+        },
         {
           "permission": "upgrade",
           "from": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
