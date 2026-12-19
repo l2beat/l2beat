@@ -104,7 +104,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'UnderReview',
-      text: 'Desktop screens the recipient before you can start a withdrawal. You can finish a proven withdrawal yourself. We have not verified a new payment and withdrawal without Aztec Labs’ services.',
+      text: 'Desktop screens the recipient before you can start a withdrawal. You can submit a proven withdrawal yourself once an enclave signs. We have not verified a new payment and withdrawal without Aztec Labs’ services.',
       sources: [
         { contract: 'OxidePortal' },
         {
@@ -121,7 +121,7 @@ export const zkmoneyv6Parties = defineParties({
             'packages/sdk/src/oxide/withdrawal/withdrawFinalizationCall.ts#L133-L187',
         },
         {
-          title: 'Checking the contracts and replaying a DAI withdrawal',
+          title: 'Checking fee payment, the withdrawal proof and the signer',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
         },
       ],
@@ -160,7 +160,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     stop: {
       sentiment: 'bad',
-      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Bypassing a censoring Aztec committee also requires a bond, selection and a block proof.',
+      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Aztec’s escape hatch requires a bond, selection and a block proof.',
       sources: [
         {
           contract: 'TeeRegistry',
@@ -172,7 +172,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'Aztec’s bonded escape hatch',
-          url: 'https://github.com/l2beat/l2beat/blob/d54316f0878141b6e825e38f96129530ad65a04a/packages/config/src/projects/aztecnetwork/aztecnetwork.ts#L637-L641',
+          url: 'https://github.com/l2beat/l2beat/blob/2fdfb735f35d3ca1562723ce81893cc4afb9f5f6/packages/config/src/projects/aztecnetworkv6/censorshipResistance.md#blanket-censorship',
         },
       ],
     },

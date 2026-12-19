@@ -4,7 +4,7 @@ Every withdrawal and refund needs a zk proof and a signature from a live AWS Nit
 
 ### Architecture
 
-The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signer co-signs it. A forged proof alone cannot release the funds.
+The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signer co-signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and tip amount. The caller chooses who receives the tip.
 
 ### Flow
 
@@ -22,7 +22,7 @@ Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave.
 
 ### Other routes
 
-A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings. Its account service learns which account is open on every launch.
+A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings.
 
 The hosted wallet reloads code on every visit. Its owner can read viewing keys and request harmful passkey signatures through misleading prompts.
 
@@ -62,7 +62,7 @@ Desktop checks withdrawal recipients through Predicate via zk.money before burni
 
 A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
 
-Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. The account contract accepts Aztec’s fee token, Fee Juice, directly. Using it without a sponsor requires a different client.
+Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. The account contract accepts Aztec’s fee token, Fee Juice, directly. Paying directly requires a different client. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
 
 ### Limits
 
