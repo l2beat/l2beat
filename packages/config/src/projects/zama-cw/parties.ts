@@ -114,11 +114,11 @@ export function zamaCwParties(v: {
       },
       stop: {
         sentiment: 'UnderReview',
-        text: 'The app requires Zama’s screening and relay. The Gateway accepts direct requests for a fee. Completing a transfer without the relay remains unverified.',
+        text: 'The app requires Zama’s screening and relay. You can pay the Gateway directly and read the proofs from its logs. We have not verified a new payment and payout without the relay.',
         sources: [
           {
-            contract: 'ProtocolPayment',
-            title: 'ZAMA fees charged to the sender',
+            title: 'Gateway fee replay and Ethereum payout',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
           },
           {
             title: 'The relay address is fixed in the app',
@@ -131,14 +131,8 @@ export function zamaCwParties(v: {
             checked: '2026-12-16',
           },
           {
-            contract: 'InputVerification',
-            title:
-              'verifyProofRequest takes inputs from any sender that pays the ZAMA fee',
-          },
-          {
-            contract: 'Decryption',
-            title:
-              'Decryption requests come from any sender that pays the ZAMA fee',
+            contract: 'ProtocolPayment',
+            title: 'The Gateway collects ZAMA from the caller',
           },
         ],
       },
