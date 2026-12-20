@@ -29,6 +29,12 @@ describe(ProjectDiscovery.name, () => {
             ...discoveredJsonStub,
             abis: { [address]: ['function pauseAll(address account)'] },
           },
+          {
+            ...discoveredJsonStub,
+            name: 'shared-example',
+            entries: [],
+            abis: { [address]: ['function unpause()'] },
+          },
         ]
       },
     })
@@ -36,6 +42,7 @@ describe(ProjectDiscovery.name, () => {
 
     expect(project.hasAbiFunction(address, 'pause')).toEqual(false)
     expect(project.hasAbiFunction(address, 'pauseAll')).toEqual(true)
+    expect(project.hasAbiFunction(address, 'unpause')).toEqual(true)
     expect(reads).toEqual(1)
   })
 
