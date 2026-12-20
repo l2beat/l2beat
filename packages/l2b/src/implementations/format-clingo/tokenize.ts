@@ -44,8 +44,19 @@ function fieldEnd(source: string, start: number) {
   for (const modifier of [':raw', '|lower', '|quote', '|orNil']) {
     if (source.startsWith(modifier, i)) i += modifier.length
   }
-  // A suffix like "_case" in &name|lower_case is part of the resulting atom.
-  while (isNameChar(source[i]) || source[i] === "'") i++
+  return i
+}
+
+// Adjacent substitutions and suffixes expand into one atom, e.g. &a:raw&b|lower_case.
+function substitutionEnd(source: string, start: number) {
+  let i = start
+  while (
+    source.startsWith('@self', i) ||
+    (source[i] === '&' && isFieldChar(source[i + 1]))
+  ) {
+    i = source[i] === '&' ? fieldEnd(source, i) : i + 5
+    while (isNameChar(source[i]) || source[i] === "'") i++
+  }
   return i
 }
 
@@ -118,11 +129,11 @@ function tokenEnd(source: string, start: number, tokens: Token[]): number {
     if (close === -1) throw new Error('Unterminated include at offset ' + start)
     return close + 1
   }
-  if (c === '&' && isFieldChar(source[i]) && !followsTerm(tokens)) {
-    return fieldEnd(source, start)
+  if (c === '@' || (c === '&' && !followsTerm(tokens))) {
+    return Math.max(i, substitutionEnd(source, start))
   }
   if (source.startsWith('#sum+', start)) return start + 5
-  if (isNameChar(c) || c === '#' || source.startsWith('@self', start)) {
+  if (isNameChar(c) || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
     return i
   }

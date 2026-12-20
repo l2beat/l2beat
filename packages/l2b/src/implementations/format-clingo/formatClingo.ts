@@ -64,7 +64,9 @@ function isUnary(value: string, prev: Token | undefined) {
 
 // Discovery treats dots as part of the key until a filter or whitespace.
 function isBareField(value: string) {
-  return value.startsWith('&') && !value.includes(':') && !value.includes('|')
+  if (!value.startsWith('&') && !value.startsWith('@self')) return false
+  const last = value.lastIndexOf('&')
+  return last > value.lastIndexOf(':') && last > value.lastIndexOf('|')
 }
 
 function needsSpace(tokens: Token[], i: number, signature: boolean) {

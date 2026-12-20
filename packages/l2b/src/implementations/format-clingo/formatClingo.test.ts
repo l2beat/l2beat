@@ -70,6 +70,16 @@ describe(formatClingo.name, () => {
     check('delay(D):-D=&delay|orNil.', 'delay(D) :- D = &delay|orNil.\n')
   })
 
+  it('keeps adjacent discovery substitutions in the same atom', () => {
+    check('p(&prefix:raw&suffix:raw).', 'p(&prefix:raw&suffix:raw).\n')
+    check('p(&prefix&suffix).', 'p(&prefix&suffix).\n')
+    check(
+      'p(@self&prefix:raw&suffix:raw@self).',
+      'p(@self&prefix:raw&suffix:raw@self).\n',
+    )
+    check('p(X):-X=&prefix:raw&suffix .', 'p(X) :- X = &prefix:raw&suffix .\n')
+  })
+
   it('preserves the full field key and any text adjoining a filter', () => {
     check('p(&a..b,&a.b.,&.a).', 'p(&a..b, &a.b., &.a).\n')
     check(
