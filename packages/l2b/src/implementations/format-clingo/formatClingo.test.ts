@@ -1,0 +1,120 @@
+import { expect } from 'earl'
+import { formatClingo } from './formatClingo'
+
+describe(formatClingo.name, () => {
+  function check(input: string, expected: string, width?: number) {
+    const formatted = formatClingo(input, width)
+    expect(formatted).toEqual(expected)
+    expect(formatClingo(formatted, width)).toEqual(formatted)
+  }
+
+  it('flattens short facts, rules, and constraints', () => {
+    check(
+      'a( 1,2 ).p (X,Y) :- q(X),\nnot r(Y). :-p(A,A).',
+      'a(1, 2).\np(X, Y) :- q(X), not r(Y).\n:- p(A, A).\n',
+    )
+  })
+
+  it('defaults to 120 columns', () => {
+    const arg = 'a'.repeat(116)
+    check(`f(${arg}).`, `f(${arg}).\n`)
+    check(`f(${arg}a).`, `f(\n  ${arg}a\n).\n`)
+  })
+
+  it('counts the final period when deciding if arguments fit', () => {
+    check('f(a,b).', 'f(a, b).\n', 8)
+    check('f(a,b).', 'f(\n  a,\n  b\n).\n', 7)
+  })
+
+  it('breaks long rules while fitting each nested group independently', () => {
+    check(
+      'a(cons(tuple(A,B),nil),C):-foo(A,B),bar(C).',
+      'a(\n  cons(tuple(A, B), nil),\n  C\n) :-\n  foo(A, B),\n  bar(C).\n',
+      26,
+    )
+  })
+
+  it('keeps comments attached and preserves paragraph breaks', () => {
+    check(
+      '% heading\r\np(X):-q(X),% note.\r\nr(X). % end\r\n\r\n\r\na.',
+      '% heading\np(X) :-\n  q(X), % note.\n  r(X). % end\n\na.\n',
+    )
+    check('f(a,% skip )\nb).', 'f(\n  a, % skip )\n  b\n).\n')
+    check('%* a.\n%* b. *% c. *%\nf.', '%* a.\n%* b. *% c. *%\nf.\n')
+    check('% heading\rq.\nr.', '% heading\rq.\nr.\n')
+  })
+
+  it('preserves escaped strings, punctuation, and spaces inside quotes', () => {
+    check('f("a,  \\"%.()", "b\\\\").', 'f("a,  \\"%.()", "b\\\\").\n')
+  })
+
+  it('does not split code to fit a trailing comment', () => {
+    check('a(1). % long note  ', 'a(1). % long note\n', 8)
+    check('p :- q(X), % long note\nr.', 'p :-\n  q(X), % long note\n  r.\n', 10)
+  })
+
+  it('keeps @self distinct from an external function named self', () => {
+    check('p(@ self(X),@self).', 'p(@ self(X), @self).\n')
+  })
+
+  it('keeps discovery placeholders, filters and empty tuples intact', () => {
+    check(
+      'member(@self,&$.foo.bar:raw|lower|quote|orNil):-&$members!=(),X=@self.',
+      'member(@self, &$.foo.bar:raw|lower|quote|orNil) :- &$members != (), X = @self.\n',
+    )
+  })
+
+  it('separates dots from bare discovery field names', () => {
+    check('delay(D):-D=&delay .', 'delay(D) :- D = &delay .\n')
+    check('p(&$.start .. 10).', 'p(&$.start .. 10).\n')
+    check('delay(D):-D=&delay|orNil.', 'delay(D) :- D = &delay|orNil.\n')
+  })
+
+  it('distinguishes predicate signatures, arithmetic, and negation', () => {
+    check(
+      '#defined p / 1. #show p/1. p(X):-X= -2..2,not -q(X),X/2>= -1.',
+      '#defined p/1.\n#show p/1.\np(X) :- X = -2..2, not -q(X), X / 2 >= -1.\n',
+    )
+    check('#show p/1 % note\n.', '#show p/1 % note\n.\n')
+    check('#show 4 / 2 % note\n.', '#show 4 / 2 % note\n.\n')
+    check('#show a/b. #show -p / 2.', '#show a / b.\n#show -p/2.\n')
+    check('#show p(X):p(A),X=A/2.', '#show p(X) : p(A), X = A / 2.\n')
+    check('#show @f(X):p(X).', '#show @f(X) : p(X).\n')
+    check('1{a}@f(X).', '1 { a } @f(X).\n')
+  })
+
+  it('handles choices, aggregates, pools and weak constraints', () => {
+    check(
+      'p(a;b). 1{q(X):p(X)}1. n(N):-N=#count{X:q(X)}. :~q(X).[2@1,X]',
+      'p(a; b).\n1 { q(X) : p(X) } 1.\nn(N) :- N = #count { X : q(X) }.\n:~ q(X). [2@1, X]\n',
+    )
+  })
+
+  it('keeps #sum+ and built-in includes intact', () => {
+    check(
+      '#include <incmode>. a(N):-N=#sum+{X:p(X)}.',
+      '#include <incmode>.\na(N) :- N = #sum+ { X : p(X) }.\n',
+    )
+  })
+
+  it('keeps an annotation after an intervening comment', () => {
+    check('a. :~ a. % note\n[1@1]', 'a.\n:~\n  a. % note\n  [1@1]\n')
+  })
+
+  it('handles empty input', () => {
+    check(' \n\n', '')
+  })
+
+  it('rejects incomplete input and unsupported embedded languages', () => {
+    for (const input of [
+      'a(',
+      'a(].',
+      'a',
+      'p("a).',
+      '%* missing',
+      '#script (python)',
+    ]) {
+      expect(() => formatClingo(input)).toThrow()
+    }
+  })
+})

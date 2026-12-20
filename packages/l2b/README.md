@@ -9,3 +9,20 @@ The easiest way to use `l2b` is to install it with `npm` globally on your system
 To do it run `npm install -g .` in this directory or run `pnpm l2bup`.
 After that you can just run `l2b` as a regular binary in the shell.
 If you want to update `l2b` to the latest version, run it's enough to run `pnpm build` in `l2b` or `pnpm build:dependencies`. You can also use `pnpm up` if you're using `l2b` globally.
+
+# Formatting Clingo
+
+`l2b format-clingo` formats Clingo programs and discovery templates with two-space indentation and a preferred width of 120 columns. It reads files or standard input and prints the result to standard output. Use `--write` to update files in place or `--check` to list files that need formatting and exit with status 1.
+
+The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects files containing `#script` or `#theory` directives.
+
+Discovery includes whitespace from project and template `model.lp` files in its permission hashes. After editing those files, rerun `l2b model-permissions` for affected projects. Formatting the shared `_clingo/modelPermissions.lp` rules leaves those hashes unchanged.
+
+Run these examples from `packages/config`.
+
+```sh
+l2b format-clingo src/projects/_clingo/modelPermissions.lp
+l2b format-clingo --width 100 < src/projects/_templates/GnosisSafe/model.lp
+l2b format-clingo --check src/projects/_clingo/modelPermissions.lp
+l2b format-clingo --write src/projects/_clingo/modelPermissions.lp
+```
