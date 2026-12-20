@@ -1,5 +1,5 @@
-The TacitEvmPool, its router, zap and verifier are immutable and have no owner, pause or admin function. A new circuit or rule needs a new pool at a new address, and users move by withdrawing and depositing again.
+The pool, router, zap and verifier are immutable. Nobody can pause or upgrade them. Switching pools requires withdrawing and depositing again.
 
-The anon.wei app is a chain of immutable page contracts. The Z DAO appends new versions and owns the name anon.wei, which it can point at any contract. It also owns two registries the app reads every six hours. Through these it can add RPC nodes, replace the relay host and add proving-key mirrors. An RPC node or relay the user sets in the app takes precedence.
+Z DAO can publish new versions of anon.wei and redirect the name. Pinned pages stay fixed. Every six hours the app reads two DAO registries for RPC nodes, the relay host and proving-key mirrors. Your own node and relay settings take precedence.
 
-Holders of Z Shares vote in the Z DAO, the Moloch contract. A proposal passes once 10% of the shares have voted with more votes for than against, and can execute 1 day after it is queued. The app's previous owner holds about a fifth of the votes and can pass a proposal alone unless more votes oppose it within a day. Anyone can mint shares one for one with ZAMM, a token with a fixed supply.
+Z Shares holders vote through Moloch. A proposal needs 10% participation and more votes for than against. Execution opens one day after queuing. The app’s previous owner holds about a fifth of the votes, enough to pass a proposal alone unless others outvote it. Anyone can mint one share per ZAMM, a fixed-supply token.

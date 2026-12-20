@@ -153,8 +153,13 @@ export function privacyPoolsParties(multisig: string) {
         text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
         sources: [
           {
+            contract: 'PrivacyPoolsEntrypoint',
+            title: 'Upgrade authority over deposits and relayed withdrawals',
+          },
+          { section: 'upgrades-and-governance' },
+          {
             contract: 'PrivacyPoolETH',
-            title: 'ragequit: only the depositing address, in public',
+            title: 'Public exit to the depositing address',
           },
         ],
       },

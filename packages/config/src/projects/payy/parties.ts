@@ -65,7 +65,7 @@ export function payyParties(multisig: string) {
         sources: [
           {
             title: 'The repository publishes only type bindings of the app',
-            url: PAYY + 'app/packages/payy/src',
+            url: PAYY.replace('/blob/', '/tree/') + 'app/packages/payy/src',
           },
           {
             title: 'The open TypeScript client knows only dev and testnet',

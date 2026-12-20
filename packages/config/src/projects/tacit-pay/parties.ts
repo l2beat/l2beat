@@ -46,26 +46,9 @@ export const tacitPayParties = defineParties({
   public: {
     see: {
       sentiment: 'warning',
-      text: 'The app’s unused outputs distinguish its withdrawals from other clients’ withdrawals, leaving about 50 possible depositors.',
+      text: 'The pattern of unused outputs narrows the set to 56 possible funders. Excluding addresses that received at least 90% back leaves 49.',
       sources: [
         { contract: 'TacitEvmPool' },
-        {
-          title: 'Transact circuit',
-          url: TACIT + 'dapp/circuits/evm-pool/transact.circom',
-        },
-        {
-          title: 'What each action shows',
-          url: TACIT + 'docs/EVM-POOL.md#what-each-action-shows',
-        },
-        {
-          title: 'anon.wei fills an unused output with a zero-value note',
-          url: PAGE + '#L2685-L2691',
-        },
-        {
-          title:
-            "anon.wei's sweep of a deposit address fills one output and leaves the other empty",
-          url: PAGE + '#L3098-L3110',
-        },
         {
           title:
             "Tacit's wallet library, which tacit.finance uses, leaves an unused output empty",
@@ -73,13 +56,8 @@ export const tacitPayParties = defineParties({
         },
         {
           title:
-            'Two-output transactions: 188 of 1,101 withdrawals, and 115 of 1,154 deposits from 44 wallets. 27 sweeps of deposit addresses add 11 wallets',
-          checked: '2026-12-16',
-          url: 'https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9',
-        },
-        {
-          title: 'Withdrawing well: amounts and timing',
-          url: TACIT + 'docs/EVM-POOL.md#withdrawing-well',
+            'Deposit patterns, sweep funders and refunds at Ethereum block 26,670,654',
+          url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/tacit-pay/verificationSteps-anonymity.md',
         },
       ],
     },

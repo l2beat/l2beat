@@ -64,36 +64,23 @@ export function zkapiParties(
     servers: {
       see: {
         sentiment: 'bad',
-        text: 'The operator sees the price tier. On 16 December 2026 at most 31 notes could cover any request. Earlier notes had expired.',
+        text: 'The operator sees the price tier of each request. On 20 December 2026 only ten notes were active and unexpired. Some may lack enough credit.',
         sources: [
           {
             contract: 'ZkApiVault',
-            title:
-              'Deposit events through Ethereum block 26,306,058 (105 deposits by 30 October)',
+            title: 'Note expiry and status',
           },
           {
-            title: '16 December snapshot (136 deposits, 30-day expiry)',
-            url: 'https://github.com/l2beat/l2beat/blob/83a6c60b4c865197aca0fac4ed4476e9d955498e/packages/config/src/projects/zkapi/discovered.json#L37-L38',
+            title: 'Active notes at Ethereum block 26,670,654',
+            url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
           },
           {
             title: 'Authorization is an HTTP request to the operator',
             url: `${SRC}docs/api-spec.md`,
           },
           {
-            title: 'App relay on by default, direct fallback',
-            url: `${OA_CHAT}chat/services/networkProxy.js#L7-L10`,
-          },
-          {
-            title: 'Balance commitment re-blinded for every request',
-            url: `${SRC}docs/note-bound-commitments.md`,
-          },
-          {
             title: "OA Chat sets the budget tier from the model's price",
             url: `${OA_CHAT}chat/zkapi/services/zkapiModelBudget.mjs#L6-L14`,
-          },
-          {
-            title: 'Provider sees inference content',
-            url: `${SRC}zkapi-clientd/docs/PRIVACY.md`,
           },
         ],
       },

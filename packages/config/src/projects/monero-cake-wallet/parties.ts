@@ -5,6 +5,13 @@ import type { PrivacyAdviceStep } from '../../types'
 
 const CAKE =
   'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/'
+const CHANGE_NOW = {
+  title:
+    'Cake sends the payout and refund addresses to ChangeNOW and receives a deposit address',
+  url:
+    CAKE +
+    'lib/exchange/provider/changenow/changenow_exchange_provider.dart#L122-L165',
+}
 const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
 
@@ -71,10 +78,7 @@ export const moneroCakeWalletParties = defineParties({
           url: 'https://changenow.io/faq',
           checked: '2026-12-19',
         },
-        {
-          title: 'Exchange providers in Cake Wallet',
-          url: CAKE + 'lib/exchange/provider/',
-        },
+        CHANGE_NOW,
       ],
     },
     stop: {
@@ -83,7 +87,7 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         {
           title: 'Exchange providers in Cake Wallet',
-          url: CAKE + 'lib/exchange/provider/',
+          url: CAKE.replace('/blob/', '/tree/') + 'lib/exchange/provider/',
         },
       ],
     },
@@ -91,10 +95,7 @@ export const moneroCakeWalletParties = defineParties({
       sentiment: 'warning',
       text: 'The service holds the entire swap amount until it pays or refunds you. You cannot force either outcome.',
       sources: [
-        {
-          title: 'Exchange providers in Cake Wallet',
-          url: CAKE + 'lib/exchange/provider/',
-        },
+        CHANGE_NOW,
         {
           title:
             'ChangeNOW can hold swaps for identity checks and deduct fees from refunds',
