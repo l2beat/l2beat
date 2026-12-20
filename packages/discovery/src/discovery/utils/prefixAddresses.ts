@@ -19,6 +19,10 @@ export function prefixAddresses(
   }
 
   if (typeof value === 'string') {
+    // Field names and most values cannot be addresses, with or without 0x.
+    if (value.length !== 40 && value.length !== 42) {
+      return value
+    }
     try {
       return ChainSpecificAddress.fromLong(
         longChain,

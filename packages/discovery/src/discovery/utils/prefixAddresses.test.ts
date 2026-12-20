@@ -31,6 +31,15 @@ describe(prefixAddresses.name, () => {
     )
   })
 
+  it('recognizes bare addresses but leaves malformed strings of the same length alone', () => {
+    const bare = '33d66941465ac776c38096cb1bc496c673ae7390'
+    const invalid = 'x'.repeat(40)
+    expect(prefixAddresses(CHAIN, [bare, invalid])).toEqual([
+      'eth:0x33D66941465ac776C38096cb1bc496C673aE7390',
+      invalid,
+    ])
+  })
+
   it('fixes wrong checksum in address', () => {
     const addresses = [
       '0x33d66941465ac776c38096cb1bc496c673ae7390',
