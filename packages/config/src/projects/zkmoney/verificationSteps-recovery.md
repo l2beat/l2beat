@@ -23,7 +23,17 @@ The [desktop guide](https://docs.zk.money/docs/desktop#old-network) points to [A
 
 ### Check the block records independently
 
-We used the bundle’s Node service with the prebuilt trees. Its default check compares the trees with the tip and looks up one private log per emitting block. We also rebuilt the archive and note trees from the records and checked every indexed private log.
+On 20 December 2026 we rebuilt all five trees from genesis using the Arweave block records. The replay used the bundled Aztec 5.2.0 service without the prebuilt world state.
+
+1. Start with an empty data directory. Extract only `archiver.tar.zst` into it. Run the bundled snapshot service’s `verify` command without `--use-snapshot-trees`. The [replay](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state.ts#L55-L103) applies each block and adds the checkpoint’s incoming messages at its first block.
+2. Check the archive, note, nullifier, public data and message trees against the block records. The service reached block 160735 and read back one private log from each of 8,271 blocks that emitted one.
+3. Compare the archive roots at the freeze and tip against Ethereum as described below. We also repeated the archive proof, sample nullifier absence proof and eight note proofs using the rebuilt trees. All matched.
+
+Our run stopped after block 84535. We pointed the verifier at the locally built trees to resume at 84536. We repeated `assertBlockMatchesTrees` for blocks 84501 through 84585 to cover the interruption.
+
+### Check the archive, notes and logs separately
+
+The following checks use the block records directly. They cover every indexed private log.
 
 1. Read the blocks in order with `SnapshotDataSource.getBlocks`, 50 at a time. Recompute each header hash as below. Start the archive with the genesis header hash at index zero. Append the hashes in block order. Pad with zero leaves to depth 30 and hash pairs with prefix 2982624097.
 2. For each transaction, append its note hashes in order and pad to 64 with zeros. Use the same pair hash to depth 42. Check the next free index against each header. Compare the roots at both heights below. The archive roots matched `archiveAt(checkpoint)` on the v5 rollup. The note roots matched the corresponding headers.
@@ -35,11 +45,12 @@ We used the bundle’s Node service with the prebuilt trees. Its default check c
 | 140331 (freeze) | 118925 | 101,773 | 12,768 | 26,993 | 8,249 |
 | 160735 (tip) | 139329 | 101,796 | 12,797 | 27,057 | 8,271 |
 
-These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb2429a1c22e5752c0c91e0d33f92f8d15b0cfb09d189acbef42369b`. We used the supplied nullifier, public data and message trees. We did not replay those three trees from genesis.
+These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb2429a1c22e5752c0c91e0d33f92f8d15b0cfb09d189acbef42369b`.
 
 ## Verify the state against Ethereum
 
-1. At [Ethereum block 26,663,007](https://etherscan.io/block/26663007), read `$freezeCheckpointNumber()` and `$freezeArchive()` from the [DAI](https://etherscan.io/address/0xdf410ad448A0f7165181FBdB32f8896f4a0d9449#readContract) and [sUSDS](https://etherscan.io/address/0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f#readContract) portals. Both give checkpoint 118925 and root `0x103a50a830507b89a1c34cafa4060a839d437f85df3c63e0e8e6b3f832c545d7`.
+1. At [Ethereum block 26,670,654](https://etherscan.io/block/26670654), read `$freezeCheckpointNumber()` and `$freezeArchive()` from the [DAI](https://etherscan.io/address/0xdf410ad448A0f7165181FBdB32f8896f4a0d9449#readContract) and [sUSDS](https://etherscan.io/address/0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f#readContract) portals. Both give checkpoint 118925 and root `0x103a50a830507b89a1c34cafa4060a839d437f85df3c63e0e8e6b3f832c545d7`.
+   Read `archiveAt(118925)` and `archiveAt(139329)` on the [v5 rollup](https://etherscan.io/address/0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34#readContract). The first matches both portals. The second matches the rebuilt tip.
 2. Query the local snapshot with `aztec_getBlockData` and parameters `[{"archive":"<root>"}]`. Compare with `aztec_getCheckpointsData` using `[{"from":118925,"limit":1}]`. The checkpoint ends at block 140331.
 3. Hash the v5 header fields in serialization order with Poseidon2, prepending 4195546849. Expect `0x12be8c5f16605cdbb761f20ae4989952bbf67676713d7a576040628078f8d59a`.
 4. Call `aztec_getBlockHashMembershipWitness` with `[{"number":140332},"<block hash>"]`. The [service subtracts one](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state_queries.ts#L115-L125) from the numeric argument. It reads the archive at block 140331 without fetching block 140332. Decode the base64 result as a 32-byte big-endian index and 30 sibling fields. Starting at index 140331, hash each pair as `Poseidon2(2982624097, left, right)`, consuming index bits from the lowest up. The result equals both portals’ root.
