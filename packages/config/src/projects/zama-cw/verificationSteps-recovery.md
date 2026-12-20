@@ -2,6 +2,21 @@
 
 A replacement relay needs the encryption files, a way to pay the Gateway and fresh responses from the operators. We tested a fresh input on a local fork and checked historical payouts separately.
 
+## Check the hosted client
+
+The [app](https://app.zama.org/) changes between deployments. These checks use scripts saved on 16 December 2026. To repeat them, search the loaded scripts for the expressions below. Compare the SHA-256 of each response body before formatting the JavaScript. A later deployment may remove the files.
+
+| Script under `/_next/static/immutable/chunks/` | SHA-256 |
+| --- | --- |
+| [2qr3bc5e4-xfl.js](https://app.zama.org/_next/static/immutable/chunks/2qr3bc5e4-xfl.js) | `245c82e96216dfb2e539d60b9807edc6755a2f9ecf03857c00171a33e9550660` |
+| [1fuixkinxkmy-.js](https://app.zama.org/_next/static/immutable/chunks/1fuixkinxkmy-.js) | `8a9b2cb59e14954559fbdcf1d95c0f8a7fe638f666ac182136b5d33d825ee663` |
+| [2ib079qtygbl0.js](https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js) | `b22a7aa811228348c5ada0f1079e2d8b7847ce1add5f00cf40d5b491df0df922` |
+
+1. Find `/api/screening/` in the first script. The app appends the lowercased wallet address and checks the response. The same script handles the `ScreeningBlocked` result.
+2. Find `/api/relayer/` in the second script. The app builds the relay URL using its own host and the chain ID.
+3. Find `fetchCoprocessorSignatures` in the third script. The SDK reads `getInputHandles()` from the local proof before asking the relay for signatures. Follow the request to `v2/input-proof`.
+4. Find `Unexpected handles list sizes`. The SDK rejects a reply with the wrong length, then checks each handle’s `bytes32Hex` against its local counterpart in order. A different handle stops the transfer. This check depends on running the reviewed code.
+
 ## Check the encryption materials
 
 On [Ethereum](https://etherscan.io/address/0xf102cC9A9D2174630c394f5b7B7D63104E348daa#readProxyContract) at block 26,663,007, read `getActiveKeyId()` and `getActiveCrsId()`. The second identifies the common reference string used to prove that an input is well formed.

@@ -1,3 +1,31 @@
+Generated with discovered.json: 0xf1eb6a84dbe98df95e70ec842c3059d23b3c5837
+
+# Diff at Sun, 20 Dec 2026 09:39:33 GMT:
+
+- id: a7f34ccc
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1797421338
+- current timestamp: 1797421338
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The EOA behind the RISC Zero verifier timelock holds both roles, so its permissions are unchanged (now attributed to its proposer role).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797421338 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412) {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
 Generated with discovered.json: 0xedf6b8edbf3472c6a0593a3580df786c8f633833
 
 # Diff at Wed, 16 Dec 2026 11:50:12 GMT:

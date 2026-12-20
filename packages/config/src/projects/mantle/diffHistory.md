@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x3cddc2bb98a206582a6249fcccf4f10e2970403d
+
+# Diff at Sun, 20 Dec 2026 09:39:29 GMT:
+
+- id: 56f295a0
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1797339476
+- current timestamp: 1797339476
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. MantleSecurityMultisig holds both roles, so its permissions are unchanged (now attributed to its proposer role).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797339476 (main branch discovery), not current.
+
+```diff
+    contract MantleSecurityMultisig (eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
 Generated with discovered.json: 0xc3063683611e1d96b397ed90fce343ca0c449a34
 
 # Diff at Wed, 16 Dec 2026 15:27:42 GMT:

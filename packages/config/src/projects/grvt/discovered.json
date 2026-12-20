@@ -4049,7 +4049,7 @@
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26649480 },
-  "permissionsConfigHash": "0x4c9ff6b7922fa8758618c66321e1056aa61b6cd39d861424797befdcac57e72b",
+  "permissionsConfigHash": "0x6736b731b2cd3563177a0683da2f30fecbe61a8a212b093cbe8e95f3ba38ba09",
   "modelledAgainst": {
     "shared-zk-stack": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba"
   },
@@ -4119,18 +4119,6 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "allocate the funds of the GRVTL1TreasuryVault to whitelisted strategies and withdraw them back to the vault.",
           "role": ".allocator"
@@ -4146,14 +4134,6 @@
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "pause allocations to strategies, yield harvests and bridging to GRVT in the GRVTL1TreasuryVault.",
           "role": ".pauser"
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "delay": 172800,
-          "role": ".Executor"
         }
       ]
     },
@@ -4564,6 +4544,18 @@
           "permission": "interact",
           "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
           "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+          "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         },
         {
@@ -4750,6 +4742,12 @@
         },
         {
           "permission": "act",
+          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+          "delay": 172800,
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "act",
           "from": "eth:0x6308ee1Ebdb8D5E60bB88D3EA3b56CE326193e7D",
           "role": ".owner"
         },
@@ -4762,7 +4760,7 @@
           "permission": "act",
           "from": "eth:0xcAc7375CaA2A8E3024Cd8FB44309ee3246e9B0d3",
           "delay": 259200,
-          "role": ".Executor"
+          "role": ".Proposer"
         },
         {
           "permission": "act",
@@ -4796,18 +4794,6 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "allocate the funds of the GRVTL1TreasuryVault to whitelisted strategies and withdraw them back to the vault.",
           "role": ".allocator"
@@ -4829,14 +4815,6 @@
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "pause allocations to strategies, yield harvests and bridging to GRVT in the GRVTL1TreasuryVault.",
           "role": ".pauser"
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "delay": 172800,
-          "role": ".Executor"
         }
       ]
     },

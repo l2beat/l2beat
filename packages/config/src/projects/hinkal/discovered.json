@@ -2441,7 +2441,7 @@
     "hinkal/VerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170"
   },
   "usedBlockNumbers": { "ethereum": 26598198 },
-  "permissionsConfigHash": "0x19c915e23f082c23c919822d3a1683467dbad7639053bfa1e4aeb7f8e7a8aef7",
+  "permissionsConfigHash": "0xe8570283cf690c1bf0ca6fc0eca04c8ed01042ddd7cd307b802db04ef585b097",
   "permissions": {
     "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {
       "receivedPermissions": [
@@ -2599,7 +2599,7 @@
           "permission": "act",
           "from": "eth:0xF04310839973454155d9886a4023451F8D3Db7D0",
           "delay": 21600,
-          "role": ".Executor"
+          "role": ".Proposer"
         }
       ]
     },

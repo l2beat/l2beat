@@ -12,7 +12,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
     public: {
       see: {
         sentiment: 'bad',
-        text: 'After filtering repeated deposits by one address, fewer than 50 depositors remain in each of the WETH and USDC pools.',
+        text: 'One address made 4,985 of 5,084 processed WETH deposits. Even counting portal addresses separately, only 43 addresses funded WETH deposits and 41 funded USDC deposits.',
         sources: [
           { contract: 'PrivacyBoost' },
           {
@@ -29,15 +29,9 @@ export function privacyBoostParties(multisig: string, delay: string) {
             url: `${PROTOCOL}interfaces/IPrivacyBoost.sol#L707`,
           },
           {
-            title: 'Address behind 2,638 of 2,677 WETH deposits',
-            checked: '2026-10-30',
-            url: 'https://basescan.org/address/0xf977237b7d978dde922ee4909619740c73d8a49b',
-          },
-          {
             title:
-              'Pool transfers: 54 other depositors since 2026-09-02, 25 in WETH and 26 in USDC',
-            checked: '2026-10-30',
-            url: 'https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40#tokentxns',
+              'Direct deposits and portal transfers at Base block 72,846,180',
+            url: 'https://github.com/l2beat/l2beat/blob/9610540f30b20067b23d0c469a4356090b6127aa/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md',
           },
         ],
       },

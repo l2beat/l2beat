@@ -3,6 +3,9 @@ import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
+const RECOVERY =
+  'https://github.com/l2beat/l2beat/blob/8f4883000b6f9d6fc7d8f45a72b280e06dd2c85b/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
+const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
 const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
 const WRAPPER =
@@ -53,12 +56,11 @@ export function zamaCwParties(v: {
     app: {
       see: {
         sentiment: 'bad',
-        text: 'Zama, or whoever controls app.zama.org, serves closed code at each visit that reads amounts before encryption.',
+        text: 'Zama serves the app on each visit. It can change the code to collect amounts before encryption.',
         sources: [
           {
-            title: 'Served app, deployment dpl_8nxK5TFwZggVq61MJ5AzJorbdsYe',
-            checked: '2026-11-11',
-            url: 'https://app.zama.org',
+            title: 'Reviewed deployment and delivery',
+            section: 'reference-app',
           },
           {
             title: 'Inputs are encrypted on the device',
@@ -93,8 +95,7 @@ export function zamaCwParties(v: {
           },
           {
             title: 'Transfer input sent to the relay',
-            url: 'https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js',
-            checked: '2026-12-16',
+            url: HOSTED_CLIENT,
           },
         ],
       },
@@ -104,17 +105,11 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'Encryption files, Gateway funding and USDC payout',
-            url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
+            url: RECOVERY,
           },
           {
-            title: 'The relay address is fixed in the app',
-            url: 'https://app.zama.org/_next/static/immutable/chunks/1fuixkinxkmy-.js',
-            checked: '2026-12-16',
-          },
-          {
-            title: 'The app screens the connected address',
-            url: 'https://app.zama.org/_next/static/immutable/chunks/2qr3bc5e4-xfl.js',
-            checked: '2026-12-16',
+            title: 'Wallet screening and the built-in relay address',
+            url: HOSTED_CLIENT,
           },
           {
             contract: 'ProtocolPayment',
@@ -129,8 +124,7 @@ export function zamaCwParties(v: {
           {
             title:
               'The bundled SDK checks each returned handle against the local ciphertext',
-            url: 'https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js',
-            checked: '2026-12-16',
+            url: HOSTED_CLIENT,
           },
         ],
       },
