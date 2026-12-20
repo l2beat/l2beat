@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x548c3eee3398ae96466b45a9b7eddd2306ff4fb3
+
+# Diff at Sun, 20 Dec 2026 09:39:28 GMT:
+
+- id: 5f5160b8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1796886461
+- current timestamp: 1796886461
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The Safe holds both roles, so its permissions are unchanged (now attributed to its proposer role).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886461 (main branch discovery), not current.
+
+```diff
+    contract Safe (eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
 Generated with discovered.json: 0x2ffdd1160e08f17835db7014e3441faf51e89686
 
 # Diff at Thu, 17 Dec 2026 09:56:37 GMT:
