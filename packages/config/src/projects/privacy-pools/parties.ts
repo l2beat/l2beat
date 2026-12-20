@@ -15,8 +15,8 @@ const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
 
 const WITHDRAWAL_SIZES = {
-  title: 'ETH withdrawals by amount through Ethereum block 26,659,296',
-  url: 'https://github.com/l2beat/l2beat/blob/1d2ec208d38504601896a6d4eaaf1ed40986d3e5/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
+  title: 'ETH withdrawals by amount through Ethereum block 26,670,654',
+  url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
 }
 
 export function privacyPoolsParties(multisig: string) {
@@ -108,7 +108,7 @@ export function privacyPoolsParties(multisig: string) {
           {
             title: 'Reproduce a direct withdrawal and recovery of change',
             checked: '2026-12-18',
-            url: 'https://github.com/l2beat/l2beat/blob/0c86b613eff449d96bf43b8b29de0aa4d74ca298/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
           },
         ],
       },

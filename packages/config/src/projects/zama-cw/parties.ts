@@ -103,8 +103,8 @@ export function zamaCwParties(v: {
         text: 'Zama screens users. You can encrypt a payment without its relay, and the Gateway accepts a different payer. We have not verified a fresh transfer and payout through that route.',
         sources: [
           {
-            title: 'Checking the encryption materials, Gateway fees and payout',
-            url: 'https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
+            title: 'Encryption files, Gateway funding and USDC payout',
+            url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/zama-cw/verificationSteps-recovery.md',
           },
           {
             title: 'The relay address is fixed in the app',
