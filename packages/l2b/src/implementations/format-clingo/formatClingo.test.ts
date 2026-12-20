@@ -49,6 +49,12 @@ describe(formatClingo.name, () => {
     check('a. #! keep this.\nb.', 'a. #! keep this.\nb.\n')
   })
 
+  it('ignores block delimiters inside nested line comments', () => {
+    check('%* % ignored *%\n*%\na.', '%* % ignored *%\n*%\na.\n')
+    check('%* % ignored %*\n*%\na.', '%* % ignored %*\n*%\na.\n')
+    check('%* #! text *%\na.', '%* #! text *%\na.\n')
+  })
+
   it('keeps leading apostrophes on names and variables', () => {
     check("p('name).", "p('name).\n")
     check("p('X):-q('X).", "p('X) :- q('X).\n")
@@ -115,10 +121,23 @@ describe(formatClingo.name, () => {
     expect(() => formatClingo('delay(D) :- D = &delay.')).toThrow()
   })
 
+  it('keeps named substitutions adjacent to digits and spaces numeric AND', () => {
+    check(
+      'p(1&suffix:raw,1&suffix,3&1).',
+      'p(1&suffix:raw, 1&suffix, 3 & 1).\n',
+    )
+    check('p(12&$.suffix,1&_part).', 'p(12&$.suffix, 1&_part).\n')
+    check(
+      'p(1&2:raw,1&2part,not&suffix).',
+      'p(1&2:raw, 1&2part, not&suffix).\n',
+    )
+  })
+
   it('rejects external theory atoms before re-spacing their operators', () => {
     expect(() => formatClingo('p :- &op{a} << 5.')).toThrow()
     expect(() => formatClingo('p :- & op(X) % note\n {a} << 5.')).toThrow()
     expect(() => formatClingo('p :- not &op{a} << 5.')).toThrow()
+    expect(() => formatClingo('p :- not&op{a} << 5.')).toThrow()
     check('p(X):-X=-1.', 'p(X) :- X = -1.\n')
   })
 

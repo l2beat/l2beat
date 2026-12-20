@@ -80,12 +80,19 @@ function replaceFile(file: string, formatted: string) {
   // Follow symlinks and stage on the same filesystem for an atomic rename.
   const target = realpathSync(file)
   accessSync(target, constants.W_OK)
-  const mode = statSync(target).mode
+  const original = statSync(target)
+  if (original.nlink > 1) {
+    throw new Error('Cannot atomically replace a file with multiple hard links')
+  }
   const dir = mkdtempSync(join(dirname(target), '.format-clingo-'))
   try {
     const staged = join(dir, 'model.lp')
     writeFileSync(staged, formatted)
-    chmodSync(staged, mode & 0o777)
+    const replacement = statSync(staged)
+    if (replacement.uid !== original.uid || replacement.gid !== original.gid) {
+      throw new Error('Replacing the file would change its owner or group')
+    }
+    chmodSync(staged, original.mode & 0o777)
     renameSync(staged, target)
   } finally {
     rmSync(dir, { recursive: true, force: true })

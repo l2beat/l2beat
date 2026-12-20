@@ -23,12 +23,13 @@ const operators = new Set([
   '<>',
 ])
 
+function isDigit(c: string) {
+  return c >= '0' && c <= '9'
+}
+
 function isNameChar(c: string) {
   return (
-    (c >= 'a' && c <= 'z') ||
-    (c >= 'A' && c <= 'Z') ||
-    (c >= '0' && c <= '9') ||
-    c === '_'
+    (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || isDigit(c) || c === '_'
   )
 }
 
@@ -64,6 +65,12 @@ export function isComment(token: Token) {
   return token.value.startsWith('%') || token.value.startsWith('#!')
 }
 
+// Only LF ends a Clingo line comment. A bare CR can still be followed by text.
+function lineCommentEnd(source: string, start: number) {
+  const end = source.indexOf('\n', start)
+  return end === -1 ? source.length : end
+}
+
 function previousCode(tokens: Token[], end = tokens.length) {
   let i = end - 1
   while (i >= 0 && isComment(tokens[i])) i--
@@ -93,9 +100,11 @@ function startsTheoryBody(tokens: Token[]) {
   if (tokens[i]?.value === '(') i = previousCode(tokens, i)
   const name = tokens[i]?.value
   if (!name || name === '&') return false
-  if (name.startsWith('&')) {
+  // Clingo also accepts negation without a space, as in not&op{a}.
+  const atom = name.startsWith('not&') ? name.slice(3) : name
+  if (atom.startsWith('&')) {
     // A discovery bound such as &limit:raw cannot be a theory name.
-    return [...name.slice(1)].every((c) => isNameChar(c) || c === "'")
+    return [...atom.slice(1)].every((c) => isNameChar(c) || c === "'")
   }
   const amp = previousCode(tokens, i)
   return tokens[amp]?.value === '&' && !followsTerm(tokens, amp)
@@ -126,6 +135,8 @@ function tokenEnd(
       } else if (source.startsWith('%*', i)) {
         depth++
         i += 2
+      } else if (source[i] === '%') {
+        i = lineCommentEnd(source, i)
       } else {
         i++
       }
@@ -133,9 +144,7 @@ function tokenEnd(
     throw new Error('Unterminated block comment at offset ' + start)
   }
   if (c === '%' || source.startsWith('#!', start)) {
-    // Only LF ends a Clingo comment. A bare CR can still be followed by text.
-    while (i < source.length && source[i] !== '\n') i++
-    return i
+    return lineCommentEnd(source, i)
   }
   if (c === '<' && tokens[previousCode(tokens)]?.value === '#include') {
     const close = source.indexOf('>', i)
@@ -148,12 +157,16 @@ function tokenEnd(
   if (source.startsWith('#sum+', start)) return start + 5
   if (isNameChar(c) || c === "'" || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
-    if (source[i] !== '@' && source[i] !== '&') return i
-    if (c === '#' || (c >= '0' && c <= '9')) return i
+    if (c === '#' || (source[i] !== '@' && source[i] !== '&')) return i
+    // Keep 3&1 as bitwise AND, but preserve fields like 1&suffix or 1&2:raw.
+    if (isDigit(c) && source[i] === '&' && isDigit(source[i + 1])) {
+      let n = i + 1
+      while (isDigit(source[n])) n++
+      if (source[n] === '.' || n === fieldEnd(source, i)) return i
+    }
     // Keep literal prefixes such as owner_@self and owner_&name together.
     // In a top-level expression like X=Y&1. the dot terminates the statement.
     const end = substitutionEnd(source, i)
-    if (source.slice(start, i) === 'not' && source[i] === '&') return i
     if (topLevel && source[end - 1] === '.') return i
     return end
   }

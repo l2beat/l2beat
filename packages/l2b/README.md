@@ -14,7 +14,9 @@ If you want to update `l2b` to the latest version, run it's enough to run `pnpm 
 
 `l2b format-clingo` formats Clingo programs and discovery templates with two-space indentation and a preferred width of 120 columns. It reads files or standard input and prints the result to standard output. Use `--write` to update files in place or `--check` to list files that need formatting and exit with status 1.
 
-`--write` replaces each file atomically. Keep the file and any symlink pointing to it unchanged until the command finishes. Concurrent edits can be overwritten.
+`--write` follows symlinks and replaces each changed file atomically. Keep the file and its path stable until the command finishes. Concurrent edits can be overwritten.
+
+Replacement preserves ordinary permission bits and stops if the file has multiple hard links or its owner or group would change. For files that rely on access control lists, extended attributes or special permission bits, use standard output and save with a tool that preserves that metadata.
 
 The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects `#script`, `#theory` and theory atoms such as `&op{a} << 5`, whose operators can be defined in another file. For a discovery field used as an aggregate bound, use an explicit filter such as `&limit:raw { a }` to distinguish it from a theory atom.
 
