@@ -93,14 +93,35 @@ const rageQuitPercent = Number(
   ) /
     10n ** 16n,
 )
+const timelock = 'EmergencyProtectedTimelock'
 const emergencyEnd = new Date(
   discovery.getContractValue<{ emergencyProtectionEndsAfter: number }>(
-    'EmergencyProtectedTimelock',
+    timelock,
     'getEmergencyProtectionDetails',
   ).emergencyProtectionEndsAfter * 1000,
 )
   .toISOString()
   .slice(0, 10)
+
+function assertSameSigners(first: string, second: string) {
+  const members = discovery.getContractValue<string[]>(first, '$members')
+  const other = discovery.getContractValue<string[]>(second, '$members')
+  assert(
+    members.length === other.length &&
+      members.every((signer) => other.includes(signer)),
+    `Lido committees ${first} and ${second} no longer share all signers. Review governance.`,
+  )
+}
+
+const activation = discovery.getContractValue<string>(
+  timelock,
+  'getEmergencyActivationCommittee',
+)
+const execution = discovery.getContractValue<string>(
+  timelock,
+  'getEmergencyExecutionCommittee',
+)
+assertSameSigners(activation, execution)
 
 const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`
 const upgradeTiming = `DAO upgrades take at least ${days(dgSubmitDays + dgScheduleDays)} normally or ${days(dgSubmitDays)} if the Emergency Execution Committee acts in emergency mode.`
@@ -155,9 +176,12 @@ const circuitBreakerCommittee = discovery.getMultisigStats(
   'CircuitBreakerCommittee',
 )
 
-const resealCommittee = discovery.getMultisigStats(
-  discovery.getContractValue<string>('DualGovernance', 'getResealCommittee'),
+const reseal = discovery.getContractValue<string>(
+  'DualGovernance',
+  'getResealCommittee',
 )
+assertSameSigners('CircuitBreakerCommittee', reseal)
+const resealCommittee = discovery.getMultisigStats(reseal)
 const pausers = discovery.getContractValue<Record<string, string>>(
   'CircuitBreaker',
   '$pausersByPausable',
@@ -167,7 +191,7 @@ assert(
     discovery.getContract('CircuitBreakerCommittee').address,
   'lido: withdrawal queue pauser changed',
 )
-const pause = `With a live heartbeat, the ${circuitBreakerCommittee} Circuit Breaker Committee can pause the queue once for ${days(circuitBreakerPauseDays)}. Outside normal governance, the ${resealCommittee} Reseal Committee can extend an existing pause indefinitely.`
+const pause = `With a live heartbeat, the Circuit Breaker Committee (${circuitBreakerCommittee}) can pause the queue once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). Outside normal governance they can extend an existing pause indefinitely.`
 
 export const lido: BaseProject = {
   id: ProjectId('lido'),
@@ -196,10 +220,12 @@ export const lido: BaseProject = {
       vaultShareCap,
       externalRatioCap,
       dgSubmitDays,
-      dgScheduleDays,
+      scheduleDelay: days(dgScheduleDays),
       vetoPercent,
       rageQuitPercent,
       emergencyEnd,
+      activationThreshold: discovery.getMultisigStats(activation),
+      executionThreshold: discovery.getMultisigStats(execution),
     }),
     links: {
       websites: ['https://lido.fi/'],
@@ -286,7 +312,7 @@ export const lido: BaseProject = {
         value: 'Lido DAO',
         secondLine: `${dgSubmitDays + dgScheduleDays}d normally · collective delay`,
         sentiment: 'neutral',
-        description: `${upgradeTiming} Holders locking ${vetoPercent}% of stETH delay a change. At ${rageQuitPercent}% they can exit before it applies. Until ${emergencyEnd}, emergency committees can freeze execution.`,
+        description: `${upgradeTiming} Holders locking ${vetoPercent}% of stETH delay a change. At ${rageQuitPercent}% the group can exit before it applies. Holders below the threshold need others to join. Until ${emergencyEnd}, emergency committees can freeze execution.`,
       },
     },
   },

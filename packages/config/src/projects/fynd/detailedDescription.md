@@ -3,13 +3,13 @@ Fynd finds a route to swap tokens across exchanges. Its server chooses the trade
 ### From quote to settlement
 
 1. Fynd receives your wallet address, token pair, amount and slippage limit even if you decline the quote.
-2. The server returns the router and Permit2 addresses, input amount and transaction. It sets the route, receiver and minimum output.
-3. Your wallet authorizes spending as described below.
+2. The server supplies the router and Permit2 addresses and quotes an input amount. Your wallet authorizes spending as described below.
+3. Fynd requests a new quote and sends the returned transaction to your wallet. Check its receiver and minimum output before signing.
 4. TychoRouterV3 pulls the input, swaps it through each pool, deducts fees and pays the receiver. The transaction reverts if the output after fees falls below the encoded minimum.
 
 ### What survives cancellation?
 
-Wallets without code grant Permit2 an unlimited token allowance when needed. A separate signed permit limits the router to the quoted amount. Check both spenders.
+If the wallet has no code or the lookup fails, the app requests an unlimited token allowance for Permit2 when needed. A separate signed permit limits the router to the quoted amount. Check both spenders.
 
 Wallets with code approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
 

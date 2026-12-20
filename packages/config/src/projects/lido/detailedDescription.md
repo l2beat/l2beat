@@ -28,6 +28,8 @@ Operators can also mint stETH against collateral in separate staking vaults. Eac
 
 ### Dual Governance
 
-The DAO can replace contracts by upgrading LidoLocator through the DAO Agent. Aragon Voting submits proposals to the Dual Governance timelock. Scheduling requires a {{dgSubmitDays}}-day wait. In emergency mode, the Emergency Execution Committee can skip the additional {{dgScheduleDays}}-day wait after scheduling.
+The DAO Agent can upgrade LidoLocator to replace contracts. Proposals from Aragon Voting wait {{dgSubmitDays}} days before scheduling and normally {{scheduleDelay}} before execution.
 
-stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, they can exit before a contested proposal executes. Until {{emergencyEnd}}, emergency committees can freeze execution or switch to fallback governance without these protections.
+stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, the group can exit before the proposal executes. Smaller holders need others to join.
+
+Until {{emergencyEnd}}, the same signers control both emergency committees. They can freeze execution through the Activation Committee ({{activationThreshold}}). In emergency mode the Execution Committee ({{executionThreshold}}) can skip the wait after scheduling or switch to fallback governance without the collective veto.

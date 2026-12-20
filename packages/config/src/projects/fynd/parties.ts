@@ -1,14 +1,8 @@
-// swap.fynd.xyz, 2026-12-15, /_next/static/chunks/1halvvnmqmcc1.js.
-// execute() uses order.amount_in. With account code the direct ERC-20
-// approval confirms before the swap. Otherwise PermitSingle limits the
-// router separately from the token approval to Permit2.
-
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 const swapApp = {
   title: 'Quote, approval and swap requests in the hosted app',
-  url: 'https://swap.fynd.xyz/_next/static/chunks/1halvvnmqmcc1.js',
-  checked: '2026-12-15',
+  url: 'https://github.com/l2beat/l2beat/blob/5c8ffc8b1a2cd8127d9d2bb1b07e63ab7a32fefb/packages/config/src/projects/fynd/verificationSteps-recovery.md#check-what-fynd-sends-to-the-wallet',
 }
 
 export function fyndParties(v: {
@@ -49,7 +43,7 @@ export function fyndParties(v: {
       },
       take: {
         sentiment: 'warning',
-        text: 'Fynd supplies the receiver and minimum output in the transaction. Checking the approval alone cannot prevent Fynd from redirecting the output.',
+        text: 'Fynd can redirect your swap proceeds. The app checks the quoted minimum after waiting for signers. It does not check the receiver or minimum encoded in the transaction.',
         sources: [
           swapApp,
           {
