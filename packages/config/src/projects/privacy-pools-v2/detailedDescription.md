@@ -32,7 +32,9 @@ ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arb
 
 ### Network privacy
 
-The app’s connection settings route requests through Tor, with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Its Nym option fails to connect, because the app pins an older Nym client than the onchain record names.
+Version 1.9.0 can route requests through Tor if you run a gateway. Three chain reads and the download of the Tor client from jsDelivr bypass that route.
+
+The built-in Nym option in [1.9.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/config/tor.ts#L130-L138) rejects the worker named in the [onchain registry](https://etherscan.io/tx/0x3ba4ca2d45d433c5da70893d75e1280530da435427db8472c0ada5008fe19291#eventlog). [Version 1.9.1](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) pins the matching worker. The recommended setup uses NymVPN to route the whole computer’s traffic.
 
 ### Swaps and yield
 

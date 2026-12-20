@@ -4,19 +4,19 @@ These checks cover an approved ETH deposit in Privacy Pools v1. Ambire 7.2.2 [se
 
 ## Check the two trees on Ethereum
 
-Pin every read to [block 26,659,296](https://etherscan.io/block/26659296) on 18 December 2026. Use a LeanIMT for each tree. Hash ordered pairs with Poseidon and carry an unpaired node unchanged to the next level.
+On 20 December 2026 we rebuilt the pool tree from Ethereum logs alone. We obtained the approval list separately from IPFS. Ethereum authenticates the list but does not supply its contents.
 
-1. Read the last [RootUpdated](https://etherscan.io/tx/0xa482ba4051096538ec263e7b30944b70d482b368918bbb968190613b3426cd1e#eventlog) from the [Entrypoint](https://etherscan.io/address/0x6818809EefCe719E480a7526D76bD3e561526b46#readProxyContract). Fetch the [file](https://gateway.pinata.cloud/ipfs/bafybeid7rpxeeabk4cda5j6l45cund3zo7keuvykl3onj6b4sntlguldai) by its IPFS identifier. Run `ipfs add --offline --only-hash --cid-version=1 -Q list.json` on the unchanged bytes. The identifier must match the event.
-2. Parse the first JSON row as 7,477 decimal integers in file order. Rebuild the tree from that row alone. Compare the root with the event and `latestRoot()`. All three must equal `8248273557626230098075798183189644568777658557140986123204689334451301545702`.
-3. Read [ETH pool](https://etherscan.io/address/0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB#code) logs from block 22,153,714. Merge `Deposited._commitment` and `Withdrawn._newCommitment` in block and log order. Each commitment already appears in `LeafInserted`, so use just one of these two representations.
+Pin every read to [block 26,670,654](https://etherscan.io/block/26670654). Use a LeanIMT for each tree. Hash ordered pairs with Poseidon and carry an unpaired node unchanged to the next level.
+
+1. Read the last [RootUpdated](https://etherscan.io/tx/0xe092e06c8f993d97fb2851b99c2834b1c009353b21218368999b691f56bbcf34#eventlog) from the [Entrypoint](https://etherscan.io/address/0x6818809EefCe719E480a7526D76bD3e561526b46#readProxyContract). Fetch the [file](https://gateway.pinata.cloud/ipfs/bafybeihszz5mqgibuw26hrnim3i773xo37eicsmp564b7aifx2h6zgn6ni) by its IPFS identifier. Run `ipfs add --offline --only-hash --cid-version=1 -Q list.json` on the unchanged bytes. The identifier must match the event.
+2. Parse the first JSON row as 7,482 decimal integers in file order. Rebuild the tree from that row alone. Compare the root with the event and `latestRoot()`. All three must equal `16546127668950497703635144735874076016457134863094226607516047393204581020131`.
+3. Read [ETH pool](https://etherscan.io/address/0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB#code) logs from block 22,153,714. Merge `Deposited._commitment` and `Withdrawn._newCommitment` in block and log order. Check that the sequence matches `LeafInserted._leaf` with indices starting at one. Count each leaf once.
 4. Check each deposit against `Poseidon(value, label, precommitmentHash)`. The label is `keccak256(abi.encodePacked(SCOPE, nonce))` reduced modulo the circuit field, with deposit nonces starting at one.
-5. Expect 6,640 deposits and 8,206 withdrawals. Compare the 14,846 leaves with `currentTreeSize()` and their root with `currentRoot()`. The root must equal `13998471591488368594645340958422037469872254300922782881001155875545168918524`.
-
-The replay used Ambire’s signed snapshot through block 26,655,535 and Ethereum logs thereafter. The onchain root checks the commitment sequence. A full download from an Ethereum node alone remains untested. The list must remain available somewhere after publication. Its root alone cannot supply a membership proof.
+5. Expect 6,642 deposits and 8,207 withdrawals. Compare the 14,849 leaves with `currentTreeSize()` and their root with `currentRoot()`. The root must equal `4284605865868720625325377742867292917575215487422099384940159389951845496169`.
 
 ## Check the withdrawal locally
 
-Use disposable phrases on an isolated Anvil chain with empty storage. Copy the runtime bytecode at the pinned block to the same addresses with `anvil_setCode`.
+For this separate test use the [18 December list, root and contracts at block 26,659,296](https://github.com/l2beat/l2beat/blob/0c86b613eff449d96bf43b8b29de0aa4d74ca298/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#check-the-two-trees-on-ethereum). Use disposable phrases on an isolated Anvil chain with empty storage. Copy the runtime bytecode at the pinned block to the same addresses with `anvil_setCode`.
 
 - The pool above and its [withdrawal verifier](https://etherscan.io/address/0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d#code)
 - The linked libraries at [0x8ffd…](https://etherscan.io/address/0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5#code) and [0xe393…](https://etherscan.io/address/0xe393dd7287Db9982e6f845824854Baf8b8e823AF#code)

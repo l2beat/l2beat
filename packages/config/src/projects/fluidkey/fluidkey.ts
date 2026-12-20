@@ -1,4 +1,4 @@
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 
@@ -10,6 +10,27 @@ import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { fluidkeyAdvice, fluidkeyParties } from './parties'
 
 const discovery = new ProjectDiscovery('fluidkey')
+
+const resolver = 'Fluidkey Resolver Multisig'
+const earnOwner = discovery
+  .getContracts()
+  .find(
+    (entry) =>
+      entry.name === 'Fluidkey Earn Owner' && entry.address.startsWith('eth:'),
+  )
+assert(earnOwner, 'Missing Fluidkey Earn owner on Ethereum')
+const resolverSigners = discovery.getContractValue<string[]>(
+  resolver,
+  '$members',
+)
+const earnSigners = discovery.getContractValue<string[]>(
+  earnOwner.address,
+  '$members',
+)
+assert(
+  earnSigners.filter((signer) => resolverSigners.includes(signer)).length === 2,
+  'Fluidkey signer overlap changed. Review governance.',
+)
 
 export const fluidkey: BaseProject = {
   id: ProjectId('fluidkey'),
@@ -122,7 +143,10 @@ export const fluidkey: BaseProject = {
     ],
 
     upgradesAndGovernance: {
-      content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance'),
+      content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance', {
+        resolverStats: discovery.getMultisigStats(resolver),
+        earnStats: discovery.getMultisigStats(earnOwner.address),
+      }),
     },
   },
   permissions: discovery.getDiscoveredPermissions(),

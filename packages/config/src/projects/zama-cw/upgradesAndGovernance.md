@@ -1,6 +1,5 @@
+Either ZamaGovMultisigA ({{multisigAStats}}) or ZamaGovMultisigB ({{multisigBStats}}) can act through ZamaGovCore without delay. This Aragon contract owns the core contracts and vault batchers. Either group can upgrade contracts, change compliance rules, replace KMS signers, start key generation and pause or reconfigure the batchers.
 
-ZamaGovMultisigA ({{multisigAStats}}) and ZamaGovMultisigB ({{multisigBStats}}) each control the protocol through ZamaGovCore, an Aragon governance contract that owns the core contracts and the vault batchers. Either multisig can upgrade core contracts, change every compliance setting, manage KMS signer sets, trigger FHE key generation, and pause or retune the vault batchers.
+The same signers who control ZamaGovMultisigB control the DeFi multisig ({{defiMultisigStats}}). Through ZamaDeFiGovCore they can upgrade ConfidentialSwap immediately and appoint market makers and pausers. ZamaDeFiGovCore also holds one seat on ZamaGovMultisigA.
 
-ZamaDeFiGovCore, a second such contract and one member of ZamaGovMultisigA, acts through its own multisig ({{defiMultisigStats}}). It can upgrade ConfidentialSwap instantly and appoint its market makers and pausers.
-
-SafeL2 ({{gatewaySafeStats}}) owns the Gateway contracts and can change coprocessors and KMS settings there or disconnect Ethereum. Any of {{aclPauserCount}} pausers can pause the ACL, and any of {{gatewayPauserCount}} the Gateway. Either halts every token until its owner unpauses.
+SafeL2 ({{gatewaySafeStats}}) owns the Gateway contracts. It can change coprocessors and KMS settings there or disconnect Ethereum. Any of {{aclPauserCount}} ACL pausers or {{gatewayPauserCount}} Gateway pausers can halt all tokens until the respective owner resumes service.
