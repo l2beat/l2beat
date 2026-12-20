@@ -8,7 +8,7 @@ For a note refund, the portal checks that you held unspent notes at the freeze. 
 
 ### Choosing a recovery node
 
-To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54) under Settings → Endpoints to the local URL printed by the service. Changing it starts a fresh scan. The wallet checks which notes you held at the freeze and whether you had spent them.
+To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54) under Settings → Endpoints to the local URL printed by the service. Changing it starts a fresh scan. The wallet checks which notes you held at the freeze and whether you had spent them.
 
 ### Who can sign?
 

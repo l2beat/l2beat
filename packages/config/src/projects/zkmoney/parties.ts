@@ -93,7 +93,7 @@ export const zkmoneyParties = defineParties({
       sources: [
         {
           title: 'Proof requests in the shipped v5 refund client',
-          url: 'https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
+          url: 'https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
           title: 'Desktop lets you choose the old network node',
@@ -113,8 +113,8 @@ export const zkmoneyParties = defineParties({
             ZKMONEY_RELEASE + 'packages/web-wallet/src/config/env.ts#L417-L437',
         },
         {
-          title: 'Local wallet sync, note proofs and both Ethereum portals',
-          url: 'https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+          title: 'Full replay, local sync and both Ethereum portals',
+          url: 'https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
         },
         {
           contract: 'ZkMoneyPortal',
