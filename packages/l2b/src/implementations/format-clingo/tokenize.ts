@@ -93,7 +93,10 @@ function startsTheoryBody(tokens: Token[]) {
   if (tokens[i]?.value === '(') i = previousCode(tokens, i)
   const name = tokens[i]?.value
   if (!name || name === '&') return false
-  if (name.startsWith('&')) return true
+  if (name.startsWith('&')) {
+    // A discovery bound such as &limit:raw cannot be a theory name.
+    return [...name.slice(1)].every((c) => isNameChar(c) || c === "'")
+  }
   const amp = previousCode(tokens, i)
   return tokens[amp]?.value === '&' && !followsTerm(tokens, amp)
 }

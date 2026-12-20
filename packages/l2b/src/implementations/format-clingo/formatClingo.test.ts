@@ -122,6 +122,11 @@ describe(formatClingo.name, () => {
     check('p(X):-X=-1.', 'p(X) :- X = -1.\n')
   })
 
+  it('accepts explicit discovery fields as aggregate bounds', () => {
+    check('a. p :- &limit:raw { a }.', 'a.\np :- &limit:raw { a }.\n')
+    check('p:-&$.limit|orNil{a}.', 'p :- &$.limit|orNil { a }.\n')
+  })
+
   it('recognizes bitwise and after an operand', () => {
     check('p(X) :- X = 3&1.', 'p(X) :- X = 3 & 1.\n')
     check('p(X) :- X = (1+2)&1.', 'p(X) :- X = (1 + 2) & 1.\n')
