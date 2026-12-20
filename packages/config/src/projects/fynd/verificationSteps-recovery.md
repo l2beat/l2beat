@@ -17,3 +17,15 @@ Fork Ethereum at [block 26,663,007](https://etherscan.io/block/26663007) with An
 4. Set the minimum to 99% of the estimate, rounded down to 15,533,795. Send the call on the fork. The account received 15,682,853 USDC base units, matching the return value. Its WETH balance and router allowance both fell to zero.
 
 This reproduces a single direct route. It requires a live router, an enabled executor and pool liquidity. It does not reproduce Fynd’s route search or the app’s Permit2 flow.
+
+## Check what Fynd sends to the wallet
+
+On 20 December 2026, [Fynd’s API](https://swap.fynd.xyz/api/info) reported version 0.129.9 for Ethereum. Its router was [TychoRouterV3](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code). It also supplied the [Permit2 address](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). The server version does not identify the web build.
+
+1. Open [the swap page](https://swap.fynd.xyz/) and look for `waiting_approval` and `sending_swap` in the loaded scripts. Save the JavaScript response body before formatting it. On that date the path was `/_next/static/chunks/3ggc8-m0fvdn5.js` and the SHA-256 was `890ce234c0451935ae8f4c75eaf559287085fd494857f7cf46b0db90ea633fff`. A redeployment can remove this file.
+2. Follow `rawAmount:au.order.amount_in` into `execute`. The app uses the input amount from the quote. It takes both spender addresses from `au.routerInfo`.
+3. For an ERC-20 input, trace the account code lookup. If the wallet has code, it approves the router directly for the quoted amount when needed. The app waits for the transaction or a sufficient allowance before continuing. If the lookup fails or returns no code, the app uses Permit2. The token approval to Permit2 and the permit for the router have separate limits.
+4. Follow the next quote’s `orders[0]`. After waiting for additional signers, the app compares `fee_breakdown.min_amount_received` with the earlier minimum. A lower value stops the swap.
+5. At `sending_swap`, the wallet receives `B.transaction.to`, `B.transaction.data` and `B.transaction.value`. The app does not decode the receiver or minimum from that calldata before submitting it. A comparison of two quoted amounts cannot verify what the router will pay.
+
+This checks the hosted code path. The direct swap above tests the router independently.
