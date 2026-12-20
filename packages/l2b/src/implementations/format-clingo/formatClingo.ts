@@ -1,11 +1,7 @@
 import { PrettyPrinter } from '@l2beat/shared-pure'
-import { closing, type Token, tokenize } from './tokenize'
+import { closing, isComment, type Token, tokenize } from './tokenize'
 
 export const DEFAULT_CLINGO_WIDTH = 120
-
-function isComment(token: Token) {
-  return token.value.startsWith('%')
-}
 
 function printToken(doc: PrettyPrinter, token: Token) {
   const { value, children } = token
@@ -64,7 +60,7 @@ function isUnary(value: string, prev: Token | undefined) {
 
 // Discovery treats dots as part of the key until a filter or whitespace.
 function isBareField(value: string) {
-  if (!value.startsWith('&') && !value.startsWith('@self')) return false
+  if (value.startsWith('"')) return false
   const last = value.lastIndexOf('&')
   return last > value.lastIndexOf(':') && last > value.lastIndexOf('|')
 }
@@ -83,7 +79,9 @@ function needsSpace(tokens: Token[], i: number, signature: boolean) {
   if (signature && (prev === '/' || value === '/')) return false
   if (value === '(' && prev !== 'not') {
     const first = prev[0]
-    if ((first >= 'a' && first <= 'z') || first === '_') return false
+    if ((first >= 'a' && first <= 'z') || first === '_' || first === "'") {
+      return false
+    }
   }
   return true
 }
@@ -96,7 +94,7 @@ function isSignature(tokens: Token[]) {
   if (code.length !== name + 4 || code[name + 1].value !== '/') return false
   const predicate = code[name].value
   let i = 0
-  while (predicate[i] === '_') i++
+  while (predicate[i] === '_' || predicate[i] === "'") i++
   return (
     predicate[i] >= 'a' &&
     predicate[i] <= 'z' &&

@@ -44,6 +44,17 @@ describe(formatClingo.name, () => {
     check('% heading\rq.\nr.', '% heading\rq.\nr.\n')
   })
 
+  it('preserves shebang lines as comments', () => {
+    check('#!/usr/bin/env clingo\na( 1 ).', '#!/usr/bin/env clingo\na(1).\n')
+    check('a. #! keep this.\nb.', 'a. #! keep this.\nb.\n')
+  })
+
+  it('keeps leading apostrophes on names and variables', () => {
+    check("p('name).", "p('name).\n")
+    check("p('X):-q('X).", "p('X) :- q('X).\n")
+    check("''f('name). #show ''f / 1.", "''f('name).\n#show ''f/1.\n")
+  })
+
   it('preserves escaped strings, punctuation, and spaces inside quotes', () => {
     check('f("a,  \\"%.()", "b\\\\").', 'f("a,  \\"%.()", "b\\\\").\n')
   })
@@ -78,6 +89,20 @@ describe(formatClingo.name, () => {
       'p(@self&prefix:raw&suffix:raw@self).\n',
     )
     check('p(X):-X=&prefix:raw&suffix .', 'p(X) :- X = &prefix:raw&suffix .\n')
+  })
+
+  it('keeps literal prefixes attached to discovery substitutions', () => {
+    check(
+      'p(owner_@self,owner_&name|lower).',
+      'p(owner_@self, owner_&name|lower).\n',
+    )
+    check(
+      'p(owner_@self&name|lower_suffix).',
+      'p(owner_@self&name|lower_suffix).\n',
+    )
+    check('p(owner_&owner,owner_&a.b.).', 'p(owner_&owner, owner_&a.b.).\n')
+    check('p(X):-X=owner_&owner .', 'p(X) :- X = owner_&owner .\n')
+    check('p(X):-q(Y),X=Y&1.', 'p(X) :- q(Y), X = Y & 1.\n')
   })
 
   it('preserves the full field key and any text adjoining a filter', () => {

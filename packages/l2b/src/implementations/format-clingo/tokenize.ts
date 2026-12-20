@@ -60,9 +60,13 @@ function substitutionEnd(source: string, start: number) {
   return i
 }
 
+export function isComment(token: Token) {
+  return token.value.startsWith('%') || token.value.startsWith('#!')
+}
+
 function previousCode(tokens: Token[], end = tokens.length) {
   let i = end - 1
-  while (i >= 0 && tokens[i].value.startsWith('%')) i--
+  while (i >= 0 && isComment(tokens[i])) i--
   return i
 }
 
@@ -73,6 +77,7 @@ function followsTerm(tokens: Token[], end = tokens.length) {
   if (!prev || prev === 'not') return false
   return (
     isNameChar(prev[0]) ||
+    prev.startsWith("'") ||
     prev === '(' ||
     prev.startsWith('"') ||
     prev === '#inf' ||
@@ -93,7 +98,12 @@ function startsTheoryBody(tokens: Token[]) {
   return tokens[amp]?.value === '&' && !followsTerm(tokens, amp)
 }
 
-function tokenEnd(source: string, start: number, tokens: Token[]): number {
+function tokenEnd(
+  source: string,
+  start: number,
+  tokens: Token[],
+  topLevel: boolean,
+): number {
   const c = source[start]
   let i = start + 1
   if (c === '"') {
@@ -119,7 +129,7 @@ function tokenEnd(source: string, start: number, tokens: Token[]): number {
     }
     throw new Error('Unterminated block comment at offset ' + start)
   }
-  if (c === '%') {
+  if (c === '%' || source.startsWith('#!', start)) {
     // Only LF ends a Clingo comment. A bare CR can still be followed by text.
     while (i < source.length && source[i] !== '\n') i++
     return i
@@ -133,9 +143,16 @@ function tokenEnd(source: string, start: number, tokens: Token[]): number {
     return Math.max(i, substitutionEnd(source, start))
   }
   if (source.startsWith('#sum+', start)) return start + 5
-  if (isNameChar(c) || c === '#') {
+  if (isNameChar(c) || c === "'" || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
-    return i
+    if (source[i] !== '@' && source[i] !== '&') return i
+    if (c === '#' || (c >= '0' && c <= '9')) return i
+    // Keep literal prefixes such as owner_@self and owner_&name together.
+    // In a top-level expression like X=Y&1. the dot terminates the statement.
+    const end = substitutionEnd(source, i)
+    if (source.slice(start, i) === 'not' && source[i] === '&') return i
+    if (topLevel && source[end - 1] === '.') return i
+    return end
   }
   return operators.has(source.slice(start, start + 2)) ? start + 2 : i
 }
@@ -161,7 +178,7 @@ export function tokenize(source: string): Token[] {
     }
 
     const current = stack.at(-1)?.children ?? root
-    const end = tokenEnd(source, i, current)
+    const end = tokenEnd(source, i, current, current === root)
     const value = source.slice(i, end).trimEnd()
     if (value === '#script' || value === '#theory') {
       throw new Error('Unsupported Clingo directive ' + value)
