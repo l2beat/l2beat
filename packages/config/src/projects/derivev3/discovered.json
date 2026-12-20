@@ -1,7 +1,7 @@
 {
   "name": "derivev3",
   "timestamp": 1797419720,
-  "configHash": "0x1159136a7d90ead2293f5a77721003f928c527eeb0d6e9de62a6ed14987792ac",
+  "configHash": "0x6cbe4f827ccd0b5f8d91a31c0433547520d3082131a992c07a7c52494c5c5d87",
   "entries": [
     {
       "address": "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E",
@@ -1913,7 +1913,7 @@
     "phylax/CredibleSafeGuard": "0xcf2f3003531ce5bb7c3b1cfe73ccfeb1de2ccb23299f08ca1c3b22e214e81cf6"
   },
   "usedBlockNumbers": { "ethereum": 26642520 },
-  "permissionsConfigHash": "0xb31484ffb11151d6b51e348880e5768c9b163e9366cda641220723334868804a",
+  "permissionsConfigHash": "0xb61a5888a7fd4b64f3b19e4cbaecafc31341169b0ff2aa9c9e3d6ca974fa0266",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },

@@ -1923,7 +1923,7 @@
     "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
   "usedBlockNumbers": { "ethereum": 26635851, "mantle": 104604582 },
-  "permissionsConfigHash": "0x198786e60a2df84e6e1f8dd99ad7aff7800b9c2686f43a01e23b99dfcba54f4d",
+  "permissionsConfigHash": "0x47fad1b77659e50fd4a5be62becb6121b3de96c08fdc9ba68b576cd9e02f5fd4",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
@@ -2076,7 +2076,7 @@
           "permission": "act",
           "from": "eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F",
           "delay": 86400,
-          "role": ".Executor"
+          "role": ".Proposer"
         },
         {
           "permission": "act",
