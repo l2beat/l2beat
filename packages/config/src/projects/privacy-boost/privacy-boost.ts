@@ -30,6 +30,27 @@ const BASE_CHAIN_ID = 8453
 
 const pool = discovery.getContract('PrivacyBoost')
 const adminMultisigStats = discovery.getMultisigStats('AdminMultisig')
+const operatorMultisigStats = discovery.getMultisigStats('OperatorMultisig')
+const adminSigners = discovery.getContractValue<string[]>(
+  'AdminMultisig',
+  '$members',
+)
+const operatorSigners = discovery.getContractValue<string[]>(
+  'OperatorMultisig',
+  '$members',
+)
+const treasurySigners = discovery.getContractValue<string[]>(
+  'TreasuryMultisig',
+  '$members',
+)
+assert(
+  operatorSigners.length === treasurySigners.length &&
+    operatorSigners.every((signer) => treasurySigners.includes(signer)) &&
+    operatorMultisigStats === discovery.getMultisigStats('TreasuryMultisig') &&
+    operatorSigners.filter((signer) => adminSigners.includes(signer)).length ===
+      2,
+  'Privacy Boost signer overlap changed. Review governance.',
+)
 const PRIVACY_BOOST_SINCE_TIMESTAMP = UnixTime(pool.sinceTimestamp ?? 0)
 
 const forcedWithdrawalDelay =
@@ -419,6 +440,7 @@ export const privacyBoost: BaseProject = {
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-boost', 'upgradesAndGovernance', {
         adminMultisigStats,
+        operatorMultisigStats,
       }),
     },
   },

@@ -160,6 +160,21 @@ const kmsKeyThreshold =
 const multisigAStats = discovery.getMultisigStats('ZamaGovMultisigA')
 const multisigBStats = discovery.getMultisigStats('ZamaGovMultisigB')
 const defiMultisigStats = discovery.getMultisigStats('ZamaDeFiMultisig')
+
+const coreSigners = discovery.getContractValue<string[]>(
+  'ZamaGovMultisigB',
+  '$members',
+)
+const defiSigners = discovery.getContractValue<string[]>(
+  'ZamaDeFiMultisig',
+  '$members',
+)
+assert(
+  coreSigners.length === defiSigners.length &&
+    coreSigners.every((signer) => defiSigners.includes(signer)) &&
+    multisigBStats === defiMultisigStats,
+  'Zama core and DeFi signers or thresholds diverged. Review governance.',
+)
 // Batchers of retired generations carry a V1 or V2 suffix and stay paused.
 const batcherMinAges = discovery
   .getContracts()
