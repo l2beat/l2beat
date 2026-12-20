@@ -1,7 +1,8 @@
 import type { Logger } from '@l2beat/backend-tools'
 import { assert, UnixTime } from '@l2beat/shared-pure'
+import groupBy from 'lodash/groupBy'
 import range from 'lodash/range'
-import sum from 'lodash/sum'
+import sumBy from 'lodash/sumBy'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { ManagedChildIndexer } from '../../../tools/uif/ManagedChildIndexer'
 import { HOURLY_ACTIVITY_DAYS } from '../utils/hourlyActivity'
@@ -50,16 +51,17 @@ export class HourActivityIndexer extends ManagedChildIndexer {
     assert(height >= from, 'Next hour not published')
     const end = height * UnixTime.HOUR
 
+    const hoursByDay = groupBy(hours, (hour) =>
+      UnixTime.toStartOf(hour.timestamp, 'day'),
+    )
     const days = range(start, end, UnixTime.DAY).map((timestamp) => {
-      const inDay = hours.filter(
-        (hour) => UnixTime.toStartOf(hour.timestamp, 'day') === timestamp,
-      )
-      assert(inDay.length > 0, 'Day has no hours')
+      const inDay = hoursByDay[timestamp]
+      assert(inDay, 'Day has no hours')
       return {
         projectId: this.$.projectId,
         timestamp,
-        count: sum(inDay.map((hour) => hour.count)),
-        uopsCount: sum(inDay.map((hour) => hour.uopsCount)),
+        count: sumBy(inDay, (hour) => hour.count),
+        uopsCount: sumBy(inDay, (hour) => hour.uopsCount),
         start: timestamp,
         end: timestamp + UnixTime.DAY - 1,
       }
