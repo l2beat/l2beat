@@ -16,7 +16,9 @@ If you want to update `l2b` to the latest version, run it's enough to run `pnpm 
 
 `--write` follows symlinks and replaces each changed file atomically. Keep the file and its path stable until the command finishes. Concurrent edits can be overwritten.
 
-Replacement preserves ordinary permission bits and stops if the file has multiple hard links or its owner or group would change. For files that rely on access control lists, extended attributes or special permission bits, use standard output and save with a tool that preserves that metadata.
+Replacement preserves ordinary permission bits and stops if the file has multiple hard links or its owner or group would change.
+
+Use standard output and a metadata-preserving editor for files with access control lists (ACLs), extended attributes or special permission bits. Also use this approach in directories with default ACLs. The replacement can inherit access rules from the directory even if the original file had none.
 
 The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects `#script`, `#theory` and theory atoms such as `&op{a} << 5`, whose operators can be defined in another file. For a discovery field used as an aggregate bound, use an explicit filter such as `&limit:raw { a }` to distinguish it from a theory atom.
 

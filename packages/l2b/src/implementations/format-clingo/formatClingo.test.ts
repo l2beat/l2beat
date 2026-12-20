@@ -87,6 +87,21 @@ describe(formatClingo.name, () => {
     check('delay(D):-D=&delay|orNil.', 'delay(D) :- D = &delay|orNil.\n')
   })
 
+  it('preserves substitutions separated from a preceding term', () => {
+    check('p(X) :- X = 3 &offset:raw .', 'p(X) :- X = 3 &offset:raw.\n')
+    check('p(X):-X=3 &offset .', 'p(X) :- X = 3 &offset .\n')
+    check('p(X):-X=(3) &offset|orNil .', 'p(X) :- X = (3) &offset|orNil.\n')
+    check('p(3 &offset:raw).', 'p(3 &offset:raw).\n')
+    check('p(prefix&1,1&2.key).', 'p(prefix&1, 1&2.key).\n')
+    check(
+      'p(1&2.foo:raw,1&2..foo:raw,1&2).',
+      'p(1&2.foo:raw, 1&2..foo:raw, 1 & 2).\n',
+    )
+    check('p(X):-X=3 &1.', 'p(X) :- X = 3 & 1.\n')
+    check('a. p :- 3 &1 {a}.', 'a.\np :- 3 & 1 { a }.\n')
+    check('a. p :- q(X),3 &X {a}.', 'a.\np :- q(X), 3 &X { a }.\n')
+  })
+
   it('keeps adjacent discovery substitutions in the same atom', () => {
     check('p(&prefix:raw&suffix:raw).', 'p(&prefix:raw&suffix:raw).\n')
     check('p(&prefix&suffix).', 'p(&prefix&suffix).\n')

@@ -61,6 +61,28 @@ function substitutionEnd(source: string, start: number) {
   return i
 }
 
+// A field can follow a term with or without a space, e.g. 1&suffix or 3 &offset:raw.
+function substitutionAfterTerm(
+  source: string,
+  start: number,
+  topLevel: boolean,
+  identifierPrefix = false,
+) {
+  // Keep 3&1 as bitwise AND and prefix&1 as an interpolated identifier.
+  if (
+    !identifierPrefix &&
+    source[start] === '&' &&
+    isDigit(source[start + 1])
+  ) {
+    let n = start + 1
+    while (isDigit(source[n])) n++
+    if (n === fieldEnd(source, start)) return start
+  }
+  // In X=Y&mask. the final dot terminates the statement.
+  const end = substitutionEnd(source, start)
+  return topLevel && source[end - 1] === '.' ? start : end
+}
+
 export function isComment(token: Token) {
   return token.value.startsWith('%') || token.value.startsWith('#!')
 }
@@ -103,6 +125,7 @@ function startsTheoryBody(tokens: Token[]) {
   // Clingo also accepts negation without a space, as in not&op{a}.
   const atom = name.startsWith('not&') ? name.slice(3) : name
   if (atom.startsWith('&')) {
+    if (followsTerm(tokens, i)) return false
     // A discovery bound such as &limit:raw cannot be a theory name.
     return [...atom.slice(1)].every((c) => isNameChar(c) || c === "'")
   }
@@ -151,24 +174,17 @@ function tokenEnd(
     if (close === -1) throw new Error('Unterminated include at offset ' + start)
     return close + 1
   }
-  if (c === '@' || (c === '&' && !followsTerm(tokens))) {
-    return Math.max(i, substitutionEnd(source, start))
+  if (c === '@' || c === '&') {
+    const end = followsTerm(tokens)
+      ? substitutionAfterTerm(source, start, topLevel)
+      : substitutionEnd(source, start)
+    return Math.max(i, end)
   }
   if (source.startsWith('#sum+', start)) return start + 5
   if (isNameChar(c) || c === "'" || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
     if (c === '#' || (source[i] !== '@' && source[i] !== '&')) return i
-    // Keep 3&1 as bitwise AND, but preserve fields like 1&suffix or 1&2:raw.
-    if (isDigit(c) && source[i] === '&' && isDigit(source[i + 1])) {
-      let n = i + 1
-      while (isDigit(source[n])) n++
-      if (source[n] === '.' || n === fieldEnd(source, i)) return i
-    }
-    // Keep literal prefixes such as owner_@self and owner_&name together.
-    // In a top-level expression like X=Y&1. the dot terminates the statement.
-    const end = substitutionEnd(source, i)
-    if (topLevel && source[end - 1] === '.') return i
-    return end
+    return substitutionAfterTerm(source, i, topLevel, !isDigit(c))
   }
   return operators.has(source.slice(start, start + 2)) ? start + 2 : i
 }
