@@ -59,6 +59,26 @@ Re-encode the third row’s `finalizeUnwrap` using the original unwrap ID, 7,718
 
 The wrapper pays the address recorded for the request. It checks the recipient, original holder and operator against the blocklist again, even though the burn already happened.
 
+## Fund a Gateway request
+
+The Gateway charges ETH for gas and ZAMA for protocol fees. One [payer](https://explorer.mainnet.zama.org/address/0x54a576b2ca6e5796f2e6dabe2d84c5741b607764) received the two assets over separate routes. These transactions establish the funding paths. They do not identify the operator of the account.
+
+### Trace ETH from Arbitrum One
+
+1. Find the Inbox on the [Gateway deployment page](https://hub.conduit.xyz/share/IZ6SRVHPIY8BfKxabWQKP). On Arbitrum One, the payer called [depositEth()](https://arbiscan.io/tx/0x47159197d96ff5ce6e2e0993b713de32374c4bff30b337bea7645c86032bad1e) with 0.005 ETH at block 525,282,468. Read message number `0x14d1` in the Inbox log.
+2. On the [Gateway deposit](https://explorer.mainnet.zama.org/tx/0x4b9efa67622991594f8802163fb49a3a52e19d11596ad005272887e87ba16b3f), compare the RPC transaction’s `requestId` with that number. The recipient matches the original sender. Its ETH balance rose by 5 × 10¹⁵ wei between blocks 4,322,033 and 4,322,034.
+3. At Arbitrum block 535,036,347 the [Inbox](https://arbiscan.io/address/0x893a8A0d0FC49cEA7d27dac7E5Ab760639A041C7#readProxyContract) returned false for both `allowListEnabled()` and `paused()`. Simulate `depositEth()` with the same value from `0x0000000000000000000000000000000000001234`. Use `eth_call` with only the sender’s ETH balance overridden to 1 ETH. The call returned 5,483. A simulation queues no message.
+
+### Trace ZAMA from Ethereum
+
+1. At Ethereum block 26,670,654 call `peers(30397)` on the [adapter](https://etherscan.io/address/0xa798b04149e7a61cc95b7d114ad420e8969ea268#readContract). It names the [Gateway token](https://explorer.mainnet.zama.org/address/0xcE762c7FDaac795D31a266B9247F8958c159c6d4). At Gateway block 5,047,125 the reverse lookup `peers(30101)` names the adapter.
+2. The [Ethereum transaction](https://etherscan.io/tx/0xf7af1e227853e3ed53beac0795df0cff442a4de7f1368bf536c24d1b9434416b#eventlog) moved 110 ZAMA into the adapter. Replay the original sender, target, calldata and ETH value with `eth_call` at block 26,432,942. The first return word matches the `OFTSent` message ID. The same call at block 26,670,654 reverted with `ERC20InsufficientAllowance`.
+3. Compare the ID with [OFTReceived](https://explorer.mainnet.zama.org/tx/0x7e25e9f4fcaf2e7e62e70fe4615e42d89295f5aecf904a6751e296a8d8daf661) on the Gateway. Both equal `0x566bdab5cad6e657bed9119f1983ab8c28a76787c3a74f2f53f9f61349463cda`. The payer’s balance rose from 2.4 to 112.4 ZAMA between blocks 4,281,994 and 4,281,995.
+
+### Follow the fees
+
+Check the token transfers in two later Gateway receipts. The same payer spent 0.1 ZAMA on [public decryption](https://explorer.mainnet.zama.org/tx/0x983ef9bdac24783d2626191893376e785e953b15b1343d2368148c465be184ca) and 1 ZAMA on [input verification](https://explorer.mainnet.zama.org/tx/0x25340d8b9ed747b018af6c88556545decd91646277297830f7fdd99ec4b22e17). Both transfers went to `0xd9c00dbe2d5e3f64950a1258dabbc3e75697022a`. The prices matched `getPublicDecryptionPrice()` and `getInputVerificationPrice()` on ProtocolPayment at block 5,047,125. These are separate requests, not two steps of one payment.
+
 ## Change the payer locally
 
 Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,023,100 with Anvil, chain ID 31337 and the Shanghai hardfork. Use a fresh local account with test ETH.
@@ -68,4 +88,4 @@ Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,0
 3. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for exactly 2.1 ZAMA. Submit both input requests, then call [publicDecryptionRequest](https://explorer.mainnet.zama.org/address/0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) with the third request’s handle array and extra data.
 4. Compare each emitted request with the original. Only the IDs changed. The fee collector gained 1, 1 and 0.1 ZAMA. The payer’s final balance was zero.
 
-These three calls reused historical inputs. A full test still needs independent Gateway funding, fresh operator signatures, confirmation of the recipient’s balance and a USDC payout on Ethereum.
+These three calls reused historical inputs. We have not funded a new payer across both bridges. A full test also needs fresh operator signatures, a positive recipient balance and a USDC payout on Ethereum.
