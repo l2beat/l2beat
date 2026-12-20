@@ -2,6 +2,7 @@ export interface Token {
   value: string
   newlines: number
   children?: Token[]
+  closesAbsolute?: boolean
 }
 
 export const closing = new Map([
@@ -32,25 +33,56 @@ function isNameChar(c: string) {
 }
 
 function isFieldChar(c: string) {
-  return isNameChar(c) || c === '$'
+  return isNameChar(c) || c === '$' || c === '.'
 }
 
-// Match the discovery template syntax without consuming a terminating period.
+// Discovery consumes every dot in a key. A statement terminator after a
+// bare field must already be separated by whitespace, as in "X = &delay .".
 function fieldEnd(source: string, start: number) {
   let i = start + 1
-  while (
-    isFieldChar(source[i]) ||
-    (source[i] === '.' && isFieldChar(source[i + 1]))
-  ) {
-    i++
-  }
+  while (isFieldChar(source[i])) i++
   for (const modifier of [':raw', '|lower', '|quote', '|orNil']) {
     if (source.startsWith(modifier, i)) i += modifier.length
   }
+  // A suffix like "_case" in &name|lower_case is part of the resulting atom.
+  while (isNameChar(source[i]) || source[i] === "'") i++
   return i
 }
 
-function tokenEnd(source: string, start: number, prev?: Token): number {
+function previousCode(tokens: Token[], end = tokens.length) {
+  let i = end - 1
+  while (i >= 0 && tokens[i].value.startsWith('%')) i--
+  return i
+}
+
+// After a term, & is bitwise AND. A completed group is stored by its opener.
+function followsTerm(tokens: Token[], end = tokens.length) {
+  const token = tokens[previousCode(tokens, end)]
+  const prev = token?.value
+  if (!prev || prev === 'not') return false
+  return (
+    isNameChar(prev[0]) ||
+    prev === '(' ||
+    prev.startsWith('"') ||
+    prev === '#inf' ||
+    prev === '#sup' ||
+    (prev.startsWith('&') && prev !== '&') ||
+    token.closesAbsolute === true
+  )
+}
+
+// The operator grammar for &name(args) { ... } can be defined in another file.
+function startsTheoryBody(tokens: Token[]) {
+  let i = previousCode(tokens)
+  if (tokens[i]?.value === '(') i = previousCode(tokens, i)
+  const name = tokens[i]?.value
+  if (!name || name === '&') return false
+  if (name.startsWith('&')) return true
+  const amp = previousCode(tokens, i)
+  return tokens[amp]?.value === '&' && !followsTerm(tokens, amp)
+}
+
+function tokenEnd(source: string, start: number, tokens: Token[]): number {
   const c = source[start]
   let i = start + 1
   if (c === '"') {
@@ -81,12 +113,14 @@ function tokenEnd(source: string, start: number, prev?: Token): number {
     while (i < source.length && source[i] !== '\n') i++
     return i
   }
-  if (c === '<' && prev?.value === '#include') {
+  if (c === '<' && tokens[previousCode(tokens)]?.value === '#include') {
     const close = source.indexOf('>', i)
     if (close === -1) throw new Error('Unterminated include at offset ' + start)
     return close + 1
   }
-  if (c === '&' && isFieldChar(source[i])) return fieldEnd(source, start)
+  if (c === '&' && isFieldChar(source[i]) && !followsTerm(tokens)) {
+    return fieldEnd(source, start)
+  }
   if (source.startsWith('#sum+', start)) return start + 5
   if (isNameChar(c) || c === '#' || source.startsWith('@self', start)) {
     while (isNameChar(source[i]) || source[i] === "'") i++
@@ -100,6 +134,7 @@ function tokenEnd(source: string, start: number, prev?: Token): number {
 export function tokenize(source: string): Token[] {
   const root: Token[] = []
   const stack: Token[] = []
+  let absoluteDepth = 0
   let newlines = 0
   let i = 0
   while (i < source.length) {
@@ -115,10 +150,13 @@ export function tokenize(source: string): Token[] {
     }
 
     const current = stack.at(-1)?.children ?? root
-    const end = tokenEnd(source, i, current.at(-1))
+    const end = tokenEnd(source, i, current)
     const value = source.slice(i, end).trimEnd()
     if (value === '#script' || value === '#theory') {
       throw new Error('Unsupported Clingo directive ' + value)
+    }
+    if (value === '{' && startsTheoryBody(current)) {
+      throw new Error('Unsupported Clingo theory atom at offset ' + i)
     }
     if ([')', '}', ']'].includes(value)) {
       const open = stack.pop()
@@ -127,6 +165,15 @@ export function tokenize(source: string): Token[] {
       }
     } else {
       const token: Token = { value, newlines }
+      // A bar after a term is a disjunction unless it closes an absolute value.
+      if (value === '|') {
+        if (!followsTerm(current)) {
+          absoluteDepth++
+        } else if (absoluteDepth > 0) {
+          absoluteDepth--
+          token.closesAbsolute = true
+        }
+      }
       current.push(token)
       if (closing.has(value)) {
         token.children = []

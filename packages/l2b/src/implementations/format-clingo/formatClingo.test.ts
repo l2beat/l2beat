@@ -70,6 +70,37 @@ describe(formatClingo.name, () => {
     check('delay(D):-D=&delay|orNil.', 'delay(D) :- D = &delay|orNil.\n')
   })
 
+  it('preserves the full field key and any text adjoining a filter', () => {
+    check('p(&a..b,&a.b.,&.a).', 'p(&a..b, &a.b., &.a).\n')
+    check(
+      'p(&name|lower_case,&name|lower _case).',
+      'p(&name|lower_case, &name|lower _case).\n',
+    )
+    check('p(&a..b.:raw|lower_suffix).', 'p(&a..b.:raw|lower_suffix).\n')
+    expect(() => formatClingo('delay(D) :- D = &delay.')).toThrow()
+  })
+
+  it('rejects external theory atoms before re-spacing their operators', () => {
+    expect(() => formatClingo('p :- &op{a} << 5.')).toThrow()
+    expect(() => formatClingo('p :- & op(X) % note\n {a} << 5.')).toThrow()
+    expect(() => formatClingo('p :- not &op{a} << 5.')).toThrow()
+    check('p(X):-X=-1.', 'p(X) :- X = -1.\n')
+  })
+
+  it('recognizes bitwise and after an operand', () => {
+    check('p(X) :- X = 3&1.', 'p(X) :- X = 3 & 1.\n')
+    check('p(X) :- X = (1+2)&1.', 'p(X) :- X = (1 + 2) & 1.\n')
+    check('p(X) :- X = |-3|&1.', 'p(X) :- X = | -3 | & 1.\n')
+    check('p(X) :- X = |&delay|.', 'p(X) :- X = | &delay |.\n')
+    check('a | &name|lower.', 'a | &name|lower.\n')
+  })
+
+  it('allows bitwise and in aggregate bounds', () => {
+    check('a. p :- 3 & 1 { a }.', 'a.\np :- 3 & 1 { a }.\n')
+    check('a. p :- 3&1{a}.', 'a.\np :- 3 & 1 { a }.\n')
+    check('a. p :- 3 & (1) { a }.', 'a.\np :- 3 & (1) { a }.\n')
+  })
+
   it('distinguishes predicate signatures, arithmetic, and negation', () => {
     check(
       '#defined p / 1. #show p/1. p(X):-X= -2..2,not -q(X),X/2>= -1.',
@@ -95,6 +126,7 @@ describe(formatClingo.name, () => {
       '#include <incmode>. a(N):-N=#sum+{X:p(X)}.',
       '#include <incmode>.\na(N) :- N = #sum+ { X : p(X) }.\n',
     )
+    check('#include %* note *% <incmode>.', '#include %* note *%\n<incmode>.\n')
   })
 
   it('keeps an annotation after an intervening comment', () => {

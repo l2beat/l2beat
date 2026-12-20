@@ -1,5 +1,17 @@
 import { boolean, command, flag, number, option, restPositionals } from 'cmd-ts'
-import { readFileSync, writeFileSync } from 'fs'
+import {
+  accessSync,
+  chmodSync,
+  constants,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'fs'
+import { dirname, join } from 'path'
 import {
   DEFAULT_CLINGO_WIDTH,
   formatClingo,
@@ -50,7 +62,7 @@ export const FormatClingo = command({
           process.stdout.write(formatted)
         } else if (input !== formatted) {
           if (write && file) {
-            writeFileSync(file, formatted)
+            replaceFile(file, formatted)
           } else {
             console.log(file ?? 'stdin')
             process.exitCode = 1
@@ -63,6 +75,22 @@ export const FormatClingo = command({
     }
   },
 })
+
+function replaceFile(file: string, formatted: string) {
+  // Follow symlinks and stage on the same filesystem for an atomic rename.
+  const target = realpathSync(file)
+  accessSync(target, constants.W_OK)
+  const mode = statSync(target).mode
+  const dir = mkdtempSync(join(dirname(target), '.format-clingo-'))
+  try {
+    const staged = join(dir, 'model.lp')
+    writeFileSync(staged, formatted)
+    chmodSync(staged, mode & 0o777)
+    renameSync(staged, target)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
 
 function fail(message: string) {
   console.error(message)

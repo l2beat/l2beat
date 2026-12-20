@@ -14,7 +14,9 @@ If you want to update `l2b` to the latest version, run it's enough to run `pnpm 
 
 `l2b format-clingo` formats Clingo programs and discovery templates with two-space indentation and a preferred width of 120 columns. It reads files or standard input and prints the result to standard output. Use `--write` to update files in place or `--check` to list files that need formatting and exit with status 1.
 
-The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects files containing `#script` or `#theory` directives.
+The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects `#script`, `#theory` and theory atoms such as `&op{a} << 5`, whose operators can be defined in another file.
+
+Discovery treats dots as part of a field name. Leave a space before a period or range after a bare field, as in `delay(D) :- D = &delay .`.
 
 Discovery includes whitespace from project and template `model.lp` files in its permission hashes. After editing those files, rerun `l2b model-permissions` for affected projects. Formatting the shared `_clingo/modelPermissions.lp` rules leaves those hashes unchanged.
 
