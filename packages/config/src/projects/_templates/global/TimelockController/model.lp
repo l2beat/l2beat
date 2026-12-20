@@ -14,16 +14,11 @@ timelockExecutor(@self, &Executor|orNil).
 timelockExecutorRaw(@self, &Executor:raw|quote|orNil).
 timelockAdmin(@self, &defaultAdminAC|orNil).
 
-openExecutorTimelock(@self) :-
-  timelockExecutorRaw(@self, "&$.chain:0x0000000000000000000000000000000000000000").
+openExecutorTimelock(@self) :- timelockExecutorRaw(@self, "&$.chain:0x0000000000000000000000000000000000000000").
 
-timelockProposerCanExecute(@self, Proposer) :-
-  timelockProposer(@self, Proposer),
-  timelockExecutor(@self, Proposer).
+timelockProposerCanExecute(@self, Proposer) :- timelockProposer(@self, Proposer), timelockExecutor(@self, Proposer).
 
-timelockProposerCanExecute(@self, Proposer) :-
-  timelockProposer(@self, Proposer),
-  openExecutorTimelock(@self).
+timelockProposerCanExecute(@self, Proposer) :- timelockProposer(@self, Proposer), openExecutorTimelock(@self).
 
 permission(Proposer, "act", @self, &getMinDelay, nil, ".Proposer") :-
   timelockProposerCanExecute(@self, Proposer),
@@ -34,13 +29,9 @@ permission(Proposer, "act", @self, &getMinDelay, nil, ".Proposer") :-
 % Only multisig and EOA admins: a contract admin, like an UpgradeExecutor whose
 % executor is this timelock, is often driven by the timelock itself, and that
 % loop cannot be modelled.
-timelockAdminCanGrantItself(@self, Admin) :-
-  timelockAdmin(@self, Admin),
-  msig(Admin, _).
+timelockAdminCanGrantItself(@self, Admin) :- timelockAdmin(@self, Admin), msig(Admin, _).
 
-timelockAdminCanGrantItself(@self, Admin) :-
-  timelockAdmin(@self, Admin),
-  addressType(Admin, eoa).
+timelockAdminCanGrantItself(@self, Admin) :- timelockAdmin(@self, Admin), addressType(Admin, eoa).
 
 permission(Admin, "act", @self, &getMinDelay, nil, ".defaultAdminAC") :-
   timelockAdminCanGrantItself(@self, Admin),

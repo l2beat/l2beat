@@ -1415,7 +1415,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 466549741 },
-  "permissionsConfigHash": "0x97cb0b00964a5a9f49952171b1b33086ac5fcd85721dd6b2fa4614809726635e",
+  "permissionsConfigHash": "0xdf3777974fdfce84e097074ece1ec26d4c044bb15f77895881f8b50e13deebbb",
   "permissions": {
     "arb1:0x10083F68A4aEC72c567661616bd6036D3a6d1B36": {
       "directlyReceivedPermissions": [

@@ -1994,7 +1994,7 @@
     "lighter/ZkLighterWithCoreMessaging": "0x557fce146526c6fd859e5d8ec58a0d624c2c2d1d2372e1d433f3d132136f6ba7"
   },
   "usedBlockNumbers": { "ethereum": 26606170 },
-  "permissionsConfigHash": "0xcc3d53844e8094022d219baf44f50dcd34431580e92ee7baa1b27ed012e08a13",
+  "permissionsConfigHash": "0x00100d1a98a9352e844cd7f33819f8aef28975bee6352685c5093d2b44f806d5",
   "permissions": {
     "eth:0x191fF0EC830F83916A427d169a234c33e48aA79f": {
       "receivedPermissions": [

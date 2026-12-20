@@ -11179,7 +11179,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 533366862, "ethereum": 26631703 },
-  "permissionsConfigHash": "0x0ce16ad9e5bb64dfd81541e1ddf73e02e3d2b6cedcb697f49c8dcc328495f189",
+  "permissionsConfigHash": "0x7260f12972ad6fb95da3a1263afbb2d23796e44b450c4ea58d07dd026fa33952",
   "permissions": {
     "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0": {
       "directlyReceivedPermissions": [

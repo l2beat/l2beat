@@ -7924,7 +7924,7 @@
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
   "usedBlockNumbers": { "ethereum": 26649588, "scroll": 36839284 },
-  "permissionsConfigHash": "0x1f504be05687b72c961a21eea6d4dbd13b3bd8caa1e4de2b95e9bf4228d26b4a",
+  "permissionsConfigHash": "0x76117fbb29e5fcd757668f8772797fa7b5bb98bfd0aa787f042a91dda34d43c8",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [

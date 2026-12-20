@@ -1919,7 +1919,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 521843880, "edgechain": 850907 },
-  "permissionsConfigHash": "0x3351baff594992124d4abab2f43890a9c774f7cde6ae91bc6e0c2af1357ea51c",
+  "permissionsConfigHash": "0x4c55c813b748ac0e6a6a29d627bae7654295020bbf0cb72a75c7c1ce8f0f2e8c",
   "permissions": {
     "arb1:0x4F12e3d982C3308039761298E4582a91Fd9C4209": {
       "receivedPermissions": [

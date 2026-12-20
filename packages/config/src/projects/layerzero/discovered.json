@@ -1568,7 +1568,7 @@
     "scroll/L1Timelock": "0xcf9c044d422b5c1956fd203a134ddfccd2f18a0bd8c9044b35729ce1d91ed5b0"
   },
   "usedBlockNumbers": { "ethereum": 26681648 },
-  "permissionsConfigHash": "0x94fdf54769ed6468f66044f122302c467a5ef1b959c11d5311622bdd3acd9fb5",
+  "permissionsConfigHash": "0x7b24944ac6a1f335780955d7c4c0b7fa35e2cc4a98759aa231fecb1c6cda1907",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [

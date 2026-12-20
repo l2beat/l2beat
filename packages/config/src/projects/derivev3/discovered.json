@@ -1913,9 +1913,9 @@
     "phylax/CredibleSafeGuard": "0xcf2f3003531ce5bb7c3b1cfe73ccfeb1de2ccb23299f08ca1c3b22e214e81cf6"
   },
   "usedBlockNumbers": { "ethereum": 26642520 },
-  "permissionsConfigHash": "0xb61a5888a7fd4b64f3b19e4cbaecafc31341169b0ff2aa9c9e3d6ca974fa0266",
+  "permissionsConfigHash": "0x63533ddd8ac7e9a5bd8b759070419fc70358264a340cd843b76646947601e09b",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0xa8b9002591c7e3837b4c86ec8bb84ab8f1d316527da62c2173fa8fc712190b46"
   },
   "permissions": {
     "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E": {
