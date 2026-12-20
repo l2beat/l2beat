@@ -6686,7 +6686,7 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26642655, "taiko": 15388478 },
-  "permissionsConfigHash": "0x1fcb5bb7e7373796fb19fdda422147a79de6237719e6c1efe18d47ed3a9733d4",
+  "permissionsConfigHash": "0x69b03fd240a6c4d5bb40b4c2bad57e846f25d15486961d02db36a84081419157",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
@@ -7624,7 +7624,7 @@
           "permission": "act",
           "from": "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711",
           "delay": 259200,
-          "role": ".Executor"
+          "role": ".Proposer"
         }
       ]
     },

@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xcf31721542eef96045cbb17bd18702e62e8a5c36
+Generated with discovered.json: 0xbc41af50cc40ac9cfac6cf008237d03862bc513f
 
-# Diff at Sun, 20 Dec 2026 09:13:57 GMT:
+# Diff at Sun, 20 Dec 2026 09:39:24 GMT:
 
 - id: 6cd5649d
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -156,7 +156,7 @@ Generated with discovered.json: 0xcf31721542eef96045cbb17bd18702e62e8a5c36
       receivedPermissions.3.via:
 +        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
       directlyReceivedPermissions:
-+        [{"permission":"act","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800,"role":".Executor"}]
++        [{"permission":"act","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800,"role":".Proposer"}]
     }
 ```
 
