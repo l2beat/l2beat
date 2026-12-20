@@ -1,6 +1,6 @@
 import type { TrackedTxId } from '@l2beat/shared'
 import { assert, UnixTime } from '@l2beat/shared-pure'
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { Liveness } from '../kysely/generated/types'
 import {
@@ -74,33 +74,35 @@ export class LivenessRepository extends BaseRepository {
 
     assert(from < to, 'From must be less than to')
 
-    // Get latest record before 'from' for each configuration
-    const subquery = this.db
-      .selectFrom('Liveness')
-      .select(['configurationId'])
-      .select(this.db.fn.max('timestamp').as('maxTimestamp'))
-      .where('configurationId', 'in', configurationIds)
-      .where('timestamp', '<', UnixTime.toDate(from))
-      .groupBy(['configurationId'])
-      .as('latest')
-
+    const ids = [...new Set(configurationIds)]
     const [latestBeforeFromRows, withinRangeRows] = await Promise.all([
+      // A backward index scan per configuration can stop after one row.
+      // Grouping by configuration would read the entire history every hour.
       this.db
-        .selectFrom('Liveness')
-        .innerJoin(subquery, (join) =>
-          join
-            .onRef('Liveness.configurationId', '=', 'latest.configurationId')
-            .onRef('Liveness.timestamp', '=', 'latest.maxTimestamp'),
+        .selectFrom((eb) =>
+          eb
+            .fn<{ id: string }>('unnest', [eb.cast(eb.val(ids), sql`text[]`)])
+            .as('id'),
         )
-        .where('Liveness.configurationId', 'in', configurationIds)
-        .selectAll('Liveness')
-        .distinctOn(['Liveness.timestamp', 'Liveness.configurationId'])
-        .orderBy('Liveness.timestamp', 'desc')
+        .innerJoinLateral(
+          (eb) =>
+            eb
+              .selectFrom('Liveness')
+              .selectAll()
+              .whereRef('Liveness.configurationId', '=', 'id.id')
+              .where('Liveness.timestamp', '<', UnixTime.toDate(from))
+              .orderBy('Liveness.timestamp', 'desc')
+              .limit(1)
+              .as('latest'),
+          (join) => join.onTrue(),
+        )
+        .selectAll('latest')
+        .orderBy('latest.timestamp', 'desc')
         .execute(),
       this.db
         .selectFrom('Liveness')
         .selectAll()
-        .where('configurationId', 'in', configurationIds)
+        .where('configurationId', 'in', ids)
         .where('timestamp', '>=', UnixTime.toDate(from))
         .where('timestamp', '<', UnixTime.toDate(to))
         .distinctOn(['timestamp', 'configurationId'])
