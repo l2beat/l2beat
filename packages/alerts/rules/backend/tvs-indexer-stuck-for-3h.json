@@ -14,8 +14,10 @@
       "esql": [
         "FROM l2beat-tvs-production*",
         "| WHERE message.keyword == \"Metrics\" AND labels.feature.keyword == \"tvs\"",
-        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*) BY service.name.keyword",
-        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2"
+        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*), first_log = MIN(@timestamp) BY service.name.keyword",
+        "// Two failed updates a minute apart are not stuck: the unchanged height has to be at least 90 minutes old.",
+        "// Not the whole 3 hours, as a stuck indexer retries as rarely as once an hour (Indexer.getInfiniteRetryStrategy).",
+        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2 AND first_log <= NOW() - 90 minutes"
       ]
     },
     "timeField": "@timestamp",
