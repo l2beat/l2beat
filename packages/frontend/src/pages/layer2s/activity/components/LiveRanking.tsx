@@ -54,7 +54,10 @@ export function LiveRanking({
     return () => clearInterval(timer)
   }, [])
   const data = query.data
-  const stale = !sample && (!data || query.isError || now - data.to > 60)
+  // Measured on the browser's clock alone, which may disagree with the server's
+  const stale =
+    !sample &&
+    (!data || query.isError || now * 1000 - query.dataUpdatedAt > 60_000)
   const series = projectSeries(stale ? [] : (data?.rows ?? []))
   const total = emptySeries()
   const projects = entries.filter((e) => e.id !== 'ethereum')
