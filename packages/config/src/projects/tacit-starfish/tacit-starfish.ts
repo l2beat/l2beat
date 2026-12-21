@@ -169,6 +169,7 @@ const OPS_OWNERS = discovery.getContractValue<string[]>(
 const duration = (seconds: number) => formatSeconds(seconds, { fullUnit: true })
 const leaderWindow = duration(WINDOW)
 const forceDelay = duration(FORCE_DELAY)
+const forceOpenDelay = duration(FORCE_DELAY + WINDOW)
 const skipAfter = duration(SKIP_AFTER)
 const reclaimAfter = duration(RECLAIM_AFTER)
 const seatExitDelay = duration(EXIT_DELAY)
@@ -209,6 +210,7 @@ export const tacitStarfish: ScalingProject = {
   display: {
     name: 'Tacit Starfish',
     slug: 'tacit-starfish',
+    headerWarning: `The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}, permanently locking deposited TAC, while having no power over ETH, DAI or wstETH.`,
     description:
       'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each verified on Ethereum with two proofs.',
     purposes: ['Payments', 'Privacy'],
@@ -299,8 +301,8 @@ export const tacitStarfish: ScalingProject = {
         'All data needed to rebuild the state is posted to Ethereum with every block: new notes, their encrypted memos, nullifiers, deposits and exits.',
     },
     exitWindow: {
-      ...RISK_VIEW.EXIT_WINDOW(0, 0),
-      description: `Nobody can upgrade the contracts, so ETH, DAI and wstETH need no exit window. TAC gets none: the ${OPS_NAME} can replace it inside the chain with a new token, ${opsApproval}.`,
+      ...RISK_VIEW.EXIT_WINDOW_NON_UPGRADABLE,
+      description: `Nobody can upgrade the contracts, so users can exit ETH, DAI and wstETH at any time. TAC is excluded from this assessment: the ${OPS_NAME} can replace it inside the chain with a new token ${opsApproval}.`,
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
@@ -322,14 +324,15 @@ export const tacitStarfish: ScalingProject = {
         fraudProofSystemAtLeast5Outsiders: null,
       },
       stage1: {
-        principle: false,
+        principle: true,
         usersCanExitWithoutCooperation: true,
-        // The multisig can replace TAC without a 7 day window. The other
-        // assets have no upgrade path.
-        usersHave7DaysToExit: false,
+        // ETH, DAI and wstETH have no upgrade path. TAC is excluded from the
+        // risk assessment (noted in headerWarning).
+        usersHave7DaysToExit: null,
         securityCouncilProperlySetUp: null,
-        // The Tacit Praxis ceremony behind the SP1 verifier is red.
-        noRedTrustedSetups: false,
+        // The Tacit Praxis ceremony behind the SP1 verifier is yellow, and
+        // Ziren requires no trusted setup.
+        noRedTrustedSetups: true,
         // Both block programs rebuild to the keys in the onchain verifiers, and
         // the Ziren verifier rebuilds from public source and a published proof.
         // The SP1 verifier rebuilds from the last file of its ceremony.
@@ -340,11 +343,21 @@ export const tacitStarfish: ScalingProject = {
       stage2: {
         proofSystemOverriddenOnlyInCaseOfABug: null,
         fraudProofSystemIsPermissionless: null,
-        delayWith30DExitWindow: false,
+        delayWith30DExitWindow: {
+          satisfied: true,
+          message:
+            'The core contracts for ETH, DAI and wstETH cannot be upgraded. Governance can remove one of the two verifiers after a 7d delay (SP1 at any time, Ziren only if the chain is retired and stalled), while at least one validity verifier always remains. TAC is excluded from this assessment.',
+          mode: 'replace',
+        },
       },
     },
     {
       rollupNodeLink: `${TACIT_TREE}/contracts/starfish/node`,
+      additionalConsiderations: {
+        short:
+          'Tacit Starfish is a shielded ledger supporting private transfers and exits for ETH, DAI, wstETH and TAC. Arbitrary smart contracts are not supported.',
+        long: 'Tacit Starfish is a shielded ledger supporting private transfers and exits for ETH, DAI, wstETH and TAC. Arbitrary smart contracts are not supported.',
+      },
     },
   ),
   technology: {
@@ -419,6 +432,25 @@ export const tacitStarfish: ScalingProject = {
             text: 'blocks stop. Users wait at least 30 days before they can exit without a prover, and only after one of them has forced a spend.',
           },
         ],
+      },
+      {
+        name: 'Exit scenarios by threat model',
+        description: `How fast a user can exit, what it costs, and whether privacy holds depend on who is adversarial and whether the user (or an honest third party) can run both block provers:\n\n- **User can run both provers (operators censor or vanish):** Up to ${forceOpenDelay}. Once a forced spend waits ${forceOpenDelay}, or no block lands for ${leaderWindow}, anyone can submit a block without holding a seat, exit privately without freezing the chain or revealing their nullifier key, and collect their own forced payment back. Running the provers requires server-class hardware (the Ziren CPU prover was benchmarked at about 84 minutes for a one-spend block on 64 CPU cores with 53 GB peak RAM, alongside an SP1 GPU or CPU prover) plus about 18.4 to 19.0 million Ethereum gas across three transactions per block. If faster operators keep landing blocks during a flood, they can invalidate an in-flight proof unless the user stakes ${seatStake} TAC for a seat.\n- **At least one honest operator exists (partial censorship):** Up to ${forceOpenDelay} via the forced queue, or faster offchain during the honest operator's turn. The user pays Ethereum calldata gas for the forced payload (119 to 123 KiB) plus the ${forceFee} to 0.01 ETH payment, and exits normally without freezing the chain.\n- **All operators go offline, user cannot prove (liveness failure):** 30 days plus ${forceDelay} to freeze the chain, then 1 hour to reveal (if not pre-committed) and 1 day to settle. The forced payment is refunded after the freeze, but exiting requires revealing the nullifier key on Ethereum, linking all past spends of that user.\n- **All operators censor without flooding, user cannot prove (skip-run):** About 79 to 81 days to freeze the chain, plus 1 day to settle. Operators can halt the chain and skip forced spends three times (after 7, 14 and 28 days, with 1-day windows after each skip where blocks ignore the queue), trapping three forced payments (${forceFee} to 0.01 ETH each). The user must keep resubmitting within 30 days of each skip so the counter does not reset; on the fourth submission the 30-day freeze opens first, forcing an exit without a prover that reveals the nullifier key.\n- **Queue flooding, user cannot prove:** Up to 365 days plus ${forceDelay} to freeze (or about 438 days if colluding operators drain a max flood by day 357 and then trigger a skip-run right before the freeze deadline). Reaching the 335-day lag cap requires 64,320 dummy forced entries of at least 64 KiB each (about 4.2 GB of Ethereum calldata) and processing at least 192 entries per day so earlier dummy entries do not freeze the chain first. If operators are honest and an external attacker floods the queue, users who can reach an operator offchain bypass the queue entirely, while the attacker loses all escrowed payments (64.3 to 643.2 ETH for a max flood) to the honest operators.\n- **Global prover failure without governance action:** If a bug prevents generating valid proofs for either verifier and the ${OPS_NAME} does not remove the broken verifier, nobody can submit blocks and users must wait 30 days plus ${forceDelay} to exit without a prover.`,
+        references: [
+          {
+            title: 'TacitBlocksV2.sol on Etherscan',
+            url: etherscan(CHAIN.address),
+          },
+          {
+            title: 'Prover setup and mainnet landing gas in Tacit repository',
+            url: `${TACIT_REPOSITORY}/blob/790f5b4d0d82c6d8f857af620489d047c96bc11b/contracts/starfish/e2e/README.md`,
+          },
+          {
+            title: 'Ziren one-spend proof benchmark in Tacit repository',
+            url: `${TACIT_REPOSITORY}/blob/790f5b4d0d82c6d8f857af620489d047c96bc11b/contracts/starfish/programs/ziren-beta-proof/README.md`,
+          },
+        ],
+        risks: [],
       },
     ],
   },
