@@ -5,6 +5,7 @@ import {
 } from '@l2beat/shared/frontend'
 import { type ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import {
   getOssificationStats,
   type OssificationStats,
@@ -36,7 +37,7 @@ export async function getProjectOssification(
     return undefined
   }
 
-  const now = UnixTime.now()
+  const now = env.MOCK ? getMockNow() : UnixTime.now()
   const ossification = measureOssification(project.ossificationHistory, now)
   return {
     ...(await getOssificationStats(project, ossification, now)),

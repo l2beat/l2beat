@@ -2,6 +2,8 @@ import type { ProjectContract, ProjectContracts } from '@l2beat/config'
 import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
 import mean from 'lodash/mean'
 import type { PastUpgradesData } from '~/components/projects/sections/PastUpgradesDialog'
+import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 
 type UpgradeContext = {
   explorerUrl: string
@@ -134,6 +136,7 @@ function getImplementations(
 function getPastUpgradesStats(
   upgradesByProxy: Map<string, PastUpgradeWithContext[]>,
 ) {
+  const now = env.MOCK ? getMockNow() : UnixTime.now()
   const intervals: number[] = []
   let count = 0
   let lastUpgrade: PastUpgradeWithContext | undefined
@@ -158,14 +161,13 @@ function getPastUpgradesStats(
 
     // We keep the existing single-contract logic and apply it per proxy.
     if (upgrades.length > 1 && latestProxyUpgrade) {
-      intervals.push(UnixTime.now() - latestProxyUpgrade.timestamp)
+      intervals.push(now - latestProxyUpgrade.timestamp)
     }
   }
 
   return {
     count,
     avgInterval: intervals.length > 0 ? mean(intervals) : null,
-    lastInterval:
-      count > 0 && lastUpgrade ? UnixTime.now() - lastUpgrade.timestamp : null,
+    lastInterval: count > 0 && lastUpgrade ? now - lastUpgrade.timestamp : null,
   }
 }

@@ -3,6 +3,7 @@ import { notUndefined, UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import {
   calculatePercentageChange,
   type PercentageChangePeriod,
@@ -98,8 +99,8 @@ function getMockActivityLatestUopsData(
         changePeriod: '7D',
         syncState: {
           isSynced: true,
-          syncedUntil: UnixTime.now(),
-          target: UnixTime.now(),
+          syncedUntil: getMockNow(),
+          target: getMockNow(),
         },
       },
     ]),

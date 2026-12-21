@@ -3,6 +3,8 @@ import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
   ChartRange,
@@ -169,20 +171,24 @@ function groupByTimestampAndProjectId(
 }
 
 function getMockProjectDaThroughputChart({
+  projectId,
   range,
+  includeL2Only,
 }: ProjectDaThroughputChartParams): ProjectDaThroughputChart {
   const days = rangeToDays(range) ?? 730
   const to = UnixTime.toStartOf(UnixTime.now(), 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
+  const key = ['da-throughput', projectId, String(includeL2Only)]
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {
     chart: timestamps.map((timestamp) => {
-      const throughputValue = Math.random() * 900_000_000 + 90_000_000
+      const throughputValue =
+        seededNoise(...key, timestamp) * 900_000_000 + 90_000_000
 
       return [timestamp, Math.round(throughputValue)]
     }),
     range: [from, to],
-    syncedUntil: UnixTime.now(),
+    syncedUntil: getMockNow(),
   }
 }

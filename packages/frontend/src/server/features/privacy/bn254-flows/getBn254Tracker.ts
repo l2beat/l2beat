@@ -3,6 +3,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { manifest } from '~/utils/Manifest'
@@ -152,7 +153,10 @@ async function getCurrentValues(projectIds: string[]) {
     return {
       timestamp: UnixTime.toStartOf(now, 'hour'),
       values: new Map(
-        projectIds.map((id) => [id, Math.random() * 100_000_000]),
+        projectIds.map((id) => [
+          id,
+          seededNoise('bn254-value', id) * 100_000_000,
+        ]),
       ),
     }
   }
@@ -228,7 +232,7 @@ async function getPoolValues(
     return new Map(
       getPrivacyFlowBuckets(withPools).map((b) => [
         b.id,
-        Math.random() * 10_000_000,
+        seededNoise('bn254-pool-value', b.id) * 10_000_000,
       ]),
     )
   }
@@ -275,7 +279,7 @@ async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
 
   if (env.MOCK) {
     const byBucket = new Map(
-      getPrivacyFlowBuckets(indexed).map((b) => [b.id, getMockFlows()]),
+      getPrivacyFlowBuckets(indexed).map((b) => [b.id, getMockFlows(b.id)]),
     )
     return {
       until: UnixTime.toStartOf(UnixTime.now(), 'hour'),
@@ -330,13 +334,21 @@ async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
   return { until, byProject, byBucket }
 }
 
-function getMockFlows(): Bn254Flows {
-  const withdrawalsCount = Math.round(Math.random() * 500)
-  const depositsCount = Math.round(Math.random() * 50)
+function getMockFlows(bucketId: string): Bn254Flows {
+  const withdrawalsCount = Math.round(
+    seededNoise('bn254-flows', bucketId, 'withdrawals') * 500,
+  )
+  const depositsCount = Math.round(
+    seededNoise('bn254-flows', bucketId, 'deposits') * 50,
+  )
   return {
     withdrawalsCount,
-    withdrawalsUsd: withdrawalsCount * (Math.random() * 9000 + 1000),
+    withdrawalsUsd:
+      withdrawalsCount *
+      (seededNoise('bn254-flows', bucketId, 'withdrawal-usd') * 9000 + 1000),
     depositsCount,
-    depositsUsd: depositsCount * (Math.random() * 9000 + 1000),
+    depositsUsd:
+      depositsCount *
+      (seededNoise('bn254-flows', bucketId, 'deposit-usd') * 9000 + 1000),
   }
 }

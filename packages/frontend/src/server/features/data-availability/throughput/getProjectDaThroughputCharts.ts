@@ -1,6 +1,8 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import type { v } from '@l2beat/validate'
 import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { rangeToDays } from '~/utils/range/rangeToDays'
 import { generateTimestamps } from '../../utils/generateTimestamps'
@@ -112,17 +114,21 @@ export async function getProjectDaThroughputCharts(
 }
 
 function getMockProjectDaThroughputCharts({
+  projectId,
   range,
+  includeL2Only,
 }: ProjectDaThroughputChartDataParams): getProjectDaThroughputChartsData {
   const days = rangeToDays(range) ?? 730
   const to = UnixTime.toStartOf(UnixTime.now(), 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
+  const key = ['da-throughput', projectId, String(includeL2Only)]
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {
     totalChart: {
       data: timestamps.map((timestamp) => {
-        const throughputValue = Math.random() * 900_000_000 + 90_000_000
+        const throughputValue =
+          seededNoise(...key, timestamp) * 900_000_000 + 90_000_000
 
         return [timestamp, Math.round(throughputValue)]
       }),
@@ -132,11 +138,12 @@ function getMockProjectDaThroughputCharts({
       data: [],
     },
     stats: {
-      pastDayAvgCapacityUtilization: Math.random() * 100,
-      pastDayAvgThroughputPerSecond: Math.random() * 900_000,
+      pastDayAvgCapacityUtilization: seededNoise(...key, 'utilization') * 100,
+      pastDayAvgThroughputPerSecond:
+        seededNoise(...key, 'per-second') * 900_000,
       largestPoster: undefined,
-      totalPosted: Math.random() * 900_000_000 + 90_000_000,
+      totalPosted: seededNoise(...key, 'total') * 900_000_000 + 90_000_000,
     },
-    syncedUntil: UnixTime.now(),
+    syncedUntil: getMockNow(),
   }
 }

@@ -2,8 +2,10 @@ import type { Project } from '@l2beat/config'
 import { measureOssification } from '@l2beat/shared/frontend'
 import { UnixTime } from '@l2beat/shared-pure'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
+import { env } from '~/env'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
 import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import { manifest } from '~/utils/Manifest'
@@ -59,7 +61,7 @@ async function getOssificationEntries(): Promise<OssificationEntry[]> {
     whereNot: ['archivedAt'],
   })
 
-  const now = UnixTime.now()
+  const now = env.MOCK ? getMockNow() : UnixTime.now()
 
   const entries = await Promise.all(
     projects.map(async (project): Promise<OssificationEntry | undefined> => {

@@ -1,5 +1,6 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { getInteropTokenUrl } from '~/pages/interop/utils/getInteropTokenUrl'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import type {
   InteropProtocolTransferDetailsItem,
   InteropProtocolTransfersResponse,
@@ -25,7 +26,7 @@ export function getMockInteropTransfers({
     'https://assets.coingecko.com/coins/images/279/large/ethereum.png?1595348880'
   const srcChain = from[0] ?? 'ethereum'
   const dstChain = to[0] ?? 'optimism'
-  const timestamp = UnixTime.now() - UnixTime.HOUR
+  const timestamp = getMockNow() - UnixTime.HOUR
   const isTokenMock = tokenId !== undefined
   const symbol = tokenId?.includes('usdc') ? 'USDC' : 'ETH'
   const issuer = tokenId?.includes('usdc') ? 'circle' : 'ethereum'

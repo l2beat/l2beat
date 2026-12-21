@@ -13,6 +13,8 @@ import isEmpty from 'lodash/isEmpty'
 import range from 'lodash/range'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import type { ChartRange } from '~/utils/range/range'
 import { getConfigurationsSyncedUntil } from '../../utils/getConfigurationsSyncedUntil'
@@ -355,7 +357,7 @@ function getMockLivenessData(): LivenessResponse {
 
   const projects = projectIds.reduce(
     (acc, cur) => {
-      acc[cur] = generateMockData()
+      acc[cur] = generateMockData(cur)
       return acc
     },
     {} as Record<(typeof projectIds)[number], LivenessProject>,
@@ -366,38 +368,38 @@ function getMockLivenessData(): LivenessResponse {
     linea: {
       ...projects.linea,
       batchSubmissions: {
-        '30d': generateDataPoint(),
-        '90d': generateDataPoint(),
-        max: generateDataPoint(),
+        '30d': generateDataPoint('linea', 'batchSubmissions', '30d'),
+        '90d': generateDataPoint('linea', 'batchSubmissions', '90d'),
+        max: generateDataPoint('linea', 'batchSubmissions', 'max'),
         syncedUntil: UnixTime.toStartOf(
-          UnixTime.now() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
+          getMockNow() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
           'hour',
         ),
       },
       proofSubmissions: {
-        '30d': generateDataPoint(),
-        '90d': generateDataPoint(),
-        max: generateDataPoint(),
-        syncedUntil: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+        '30d': generateDataPoint('linea', 'proofSubmissions', '30d'),
+        '90d': generateDataPoint('linea', 'proofSubmissions', '90d'),
+        max: generateDataPoint('linea', 'proofSubmissions', 'max'),
+        syncedUntil: getMockNow(),
       },
     },
     dydx: {
       ...projects.dydx,
       stateUpdates: {
-        '30d': generateDataPoint(),
-        '90d': generateDataPoint(),
-        max: generateDataPoint(),
+        '30d': generateDataPoint('dydx', 'stateUpdates', '30d'),
+        '90d': generateDataPoint('dydx', 'stateUpdates', '90d'),
+        max: generateDataPoint('dydx', 'stateUpdates', 'max'),
         syncedUntil: UnixTime.toStartOf(
-          UnixTime.now() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
+          getMockNow() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
           'hour',
         ),
       },
       proofSubmissions: {
-        '30d': generateDataPoint(),
-        '90d': generateDataPoint(),
-        max: generateDataPoint(),
+        '30d': generateDataPoint('dydx', 'proofSubmissions', '30d'),
+        '90d': generateDataPoint('dydx', 'proofSubmissions', '90d'),
+        max: generateDataPoint('dydx', 'proofSubmissions', 'max'),
         syncedUntil: UnixTime.toStartOf(
-          UnixTime.now() - 4 * UnixTime.HOUR,
+          getMockNow() - 4 * UnixTime.HOUR,
           'hour',
         ),
       },
@@ -405,69 +407,69 @@ function getMockLivenessData(): LivenessResponse {
   }
 }
 
-function generateMockData(): LivenessProject {
+function generateMockData(projectId: string): LivenessProject {
   return {
     batchSubmissions: {
-      '30d': generateDataPoint(),
-      '90d': generateDataPoint(),
-      max: generateDataPoint(),
-      syncedUntil: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+      '30d': generateDataPoint(projectId, 'batchSubmissions', '30d'),
+      '90d': generateDataPoint(projectId, 'batchSubmissions', '90d'),
+      max: generateDataPoint(projectId, 'batchSubmissions', 'max'),
+      syncedUntil: getMockNow(),
     },
     stateUpdates: {
-      '30d': generateDataPoint(),
-      '90d': generateDataPoint(),
-      max: generateDataPoint(),
-      syncedUntil: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+      '30d': generateDataPoint(projectId, 'stateUpdates', '30d'),
+      '90d': generateDataPoint(projectId, 'stateUpdates', '90d'),
+      max: generateDataPoint(projectId, 'stateUpdates', 'max'),
+      syncedUntil: getMockNow(),
     },
-    anomalies: generateAnomalies().sort(sortAnomalies),
+    anomalies: generateAnomalies(projectId).sort(sortAnomalies),
   }
 }
 
-function generateDataPoint(): LivenessDataPoint | undefined {
-  const i = Math.round(Math.random() * 100)
-  if (i < 10) {
+function generateDataPoint(...keys: string[]): LivenessDataPoint | undefined {
+  if (seededNoise('liveness', ...keys, 'missing') < 0.1) {
     return undefined
   }
   return {
-    averageInSeconds: generateRandomTime(),
-    minimumInSeconds: generateRandomTime(),
-    maximumInSeconds: generateRandomTime(),
+    averageInSeconds: generateRandomTime(...keys, 'average'),
+    minimumInSeconds: generateRandomTime(...keys, 'minimum'),
+    maximumInSeconds: generateRandomTime(...keys, 'maximum'),
   }
 }
 
-function generateAnomalies(): LivenessAnomaly[] {
-  const anomaliesCount = Math.round(Math.random() * 15)
-  return anomaliesCount !== 0
-    ? range(anomaliesCount).map(() => {
-        const isOngoing = Math.random() < 0.05
+function generateAnomalies(projectId: string): LivenessAnomaly[] {
+  const now = getMockNow()
+  const noise = (...keys: (string | number)[]) =>
+    seededNoise('liveness-anomalies', projectId, ...keys)
 
-        const start =
-          UnixTime.now() +
-          UnixTime(Math.round(Math.random() * -29) - 1) * UnixTime.DAY +
-          UnixTime(Math.round(Math.random() * 172800))
-        const end = start + UnixTime(Math.round(Math.random() * 172800))
+  return range(Math.round(noise('amount') * 15)).map((i) => {
+    const isOngoing = noise(i, 'ongoing') < 0.05
+    const start =
+      now -
+      (Math.round(noise(i, 'days-ago') * 29) + 1) * UnixTime.DAY +
+      Math.round(noise(i, 'start') * 172800)
+    const end = start + Math.round(noise(i, 'duration') * 172800)
 
-        return {
-          subtype: Math.random() > 0.5 ? 'batchSubmissions' : 'stateUpdates',
-          start,
-          end: isOngoing ? undefined : end,
-          status: isOngoing ? 'ongoing' : 'recovered',
-          durationInSeconds: isOngoing ? UnixTime.now() - start : end - start,
-          avgInterval: generateRandomTime(),
-          isApproved: isOngoing,
-          failureMechanism: undefined,
-        } as const
-      })
-    : []
+    return {
+      subtype: noise(i, 'subtype') > 0.5 ? 'batchSubmissions' : 'stateUpdates',
+      start,
+      end: isOngoing ? undefined : end,
+      status: isOngoing ? 'ongoing' : 'recovered',
+      durationInSeconds: isOngoing ? now - start : end - start,
+      avgInterval: generateRandomTime(projectId, 'anomaly', i),
+      isApproved: isOngoing,
+      failureMechanism: undefined,
+    } as const
+  })
 }
 
-function generateRandomTime() {
-  const i = Math.round(Math.random() * 100)
-  if (i < 50) {
-    return Math.round(Math.random() * 3600)
+function generateRandomTime(...keys: (string | number)[]) {
+  const magnitude = seededNoise('liveness-time', ...keys, 'magnitude')
+  const value = seededNoise('liveness-time', ...keys, 'value')
+  if (magnitude < 0.5) {
+    return Math.round(value * 3600)
   }
-  if (i < 90) {
-    return 3600 + Math.round(Math.random() * 82800)
+  if (magnitude < 0.9) {
+    return 3600 + Math.round(value * 82800)
   }
-  return 86400 + Math.round(Math.random() * 86400 * 5)
+  return 86400 + Math.round(value * 86400 * 5)
 }

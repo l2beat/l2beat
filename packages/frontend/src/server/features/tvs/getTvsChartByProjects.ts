@@ -5,6 +5,7 @@ import { getDb } from '~/server/database'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import { rangeToDays } from '~/utils/range/rangeToDays'
 
@@ -113,7 +114,7 @@ function getMockTvsChartByProjects(
   const baseValueByProject = new Map(
     params.projectIds.map((projectId) => [
       projectId,
-      Math.random() * 100_000_000 + 1_000_000,
+      seededNoise('tvs-by-project', projectId) * 100_000_000 + 1_000_000,
     ]),
   )
 
@@ -124,7 +125,8 @@ function getMockTvsChartByProjects(
     const valuesByProject: Record<string, number | null> = {}
     for (const projectId of params.projectIds) {
       const base = baseValueByProject.get(projectId) ?? 0
-      valuesByProject[projectId] = base * (0.8 + Math.random() * 0.4)
+      valuesByProject[projectId] =
+        base * (0.8 + seededNoise('tvs-by-project', projectId, timestamp) * 0.4)
     }
     return [timestamp, valuesByProject]
   })

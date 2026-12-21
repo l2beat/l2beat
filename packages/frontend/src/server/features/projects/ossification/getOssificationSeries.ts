@@ -4,6 +4,7 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { getLatestTvsTimestamp } from '~/server/features/layer2s/tvs/utils/getLatestTvsTimestamp'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import type { ValuePoint } from './normalizeSeries'
 
 export type OssificationValueSource = 'tvs' | 'defillama'
@@ -41,7 +42,7 @@ export async function getOssificationSeries(
   if (env.MOCK) {
     return project.id === MOCK_PROJECT_WITHOUT_SERIES
       ? null
-      : getMockOssificationSeries(source, since)
+      : getMockOssificationSeries(project.id, source, since)
   }
 
   const db = getDb()
@@ -103,13 +104,14 @@ function getValueSource(
 }
 
 function getMockOssificationSeries(
+  projectId: ProjectId,
   source: OssificationValueSource,
   since: UnixTime,
 ): OssificationSeries {
-  let value = (0.1 + Math.random()) * 5_000_000_000
+  let value = (0.1 + seededNoise('ossification', projectId)) * 5_000_000_000
   const points = generateTimestamps([since, UnixTime.now()], 'day').map(
     (timestamp) => {
-      value *= 0.97 + Math.random() * 0.06
+      value *= 0.97 + seededNoise('ossification', projectId, timestamp) * 0.06
       return { timestamp, value }
     },
   )

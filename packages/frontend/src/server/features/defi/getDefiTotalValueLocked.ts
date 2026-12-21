@@ -9,6 +9,7 @@ import {
 } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 
 /** The latest TVL of each project with a TVL source, in USD. */
 export async function getTotalValueLockedByProject(
@@ -37,7 +38,10 @@ export async function getLatestTotalValueLocked(
     return new Map(
       trackedIds.map((projectId) => [
         projectId,
-        { valueUsd: Math.random() * 1_000_000_000 + 1, timestamp },
+        {
+          valueUsd: seededNoise('defi-tvl', projectId) * 1_000_000_000 + 1,
+          timestamp,
+        },
       ]),
     )
   }

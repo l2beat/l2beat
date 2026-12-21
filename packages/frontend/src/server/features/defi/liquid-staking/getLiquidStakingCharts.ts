@@ -13,6 +13,7 @@ import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ChartRange } from '~/utils/range/range'
 import {
   getLiquidStakingProjects,
@@ -60,10 +61,12 @@ export async function getLiquidStakingYieldChart(
   const projectIds = projects.map((project) => project.id)
   if (env.MOCK) {
     const days = getLiquidStakingYieldChartReads(params.range).days
-    const yields = projectIds.map(() => randomWalk(days.length, 0.03, 0.4))
-    const network = randomWalk(days.length, 0.032, 0.2)
-    const ethStaked = randomWalk(days.length, 34_000_000, 0.05)
-    const ethPrice = randomWalk(days.length, 3_000, 0.3)
+    const yields = projectIds.map((id) =>
+      randomWalk(days, 0.03, 0.4, 'yield', id),
+    )
+    const network = randomWalk(days, 0.032, 0.2, 'network-yield')
+    const ethStaked = randomWalk(days, 34_000_000, 0.05, 'eth-staked')
+    const ethPrice = randomWalk(days, 3_000, 0.3, 'eth-price')
     return days.map((timestamp, i) => ({
       timestamp,
       projects: byProject(projectIds, yields, i),
@@ -107,11 +110,11 @@ export async function getLiquidStakingTvlChart(
   // A day's stake is indexed once the day ends.
   const { days, from, to } = getLiquidStakingChartDays(params.range, 'ended')
   if (env.MOCK) {
-    const tvl = projects.map((_, i) =>
-      randomWalk(days.length, 9_000_000 / 2 ** i, 0.15),
+    const tvl = projectIds.map((id, i) =>
+      randomWalk(days, 9_000_000 / 2 ** i, 0.15, 'tvl', id),
     )
-    const ethStaked = randomWalk(days.length, 34_000_000, 0.05)
-    const ethPrice = randomWalk(days.length, 3_000, 0.3)
+    const ethStaked = randomWalk(days, 34_000_000, 0.05, 'eth-staked')
+    const ethPrice = randomWalk(days, 3_000, 0.3, 'eth-price')
     return days.map((timestamp, i) =>
       toBreakdown({
         timestamp,
@@ -174,8 +177,10 @@ export async function getLiquidStakingCostOfExitChart(
     const priced = projects.map((project) =>
       hasTrackedExit(project.liquidStaking.tracking),
     )
-    const costOfExit = priced.map((isPriced) =>
-      isPriced ? randomWalk(days.length, 3, 1) : [],
+    const costOfExit = priced.map((isPriced, i) =>
+      isPriced
+        ? randomWalk(days, 3, 1, 'cost-of-exit', projectIds[i] ?? '')
+        : [],
     )
     const pricedIds = projectIds.filter((_, j) => priced[j])
     return days.map((timestamp, i) => ({
@@ -217,11 +222,16 @@ function byProject(projectIds: string[], series: number[][], index: number) {
 }
 
 /** Wanders around `mean` by up to `spread` of it, so mock lines look plausible. */
-function randomWalk(length: number, mean: number, spread: number): number[] {
+function randomWalk(
+  days: UnixTime[],
+  mean: number,
+  spread: number,
+  ...keys: string[]
+): number[] {
   const values: number[] = []
   let value = mean
-  for (let i = 0; i < length; i++) {
-    value += (Math.random() - 0.5) * mean * spread * 0.1
+  for (const day of days) {
+    value += (seededNoise(...keys, day) - 0.5) * mean * spread * 0.1
     value = Math.min(mean * (1 + spread), Math.max(mean * (1 - spread), value))
     values.push(value)
   }

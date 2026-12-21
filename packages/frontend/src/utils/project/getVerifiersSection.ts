@@ -3,6 +3,7 @@ import { ChainSpecificAddress, type EthereumAddress } from '@l2beat/shared-pure'
 import uniqBy from 'lodash/uniqBy'
 import type { UsedInProjectWithIcon } from '~/components/ProjectsUsedIn'
 import type { VerifiersSectionProps } from '~/components/projects/sections/verifiers/VerifiersSection'
+import { env } from '~/env'
 import type { SevenDayTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import { getZkCatalogLogo } from '~/server/features/zk-catalog/getZkCatalogLogo'
 import { getProjectsUsedIn } from '~/server/features/zk-catalog/utils/getTrustedSetupsWithVerifiersAndAttesters'
@@ -52,6 +53,12 @@ export async function getVerifiersSection(
       const chainProject = projects.find((p) => p.id === chain)
       const explorerUrl = chainProject?.chainConfig.explorerUrl
       const addressKey = plainDeploymentAddress(d.address)
+      const usedIn = d.overrideUsedIn
+        ? getProjectsUsedIn(d.overrideUsedIn, allProjects)
+        : contractUtils.getUsedIn(
+            ChainSpecificAddress.longChain(d.address),
+            addressKey,
+          )
       return {
         url: explorerUrl
           ? `${explorerUrl}/address/${addressKey}#code`
@@ -60,13 +67,11 @@ export async function getVerifiersSection(
         chainId: chain,
         chain: chainProject?.name ?? chain,
         chainIcon: manifest.getUrl(`/icons/${chainProject?.slug ?? chain}.png`),
-        projectsUsedIn: (d.overrideUsedIn
-          ? getProjectsUsedIn(d.overrideUsedIn, allProjects)
-          : contractUtils.getUsedIn(
-              ChainSpecificAddress.longChain(d.address),
-              addressKey,
-            )
-        ).sort(tvsComparator(allProjects, tvs)),
+        // getUsedIn returns a list every page shares, so sorting it in place
+        // would make mock pages depend on which ones were opened before
+        projectsUsedIn: (env.MOCK ? [...usedIn] : usedIn).sort(
+          tvsComparator(allProjects, tvs),
+        ),
       }
     })
 
