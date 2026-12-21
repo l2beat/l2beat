@@ -306,7 +306,7 @@ export const tacitStarfish: ScalingProject = {
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
-      description: `A user can post a spend on Ethereum if the leader leaves it out. Blocks must take it after it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
+      description: `If the leader leaves a spend out, a user can force it through Ethereum. Blocks must include it after ${forceDelay}, and after ${forceOpenDelay} anyone with both provers can submit a block including it. If no block lands for ${skipAfter}, the next block may skip it and the user must resubmit; consecutive skips double the required stall (7, 14 and 28 days), so at most three skips are possible before the 30-day freeze opens.`,
     },
     proposerFailure: {
       ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),
@@ -386,7 +386,7 @@ export const tacitStarfish: ScalingProject = {
     },
     forceTransactions: {
       name: 'Users can force spends through Ethereum',
-      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned.`,
+      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}, and after ${forceOpenDelay} anyone running both provers can submit a block including them. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row doubles the required stall (7, 14 and 28 days; a fourth skip would need 56 days, so the 30-day freeze opens first). The user can post a skipped spend again, but the payment is not returned.`,
       references: [
         {
           title: 'TacitBlocksV2.sol on Etherscan',
@@ -396,7 +396,7 @@ export const tacitStarfish: ScalingProject = {
       risks: [
         {
           category: 'Users can be censored if',
-          text: `the leader leaves out their spends and no block lands for ${skipAfter}. The next block may then skip the spends they forced, and they must post them again.`,
+          text: `the leader leaves out their spends and halts blocks to skip them (after ${skipAfter}, then 14 and 28 days for consecutive skips), forcing resubmission until the 30-day freeze opens.`,
         },
       ],
     },
