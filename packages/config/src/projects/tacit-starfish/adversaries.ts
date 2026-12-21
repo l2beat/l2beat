@@ -233,19 +233,14 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Sign in',
-      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only from a Tornado Cash note or by a gift link, and publish no .wei name.',
+      text: 'Sign in with a new wallet that never sends a transaction, and publish no .wei name.',
       against: ['futureAdversary'],
       outside: true,
     },
     {
-      name: 'Gift link',
-      text: 'Withdraw through a gift link to yourself. Open it later with no wallet connected, and claim it to a new address.',
-      against: ['networkObserver'],
-    },
-    {
       name: 'Deposit',
-      text: `${A.largestPool} Deposit a common amount.`,
-      against: ['chainAnalyst'],
+      text: 'Use ETH, the rated asset with the most depositors. Bring in a common amount from a Tornado Cash note or by a gift link, so the sign-in wallet sends no transaction.',
+      against: ['chainAnalyst', 'futureAdversary'],
     },
     {
       name: 'Wait',
@@ -254,9 +249,14 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       randomWait: true,
     },
     {
+      name: 'Gift link',
+      text: "Send a gift link to yourself on a later UTC day than the deposit, so Tacit's node sees another client token. Open it later with no wallet connected.",
+      against: ['networkObserver', 'privilegedInsider'],
+    },
+    {
       name: 'Withdraw',
-      text: `Withdraw on a later UTC day than the deposit, so Tacit's node sees another client token. ${A.freshAddress} ${A.commonAmounts}`,
-      against: ['publicObserver', 'chainAnalyst', 'privilegedInsider'],
+      text: `Claim the gift to an Ethereum address. ${A.freshAddress} ${A.commonAmounts}`,
+      against: ['publicObserver', 'chainAnalyst'],
     },
   ],
 })

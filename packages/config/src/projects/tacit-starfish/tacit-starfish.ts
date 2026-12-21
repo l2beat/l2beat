@@ -210,7 +210,7 @@ export const tacitStarfish: ScalingProject = {
   display: {
     name: 'Tacit Starfish',
     slug: 'tacit-starfish',
-    headerWarning: `The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}, permanently locking deposited TAC, while having no power over ETH, DAI or wstETH.`,
+    headerWarning: `The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}, permanently locking deposited TAC. It cannot move ETH, DAI or wstETH.`,
     description:
       'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each verified on Ethereum with two proofs.',
     purposes: ['Payments', 'Privacy'],
@@ -302,7 +302,7 @@ export const tacitStarfish: ScalingProject = {
     },
     exitWindow: {
       ...RISK_VIEW.EXIT_WINDOW_NON_UPGRADABLE,
-      description: `Nobody can upgrade the contracts, so users can exit ETH, DAI and wstETH at any time. TAC is excluded from this assessment: the ${OPS_NAME} can replace it inside the chain with a new token ${opsApproval}.`,
+      description: `Nobody can upgrade the contracts, so no upgrade can stop users from exiting ETH, DAI and wstETH. If blocks stop, an exit without a prover takes at least 30 days. TAC is excluded from this assessment: the ${OPS_NAME} can replace it inside the chain with a new token ${opsApproval}.`,
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
