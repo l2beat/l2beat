@@ -38,6 +38,10 @@ const PUBLISHED_EVENT =
 const ETH = '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
 
 const CHAIN = discovery.getContract('TacitBlocksV2')
+const TAC_ADDRESS = discovery.getContractValue<ChainSpecificAddress>(
+  'TacitBlocksV2',
+  'TAC',
+)
 const ZIREN_LEG = discovery.getContract('ZirenBlockVerifier')
 const ZIREN_VERIFIER = discovery.getContract('ZirenShrinkVerifier')
 const SP1_LEG = discovery.getContract('SP1BlockVerifier')
@@ -90,7 +94,7 @@ assert(
   discovery.getContractValue<string>('TacitBlocksV2', 'successor') ===
     'eth:0x0000000000000000000000000000000000000000' &&
     discovery.getContractValue<string>('TacitBlocksV2', 'tacToken') ===
-      discovery.getContractValue<string>('TacitBlocksV2', 'TAC') &&
+      TAC_ADDRESS &&
     !discovery.getContractValue<boolean>('TacitBlocksV2', 'frozen'),
   'The chain must be neither retired nor frozen, and TAC not switched',
 )
@@ -105,6 +109,8 @@ assert(
       '1000000000000000000000',
   'The texts state a 20 minute leader window, a 1 hour forced delay, 10 house seats and 1,000 TAC per seat',
 )
+
+const tac = getPrivacyToken(ChainSpecificAddress.address(TAC_ADDRESS), 2)
 
 export const tacitStarfish: BaseProject = {
   id: ProjectId('tacit-starfish'),
@@ -172,11 +178,11 @@ export const tacitStarfish: BaseProject = {
       address: ChainSpecificAddress.address(CHAIN.address),
       chain: ChainSpecificAddress.longChain(CHAIN.address),
       sinceTimestamp: SINCE_TIMESTAMP,
-      tokens: ['ETH', 'DAI', 'wstETH'],
+      tokens: ['ETH', 'TAC', 'DAI', 'wstETH'],
     },
   ],
   tvsInfo: {
-    associatedTokens: [],
+    associatedTokens: [{ symbol: tac.token.symbol, icon: tac.token.iconUrl }],
     warnings: [],
   },
   privacyInfo: {
@@ -184,9 +190,9 @@ export const tacitStarfish: BaseProject = {
     referenceApp: REFERENCE_APP,
     trackedOn: ['ethereum'],
     zkCatalogId: ProjectId('starfishprover'),
-    // TAC, the most used asset, has no entry in the token list yet.
     tokens: [
       getPrivacyToken(ETH, 1),
+      tac,
       getPrivacyToken('0x6B175474E89094C44Da98b954EedeAC495271d0F', 3),
       getPrivacyToken('0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0', 4),
     ],
