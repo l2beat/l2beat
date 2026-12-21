@@ -20,6 +20,7 @@ describe(getReferences.name, () => {
     expect(getReferences(rule, {})).toEqual({
       indices: ['l2beat-production-*', 'l2beat-tvs-production-*'],
       messages: ['Heartbeat', 'Metrics', 'Stored // live', 'Request timed out'],
+      phrases: [],
       services: [
         { name: 'HourlyIndexer', prefix: false },
         { name: 'DailyIndexer', prefix: false },
@@ -38,6 +39,7 @@ describe(getReferences.name, () => {
     expect(getReferences(rule, {})).toEqual({
       indices: ['tokens-backend-*'],
       messages: ['Drain finished', 'Drain "skipped"'],
+      phrases: [],
       services: [{ name: 'TokenIngestionLoop', prefix: false }],
     })
   })
@@ -57,7 +59,9 @@ describe(getReferences.name, () => {
 
     expect(getReferences(rule, { 'view-1': 'a-*,b-*' })).toEqual({
       indices: ['a-*', 'b-*'],
-      messages: ['Stored live blocks', 'Heartbeat', 'Tick failed'],
+      messages: ['Heartbeat', 'Tick failed'],
+      // without `.keyword`, KQL looks for the words inside the message
+      phrases: ['Stored live blocks'],
       services: [{ name: 'LiveBlobs', prefix: true }],
     })
   })

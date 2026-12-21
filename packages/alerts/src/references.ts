@@ -5,6 +5,11 @@ export interface RuleReferences {
   indices: string[]
   /** Exact log messages, as in `message.keyword == "Tick failed"`. */
   messages: string[]
+  /**
+   * Words a log message has to contain, as in KQL `message : "backfill day"`.
+   * Only `message.keyword` compares the whole message there.
+   */
+  phrases: string[]
   services: ServiceReference[]
 }
 
@@ -25,11 +30,16 @@ export function getReferences(
 ): RuleReferences {
   const esql = getEsql(rule)
   const query = esql === undefined ? getKql(rule) : stripEsqlComments(esql)
+  const withoutWildcards = (values: string[]) =>
+    unique(values.filter((x) => !x.includes('*')))
 
   return {
     indices: getIndices(rule, esql && stripEsqlComments(esql), dataViews),
-    messages: unique(
-      getOperands(query, 'message').filter((x) => !x.includes('*')),
+    messages: withoutWildcards(
+      getOperands(query, 'message', esql === undefined ? 'keyword' : 'any'),
+    ),
+    phrases: withoutWildcards(
+      esql === undefined ? getOperands(query, 'message', 'text') : [],
     ),
     services: uniqueBy(
       getOperands(query, 'service.name').flatMap(toServiceReference),
@@ -94,14 +104,24 @@ function toServiceReference(operand: string): ServiceReference[] {
 
 const OPERATORS = String.raw`(?:==|!=|:|NOT\s+IN\b|IN\b|NOT\s+LIKE\b|LIKE\b)`
 
+const KEYWORD_SUFFIX = {
+  any: String.raw`(?:\.keyword)?`,
+  keyword: String.raw`\.keyword`,
+  text: '',
+}
+
 /**
  * The values a query compares a field with, in ES|QL and in KQL:
  * `field == "a"`, `field IN ("a", "b")`, `field : ("a" or "b")`, `field : a*`.
- * `field.keyword` counts as `field`.
+ * `form` says whether to read `field.keyword`, `field` itself, or both.
  */
-function getOperands(query: string, field: string): string[] {
+function getOperands(
+  query: string,
+  field: string,
+  form: keyof typeof KEYWORD_SUFFIX = 'any',
+): string[] {
   const start = new RegExp(
-    String.raw`(?<![\w.])${field.replace('.', String.raw`\.`)}(?:\.keyword)?\s*${OPERATORS}\s*`,
+    String.raw`(?<![\w.])${field.replace('.', String.raw`\.`)}${KEYWORD_SUFFIX[form]}\s*${OPERATORS}\s*`,
     'gi',
   )
   const operands: string[] = []

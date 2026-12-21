@@ -72,10 +72,10 @@ describe('rules', () => {
       )
 
     it('by message', () => {
-      expectNoneMissing(
-        'log message',
-        missing(checked, (x) => x.messages, findStringLiterals),
-      )
+      expectNoneMissing('log message', [
+        ...missing(checked, (x) => x.messages, findStringLiterals),
+        ...missing(checked, (x) => x.phrases, findSubstrings),
+      ])
     })
 
     it('by logger name', () => {
