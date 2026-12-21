@@ -16,8 +16,9 @@
     "esqlQuery": {
       "esql": [
         "FROM l2beat-website-prod*",
-        "| WHERE service.name.keyword == \"InMemoryCache\" AND message.keyword IN (\"Cache hit\", \"Cache stale\", \"Cache set\")",
-        "| STATS served = COUNT(*) WHERE message.keyword != \"Cache set\", lookups = COUNT(*)",
+        "| WHERE service.name.keyword == \"InMemoryCache\" AND message.keyword IN (\"Cache hit\", \"Cache stale\", \"Cache miss\")",
+        "// Every miss, also one whose result was not stored (\"Cache not stored\") or whose fallback threw",
+        "| STATS served = COUNT(*) WHERE message.keyword != \"Cache miss\", lookups = COUNT(*)",
         "| WHERE lookups > 0 AND TO_DOUBLE(served) / lookups < 0.65",
         "| EVAL hit_ratio = ROUND(TO_DOUBLE(served) / lookups, 3)"
       ]
