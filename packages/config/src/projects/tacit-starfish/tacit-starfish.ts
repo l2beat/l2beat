@@ -306,7 +306,7 @@ export const tacitStarfish: ScalingProject = {
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
-      description: `A user can post a spend on Ethereum if the leader leaves it out. It is then public. Blocks must take it after it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
+      description: `A user can post a spend on Ethereum if the leader leaves it out, which publicly links its nullifiers, outputs and any deposit or withdrawal to one another and to the submitting address. Blocks must take it after it has waited ${forceDelay}. After ${skipAfter} without any block, the next block may skip it, and the user can post it again.`,
     },
     proposerFailure: {
       ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),
@@ -386,7 +386,7 @@ export const tacitStarfish: ScalingProject = {
     },
     forceTransactions: {
       name: 'Users can force spends through Ethereum',
-      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned. A forced spend is public, with the address that posted it.`,
+      description: `Anyone can post a spend to a queue on Ethereum. The minimum payment follows the gas price, between ${forceFee} and 0.01 ETH, and goes to whoever submits the block that takes the spend. Blocks must take queued spends in order after they have waited ${forceDelay}. If no block lands for ${skipAfter}, the next block may skip overdue spends without reading them. Each further skip in a row needs twice as long without a block. The user can post a skipped spend again, but the payment is not returned. Unlike a spend sent to a leader, a forced spend is posted in Ethereum calldata as a single unit, publicly linking its nullifiers, outputs and any deposit or withdrawal to one another and to the submitting Ethereum address (amounts and owners inside encrypted memos stay hidden).`,
       references: [
         {
           title: 'TacitBlocksV2.sol on Etherscan',
