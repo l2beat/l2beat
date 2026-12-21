@@ -2,7 +2,7 @@
  * The walkthroughs, which also seed the builder. Research's copy, following
  * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
-import { eip8141, pr } from '../../article/content/sources'
+import { eip8141 } from '../../article/content/sources'
 import type { FrameSpec } from '../frames'
 
 export const EXAMPLES_INTRO =
@@ -38,7 +38,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '82-byte claim + 6,772-byte signature (PR #12932)',
+  data: '82-byte claim + 6,772-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -63,7 +63,7 @@ export const EOA_TRANSFER: FrameExample = {
   short: 'EOA transfer',
   frames: [SIGNATURE_PROOF, SENDER_APPROVES, SEND_ETH],
   explanation:
-    'When an account has no contract code, Ethereum runs built-in **default code** that executes the `APPROVE` opcode if a valid secp256k1 claim exists for the sender’s address. This lets existing EOAs send frame transactions without deploying a wallet contract, though they remain on secp256k1.',
+    'When an account has no contract code (or delegates to `DEFAULT_ACCOUNT` at `0x8141` with a post-quantum key stored in state), Ethereum runs built-in **default code** that checks its key’s claim and executes `APPROVE`. This lets EOAs use frame transactions immediately, and migrate to a post-quantum key in one transaction via `SET_KEY_SELECTOR` without deploying a wallet contract.',
   mempool: 'Relayed.',
 }
 
@@ -105,7 +105,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         explanation:
           'Frame 1 calls a factory to deploy the smart account at the sender’s counterfactual address right before frame 2 asks that newly deployed code to approve the transaction. Because anyone watching the mempool could copy frame 1 and front-run the deployment, the initcode must produce the same safe account regardless of who calls the factory.',
         mempool:
-          'Relayed, provided the deployment reads storage only at the sender. The factory’s code can run, but it can’t read the factory’s own storage.',
+          'Not relayed: deployments during validation are excluded from the public mempool. Still valid onchain through a private mempool.',
       },
       {
         id: 'batch',
@@ -166,9 +166,9 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
           },
         ],
         explanation:
-          'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. A canonical paymaster uses an owner secp256k1 proof frame with empty payment-frame data instead of custom sponsor data. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
+          'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
         mempool:
-          'Relayed one pending transaction at a time per sponsor, unless the sponsor is a canonical paymaster.',
+          'Not relayed: sponsored transactions where a paymaster approves payment are excluded from the public mempool. Still valid onchain through a private mempool.',
       },
     ],
   },
@@ -193,7 +193,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         explanation:
           'Payment approval does not have to happen before the first `SENDER` frame, only execution approval does. Here, a brand-new address with zero ETH withdraws funds from a privacy pool in frame 2, then uses that freshly received ETH to approve gas payment in frame 3. If frame 3 fails, the entire transaction (including the withdrawal) is invalid.',
         mempool:
-          'Not relayed: frame 2 runs before anyone has paid for gas, outside the four public mempool shapes. Still valid onchain through a private mempool.',
+          'Not relayed: frame 2 runs before anyone has paid for gas, outside the self-paying public mempool prefix. Still valid onchain through a private mempool.',
       },
       {
         id: 'app-proof',
@@ -217,7 +217,7 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
         explanation:
           'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application checks that verified claim via `HASCLAIM` without touching the raw STARK bytes.',
         mempool:
-          'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit. Still valid onchain through a private mempool.',
+          'Not relayed: the public mempool only relays protocol verifiers, not contract STARK verifiers (which also exceed the 100,000-gas cap). Still valid onchain through a private mempool.',
       },
     ],
   },
@@ -225,4 +225,4 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
 
 export const EXAMPLES = EXAMPLE_GROUPS.flatMap((group) => group.examples)
 
-export const EXAMPLE_SOURCES = [eip8141('examples', 'examples'), pr(12932)]
+export const EXAMPLE_SOURCES = [eip8141('examples', 'examples')]

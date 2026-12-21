@@ -72,9 +72,9 @@ export const ACCOUNT_GUIDANCE: AccountGuidance[] = [
       'Use bunker mode: hold funds at an address that has never signed.',
     nextShort: 'Convert to a smart account verified by a post-quantum key.',
     signsWith: 'A single secp256k1 key, from which the address is hashed.',
-    path: 'Keep the same address by turning it into a smart account that checks a post-quantum signature inside frame transactions. Permanently locking out the old secp256k1 key requires SETSELFDELEGATE (EIP-7851), plus EIP-8151 to stop apps from accepting old-key permits.',
+    path: 'Keep the same address, balances, and history in one transaction: delegate to Ethereum’s built-in default code with a post-quantum key stored in state (EIP-8141) or to a smart wallet, locking out the old secp256k1 key via SETSELFDELEGATE (EIP-7851) while EIP-8151 and VOUCH (EIP-8565) handle ecrecover apps.',
     now: 'There is no protocol migration path yet. An attacker needs your public key to break secp256k1, and an EOA only reveals its public key when it signs a transaction or offchain message. Bunker mode protects funds by keeping them at fresh addresses whose public keys remain hidden behind an address hash, sweeping any remaining balance to a new address after each spend.',
-    sources: [BUNKER_MODE, eip(8141), eip(7851), eip(8151)],
+    sources: [BUNKER_MODE, eip(8141), eip(7851), eip(8151), eip(8565)],
   },
   {
     account: 'EIP-7702 account',
@@ -136,11 +136,10 @@ export const APP_PATTERNS: AppPattern[] = [
     today:
       'Make the verifier swappable via an upgrade or pluggable contract. In plain EVM code, upstream ethereum/lean-sphincs reports ~80.9k warm execution gas on Prague (80,827 to 80,905 measured) for its 160-bit Geas verifier, versus ~146,000 gas in our local benchmarks for SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas/byte calldata floor (EIP-7976), signature bytes dominate cost (~433,000 gas for 6,772-byte leanSPHINCS, or 469,912 gas with full calldata, versus ~247,000 for 3,856-byte SLH-DSA), and current verifiers remain under audit. Meanwhile, committee members can rotate keys after every signature.',
     later:
-      'With frame transactions, committee signatures travel in proof frames verified natively (23,500 gas proposed for 160-bit leanSPHINCS in PR #12932) and checked via HASCLAIM.',
+      'With frame transactions, committee signatures travel in proof frames verified natively (23,500 gas for 160-bit leanSPHINCS) and checked via HASCLAIM.',
     sources: [
       SPHINCS_REPO,
       LEAN_SPHINCS_GEAS_GAS,
-      pr(12932),
       eip(7976),
       eip(8141),
       BUNKER_MODE,
@@ -190,14 +189,8 @@ export const APP_PATTERNS: AppPattern[] = [
     today:
       'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and switch over later. Standalone EVM verifiers (~80.9k warm gas for 160-bit leanSPHINCS, ~146,000 for SLH-DSA-SHA2-128-24) remain under audit, and Glamsterdam’s calldata floor adds ~433,000 gas for a leanSPHINCS signature (~247,000 for SLH-DSA).',
     later:
-      'In frame transactions, 160-bit leanSPHINCS signatures verify natively for 23,500 gas as proposed in PR #12932.',
-    sources: [
-      SPHINCS_REPO,
-      LEAN_SPHINCS_GEAS_GAS,
-      pr(12932),
-      eip(7976),
-      eip(8141),
-    ],
+      'In frame transactions, 160-bit leanSPHINCS signatures verify natively for 23,500 gas.',
+    sources: [SPHINCS_REPO, LEAN_SPHINCS_GEAS_GAS, eip(7976), eip(8141)],
   },
   {
     title: 'Checks blobs with KZG',

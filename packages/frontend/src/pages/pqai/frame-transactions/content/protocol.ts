@@ -132,7 +132,6 @@ export const GAS_SOURCES = [
   eip8141('gas accounting', 'gas-accounting'),
   eip8141('fee budget', 'fee-budget'),
   eip8141('two-dimensional gas budgets', 'two-dimensional-gas-budgets'),
-  pr(12932),
   { label: 'Our cost breakdown', href: '/pqai#new-stack' },
 ]
 
@@ -161,17 +160,26 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
-    title: 'Witness-free transaction hashes and open spec tweaks',
+    title: 'Default account details and open spec tweaks',
     status: 'Open PRs',
-    body: 'Three smaller EIP-8141 follow-ups remain open: dropping `witness_hash` from transaction hashes so the transaction hash matches the signature hash (PR #12882), restricting `APPROVE` to `VERIFY` frames (PR #12907), and adding `set-key` support on the default account (PR #12803).',
-    sources: [pr(12882), pr(12907), pr(12803)],
+    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state (`KEY_SLOT`) for one-transaction migration. Open follow-ups compare smart-account-like (PR #12993, ERC-1271 and receiver hooks) vs EOA-like (PR #12997, zero `EXTCODE*`) default-account designs, replacing state gas with reservoir gas (PR #12981), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
+    sources: [
+      pr(12975),
+      pr(12993),
+      pr(12997),
+      pr(12981),
+      pr(12907),
+      {
+        label: 'EOA to PQ in one tx (ethresear.ch)',
+        href: 'https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495',
+      },
+    ],
   },
   {
     title: 'Final leanSPHINCS parameters',
-    status: '144-bit in devnet-0, 160-bit for devnet-1',
-    body: 'EIP-8141 still specifies 144-bit `LEANSPHINCS_VERIFIER` (`5,646`-byte signatures, `36`-byte keys, `21,200` gas) pending PR #12932 (`23,500` gas proposed at 160-bit). Upstream `ethereum/lean-sphincs` tagged its 160-bit `v0.1` pre-release on December 18 (`6,772`-byte signatures, `40`-byte keys and messages, 130,687 standard or 33,981,680 automated signing requests, QRPM proofs, and a ~80.8k warm-gas Geas EVM verifier on Prague). The scheme remains under audit ahead of `hegota-devnet-1`.',
+    status: '160-bit merged Dec 21, under audit',
+    body: 'PR #12932 merged 160-bit `LEANSPHINCS_VERIFIER` (`6,772`-byte signatures, `40`-byte keys and messages, `23,500` gas) into EIP-8141 for `hegota-devnet-1`, matching `ethereum/lean-sphincs` `v0.1` (130,687 standard or 33,981,680 automated signing requests, QRPM proofs, and a ~80.8k warm-gas Geas EVM verifier on Prague). The scheme remains under audit.',
     sources: [
-      pr(12912),
       pr(12932),
       call('acdt', 107, '00:21:56'),
       {
@@ -179,15 +187,15 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
       },
       {
-        label: 'leanVM bindings-v0.25.0',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0',
+        label: 'leanVM bindings-v0.26.0',
+        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.26.0',
       },
     ],
   },
   {
     title: 'Claims signed by retired keys',
     status: 'SECP256K1_VERIFIER still unaffected',
-    body: 'Even after an account retires its key via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts trusting `SECP256K1_VERIFIER`, including canonical paymasters, can continue accepting the retired key, so users must withdraw from affected paymasters before migrating. `ecRecover` is covered separately by EIP-8151 (scheduled for Hegotá) and the `VOUCH` opcode (EIP-8565).',
+    body: 'Even after an account retires its key via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts trusting `SECP256K1_VERIFIER`, including paymasters, can continue accepting the retired key, so users must withdraw from affected contracts before migrating. `ecRecover` is covered separately by EIP-8151 (scheduled for Hegotá) and the `VOUCH` opcode (EIP-8565).',
     sources: [
       eip8141('accounts after set-delegate', 'accounts-after-set-delegate'),
       eip(7851),
@@ -208,7 +216,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Public mempool support for privacy protocols',
     status: 'Private mempool or relayer in Hegotá',
-    body: 'Relayer-free withdrawals through a shared privacy-pool sender hit three Hegotá mempool limits: one pending transaction per sender on a single linear nonce, the 100,000-gas validation cap, and shared root or nullifier storage reads. Fresh-address pay-after-withdrawing avoids nonce collisions but still falls outside the four public mempool shapes. Full public-mempool support waits on keyed nonces (EIP-8250), recent roots (EIP-8272), STARK aggregation (EIP-8288), and a future keyed-aware mempool rule, leaving privacy protocols on private mempools or canonical-paymaster relayers in Hegotá.',
+    body: 'Relayer-free withdrawals through a shared privacy-pool sender hit three Hegotá mempool limits: one pending transaction per sender on a single linear nonce, the 100,000-gas validation cap, and no external storage reads. Fresh-address pay-after-withdrawing avoids nonce collisions but falls outside the self-paying public mempool prefix. Full public-mempool support waits on keyed nonces (EIP-8250), recent roots (EIP-8272), STARK aggregation (EIP-8288), and a future keyed-aware mempool rule, leaving privacy protocols on private mempools or relayers in Hegotá.',
     sources: [eip8141('mempool', 'mempool'), eip(8250), eip(8272), eip(8288)],
   },
   {
@@ -312,9 +320,17 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: '2026-12-21',
+    title:
+      '160-bit leanSPHINCS, witness-free hashes, default-account keys, and self-paying mempool merged',
+    description:
+      'EIP-8141 merged 160-bit leanSPHINCS (23,500 gas), witness-free transaction hashes, default-code delegation with a key in state (0x8141), and self-paying-only public mempool rules.',
+    sources: [pr(12932), pr(12882), pr(12975), pr(12991)],
+  },
+  {
+    date: '2026-12-21',
     title: 'hegota-devnet-1 launch (Dec 21 to 23)',
     description:
-      'Second joint CL+EL Hegotá devnet with 160-bit leanSPHINCS and leanXMSS, lower frame pricing, and VOUCH (EIP-8565).',
+      'Second joint CL+EL Hegotá devnet with 160-bit leanSPHINCS and leanXMSS, witness-free tx hashes, default-code delegation, lower frame pricing, and self-paying public mempool.',
     sources: [call('acde', 251, '00:27:09'), devnetSpec('hegota-devnet-1')],
   },
   {
@@ -426,7 +442,7 @@ export const DEVNETS: Devnet[] = [
   {
     name: 'hegota-devnet-1',
     status: 'Target Dec 21 to 23',
-    adds: 'RLP + 40-byte SHAKE256 signing hash, 160-bit leanSPHINCS (6,772 B) and leanXMSS, 9,000 base cost, 48 gas/B proof floor, and VOUCH (EIP-8565)',
+    adds: '160-bit leanSPHINCS (6,772 B) and leanXMSS, witness-free tx hashes, default-code delegation (0x8141), 9,000 base cost, 48 gas/B proof floor, and self-paying public mempool',
     spec: devnetSpec('hegota-devnet-1'),
     sources: [call('acde', 251, '00:27:09'), call('acde', 251, '00:30:35')],
   },

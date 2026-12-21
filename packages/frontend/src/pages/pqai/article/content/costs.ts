@@ -1,11 +1,11 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { EIP_8141_SPEC, eip, pr, type Source } from './sources'
+import { EIP_8141_SPEC, eip, type Source } from './sources'
 import type { TableData } from './table'
 
 /**
  * What a post-quantum signature costs without aggregation, measured against
- * mainnet block 26,613,440 using EIP-8141 (19 Dec 2026) with the 160-bit
- * leanSPHINCS parameters scheduled for hegota-devnet-1 (open PR #12932).
+ * mainnet block 26,613,440 using EIP-8141 (21 Dec 2026) with merged 160-bit
+ * leanSPHINCS parameters.
  * The inputs are below, and the totals are worked out from them so each
  * figure can be checked by hand.
  */
@@ -39,7 +39,7 @@ const PQ_TRANSFER = {
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 19 Dec 2026 and the 160-bit leanSPHINCS parameters for hegota-devnet-1 (open PR #12932), both subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 21 Dec 2026 (including 160-bit leanSPHINCS), still subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string
@@ -106,7 +106,7 @@ export const SIGNATURE_SIZE: CostFigure = {
   today: SIGNATURE_BYTES.secp256k1,
   withPq: SIGNATURE_BYTES.leanSphincs,
   unit: 'B',
-  sources: [pr(12932)],
+  sources: [EIP_8141_SPEC],
 }
 
 export const COST_FIGURES: CostFigure[] = [
@@ -116,7 +116,7 @@ export const COST_FIGURES: CostFigure[] = [
     today: PLAIN_TRANSFER_GAS,
     withPq: PQ_TRANSFER_GAS,
     note: `Sending 1 ETH from a minimal smart account. Carrying ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)} bytes of signature triggers the frame-byte gas floor, so verifying it adds no gas on top (up to ${formatNumberWithCommas(PQ_TRANSFER.maxInMempool)} gas at the public mempool’s cap on validation).`,
-    sources: [EIP_8141_SPEC, pr(12932), eip(7976), MEASURED_BLOCK],
+    sources: [EIP_8141_SPEC, eip(7976), MEASURED_BLOCK],
   },
   {
     label: 'Plain transfers per block',
@@ -128,4 +128,4 @@ export const COST_FIGURES: CostFigure[] = [
 ]
 
 /** The transfer's breakdown, for the markdown page. */
-export const PQ_TRANSFER_EXPLAINER = `A plain 1 ETH transfer from a minimal leanSPHINCS account uses three frames (proof, verify, sender) and pays the larger of standard gas (${formatNumberWithCommas(PQ_TRANSFER.standardGas)}, including ${formatNumberWithCommas(PQ_TRANSFER.verificationGas)} for verification) and the frame-byte floor (${FLOOR_GAS_PER_BYTE} gas/byte under EIP-7976, ${PROOF_FLOOR_GAS_PER_BYTE} gas/byte for protocol-verifier proofs). The floor sets the cost. Figures use the ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)}-byte signature and gas proposed in open PR #12932, assuming a key with no zero bytes and a cold existing recipient.`
+export const PQ_TRANSFER_EXPLAINER = `A plain 1 ETH transfer from a minimal leanSPHINCS account uses three frames (proof, verify, sender) and pays the larger of standard gas (${formatNumberWithCommas(PQ_TRANSFER.standardGas)}, including ${formatNumberWithCommas(PQ_TRANSFER.verificationGas)} for verification) and the frame-byte floor (${FLOOR_GAS_PER_BYTE} gas/byte under EIP-7976, ${PROOF_FLOOR_GAS_PER_BYTE} gas/byte for protocol-verifier proofs). The floor sets the cost. Figures use EIP-8141’s ${formatNumberWithCommas(SIGNATURE_BYTES.leanSphincs)}-byte 160-bit leanSPHINCS signature, assuming a key with no zero bytes and a cold existing recipient.`
