@@ -7,7 +7,6 @@ import {
   DEFAULT_TRIP,
   getPoolIndex,
   getTrip,
-  IDEAL_TRIP,
   PROTOCOL_NAMES,
   type ProtocolId,
   receives,
@@ -232,24 +231,19 @@ export function FutureAdversaryFigure() {
 
 export function ScoreboardFigure() {
   const columns = (['privacyPools', 'railgun'] as const).flatMap((protocol) =>
-    [DEFAULT_TRIP, ADVISED_TRIP, IDEAL_TRIP].map((index) =>
-      getTrip(protocol, index),
-    ),
+    [DEFAULT_TRIP, ADVISED_TRIP].map((index) => getTrip(protocol, index)),
   )
   return (
-    <ArticleFigure
-      title="Five watchers, six trips"
-      caption="The ideal trips are designs nobody can ride yet. Their verdicts are our projection."
-    >
+    <ArticleFigure title="What the advice changes">
       <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <table className="w-full min-w-[600px] text-label-value-13">
+        <table className="w-full min-w-[480px] text-label-value-13">
           <thead>
             <tr className="text-subtitle-12 uppercase">
               <td />
-              <th scope="colgroup" colSpan={3} className="pb-2 text-left">
+              <th scope="colgroup" colSpan={2} className="pb-2 text-left">
                 Privacy Pools v2
               </th>
-              <th scope="colgroup" colSpan={3} className="pb-2 text-left">
+              <th scope="colgroup" colSpan={2} className="pb-2 text-left">
                 Railgun
               </th>
             </tr>

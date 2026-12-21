@@ -68,7 +68,7 @@ The default trip has 20 stops. Six public RPCs get the reads that name you, each
 
 One host comes back three times, the PPoI node. It sees a Tor exit every time and your new notes once, blinded. No operator holds a viewing key. Upgrades wait 7 days. Four of five adversaries: green.
 
-## Two ways to screen
+## Two compliance flavors
 
 Both lines screen deposits. The difference is where the bouncer stands.
 
@@ -86,7 +86,7 @@ In Privacy Pools v2 every account's viewing public key sits onchain. Deposit and
 
 <!-- figure: future-adversary -->
 
-## How we would like to ride
+## Our preferred ride
 
 Look at [the advised trip](#privacy-pools-advised) again. We ask you to wrap your whole computer in a VPN, run an IPFS node and open a private window. That is a lot of work for one withdrawal. None of it should be yours.
 
