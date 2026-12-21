@@ -1,10 +1,10 @@
-Generated with discovered.json: 0xa3e33cde5126f8a53f4c8d619fa6af5c9d42c4af
+Generated with discovered.json: 0x8161df92f9ad5b3e3b8bfcd1ddf4938118c9839c
 
-# Diff at Fri, 18 Dec 2026 19:28:49 GMT:
+# Diff at Mon, 21 Dec 2026 14:07:00 GMT:
 
 - id: 4930101f
-- author: Luca Donno (<donnoh99@gmail.com>)
-- current timestamp: 1797598639
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- current timestamp: 1797861958
 
 ## Description
 
@@ -52,6 +52,12 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 +   Status: CREATED
     contract SP1VerifierPraxis (eth:0x000000000000fa120efbce808Fb2E21a1fba21f6) [tacit-starfish/SP1VerifierPraxis]
     +++ description: SP1 v6.1.0 Groth16 verifier on BN254 whose verifying key comes from Tacit's Praxis ceremony, an extension of Succinct's trusted setup.
+```
+
+```diff
++   Status: CREATED
+    contract TacitV2StableZap (eth:0x0000000000016243148c63Bf552735cb4C57c562) [tacit-starfish/TacitV2StableZap]
+    +++ description: Swaps the USDC, USDT or USDS a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.
 ```
 
 ```diff

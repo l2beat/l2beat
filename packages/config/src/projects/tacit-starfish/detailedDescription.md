@@ -14,13 +14,13 @@ A leader collects spends into a block and proves it twice, with the Ziren and th
 
 1. **Sign in.** Your wallet signs a fixed message, and the app derives your Starfish key from the signature. Nothing goes onchain.
 2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive.** You publish your Starfish address on a .wei name in a public transaction. Or you share a deposit box, an address anyone can pay publicly, which your wallet then deposits into the chain.
+3. **Receive.** You publish your Starfish address on a .wei name in a public transaction. Or you share a deposit box, an address anyone can pay publicly that your wallet then deposits into the chain. Or a payer sends a gift link, which whoever holds it claims with a private send.
 4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes only note hashes, nullifiers and encrypted memos.
 5. **Withdraw.** A spend names an Ethereum address and an amount, and the chain contract pays that address when the block lands. Recipient, token and amount are public.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet over a fixed message. Whoever obtains that signature controls the funds. The message names no website, so any site can request the same signature. Contract wallets cannot sign in. The app keeps the Starfish key in the browser for 7 days and reopens it only while the same wallet account is connected. A Starfish address holds an owner key, a scan key and an ML-KEM-768 key. The app does not display it, so a payee shares a .wei name or a deposit box instead.
+All keys derive from one signature of the user's wallet over a fixed message. Whoever obtains that signature controls the funds. The message names no website, so any site can request the same signature. Contract wallets cannot sign in. The app keeps the Starfish key in the browser for 7 days and reopens it only while the same wallet account is connected. A Starfish address holds an owner key, a scan key and an ML-KEM-768 key. The app does not display it.
 
 ### Post-quantum design
 
@@ -28,11 +28,11 @@ Notes, nullifiers and spend proofs use only hashes. A memo opens only with both 
 
 ### App
 
-The app is two pages on tacit.finance: a card on the Starfish page and a wallet page with the recovery tools. Tacit serves them at each visit. The card can swap ETH into another asset during the deposit. It also moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain. Tacit's relay submits the move, so the user's wallet sends no transaction.
+The app is two pages on tacit.finance: a card on the Starfish page and a wallet page with the recovery tools. Tacit serves them at each visit. The repository holds the built pages, which a user can serve from their own computer instead. A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT or USDS, swapped in the same transaction. The app also moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain. Tacit's relay submits the move, so the user's wallet sends no transaction.
 
 ### Network
 
-Calls to the leader's node and reads of chain state go encrypted through Tacit's two forwarders, padded to fixed sizes. A forwarder stamps each call with a client token made from the caller's IP range and the UTC day. Block logs come from public RPC nodes in plain requests that name only block heights. If the forwarders fail, the app refuses node calls and sends chain reads to public nodes. The app has no setting for the user's own Ethereum node.
+Calls to the leader's node and reads of chain state go encrypted through Tacit's two forwarders, padded to fixed sizes. A forwarder stamps each call with a client token made from the caller's IP range and the UTC day. If the forwarders fail, the app refuses node calls and sends chain reads to public nodes. The app has no setting for the user's own Ethereum node.
 
 ### Exits
 

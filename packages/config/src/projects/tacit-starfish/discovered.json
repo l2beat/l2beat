@@ -1,7 +1,7 @@
 {
   "name": "tacit-starfish",
-  "timestamp": 1797598639,
-  "configHash": "0x29370b8f71c70e05db753334adda45001b022f9b3fc9554207fa7470dbbc524a",
+  "timestamp": 1797861958,
+  "configHash": "0x96f618075f6507454bdcde8b665ded85a3ff056ed9ca30a72c29f00cc113705b",
   "entries": [
     {
       "name": "TacitBlocksV2",
@@ -42,9 +42,9 @@
         "$immutable": true,
         "ASSETS": 4,
         "backlogged": false,
-        "caps": "0x00000002540be40000002d79883d20000000048c273950000000000077359400",
-        "capsBefore": "0x000000012a05f20000002d79883d20000000048c273950000000000077359400",
-        "capsFrom": 1797528983,
+        "caps": "0x00000002cb41780000003691d6afc000000009184e72a00000000000b2d05e00",
+        "capsBefore": "0x00000002cb41780000003691d6afc000000006d23ad5f80000000000b2d05e00",
+        "capsFrom": 1797851327,
         "CHAIN": "0xec72c2f36c934dda3f8600e00396b8e1c1f7a9f26bbc495a509c739d27b9d261",
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_ASSET": "0x0000000000000000000000000000000000000000000000000000000000000003",
@@ -60,13 +60,13 @@
         "frozen": false,
         "GOVERNANCE": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
         "HASHER": "eth:0x000000000000D60948F04baE9eEF705346924947",
-        "height": 133,
-        "lastLanded": 1797598547,
-        "lastTime": 1797597911,
+        "height": 318,
+        "lastLanded": 1797859859,
+        "lastTime": 1797858779,
         "MAX_FORCED": 4,
         "MAX_FORCED_LEN": 126976,
         "MIN_FORCED_LEN": 65536,
-        "noteRoot": "0x1e9a8fca09bd94b815895a6a36d7803469663e963c25010b099be34659a56899",
+        "noteRoot": "0x5eccfb6204846ca15959101c567124c375cd985344a89a4b27ca78684c2988a7",
         "openUntil": 86400,
         "OVERDUE_SLACK": 600,
         "queued": 1,
@@ -75,7 +75,7 @@
         "SKIP_AFTER": 604800,
         "skipWait": 604800,
         "SPEND_VK": "0x43f9d81777712d01fb2f81e718e7633476c3de291f1c563e112e8bd23907519d",
-        "state": "0x041be4b4ff43c89578d2d0d71cb48123bbe9dc0a8b0be931fb8591fe7f6d0522",
+        "state": "0x8d02deb7cd0f124d2ea441e02385c92efb945674470e1390c8f4a728815223a2",
         "stuck": false,
         "successor": "eth:0x0000000000000000000000000000000000000000",
         "SWITCHED_TAC": "eth:0x00000000000032A8b4B1cC7f99b5403Ae705715e",
@@ -314,6 +314,45 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "TacitV2StableZap",
+      "address": "eth:0x0000000000016243148c63Bf552735cb4C57c562",
+      "type": "Contract",
+      "template": "tacit-starfish/TacitV2StableZap",
+      "sourceHashes": [
+        "0x2f29c08a0607f7920bf2706776a3208f972ace34359001e38a37c3ca3d3b2969"
+      ],
+      "proxyType": "immutable",
+      "description": "Swaps the USDC, USDT or USDS a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.",
+      "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
+      "sinceTimestamp": 1797852299,
+      "sinceBlock": 26678441,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "eth:0xe9F1E2EF814f5686C30ce6fb7103d0F780836C67",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "CHAIN": "eth:0x000000000000001a8f86d612db457d7c0252a282",
+        "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "PERMIT2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "POOL": "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+        "UNIT": 10000000000,
+        "USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+        "USDS_POOL": "eth:0xe9F1E2EF814f5686C30ce6fb7103d0F780836C67",
+        "USDT": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "implementationNames": {
+        "eth:0x0000000000016243148c63Bf552735cb4C57c562": "TacitV2StableZap"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "ZirenShrinkVerifier",
       "address": "eth:0x000000000001a133bB85ca514d60EF5A62ACbeEa",
       "type": "Contract",
@@ -367,7 +406,7 @@
         "$immutable": true,
         "CHAIN": "eth:0x000000000000001a8f86d612db457d7c0252a282",
         "draw": 12,
-        "epoch": 33321,
+        "epoch": 33349,
         "EPOCH_SLOTS": 16,
         "EXIT_DELAY": 604800,
         "house": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
@@ -551,7 +590,7 @@
         "delay": 3600,
         "DOMAIN_SEPARATOR": "0x535c353326a34edb6e053d3fde3a4a1b9d8b8142465ecc169cfa696ed964067f",
         "executor": "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F",
-        "nonce": 114,
+        "nonce": 121,
         "threshold": 2
       },
       "fieldMeta": {
@@ -592,7 +631,7 @@
         "decimals": 18,
         "name": "Z Shares",
         "symbol": "Z",
-        "totalSupply": "9217749963650642686858752",
+        "totalSupply": "9218071718780644052700637",
         "transfersLocked": false
       },
       "implementationNames": {
@@ -977,6 +1016,31 @@
       "function verifyCompressedProof(uint256[4] compressedProof, uint256[5] input) view",
       "function verifyProof(uint256[8] proof, uint256[5] input) view",
       "function verifyProof(bytes32 programVKey, bytes publicValues, bytes proofBytes) view"
+    ],
+    "eth:0x0000000000016243148c63Bf552735cb4C57c562": [
+      "constructor(address chain, address pool, address usdsPool, address permit2, address usdc, address usdt, address usds)",
+      "error BadAsset(bytes32 asset)",
+      "error BadRefund()",
+      "error BadTarget()",
+      "error BadToken(address token)",
+      "error NotAllowed()",
+      "error NotPool()",
+      "error Reentered()",
+      "error ShortDai()",
+      "error UseUniswapQuoter()",
+      "function CHAIN() view returns (address)",
+      "function DAI() view returns (address)",
+      "function PERMIT2() view returns (address)",
+      "function POOL() view returns (address)",
+      "function UNIT() view returns (uint256)",
+      "function USDC() view returns (address)",
+      "function USDS() view returns (address)",
+      "function USDS_POOL() view returns (address)",
+      "function USDT() view returns (address)",
+      "function depositStableWithPermit2(tuple(bytes32 asset, uint256 shares, uint256 amount, bytes32 body, address refund) d, address token, uint256 amountIn, uint256 minDy, uint256 nonce, uint256 deadline, bytes signature)",
+      "function depositUsdcWithPermit(tuple(bytes32 asset, uint256 shares, uint256 amount, bytes32 body, address refund) d, uint256 amountIn, uint256 minDy, uint256 deadline, uint8 v, bytes32 r, bytes32 s)",
+      "function quote(address token, uint256 amountIn) view returns (uint256 dy)",
+      "function uniswapV3SwapCallback(int256 amount0Delta, int256 amount1Delta, bytes)"
     ],
     "eth:0x000000000001a133bB85ca514d60EF5A62ACbeEa": [
       "constructor(address[] modules, address whir, address closing)",
@@ -1391,14 +1455,15 @@
     "tacit-starfish/TacitV2Boxes": "0x40d423bdd15e6ecf28d7b83718c30e2c842d0644b2f50c95db158b72de7e699c",
     "tacit-starfish/TacitV2Calls": "0xb56298bd34883c7abe6f22c4f95e72e4f7957fd1adcf84a5e0e2d5eb06936215",
     "tacit-starfish/TacitV2Hasher": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "tacit-starfish/TacitV2StableZap": "0xf699869cb8a788eece6c3aa4557343ef0733d71bded39ad2adb1fa7a745074ac",
     "tacit-starfish/TacitV2SwapZap": "0x8dca6c41061a16be0d3a0533fe74c29e5ce846c65862e67edaa5f9ada165ad7a",
     "tacit-starfish/TacitV2SwapZap2": "0x1b786bdbb5212382cae8c8d4c69234b1c257e79c158d2542405944f7b47394d4",
     "tacit-starfish/TacitV2Zap": "0x4b406ae6c4ba9cd75d23dc167b18609a567b021569ea1ac6e54aef1ff7175c73",
     "tacit-starfish/TimelockExecutor": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/ZirenBlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26657380 },
-  "permissionsConfigHash": "0x2b426d97fc5b023b4bc97d25ce0958175e00ccd042e94968757ae02e4d167795",
+  "usedBlockNumbers": { "ethereum": 26679243 },
+  "permissionsConfigHash": "0xf503ecdaed9f4f331db3e6e2a7e5202fe77abef60a55fa01f233e6f549e860c9",
   "permissions": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": {
       "receivedPermissions": [

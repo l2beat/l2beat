@@ -10,7 +10,7 @@ export const TACIT_REPOSITORY = 'https://github.com/z0r0z/tacit'
 // The files tacit.finance served for /starfish/ and /starfish/wallet/ at
 // review equal the dapp/ tree of this commit, and the wallet's wasm core
 // rebuilds from contracts/starfish/wallet byte for byte.
-export const TACIT_COMMIT = 'a956fa4ee9c221f31c1aaa9e451611e6c346001e'
+export const TACIT_COMMIT = '325279ec219b088961bd7b96c12acd99e16b36a4'
 const SRC = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 const WALLET = SRC + 'dapp/starfish/wallet/'
 const CHAIN = SRC + 'contracts/starfish/src/TacitBlocksV2.sol'
@@ -94,7 +94,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'Amounts are typed freely, to eight decimals',
-          url: WALLET + 'starfish-v2.js#L559',
+          url: WALLET + 'starfish-v2.js#L584',
         },
         {
           title:
@@ -112,7 +112,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         "An exit needs the depositing wallet connected, so that wallet's RPC provider gets its address minutes before the withdrawal lands.",
       exposureContinued:
-        "The app encrypts every call that names notes, addresses or recipients for Tacit's servers, and third parties serve only block logs by height. When that route fails, reads that name the connected wallet go to public nodes in the clear.",
+        "The app encrypts every node call and chain read for Tacit's servers, block logs included. When that route fails, chain reads go to public nodes in the clear, including those that name the connected wallet.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -135,8 +135,12 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: SRC + 'dapp/private-route.js#L14-L19',
         },
         {
-          title: 'Block logs come from public nodes in a plain request',
-          url: WALLET + 'page.js#L55',
+          title: 'Block logs take the encrypted route too',
+          url: WALLET + 'page.js#L16',
+        },
+        {
+          title: 'When the route fails, a chain read goes to the node directly',
+          url: SRC + 'dapp/private-route.js#L123-L145',
         },
         {
           title: 'The hosts the page may call',
@@ -174,11 +178,11 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'A short address or name is looked up at the node',
-          url: WALLET + 'starfish-v2-wallet.js#L1049-L1102',
+          url: WALLET + 'starfish-v2-wallet.js#L1150-L1203',
         },
         {
           title: 'One module script per page, no integrity hash',
-          url: WALLET + 'index.html#L60',
+          url: WALLET + 'index.html#L85',
         },
       ],
     },
@@ -194,7 +198,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         asset: 'atRisk',
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only for a user whose sign-in wallet never sends a transaction, so funds come in by a move.',
+          note: 'Private only for a user whose sign-in wallet never sends a transaction, so funds come in by a move or a gift link.',
         },
       },
       sources: [
@@ -204,7 +208,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'A box deposited from the card is sent by the wallet',
-          url: WALLET + 'starfish-v2-wallet.js#L1470',
+          url: WALLET + 'starfish-v2-wallet.js#L1597',
         },
         {
           title: 'A Tornado Cash note moves in without any wallet sending',
@@ -213,6 +217,10 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title: 'TAC moves in from Tacit V1 without the wallet sending',
           url: WALLET + 'move.js#L1-L3',
+        },
+        {
+          title: 'A gift link is a private send the receiver sweeps',
+          url: WALLET + 'gift.js#L3-L9',
         },
       ],
     },
@@ -226,7 +234,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Sign in',
-      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only by a move from a Tornado Cash note or from Tacit V1, and publish no .wei name.',
+      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only by a move from a Tornado Cash note or from Tacit V1, or by a gift link, and publish no .wei name.',
       against: ['futureAdversary'],
       outside: true,
     },
