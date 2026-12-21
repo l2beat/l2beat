@@ -10,7 +10,6 @@ import {
   COMPLIANCE,
   getComplianceLayerLabel,
 } from '~/pages/privacy/complianceUi'
-import { cn } from '~/utils/cn'
 import { ProjectSection } from '../ProjectSection'
 import { Subsection, SubsectionHeading } from '../Subsection'
 import type { ProjectSectionProps } from '../types'
@@ -41,22 +40,21 @@ export function PrivacyComplianceSection({
               // Named only where the protocol and the reference app stand apart.
               <div
                 key={layer.id ?? 'all'}
-                className={cn(
-                  'flex flex-col gap-3',
-                  layer.id && 'border-divider border-l-2 pl-3',
-                )}
+                className={layer.id && 'border-divider border-l-2 pl-3'}
               >
                 {layer.id && (
-                  <p className="-mb-2 font-medium text-paragraph-12 uppercase tracking-wide">
+                  <p className="mb-1 font-medium text-paragraph-12 uppercase tracking-wide">
                     {getComplianceLayerLabel(layer.id, referenceAppLabel)}
                   </p>
                 )}
-                {layer.rungs.map((rung) => (
-                  <Standing key={rung.label} title={rung.label}>
-                    {rung.description}
-                    <Powers powers={rung.powers} />
-                  </Standing>
-                ))}
+                <div className="flex flex-col gap-3">
+                  {layer.rungs.map((rung) => (
+                    <Standing key={rung.label} title={rung.label}>
+                      {rung.description}
+                      <Powers powers={rung.powers} />
+                    </Standing>
+                  ))}
+                </div>
               </div>
             ))}
           </Block>
@@ -71,7 +69,7 @@ export function PrivacyComplianceSection({
               . <SourceLink source={disclosure.source} />
             </Standing>
           ) : (
-            <p className="text-paragraph-14 md:text-paragraph-15">
+            <p className="text-paragraph-15 md:text-paragraph-16">
               {COMPLIANCE.noDisclosure}
             </p>
           )}
@@ -101,10 +99,10 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 function Standing({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <p className="font-bold text-paragraph-14 md:text-paragraph-15">
+      <p className="font-bold text-paragraph-15 md:text-paragraph-16">
         {title}
       </p>
-      <div className="mt-0.5 text-paragraph-14 md:text-paragraph-15">
+      <div className="mt-0.5 text-paragraph-15 md:text-paragraph-16">
         {children}
       </div>
     </div>

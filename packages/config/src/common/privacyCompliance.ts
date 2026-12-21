@@ -1,3 +1,4 @@
+import { unique } from '@l2beat/shared-pure'
 import type {
   PrivacyComplianceConfig,
   PrivacyComplianceHolder,
@@ -144,7 +145,9 @@ function getRungs(
       throw new Error('A power names its holders, unless it is on rung 1')
     }
   }
-  const reached = uniq(powers.map((power) => power.rung)).sort((a, b) => b - a)
+  const reached = unique(powers.map((power) => power.rung)).sort(
+    (a, b) => b - a,
+  )
   return (reached.length > 0 ? reached : [1]).map((rung) => {
     const onRung = powers.filter((power) => power.rung === rung)
     const { label, describe } = ladder[rung - 1]
@@ -164,14 +167,14 @@ function getRungs(
  * roles.
  */
 function nameHolders(holders: PrivacyComplianceHolder[]) {
-  const entities = uniq(holders.flatMap(({ entity }) => entity ?? []))
+  const entities = unique(holders.flatMap(({ entity }) => entity ?? []))
   const unnamed = holders.filter(({ entity }) => !entity)
   const names = [
     ...entities.map((entity) => {
       const roles = holders.filter((holder) => holder.entity === entity)
-      return `${entity} (${uniq(roles.map(({ role }) => role)).join(', ')})`
+      return `${entity} (${unique(roles.map(({ role }) => role)).join(', ')})`
     }),
-    ...uniq(unnamed.map(({ role }) => role)).map(
+    ...unique(unnamed.map(({ role }) => role)).map(
       (role) => `the ${role} (role-holding entity unknown)`,
     ),
   ]
@@ -179,8 +182,4 @@ function nameHolders(holders: PrivacyComplianceHolder[]) {
     .filter((part) => part !== '')
     .join(' and ')
   return subject.charAt(0).toUpperCase() + subject.slice(1)
-}
-
-function uniq<T>(values: T[]) {
-  return [...new Set(values)]
 }

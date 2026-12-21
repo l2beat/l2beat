@@ -1797,7 +1797,7 @@ export interface PrivacyCompliancePower<Rung extends number> {
    * by an app the project cannot be used without.
    */
   layer?: 'app'
-  /** Named in place of "Someone" in the rung's sentence. None on rung 1. */
+  /** Named as the subject of the rung's sentence. None on rung 1. */
   holders?: PrivacyComplianceHolder[]
   /** One short sentence naming the power and its holder, shown under the rung. */
   text: string
@@ -1847,7 +1847,7 @@ export interface PrivacyComplianceStanding {
 }
 
 export interface PrivacyComplianceRung extends PrivacyComplianceStanding {
-  /** Empty when the layer has no power. */
+  /** Empty when the config lists nothing for the layer, not even a rung 1 power. */
   powers: Pick<PrivacyCompliancePower<number>, 'text' | 'source'>[]
 }
 
