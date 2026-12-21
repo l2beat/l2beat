@@ -1,7 +1,7 @@
 import type { UnixTime } from '@l2beat/shared-pure'
 import type { NavLink } from './types'
 
-const NEW_FOR_SECONDS = 30 * 24 * 60 * 60
+const NEW_FOR_SECONDS = 14 * 24 * 60 * 60
 
 export function isNewLink(
   { launchedOn }: Pick<NavLink, 'launchedOn'>,

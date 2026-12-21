@@ -159,6 +159,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     type: 'multiple',
     title: 'PQAI',
     match: 'pqai',
+    launchedOn: '2026-12-16',
     icon: (
       <PqaiIcon
         className="transition-colors duration-300 group-data-[active=true]:stroke-nav-active"
@@ -172,13 +173,11 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           href: PQAI_PATH,
           // The guides' paths start with it.
           exactMatch: true,
-          launchedOn: '2026-12-16',
         },
       ],
       PQAI_GUIDES.map((guide) => ({
         title: guide.navTitle ?? guide.title,
         href: guide.href,
-        launchedOn: '2026-12-16',
       })),
     ],
   },
