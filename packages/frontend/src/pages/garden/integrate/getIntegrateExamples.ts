@@ -3,11 +3,10 @@ import {
   measureOssificationBand,
   type OssificationHistory,
 } from '@l2beat/shared/frontend'
-import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
-import { env } from '~/env'
 import type { CropsAttestationsMeta } from '~/server/features/garden/getAttestationsMeta'
-import { getMockNow } from '~/server/features/utils/getMockNow'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import {
   CROPS_API_BASE_PATH,
@@ -69,7 +68,7 @@ export async function getIntegrateExamples(
     select: ['garden'],
     optional: ['contracts', 'ossificationHistory'],
   })
-  const generatedAt = env.MOCK ? getMockNow() : UnixTime.now()
+  const generatedAt = getServerNow()
   return buildIntegrateExamples(
     pickSample(projects, meta, generatedAt),
     meta,

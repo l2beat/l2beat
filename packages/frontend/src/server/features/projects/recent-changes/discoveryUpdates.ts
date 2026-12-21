@@ -1,11 +1,11 @@
 import type { ProjectDiscoveryUpdate } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 
 const RECENT_UPDATES_WINDOW_SECONDS = 7 * 24 * 60 * 60
 
 export function countRecentDiscoveryUpdates(
   updates: ProjectDiscoveryUpdate[],
-  now: number = UnixTime.now(),
+  now: number = getServerNow(),
 ): number {
   return updates.filter(
     (update) =>

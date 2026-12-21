@@ -45,7 +45,9 @@ export async function getProjectDaThroughputChart(
   params: ProjectDaThroughputChartParams,
 ): Promise<ProjectDaThroughputChart | undefined> {
   if (env.MOCK) {
-    return getMockProjectDaThroughputChart(params)
+    const { chart, range, syncedUntil } =
+      getMockProjectDaThroughputChartData(params)
+    return { chart, range, syncedUntil }
   }
   const resolution = rangeToResolution(params.range)
 
@@ -170,25 +172,33 @@ function groupByTimestampAndProjectId(
   }
 }
 
-function getMockProjectDaThroughputChart({
+export function getMockProjectDaThroughputChartData({
   projectId,
   range,
   includeL2Only,
-}: ProjectDaThroughputChartParams): ProjectDaThroughputChart {
+}: ProjectDaThroughputChartParams) {
+  const syncedUntil = getMockNow()
   const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(getMockNow(), 'day')
+  const to = UnixTime.toStartOf(syncedUntil, 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
   const key = ['da-throughput', projectId, String(includeL2Only)]
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {
-    chart: timestamps.map((timestamp) => {
+    chart: timestamps.map((timestamp): ProjectDaThroughputChartPoint => {
       const throughputValue =
         seededNoise(...key, timestamp) * 900_000_000 + 90_000_000
 
       return [timestamp, Math.round(throughputValue)]
     }),
-    range: [from, to],
-    syncedUntil: getMockNow(),
+    stats: {
+      pastDayAvgCapacityUtilization: seededNoise(...key, 'utilization') * 100,
+      pastDayAvgThroughputPerSecond:
+        seededNoise(...key, 'per-second') * 900_000,
+      largestPoster: undefined,
+      totalPosted: seededNoise(...key, 'total') * 900_000_000 + 90_000_000,
+    },
+    range: [from, to] satisfies ChartRange,
+    syncedUntil,
   }
 }

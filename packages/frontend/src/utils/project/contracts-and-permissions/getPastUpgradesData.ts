@@ -2,8 +2,6 @@ import type { ProjectContract, ProjectContracts } from '@l2beat/config'
 import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
 import mean from 'lodash/mean'
 import type { PastUpgradesData } from '~/components/projects/sections/PastUpgradesDialog'
-import { env } from '~/env'
-import { getMockNow } from '~/server/features/utils/getMockNow'
 
 type UpgradeContext = {
   explorerUrl: string
@@ -60,6 +58,7 @@ export function getProjectPastUpgrades(
 
 export function getPastUpgradesData(
   contractPastUpgrades: PastUpgradeWithContext[] | undefined,
+  now = UnixTime.now(),
 ): PastUpgradesData | undefined {
   const sortedUpgrades = [...(contractPastUpgrades ?? [])].sort(
     (a, b) => b.timestamp - a.timestamp,
@@ -94,7 +93,7 @@ export function getPastUpgradesData(
   if (pastUpgrades.length === 0) return
   return {
     upgrades: pastUpgrades,
-    stats: getPastUpgradesStats(upgradesByProxy),
+    stats: getPastUpgradesStats(upgradesByProxy, now),
   }
 }
 
@@ -135,8 +134,8 @@ function getImplementations(
 
 function getPastUpgradesStats(
   upgradesByProxy: Map<string, PastUpgradeWithContext[]>,
+  now: UnixTime,
 ) {
-  const now = env.MOCK ? getMockNow() : UnixTime.now()
   const intervals: number[] = []
   let count = 0
   let lastUpgrade: PastUpgradeWithContext | undefined

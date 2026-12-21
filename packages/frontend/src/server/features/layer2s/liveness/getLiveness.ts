@@ -355,73 +355,44 @@ function getMockLivenessData(): LivenessResponse {
     'polygonzkevm',
   ] as const
 
-  const projects = projectIds.reduce(
-    (acc, cur) => {
-      acc[cur] = generateMockData(cur)
-      return acc
-    },
-    {} as Record<(typeof projectIds)[number], LivenessProject>,
-  )
-
-  return {
-    ...projects,
-    linea: {
-      ...projects.linea,
-      batchSubmissions: {
-        '30d': generateDataPoint('linea', 'batchSubmissions', '30d'),
-        '90d': generateDataPoint('linea', 'batchSubmissions', '90d'),
-        max: generateDataPoint('linea', 'batchSubmissions', 'max'),
-        syncedUntil: UnixTime.toStartOf(
-          getMockNow() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
-          'hour',
-        ),
-      },
-      proofSubmissions: {
-        '30d': generateDataPoint('linea', 'proofSubmissions', '30d'),
-        '90d': generateDataPoint('linea', 'proofSubmissions', '90d'),
-        max: generateDataPoint('linea', 'proofSubmissions', 'max'),
-        syncedUntil: getMockNow(),
-      },
-    },
-    dydx: {
-      ...projects.dydx,
-      stateUpdates: {
-        '30d': generateDataPoint('dydx', 'stateUpdates', '30d'),
-        '90d': generateDataPoint('dydx', 'stateUpdates', '90d'),
-        max: generateDataPoint('dydx', 'stateUpdates', 'max'),
-        syncedUntil: UnixTime.toStartOf(
-          getMockNow() - UnixTime.HOUR - 15 * UnixTime.MINUTE,
-          'hour',
-        ),
-      },
-      proofSubmissions: {
-        '30d': generateDataPoint('dydx', 'proofSubmissions', '30d'),
-        '90d': generateDataPoint('dydx', 'proofSubmissions', '90d'),
-        max: generateDataPoint('dydx', 'proofSubmissions', 'max'),
-        syncedUntil: UnixTime.toStartOf(
-          getMockNow() - 4 * UnixTime.HOUR,
-          'hour',
-        ),
-      },
-    },
+  const now = getMockNow()
+  const delayed = now - 2 * UnixTime.HOUR
+  const projects: LivenessResponse = {}
+  for (const id of projectIds) {
+    projects[id] = {
+      batchSubmissions: generateLivenessDetails(
+        id,
+        'batchSubmissions',
+        id === 'linea' ? delayed : now,
+      ),
+      stateUpdates: generateLivenessDetails(
+        id,
+        'stateUpdates',
+        id === 'dydx' ? delayed : now,
+      ),
+      anomalies: generateAnomalies(id, now).sort(sortAnomalies),
+    }
+    if (id === 'linea' || id === 'dydx') {
+      projects[id].proofSubmissions = generateLivenessDetails(
+        id,
+        'proofSubmissions',
+        id === 'linea' ? now : now - 4 * UnixTime.HOUR,
+      )
+    }
   }
+  return projects
 }
 
-function generateMockData(projectId: string): LivenessProject {
+function generateLivenessDetails(
+  projectId: string,
+  subtype: TrackedTxsConfigSubtype,
+  syncedUntil: UnixTime,
+): LivenessDetails {
   return {
-    batchSubmissions: {
-      '30d': generateDataPoint(projectId, 'batchSubmissions', '30d'),
-      '90d': generateDataPoint(projectId, 'batchSubmissions', '90d'),
-      max: generateDataPoint(projectId, 'batchSubmissions', 'max'),
-      syncedUntil: getMockNow(),
-    },
-    stateUpdates: {
-      '30d': generateDataPoint(projectId, 'stateUpdates', '30d'),
-      '90d': generateDataPoint(projectId, 'stateUpdates', '90d'),
-      max: generateDataPoint(projectId, 'stateUpdates', 'max'),
-      syncedUntil: getMockNow(),
-    },
-    anomalies: generateAnomalies(projectId).sort(sortAnomalies),
+    '30d': generateDataPoint(projectId, subtype, '30d'),
+    '90d': generateDataPoint(projectId, subtype, '90d'),
+    max: generateDataPoint(projectId, subtype, 'max'),
+    syncedUntil,
   }
 }
 
@@ -436,8 +407,10 @@ function generateDataPoint(...keys: string[]): LivenessDataPoint | undefined {
   }
 }
 
-function generateAnomalies(projectId: string): LivenessAnomaly[] {
-  const now = getMockNow()
+function generateAnomalies(
+  projectId: string,
+  now: UnixTime,
+): LivenessAnomaly[] {
   const noise = (...keys: (string | number)[]) =>
     seededNoise('liveness-anomalies', projectId, ...keys)
 
