@@ -40,11 +40,9 @@ The zk proof does its job, but privacy is violated all around it. Network observ
 
 Can users do something? Yes, seven steps of it. Three of them change a colour on the map:
 
-Turn on NymVPN (paid) with the Random profile before anything else. Reconnect it before each session. Tor (free) would be the obvious pick, but 0xbow's relayer turns Tor exits away.
-
-Let nobody serve you the app. Import the release into your own IPFS node and open it by its hash. The hash pins the code: there is no quietly different version next time.
-
-Withdraw in a private window with the account key instead of a wallet. Let the relayer pay the gas and send to a fresh address.
+- Turn on NymVPN (paid) with the Random profile before anything else. Reconnect it before each session. Tor (free) would be the obvious pick, but 0xbow's relayer turns Tor exits away.
+- Let nobody serve you the app. Import the release into your own IPFS node and open it by its hash. The hash pins the code: there is no quietly different version next time.
+- Withdraw in a private window with the account key instead of a wallet. Let the relayer pay the gas and send to a fresh address.
 
 The result is [a quieter ride](#privacy-pools-advised). Your IP gets off at the first stop, the VPN's entry. Everyone after it sees a stand-in. The deposit address never reaches the exit side. The hosted site, Alchemy and LI.FI are off the map.
 
@@ -54,11 +52,9 @@ The network observer goes from red to green. The privileged insider goes from re
 
 Because no step gets rid of 0xbow. It still runs 5 of the stops. Its strongest powers don't touch the network:
 
-Its ASP can publish a new approved list at any time. Every private spend must prove against the latest one. A list without your deposit freezes every note descending from it. A list with few deposits shrinks your anonymity set.
-
-The app takes each recipient's viewing key from 0xbow's feed and never checks it against the chain. A swapped key lets 0xbow read that transfer.
-
-A multisig can upgrade the four core contracts without delay.
+- Its ASP can publish a new approved list at any time. Every private spend must prove against the latest one. A list without your deposit freezes every note descending from it. A list with few deposits shrinks your anonymity set.
+- The app takes each recipient's viewing key from 0xbow's feed and never checks it against the chain. A swapped key lets 0xbow read that transfer.
+- A multisig can upgrade the four core contracts without delay.
 
 ### Railgun, through RailOxide
 
@@ -94,19 +90,14 @@ In Privacy Pools v2 every account's viewing public key sits onchain. Deposit and
 
 Look at [the advised trip](#privacy-pools-advised) again. We ask you to wrap your whole computer in a VPN, run an IPFS node and open a private window. That is a lot of work for one withdrawal. None of it should be yours.
 
-The Privacy Pools map has [a third tab](#privacy-pools-ideal): the same trip, with every point of our review fixed by the project. All greens. All that is left to you is to wait a while and use a fresh address. Here is what it takes.
+The Privacy Pools map has [a third tab](#privacy-pools-ideal): the same trip, with every point of our review fixed by the project. All greens. All that is left to you is to wait a while and use a fresh address. Here is what it takes:
 
-The route is built in. [anon-rpc](https://github.com/ethereum/anon-rpc) is an open standard for exactly this. The app hands its requests to a small pinned worker, which sends them through Tor or a mixnet. Privacy Pools already ships it as an option, off by default. On the ideal trip it is on, in the app and in the wallet, with a route of its own for each account and each session.
-
-The app arrives by its hash, a pinned onchain release we can reproduce from the source code.
-
-The ASP guards the entry only. It can refuse a deposit, but a listed deposit stays listed.
-
-An upgrade waits 30 days, enough time to leave before it lands.
-
-Your deposit's label is checked once, at its first spend. Later notes carry none. A payee has nothing to date your deposit by.
-
-Notes are encrypted with a post-quantum scheme. The chain keeps nothing to decrypt later.
+- The route is built in. [anon-rpc](https://github.com/ethereum/anon-rpc) is an open standard for exactly this. The app hands its requests to a small pinned worker, which sends them through Tor or a mixnet. Privacy Pools already ships it as an option, off by default. On the ideal trip it is on, in the app and in the wallet, with a route of its own for each account and each session.
+- The app arrives by its hash, a pinned onchain release we can reproduce from the source code.
+- The ASP guards the entry only. It can refuse a deposit, but a listed deposit stays listed.
+- An upgrade waits 30 days, enough time to leave before it lands.
+- Your deposit's label is checked once, at its first spend. Later notes carry none. A payee has nothing to date your deposit by.
+- Notes are encrypted with a post-quantum scheme. The chain keeps nothing to decrypt later.
 
 ## Mind the gap
 
