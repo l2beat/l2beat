@@ -82,10 +82,10 @@ export const PQAI_2_POST: Source = {
  *  transactions guide follow. When the spec moves, reread both and move
  *  the pin. */
 const EIP_8141_URL =
-  'https://github.com/ethereum/EIPs/blob/e20631d9bdb1971a07c4670519237f5477c8d6cf/EIPS/eip-8141.md'
+  'https://github.com/ethereum/EIPs/blob/cb3cde07849e7e8066789c44a5cffac3e66cad48/EIPS/eip-8141.md'
 
 export const EIP_8141_SPEC: Source = {
-  label: 'EIP-8141 as of 17 Dec 2026',
+  label: 'EIP-8141 as of 19 Dec 2026',
   href: EIP_8141_URL,
 }
 

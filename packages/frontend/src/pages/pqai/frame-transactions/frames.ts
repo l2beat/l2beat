@@ -88,12 +88,18 @@ const CREATE_ACCESS = 12_000
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
 const MAX_TX_GAS = 16_777_216
-const FRAME_TX_INTRINSIC_COST = 12_000
+const FRAME_TX_INTRINSIC_COST = 9_000
 const FLOOR_GAS_PER_BYTE = 64
+const PROOF_FLOOR_GAS_PER_BYTE = 48
 /** Minimum RLP byte lengths of protocol proof frames (66-to-82-byte claim + proof + RLP framing). */
 const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
   secp256k1: 164,
   leanSphincs: 6_889,
+}
+/** Signature bytes inside protocol proof frames priced at PROOF_FLOOR_GAS_PER_BYTE. */
+const MIN_PROOF_BYTES: Partial<Record<FrameTarget, number>> = {
+  secp256k1: 65,
+  leanSphincs: 6_772,
 }
 const MIN_OTHER_FRAME_RLP_BYTES = 9
 
@@ -263,15 +269,19 @@ function checkStatic(
   }
   const minFloorGas =
     FRAME_TX_INTRINSIC_COST +
-    frames.reduce(
-      (sum, f) =>
+    frames.reduce((sum, f) => {
+      if (f.mode !== 'PROOF') {
+        return sum + MIN_OTHER_FRAME_RLP_BYTES * FLOOR_GAS_PER_BYTE
+      }
+      const rlpBytes =
+        MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES
+      const proofBytes = MIN_PROOF_BYTES[f.target] ?? 0
+      return (
         sum +
-        (f.mode === 'PROOF'
-          ? (MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES)
-          : MIN_OTHER_FRAME_RLP_BYTES),
-      0,
-    ) *
-      FLOOR_GAS_PER_BYTE
+        (rlpBytes - proofBytes) * FLOOR_GAS_PER_BYTE +
+        proofBytes * PROOF_FLOOR_GAS_PER_BYTE
+      )
+    }, 0)
   if (minFloorGas > MAX_TX_GAS) {
     return {
       reason: `Its minimum calldata floor (${formatNumberWithCommas(minFloorGas)} gas) exceeds the ${formatNumberWithCommas(MAX_TX_GAS)}-gas transaction limit.`,
