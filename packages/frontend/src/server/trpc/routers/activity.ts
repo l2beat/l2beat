@@ -15,6 +15,7 @@ import {
   getEthereumActivityChart,
 } from '~/server/features/layer2s/activity/getEthereumActivityChart'
 import { getRecategorisedActivityChart } from '~/server/features/layer2s/activity/getRecategorisedActivityChart'
+import { getLiveRanking } from '~/server/features/layer2s/activity/live/getLiveRanking'
 import {
   getProjectLiveStatus,
   getProjectLiveWindow,
@@ -38,6 +39,7 @@ const liveActivityProcedure = procedure.use(({ next }) => {
 })
 
 export const activityRouter = router({
+  liveRanking: liveActivityProcedure.query(() => getLiveRanking()),
   chart: procedure
     .input(ActivityChartParams)
     .query(async ({ input }) =>
