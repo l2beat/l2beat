@@ -5,6 +5,7 @@ import { getDb } from '~/server/database'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import { rangeToDays } from '~/utils/range/rangeToDays'
@@ -107,7 +108,7 @@ function getMockTvsChartByProjects(
   params: TvsChartByProjectsParams,
 ): TvsChartByProjectsResponse {
   const days = rangeToDays(params.range) ?? 365
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
+  const to = UnixTime.toStartOf(getMockNow(), 'day')
   const from = params.range[0] ?? to - days * UnixTime.DAY
   const resolution = rangeToResolution(params.range)
 

@@ -78,7 +78,7 @@ function getMockProjectDaThroughputChartData({
   includeL2Only,
 }: ProjectDaThroughputChartDataParams): ProjectDaThroughputChartData {
   const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
+  const to = UnixTime.toStartOf(getMockNow(), 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
   const key = ['da-throughput', projectId, String(includeL2Only)]
 

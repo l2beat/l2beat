@@ -4,6 +4,7 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
@@ -217,7 +218,7 @@ function getMockPrivacyFlowsChart(
 ): PrivacyFlowsChartResponse {
   const resolution = rangeToResolution(params.range)
   const days = rangeToDays(params.range) ?? 365
-  const to = UnixTime.toStartOf(UnixTime.now(), resolution)
+  const to = UnixTime.toStartOf(getMockNow(), resolution)
   const from = params.range[0] ?? to - days * UnixTime.DAY
   const key = [...params.projectIds, ...(params.bucketIds ?? [])].sort().join()
   const noise = (...keys: (string | number)[]) =>
