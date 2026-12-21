@@ -21,6 +21,6 @@
     "timeWindowUnit": "m",
     "thresholdComparator": "<",
     "threshold": [1],
-    "filterKuery": "service.name: \"TokenRelationIngestion\" and message: \"Token relation ingestion finished\""
+    "filterKuery": "service.name: \"TokenRelationIngestion\" and message: (\"Token relation ingestion finished\" or \"No new interop transfers to scan\")"
   }
 }

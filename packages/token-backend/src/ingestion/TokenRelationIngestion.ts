@@ -76,7 +76,9 @@ export class TokenRelationIngestion {
     }
 
     if (scanned === 0) {
-      this.logger.debug('No new interop transfers to scan')
+      // At info, as debug logs do not reach Kibana: a rule there fires when
+      // a run logs neither this nor 'Token relation ingestion finished'.
+      this.logger.info('No new interop transfers to scan')
       return
     }
 
