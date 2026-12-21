@@ -1,6 +1,34 @@
 # Checking the cUSDC relay’s role
 
-A replacement relay needs the encryption files, a way to pay the Gateway and fresh responses from the operators. We tested a fresh input on a local fork and checked historical payouts separately.
+The Gateway takes requests directly. One address paid for its own input verification and public decryption, then received 10 USDC on Ethereum. The signature threshold has changed since that withdrawal.
+
+## Check a caller-paid withdrawal
+
+Use the receipts below. Each number links to a transaction in that block. Compare the caller on the Gateway request with the sender on Ethereum. The operators submit the responses separately.
+
+| Action | Gateway request | Gateway response | Ethereum call |
+| --- | --- | --- | --- |
+| Request an unwrap | [3,560,830](https://explorer.mainnet.zama.org/tx/0x413b2c2a4d71436e184f13d981f01d284c4d854b0545390cf6c4b99c415cb47d) | [3,560,831](https://explorer.mainnet.zama.org/tx/0xa472333142ca96a37ca5d6be42f4f1e16f5faf1f7d602aef1fc31ea237493d66) | [26,207,854](https://etherscan.io/tx/0xd77c798bd4cc22d77046d05fae0a8eaa98f947bdb079736d704e441b6df4a86c#eventlog) |
+| Collect the payout | [3,560,847](https://explorer.mainnet.zama.org/tx/0x3f871477c5bf3d6ba3d867416d8cd4f9d59cb17fd337ce3fa90d77ca8ee986d5) | [3,560,851](https://explorer.mainnet.zama.org/tx/0x2b9cbb50342b62b14bb9f6322af6bad807fdd844526541b1a5ffdd96258b9305) | [26,207,856](https://etherscan.io/tx/0x4c41eb98c4e375a27f9865cb1cd6139c1f5397ead2498b689e4a0db3033be85c#eventlog) |
+| Send a separate payment | [3,561,105](https://explorer.mainnet.zama.org/tx/0x90bd8fb9f7549da037745e7b00d5a7caa35ee3217461bdfdd98a6e0ccb818e9e) | [3,561,108](https://explorer.mainnet.zama.org/tx/0x819c70b7dd7f89deb1cb9507372efa567eea015b7a486c34028d668aa282ec41) | [26,207,967](https://etherscan.io/tx/0x10b51f82abed5880843c0605bd34a6c937acf913b81319e3015aa321c9136c43#eventlog) |
+
+1. The same address submitted all three requests and all three Ethereum calls. Check the ZAMA transfers from that address. The two input requests cost 1 ZAMA each and public decryption cost 0.1 ZAMA.
+2. Match input request 132437 and the response by ID. [Rebuild the proof](#reconstruct-the-proofs) and compare it with the input to `unwrap`. Match the unwrap ID to the handle in the public decryption request.
+3. Rebuild the seven-signature decryption proof. Compare the result with `finalizeUnwrap` and the USDC transfer from the wrapper to the caller. Both give 10,000,000 base units.
+4. Repeat the input check for 132449. Its proof matches `confidentialTransfer`. The transfer event alone cannot establish a positive amount.
+
+### Repeat with three signatures
+
+At Ethereum block 26,207,854 the [input verifier](https://etherscan.io/address/0xCe0FC2e05CFff1B719EFF7169f7D80Af770c8EA2#readProxyContract) returned 1 for `getThreshold()`. At 26,670,654 it returned 3. On the [Gateway](https://explorer.mainnet.zama.org/address/0xDE537Be194777A56f8B19d14079E6a78249390ab), `getPriorityCoprocessorTxSender()` returned a nonzero address at 3,560,831 and zero at 5,047,125.
+
+A different payer submitted the following requests on behalf of another address. Both received three signatures. The payer differs from the payer in the [December sample](#reconstruct-the-proofs).
+
+| Request ID | Request | Response | Ethereum block for simulation |
+| --- | --- | --- | --- |
+| 148733 | [3,919,165](https://explorer.mainnet.zama.org/tx/0xae95a9562d0a6b1a87a6e4b06dd4d0a50b89e1bfcca23332cd0834986b6edfa5) | [3,919,168](https://explorer.mainnet.zama.org/tx/0x149eb3620aabf9857d872f5e4e5265ce530f70bc30b6dcb516f71fb9fec1b206) | 26,335,660 |
+| 149261 | [3,930,683](https://explorer.mainnet.zama.org/tx/0x92817c2306d5639c1c5445f97cbe256a1ecbd4b711f8cfd9d988eb75cb6a21cf) | [3,930,686](https://explorer.mainnet.zama.org/tx/0x1d707c3c816badfa417f118be1643e818ef27a8e9fb5d373a09370b975c7a5c3) | 26,340,390 |
+
+Read `contractAddress` and `userAddress` from each `VerifyProofRequest`. Use them as the target and sender of an Ethereum `eth_call`. [Build the input proof](#reconstruct-the-proofs) with the returned handle, all three signatures and the request’s `0x00` extra data. Call `confidentialTransfer(address,bytes32,bytes)` with recipient `0x0000000000000000000000000000000000001234`, that handle and the proof. Repeat at 26,670,654. All four calls returned a 32-byte handle. These are simulations. The 10 USDC payout above is a separate onchain observation.
 
 ## Check the hosted client
 
@@ -103,4 +131,4 @@ Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,0
 3. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for exactly 2.1 ZAMA. Submit both input requests, then call [publicDecryptionRequest](https://explorer.mainnet.zama.org/address/0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) with the third request’s handle array and extra data.
 4. Compare each emitted request with the original. Only the IDs changed. The fee collector gained 1, 1 and 0.1 ZAMA. The payer’s final balance was zero.
 
-These three calls reused historical inputs. We have not funded a new payer across both bridges. A full test also needs fresh operator signatures, a positive recipient balance and a USDC payout on Ethereum.
+These three calls reused historical inputs. They isolate who can pay. The live receipts above show operator responses and a completed withdrawal. We did not send a funded payment.

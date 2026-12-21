@@ -2,6 +2,17 @@
 
 Desktop 0.13.0 [loads a separate Aztec 5.2.0 client](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/generation-v5/source.json). Its [adapter](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/generation-v5/adapter/index.ts#L344-L367) looks up the freeze block by archive root. Using the latest block would give the wrong state.
 
+## Check the direct refund route
+
+[Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) includes a recovery client for the v5 portals. It [serves the passkey policy locally](../zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). Under `resources/web/generations/v5`, compare the 113 files listed in `manifest.json` with their SHA-256 digests. All matched. This bundle uses Aztec 5.2.0, protocol 12 and input hash `7924c2d0bd29`. The older bundle below uses protocol 11.
+
+1. Check the [profile settings](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/config.js#L36-L54). The client can use the bundled profile or one the holder supplies. The profile points to a separate list of deployed contracts. A replacement needs a trusted copy of that list.
+2. Call [probeAccountResiduals](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/migration/probeAccountResiduals.ts#L199-L251) with a test account, a local archive URL and empty holdings. Return HTTP 403 or 503 for the [contract list](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/historicDeployments.ts#L41-L49). Both stopped the scan before it read notes. HTTP 200 reached the parser.
+3. The [withdrawal screen](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet/src/ui/withdraw/OldVersionWithdrawScreen/OldVersionWithdrawScreen.tsx#L219-L232) requires recipient clearance even when you pay gas. The [refund function](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/frozenExitRun.ts#L67-L121) sends each batch through the holder’s Ethereum wallet. This route needs neither the v6 sponsor nor a relay.
+4. Run `runFrozenExit` with one synthetic note of 120 base units and a test Ethereum wallet. Keep [batch selection](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenMetadataMigrationSource.ts#L267-L316) and [nextFrozenSelfRefund](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L803-L831). Substitute test data for note discovery, proof construction and transaction submission. The builder received the wallet address and zero relay tip. One successful receipt recorded 120 refunded units. A reverted receipt recorded none.
+
+The contract still requires the [holder’s authorization and the enclave signature](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L575-L624). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
+
 ## Check the recovery client
 
 Compare `resources/web/generations/v5` in the [Linux AppImage](https://github.com/aztec-labs-eng/zkmoney-public/releases/tag/desktop-v0.13.0) with the [published generation bundle](https://github.com/aztec-labs-eng/zkmoney/releases/tag/source-generations). Choose protocol 11 with input hash `ff7745c01b2a`. All 114 files matched byte for byte. This checks which bundle shipped. It does not establish a reproducible source build.
@@ -93,7 +104,3 @@ Use historical `eth_call` with sender `0x000000000000000000000000000000000000123
 | sUSDS to v6 | [Nested refundFrozenNotes call](https://etherscan.io/tx/0x0525bbf639f7416871a27a104f551cdd6babc0ba1b9f38f2413f59863e47275c) | 26,278,894 | 26,278,895 |
 
 For each row, call the corresponding v5 portal directly. For the nested call, decode the tuple at selector `0x6338e7e7` and re-encode it with the portal ABI. Each call succeeded before settlement and reverted afterward with `RefundNullifierAlreadySpent` (`0x15164f6d`).
-
-## Remaining recovery test
-
-The empty wallet had no v5 notes. The remaining test needs a holder to scan for their own notes, produce a new refund proof and obtain an enclave signature. Run the client without Aztec Labs’ hosted services. Both historical calls above reused existing signatures.
