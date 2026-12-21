@@ -1,7 +1,7 @@
 {
   "name": "interfold",
-  "timestamp": 1797414474,
-  "configHash": "0xda93d66503bf178e3accbc79cc71d6f389d690288e026d0fa77319a88c11f2e5",
+  "timestamp": 1797887004,
+  "configHash": "0x5a5376deee13810bc42918ffd902d193afd0f78a8742b36099c7d9c2b92400d7",
   "entries": [
     {
       "name": "BondedVotes",
@@ -27,7 +27,7 @@
         ],
         "$immutable": true,
         "checkpoints": "eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963",
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
@@ -62,6 +62,52 @@
         "eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E": "BondedVotes"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "AvailReceiptVerifier",
+      "address": "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57",
+      "type": "Contract",
+      "template": "interfold/OpenVmReceiptVerifier",
+      "sourceHashes": [
+        "0x998dd40bdeeba60c8b1998006b3f8f81afbea53b89c700405febe28d85ae2c3d"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable OpenVM receipt verifier that CRISPAztecProgram uses to check that every counted ballot was published on Avail.",
+      "deployerAddress": "eth:0x1b97236cd22a6004e16FF0cCc345D531afb2B8b2",
+      "sinceTimestamp": 1797613751,
+      "sinceBlock": 26658633,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"
+        ],
+        "$immutable": true,
+        "appExeCommit": "0x008ad1f280adcb042c24fc07c8f28da235f010c3425b6a6bd7be934216c9ee4e",
+        "appVmCommit": "0x009034802c4d22df352e22772fc613453a77e387b95479ef296bbef78edc588a",
+        "IMAGE_DOMAIN": "0xdf1553954242540219e25976ce26bf8028509fbf538e020305e4056cdc3bee7b",
+        "imageId": "0x52ea6d8c925fa02f5448567131282a7daed6569fac5db844cb5a0f9165283705",
+        "verifier": "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"
+      },
+      "fieldMeta": {
+        "verifier": {
+          "description": "Immutable generated OpenVM Halo2 verifier that checks the proof."
+        },
+        "appExeCommit": {
+          "description": "Immutable commitment to the OpenVM guest executable whose execution the proof attests.",
+          "type": "CODE_CHANGE"
+        },
+        "appVmCommit": {
+          "description": "Immutable commitment to the OpenVM VM configuration the guest runs on.",
+          "type": "CODE_CHANGE"
+        },
+        "imageId": {
+          "description": "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57": "OpenVmReceiptVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "VotingEscrowGaugeVoter",
@@ -104,13 +150,13 @@
         "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
-        "currentEpochStart": 1796256000,
+        "currentEpochStart": 1797465600,
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "enableUpdateVotingPowerHook": true,
-        "epochId": 1485,
-        "epochStart": 1797465600,
-        "epochVoteEnd": 1797414467,
-        "epochVoteStart": 1797469200,
+        "epochId": 1486,
+        "epochStart": 1798675200,
+        "epochVoteEnd": 1798066800,
+        "epochVoteStart": 1797887003,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
         "GAUGE_ADMIN_ROLE": "0xfda1ae526c1fb38407f23e8b7712f7cfacc146f3e340a04221488331e0d42014",
         "gaugeList": [],
@@ -132,7 +178,7 @@
         "SET_TARGET_CONFIG_PERMISSION_ID": "0x568cc693d84eb1901f8bcecba154cbdef23ca3cf67efc0a0b698528a06c660f7",
         "totalVotingPowerCast": 0,
         "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5",
-        "votingActive": false
+        "votingActive": true
       },
       "fieldMeta": {
         "dao": {
@@ -347,7 +393,6 @@
           "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310",
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28",
-          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E"
         ],
@@ -566,7 +611,7 @@
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5": "32000000000000000000000",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28": "32000000000000000000000",
           "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": 0,
-          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": "32000000000000000000000",
+          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": 0,
           "eth:0x8ED74C5c44DDc65667AD5764c6286dC9785Db6B0": 0,
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984": "32000000000000000000000",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E": "32000000000000000000000"
@@ -587,7 +632,7 @@
         "MIN_EXIT_DELAY": 86400,
         "minTicketBalance": 1,
         "numActiveOperators": 36,
-        "numRegisteredOperators": 42,
+        "numRegisteredOperators": 41,
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
@@ -663,7 +708,7 @@
           "eth:0xAF062fC363c3AE910ec76676346f798792bEB851": "5000000000000000000000",
           "eth:0xba7254CC6c70AE1D99aEa3ecA705E81635aaA988": "5000000000000000000000",
           "eth:0x60cd23981430e4909957EA1fB214E9A21468175A": 0,
-          "eth:0x73F8511492fE99B1d3b230B1015e22db53DaA9a1": "2000000000000000000000",
+          "eth:0x73F8511492fE99B1d3b230B1015e22db53DaA9a1": "8000000000000000000000",
           "eth:0x29a540E858500fd6ee2B68EE63769b0bB0A05CF4": 0,
           "eth:0x3Dedb602A8997B89685803Dff207566C9883FE0F": 0,
           "eth:0x856F8E59dEd8386C57f48a55b007F21F89724CFC": "1000000000000000000000",
@@ -679,14 +724,14 @@
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5": "8000000000000000000000",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28": "5000000000000000000000",
           "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": 0,
-          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": "8000000000000000000000",
+          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": 0,
           "eth:0x8ED74C5c44DDc65667AD5764c6286dC9785Db6B0": 0,
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984": "1000000000000000000000",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E": "1000000000000000000000"
         },
         "ticketPrice": "1000000000000000000000",
         "ticketToken": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
-        "totalCiphernodeBondLiability": "1684184000000000000000000",
+        "totalCiphernodeBondLiability": "1556184000000000000000000",
         "unresolvedCommitteeCount": 0
       },
       "fieldMeta": {
@@ -1157,7 +1202,8 @@
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registeredE3Programs": [
-          "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9"
+          "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b"
         ],
         "requestsPaused": false,
         "slashingManager": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4"
@@ -1700,7 +1746,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 72,
+        "nonce": 83,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2521,7 +2567,7 @@
         ],
         "$immutable": true,
         "checkpoints": "eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963",
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
@@ -2646,7 +2692,7 @@
         "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
-        "currentExitingAmount": "5660491786116698422927055",
+        "currentExitingAmount": "4492936647152205121115163",
         "curve": "eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "decimals": 18,
@@ -2662,8 +2708,8 @@
         "SPLIT_WHITELIST_ANY_ADDRESS": "eth:0x89203EDb30c2eCF12612E709afB87C85a170dA0a",
         "SWEEPER_ROLE": "0xfdecf383ad5026ade6d21db07b04781efb7ede2811d8b5fe299044cc4bb91fc9",
         "token": "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904",
-        "totalLocked": "12333230315323387990222897",
-        "totalVotingPower": "6672738529206689567295842",
+        "totalLocked": "10665954599266979733513955",
+        "totalVotingPower": "6173017952114774612398792",
         "voter": "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0"
       },
       "fieldMeta": {
@@ -3099,7 +3145,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 66,
+        "nonce": 74,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -3143,7 +3189,7 @@
         ],
         "$precompilesIncomplete": true,
         "$upgradeCount": 1,
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "DELEGATION_ADMIN_ROLE": "0xc4a19b785a540c2c44664ee81553e51ce4d2ff785f770bea0ef0e33e9fc2e896",
@@ -3904,6 +3950,94 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "CRISPAztecProgram",
+      "address": "eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b",
+      "type": "Contract",
+      "template": "interfold/CRISPAztecProgram",
+      "sourceHashes": [
+        "0x574292f086ef7d68a2972a0bc7b15050acb84ef9a1d778ef2bdaf08c407a69b2"
+      ],
+      "proxyType": "immutable",
+      "description": "CRISP encrypted-ballot E3 application for polls whose ballots are cast on Aztec. Voters register with a ZKPassport proof of age or nationality. It sends each round to a contract on Aztec, takes the root of the ballots from the Aztec Outbox, checks that an OpenVM tally proof is bound to that root, and decodes the threshold-decrypted tally.",
+      "deployerAddress": "eth:0x1b97236cd22a6004e16FF0cCc345D531afb2B8b2",
+      "sinceTimestamp": 1797615059,
+      "sinceBlock": 26658742,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d",
+          "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a",
+          "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D",
+          "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "allowMockDocuments": false,
+        "availBridge": "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a",
+        "availImageId": "0x52ea6d8c925fa02f5448567131282a7daed6569fac5db844cb5a0f9165283705",
+        "availReceiptVerifier": "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57",
+        "dataAvailabilityVerifier": "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D",
+        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
+        "expectedParamsHash": "0x4f4025982214c2149028270dccc0ad45c24c2441a3496cdf1a29f5d1e1b908c3",
+        "FIELD_MODULUS": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "imageId": "0xf810ab105e2397c44571e876baf278fc55de8202d460dcc97fdbec067c9af06f",
+        "inbox": "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+        "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
+        "l2Program": "0x04d55086268c752c2c2c2bbf6bd42e32843f4018f1b7a0333c4d27791185aa24",
+        "MAX_COUNTRIES": 200,
+        "MAX_INPUTS_PER_ROUND": 65536,
+        "MAX_MIN_AGE": 99,
+        "MAX_MSG_NON_ZERO_COEFFS": 50,
+        "MAX_VOTE_OPTIONS": 10,
+        "MIN_VOTING_DURATION": 3600,
+        "minVotingDuration": 3600,
+        "openVmVerifier": "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330",
+        "outbox": "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+        "outputPipelineBudget": 86400,
+        "owner": "eth:0x0000000000000000000000000000000000000000",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "remoteFinalityWindow": 10800,
+        "rollupVersion": 2070860440,
+        "SECRET_HASH": "0x1f8eff65d91ed781c2e7a28a2ff99b7f7506b7293121b5ffcf3cd339c84d2250",
+        "vectorx": "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d"
+      },
+      "fieldMeta": {
+        "interfold": { "description": "Bound E3 coordinator." },
+        "openVmVerifier": {
+          "description": "Immutable OpenVM receipt verifier of the tally proof.",
+          "type": "CODE_CHANGE"
+        },
+        "imageId": {
+          "description": "OpenVM image ID of the tally program, copied from the receipt verifier. It must agree with the protocol ciphertext verifier for successful completion.",
+          "type": "CODE_CHANGE"
+        },
+        "availReceiptVerifier": {
+          "description": "Immutable OpenVM receipt verifier of the proof that every counted ballot was published on Avail.",
+          "type": "CODE_CHANGE"
+        },
+        "availImageId": {
+          "description": "Immutable image ID of the program that proves the ballots were published on Avail.",
+          "type": "CODE_CHANGE"
+        },
+        "l2Program": {
+          "description": "Aztec contract that registers voters and collects ballots. It is set once and cannot change.",
+          "type": "CODE_CHANGE"
+        },
+        "inbox": {
+          "description": "Aztec Inbox that carries rounds to the Aztec contract. The Aztec rollup is outside this discovery perimeter."
+        },
+        "outbox": {
+          "description": "Aztec Outbox that carries ballot roots back. The Aztec rollup is outside this discovery perimeter."
+        }
+      },
+      "implementationNames": {
+        "eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b": "CRISPAztecProgram"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xAF062fC363c3AE910ec76676346f798792bEB851",
       "type": "EOA",
       "proxyType": "EOA"
@@ -4027,7 +4161,7 @@
         ],
         "$immutable": true,
         "$precompilesIncomplete": true,
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "eip712Domain": {
@@ -4041,7 +4175,7 @@
         },
         "name": "Interfold Ticket Token",
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "payableBalance": "100000000000000000000000",
+        "payableBalance": "82000000000000000000000",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "pendingRegistry": "eth:0x0000000000000000000000000000000000000000",
         "pendingRegistryActivationTime": 0,
@@ -4049,7 +4183,7 @@
         "REGISTRY_CHANGE_DELAY": 86400,
         "registryLocked": true,
         "symbol": "tFOLD",
-        "totalSupply": "142000000000000000000000",
+        "totalSupply": "140000000000000000000000",
         "underlying": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
       },
       "fieldMeta": {
@@ -4083,11 +4217,6 @@
     },
     {
       "address": "eth:0xC3F8EBC47A4C47D91b643a4C64d34eA7B2584260",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -4240,7 +4369,7 @@
         "MAX_COMMITTEE_PUBLIC_KEY_BYTES": 524288,
         "MAX_SORTITION_SUBMISSION_WINDOW": 86400,
         "MIN_SORTITION_SUBMISSION_WINDOW": 60,
-        "numCiphernodes": 42,
+        "numCiphernodes": 41,
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingAccusationVoteValidity": 0,
         "pendingAccusationVoteValidityAt": 0,
@@ -4290,11 +4419,10 @@
           "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310",
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28",
-          "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E"
         ],
-        "root": "4176201229989098267999945204702831858825099022079631713633187033542615285533",
+        "root": "16176000252252377756897196882562198765307503533145642442203030260274835673745",
         "slashingManager": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
         "sortitionSubmissionWindow": 600,
         "TREE_DEPTH": 20,
@@ -4401,24 +4529,24 @@
         "$upgradeCount": 1,
         "checkpointInterval": 604800,
         "CLOCK_ADMIN_ROLE": "0x440d025ee487c9fe654894f3750aeb18132e334d52d7a9c0a3f6a5c77450a9b5",
-        "currentEpoch": 1485,
+        "currentEpoch": 1486,
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
-        "elapsedInEpoch": 1158467,
+        "elapsedInEpoch": 421403,
         "epochDuration": 1209600,
-        "epochNextCheckpointIn": 51133,
-        "epochNextCheckpointTs": 1797465600,
-        "epochPrevCheckpointElapsed": 553667,
-        "epochPrevCheckpointTs": 1796860800,
-        "epochStartsIn": 51133,
-        "epochStartTs": 1797465600,
-        "epochVoteEndsIn": 0,
-        "epochVoteEndTs": 1797414467,
-        "epochVoteStartsIn": 54733,
-        "epochVoteStartTs": 1797469200,
+        "epochNextCheckpointIn": 183397,
+        "epochNextCheckpointTs": 1798070400,
+        "epochPrevCheckpointElapsed": 421403,
+        "epochPrevCheckpointTs": 1797465600,
+        "epochStartsIn": 788197,
+        "epochStartTs": 1798675200,
+        "epochVoteEndsIn": 179797,
+        "epochVoteEndTs": 1798066800,
+        "epochVoteStartsIn": 0,
+        "epochVoteStartTs": 1797887003,
         "implementation": "eth:0xEC0162045B44C5506954E3A04dbbcdfe39f64f21",
         "voteDuration": 604800,
         "voteWindowBuffer": 3600,
-        "votingActive": false
+        "votingActive": true
       },
       "fieldMeta": {
         "dao": {
@@ -4705,7 +4833,7 @@
           "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F"
         ],
         "$immutable": true,
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "registry": "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F"
       },
@@ -4869,7 +4997,7 @@
         "CCA_END": 1783692000,
         "CCA_START": 1783346400,
         "CLAIM_SOURCE": "eth:0x687Cc38d8279dF3352b64cF3EC1fe8e033933595",
-        "clock": 1797414467,
+        "clock": 1797887003,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -5051,7 +5179,7 @@
         "CURVE_ADMIN_ROLE": "0x065385aea91ea94bccc193b44dcdc1da3bcab7e7328692e0b12cda00df64eac4",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
-        "globalPointLatestIndex": 206,
+        "globalPointLatestIndex": 211,
         "implementation": "eth:0x59417A78C133a6Fddf8a3b5e751378aF8d42e249",
         "maxTime": 62899200,
         "warmupPeriod": 0
@@ -5187,7 +5315,7 @@
         "LOCK_ADMIN_ROLE": "0x54e26bc44f032b9c63f050973076cd279ea75ee2dceeaee6367075804fd03838",
         "name": "Vote Escrow FOLD",
         "symbol": "veFOLD",
-        "totalSupply": 171,
+        "totalSupply": 159,
         "WHITELIST_ANY_ADDRESS": "eth:0x95A53aa925FDd6f1733830EbB7A586B33CbD4355"
       },
       "fieldMeta": {
@@ -5497,6 +5625,21 @@
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable",
       "function withdraw(uint256 _amount)"
+    ],
+    "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57": [
+      "constructor(address verifier_, bytes32 appExeCommit_, bytes32 appVmCommit_)",
+      "error InvalidAppCommitment()",
+      "error InvalidProofDataLength()",
+      "error InvalidSealEncoding()",
+      "error InvalidSealVersion()",
+      "error InvalidVerifier()",
+      "error WrongImageId()",
+      "function IMAGE_DOMAIN() view returns (bytes32)",
+      "function appExeCommit() view returns (bytes32)",
+      "function appVmCommit() view returns (bytes32)",
+      "function imageId() view returns (bytes32)",
+      "function verifier() view returns (address)",
+      "function verify(bytes seal, bytes32 expectedImageId, bytes32 expectedJournalDigest) view"
     ],
     "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0": [
       "constructor(address _logic, bytes _data) payable",
@@ -7561,6 +7704,128 @@
       "error VerificationKeyConfigurationMismatch()",
       "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
+    "eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b": [
+      "constructor(address _initialOwner, address _openVmVerifier, bytes32 _imageId, address _dataAvailabilityVerifier, uint256 _minVotingDuration, uint256 _remoteFinalityWindow, uint256 _outputPipelineBudget, tuple(address availReceiptVerifier, bytes32 availImageId, address availBridge, address vectorx) _avail, tuple(address inbox, address outbox, uint256 rollupVersion) _aztec, bool _allowMockDocuments, bytes32 _expectedParamsHash)",
+      "error AvailGuestNotDistinct()",
+      "error AvailImageIdMismatch()",
+      "error AvailReceiptVerifierAddressZero()",
+      "error BridgeVectorXChanged()",
+      "error CallerNotAuthorized()",
+      "error CiphertextVerifierMismatch(address ciphertextVerifier)",
+      "error CommitteeKeyAlreadyRelayed(uint256 e3Id)",
+      "error ComputeWindowTooShort(uint256 e3Id, uint256 computeWindow, uint256 required)",
+      "error CoverMissing()",
+      "error CreditsExceedPlaintextModulus(uint256 credits, uint256 plaintextModulus)",
+      "error DataAvailabilityHashMismatch(bytes32 expected, bytes32 actual)",
+      "error E3AlreadyInitialized()",
+      "error E3NotAssignedToProgram(uint256 e3Id)",
+      "error E3NotOfBoundInterfold(uint256 e3Id)",
+      "error EmptyInputWindow(uint256 e3Id, uint256 start, uint256 end)",
+      "error InboxAddressZero()",
+      "error InputCountExceedsLimit(uint256 e3Id, uint256 numInputs, uint256 limit)",
+      "error InputRootAlreadySubmitted(uint256 e3Id)",
+      "error InputRootNotSubmitted(uint256 e3Id)",
+      "error InputsLiveOnRemoteChain()",
+      "error InterfoldAddressZero()",
+      "error InterfoldAlreadyBound()",
+      "error InterfoldNotContract()",
+      "error InvalidAvailBridge()",
+      "error InvalidComputeContext()",
+      "error InvalidCountries()",
+      "error InvalidCredits()",
+      "error InvalidDataAvailabilityVerifier()",
+      "error InvalidExpectedParamsHash()",
+      "error InvalidImageId()",
+      "error InvalidInputRoot()",
+      "error InvalidL2Program()",
+      "error InvalidMinAge(uint256 minAge)",
+      "error InvalidMinVotingDuration(uint256 minVotingDuration)",
+      "error InvalidNationalityCommitment(uint256 commitment)",
+      "error InvalidNationalityMode(uint256 mode)",
+      "error InvalidNumOptions()",
+      "error InvalidRoundId(uint256 roundId)",
+      "error InvalidTallyLength()",
+      "error InvalidVectorX()",
+      "error KeyNotPublished(uint256 e3Id)",
+      "error L2ProgramAlreadySet()",
+      "error L2ProgramNotSet()",
+      "error MainnetRequiresTimingChecks()",
+      "error MockDocumentsNotAllowed()",
+      "error MockDocumentsOnMainnet()",
+      "error NonCanonicalProof()",
+      "error OpenVmVerifierAddressZero()",
+      "error OutboxAddressZero()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error ProgramNotRegistered()",
+      "error RangeNotCommitted(bytes32 rangeHash, bytes32 commitment)",
+      "error RangesNotAscending()",
+      "error RollupVersionMismatch(uint256 expected, uint256 inboxVersion, uint256 outboxVersion)",
+      "error StringsInsufficientHexLength(uint256 value, uint256 length)",
+      "error TooManyRanges(uint256 count)",
+      "error UnexpectedParamsHash(bytes32 expected, bytes32 actual)",
+      "error VotingStartsBeforeKeyDeadline(uint256 e3Id, uint256 earliestStart, uint256 actualStart)",
+      "error VotingWindowTooShort(uint256 e3Id, uint256 votingStartsAt, uint256 votingEndsAt, uint256 required)",
+      "event CommitteeKeyRelayed(uint256 indexed e3Id, bytes32 committeePublicKey)",
+      "event InputRootSubmitted(uint256 indexed e3Id, uint256 inputRoot, uint256 numInputs)",
+      "event InterfoldBound(address indexed interfold)",
+      "event L1ToL2MessageSent(uint256 indexed e3Id, bytes32 content, bytes32 leaf, uint256 index)",
+      "event L2ProgramSet(bytes32 indexed l2Program)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event RoundConfigSent(uint256 indexed e3Id, bytes32 content)",
+      "event RoundRules(uint256 indexed e3Id, uint256 minAge, bool allowMockDocuments, uint8 nationalityMode, string[] countries, uint256 nationalityCommitment)",
+      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
+      "function FIELD_MODULUS() view returns (uint256)",
+      "function MAX_COUNTRIES() view returns (uint256)",
+      "function MAX_INPUTS_PER_ROUND() view returns (uint256)",
+      "function MAX_MIN_AGE() view returns (uint256)",
+      "function MAX_MSG_NON_ZERO_COEFFS() view returns (uint256)",
+      "function MAX_VOTE_OPTIONS() view returns (uint256)",
+      "function MIN_VOTING_DURATION() view returns (uint256)",
+      "function SECRET_HASH() view returns (bytes32)",
+      "function acceptOwnership()",
+      "function allowMockDocuments() view returns (bool)",
+      "function availBridge() view returns (address)",
+      "function availImageId() view returns (bytes32)",
+      "function availReceiptVerifier() view returns (address)",
+      "function bindInterfold(address _interfold)",
+      "function censusLimitOf(uint256 e3Id) view returns (uint256)",
+      "function dataAvailabilityVerifier() view returns (address)",
+      "function decodeTally(uint256 e3Id) view returns (uint256[] votes)",
+      "function e3IdOf(uint256 roundId) view returns (uint256)",
+      "function earliestVotingStart() view returns (uint256)",
+      "function expectedParamsHash() view returns (bytes32)",
+      "function getParamsHash(uint256 e3Id) view returns (bytes32)",
+      "function getRound(uint256 e3Id) view returns (tuple(bytes32 paramsHash, uint256 numOptions, uint256 inputLimit, bool keyRelayed, bool rootSubmitted, uint256 inputRoot, uint256 numInputs))",
+      "function imageId() view returns (bytes32)",
+      "function inbox() view returns (address)",
+      "function interfold() view returns (address)",
+      "function l2Program() view returns (bytes32)",
+      "function minVotingDuration() view returns (uint256)",
+      "function openVmVerifier() view returns (address)",
+      "function outbox() view returns (address)",
+      "function outputPipelineBudget() view returns (uint256)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function publishCommitteeKey(uint256 e3Id)",
+      "function publishInput(uint256, bytes) pure",
+      "function remoteFinalityWindow() view returns (uint256)",
+      "function remoteRoundId(uint256 e3Id) pure returns (uint256)",
+      "function renounceOwnership()",
+      "function rollupVersion() view returns (uint256)",
+      "function scopeHashOf(uint256 e3Id) view returns (uint256)",
+      "function scopeOf(uint256 e3Id) view returns (string)",
+      "function setL2Program(bytes32 _l2Program)",
+      "function sha256ToField(bytes data) pure returns (bytes32)",
+      "function submitInputRoot(uint256 e3Id, uint256 inputRoot, uint256 numInputs, uint256 epoch, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path)",
+      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function validate(uint256 e3Id, uint256, bytes e3ProgramParams, bytes, bytes customParams) returns (bytes32)",
+      "function vectorx() view returns (address)",
+      "function verify(uint256 e3Id, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)",
+      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)"
+    ],
     "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330": [
       "constructor(address verifier_, bytes32 appExeCommit_, bytes32 appVmCommit_)",
       "error InvalidAppCommitment()",
@@ -8406,6 +8671,7 @@
     "interfold/BondingRegistry": "0xfb0a79dcd5f386f65949470f906c196a59a3b3827bcb58fbf9d26f39e16d2e1c",
     "interfold/ChainlinkVrfRandomnessProvider": "0x288e9d662bd6ec1b644494a31643f7d25d2a5a73db51bb110028ecde018d07ce",
     "interfold/CiphernodeRegistry": "0x6c668ca0f4158f5a849e6dfcf1e4d686a5a994312f133a50c01e7bc97c0b7865",
+    "interfold/CRISPAztecProgram": "0x9dccdc4de29552ede79d6786df8bb987911ebfbdfd0cc33adafe82d8456820ec",
     "interfold/CRISPProgramOpenVm": "0x20c8e5f718f43170d6a31408c745f042341cc5ade641c65ef5c6c1e8c17d54d9",
     "interfold/CrispVoting": "0x2e77bd08460dd06f751df79cf12ac20500e91ca3ce0bbebd774cee6eed0e7bbd",
     "interfold/DecryptionAggregatorVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -8434,8 +8700,8 @@
     "zama/GovCore": "0xd23019ed0b17920b8f219de9ded254b4bf3befa1fdb55f092019d6c1c15ad739",
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
-  "usedBlockNumbers": { "ethereum": 26642085 },
-  "permissionsConfigHash": "0x1a662fc75cbeee5814c6e6b9bd2a873738554e0e64c96cb1014d279e73f97efe",
+  "usedBlockNumbers": { "ethereum": 26681325 },
+  "permissionsConfigHash": "0xfd4feb0931c5e41ceb25e2db8904de3aeb3b546c2c57b84e9e1db992cbcff87e",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [
@@ -11857,16 +12123,6 @@
       ]
     },
     "eth:0xba7254CC6c70AE1D99aEa3ecA705E81635aaA988": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-          "description": "be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.",
-          "role": ".registeredCiphernodes"
-        }
-      ]
-    },
-    "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": {
       "receivedPermissions": [
         {
           "permission": "interact",

@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xf99077731882145fe2464a6cdfc2b51832e19632
+
+# Diff at Mon, 21 Dec 2026 20:58:59 GMT:
+
+- id: 9f417b8a
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797414801
+- current timestamp: 1797886677
+
+## Description
+
+New signaling proposal on how to split yield and buybacks. It executes no call and leaves the pool untouched.
+
+## Watched changes
+
+```diff
+    contract Moloch (eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E) [majeur/Moloch] {
+    +++ description: DAO of the Majeur framework. Holders of its shares vote on arbitrary calls, which the contract executes after the timelock. A proposal passes as soon as the quorum has voted with more votes for than against. Members can burn shares or loot for a pro-rata part of the treasury while ragequit is on.
+      values.getProposalCount:
+-        26
++        27
+    }
+```
+
 Generated with discovered.json: 0x19e101aee1d34b49ab485fed53b6084f48cc28a7
 
 # Diff at Mon, 14 Dec 2026 17:53:22 GMT:
