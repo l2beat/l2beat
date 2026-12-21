@@ -3,6 +3,7 @@ import { EthereumAddress, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { RosetteValue } from '~/components/rosette/types'
+import { env } from '~/env'
 import { absolutizeLinks } from './markdown'
 import { renderProjectMarkdown } from './renderProjectMarkdown'
 import { renderProjectSection } from './renderProjectSection'
@@ -430,6 +431,66 @@ describe(renderProjectSection.name, () => {
     expect(markdown).toInclude(
       '### [2026-08-29 10:40 UTC](https://ethbeat.org/layer2s/projects/arbitrum?update=update-1) (high severity, 3 changes)\n\nUpgraded the bridge.',
     )
+  })
+
+  describe('PQ-related labels', () => {
+    const original = env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+    afterEach(() => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = original
+    })
+
+    const renderBoth = () =>
+      [
+        render({
+          type: 'MilestonesAndIncidentsSection',
+          props: {
+            id: 'milestones-and-incidents',
+            title: 'Milestones & incidents',
+            milestones: [
+              {
+                type: 'general',
+                title: 'Proofs move to BLS12-381',
+                url: 'https://example.com/step',
+                date: '2026-12-10T00:00:00Z',
+                postQuantum: { updateId: 'update-1' },
+              },
+            ],
+          },
+        }),
+        render({
+          type: 'UpdatesSection',
+          props: {
+            id: 'updates',
+            title: 'Updates',
+            projectId: ProjectId('arbitrum'),
+            updates: [
+              {
+                id: 'update-1',
+                date: '2026-09-01',
+                timestamp: UnixTime(1_788_000_000),
+                description: 'New verifier.',
+                isHighSeverity: false,
+                changeCount: 3,
+                postQuantum: true,
+              },
+            ],
+          },
+        }),
+      ].join('\n')
+
+    it('mark a milestone and the update it names', () => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = true
+      const markdown = renderBoth()
+      expect(markdown).toInclude(
+        '- 2026-12-10 (PQ-related): [Proofs move to BLS12-381](https://example.com/step).',
+      )
+      expect(markdown).toInclude('(PQ-related, 3 changes)')
+    })
+
+    it('are left out without the PQAI page, as on the HTML page', () => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = false
+      expect(renderBoth()).not.toInclude('PQ-related')
+    })
   })
 
   it('carries the liveness anomalies and tracked transactions around the chart', () => {

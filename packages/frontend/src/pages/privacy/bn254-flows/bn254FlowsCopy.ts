@@ -31,7 +31,7 @@ export const BN254_FLOWS_LIVE_NOTE =
 
 /** Only for the page: its markdown has no charts. */
 export const BN254_FLOWS_CHARTS_NOTE =
-  'Charts ending today include live data when available. Shaded periods exclude flows from protocols marked “Hourly data” after the last hour indexed for all protocols. The dashed lines show deposits and withdrawals so far in the current hour, six-hour period or day.'
+  'Charts ending today include live data when available. Deposits and withdrawals since the last hourly figures leave out protocols marked “Hourly data”. Without live data, shaded periods are not yet indexed for every protocol. The dashed lines show deposits and withdrawals so far in the current hour, six-hour period or day.'
 
 /** Only for the page: its markdown has no single flows. */
 export const BN254_RECENT_FLOWS_NOTE =

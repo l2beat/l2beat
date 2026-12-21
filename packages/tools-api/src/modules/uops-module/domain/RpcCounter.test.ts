@@ -16,6 +16,7 @@ import {
 } from '@l2beat/shared/uops'
 import { type Block, EthereumAddress, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import { encodeFunctionData, parseAbi } from 'viem'
 import type {
   CountedBlock,
   CountedOperation,
@@ -324,6 +325,27 @@ describe(RpcCounter.name, () => {
         includesUnknown: false,
         details: mockOperation,
       })
+    })
+
+    // Why: the backend counts a batch with no calls as the one transaction
+    // it is, and this page is where its counts are checked by hand.
+    it('counts a batch with no calls as one operation, like the backend', () => {
+      const abi = parseAbi([
+        'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+      ])
+      const call = { target: MULTICALL_V3, callData: '0x12345678' } as const
+      const count = (calls: (typeof call)[]) =>
+        new RpcCounter().mapTransaction({
+          from: 'tx.from',
+          to: MULTICALL_V3,
+          hash: 'tx.hash',
+          data: encodeFunctionData({ abi, args: [false, calls] }),
+          type: '2',
+        }).operationsCount
+
+      expect([count([]), count([call]), count([call, call, call])]).toEqual([
+        1, 1, 3,
+      ])
     })
 
     it('should map ERC20Router txs', () => {

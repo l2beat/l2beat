@@ -57,6 +57,7 @@ export class StoredBlockSource implements ActivityBlockSource {
         timestamp: block.timestamp,
         txsCount: block.count,
         uopsCount: block.uopsCount,
+        ...(block.unreadUops && { unreadUops: block.unreadUops }),
       })),
       ...fetched.flat(),
     ].sort((a, b) => a.number - b.number)

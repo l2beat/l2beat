@@ -5,6 +5,10 @@ import type {
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
+import type {
+  PostQuantumEvidence,
+  PostQuantumStatus,
+} from '~/server/features/post-quantum/getPostQuantumProgress'
 import type { ChartRangePredefinedOption } from '~/utils/range/range'
 
 /**
@@ -39,6 +43,32 @@ export const POST_QUANTUM_CHART_CLASS_NAME =
 /** The charts' anchor: the guide's precompile figure links to it, and on
  *  phones it switches the tabs to the activity chart. */
 export const POST_QUANTUM_ACTIVITY_CHART_ID = 'precompile-activity'
+
+/** In the Progress feed's tooltip, and over the list on the markdown page. */
+export const POST_QUANTUM_PROGRESS_DESCRIPTION =
+  'Steps projects have taken off cryptography a quantum computer could break. A step does not make a project quantum-safe, so each is shown with where its project stands today.'
+
+/** Where a project stands today, whatever its steps were. */
+export const POST_QUANTUM_STATUS_LABELS: Record<PostQuantumStatus, string> = {
+  vulnerable: 'Still quantum-vulnerable',
+  migrated: 'Migrated',
+  unconfirmed: 'Migration unconfirmed',
+}
+
+export const POST_QUANTUM_EVIDENCE_LABELS: Record<
+  PostQuantumEvidence['type'],
+  string
+> = {
+  update: 'Onchain update',
+  source: 'Source',
+}
+
+/** E.g. "8 steps by 6 projects". */
+export function formatProgressCount(progress: { slug: string }[]) {
+  const steps = progress.length
+  const projects = new Set(progress.map((step) => step.slug)).size
+  return `${steps} ${steps === 1 ? 'step' : 'steps'} by ${projects} ${projects === 1 ? 'project' : 'projects'}`
+}
 
 export const POST_QUANTUM_ACTIVITY_TITLE =
   'Transactions using selected cryptographic precompiles'

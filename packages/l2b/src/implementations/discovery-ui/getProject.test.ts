@@ -187,6 +187,259 @@ describe(getProject.name, () => {
     })
     expect(byAddress.get(plainContract)).toEqual(undefined)
   })
+
+  it('includes derived contract mutability verdicts with resolved addresses', () => {
+    const coreAddress = ChainSpecificAddress.random()
+    const verifierAddress = ChainSpecificAddress.random()
+    const govAddress = ChainSpecificAddress.random()
+
+    const configReader = mockConfigReader(
+      [
+        {
+          ...discovery(PROJECT, [
+            {
+              type: 'Contract',
+              name: 'Core',
+              address: coreAddress,
+              proxyType: 'immutable',
+              values: {
+                $bytecodeAddresses: [],
+                gov: govAddress,
+                verifier: verifierAddress,
+              },
+            },
+            {
+              type: 'Contract',
+              name: 'Verifier',
+              address: verifierAddress,
+              proxyType: 'immutable',
+              values: {
+                $bytecodeAddresses: [],
+              },
+            },
+            eoa('Gov', govAddress),
+          ]),
+          permissionsConfigHash: Hash256.ZERO,
+          permissions: {
+            [govAddress]: {
+              receivedPermissions: [
+                {
+                  permission: 'interact',
+                  from: coreAddress,
+                  role: '.gov',
+                },
+              ],
+            },
+          },
+        },
+      ],
+      {
+        [PROJECT]: {
+          [coreAddress.toString()]: {
+            retirement: { kind: 'user', reason: 'Holds user funds.' },
+          },
+          [verifierAddress.toString()]: {
+            retirement: { kind: 'protocol' },
+          },
+        },
+      },
+      {
+        [PROJECT]: {
+          [coreAddress.toString()]: {
+            fields: {
+              gov: {
+                permissions: [
+                  {
+                    type: 'interact',
+                    delay: 0,
+                    mutates: ['verifier'],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    )
+
+    const response = getProject(configReader, mockTemplateService(), PROJECT)
+    const byAddress = new Map(
+      response.entries[0]?.discoveredContracts.map((c) => [
+        c.address,
+        c.mutability,
+      ]),
+    )
+
+    expect(byAddress.get(coreAddress)).toEqual({
+      verdict: 'immutable',
+      blockedBy: [
+        {
+          type: 'address',
+          name: 'Core',
+          address: coreAddress,
+          addressType: 'Untemplatized',
+        },
+      ],
+    })
+    expect(byAddress.get(verifierAddress)).toEqual({
+      verdict: 'replaceable',
+      replacedVia: [
+        {
+          via: {
+            type: 'address',
+            name: 'Core',
+            address: coreAddress,
+            addressType: 'Untemplatized',
+          },
+          field: 'verifier',
+          operation: 'overwrite',
+          actors: [
+            {
+              type: 'address',
+              name: 'Gov',
+              address: govAddress,
+              addressType: 'EOA',
+            },
+          ],
+        },
+      ],
+    })
+  })
+
+  it('marks mutability targets excluded from the response as Unknown while keeping their names', () => {
+    const rootAddress = ChainSpecificAddress.random()
+    const coreAddress = ChainSpecificAddress.random()
+    const verifierAddress = ChainSpecificAddress.random()
+    const govAddress = ChainSpecificAddress.random()
+
+    const configReader = mockConfigReader(
+      [
+        {
+          ...discovery(PROJECT, [
+            {
+              type: 'Contract',
+              name: 'Root',
+              address: rootAddress,
+              proxyType: 'immutable',
+              values: {
+                $bytecodeAddresses: [],
+                verifier: verifierAddress,
+              },
+            },
+            reference(verifierAddress, SHARED),
+          ]),
+          permissionsConfigHash: Hash256.ZERO,
+          modelledAgainst: { [SHARED]: Hash256.ZERO },
+          permissions: {
+            [govAddress]: {
+              receivedPermissions: [
+                {
+                  permission: 'interact',
+                  from: coreAddress,
+                  role: '.gov',
+                },
+              ],
+            },
+          },
+        },
+        {
+          ...discovery(SHARED, [
+            {
+              type: 'Contract',
+              name: 'Core',
+              address: coreAddress,
+              proxyType: 'immutable',
+              values: {
+                $bytecodeAddresses: [],
+                gov: govAddress,
+                verifier: verifierAddress,
+              },
+            },
+            {
+              type: 'Contract',
+              name: 'Verifier',
+              address: verifierAddress,
+              proxyType: 'immutable',
+              values: {
+                $bytecodeAddresses: [],
+              },
+            },
+            eoa('Gov', govAddress),
+          ]),
+          permissionsConfigHash: Hash256.ZERO,
+        },
+      ],
+      {
+        [PROJECT]: {
+          [rootAddress.toString()]: {
+            retirement: { kind: 'user', reason: 'Holds user funds.' },
+          },
+        },
+        [SHARED]: {
+          [coreAddress.toString()]: {
+            retirement: { kind: 'user', reason: 'Holds user funds.' },
+          },
+          [verifierAddress.toString()]: {
+            retirement: { kind: 'protocol' },
+          },
+        },
+      },
+      {
+        [PROJECT]: {
+          [rootAddress.toString()]: {
+            dependencies: {
+              verifier: false,
+            },
+          },
+        },
+        [SHARED]: {
+          [coreAddress.toString()]: {
+            fields: {
+              gov: {
+                permissions: [
+                  {
+                    type: 'interact',
+                    delay: 0,
+                    mutates: ['verifier'],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    )
+
+    const response = getProject(configReader, mockTemplateService(), PROJECT)
+    const sharedChain = response.entries.find((e) => e.project === SHARED)
+    const verifier = sharedChain?.discoveredContracts.find(
+      (c) => c.address === verifierAddress,
+    )
+
+    expect(verifier?.mutability).toEqual({
+      verdict: 'replaceable',
+      replacedVia: [
+        {
+          via: {
+            type: 'address',
+            name: 'Core',
+            address: coreAddress,
+            addressType: 'Unknown',
+          },
+          field: 'verifier',
+          operation: 'overwrite',
+          actors: [
+            {
+              type: 'address',
+              name: 'Gov',
+              address: govAddress,
+              addressType: 'Unknown',
+            },
+          ],
+        },
+      ],
+    })
+  })
 })
 
 function addressesOf(chain: {
@@ -203,10 +456,8 @@ function addressesOf(chain: {
 
 function mockConfigReader(
   discoveries: DiscoveryOutput[],
-  colorOverrides: Record<
-    string,
-    Record<string, { critical?: true | { untilTimestamp: number } }>
-  > = {},
+  colorOverrides: Record<string, Record<string, unknown>> = {},
+  permissionOverrides: Record<string, Record<string, unknown>> = {},
 ): ConfigReader {
   const byName = new Map(discoveries.map((x) => [x.name, x]))
   return mockObject<ConfigReader>({
@@ -221,14 +472,16 @@ function mockConfigReader(
         name,
         structure: { name, initialAddresses: [] },
         color: { name, overrides: colorOverrides[name] },
+        permission: { name, overrides: permissionOverrides[name] },
       } as unknown as ConfigRegistry),
   })
 }
 
-// No entry under test declares a template, so only the color lookup is hit.
+// No entry under test declares a template, so only the color and permission lookups are hit.
 function mockTemplateService(): TemplateService {
   return mockObject<TemplateService>({
     loadContractTemplateColor: () => ({ fields: {}, manualSourcePaths: {} }),
+    loadContractPermissionTemplate: () => ({ fields: {} }),
   })
 }
 
