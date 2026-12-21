@@ -304,7 +304,12 @@ describe(TokenIngestionLoop.name, () => {
       // rules/tokendb/ingestion-loop-down.json counts this message
       expect(forLogger.info).toHaveBeenOnlyCalledWith(
         'Token ingestion queue drain finished',
-        expect.subset({ processed: 0, limitReached: false }),
+        expect.subset({
+          processed: 0,
+          limitReached: false,
+          // rules/tokendb/ingestion-loop-slower-than-75-of-its-interval.json divides durationMs by it
+          intervalMs: 60_000,
+        }),
       )
     })
 

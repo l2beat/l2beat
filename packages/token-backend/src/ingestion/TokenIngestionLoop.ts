@@ -209,6 +209,9 @@ export class TokenIngestionLoop {
       outcomes: summary.outcomeCounts,
       reprocessedAddressesCount: summary.reprocessedAddressesCount,
       durationMs: summary.durationMs,
+      // A Kibana rule divides durationMs by it, and 'Started' logs it only
+      // once per start.
+      intervalMs: this.config.intervalMs,
     }
 
     if (summary.limitReached) {
