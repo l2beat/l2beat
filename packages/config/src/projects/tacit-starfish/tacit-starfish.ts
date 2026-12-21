@@ -306,7 +306,7 @@ export const tacitStarfish: ScalingProject = {
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
-      description: `If the leader leaves a spend out, a user can force it through Ethereum. Blocks must include it after ${forceDelay}, and after ${forceOpenDelay} anyone with both provers can submit a block including it. If no block lands for ${skipAfter}, the next block may skip it and the user must resubmit; consecutive skips double the required stall (7, 14 and 28 days), so at most three skips are possible before the 30-day freeze opens.`,
+      description: `If the leader leaves a spend out, a user can force it through Ethereum. Blocks must include it after ${forceDelay}, and after ${forceOpenDelay} anyone with both provers can submit a block including it. If no block lands for ${skipAfter}, the next block may skip it and the user must resubmit; consecutive skips double the required stall (7, 14 and 28 days, capping skips at three before the 30-day freeze opens), while a flooded queue served slowly can stretch the freeze wait up to 365 days.`,
     },
     proposerFailure: {
       ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),
