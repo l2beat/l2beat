@@ -2,12 +2,19 @@ import {
   EIP_7821_TRANSACTION_SELECTOR,
   EIP712_methods,
   EIP7821_methods,
+  ENTRY_POINT_0_7_0_ARBITRUM_COPY,
+  ENTRY_POINT_0_7_0_BASE_COPY,
+  ENTRY_POINT_0_7_0_POLYGON_FORWARDER,
   ENTRY_POINT_ADDRESS_0_6_0,
   ENTRY_POINT_ADDRESS_0_7_0,
   ENTRY_POINT_ADDRESS_0_8_0,
+  ENTRY_POINT_ADDRESS_0_9_0,
+  ENTRY_POINT_ADDRESSES,
   ERC20ROUTER_methods,
   ERC20ROUTER_TRANSACTION_SELECTOR,
   ERC4337_methods,
+  GATED_MULTICALL_V3_WORLDCHAIN,
+  GATED_MULTICALL_V3_XAI,
   isEip712,
   isEip7821,
   isErc20Router,
@@ -21,6 +28,8 @@ import {
   type Operation,
   SAFE_EXEC_TRANSACTION_SELECTOR,
   SAFE_MULTI_SEND_CALL_ONLY_1_3_0,
+  SAFE_MULTI_SEND_CALL_ONLY_1_4_1,
+  SAFE_MULTI_SEND_CALL_ONLY_1_5_0,
   SAFE_methods,
   WHITEBIT_TRANSACTION_SELECTOR,
 } from '@l2beat/shared/uops'
@@ -285,13 +294,7 @@ export class RpcCounter implements Counter {
           batchOperations.push(operation.id)
         }
 
-        if (
-          operation.contractAddress?.toLowerCase() !==
-            ENTRY_POINT_ADDRESS_0_6_0 &&
-          operation.contractAddress?.toLowerCase() !==
-            ENTRY_POINT_ADDRESS_0_7_0 &&
-          operation.contractAddress?.toLowerCase() !== ENTRY_POINT_ADDRESS_0_8_0
-        ) {
+        if (!isEntryPoint(operation)) {
           return
         }
 
@@ -323,15 +326,26 @@ export class RpcCounter implements Counter {
       case ENTRY_POINT_ADDRESS_0_6_0:
         return 'ERC-4337 Entry Point 0.6.0'
       case ENTRY_POINT_ADDRESS_0_7_0:
+      case ENTRY_POINT_0_7_0_BASE_COPY:
+      case ENTRY_POINT_0_7_0_ARBITRUM_COPY:
+      case ENTRY_POINT_0_7_0_POLYGON_FORWARDER:
         return 'ERC-4337 Entry Point 0.7.0'
       case ENTRY_POINT_ADDRESS_0_8_0:
         return 'ERC-4337 Entry Point 0.8.0'
+      case ENTRY_POINT_ADDRESS_0_9_0:
+        return 'ERC-4337 Entry Point 0.9.0'
       case SAFE_MULTI_SEND_CALL_ONLY_1_3_0:
         return 'Safe: Multi Send Call Only 1.3.0'
+      case SAFE_MULTI_SEND_CALL_ONLY_1_4_1:
+        return 'Safe: Multi Send Call Only 1.4.1'
+      case SAFE_MULTI_SEND_CALL_ONLY_1_5_0:
+        return 'Safe: Multi Send Call Only 1.5.0'
       case SAFE_EXEC_TRANSACTION_SELECTOR:
         return 'Safe: Singleton 1.3.0'
       case MULTICALL_V3:
       case MULTICALL_V3_ZKSYNCERA:
+      case GATED_MULTICALL_V3_WORLDCHAIN:
+      case GATED_MULTICALL_V3_XAI:
         return 'Multicall v3'
     }
 
@@ -376,14 +390,7 @@ export class RpcCounter implements Counter {
         smartAccountUsage,
         (operation, smartAccountUsage) => {
           // for now we assume that only ERC-4337 Entry Points can call smart accounts
-          if (
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_6_0 &&
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_7_0 &&
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_8_0
-          ) {
+          if (!isEntryPoint(operation)) {
             return
           }
 
@@ -406,4 +413,10 @@ export class RpcCounter implements Counter {
 
     return smartAccountUsage
   }
+}
+
+function isEntryPoint(operation: CountedOperation): boolean {
+  return ENTRY_POINT_ADDRESSES.includes(
+    operation.contractAddress?.toLowerCase() ?? '',
+  )
 }

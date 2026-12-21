@@ -69,8 +69,23 @@ export const ENTRY_POINT_methods: Method[] = [
   ),
 ]
 
+/**
+ * An EntryPoint calls this method with the whole user operation when its
+ * callData starts with the selector, so the callData is not the method's own
+ * arguments: each account decides what follows the selector
+ */
+const EXECUTE_USER_OP_method: Method = {
+  ...defineMethod(
+    'function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash)',
+    () => [],
+    'SmartAccount',
+  ),
+  count: (calldata) => readExecuteUserOp(`0x${calldata.slice(10)}`),
+}
+
 export const ERC4337_methods: Method[] = [
   ...ENTRY_POINT_methods,
+  EXECUTE_USER_OP_method,
   defineMethod(
     'function executeBatch(address[] addresses, bytes[] inputs)',
     ([addresses, inputs]) => {
@@ -321,6 +336,57 @@ export const ERC4337_methods: Method[] = [
     },
   ),
 ]
+
+const CALLS_TYPE = 'tuple(address to, uint256 value, bytes data)[]'
+const EXECUTE_USER_OP_FORMATS = [
+  // OKX's SmartWalletEntry
+  { types: [CALLS_TYPE], getCalls: ([calls]: ethers.utils.Result) => calls },
+  // Uniswap's Calibur
+  {
+    types: [`tuple(${CALLS_TYPE} calls, bool revertOnFailure)`],
+    getCalls: ([batch]: ethers.utils.Result) => batch.calls,
+  },
+]
+
+function readExecuteUserOp(payload: string): Operation[] {
+  for (const { types, getCalls } of EXECUTE_USER_OP_FORMATS) {
+    const decoded = decodeExactly(types, payload)
+    if (decoded) {
+      return getCalls(decoded).map((call: Call) => ({
+        type: 'recursive',
+        calldata: call.data,
+        to: call.to,
+      }))
+    }
+  }
+
+  // Kernel and other ERC-7579 accounts call themselves with the payload
+  const method = ERC4337_methods.find(
+    (method) => method.selector === payload.slice(0, 10),
+  )
+  if (!method) {
+    throw new Error('executeUserOp - Unknown format')
+  }
+  return method.count(payload)
+}
+
+/**
+ * Undefined unless the values encode back to the payload, as decoding alone
+ * can read one format as another. Bytes after them are allowed, as apps
+ * append attribution there and accounts ignore it
+ */
+function decodeExactly(
+  types: string[],
+  payload: string,
+): ethers.utils.Result | undefined {
+  try {
+    const decoded = ethers.utils.defaultAbiCoder.decode(types, payload)
+    const encoded = ethers.utils.defaultAbiCoder.encode(types, [...decoded])
+    return payload.toLowerCase().startsWith(encoded) ? decoded : undefined
+  } catch {
+    return undefined
+  }
+}
 
 function decodeCalldata(
   execMode: string,
