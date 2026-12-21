@@ -4,8 +4,13 @@ import { useElementSize } from '~/hooks/useElementSize'
 import { cn } from '~/utils/cn'
 import { getLane, getPoolIndex, getReceived, receives } from '../trips/trips'
 import type { Stop, Trip } from '../trips/types'
-import { LaneLine } from './LineMap'
-import { PoolShape, SealedDot, svgButtonProps, WatchMarkShape } from './marks'
+import {
+  LaneLine,
+  PoolShape,
+  SealedDot,
+  svgButtonProps,
+  WatchMarkShape,
+} from './marks'
 
 export interface StripRow {
   id: string

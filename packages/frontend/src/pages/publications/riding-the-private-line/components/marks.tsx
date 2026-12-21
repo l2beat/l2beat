@@ -196,3 +196,45 @@ export function svgButtonProps(onPress: () => void) {
     },
   }
 }
+
+export function LaneLine({
+  lane,
+  x1,
+  x2,
+  y,
+  width = lane.standIn ? 3.2 : 4,
+  partial,
+}: {
+  lane: { color: string; standIn?: boolean }
+  x1: number
+  x2: number
+  y: number
+  width?: number
+  partial?: boolean
+}) {
+  return (
+    <line
+      x1={x1}
+      x2={x2}
+      y1={y}
+      y2={y}
+      stroke={lane.color}
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeDasharray={lane.standIn || partial ? '1 7' : undefined}
+    />
+  )
+}
+
+export function GhostDot({ x, y }: { x: number; y: number }) {
+  return (
+    <circle
+      cx={x}
+      cy={y}
+      r={5.2}
+      className="fill-surface-primary stroke-secondary"
+      strokeWidth={1.6}
+      strokeDasharray="2.4 2.2"
+    />
+  )
+}

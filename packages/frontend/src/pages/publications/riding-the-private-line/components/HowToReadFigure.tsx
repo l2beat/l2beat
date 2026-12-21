@@ -4,8 +4,10 @@ import { cn } from '~/utils/cn'
 import { DEFAULT_TRIP, getLane, getTrip } from '../trips/trips'
 import { ArticleFigure } from './ArticleFigure'
 import { Eyebrow } from './DetailPanel'
-import { GhostDot, LaneLine, MACHINE_FILL } from './LineMap'
+import { MACHINE_FILL } from './LineMap'
 import {
+  GhostDot,
+  LaneLine,
   PoolShape,
   SealedDot,
   VERDICT_FILL,

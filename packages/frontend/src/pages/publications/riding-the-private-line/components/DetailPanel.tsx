@@ -9,7 +9,7 @@ import {
 } from '../trips/compareTrips'
 import { getReceived, WATCHERS } from '../trips/trips'
 import type { LaneUse, Place, Stop, Trip, Verdict } from '../trips/types'
-import { getStepKey, getWatcherKey } from './LineMap'
+import type { Selection } from './mapState'
 import { VERDICT_TEXT, VerdictDot, WatchMarkIcon } from './marks'
 
 /**
@@ -21,26 +21,27 @@ export function DetailPanel({
   selected,
 }: {
   map: TripMap
-  selected: string
+  selected: Selection
 }) {
   const { trip, other, lanes } = map
-  const place = trip.places[selected]
-  if (place) return <PlaceDetails place={place} lanes={lanes} />
-  const step = trip.advice.findIndex((_, i) => getStepKey(i + 1) === selected)
-  if (step >= 0) return <StepDetails trip={trip} index={step} />
-  const watcher = WATCHERS.find(({ id }) => getWatcherKey(id) === selected)
-  if (watcher) {
-    return (
+  if (selected.type === 'place') {
+    const place = trip.places[selected.id]
+    return place ? <PlaceDetails place={place} lanes={lanes} /> : null
+  }
+  if (selected.type === 'step')
+    return <StepDetails trip={trip} index={selected.number - 1} />
+  if (selected.type === 'watcher') {
+    const watcher = WATCHERS.find(({ id }) => id === selected.id)
+    return watcher ? (
       <WatcherDetails
         trip={trip}
         other={other}
         id={watcher.id}
         name={watcher.name}
       />
-    )
+    ) : null
   }
-
-  const column = map.columns.find(({ key }) => key === selected)
+  const column = map.columns.find(({ key }) => key === selected.id)
   if (!column) return null
   const { stop, number, ghost } = column
   const otherName = other?.name.toLowerCase()

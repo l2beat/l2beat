@@ -1,10 +1,10 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import {
   useCallback,
   useEffect,
   useId,
   useLayoutEffect,
   useMemo,
+  useReducer,
   useRef,
   useState,
 } from 'react'
@@ -16,7 +16,8 @@ import { CloseIcon } from '~/icons/Close'
 import { getPrivacyAdversariesSectionHref } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import { compareTrips, getGhostKey } from '../trips/compareTrips'
+import { compareTrips } from '../trips/compareTrips'
+import { getLineMapRows } from '../trips/lineMapRows'
 import {
   getTrip,
   PROJECT_HREFS,
@@ -27,7 +28,8 @@ import {
 } from '../trips/trips'
 import { DetailPanel } from './DetailPanel'
 import { getComparisonLegend, LegendItems } from './HowToReadFigure'
-import { getLineMapRows, getWatcherKey, LineMap } from './LineMap'
+import { LineMap } from './LineMap'
+import { mapReducer } from './mapState'
 import { TripRosette } from './TripRosette'
 
 /** A way to open the map, which the article links to. */
@@ -56,11 +58,10 @@ interface Props {
  */
 export function LineMapFigure({ protocol, views, guides }: Props) {
   const [first, ...others] = views
-  const [tripIndex, setTripIndex] = useState(first.trip)
-  const [otherIndex, setOtherIndex] = useState(first.comparison)
-  const [watcher, setWatcher] = useState<PrivacyAdversaryId>()
-  // Nothing is open at first: the detail belongs to what the reader taps.
-  const [selected, setSelected] = useState<string>()
+  const [
+    { trip: tripIndex, comparison: otherIndex, watcher, selected },
+    dispatch,
+  ] = useReducer(mapReducer, { trip: first.trip, comparison: first.comparison })
 
   // The article mentions a trip once its map is on the page, with a link to
   // one of the views. Following it opens the map on that trip.
@@ -69,10 +70,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
     const open = (hash: string) => {
       const next = viewsRef.current.find(({ id }) => `#${id}` === hash)
       if (!next) return
-      setTripIndex(next.trip)
-      setOtherIndex(next.comparison)
-      setWatcher(undefined)
-      setSelected(undefined)
+      dispatch({ type: 'open', trip: next.trip, comparison: next.comparison })
     }
     open(window.location.hash)
     const onHashChange = () => open(window.location.hash)
@@ -104,50 +102,15 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   const compareLabelId = useId()
   const reducedMotion = usePrefersReducedMotion()
 
-  const close = () => {
-    if (watcher && selected === getWatcherKey(watcher)) setWatcher(undefined)
-    setSelected(undefined)
-  }
-  const select = (key: string) =>
-    setSelected((current) => (current === key ? undefined : key))
-  const pickTrip = (index: number) => {
-    setTripIndex(index)
-    setSelected(undefined)
-    if (index === otherIndex) setOtherIndex(undefined)
-  }
-  const toggleComparison = (index: number) => {
-    setOtherIndex(index === otherIndex ? undefined : index)
-    // A selected ghost leaves with the comparison.
-    if (selected?.startsWith(getGhostKey(''))) setSelected(undefined)
-  }
-  const toggleWatcher = (id: PrivacyAdversaryId) => {
-    const key = getWatcherKey(id)
-    if (watcher === id) {
-      setWatcher(undefined)
-      if (selected === key) setSelected(undefined)
-    } else {
-      setWatcher(id)
-      setSelected(key)
-    }
-  }
+  const close = () => dispatch({ type: 'close' })
 
   // The notch on the detail points at what is open on the map, while that is
   // in view.
   const [notch, setNotch] = useState<number>()
-  const activated = useRef<Element | null>(null)
-  const remember = (event: { target: EventTarget }) => {
-    if (event.target instanceof Element)
-      activated.current = event.target.closest('[data-anchor]')
-  }
   const placeNotch = useCallback(() => {
     const box = scrollRef.current
     const figure = figureRef.current
-    const anchors = selected
-      ? Array.from(box?.querySelectorAll(`[data-anchor="${selected}"]`) ?? [])
-      : []
-    // A step can show twice on one trip: point at the one the reader opened.
-    const anchor =
-      anchors.find((element) => element === activated.current) ?? anchors[0]
+    const anchor = selected && box?.querySelector('[data-anchor="true"]')
     if (!box || !figure || !anchor) return setNotch(undefined)
     const { left, width } = anchor.getBoundingClientRect()
     const view = box.getBoundingClientRect()
@@ -217,7 +180,9 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
             aria-label="Trip"
             variant="highlighted"
             value={tripIndex.toString()}
-            onValueChange={(value) => pickTrip(Number(value))}
+            onValueChange={(value) =>
+              dispatch({ type: 'trip', index: Number(value) })
+            }
           >
             {TRIPS[protocol].map(({ id, name }, i) => (
               <RadioGroupItem key={id} value={i.toString()}>
@@ -239,7 +204,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
                   key={id}
                   type="button"
                   aria-pressed={i === otherIndex}
-                  onClick={() => toggleComparison(i)}
+                  onClick={() => dispatch({ type: 'compare', index: i })}
                   className={cn(
                     'h-8 rounded-lg border px-2.5 font-medium text-label-value-13 focus-visible:outline-2 focus-visible:outline-brand',
                     i === otherIndex
@@ -257,8 +222,6 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
         <div
           ref={scrollRef}
           onScroll={placeNotch}
-          onClickCapture={remember}
-          onKeyDownCapture={remember}
           className="overflow-x-auto overscroll-x-contain border-divider border-t"
           style={{ minHeight: getLineMapRows(map.lanes).height }}
         >
@@ -267,9 +230,8 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
               map={map}
               width={width}
               selected={selected}
-              onSelect={select}
+              onSelect={(target) => dispatch({ type: 'select', target })}
               watcher={watcher}
-              onWatcher={toggleWatcher}
             />
           )}
         </div>

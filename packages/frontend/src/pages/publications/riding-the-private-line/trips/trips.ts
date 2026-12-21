@@ -1,11 +1,18 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
+import { v } from '@l2beat/validate'
 import rawTrips from './trips.json'
-import type { Lane, LaneUse, Stop, Trip } from './types'
+import { type Lane, type LaneUse, type Stop, Trip } from './types'
 
-export type ProtocolId = 'privacyPools' | 'railgun'
+export { WATCHERS } from './types'
+
+export type ProtocolId = keyof typeof TRIPS
 
 /** Frozen on purpose: the article describes these rides, not the live reviews. */
-export const TRIPS = rawTrips as unknown as Record<ProtocolId, Trip[]>
+export const TRIPS = v
+  .strictObject({
+    privacyPools: v.array(Trip),
+    railgun: v.array(Trip),
+  })
+  .validate(rawTrips)
 
 export const PROTOCOL_NAMES: Record<ProtocolId, string> = {
   privacyPools: 'Privacy Pools v2',
@@ -24,15 +31,6 @@ export const RIDDEN_ON = '10 December 2026'
 export const DEFAULT_TRIP = 0
 export const ADVISED_TRIP = 1
 export const IDEAL_TRIP = 2
-
-/** Config's labels, repeated here because importing config values breaks hydration. */
-export const WATCHERS: { id: PrivacyAdversaryId; name: string }[] = [
-  { id: 'publicObserver', name: 'Public observer' },
-  { id: 'chainAnalyst', name: 'Chain analyst' },
-  { id: 'networkObserver', name: 'Network observer' },
-  { id: 'privilegedInsider', name: 'Privileged insider' },
-  { id: 'futureAdversary', name: 'Future adversary' },
-]
 
 export function getTrip(protocol: ProtocolId, index: number): Trip {
   const trip = TRIPS[protocol][index]

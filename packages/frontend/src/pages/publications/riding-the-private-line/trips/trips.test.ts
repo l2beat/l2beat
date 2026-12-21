@@ -11,10 +11,22 @@ import {
   TRIPS,
   WATCHERS,
 } from './trips'
+import { Trip } from './types'
 
 const trips = Object.values(TRIPS).flat()
 
 describe('private line trips', () => {
+  it('rejects missing verdicts and unknown lane use kinds', () => {
+    const trip = getTrip('railgun', DEFAULT_TRIP)
+    const { futureAdversary: _, ...verdicts } = trip.verdicts
+    expect(Trip.isValid({ ...trip, verdicts })).toEqual(false)
+    const stops = trip.stops.map((stop) => ({
+      ...stop,
+      gets: [{ lane: 'ip', kind: 'typo' }],
+    }))
+    expect(Trip.isValid({ ...trip, stops })).toEqual(false)
+  })
+
   // The article states these numbers, so the maps must show the same.
   it('match the counts in the article', () => {
     const ride = getTrip('privacyPools', DEFAULT_TRIP)
@@ -54,6 +66,13 @@ describe('private line trips', () => {
       'warning',
       'bad',
     ])
+    expect(sentiments('railgun', DEFAULT_TRIP)).toEqual([
+      'good',
+      'good',
+      'warning',
+      'good',
+      'bad',
+    ])
     expect(sentiments('railgun', ADVISED_TRIP)).toEqual([
       'good',
       'good',
@@ -61,12 +80,18 @@ describe('private line trips', () => {
       'good',
       'bad',
     ])
-    expect(new Set(sentiments('privacyPools', IDEAL_TRIP))).toEqual(
-      new Set(['good']),
-    )
+    for (const protocol of ['privacyPools', 'railgun'] as const) {
+      expect(sentiments(protocol, IDEAL_TRIP)).toEqual([
+        'good',
+        'good',
+        'good',
+        'good',
+        'good',
+      ])
+    }
   })
 
-  // The data is JSON cast to Trip, so nothing else checks its references.
+  // The schema checks shape. References also need to resolve within each trip.
   for (const trip of trips) {
     it(`${trip.id} refers only to what it defines`, () => {
       const lanes = new Set(trip.lanes.map(({ id }) => id))

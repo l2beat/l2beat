@@ -1,28 +1,27 @@
 import type { PrivacyAdversaryId } from '@l2beat/config'
 import { cn } from '~/utils/cn'
-import {
-  getStopChange,
-  type MapColumn,
-  type MapLane,
-  type TripMap,
-} from '../trips/compareTrips'
+import type { TripMap } from '../trips/compareTrips'
 import { type LineMapLayout, layoutLineMap } from '../trips/layoutLineMap'
-import { getReceived, WATCHERS } from '../trips/trips'
-import type { Segment, Trip } from '../trips/types'
 import {
+  FIRST_LANE_Y,
+  getLineMapRows,
+  LANE_HEIGHT,
+  type Rows,
+} from '../trips/lineMapRows'
+import { WATCHERS } from '../trips/trips'
+import type { Segment } from '../trips/types'
+import type { Selection } from './mapState'
+import {
+  LaneLine,
   PoolShape,
   SealedDot,
   svgButtonProps,
   VERDICT_FILL,
-  WatchMarkShape,
 } from './marks'
+import { Phases } from './Phases'
+import { StopColumn } from './StopColumn'
 
 const NARROW = 640
-const LANE_HEIGHT = 27
-const WATCHER_HEIGHT = 24
-/** Room above the lanes for the slanted names. */
-const NAMES_HEIGHT = 148
-const FIRST_LANE_Y = NAMES_HEIGHT + 22
 const POOL_CAPTION_Y = FIRST_LANE_Y + 40
 
 export const MACHINE_FILL =
@@ -32,54 +31,9 @@ interface Props {
   map: TripMap
   /** Width of the box the map scrolls in. */
   width: number
-  /** A stop, a place, `step:<n>` or `watcher:<id>`; nothing is open at first. */
-  selected: string | undefined
-  onSelect: (key: string) => void
+  selected: Selection | undefined
+  onSelect: (target: Selection) => void
   watcher: PrivacyAdversaryId | undefined
-  onWatcher: (id: PrivacyAdversaryId) => void
-}
-
-/** The key of a step of the advice, as `selected` holds it. */
-export function getStepKey(step: number | string) {
-  return `step:${step}`
-}
-
-export function getWatcherKey(id: PrivacyAdversaryId) {
-  return `watcher:${id}`
-}
-
-interface Rows {
-  lanes: Map<string, number>
-  lastLane: number
-  phases: number
-  rail: number
-  watchers: Map<PrivacyAdversaryId, number>
-  lastWatcher: number
-  height: number
-}
-
-/** The height does not depend on the width, so it can be reserved up front. */
-export function getLineMapRows(lanes: MapLane[]): Rows {
-  // The steps sit right under the lanes they group, then the operator's
-  // rail, then the watchers.
-  const lastLane = FIRST_LANE_Y + (lanes.length - 1) * LANE_HEIGHT
-  const phases = lastLane + 42
-  const rail = phases + 54
-  const firstWatcher = rail + 42
-  const lastWatcher = firstWatcher + (WATCHERS.length - 1) * WATCHER_HEIGHT
-  return {
-    lanes: new Map(
-      lanes.map((lane, i) => [lane.id, FIRST_LANE_Y + i * LANE_HEIGHT]),
-    ),
-    lastLane,
-    phases,
-    rail,
-    watchers: new Map(
-      WATCHERS.map(({ id }, i) => [id, firstWatcher + i * WATCHER_HEIGHT]),
-    ),
-    lastWatcher,
-    height: lastWatcher + 22,
-  }
 }
 
 /**
@@ -110,7 +64,8 @@ function MapLabels({
   width,
   narrow,
   watcher,
-  onWatcher,
+  selected,
+  onSelect,
 }: Props & { rows: Rows; width: number; narrow: boolean }) {
   const right = width - 22
   return (
@@ -167,13 +122,13 @@ function MapLabels({
         return (
           <g
             key={id}
-            {...svgButtonProps(() => onWatcher(id))}
+            {...svgButtonProps(() => onSelect({ type: 'watcher', id }))}
             aria-pressed={watcher === id}
             aria-label={`${name}: ${verdict.value}. Show where it watches.`}
             className="group cursor-pointer outline-none"
           >
             <rect
-              data-anchor={getWatcherKey(id)}
+              data-anchor={selected?.type === 'watcher' && selected.id === id}
               x={2}
               y={y - 11}
               width={width - 2}
@@ -362,8 +317,10 @@ function MapBody({
             map={map}
             rows={rows}
             layout={layout}
-            selected={selected === column.key}
-            onSelect={() => onSelect(column.key)}
+            selected={selected?.type === 'stop' && selected.id === column.key}
+            onSelect={() =>
+              onSelect({ type: 'stop', id: column.key, ghost: column.ghost })
+            }
             watcher={watcher}
           />
         </g>
@@ -371,188 +328,12 @@ function MapBody({
 
       <Phases
         trip={trip}
-        rows={rows}
+        y={rows.phases}
         layout={layout}
         selected={selected}
         onSelect={onSelect}
       />
     </svg>
-  )
-}
-
-function StopColumn({
-  column: { key, stop, number, ghost },
-  map,
-  rows,
-  layout,
-  selected,
-  onSelect,
-  watcher,
-}: {
-  column: MapColumn
-  map: TripMap
-  rows: Rows
-  layout: LineMapLayout
-  selected: boolean
-  onSelect: () => void
-  watcher: PrivacyAdversaryId | undefined
-}) {
-  const { x, left, right } = layout.columns.get(key) ?? {
-    x: 0,
-    left: 0,
-    right: 0,
-  }
-  const before = ghost ? undefined : map.shared.get(stop.id)
-  const isNew = !!map.other && !ghost && !before
-  const change = before && getStopChange(stop, before)
-  const uses = ghost ? getReceived(stop) : stop.gets
-  const ys = uses.map((use) => rows.lanes.get(use.lane) ?? 0)
-  const top = Math.min(...ys)
-  const bottom = Math.max(...ys)
-  const bandTop = FIRST_LANE_Y - 26
-  const bandHeight = rows.lastWatcher + 14 - bandTop
-  const label = ghost
-    ? `Only on the ${map.other?.name.toLowerCase()}: ${stop.name}, ${stop.what}`
-    : `Stop ${number}: ${stop.name}, ${stop.what}${isNew ? ', new on this trip' : ''}`
-
-  return (
-    <g
-      {...svgButtonProps(onSelect)}
-      aria-label={label}
-      aria-pressed={selected}
-      className="group cursor-pointer outline-none"
-      data-stop={key}
-    >
-      <rect
-        data-anchor={key}
-        x={left + 1.5}
-        y={bandTop}
-        width={right - left - 3}
-        height={bandHeight}
-        rx={8}
-        className={cn(
-          'fill-transparent group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
-          selected
-            ? 'fill-brand/15'
-            : cn(
-                isNew && 'fill-primary/5',
-                'can-hover:group-hover:fill-brand/10',
-              ),
-        )}
-      />
-      <line
-        x1={x}
-        x2={x}
-        y1={FIRST_LANE_Y - 20}
-        y2={top - 9}
-        className="stroke-secondary opacity-70"
-        strokeDasharray="1.5 3.5"
-      />
-      {stop.edge && !ghost && (
-        <rect
-          x={x - 11.5}
-          y={top - 12}
-          width={23}
-          height={bottom - top + 24}
-          rx={10}
-          className="fill-none stroke-secondary"
-          strokeWidth={1.2}
-          strokeDasharray="4 3"
-        />
-      )}
-      {bottom > top && !ghost && (
-        <line
-          x1={x}
-          x2={x}
-          y1={top}
-          y2={bottom}
-          className="stroke-primary"
-          strokeWidth={6}
-          strokeLinecap="round"
-          strokeDasharray={stop.sometimes ? '1 9' : undefined}
-        />
-      )}
-      {uses.map((use) => {
-        const y = rows.lanes.get(use.lane) ?? 0
-        if (ghost) return <GhostDot key={use.lane} x={x} y={y} />
-        if (use.kind === 'sealed')
-          return <SealedDot key={use.lane} x={x} y={y} />
-        const starts = use.kind === 'starts'
-        return (
-          <circle
-            key={use.lane}
-            cx={x}
-            cy={y}
-            r={starts ? 4.6 : 6.5}
-            className={cn(
-              'fill-surface-primary',
-              starts ? 'stroke-secondary' : 'stroke-primary',
-            )}
-            strokeWidth={2.6}
-            strokeDasharray={stop.sometimes ? '3 2.4' : undefined}
-          />
-        )
-      })}
-      {change?.gained.map((use) => (
-        <circle
-          key={use.lane}
-          cx={x}
-          cy={rows.lanes.get(use.lane)}
-          r={10.5}
-          className="fill-none stroke-primary"
-          strokeWidth={1.3}
-        />
-      ))}
-      {change?.lost.map((use) => (
-        <GhostDot key={use.lane} x={x} y={rows.lanes.get(use.lane) ?? 0} />
-      ))}
-      <text
-        transform={`translate(${x + 3} ${FIRST_LANE_Y - 25}) rotate(-45)`}
-        className={cn(
-          'text-[11.5px]',
-          ghost ? 'fill-secondary line-through' : 'fill-primary font-bold',
-        )}
-      >
-        {isNew && '+ '}
-        {stop.name}
-        <tspan dx={4} className="font-normal">
-          {stop.what}
-        </tspan>
-      </text>
-      {WATCHERS.map(({ id }) => {
-        const watch = stop.watch[id]
-        const was = before?.watch[id]
-        const y = rows.watchers.get(id) ?? 0
-        return (
-          <g
-            key={id}
-            className={cn(
-              watcher && watcher !== id && 'opacity-20',
-              ghost && 'opacity-40',
-            )}
-          >
-            {was && was.mark !== watch?.mark && (
-              <g className="opacity-40">
-                <WatchMarkShape
-                  mark={was.mark}
-                  x={x - 8}
-                  y={y - 8}
-                  scale={0.62}
-                />
-              </g>
-            )}
-            {watch && <WatchMarkShape mark={watch.mark} x={x} y={y} />}
-          </g>
-        )
-      })}
-      <rect
-        x={left}
-        y={bandTop}
-        width={right - left}
-        height={bandHeight}
-        className="fill-transparent"
-      />
-    </g>
   )
 }
 
@@ -567,27 +348,28 @@ function Places({
   map: TripMap
   rows: Rows
   layout: LineMapLayout
-  selected: string | undefined
-  onSelect: (key: string) => void
+  selected: Selection | undefined
+  onSelect: (target: Selection) => void
 }) {
   const top = FIRST_LANE_Y - 16
   const bottom = rows.lastLane + 16
+  const active = selected?.type === 'place' ? selected.id : undefined
   const highlight = (id: string) =>
     cn(
       'fill-transparent group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
-      selected === id ? 'fill-brand/15' : 'can-hover:group-hover:fill-brand/10',
+      active === id ? 'fill-brand/15' : 'can-hover:group-hover:fill-brand/10',
     )
   const { pool } = layout
   return (
     <>
       <g
-        {...svgButtonProps(() => onSelect('pool'))}
+        {...svgButtonProps(() => onSelect({ type: 'place', id: 'pool' }))}
         aria-label="The pool"
-        aria-pressed={selected === 'pool'}
+        aria-pressed={active === 'pool'}
         className="group cursor-pointer outline-none"
       >
         <rect
-          data-anchor="pool"
+          data-anchor={active === 'pool'}
           x={pool.x - 7}
           y={top - 8}
           width={pool.width + 14}
@@ -609,13 +391,15 @@ function Places({
         return (
           <g
             key={machine.id}
-            {...svgButtonProps(() => onSelect(machine.id))}
+            {...svgButtonProps(() =>
+              onSelect({ type: 'place', id: machine.id }),
+            )}
             aria-label={`Your machine, ${machine.caption.toLowerCase()}`}
-            aria-pressed={selected === machine.id}
+            aria-pressed={active === machine.id}
             className="group cursor-pointer outline-none"
           >
             <rect
-              data-anchor={machine.id}
+              data-anchor={active === machine.id}
               x={box.x - 5}
               y={top - 8}
               width={box.width + 10}
@@ -727,40 +511,6 @@ function SegmentLine({
   )
 }
 
-export function LaneLine({
-  lane,
-  x1,
-  x2,
-  y,
-  width = lane.standIn ? 3.2 : 4,
-  partial,
-}: {
-  lane: { color: string; standIn?: boolean }
-  x1: number
-  x2: number
-  y: number
-  width?: number
-  partial?: boolean
-}) {
-  return (
-    <line
-      x1={x1}
-      x2={x2}
-      y1={y}
-      y2={y}
-      stroke={lane.color}
-      strokeWidth={width}
-      strokeLinecap="round"
-      strokeDasharray={lane.standIn || partial ? '1 7' : undefined}
-    />
-  )
-}
-
-/** Bold caps at 10.5px with 0.1em tracking. */
-function getPhaseNameWidth(name: string) {
-  return name.length * 8
-}
-
 /** Between the lanes, clear of the pool's caption and its ladder. */
 function getRipples(top: number, bottom: number) {
   const ys: number[] = []
@@ -773,137 +523,6 @@ function getRipples(top: number, bottom: number) {
     ys.push(y)
   }
   return ys
-}
-
-/**
- * The trip's phases, each a brace over its stops. A numbered one is that step
- * of the review's advice, and a tap opens it.
- */
-function Phases({
-  trip,
-  rows: { phases: y },
-  layout,
-  selected,
-  onSelect,
-}: {
-  trip: Trip
-  rows: Rows
-  layout: LineMapLayout
-  selected: string | undefined
-  onSelect: (key: string) => void
-}) {
-  const groups: { id: string; from: number; to: number }[] = []
-  for (const stop of trip.stops) {
-    const x = layout.columns.get(stop.id)?.x ?? 0
-    const current = groups[groups.length - 1]
-    if (current?.id === stop.phase) current.to = x
-    else groups.push({ id: stop.phase, from: x, to: x })
-  }
-  const single = Math.max(14, Math.min(layout.step * 0.34, 20))
-  const braces = [
-    ...groups.map(({ id, from, to }) => {
-      const pad = from === to ? single : 9
-      return {
-        from: from - pad,
-        to: to + pad,
-        ...(trip.phases[id] ?? { step: undefined, name: id }),
-      }
-    }),
-    {
-      from: layout.pool.x,
-      to: layout.pool.x + layout.pool.width,
-      step: trip.pool.step,
-      name: 'Wait',
-    },
-  ]
-  // A name too wide for its gap drops a line, clear of its neighbour.
-  const lowered = new Set<number>()
-  let previousRight = Number.NEGATIVE_INFINITY
-  for (const [i, { from, to, name }] of [...braces.entries()].sort(
-    ([, a], [, b]) => a.from - b.from,
-  )) {
-    const centre = (from + to) / 2
-    const half = getPhaseNameWidth(name) / 2
-    if (centre - half < previousRight + 6) lowered.add(i)
-    else previousRight = centre + half
-  }
-  return braces.map(({ from, to, step, name }, i) => {
-    const centre = (from + to) / 2
-    const drop = lowered.has(i) ? 13 : 0
-    const advice = step ? trip.advice[Number(step) - 1] : undefined
-    const key = step ? getStepKey(step) : undefined
-    const brace = (
-      <>
-        <path
-          d={`M${from} ${y - 5}v10M${from} ${y}H${to}M${to} ${y - 5}v10`}
-          className="fill-none stroke-primary"
-          strokeWidth={2}
-          strokeLinecap="round"
-        />
-        {step && (
-          <>
-            <circle cx={centre} cy={y} r={8.5} className="fill-primary" />
-            <text
-              x={centre}
-              y={y + 3.7}
-              textAnchor="middle"
-              className="fill-primary-invert font-bold text-[10.5px]"
-            >
-              {step}
-            </text>
-          </>
-        )}
-        <text
-          x={centre}
-          y={y + 22 + drop}
-          textAnchor="middle"
-          className="fill-primary font-bold text-[10.5px] uppercase tracking-[0.1em]"
-        >
-          {name}
-        </text>
-      </>
-    )
-    if (!advice || !key) return <g key={from}>{brace}</g>
-    const half = Math.max((to - from) / 2, name.length * 4) + 6
-    return (
-      <g
-        key={from}
-        {...svgButtonProps(() => onSelect(key))}
-        aria-label={`Step ${step} of the review's advice: ${advice.name}`}
-        aria-pressed={selected === key}
-        className="group cursor-pointer outline-none"
-      >
-        <rect
-          data-anchor={key}
-          x={centre - half}
-          y={y - 13}
-          width={half * 2}
-          height={42 + drop}
-          rx={8}
-          className={cn(
-            'fill-transparent group-focus-visible:stroke-2 group-focus-visible:stroke-brand',
-            selected === key
-              ? 'fill-brand/15'
-              : 'can-hover:group-hover:fill-brand/10',
-          )}
-        />
-        {brace}
-      </g>
-    )
-  })
-}
-
-export function GhostDot({ x, y }: { x: number; y: number }) {
-  return (
-    <circle
-      cx={x}
-      cy={y}
-      r={5.2}
-      className="fill-surface-primary stroke-secondary"
-      strokeWidth={1.6}
-      strokeDasharray="2.4 2.2"
-    />
-  )
 }
 
 function Caps({

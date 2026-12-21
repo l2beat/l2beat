@@ -1,125 +1,155 @@
-import type {
-  PrivacyAdversaryId,
-  PrivacyAdversarySentiment,
-} from '@l2beat/config'
+import type { PrivacyAdversaryId } from '@l2beat/config'
+import { v } from '@l2beat/validate'
+
+/** Config's labels, repeated here because importing config values breaks hydration. */
+export const WATCHERS: { id: PrivacyAdversaryId; name: string }[] = [
+  { id: 'publicObserver', name: 'Public observer' },
+  { id: 'chainAnalyst', name: 'Chain analyst' },
+  { id: 'networkObserver', name: 'Network observer' },
+  { id: 'privilegedInsider', name: 'Privileged insider' },
+  { id: 'futureAdversary', name: 'Future adversary' },
+]
+
+const WatcherId = v.enum(WATCHERS.map(({ id }) => id))
 
 /** One kind of data on the map, drawn as a line. */
-export interface Lane {
-  id: string
-  name: string
-  note?: string
+export type Lane = v.infer<typeof Lane>
+const Lane = v.strictObject({
+  id: v.string(),
+  name: v.string(),
+  note: v.string().optional(),
   /** A CSS colour from the site's tokens. */
-  color: string
+  color: v.string(),
   /** Never leaves the user's machine. */
-  private?: boolean
+  private: v.boolean().optional(),
   /** Sent in place of the real value, like a VPN's exit IP. */
-  standIn?: boolean
-}
+  standIn: v.boolean().optional(),
+})
 
-export interface LaneUse {
-  lane: string
+export type LaneUse = v.infer<typeof LaneUse>
+const LaneUse = v.strictObject({
+  lane: v.string(),
   /** `sealed`: encrypted, hashed or in a proof. `starts`: the lane begins here. */
-  kind: 'reads' | 'sealed' | 'starts'
-}
+  kind: v.enum(['reads', 'sealed', 'starts']),
+})
 
 /**
  * What an adversary gets at a stop. `sees`: watches, but nothing there helps
  * tie the two ends. `skipped`: open because the trip skips a step of the
  * review's advice. `break`: what makes the verdict red.
  */
-export type WatchMark = 'sees' | 'caution' | 'skipped' | 'break'
+export type WatchMark = v.infer<typeof WatchMark>
+const WatchMark = v.enum(['sees', 'caution', 'skipped', 'break'])
 
-export interface Watch {
-  mark: WatchMark
-  text: string
+const Watch = v.strictObject({
+  mark: WatchMark,
+  text: v.string(),
   /** The text is a sentence of the review. */
-  quoted?: boolean
-  onThisTrip?: string
-}
+  quoted: v.boolean().optional(),
+  onThisTrip: v.string().optional(),
+})
 
-export interface Stop {
-  id: string
-  phase: string
-  name: string
-  what: string
-  host: string
+export type Stop = v.infer<typeof Stop>
+const Stop = v.strictObject({
+  id: v.string(),
+  phase: v.string(),
+  name: v.string(),
+  what: v.string(),
+  host: v.string(),
   /** The edge network in front of the host, which reads every request first. */
-  edge?: string
-  operator: string
+  edge: v.string().optional(),
+  operator: v.string(),
   /** Not on every ride. */
-  sometimes?: boolean
-  gets: LaneUse[]
-  text: string
-  watch: Partial<Record<PrivacyAdversaryId, Watch>>
-}
+  sometimes: v.boolean().optional(),
+  gets: v.array(LaneUse),
+  text: v.string(),
+  watch: v.record(WatcherId, Watch.optional()),
+})
 
 /** The user's machine or the pool, which are on the map but receive nothing new. */
-export interface Place {
-  name: string
-  what?: string
-  host: string
-  text: string
-  keeps?: LaneUse[]
-}
+export type Place = v.infer<typeof Place>
+const Place = v.strictObject({
+  name: v.string(),
+  what: v.string().optional(),
+  host: v.string(),
+  text: v.string(),
+  keeps: v.array(LaneUse).optional(),
+})
 
-export interface Segment {
-  lane: string
+export type Segment = v.infer<typeof Segment>
+const Segment = v.strictObject({
+  lane: v.string(),
   /** A machine, a stop or the pool. */
-  from: string
+  from: v.string(),
   /** Absent for a lane that never leaves the machine. */
-  to?: string
+  to: v.string().optional(),
   /** `partial`: hidden inside a proof, or only sent on some trips. */
-  style?: 'standIn' | 'partial'
+  style: v.enum(['standIn', 'partial']).optional(),
   /** No end mark, because the lane continues in another segment. */
-  goesOn?: boolean
-}
+  goesOn: v.boolean().optional(),
+})
 
-export interface Verdict {
-  sentiment: PrivacyAdversarySentiment
-  value: string
-  short: string
-  more: string
-  note?: string
+export type Verdict = v.infer<typeof Verdict>
+const Verdict = v.strictObject({
+  sentiment: v.enum(['good', 'warning', 'bad']),
+  value: v.string(),
+  short: v.string(),
+  more: v.string(),
+  note: v.string().optional(),
   /** The verdict on the advised trip, where this trip's differs. */
-  advised?: string
+  advised: v.string().optional(),
   /** What the project would have to change, on the ideal trips. */
-  asks?: string[]
+  asks: v.array(v.string()).optional(),
   /** The steps of the advice that work against this watcher. */
-  steps?: number[]
-}
+  steps: v.array(v.number()).optional(),
+})
 
 /** One step of the review's advice. Its number is its place in the list. */
-export interface AdviceStep {
-  name: string
+const AdviceStep = v.strictObject({
+  name: v.string(),
   /** Code is in backticks. */
-  text: string
+  text: v.string(),
   /** How this trip takes the step. */
-  note?: string
-}
+  note: v.string().optional(),
+})
 
-export interface Trip {
-  id: string
-  name: string
-  about: string
-  question: string
+export type Trip = v.infer<typeof Trip>
+export const Trip = v.strictObject({
+  id: v.string(),
+  name: v.string(),
+  about: v.string(),
+  question: v.string(),
   /** A design whose ratings are a projection, not a ride. */
-  projected?: boolean
+  projected: v.boolean().optional(),
   /** The operator whose stops the map joins with a rail. */
-  operator: { id: string; name: string; legend: string }
-  lanes: Lane[]
+  operator: v.strictObject({
+    id: v.string(),
+    name: v.string(),
+    legend: v.string(),
+  }),
+  lanes: v.array(Lane),
   /** Before and after the pool. */
-  machines: { id: string; caption: string; lanes: string[] }[]
-  pool: {
+  machines: v.array(
+    v.strictObject({
+      id: v.string(),
+      caption: v.string(),
+      lanes: v.array(v.string()),
+    }),
+  ),
+  pool: v.strictObject({
     /** The first stop after the pool. */
-    before: string
-    step?: string
-    sealedLane?: string
-  }
-  segments: Segment[]
-  phases: Record<string, { step?: string; name: string }>
-  stops: Stop[]
-  places: Record<string, Place>
+    before: v.string(),
+    step: v.string().optional(),
+    sealedLane: v.string().optional(),
+  }),
+  segments: v.array(Segment),
+  phases: v.record(
+    v.string(),
+    v.strictObject({ step: v.string().optional(), name: v.string() }),
+  ),
+  stops: v.array(Stop),
+  places: v.record(v.string(), Place),
   /** The review's advice, numbered as on the map's steps. */
-  advice: AdviceStep[]
-  verdicts: Record<PrivacyAdversaryId, Verdict>
-}
+  advice: v.array(AdviceStep),
+  verdicts: v.record(WatcherId, Verdict),
+})
