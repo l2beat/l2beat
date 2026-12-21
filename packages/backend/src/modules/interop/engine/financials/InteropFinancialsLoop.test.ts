@@ -99,7 +99,7 @@ describe(InteropFinancialsLoop.name, () => {
       ])
     })
 
-    it('skips when unprocessed length === 0', async () => {
+    it('skips when unprocessed length === 0, and logs that it ran', async () => {
       const interopRecentPrices = mockObject<Database['interopRecentPrices']>(
         {},
       )
@@ -113,17 +113,24 @@ describe(InteropFinancialsLoop.name, () => {
 
       const tokenDb = mockObject<TokenDbClient>({} as any)
 
-      const service = new InteropFinancialsLoop(
-        [],
-        db,
-        tokenDb,
-        Logger.SILENT,
-        { intervalMs: 1000 },
-      )
+      const forLogger = mockObject<Logger>({
+        info: mockFn().returns(undefined),
+      })
+      const logger = mockObject<Logger>({
+        for: mockFn().returns(forLogger),
+      })
+
+      const service = new InteropFinancialsLoop([], db, tokenDb, logger, {
+        intervalMs: 1000,
+      })
 
       await service.run()
 
       expect(interopTransfer.getUnprocessed).toHaveBeenCalledTimes(1)
+      // rules/interop/financials-loop-stalled-for-30m.json counts this message
+      expect(forLogger.info).toHaveBeenOnlyCalledWith(
+        'Skipping run, no transfers to process.',
+      )
     })
 
     it('calculates financials and updates transfers records', async () => {

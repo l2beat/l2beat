@@ -106,7 +106,9 @@ export class InteropFinancialsLoop extends TimeLoop {
     }))
 
     if (unprocessed.length === 0) {
-      this.logger.debug('Skipping run, no transfers to process.')
+      // At info, as debug logs do not reach Kibana: a rule there fires when
+      // the loop logs neither this nor 'Transfers processed'.
+      this.logger.info('Skipping run, no transfers to process.')
       return 0
     }
 

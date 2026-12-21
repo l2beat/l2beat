@@ -21,6 +21,6 @@
     "timeWindowUnit": "m",
     "thresholdComparator": "<",
     "threshold": [1],
-    "filterKuery": "service.name.keyword : \"InteropFinancialsLoop\" and message.keyword : \"Transfers processed\""
+    "filterKuery": "service.name.keyword : \"InteropFinancialsLoop\" and message.keyword : (\"Transfers processed\" or \"Skipping run, no transfers to process.\")"
   }
 }
