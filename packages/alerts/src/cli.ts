@@ -4,7 +4,12 @@ import { parseArgs } from 'util'
 import { getRuleChange } from './changedRules'
 import { KibanaClient } from './KibanaClient'
 import { isSameRule, planChanges, type Step } from './plan'
-import { type KibanaRule, type RuleFile, toRuleFile } from './RuleFile'
+import {
+  getRunFailure,
+  type KibanaRule,
+  type RuleFile,
+  toRuleFile,
+} from './RuleFile'
 import {
   DATA_VIEWS_PATH,
   defaultRulePath,
@@ -16,9 +21,10 @@ import {
 const USAGE = `Usage:
   pnpm pull                    rewrite rules/ to what Kibana has
   pnpm apply [--base <commit>] show what would change in Kibana to bring it
-                               in line with the rule files. <commit> is the
-                               one whose rules Kibana was last given; without
-                               it every rule counts as new
+                               in line with the rule files, and fail if
+                               anything would, or if a rule's last run failed.
+                               <commit> is the one whose rules Kibana was last
+                               given; without it every rule counts as new
   pnpm apply ... --write       make those changes`
 
 main().catch((error) => {
@@ -51,7 +57,8 @@ async function main() {
 /**
  * Brings Kibana in line with the rule files, given the commit whose rules it
  * was last given. Returns false when something is left for a person to sort
- * out.
+ * out. Without `write` that is anything in which Kibana differs from the
+ * files, and any rule that Kibana could not run.
  */
 async function apply(
   kibana: KibanaClient,
@@ -88,6 +95,20 @@ async function apply(
     )
   }
 
+  // Only a comparison reports these. A run that writes may be the fix for
+  // the rule that failed, and `live` was read before it.
+  const cannotRun = write
+    ? []
+    : live.flatMap((x) => {
+        const reason = ids.has(x.id) ? getRunFailure(x) : undefined
+        return reason === undefined ? [] : [{ rule: x, reason }]
+      })
+  for (const { rule, reason } of cannotRun) {
+    console.error(
+      `  cannot run: ${rule.name} (${rule.id}). Its last run in Kibana failed: ${reason}`,
+    )
+  }
+
   // A rule whose update failed must not go on to be switched on.
   const failed = new Set<string>()
   for (const step of plan.steps) {
@@ -109,7 +130,11 @@ async function apply(
   }
 
   let ok =
-    plan.conflicts.length === 0 && strays.length === 0 && failed.size === 0
+    plan.conflicts.length === 0 &&
+    strays.length === 0 &&
+    failed.size === 0 &&
+    cannotRun.length === 0 &&
+    (write || plan.steps.length === 0)
   if (write && plan.steps.length > 0) {
     ok = (await verify(kibana, plan.steps)) && ok
   }

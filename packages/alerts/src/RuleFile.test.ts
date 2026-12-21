@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { type KibanaRule, toRuleFile } from './RuleFile'
+import { getRunFailure, type KibanaRule, toRuleFile } from './RuleFile'
 
 describe(toRuleFile.name, () => {
   it('keeps the definition and drops what Kibana fills in', () => {
@@ -37,6 +37,31 @@ describe(toRuleFile.name, () => {
     expect(() =>
       toRuleFile({ ...kibanaRule(), actions: [{ id: 'connector' }] }),
     ).toThrow('Rule uses a setting that rule files do not support')
+  })
+})
+
+describe(getRunFailure.name, () => {
+  it('gives the reason of a failed last run', () => {
+    const rule = {
+      ...kibanaRule(),
+      last_run: { outcome: 'failed', outcome_msg: ['Unknown index [logs-*]'] },
+    }
+
+    expect(getRunFailure(rule)).toEqual('Unknown index [logs-*]')
+  })
+
+  it('gives nothing for a rule that ran, never ran or is switched off', () => {
+    const failed = { outcome: 'failed', outcome_msg: null }
+
+    expect(
+      getRunFailure({ ...kibanaRule(), last_run: { outcome: 'succeeded' } }),
+    ).toEqual(undefined)
+    expect(getRunFailure({ ...kibanaRule(), last_run: null })).toEqual(
+      undefined,
+    )
+    expect(
+      getRunFailure({ ...kibanaRule(), enabled: false, last_run: failed }),
+    ).toEqual(undefined)
   })
 })
 

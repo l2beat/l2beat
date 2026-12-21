@@ -1,31 +1,46 @@
 name: Deploy alert rules
 
-# Kibana runs the alert rules. This brings it in line with the rule files on
-# main, given the commit of the last run that succeeded: what Kibana was last
-# given. packages/alerts/README.md explains the rules.
+# Kibana runs the alert rules. A push to main that changes a rule file brings
+# Kibana in line with the files, given the commit of the last push whose run
+# succeeded: what Kibana was last given.
 #
-# One run at a time, so two pushes that change the same rule reach Kibana in
-# order. GitHub keeps only the newest run waiting in a group, which loses
-# nothing here: a run compares every rule, not just those of its own push.
-concurrency:
-  group: deploy-alert-rules
-  cancel-in-progress: false
-permissions:
-  contents: read
-  actions: read
-
+# Once a day, and when started by hand, the workflow only compares. That run
+# fails when Kibana has a rule differently than its file, or could not run
+# one: a rule switched off or edited there would otherwise go unnoticed until
+# the next rule change.
+#
+# packages/alerts/README.md explains the rules.
 on:
   push:
     branches:
       - main
     paths:
       - packages/alerts/rules/**
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
-  apply:
-    name: Apply to Kibana
+  rules:
+    name: ${{ github.event_name == 'push' && 'Apply to Kibana' || 'Compare with Kibana' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Holds the Kibana key, which can read the production logs and rewrite
+    # every rule. Only main may use the environment, so a workflow on another
+    # branch cannot read the key.
+    environment: kibana-alerts
+    # One push at a time, so two pushes that change the same rule reach Kibana
+    # in order. GitHub keeps only the newest run waiting in a group, which
+    # loses nothing among pushes: each compares every rule, not just those of
+    # its own push. A comparison writes nothing, so it waits elsewhere and
+    # never takes the place of a push that has yet to write.
+    concurrency:
+      group: ${{ github.event_name == 'push' && 'deploy-alert-rules' || 'compare-alert-rules' }}
+      cancel-in-progress: false
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
@@ -34,16 +49,17 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
-      # Before the first run that succeeds there is no such commit. Every
+      # Before the first push run that succeeds there is no such commit. Every
       # rule then counts as new: created if Kibana lacks it, and reported if
       # Kibana has it differently.
       - name: Find the commit whose rules Kibana was last given
         id: base
+        if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           base=$(gh run list --workflow deploy-alert-rules.yml --branch main \
-            --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+            --event push --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
 
           if [ -n "$base" ]; then
             # A rerun of an old run would walk Kibana back to that commit's rules.
@@ -63,8 +79,32 @@ jobs:
         run: pnpm turbo run build --filter=@l2beat/alerts^...
 
       - name: Apply the rules
+        if: ${{ github.event_name == 'push' }}
         run: pnpm --filter @l2beat/alerts run apply ${BASE:+--base "$BASE"} --write
         env:
           BASE: ${{ steps.base.outputs.sha }}
           KIBANA_URL: ${{ secrets.KIBANA_URL }}
           KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}
+
+      # Without a commit to compare with, anything Kibana has differently
+      # than the files is reported and fails the run.
+      - name: Compare the rules with Kibana
+        if: ${{ github.event_name != 'push' }}
+        run: pnpm --filter @l2beat/alerts run apply
+        env:
+          KIBANA_URL: ${{ secrets.KIBANA_URL }}
+          KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}
+
+      # A failed push leaves Kibana without a merged rule change, and the next
+      # rule change is then reported as an edit made in Kibana. So someone has
+      # to hear of it at once.
+      - name: Notify Discord in case of failure
+        if: ${{ failure() }}
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_NOTIFICATION_WEBHOOK }}
+          WHAT: ${{ github.event_name == 'push' && 'a merged rule change did not reach Kibana' || 'Kibana does not run the rules as their files say' }}
+        run: |
+          curl -sS --fail-with-body \
+            -H "Content-Type: application/json" \
+            -d "{\"content\": \"Alert rules: $WHAT. What to do: packages/alerts/README.md. Details: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" \
+            "$DISCORD_WEBHOOK_URL"

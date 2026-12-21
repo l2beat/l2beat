@@ -34,7 +34,27 @@ export const KibanaRule = v.object({
   throttle: v.union([v.string(), v.null()]).optional(),
   notify_when: v.union([v.string(), v.null()]).optional(),
   flapping: v.unknown().optional(),
+  last_run: v
+    .union([
+      v.object({
+        outcome: v.string(),
+        outcome_msg: v.union([v.array(v.string()), v.null()]).optional(),
+      }),
+      v.null(),
+    ])
+    .optional(),
 })
+
+/**
+ * Why Kibana could not run an enabled rule the last time it tried, if it
+ * could not. A rule runs with the API key that last wrote it, so this is how
+ * a key that was deleted or cannot read the rule's index shows up.
+ */
+export function getRunFailure(rule: KibanaRule): string | undefined {
+  if (rule.enabled && rule.last_run?.outcome === 'failed') {
+    return rule.last_run.outcome_msg?.join(' ') || 'Kibana gives no reason.'
+  }
+}
 
 export function toRuleFile(rule: KibanaRule): RuleFile {
   // A rule file has no place for these, so a rule that uses one cannot be
