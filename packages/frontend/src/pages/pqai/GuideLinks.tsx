@@ -1,5 +1,7 @@
+import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
-import { PQAI_GUIDES } from './guides'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { getOtherPqaiGuides, PQAI_GUIDES } from './guides'
 
 const illustrations = { frames: Frames, tree: HashTree }
 
@@ -34,6 +36,51 @@ export function GuideLinks() {
               </span>
             </span>
           </a>
+        )
+      })}
+    </nav>
+  )
+}
+
+export function RelatedGuides({ currentPath }: { currentPath: string }) {
+  return (
+    <nav aria-label="More PQAI guides">
+      {getOtherPqaiGuides(currentPath).map((guide) => {
+        const Illustration = illustrations[guide.illustration]
+        return (
+          <PrimaryCard
+            key={guide.href}
+            asChild
+            className="max-md:border-divider max-md:border-t md:mt-4"
+          >
+            <a
+              href={guide.href}
+              className="group flex items-center gap-3 text-primary md:gap-6"
+            >
+              <svg
+                aria-hidden
+                className="w-10 shrink-0 md:w-16"
+                viewBox="0 0 52 44"
+              >
+                <Illustration />
+              </svg>
+              <span className="flex-1">
+                <span className="block font-semibold text-brand-deep text-label-value-12 uppercase">
+                  {`Read next${DOT_SEPARATOR}${guide.tag}`}
+                </span>
+                <span className="mt-1 block font-bold text-label-value-18 text-link group-hover:underline">
+                  {guide.title}
+                </span>
+                <span className="mt-1 block text-paragraph-14">
+                  {guide.readNext}
+                </span>
+              </span>
+              <ArrowRightIcon
+                aria-hidden
+                className="size-5 shrink-0 fill-link transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </PrimaryCard>
         )
       })}
     </nav>

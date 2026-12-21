@@ -6,8 +6,7 @@ import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { GuideHeader } from '../article/components/ArticleParts'
-import { getOtherPqaiGuides } from '../guides'
-import { PqaiGuides } from '../PqaiGuides'
+import { RelatedGuides } from '../GuideLinks'
 import { LEANSPHINCS_PATH, PQAI_PATH } from '../pqaiPaths'
 import { DepthMap } from './components/DepthMap'
 import { InspectedProvider } from './components/Inspected'
@@ -66,12 +65,7 @@ export function LeanSphincsPage(props: AppLayoutProps) {
               </div>
             </article>
           </PrimaryCard>
-          <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
-            <PqaiGuides
-              title="More PQAI guides"
-              guides={getOtherPqaiGuides(LEANSPHINCS_PATH)}
-            />
-          </PrimaryCard>
+          <RelatedGuides currentPath={LEANSPHINCS_PATH} />
         </main>
       </SideNavLayout>
     </AppLayout>

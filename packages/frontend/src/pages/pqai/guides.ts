@@ -6,10 +6,11 @@ export interface PqaiGuide {
   illustration: 'frames' | 'tree'
   /** A few words under its link at the top of /pqai. */
   summary: string
+  readNext: string
   /** For the sidebar and the phone tabs, where the title would wrap. */
   navTitle?: string
   href: string
-  /** After "Guide" in the eyebrow: what the guide covers or how it reads. */
+  /** After "Read next" in the eyebrow: what the guide covers or how it reads. */
   tag: string
   /** One line on what the reader gets from it. */
   pitch: string
@@ -23,6 +24,7 @@ export const PQAI_GUIDES: PqaiGuide[] = [
     title: 'Frame transactions',
     illustration: 'frames',
     summary: 'How accounts could choose signature checks',
+    readNext: 'How accounts could use leanSPHINCS',
     navTitle: 'Frame txs',
     href: FRAME_TRANSACTIONS_PATH,
     tag: 'EIP-8141',
@@ -33,6 +35,7 @@ export const PQAI_GUIDES: PqaiGuide[] = [
     title: 'leanSPHINCS',
     illustration: 'tree',
     summary: 'Hash-based signatures in seven levels',
+    readNext: 'How hashes and trees form a signature',
     href: LEANSPHINCS_PATH,
     // The guide's level count; a test keeps it in step with the levels.
     tag: '7 levels',

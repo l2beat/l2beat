@@ -6,8 +6,7 @@ import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { GuideHeader } from '../article/components/ArticleParts'
 import { EIP_8141_SPEC } from '../article/content/sources'
-import { getOtherPqaiGuides } from '../guides'
-import { PqaiGuides } from '../PqaiGuides'
+import { RelatedGuides } from '../GuideLinks'
 import { FRAME_TRANSACTIONS_PATH, PQAI_PATH } from '../pqaiPaths'
 import { DeveloperSections } from './components/DeveloperSections'
 import { Paragraphs } from './components/FrameParts'
@@ -63,12 +62,7 @@ export function FrameTransactionsPage(props: AppLayoutProps) {
               </div>
             </article>
           </PrimaryCard>
-          <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
-            <PqaiGuides
-              title="More PQAI guides"
-              guides={getOtherPqaiGuides(FRAME_TRANSACTIONS_PATH)}
-            />
-          </PrimaryCard>
+          <RelatedGuides currentPath={FRAME_TRANSACTIONS_PATH} />
         </main>
       </SideNavLayout>
     </AppLayout>
