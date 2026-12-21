@@ -129,4 +129,37 @@ describeDatabase('Activity UOPS updates', (db) => {
     )
     expect(await db.uopsBackfillCheckpoint.deleteAll()).toEqual(1)
   })
+
+  it('moves a checkpoint back only under another key', async () => {
+    const ahead = {
+      projectId: 'base',
+      key: 'a',
+      nextBlock: 310,
+      state: '{"blocks":310}',
+    }
+    await db.uopsBackfillCheckpoint.upsert(ahead)
+    // A slower deployment recounting the same day
+    await db.uopsBackfillCheckpoint.upsert({
+      ...ahead,
+      nextBlock: 110,
+      state: '{"blocks":110}',
+    })
+    expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual(
+      ahead,
+    )
+
+    const further = { ...ahead, nextBlock: 410, state: '{"blocks":410}' }
+    await db.uopsBackfillCheckpoint.upsert(further)
+    expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual(
+      further,
+    )
+
+    // Another day or other rules start over, wherever the old key had got
+    const restarted = { ...ahead, key: 'b', nextBlock: 110, state: '{}' }
+    await db.uopsBackfillCheckpoint.upsert(restarted)
+    expect(await db.uopsBackfillCheckpoint.findByProjectId('base')).toEqual(
+      restarted,
+    )
+    await db.uopsBackfillCheckpoint.deleteAll()
+  })
 })
