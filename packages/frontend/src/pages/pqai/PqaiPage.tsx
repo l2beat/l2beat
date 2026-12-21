@@ -12,8 +12,7 @@ import { PostQuantumArticle } from './article/components/PostQuantumArticle'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
 import { PostQuantumMethodology } from './dashboard/components/PostQuantumMethodology'
 import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
-import { PQAI_GUIDES } from './guides'
-import { PqaiGuides } from './PqaiGuides'
+import { GuideLinks } from './GuideLinks'
 
 interface Props extends AppLayoutProps {
   dashboard: PostQuantumPageData
@@ -42,11 +41,7 @@ export function PqaiPage({
             <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
               PQAI
             </MainPageHeader>
-            {/* Above the charts: the article's links to the guides are near
-                the end of the page. */}
-            <PrimaryCard className="max-md:border-divider max-md:border-b md:mb-4">
-              <PqaiGuides title="Guides" guides={PQAI_GUIDES} />
-            </PrimaryCard>
+            <GuideLinks />
             <PostQuantumDashboard
               data={dashboard}
               activity={activity}

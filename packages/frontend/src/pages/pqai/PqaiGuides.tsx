@@ -4,10 +4,6 @@ import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import type { PqaiGuide } from './guides'
 
-/**
- * Links to the PQAI guides as tiles: at the top of /pqai, where the article's
- * own links to them are far down, and at the end of each guide, to the other.
- */
 export function PqaiGuides({
   title,
   guides,
@@ -41,8 +37,6 @@ export function PqaiGuides({
                 <span className="mt-1 font-bold text-label-value-16 text-link group-hover:underline">
                   {guide.title}
                 </span>
-                {/* Phones get the guides in the section tabs too, so the tiles
-                    keep to their titles there and the charts stay near the top. */}
                 <span className="mt-0.5 text-paragraph-13 text-secondary max-md:hidden">
                   {guide.pitch}
                 </span>

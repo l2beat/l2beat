@@ -1,6 +1,8 @@
 import { FRAME_TRANSACTIONS_PATH, LEANSPHINCS_PATH } from './pqaiPaths'
 
 export interface PqaiGuide {
+  illustration: 'frames' | 'tree'
+  summary: string
   title: string
   /** For the sidebar and the phone tabs, where the title would wrap. */
   navTitle?: string
@@ -17,6 +19,8 @@ export interface PqaiGuide {
 export const PQAI_GUIDES: PqaiGuide[] = [
   {
     title: 'Frame transactions',
+    illustration: 'frames',
+    summary: 'How accounts could choose signature checks',
     navTitle: 'Frame txs',
     href: FRAME_TRANSACTIONS_PATH,
     tag: 'EIP-8141',
@@ -25,6 +29,8 @@ export const PQAI_GUIDES: PqaiGuide[] = [
   },
   {
     title: 'leanSPHINCS',
+    illustration: 'tree',
+    summary: 'Hash-based signatures in seven levels',
     href: LEANSPHINCS_PATH,
     // The guide's level count; a test keeps it in step with the levels.
     tag: '7 levels',
