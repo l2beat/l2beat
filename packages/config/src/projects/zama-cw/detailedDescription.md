@@ -38,6 +38,10 @@ The [KMS operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainn
 
 Each token's owner, controlled by the multisigs, can block users and check them against the underlying token's denylist, as cUSDC does with USDC's blacklist. It can also appoint a pauser that halts the token, and observers that decrypt all of its balances and amounts. No token has a pauser or an observer. ConfidentialSwap has its own compliance address, set at deployment. Issuers of underlying tokens like USDC can freeze a token's whole escrow.
 
+### Paying the Gateway directly
+
+[One caller](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway fees and received 10 USDC on Ethereum. At the time one coprocessor signature sufficed. We also tested two proofs with the three signatures required today. The wrapper accepted both in simulation. A successful transfer call alone cannot show how much the recipient received.
+
 ### Fees
 
 Users pay Ethereum gas. The relayer pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input checks and one public decryption.

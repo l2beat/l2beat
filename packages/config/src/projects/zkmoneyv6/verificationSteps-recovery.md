@@ -1,5 +1,30 @@
 # Checking zk.money v6 withdrawal recovery
 
+## Check a registered passkey
+
+Desktop serves `wallet.zk.money` locally. Existing passkeys belong to `auth.zk.money`. For a signature, [WebAuthn](https://www.w3.org/TR/webauthn-3/#sctn-related-origins) checks that the second host authorizes the first. [Desktop 0.1.28](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/docs/account/web-passkey-rps.md#desktop) fetched that authorization over the public network. [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md#L15-L32) serves it locally for the same domains.
+
+1. Extract the [Linux x86-64 AppImage](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33). Its SHA-256 is `c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5`. All ten JavaScript files under `src` in `resources/app.asar` matched the release source. Check [which hosts the launcher serves](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/main.js#L190-L204) and the [local response](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/server.js#L403-L418). This comparison covers the launcher only.
+2. Run [the launcher test](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/scripts/smoke-test.js#L616-L629). A request for `/.well-known/webauthn` on the passkey host returned HTTP 200 with only the wallet origin listed.
+3. Repeat with a blank test page and two local test domains. Use the release’s `createLocalHttpsServer` and `buildChromeArguments`. In Chromium 156.0.8078.4, register a disposable virtual passkey from the wallet page. Reload twice and request a signature with a fresh challenge each time. The server received three policy requests. Both signatures used the registered credential.
+4. As a control, use a second virtual credential registered directly on its own test domain. With no policy file available, that origin could still sign. The sibling wallet origin got `SecurityError`.
+
+The test establishes that an existing passkey works across reloads with the local policy. It does not restore a funded Desktop account or test passkey synchronization between devices.
+
+## Check independent fee options
+
+[Desktop 0.1.33 still checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L757-L785). Call `burnContext` with the release’s [screening client](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/screening/PredicateScreeningService.ts#L60-L98) and a local test response. HTTP 503 stopped the flow with `screening.unavailable`. A negative verdict produced `withdraw.addressBlocked`. A positive verdict reached sponsor selection. The [0.1.28 flow](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L700-L742) gave the same results.
+
+The [0.6.2 CLI](https://github.com/aztec-labs-eng/zkmoney-cli/releases/tag/zkmoney-cli-v0.6.2) uses [sponsorship for withdrawals](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/runtime/withdraw.ts#L518-L557). Its [account commands](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/commands/account.ts#L27-L145) create a passkey or read a CLI account. They offer no import for an existing browser passkey. The [Oxide withdrawal script](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/scripts/src/ops/withdraw_initiate.ts#L32-L48) uses [test accounts](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/deploy-lib/src/setup.ts#L139-L155).
+
+To check the SDK separately from these clients, use [sendToken](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/token/TokenService.ts#L406-L505) and [exitToL1Private](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/token/TokenService.ts#L626-L729) in the 0.1.33 source.
+
+1. Use a test account and a raw amount. Replace token and metadata reads, withdrawal planning, enclave batch construction and network dispatch with test doubles. Keep [fee selection and merging](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/ServiceBase.ts#L210-L232) and the [wallet default](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/obsidion/ObsidionWallet.ts#L556-L562).
+2. Both calls without explicit send options reached `FeeUnavailableError`. Repeat with the [Fee Juice claim](#select-the-fee-payer-offline) as `sendOptions.fee.paymentMethod` and explicit gas settings. Check the payment method entering [batch construction](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/tee/teeOperation.ts#L448-L457). Return that method in the batch’s fee options, as the [builder does](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/tee/teeOperation.ts#L550-L555).
+3. Inspect the options at the simulated send. Both retained the original fee method and gas settings. Its execution payload named the account as fee payer and called `claim_and_end_setup` on address 3.
+
+This tests fee selection through dispatch. It did not spend Fee Juice, prove a new transaction or obtain a new enclave signature. The settlement below used an existing proof.
+
 ## Identify the payout contracts
 
 Start from the Ethereum contracts below. At [block 26,663,007](https://etherscan.io/block/26663007), call `PORTAL()` and `ASSET()` on each plain payout contract. Compare with the portal address and its `UNDERLYING()`. Read the Aztec token from `L2_TOKEN()`.
@@ -54,4 +79,4 @@ Use the DAI settlement above. Retrieve both proposals’ blobs from an archive a
 
 At that block the rollup’s latest proven checkpoint was 61,984. Read `archiveAt(61984)` and compare it with the second proposal. Compute the full SHA-256 digest of `abi.encodePacked(uint8(2), address(TEE_REGISTRY), archiveRoot, withdrawalId, messageHash)`. Recover the signer from `teeSignature` with that digest. The registry’s `isTeeRegistered` returned true for `0x04Ffc6aD66934937737DD5Fea303bd0903B7625e`.
 
-The replay reuses this signature. An independent client still needs to recover the notes, spend Fee Juice, make a payment, prove a fresh burn and obtain a new signature.
+The replay reuses this signature. A new withdrawal needs its own authorization.

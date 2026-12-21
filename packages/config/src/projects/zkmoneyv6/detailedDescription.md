@@ -16,6 +16,8 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 Accounts sign with a passkey. The released wallet creates it only in Apple's, Google's or 1Password's synced passkey manager, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept. Losing the last passkey can lock the user out of their account.
 
+[Desktop 0.1.28](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey) asks auth.zk.money for permission to use an existing passkey. Desktop 0.1.33 serves that permission file locally. In a browser test, a registered passkey signed after each reload without a public server.
+
 ### App
 
 Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. Its account service still learns which account you open. PublicNode’s Optimism endpoint receives withdrawal addresses to check whether they belong to ether.fi Cash accounts. Aztec Labs supplies two unsigned lists of contract addresses. Changing them can redirect new deposits and payments.
@@ -62,7 +64,7 @@ Desktop checks withdrawal recipients through Predicate via zk.money before burni
 
 A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
 
-Gas sponsorship needs a registered name or a voucher from a registered account. An empty fee-paying contract, or fees above its allowance, stall the assessed wallet. The account contract accepts Aztec’s fee token, Fee Juice, directly. Paying directly requires a different client. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
+Gas sponsorship requires a registered name or a voucher from a registered account. Desktop stalls if the sponsor runs out of funds or fees exceed its allowance. A different client can pay directly in Aztec’s fee token, Fee Juice. We [tested fee selection](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-independent-fee-options) through simulated payment and withdrawal submission. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
 
 ### Limits
 
