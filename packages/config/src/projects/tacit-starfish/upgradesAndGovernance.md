@@ -1,9 +1,16 @@
-The Starfish chain contract, its seats, boxes, zap and verifiers are immutable. No owner, pause or upgrade exists, and the set of block verifiers can never grow.
+No contract of Starfish can be paused or upgraded. A new version needs a new chain, and users decide whether to move their funds to it.
 
-The Tacit Operations Multisig holds four powers over the chain. It sets the deposit caps, at most once per hour. It can schedule the drop of the SP1 verifier, which anyone can carry out 7 days later, and after that blocks need only the Ziren proof. The Ziren verifier drops only when the chain is retired and a forced spend has waited at least 8 days with no block landing. The multisig can retire the chain to one successor, which stops deposits. It can also replace TAC inside the chain one time: a new token is minted for all TAC the chain owes, and the old TAC stays locked. None of these powers reaches ETH, DAI or wstETH, an exit or the exodus.
+The Tacit Operations Multisig, fixed at deployment as the chain's governance, has four powers:
 
-The multisig has 5 owners, among them the Z DAO and the founder's wallet. A call runs 1 hour after 2 owners signed it. All 5 owners together can run a call immediately.
+- **Deposit caps.** It sets how much of each asset the chain may hold, at most once per hour. Caps limit new deposits, not withdrawals.
+- **Dropping a proof system.** After 7 days' notice it can remove the SP1 verifier, and blocks then need only the Ziren proof. It can remove the Ziren verifier only after retiring the chain, once a forced spend has waited at least 8 days with no block. One verifier always stays, and none can be added.
+- **Retiring the chain.** It can name one successor contract, which ends deposits. Blocks and withdrawals go on, and users can move their notes to the successor privately.
+- **Replacing TAC.** It can replace TAC inside the chain one time, with a new token of fixed supply. The deposited TAC then stays locked.
 
-The house, the Tacit EOA, holds 10 standing seats in the seats contract and can hand them to another address. Anyone can take a seat by locking 1,000 TAC, which returns 7 days after leaving. The seats decide only who may land a block first.
+The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a frozen chain.
 
-Tacit serves the app from tacit.finance and can change it at any time.
+A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way.
+
+Seats decide only who may submit a block first. The Tacit EOA holds {{HOUSE_STANDING_SEATS}} seats without a stake and can hand them to another address or give them up.
+
+Tacit serves the web app from tacit.finance and can change it at any time.

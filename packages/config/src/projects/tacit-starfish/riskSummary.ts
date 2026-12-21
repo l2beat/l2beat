@@ -2,8 +2,8 @@ import { definePrivacyRisks } from '../../common/privacyRisks'
 
 export const tacitStarfishRiskSummary = definePrivacyRisks({
   stolen: [
-    'the block program is broken, or both proof systems are, one of which rests on a [trusted setup](#trusted-setups), allowing invalid spends or withdrawals.',
-    'Tacit, or whoever controls tacit.finance, serves a changed app, which gets the wallet key at the next visit.',
+    'the block program or the spend program has a bug, or both proof systems are broken, one of which rests on a [trusted setup](#trusted-setups).',
+    'Tacit, or whoever controls tacit.finance, serves a changed app, which reads the Starfish key at the next visit.',
     'a user signs the Tacit v2 wallet message on another site, which can then spend their notes.',
   ],
   lost: [
@@ -23,7 +23,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
-      text: "the provider behind the user's wallet watches when its address is online, which is needed for every withdrawal.",
+      text: "the RPC provider of the user's wallet sees its address online minutes before each withdrawal.",
       see: ['networkObserver'],
     },
     {

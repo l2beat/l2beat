@@ -36,7 +36,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sentiment: 'good',
       exposureShort:
         'Notes are hash commitments and a spend publishes only nullifiers that no one can match to a note, so no withdrawal points to its deposit.',
-      exposureContinued: `${S.entryExitPublic()} A forced spend, the way past a censoring leader, and the exodus of a stalled chain publish the link with the user's address.`,
+      exposureContinued: `${S.entryExitPublic()} A forced spend against a censoring leader and the exodus of a stalled chain publish the link with the user's address.`,
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -69,9 +69,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        'Amounts are free and no wait is enforced, so amount and timing can pair a withdrawal with its deposit among fewer than 1,000 TAC depositors.',
+        'With any amount and no enforced wait, amount and timing can pair a withdrawal with its deposit among fewer than 1,000 TAC depositors.',
       exposureContinued:
-        'ETH, the next most used asset, also has fewer than 1,000 depositors, wstETH and DAI fewer than 50 each. The leader pays out every exit, so no wallet of the user pays gas for the receiving address.',
+        "ETH, the next most used asset, also has fewer than 1,000 depositors, wstETH and DAI fewer than 50 each. Exits are paid inside the leader's block, so no wallet of the user signs or pays gas for them.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -102,7 +102,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: SRC + 'starfish-leader/leader.mjs#L161',
         },
         {
-          title: 'The leader pays out exits',
+          title: "The leader's block pays out exits",
           url: SRC + 'starfish-leader/leader.mjs#L546-L549',
         },
       ],
@@ -112,7 +112,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         "An exit needs the depositing wallet connected, so that wallet's RPC provider gets its address minutes before the withdrawal lands.",
       exposureContinued:
-        "The app seals every call that names notes, addresses or recipients to Tacit's servers, and third parties serve only block logs by height. When the sealed route fails, reads that name the connected wallet go to public nodes in the clear.",
+        "The app encrypts every call that names notes, addresses or recipients for Tacit's servers, and third parties serve only block logs by height. When that route fails, reads that name the connected wallet go to public nodes in the clear.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -130,7 +130,8 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: WALLET + 'remember.js#L45-L60',
         },
         {
-          title: 'Node calls and chain reads go sealed through the forwarders',
+          title:
+            'Node calls and chain reads go encrypted through the forwarders',
           url: SRC + 'dapp/private-route.js#L14-L19',
         },
         {
@@ -148,18 +149,18 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         'Tacit holds no key to any note, but it serves the app at each visit and its leader node receives every spend whole.',
       exposureContinued:
-        "Each call carries a client token for the user's network and UTC day, which ties a same-day deposit and withdrawal from one network. Its servers also answer the name lookup before a private send, which shows them the payee.",
+        "Each call carries a client token for the user's IP range and UTC day, which ties a same-day deposit and withdrawal from one IP range. Its servers also answer the name lookup before a private send, which shows them the payee.",
       interior: {
         sender: 'private',
         recipient: {
           verdict: 'exposed',
-          note: "Tacit's servers resolve the payee's name or short address right before the send.",
+          note: "Tacit's servers resolve the payee's .wei name right before the send.",
         },
         amount: 'private',
         asset: 'exposed',
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only when deposit and withdrawal come over an IP-hiding route, on different UTC days or from different networks.',
+          note: 'Private only over an IP-hiding route, with deposit and withdrawal on different UTC days.',
         },
       },
       sources: [
@@ -184,8 +185,8 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'warning',
       exposureShort:
-        'An elliptic-curve break recovers the key of each sign-in wallet that sent a transaction, which repeats the sign-in signature and opens its notes and links.',
-      exposureContinued: `${S.walletSignatureAccounts()} That signature is the only sign-in. A deposit, a box completed from the wallet and a .wei name each send a transaction from it, which publishes its key. A move from a Tornado Cash note or from Tacit V1 reaches the chain through Tacit's relay, so the wallet sends nothing.`,
+        'An elliptic-curve break recovers every sign-in wallet key that a transaction published, and with it the notes and links of that account.',
+      exposureContinued: `${S.walletSignatureAccounts()} A deposit, a .wei name and a deposit box the wallet deposits itself each send such a transaction.`,
       interior: {
         sender: 'atRisk',
         recipient: 'atRisk',
@@ -198,23 +199,11 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'The sign-in message',
-          url: SRC + 'dapp/identity-message.js#L20-L33',
-        },
-        {
           title: 'The key is a hash of that one signature',
           url: SRC + 'dapp/evm-wallet.js#L60-L77',
         },
         {
-          title: "A signature root is as safe as the wallet's own key",
-          url: SRC + 'contracts/starfish/wallet/src/keys.rs#L104-L109',
-        },
-        {
-          title: 'Memos take ML-KEM-768 and secp256k1 together',
-          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L1-L64',
-        },
-        {
-          title: 'A box completed from the card is sent by the wallet',
+          title: 'A box deposited from the card is sent by the wallet',
           url: WALLET + 'starfish-v2-wallet.js#L1470',
         },
         {
@@ -224,10 +213,6 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title: 'TAC moves in from Tacit V1 without the wallet sending',
           url: WALLET + 'move.js#L1-L3',
-        },
-        {
-          title: 'Both moves are open to everyone',
-          url: WALLET + 'config.js#L3-L4',
         },
       ],
     },

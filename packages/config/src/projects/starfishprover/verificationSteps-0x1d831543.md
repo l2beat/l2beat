@@ -1,4 +1,4 @@
-The verifier is generated from a proof of a block, so the steps start from the proof that Tacit published. Tacit states that any proof of the same program gives the same verifier; this was not tested with a second proof. This follows step 5 of [Tacit's guide](https://github.com/z0r0z/tacit/blob/9f78cac5322710d0b896d764cec8005bb0f30778/docs/REPRODUCE-BETA.md). It runs on Linux x86-64 and took about 25 minutes on 4 cores with 7 GB of memory.
+The verifier is generated from a proof of a block. Tacit states that any proof of the same program gives the same verifier. The steps start from the proof Tacit published and follow step 5 of [Tacit's guide](https://github.com/z0r0z/tacit/blob/9f78cac5322710d0b896d764cec8005bb0f30778/docs/REPRODUCE-BETA.md). It runs on Linux x86-64 and took about 25 minutes on 4 cores with 7 GB of memory.
 
 1. Install Rust with the `nightly-2026-09-17` toolchain, Go 1.25 or newer, libclang (`libclang-dev` on Ubuntu), Foundry 1.10.1, a Python virtual environment with `pycryptodome`, and solc 0.8.30.
 
