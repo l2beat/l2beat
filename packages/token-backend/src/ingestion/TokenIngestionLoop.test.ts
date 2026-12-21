@@ -290,6 +290,24 @@ describe(TokenIngestionLoop.name, () => {
       expect(getTokenRoutes).not.toHaveBeenCalled()
     })
 
+    it('logs a finished drain when nothing is pending', async () => {
+      const forLogger = mockObject<Logger>({
+        info: mockFn().returns(undefined),
+        debug: mockFn().returns(undefined),
+      })
+      const loop = createLoop({
+        logger: mockObject<Logger>({ for: mockFn().returns(forLogger) }),
+      })
+
+      await loop.runOnce()
+
+      // rules/tokendb/ingestion-loop-down.json counts this message
+      expect(forLogger.info).toHaveBeenOnlyCalledWith(
+        'Token ingestion queue drain finished',
+        expect.subset({ processed: 0, limitReached: false }),
+      )
+    })
+
     it('stops draining when the processing limit is reached', async () => {
       const address = token('ethereum', '0xaaa')
       const transferIndex = { findInvolving: mockFn().returns([]) }
@@ -1081,6 +1099,7 @@ function createLoop(deps: {
     address: string,
   ) => Promise<DeployedTokenFacts>
   generateAbstractTokenId?: () => string
+  logger?: Logger
 }) {
   const db = mockObject<Database>({
     interopTransfer: mockObject<Database['interopTransfer']>({
@@ -1122,7 +1141,7 @@ function createLoop(deps: {
     tokenDb,
     processor,
     stubRelationIngestion(),
-    Logger.SILENT,
+    deps.logger ?? Logger.SILENT,
     {
       intervalMs: 60_000,
       newQueueState: deps.newQueueState,
