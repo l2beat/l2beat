@@ -6,7 +6,7 @@ const PROTOCOL =
 /** @param auditorCount number of auditors the AuditGateway lists */
 export function privacyBoostCompliance(auditorCount: number) {
   return definePrivacyCompliance({
-    description: `Sunnyside Labs screens with TRM Labs at registration, at deposit and on every transfer and withdrawal. A blocked deposit is never credited, and the depositor reclaims it after a delay. Auditors appointed by the admin multisig can query the TEE's Audit API for the balance and history of any address, without the user's consent. The AuditGateway lists ${auditorCount} auditors. The TEE is meant to record each access on that contract, but with its code unpublished this is unverifiable. The operator's TEE can stop serving a user, whose [forced withdrawal](${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591) then publishes their account and notes.`,
+    description: `Sunnyside Labs screens with TRM Labs at registration, at deposit and on every transfer and withdrawal. The depositor can reclaim a blocked deposit after a delay. Auditors appointed by the admin multisig can query the TEE's Audit API for the balance and history of any address, without the user's consent. The AuditGateway lists ${auditorCount} auditors. The TEE is meant to record each access on that contract, but with its code unpublished this is unverifiable. The operator's TEE can stop serving a user, effectively forcing them to do a public [forced withdrawal](${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591).`,
     privacy: [
       {
         rung: 3,

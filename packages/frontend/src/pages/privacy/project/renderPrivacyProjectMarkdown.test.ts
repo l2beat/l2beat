@@ -450,7 +450,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- The app hides listed payments. [Scanner](https://example.com/scanner)\n- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
     )
     expect(compliance).toInclude(
-      '**User self-disclosure:** One payment. The user can reveal a single payment, or one withdrawal with its deposit, and nothing else. Available in [The app](https://example.com/app).\n\n',
+      '**User self-disclosure:** One payment. The user can only reveal a single payment, or one withdrawal with its deposit. Available in [The app](https://example.com/app).\n\n',
     )
     expect(compliance).not.toInclude('verifier')
     expect(compliance).not.toInclude('sentiment')

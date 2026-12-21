@@ -73,7 +73,7 @@ const DISCLOSURE: PrivacyComplianceStanding[] = [
   {
     label: 'One payment',
     description:
-      'The user can reveal a single payment, or one withdrawal with its deposit, and nothing else.',
+      'The user can only reveal a single payment, or one withdrawal with its deposit.',
   },
   {
     label: 'One account, bounded',
