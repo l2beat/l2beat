@@ -3,6 +3,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
@@ -151,7 +152,7 @@ async function getCurrentValues(projectIds: string[]) {
   const now = UnixTime.now()
   if (env.MOCK) {
     return {
-      timestamp: UnixTime.toStartOf(now, 'hour'),
+      timestamp: getMockNow(),
       values: new Map(
         projectIds.map((id) => [
           id,
@@ -282,7 +283,7 @@ async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
       getPrivacyFlowBuckets(indexed).map((b) => [b.id, getMockFlows(b.id)]),
     )
     return {
-      until: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+      until: getMockNow(),
       byProject: new Map(
         indexed.map((p) => [
           p.id,

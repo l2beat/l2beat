@@ -2,23 +2,24 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
 import { env } from '~/env'
+import { optionToRange } from '~/utils/range/range'
 import { getLiveness } from '../layer2s/liveness/getLiveness'
 import { getTvsChartByProjects } from '../tvs/getTvsChartByProjects'
 
 /**
  * Why: before/after screenshots come from two mock servers, so a difference in
  * mock data reads as part of the change.
- * How: read real mock features at two moments of one hour, in different orders,
- * as two servers would.
+ * How: read real mock features at both ends of the hour mock data stays the
+ * same for, in different orders, as two servers would.
  */
 describe('mock data', () => {
-  const HOUR = UnixTime.fromDate(new Date('2026-11-13T10:00:00Z'))
+  const START = UnixTime.fromDate(new Date('2026-11-13T10:15:00Z'))
   const initialMock = env.MOCK
   let clock: InstalledClock
 
   beforeEach(() => {
     env.MOCK = true
-    clock = install({ now: UnixTime.toDate(HOUR), toFake: ['Date'] })
+    clock = install({ now: UnixTime.toDate(START), toFake: ['Date'] })
   })
 
   afterEach(() => {
@@ -30,7 +31,7 @@ describe('mock data', () => {
     const liveness = await getLiveness()
     const chart = await readChart(['arbitrum', 'base'])
 
-    clock.setSystemTime(UnixTime.toDate(HOUR + 59 * UnixTime.MINUTE))
+    clock.setSystemTime(UnixTime.toDate(START + UnixTime.HOUR - 1))
 
     expect(await readChart(['base', 'arbitrum'])).toEqual(chart)
     expect(await getLiveness()).toEqual(liveness)
@@ -52,7 +53,7 @@ describe('mock data', () => {
   function readChart(projectIds: string[]) {
     return getTvsChartByProjects({
       projectIds,
-      range: [HOUR - 7 * UnixTime.DAY, HOUR],
+      range: optionToRange('7d'),
     })
   }
 })

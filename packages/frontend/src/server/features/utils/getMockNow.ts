@@ -1,9 +1,11 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { getSyncedRange, UnixTime } from '@l2beat/shared-pure'
 
 /**
- * Start of the current hour. Mock timestamps count from it, so two servers
- * asked seconds apart return the same data.
+ * The full hour that mock data counts from. It moves together with the preset
+ * chart ranges, a quarter past each hour, so all mock data changes at once and
+ * two servers asked in between return the same.
  */
 export function getMockNow(): UnixTime {
-  return UnixTime.toStartOf(UnixTime.now(), 'hour')
+  const [, syncedHour] = getSyncedRange(0)
+  return UnixTime(syncedHour + UnixTime.HOUR)
 }

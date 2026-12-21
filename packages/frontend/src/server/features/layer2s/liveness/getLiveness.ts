@@ -446,8 +446,11 @@ function generateAnomalies(projectId: string): LivenessAnomaly[] {
     const start =
       now -
       (Math.round(noise(i, 'days-ago') * 29) + 1) * UnixTime.DAY +
-      Math.round(noise(i, 'start') * 172800)
-    const end = start + Math.round(noise(i, 'duration') * 172800)
+      Math.round(noise(i, 'start') * UnixTime.DAY)
+    const end = Math.min(
+      start + Math.round(noise(i, 'duration') * 2 * UnixTime.DAY),
+      now,
+    )
 
     return {
       subtype: noise(i, 'subtype') > 0.5 ? 'batchSubmissions' : 'stateUpdates',

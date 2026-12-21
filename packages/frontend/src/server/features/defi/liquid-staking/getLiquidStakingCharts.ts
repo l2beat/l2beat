@@ -174,15 +174,12 @@ export async function getLiquidStakingCostOfExitChart(
   if (env.MOCK) {
     const days = getLiquidStakingCostOfExitChartReads(params.range).days
     // As in real data, a protocol with no exit route read is never priced.
-    const priced = projects.map((project) =>
-      hasTrackedExit(project.liquidStaking.tracking),
+    const pricedIds = projects
+      .filter((project) => hasTrackedExit(project.liquidStaking.tracking))
+      .map((project) => project.id)
+    const costOfExit = projectIds.map((id) =>
+      pricedIds.includes(id) ? randomWalk(days, 3, 1, 'cost-of-exit', id) : [],
     )
-    const costOfExit = priced.map((isPriced, i) =>
-      isPriced
-        ? randomWalk(days, 3, 1, 'cost-of-exit', projectIds[i] ?? '')
-        : [],
-    )
-    const pricedIds = projectIds.filter((_, j) => priced[j])
     return days.map((timestamp, i) => ({
       timestamp,
       projects: byProject(projectIds, costOfExit, i),

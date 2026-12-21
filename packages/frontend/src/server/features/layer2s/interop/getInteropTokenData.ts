@@ -1,7 +1,8 @@
 import type { Project } from '@l2beat/config'
-import { UnixTime, unique } from '@l2beat/shared-pure'
+import { type UnixTime, unique } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
@@ -251,6 +252,6 @@ function getMockInteropTokenData({
     topProtocols: [],
     entries: [],
     zeroTransferProtocols: [],
-    snapshotTimestamp: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+    snapshotTimestamp: getMockNow(),
   }
 }
