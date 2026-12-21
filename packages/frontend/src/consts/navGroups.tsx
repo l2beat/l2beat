@@ -175,7 +175,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
         },
       ],
       PQAI_GUIDES.map((guide) => ({
-        title: guide.title,
+        title: guide.navTitle ?? guide.title,
         href: guide.href,
         launchedOn: '2026-12-16',
       })),

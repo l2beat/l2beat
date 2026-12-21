@@ -2,6 +2,8 @@ import { FRAME_TRANSACTIONS_PATH, LEANSPHINCS_PATH } from './pqaiPaths'
 
 export interface PqaiGuide {
   title: string
+  /** For the sidebar and the phone tabs, where the title would wrap. */
+  navTitle?: string
   href: string
   /** After "Guide" in the eyebrow: what the guide covers or how it reads. */
   tag: string
@@ -15,6 +17,7 @@ export interface PqaiGuide {
 export const PQAI_GUIDES: PqaiGuide[] = [
   {
     title: 'Frame transactions',
+    navTitle: 'Frame txs',
     href: FRAME_TRANSACTIONS_PATH,
     tag: 'EIP-8141',
     pitch:
