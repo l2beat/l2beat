@@ -1,6 +1,10 @@
 The Starfish chain contract, its seats, boxes, zap and verifiers are immutable. No owner, pause or upgrade exists, and the set of block verifiers can never grow.
 
-The ops multisig holds four powers over the chain. It sets the deposit caps, at most once per hour. It can schedule the drop of the SP1 verifier, which anyone can carry out 7 days later, and after that blocks need only the Ziren proof. The Ziren verifier drops only from a retired chain that has stalled for 8 days. The multisig can retire the chain to a successor once, which stops deposits. It can also replace TAC inside the chain once: a new token is minted for all TAC the chain owes, and the old TAC stays locked. None of these powers reaches ETH, DAI or wstETH, an exit or the exodus.
+The ops multisig sets deposit caps at most once per hour. It can retire the chain to one successor, stopping deposits. It can replace TAC once. The chain then owes each TAC balance in a new token, and the original TAC stays locked.
+
+The multisig can schedule the removal of one verifier. After 7 days, anyone has 30 days to carry it out. Removing SP1 leaves only Ziren. Removing Ziren requires retirement and at least 8 days without a block while the oldest forced spend is overdue. The wait grows after consecutive skips. A new block cancels the scheduled removal of Ziren.
+
+None of these powers reaches ETH, DAI or wstETH, an exit or the exodus.
 
 The multisig has 5 owners, among them the Z DAO and the founder's wallet. A call runs 1 hour after 2 owners signed it. All 5 owners together can run a call at once.
 

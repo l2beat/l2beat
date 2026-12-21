@@ -14,8 +14,6 @@ import {
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
-import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -24,7 +22,6 @@ import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import {
   REFERENCE_APP,
-  TACIT_COMMIT,
   TACIT_REPOSITORY,
   tacitStarfishAdversaries,
 } from './adversaries'
@@ -88,10 +85,6 @@ assert(
     discovery.getContractValue<string>('SP1BlockVerifier', 'SP1') ===
       SP1_VERIFIER.address,
   'The two legs must check with the discovered verifiers',
-)
-const PRAXIS_VERIFIER_HASH = discovery.getContractValue<string>(
-  'SP1VerifierPraxis',
-  'VERIFIER_HASH',
 )
 assert(
   discovery.getContractValue<string>('TacitBlocksV2', 'successor') ===
@@ -186,62 +179,11 @@ export const tacitStarfish: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
-  zkCatalogInfo: {
-    creator: 'Tacit',
-    techStack: {
-      zkVM: [
-        ZK_CATALOG_TAGS.STARK.Ziren,
-        ZK_CATALOG_TAGS.STARK.Plonky3,
-        ZK_CATALOG_TAGS.Field.KoalaBear,
-      ],
-      finalWrap: [
-        ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        ZK_CATALOG_TAGS.curve.BN254,
-      ],
-    },
-    proofSystemInfo: '',
-    trustedSetups: [
-      {
-        proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        ...TRUSTED_SETUPS.TacitPraxis,
-      },
-    ],
-    projectsForTvs: [
-      {
-        projectId: ProjectId('tacit-starfish'),
-        sinceTimestamp: SINCE_TIMESTAMP,
-      },
-    ],
-    verifierHashes: [
-      {
-        hash: PRAXIS_VERIFIER_HASH,
-        name: 'SP1 Hypercube Groth16 v6.1.0, Praxis key',
-        sourceLink: `${TACIT_REPOSITORY}/tree/${TACIT_COMMIT}/ceremony-phase2/final`,
-        proofSystem: ZK_CATALOG_TAGS.Groth16.SP1_v6_1_0,
-        knownDeployments: [{ address: SP1_VERIFIER.address }],
-        verificationStatus: 'notVerified',
-        description:
-          'The hash equals the SHA-256 of the verifying key the ceremony published. The chain of contributions behind that key was not replayed.',
-      },
-      {
-        hash: discovery.getContractValue<string>(
-          'ZirenBlockVerifier',
-          'SHRINK_CODEHASH',
-        ),
-        name: 'Ziren shrink verifier of the Starfish block program',
-        sourceLink: `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/contracts/starfish/programs/pins.json`,
-        proofSystem: ZK_CATALOG_TAGS.STARK.Ziren,
-        knownDeployments: [{ address: ZIREN_VERIFIER.address }],
-        verificationStatus: 'notVerified',
-        description:
-          "The hash is the code hash of the generated verifier, which fixes the block program's key. It equals the value in the repository's pins. The verifier was not regenerated.",
-      },
-    ],
-  },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
     trackedOn: ['ethereum'],
+    zkCatalogId: ProjectId('starfishprover'),
     // TAC, the most used asset, has no entry in the token list yet.
     tokens: [
       getPrivacyToken(ETH, 1),
@@ -274,7 +216,7 @@ export const tacitStarfish: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The served app equals the public source, and its WebAssembly core rebuilds byte for byte. Both block programs rebuild from public source to the verifiers' keys. The generated Ziren verifier was not regenerated, and two code contracts behind it have no verified source.",
+        'Both block programs rebuild to their published keys. The Ziren verifier rebuilds from source and a published proof. The SP1 key rebuilds from the final ceremony file. The app matches its source and its WebAssembly core rebuilds byte for byte. Tacit can serve different code on the next visit.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
