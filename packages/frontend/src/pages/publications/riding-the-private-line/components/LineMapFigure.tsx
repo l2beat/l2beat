@@ -30,13 +30,12 @@ import { getComparisonLegend, LegendItems } from './HowToReadFigure'
 import { getLineMapRows, getWatcherKey, LineMap } from './LineMap'
 import { TripRosette } from './TripRosette'
 
-/** A way to open the map, with what to look for there. */
+/** A way to open the map, which the article links to. */
 export interface MapView {
   /** Anchor that the article links to. */
   id: string
   trip: number
   comparison?: number
-  guide: string
 }
 
 interface Props {
@@ -46,6 +45,8 @@ interface Props {
    * of them scrolls here and opens the map that way.
    */
   views: [MapView, ...MapView[]]
+  /** What to look for on each trip, by its index. True with or without a comparison. */
+  guides: Record<number, string>
 }
 
 /**
@@ -53,9 +54,8 @@ interface Props {
  * step or a watcher to open its detail under the map. The rosette on top sums
  * up the trip's verdicts and links to the review.
  */
-export function LineMapFigure({ protocol, views }: Props) {
+export function LineMapFigure({ protocol, views, guides }: Props) {
   const [first, ...others] = views
-  const [view, setView] = useState(first)
   const [tripIndex, setTripIndex] = useState(first.trip)
   const [otherIndex, setOtherIndex] = useState(first.comparison)
   const [watcher, setWatcher] = useState<PrivacyAdversaryId>()
@@ -69,7 +69,6 @@ export function LineMapFigure({ protocol, views }: Props) {
     const open = (hash: string) => {
       const next = viewsRef.current.find(({ id }) => `#${id}` === hash)
       if (!next) return
-      setView(next)
       setTripIndex(next.trip)
       setOtherIndex(next.comparison)
       setWatcher(undefined)
@@ -174,9 +173,11 @@ export function LineMapFigure({ protocol, views }: Props) {
       {others.map(({ id }) => (
         <span key={id} id={id} className="block scroll-mt-6" />
       ))}
-      <p className="mx-auto mb-5 max-w-[720px] text-paragraph-16">
-        {view.guide}
-      </p>
+      {guides[tripIndex] && (
+        <p className="mx-auto mb-5 max-w-[720px] text-paragraph-16">
+          {guides[tripIndex]}
+        </p>
+      )}
       <figure
         ref={figureRef}
         className="-mx-4 relative border-divider border-y md:mx-0 md:rounded-lg md:border-x"
