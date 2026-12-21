@@ -118,6 +118,7 @@ export type PrivacySummary = Pick<
   | 'scalingProjects'
   | 'referenceApp'
   | 'reproducibility'
+  | 'exitWindow'
 >
 
 export function getPrivacySummary(
@@ -132,6 +133,7 @@ export function getPrivacySummary(
     scalingProjects: details.scalingProjects,
     referenceApp: getReferenceApp(details),
     reproducibility: details.reproducibility,
+    exitWindow: details.exitWindow,
   }
 }
 
@@ -309,7 +311,6 @@ export async function getPrivacyProjectEntry(
     bucketCount: details.summary.bucketCount,
     assetsCount: details.assets.length,
     hasTvl: details.hasTvl,
-    exitWindow: details.exitWindow,
     trustedSetup: toTrustedSetupSummaryValue(
       getPrivacyTrustedSetup(details.trustedSetups),
     ),

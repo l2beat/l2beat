@@ -39,6 +39,8 @@ interface Props {
   href: string
   isUnderReview: boolean
   reproducibility: PrivacySummaryValue
+  /** When the small rosette hides, see `PrivacyProjectRosette`. */
+  hideIconClassName?: string
   className?: string
 }
 
@@ -49,6 +51,7 @@ export function PrivacyProjectRiskProfile({
   href,
   isUnderReview,
   reproducibility,
+  hideIconClassName,
   className,
 }: Props) {
   return (
@@ -64,6 +67,7 @@ export function PrivacyProjectRiskProfile({
         adversaries={adversaries}
         href={href}
         isUnderReview={isUnderReview}
+        hideIconClassName={hideIconClassName}
       />
       {trustedSetup && (
         <PrivacyTrustedSetupStat trustedSetup={trustedSetup} href={href} />
@@ -75,7 +79,7 @@ export function PrivacyProjectRiskProfile({
 }
 
 /** The privacy level, with a small rosette of the adversaries. */
-export function PrivacyAssessmentStat({
+function PrivacyAssessmentStat({
   adversaries,
   href,
   isUnderReview,
