@@ -63,6 +63,19 @@ describe(renderPostQuantumMarkdown.name, () => {
     expect(result).not.toInclude('custom multisigs')
   })
 
+  it('links the guides’ markdown before the figures', () => {
+    const result = render([])
+    const guides = result.indexOf('## Guides\n')
+    expect(guides).toBeGreaterThan(-1)
+    expect(result).toInclude(
+      '- [Frame transactions](https://ethbeat.org/pqai/frame-transactions.md): ',
+    )
+    expect(result).toInclude(
+      '- [leanSPHINCS](https://ethbeat.org/pqai/leansphincs.md): ',
+    )
+    expect(guides).toBeLessThan(result.indexOf('## Methodology\n'))
+  })
+
   it('lists each step with its project’s state and its evidence', () => {
     const step: PostQuantumProgressEntry = {
       slug: 'a',

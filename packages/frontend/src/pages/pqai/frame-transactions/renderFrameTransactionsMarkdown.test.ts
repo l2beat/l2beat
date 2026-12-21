@@ -25,4 +25,12 @@ describe(renderFrameTransactionsMarkdown.name, () => {
       expect(markdown).toInclude(`### ${example.title}\n`)
     }
   })
+
+  it('links the other PQAI guide', () => {
+    expect(markdown).toInclude('## More PQAI guides\n\n- [')
+    expect(markdown).toInclude('](https://ethbeat.org/pqai/leansphincs.md)')
+    expect(markdown).not.toInclude(
+      '](https://ethbeat.org/pqai/frame-transactions.md)',
+    )
+  })
 })

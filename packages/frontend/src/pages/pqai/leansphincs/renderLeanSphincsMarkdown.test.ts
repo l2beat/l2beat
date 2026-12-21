@@ -20,4 +20,12 @@ describe(renderLeanSphincsMarkdown.name, () => {
       }
     })
   })
+
+  it('links the other PQAI guide', () => {
+    expect(markdown).toInclude('## More PQAI guides\n\n- [')
+    expect(markdown).toInclude(
+      '](https://ethbeat.org/pqai/frame-transactions.md)',
+    )
+    expect(markdown).not.toInclude('](https://ethbeat.org/pqai/leansphincs.md)')
+  })
 })
