@@ -658,6 +658,47 @@ export async function getL2ProjectEntry(
     })
   }
 
+  const allPastUpgrades = getProjectPastUpgrades(project.contracts)
+  const upgradesAndGovernance = project.scalingTechnology.upgradesAndGovernance
+
+  if (
+    upgradesAndGovernance?.content ||
+    upgradesAndGovernance?.governanceInfo ||
+    allPastUpgrades.length > 0
+  ) {
+    sections.push({
+      type: 'UpgradesAndGovernanceSection',
+      props: {
+        id: 'upgrades-and-governance',
+        title: 'Upgrades & governance',
+        content: upgradesAndGovernance?.content
+          ? linkAddresses(
+              upgradesAndGovernance.content,
+              project.contracts,
+              project.permissions,
+            )
+          : undefined,
+        diagram: getDiagramParams(
+          'upgrades-and-governance',
+          upgradesAndGovernance?.image ?? project.slug,
+        ),
+        governanceInfo: upgradesAndGovernance?.governanceInfo,
+        pastUpgrades: getPastUpgradesData(allPastUpgrades),
+        isUnderReview: !!project.statuses.reviewStatus,
+      },
+    })
+  }
+
+  const updatesSection = await getUpdatesSection(
+    helpers,
+    project.id,
+    discoveryUpdates,
+    ossification,
+  )
+  if (updatesSection) {
+    sections.push(updatesSection)
+  }
+
   if (operatorSection) {
     sections.push({
       type: 'TechnologyChoicesSection',
@@ -703,47 +744,6 @@ export async function getL2ProjectEntry(
         ...otherConsiderationsSection,
       },
     })
-  }
-
-  const allPastUpgrades = getProjectPastUpgrades(project.contracts)
-  const upgradesAndGovernance = project.scalingTechnology.upgradesAndGovernance
-
-  if (
-    upgradesAndGovernance?.content ||
-    upgradesAndGovernance?.governanceInfo ||
-    allPastUpgrades.length > 0
-  ) {
-    sections.push({
-      type: 'UpgradesAndGovernanceSection',
-      props: {
-        id: 'upgrades-and-governance',
-        title: 'Upgrades & governance',
-        content: upgradesAndGovernance?.content
-          ? linkAddresses(
-              upgradesAndGovernance.content,
-              project.contracts,
-              project.permissions,
-            )
-          : undefined,
-        diagram: getDiagramParams(
-          'upgrades-and-governance',
-          upgradesAndGovernance?.image ?? project.slug,
-        ),
-        governanceInfo: upgradesAndGovernance?.governanceInfo,
-        pastUpgrades: getPastUpgradesData(allPastUpgrades),
-        isUnderReview: !!project.statuses.reviewStatus,
-      },
-    })
-  }
-
-  const updatesSection = await getUpdatesSection(
-    helpers,
-    project.id,
-    discoveryUpdates,
-    ossification,
-  )
-  if (updatesSection) {
-    sections.push(updatesSection)
   }
 
   const discoUi = common.discoUiHref

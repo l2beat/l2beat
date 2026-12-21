@@ -11,8 +11,9 @@ import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
 import { BigPizzaRosette } from '~/components/rosette/pizza/BigPizzaRosette'
 import {
-  ProofSystemsWithVerifiers,
+  ProofSystemTags,
   TechStackTags,
+  VerifierCounts,
   type ZkCatalogSummary,
 } from '~/pages/zk-catalog/v2/project/components/header/ZkCatalogProjectSummary'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -23,7 +24,10 @@ import {
   getPrivacyAdversaryRosetteValues,
   PRIVACY_ADVERSARIES_SECTION_ID,
 } from '../../adversaries/privacyAdversaryUi'
-import { PrivacyProjectRiskProfile } from './PrivacyProjectRiskProfile'
+import {
+  PrivacyProjectRiskProfile,
+  PrivacyTrustedSetupStat,
+} from './PrivacyProjectRiskProfile'
 import { MOBILE_SUMMARY_ROWS, PrivacyProjectStats } from './PrivacyProjectStats'
 import { PrivacyReferenceAppStat } from './PrivacyReferenceAppStat'
 
@@ -58,7 +62,7 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
 
           <HorizontalSeparator className="max-md:my-2 md:mt-4" />
           <PrivacyProjectRiskProfile
-            trustedSetup={entry.trustedSetup}
+            trustedSetup={zkCatalog ? undefined : entry.trustedSetup}
             exitWindow={entry.exitWindow}
             adversaries={adversaries}
             href={entry.href}
@@ -66,8 +70,18 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
             reproducibility={entry.reproducibility}
             className="md:mt-4"
           />
+
+          <HorizontalSeparator className="max-md:my-2 md:mt-4" />
+          <ul
+            className={cn(
+              'flex flex-col md:mt-4 md:flex-row md:gap-8',
+              MOBILE_SUMMARY_ROWS,
+            )}
+          >
+            {getPrivacySummaryStats(entry)}
+          </ul>
         </div>
-        <VerticalSeparator className="mx-6 h-[unset] self-stretch max-xl:hidden" />
+        <VerticalSeparator className="mr-8 ml-12 h-[unset] self-stretch max-xl:hidden" />
         <PrivacySummaryRosette
           adversaries={adversaries}
           isUnderReview={entry.isUnderReview}
@@ -75,39 +89,10 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
         />
       </div>
 
-      <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-      <ul
-        className={cn(
-          'flex flex-col md:mt-4 md:flex-row md:flex-wrap md:justify-between md:gap-x-6 md:gap-y-4',
-          MOBILE_SUMMARY_ROWS,
-        )}
-      >
-        {getPrivacySummaryStats(entry)}
-      </ul>
       {zkCatalog && (
         <>
-          <HorizontalSeparator className="my-4 max-md:my-2" />
-          <ul
-            className={cn(
-              'grid md:grid-cols-[1fr_2fr] md:gap-6',
-              MOBILE_SUMMARY_ROWS,
-            )}
-          >
-            <ProjectSummaryStat
-              title="Proof system"
-              value={
-                <ProofSystemsWithVerifiers
-                  trustedSetupsByProofSystem={
-                    zkCatalog.trustedSetupsByProofSystem
-                  }
-                />
-              }
-            />
-            <ProjectSummaryStat
-              title="Proving stack"
-              value={<TechStackTags techStack={zkCatalog.techStack} />}
-            />
-          </ul>
+          <HorizontalSeparator className="max-md:my-2 md:mt-4" />
+          <ProofStats entry={entry} zkCatalog={zkCatalog} />
         </>
       )}
       {entry.discoveryHref && (
@@ -142,9 +127,45 @@ export function PrivacyProjectSummaryCard({ entry, zkCatalog }: Props) {
   )
 }
 
-/**
- * Where the protocol runs, its attributes and reference app.
- */
+/** What the privacy rests on: the proofs, their trusted setup and verifiers. */
+function ProofStats({ entry, zkCatalog }: Required<Props>) {
+  const { trustedSetupsByProofSystem, techStack } = zkCatalog
+  return (
+    <ul
+      className={cn(
+        'grid md:mt-4 md:grid-cols-[repeat(4,auto)] md:justify-between md:gap-6',
+        MOBILE_SUMMARY_ROWS,
+      )}
+    >
+      <ProjectSummaryStat
+        title="Proof system"
+        value={
+          <ProofSystemTags
+            trustedSetupsByProofSystem={trustedSetupsByProofSystem}
+          />
+        }
+      />
+      <PrivacyTrustedSetupStat
+        trustedSetup={entry.trustedSetup}
+        href={entry.href}
+      />
+      <ProjectSummaryStat
+        title="Verifiers"
+        value={
+          <VerifierCounts
+            trustedSetupsByProofSystem={trustedSetupsByProofSystem}
+          />
+        }
+      />
+      <ProjectSummaryStat
+        title="Proving stack"
+        value={<TechStackTags techStack={techStack} />}
+      />
+    </ul>
+  )
+}
+
+/** Where the protocol runs, its attributes and reference app. */
 export function getPrivacySummaryStats(
   entry: Pick<
     ProjectPrivacyEntry,
@@ -154,20 +175,15 @@ export function getPrivacySummaryStats(
   const trackedOn = (
     <ProjectSummaryStat
       key="tracked-on"
-      title="Tracked deployments"
+      title="Tracked on"
       tooltip="Chains on which the protocol deployment is tracked by ETHBEAT."
-      value={
-        <ProjectIconList
-          projects={entry.trackedOn}
-          title="Tracked deployments"
-        />
-      }
+      value={<ProjectIconList projects={entry.trackedOn} title="Tracked on" />}
     />
   )
   const runsOn = entry.scalingProjects.length > 0 && (
     <ProjectSummaryStat
       key="runs-on"
-      title="Scaling networks"
+      title="Runs on"
       tooltip="Scaling projects the protocol runs on."
       value={
         <ProjectIconList

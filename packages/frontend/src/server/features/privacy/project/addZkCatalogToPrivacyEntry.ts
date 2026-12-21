@@ -24,13 +24,7 @@ export function addZkCatalogToPrivacyEntry(
 ): ProjectPrivacyEntry {
   const sections = insertSectionsBefore(
     withSectionAlias(entry.sections, 'privacy-tvl', 'tvs'),
-    [
-      'trusted-setups',
-      'upgrades-and-governance',
-      'updates',
-      'permissions',
-      'contracts',
-    ],
+    ['trusted-setups', 'updates', 'permissions', 'contracts'],
     compact([
       zkCatalog.proofSystem,
       zkCatalog.trustedSetups,

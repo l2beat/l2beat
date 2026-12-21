@@ -16,17 +16,48 @@ import {
   getPrivacyApprovedListSection,
   getPrivacyAssetsBreakdownSection,
   getPrivacyDescriptionSection,
+  getPrivacyExitWindowSection,
   getPrivacyFlowsSection,
   getPrivacyTrustedSetupsSection,
   linkPrivacySources,
 } from './privacySections'
 
+// The ids of the L2 page's sections, by what they are about.
+const AFTER_VALIDATION = [
+  'upgrades-and-governance',
+  'updates',
+  'operator',
+  'sequencing',
+  'withdrawals',
+  'other-considerations',
+  'permissions',
+  'contracts',
+]
+const TECHNOLOGY = [
+  'da-layer',
+  'state-derivation',
+  'state-validation',
+  ...AFTER_VALIDATION,
+]
+const RISKS = ['risk-summary', 'risk-analysis', 'stage']
+const METRICS = [
+  'tvs',
+  'interop-flows',
+  'activity',
+  'onchain-costs',
+  'data-posted',
+  'liveness',
+]
+
 /**
  * The page of a scaling project that is also a privacy protocol: the scaling
  * page, with what only the privacy page has.
  *
- * - Privacy metric sections sit with the scaling metrics before milestones.
- * - Keep the description before the risks and the two assessments together.
+ * - It opens like a privacy page: what the protocol is and what it hides,
+ *   before the charts.
+ * - The rest follows the scaling page. Privacy metrics end the metrics, the
+ *   exit window ends the risks, and the trusted setup follows the state
+ *   validation that rests on it.
  * - The page has one description: the scaling one if it has one.
  * - The page has one value section: the privacy page's Value Locked has the
  *   same TVS config, so links to it land on Value Secured.
@@ -36,86 +67,52 @@ export function addPrivacyToL2Entry(
   entry: ProjectL2Entry,
   privacy: PrivacyProjectDetails,
 ): ProjectL2Entry {
-  const hasOwnDescription = entry.sections.some(
-    (section) => section.props.id === 'detailed-description',
-  )
-  const adversaries = getPrivacyAdversariesSection(privacy)
-  const privacyMetricSections = compact([
-    getPrivacyAnonymitySetSection(privacy),
-    getPrivacyApprovedListSection(privacy),
-    getPrivacyFlowsSection(privacy),
-    getPrivacyAssetsBreakdownSection(privacy),
-  ])
-  const privacyRiskSections = compact([
-    { ...adversaries, props: { ...adversaries.props, title: 'Privacy risks' } },
-    getPrivacyAdviceSection(privacy),
-  ])
-  const trustedSetupsSection = getPrivacyTrustedSetupsSection(privacy)
-  const hasDescription = hasOwnDescription || !!privacy.detailedDescription
+  const description =
+    entry.sections.find(
+      (section) => section.props.id === 'detailed-description',
+    ) ?? getPrivacyDescriptionSection(privacy)
 
-  let sections = withSectionAlias(entry.sections, 'tvs', 'privacy-tvl')
-  if (privacyMetricSections.length > 0) {
-    sections = insertSectionsBefore(
-      sections,
-      [
-        'milestones-and-incidents',
-        'detailed-description',
-        'risk-summary',
-        'risk-analysis',
-      ],
-      privacyMetricSections,
-    )
-  }
+  let sections = withSectionAlias(
+    entry.sections.filter((section) => section !== description),
+    'tvs',
+    'privacy-tvl',
+  )
   if (privacy.riskSummary && privacy.riskSummary.length > 0) {
     sections = withRiskGroups(
       sections,
-      toPrivacyRiskGroups(privacy.riskSummary, { hasDescription }),
+      toPrivacyRiskGroups(privacy.riskSummary, {
+        hasDescription: !!description,
+      }),
       entry,
     )
   }
-  if (!hasOwnDescription) {
-    const description = getPrivacyDescriptionSection(privacy)
-    if (description)
-      sections = insertSectionsBefore(
-        sections,
-        ['risk-summary', 'risk-analysis'],
-        [description],
-      )
-  }
-  // Put the two assessments together, retaining their original anchor IDs.
-  const analysisIndex = sections.findIndex(
-    (section) => section.props.id === 'risk-analysis',
+  sections = insertSectionsBefore(
+    sections,
+    [...METRICS, 'milestones-and-incidents', ...RISKS, ...TECHNOLOGY],
+    compact([
+      description,
+      getPrivacyAdversariesSection(privacy),
+      getPrivacyAdviceSection(privacy),
+    ]),
   )
-  const analysis = sections[analysisIndex]
-  if (
-    analysis?.type === 'RiskAnalysisSection' ||
-    analysis?.type === 'L3RiskAnalysisSection'
-  ) {
-    const scaling = { ...analysis }
-    scaling.props = { ...analysis.props, title: 'Scaling risks' }
-    sections.splice(analysisIndex, 1, scaling, ...privacyRiskSections)
-  } else {
-    sections = [...sections, ...privacyRiskSections]
-  }
-  if (trustedSetupsSection) {
-    sections = insertSectionsBefore(
-      sections,
-      [
-        'da-layer',
-        'state-derivation',
-        'state-validation',
-        'operator',
-        'sequencing',
-        'withdrawals',
-        'other-considerations',
-        'upgrades-and-governance',
-        'updates',
-        'permissions',
-        'contracts',
-      ],
-      [trustedSetupsSection],
-    )
-  }
+  sections = insertSectionsBefore(
+    sections,
+    ['milestones-and-incidents', ...RISKS, ...TECHNOLOGY],
+    compact([
+      getPrivacyAnonymitySetSection(privacy),
+      getPrivacyApprovedListSection(privacy),
+      getPrivacyFlowsSection(privacy),
+      getPrivacyAssetsBreakdownSection(privacy),
+    ]),
+  )
+  sections = insertSectionsBefore(sections, TECHNOLOGY, [
+    getPrivacyExitWindowSection(privacy),
+  ])
+  sections = insertSectionsBefore(
+    sections,
+    AFTER_VALIDATION,
+    compact([getPrivacyTrustedSetupsSection(privacy)]),
+  )
   return { ...entry, sections: linkPrivacySources(sections, privacy) }
 }
 
@@ -140,7 +137,7 @@ function withRiskGroups(
   // The scaling page has a risk summary only when it has risks of its own.
   return insertSectionsBefore(
     sections,
-    ['risk-analysis'],
+    ['risk-analysis', 'stage', ...TECHNOLOGY],
     [
       {
         type: 'RiskSummarySection',

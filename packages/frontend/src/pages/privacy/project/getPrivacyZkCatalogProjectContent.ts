@@ -24,7 +24,10 @@ export const privacyZkCatalogProjectPage: ProjectPageDefinition<'PrivacyProjectP
     renderMarkdown: ({ entry, zkCatalog }) =>
       renderPrivacyProjectMarkdown(
         entry,
-        zkCatalog && { facts: getZkCatalogSummaryFacts(zkCatalog) },
+        zkCatalog && {
+          warnings: zkCatalog.trustedSetupWarnings,
+          facts: getZkCatalogSummaryFacts(zkCatalog),
+        },
       ),
   }
 
@@ -54,6 +57,7 @@ async function getPrivacyZkCatalogProjectContent(
         // "Railgun by Railgun" says nothing
         creator:
           zkCatalog.creator !== details.name ? zkCatalog.creator : undefined,
+        trustedSetupWarnings: zkCatalog.header.trustedSetupWarnings,
         trustedSetupsByProofSystem: zkCatalog.header.trustedSetupsByProofSystem,
         techStack: zkCatalog.header.techStack,
       },

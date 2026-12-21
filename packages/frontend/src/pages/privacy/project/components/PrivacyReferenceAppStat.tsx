@@ -18,7 +18,6 @@ export function PrivacyReferenceAppStat({ app, href }: Props) {
 
   return (
     <ProjectSummaryStat
-      className="md:min-w-36 md:max-w-64 md:flex-1"
       title={REFERENCE_APP.title}
       tooltip={REFERENCE_APP.tooltip}
       valueClassName="flex flex-col gap-0.5 max-md:items-end"

@@ -35,6 +35,7 @@ export function PrivacyProjectPage({ entry, zkCatalog, ...props }: Props) {
             header: {
               warning: entry.warnings.yellow,
               redWarning: entry.warnings.red,
+              trustedSetupWarnings: zkCatalog?.trustedSetupWarnings,
               emergencyWarning: entry.warnings.emergency,
             },
           }}

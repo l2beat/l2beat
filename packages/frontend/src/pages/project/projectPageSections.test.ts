@@ -26,31 +26,13 @@ describe('sections of project pages', function () {
 
   it('lists the privacy sections on the page of a scaling project', async () => {
     const sections = await getSections('payy')
-    const ids = sections.map((section) => section.props.id)
+    const ids: string[] = sections.map((section) => section.props.id)
 
-    expect(ids).toInclude(
-      'privacy-adversaries',
-      'trusted-setups',
-      'risk-analysis',
-    )
     // One value section: the privacy page's is the same TVS config.
-    expect(ids).not.toInclude('privacy-tvl')
     expect(aliasIdsOf(sections, 'tvs')).toEqual(['privacy-tvl'])
-    expect(
-      ids.slice(
-        ids.indexOf('detailed-description'),
-        ids.indexOf('trusted-setups') + 1,
-      ),
-    ).toEqual([
-      'detailed-description',
-      'risk-summary',
-      'risk-analysis',
-      'privacy-adversaries',
-      'trusted-setups',
-    ])
-    expect(ids.indexOf('other-considerations')).toBeLessThan(
-      ids.indexOf('upgrades-and-governance'),
-    )
+    // Opens with what the protocol is and hides, then follows the L2 page.
+    expect(ids.filter((id) => PAYY_ORDER.includes(id))).toEqual(PAYY_ORDER)
+    expect(ids).not.toInclude('privacy-tvl')
     expectUnique(ids)
   })
 
@@ -101,10 +83,18 @@ describe('sections of project pages', function () {
       sections.find((section) => section.props.id === 'trusted-setups')?.props
         .title,
     ).toEqual('Trusted setups')
+    expect(ids.indexOf('upgrades-and-governance')).toBeLessThan(
+      ids.indexOf('trusted-setups'),
+    )
     // One value section: the catalog's is the same value.
     expect(ids).not.toInclude('tvs')
     expect(aliasIdsOf(sections, 'privacy-tvl')).toEqual(['tvs'])
     expectUnique(ids)
+  })
+
+  it('warns about a single participant setup on a privacy page too', async () => {
+    const { zkCatalog } = await getProps('zkapi')
+    expect(zkCatalog.trustedSetupWarnings.length).toEqual(1)
   })
 
   it('keeps Avalanche network flows separate from Avalanche Bridge', async () => {
@@ -125,6 +115,21 @@ describe('sections of project pages', function () {
     ).toInclude('interop-volume')
   })
 })
+
+const PAYY_ORDER = [
+  'detailed-description',
+  'privacy-adversaries',
+  'tvs',
+  'risk-summary',
+  'risk-analysis',
+  'exit-window',
+  'da-layer',
+  'state-validation',
+  'trusted-setups',
+  'upgrades-and-governance',
+  'operator',
+  'contracts',
+]
 
 async function getSections(slug: string): Promise<ProjectDetailsSection[]> {
   const props = await getProps(slug)

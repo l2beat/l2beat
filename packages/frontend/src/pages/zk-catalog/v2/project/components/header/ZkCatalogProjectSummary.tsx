@@ -72,41 +72,53 @@ export type ZkCatalogSummary = Pick<
 
 /** What a page built on another section shows of the ZK Catalog summary. */
 export interface ZkCatalogMergedSummary extends ZkCatalogSummary {
+  /** One per trusted setup that rests on a single participant. */
+  trustedSetupWarnings: string[]
   /** Left out when the project is its own creator. */
   creator?: string
 }
 
-/** Each proof system and its verifiers, small enough for a summary stat. */
-export function ProofSystemsWithVerifiers({
+/** The kinds of proofs, like Groth16. */
+export function ProofSystemTags({
+  trustedSetupsByProofSystem,
+}: Pick<ZkCatalogSummary, 'trustedSetupsByProofSystem'>) {
+  return (
+    <span className="flex flex-wrap items-center gap-1 max-md:justify-end">
+      {Object.entries(trustedSetupsByProofSystem).map(
+        ([key, { trustedSetups }]) =>
+          trustedSetups[0] && (
+            <TechStackTag
+              key={key}
+              tag={trustedSetups[0].proofSystem}
+              displayType="type"
+            />
+          ),
+      )}
+    </span>
+  )
+}
+
+/** How many verifiers there are and who reproduced them. */
+export function VerifierCounts({
   trustedSetupsByProofSystem,
 }: Pick<ZkCatalogSummary, 'trustedSetupsByProofSystem'>) {
   return Object.entries(trustedSetupsByProofSystem).map(
-    ([key, { trustedSetups, verifiers }]) => {
-      const proofSystem = trustedSetups[0]?.proofSystem
-      if (!proofSystem) return null
+    ([key, { verifiers }]) => {
       const total = verifierTotalCount(verifiers)
+      if (total === 0) return null
+      const statuses = VERIFIER_STATUS_ORDER.filter(
+        (status) => verifiers[status]?.count,
+      )
       return (
-        <span
-          key={key}
-          className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-label-value-12 text-secondary"
-        >
-          <TechStackTag tag={proofSystem} displayType="type" />
-          {total > 0 && (
-            <span className="flex items-center gap-1 whitespace-nowrap">
-              <CustomLink href="#verifiers">
-                {total} {total === 1 ? 'verifier' : 'verifiers'}
-              </CustomLink>
-              <VerifiedCountWithDetails
-                data={verifiers}
-                horizontal
-                hideCount={
-                  VERIFIER_STATUS_ORDER.filter(
-                    (status) => verifiers[status]?.count,
-                  ).length === 1
-                }
-              />
-            </span>
-          )}
+        <span key={key} className="flex items-center gap-1.5 whitespace-nowrap">
+          <CustomLink href="#verifiers">
+            {total} {total === 1 ? 'verifier' : 'verifiers'}
+          </CustomLink>
+          <VerifiedCountWithDetails
+            data={verifiers}
+            horizontal
+            hideCount={statuses.length === 1}
+          />
         </span>
       )
     },

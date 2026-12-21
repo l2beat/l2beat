@@ -43,7 +43,7 @@ import {
 export function renderPrivacyProjectMarkdown(
   entry: ProjectPrivacyEntry,
   /** What another section of the project adds to the summary. */
-  merged?: { facts: ProjectFact[] },
+  merged?: { warnings: string[]; facts: ProjectFact[] },
 ): string {
   return renderProjectMarkdown({
     name: entry.name,
@@ -56,6 +56,7 @@ export function renderPrivacyProjectMarkdown(
         ...compact([
           entry.warnings.emergency,
           entry.warnings.red?.text,
+          ...(merged?.warnings ?? []),
           entry.warnings.yellow,
         ]),
       ],
@@ -149,11 +150,11 @@ function getProtocolFacts(
 ) {
   return compact([
     entry.trackedOn.length > 0 && {
-      label: 'Tracked deployments',
+      label: 'Tracked on',
       value: entry.trackedOn.map((chain) => chain.name).join(', '),
     },
     entry.scalingProjects.length > 0 && {
-      label: 'Scaling networks',
+      label: 'Runs on',
       value: entry.scalingProjects.map((project) => project.name).join(', '),
     },
     entry.attributes.length > 0 && {

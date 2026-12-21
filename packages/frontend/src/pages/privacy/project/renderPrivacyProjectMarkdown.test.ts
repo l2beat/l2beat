@@ -46,7 +46,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- Deposits 30d: 540',
       '- Deposits total: 98.00 K',
       '- Active relayers 30d: 7',
-      '- Tracked deployments: Ethereum, BNB Smart Chain',
+      '- Tracked on: Ethereum, BNB Smart Chain',
       '- Attributes: ZK, Fixed amounts',
       '- Reference app: Classic app (verified build, most private of 2 checked)',
       'Tornado Cash is a non-custodial mixer.',
@@ -69,8 +69,8 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(summary).toInclude(
-      '- Tracked deployments: Ethereum, BNB Smart Chain',
-      '- Scaling networks: Aztec Network',
+      '- Tracked on: Ethereum, BNB Smart Chain',
+      '- Runs on: Aztec Network',
     )
   })
 
@@ -176,11 +176,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('adds the creator and the proving stack of a protocol that is also in the ZK Catalog', () => {
+  it('adds the warnings, creator and proving stack of a protocol that is also in the ZK Catalog', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown(ENTRY, {
+        warnings: ['The setup had a single participant.'],
         facts: getZkCatalogSummaryFacts({
           creator: 'Tornado Cash DAO',
+          trustedSetupWarnings: [],
           trustedSetupsByProofSystem: {},
           techStack: {
             finalWrap: [
@@ -198,6 +200,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(summary).toInclude(
+      '**Warning:** The setup had a single participant.',
       '- Creator: Tornado Cash DAO',
       '- Final wrap: snarkjs (Groth16)',
     )
@@ -207,7 +210,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const merged = getPrivacySummaryMarkdown(ENTRY, ENTRY.sections)
 
     expect(merged.facts.map((fact) => fact.label)).toEqual([
-      'Tracked deployments',
+      'Tracked on',
       'Attributes',
       'Reference app',
     ])

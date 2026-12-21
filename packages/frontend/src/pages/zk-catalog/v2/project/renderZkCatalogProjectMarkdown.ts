@@ -11,6 +11,7 @@ import {
 import {
   describeProofSystemTrustedSetups,
   formatTag,
+  formatVerifierCounts,
 } from '~/server/markdown/zkSectionBodies'
 import { getProjectPath } from '~/utils/project/getProjectPath'
 import type {
@@ -52,32 +53,40 @@ function getFacts({ creator, header }: ProjectZkCatalogEntry) {
       label: 'Total Value Secured',
       value: `${formatUsd(header.tvs.value)} (${formatChange(header.tvs.change, header.tvs.changePeriod)})`,
     },
-    ...getProvingStackFacts(header),
+    ...Object.values(header.trustedSetupsByProofSystem).map((proofSystem) =>
+      getTrustedSetupsFact(proofSystem),
+    ),
+    ...getTechStackFacts(header),
   ])
 }
 
-/** What the summary of a page built on another section shows of the project. */
+/**
+ * What the summary of a page built on another section shows of the project.
+ * That page rates the trusted setup itself, so here are only the proofs.
+ */
 export function getZkCatalogSummaryFacts(zkCatalog: ZkCatalogMergedSummary) {
   return compact([
     zkCatalog.creator !== undefined && {
       label: 'Creator',
       value: zkCatalog.creator,
     },
-    ...getProvingStackFacts(zkCatalog),
+    ...Object.values(zkCatalog.trustedSetupsByProofSystem).flatMap(
+      ({ trustedSetups: [setup], verifiers }) =>
+        setup
+          ? [
+              { label: 'Proof system', value: formatTag(setup.proofSystem) },
+              { label: 'Verifiers', value: formatVerifierCounts(verifiers) },
+            ]
+          : [],
+    ),
+    ...getTechStackFacts(zkCatalog),
   ])
 }
 
-/** The trusted setups of each proof system, then the proving stack's tags. */
-function getProvingStackFacts({
-  trustedSetupsByProofSystem,
-  techStack,
-}: ZkCatalogSummary) {
+function getTechStackFacts({ techStack }: Pick<ZkCatalogSummary, 'techStack'>) {
   const { zkVM = [], snark = [], finalWrap = [] } = techStack
   const zkVMTags = [...zkVM, ...snark]
   return compact([
-    ...Object.values(trustedSetupsByProofSystem).map((proofSystem) =>
-      getTrustedSetupsFact(proofSystem),
-    ),
     zkVMTags.length > 0 && {
       label: 'Main prover',
       value: zkVMTags.map(formatTag).join(', '),

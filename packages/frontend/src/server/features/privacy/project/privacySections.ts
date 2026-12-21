@@ -166,13 +166,12 @@ export function getPrivacyAssetsBreakdownSection(
 
 export function getPrivacyExitWindowSection(
   details: PrivacyProjectDetails,
-  title: string = EXIT_WINDOW.title,
 ): Section<'PrivacyExitWindowSection'> {
   return {
     type: 'PrivacyExitWindowSection',
     props: {
       id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
-      title,
+      title: EXIT_WINDOW.title,
       exitWindow: details.exitWindow,
     },
   }

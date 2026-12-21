@@ -242,8 +242,6 @@ export async function getPrivacyProjectEntry(
 
   sections.push(getPrivacyExitWindowSection(details))
 
-  push(getPrivacyTrustedSetupsSection(details))
-
   if (details.upgradesAndGovernance) {
     sections.push({
       type: 'UpgradesAndGovernanceSection',
@@ -255,6 +253,8 @@ export async function getPrivacyProjectEntry(
       },
     })
   }
+
+  push(getPrivacyTrustedSetupsSection(details))
 
   const updatesSection = await getUpdatesSection(
     helpers,
