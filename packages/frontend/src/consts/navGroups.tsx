@@ -172,6 +172,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           href: PQAI_PATH,
           // The guides' paths start with it.
           exactMatch: true,
+          launchedOn: '2026-12-16',
         },
       ],
       PQAI_GUIDES.map((guide) => ({
