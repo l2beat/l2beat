@@ -6,7 +6,8 @@ import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { GuideHeader } from '../article/components/ArticleParts'
 import { EIP_8141_SPEC } from '../article/content/sources'
-import { PQAI_PATH } from '../pqaiPaths'
+import { RelatedGuides } from '../GuideLinks'
+import { FRAME_TRANSACTIONS_PATH, PQAI_PATH } from '../pqaiPaths'
 import { DeveloperSections } from './components/DeveloperSections'
 import { Paragraphs } from './components/FrameParts'
 import { LifecycleSection } from './components/LifecycleSection'
@@ -61,6 +62,7 @@ export function FrameTransactionsPage(props: AppLayoutProps) {
               </div>
             </article>
           </PrimaryCard>
+          <RelatedGuides currentPath={FRAME_TRANSACTIONS_PATH} />
         </main>
       </SideNavLayout>
     </AppLayout>
