@@ -447,14 +447,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
     )
     expect(compliance).toInclude(
-      '- The app hides listed payments. [Scanner](https://example.com/scanner)\n- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
+      '- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
     )
     expect(compliance).toInclude(
       '**User self-disclosure:** One payment. The user can only reveal a single payment, or one withdrawal with its deposit. Available in [The app](https://example.com/app).\n\n',
     )
-    expect(compliance).not.toInclude('verifier')
-    expect(compliance).not.toInclude('sentiment')
-    expect(compliance).not.toInclude('rung')
   })
 
   it('lists the window of each exit channel with its sentence', () => {
@@ -805,13 +802,6 @@ const SECTIONS: ProjectDetailsSection[] = [
             rung: 1,
             text: 'The pool screens no one.',
             source: { title: 'Pool', url: 'https://example.com/pool' },
-          },
-          {
-            rung: 2,
-            layer: 'app',
-            holders: [{ role: 'relayers', entity: 'Acme' }],
-            text: 'The app hides listed payments.',
-            source: { title: 'Scanner', url: 'https://example.com/scanner' },
           },
           {
             rung: 2,

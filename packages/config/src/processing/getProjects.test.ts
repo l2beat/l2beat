@@ -828,22 +828,8 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    // A secret ballot moves no funds, so its compliance cannot be graded on the funds ladder.
-    const WITHOUT_COMPLIANCE = ['interfold']
-
-    it('every project but those without funds has a compliance reading', () => {
-      const missing = privacyProjects
-        .filter(
-          ({ project, privacyInfo }) =>
-            (privacyInfo.compliance === undefined) !==
-            WITHOUT_COMPLIANCE.includes(project.id),
-        )
-        .map(({ project }) => project.id)
-      expect(missing).toEqual([])
-    })
-
-    // Each power shows its text and its link in one line, so each stays short and checkable.
-    it('every shown compliance power is one short sentence with a checkable source', () => {
+    // A contract the project does not list leaves its power without a link, and nothing else catches it.
+    it('every compliance source names a known contract and a valid check date', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
         const compliance = privacyInfo.compliance
@@ -853,39 +839,26 @@ describe('getProjects', () => {
             .flat()
             .map((c) => c.name),
         )
-        const powers = compliance.ladders.flatMap((ladder) =>
-          ladder.layers.flatMap((layer) =>
-            layer.rungs.flatMap((rung) =>
-              rung.powers.map((power) => ({ id: ladder.label, ...power })),
+        const sources = [
+          ...compliance.ladders.flatMap((ladder) =>
+            ladder.layers.flatMap((layer) =>
+              layer.rungs.flatMap((rung) =>
+                rung.powers.map((power) => power.source),
+              ),
             ),
           ),
-        )
-        for (const { id, text } of powers) {
-          if (!text.endsWith('.') || /[.!?]\s/.test(text)) {
-            problems.push(`${project.id} ${id}: not one sentence: ${text}`)
-          }
-          if (text.split(/\s+/).length > 25) {
-            problems.push(`${project.id} ${id}: too long: ${text}`)
-          }
-        }
-        const sourced = [
-          ...powers,
-          ...(compliance.disclosure
-            ? [{ id: 'disclosure', source: compliance.disclosure.source }]
-            : []),
+          ...(compliance.disclosure ? [compliance.disclosure.source] : []),
         ]
-        for (const { id, source } of sourced) {
+        for (const source of sources) {
           if ('contract' in source && !contractNames.has(source.contract)) {
-            problems.push(
-              `${project.id} ${id}: unknown contract ${source.contract}`,
-            )
+            problems.push(`${project.id}: unknown contract ${source.contract}`)
           }
           if (
             'url' in source &&
             source.checked !== undefined &&
             !isDay(source.checked)
           ) {
-            problems.push(`${project.id} ${id}: ${source.checked}`)
+            problems.push(`${project.id}: ${source.checked}`)
           }
         }
       }

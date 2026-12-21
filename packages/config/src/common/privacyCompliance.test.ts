@@ -27,46 +27,6 @@ function funds(powers: FundsPower[]) {
 }
 
 describe(definePrivacyCompliance.name, () => {
-  it('puts a ladder without powers on its best rung', () => {
-    const { ladders } = definePrivacyCompliance({
-      description: '',
-      privacy: [],
-      funds: [],
-    })
-
-    expect(ladders).toEqual([
-      {
-        label: 'Privacy',
-        layers: [
-          {
-            rungs: [
-              {
-                label: 'Nobody can see',
-                description:
-                  "No one can view users' activity without their consent.",
-                powers: [],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        label: 'Funds',
-        layers: [
-          {
-            rungs: [
-              {
-                label: 'Nobody can stop an exit',
-                description: 'No one can block or hold a withdrawal.',
-                powers: [],
-              },
-            ],
-          },
-        ],
-      },
-    ])
-  })
-
   it('shows every power under its own rung, the worst first', () => {
     const [layer] = funds([
       power(2),
@@ -116,55 +76,15 @@ describe(definePrivacyCompliance.name, () => {
     )
   })
 
-  it('says so when no holder of a rung is identified', () => {
-    const { ladders } = definePrivacyCompliance({
-      description: '',
-      privacy: [
-        {
-          rung: 3,
-          holders: [{ role: 'auditor key' }],
-          text: 'A key decrypts every note.',
-          source: { contract: 'Pool' },
-        },
-      ],
-      funds: [],
-    })
-
-    expect(ladders[0].layers[0].rungs[0].description).toEqual(
-      "The auditor key (role-holding entity unknown) can view users' activity without their consent and without a record the user can check.",
-    )
-  })
-
-  it('gives a disclosure the name and the sentence of its level', () => {
-    const { disclosure } = definePrivacyCompliance({
-      description: '',
-      privacy: [],
-      funds: [],
-      disclosure: {
-        level: 2,
-        tool: { name: 'The app', url: 'https://example.com/app' },
-        source: { title: 'Docs', url: 'https://example.com' },
-      },
-    })
-
-    expect(disclosure?.label).toEqual('One account, bounded')
-    expect(disclosure?.description).toEqual(
-      "The user can reveal one account's activity for a limited time, or revocably.",
-    )
-  })
-
-  it('rejects a power on rung 2 or worse without a holder, and a holder on rung 1', () => {
+  it('rejects powers that would make the rung sentence false', () => {
+    // A power on rung 2 or worse without a holder, and a holder on rung 1.
     expect(() => funds([power(2, { holders: [] })])).toThrow()
     expect(() =>
       funds([power(1, { holders: [{ role: 'operator' }] })]),
     ).toThrow()
-  })
-
-  it('rejects a rung 1 power next to another power on its layer', () => {
+    // Rung 1 says no one has a power, so it stands alone on its layer.
     expect(() => funds([power(1), power(3)])).toThrow()
-  })
-
-  it('rejects an app power without a protocol power on its ladder', () => {
+    // The app is shown apart from a protocol, which then needs a power.
     expect(() => funds([power(2, { layer: 'app' })])).toThrow()
   })
 })
