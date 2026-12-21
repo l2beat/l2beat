@@ -79,11 +79,15 @@ export function LiveRanking({
   const period = intervalEnd
     ? formatTime(intervalEnd - 10) + '–' + formatTime(intervalEnd) + ' UTC'
     : '5-minute history'
-  function inspect(index: number | undefined) {
+  // Inspection freezes the bars, so they don't move under the pointer. A new
+  // gesture starts from the latest data.
+  function inspect(index: number | undefined, fresh = false) {
     setSelection(
       index === undefined
         ? undefined
-        : { index, points, end: selection?.end ?? end },
+        : fresh || !selection
+          ? { index, points: total, end }
+          : { ...selection, index },
     )
   }
 
@@ -110,7 +114,7 @@ export function LiveRanking({
         </p>
       ) : (
         <>
-          {!sample && data && (
+          {!sample && data && !selection && (
             <div className="mt-3 text-secondary text-xs">
               As of {formatTime(data.to)} UTC
             </div>
@@ -217,17 +221,17 @@ function Bars({
   values: number[]
   metric: LiveMetric
   selected: number | undefined
-  inspect: (index: number | undefined) => void
+  inspect: (index: number | undefined, fresh?: boolean) => void
   period: string
 }) {
   const max = Math.max(...values, 0)
   const format = LIVE_METRICS[metric].formatRate
   const last = values.length - 1
   const index = selected ?? last
-  function selectAt(element: HTMLInputElement, x: number) {
+  function selectAt(element: HTMLInputElement, x: number, fresh = false) {
     const rect = element.getBoundingClientRect()
     const position = Math.floor(((x - rect.left) / rect.width) * values.length)
-    inspect(Math.max(0, Math.min(last, position)))
+    inspect(Math.max(0, Math.min(last, position)), fresh)
   }
   return (
     <div className="relative mt-2 flex h-16 gap-px border-divider border-b has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand">
@@ -271,7 +275,7 @@ function Bars({
         onPointerDown={(event) => {
           event.preventDefault()
           event.currentTarget.focus({ preventScroll: true })
-          selectAt(event.currentTarget, event.clientX)
+          selectAt(event.currentTarget, event.clientX, true)
         }}
         onPointerMove={(event) => selectAt(event.currentTarget, event.clientX)}
         onPointerLeave={(event) => {
