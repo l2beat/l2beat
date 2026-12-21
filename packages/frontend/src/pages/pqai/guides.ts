@@ -1,9 +1,11 @@
 import { FRAME_TRANSACTIONS_PATH, LEANSPHINCS_PATH } from './pqaiPaths'
 
 export interface PqaiGuide {
-  illustration: 'frames' | 'tree'
-  summary: string
   title: string
+  /** The drawing beside its link at the top of /pqai. */
+  illustration: 'frames' | 'tree'
+  /** A few words under its link at the top of /pqai. */
+  summary: string
   /** For the sidebar and the phone tabs, where the title would wrap. */
   navTitle?: string
   href: string

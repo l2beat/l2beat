@@ -73,7 +73,7 @@ describe(renderPostQuantumMarkdown.name, () => {
     expect(result).toInclude(
       '- [leanSPHINCS](https://ethbeat.org/pqai/leansphincs.md): ',
     )
-    expect(guides).toBeLessThan(result.indexOf('## Methodology\n'))
+    expect(guides).toBeLessThan(result.indexOf('## Totals\n'))
   })
 
   it('lists each step with its project’s state and its evidence', () => {
