@@ -103,8 +103,8 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'UnderReview',
-      text: 'Desktop screens the recipient before you can start a withdrawal. You can submit a proven withdrawal yourself once an enclave signs. We have not verified a new payment and withdrawal without Aztec Labs’ services.',
+      sentiment: 'warning',
+      text: 'Desktop blocks withdrawals if the recipient check fails. Without Aztec Labs’ services, you need your own nodes, contract lists and a client that pays fees directly.',
       sources: [
         { contract: 'OxidePortal' },
         {
@@ -121,8 +121,8 @@ export const zkmoneyv6Parties = defineParties({
             'packages/sdk/src/oxide/withdrawal/withdrawFinalizationCall.ts#L133-L187',
         },
         {
-          title: 'Checking fee payment, the withdrawal proof and the signer',
-          url: 'https://github.com/l2beat/l2beat/blob/270a33bfd6c68078017f9d4ab2cf4fd29943629a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
+          title: 'Local passkey support, direct fee payment and settlement',
+          url: 'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md',
         },
       ],
     },

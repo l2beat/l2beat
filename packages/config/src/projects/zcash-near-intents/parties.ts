@@ -181,45 +181,24 @@ export const zcashNearIntentsParties = defineParties({
   },
   codebreaker: {
     see: {
-      sentiment: 'UnderReview',
-      text: 'Breaking elliptic curves links swaps that share a viewing key. We have not established whether Vizor’s one-time keys prevent this link.',
+      sentiment: 'warning',
+      text: 'A future observer could link payments that share a viewing key. Vizor reserves separate keys for payouts and refunds, but a late payout can reach an address already assigned to another quote.',
       sources: [
         {
-          title: 'Orchard key agreement on the Pallas curve',
+          title: 'Orchard key agreement',
           url: 'https://zips.z.cash/protocol/protocol.pdf#concreteorchardkeyagreement',
         },
         {
-          title: 'ZIP 2005: quantum recoverability of funds',
-          url: 'https://zips.z.cash/zip-2005',
+          title: 'Vizor selects the payout or refund key',
+          url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L208',
         },
         {
-          title: "Each exit's refund goes to a wallet address",
-          url:
-            VIZOR +
-            'lib/src/features/swap/domain/swap_address_plan.dart#L43-L44',
+          title: 'Refund keys advance separately from payout reservations',
+          url: RESERVATIONS + '.rs#L54-L107',
         },
         {
-          title: 'The deposit message carries the refund address',
-          url: BRIDGE + 'deposit_msg.rs#L26-L28',
-        },
-        {
-          title: 'Software accounts can opt into one-time addresses',
-          url:
-            VIZOR +
-            'lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L12-L20',
-        },
-        {
-          title: 'Enhance swap privacy is off until the user turns it on',
-          url: VIZOR + 'lib/src/app_bootstrap.dart#L852-L863',
-        },
-        {
-          title: "A one-time key is hashed from the account's secret key",
-          url:
-            WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md?plain=1#L46-L59',
-        },
-        {
-          title: 'One-time address lookups show their timing and count',
-          url: WALLET_LIBRARIES + 'docs/receiver-pir.md?plain=1#L199',
+          title: 'Two payments to a recycled address in the wallet tests',
+          url: RESERVATIONS + '/tests/reservations.rs#L346-L376',
         },
       ],
     },

@@ -12,7 +12,7 @@ const HANDSHAKE_REGISTRY =
 
 export const zkmoneyParties = defineParties({
   scope:
-    'Desktop 0.5.0 handled DAI payments and sUSDS savings on Aztec v5. We assess recovery through 0.13.0, either to Ethereum or to Aztec v6.',
+    'Desktop 0.5.0 handled DAI payments and sUSDS savings on Aztec v5. We assess Desktop 0.13.0 refunds to Ethereum or Aztec v6, including the alternative recovery tools in 0.1.33.',
   public: {
     see: {
       sentiment: 'warning',
@@ -93,7 +93,7 @@ export const zkmoneyParties = defineParties({
       sources: [
         {
           title: 'Proof requests in the shipped v5 refund client',
-          url: 'https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
+          url: 'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-recovery-client',
         },
         {
           title: 'Desktop lets you choose the old network node',
@@ -104,8 +104,8 @@ export const zkmoneyParties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'UnderReview',
-      text: 'A local copy of the v5 archive on Arweave can answer your wallet’s queries. We have not verified a full refund without Aztec Labs’ servers.',
+      sentiment: 'warning',
+      text: 'If Aztec Labs stops serving the wallet, you need the v5 archive, a trusted contract list and a custom client. You can submit the signed refund from your own Ethereum wallet.',
       sources: [
         {
           title: 'Desktop lets you choose a separate node for the old network',
@@ -113,8 +113,8 @@ export const zkmoneyParties = defineParties({
             ZKMONEY_RELEASE + 'packages/web-wallet/src/config/env.ts#L417-L437',
         },
         {
-          title: 'Full replay, local sync and both Ethereum portals',
-          url: 'https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
+          title: 'Direct refund, local archive and Ethereum settlement',
+          url: 'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoney/verificationSteps-recovery.md',
         },
         {
           contract: 'ZkMoneyPortal',

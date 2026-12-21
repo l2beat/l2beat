@@ -4,7 +4,7 @@ import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RECOVERY =
-  'https://github.com/l2beat/l2beat/blob/8f4883000b6f9d6fc7d8f45a72b280e06dd2c85b/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
+  'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
 const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
 const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
@@ -100,11 +100,11 @@ export function zamaCwParties(v: {
         ],
       },
       stop: {
-        sentiment: 'UnderReview',
-        text: 'Zama screens users. You can encrypt a payment without its relay, and the Gateway accepts a different payer. We have not verified a fresh transfer and payout through that route.',
+        sentiment: 'warning',
+        text: 'Zama can block the app through screening or refuse relay requests. A separate client can submit requests directly to the Gateway and pay in ETH and ZAMA.',
         sources: [
           {
-            title: 'Encryption files, Gateway funding and USDC payout',
+            title: 'Caller-paid withdrawal and three-signature transfer checks',
             url: RECOVERY,
           },
           {

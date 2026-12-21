@@ -10,6 +10,10 @@ For a note refund, the portal checks that you held unspent notes at the freeze. 
 
 To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. In Desktop 0.13.0, set [Old network node URL](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/web-wallet/src/ui/endpointsEditor.tsx#L45-L54) under Settings → Endpoints to the local URL printed by the service. Changing it starts a fresh scan. The wallet checks which notes you held at the freeze and whether you had spent them.
 
+### Withdrawing without the relay
+
+[Desktop 0.1.33](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route) lets your Ethereum wallet pay gas and submit a refund directly. Its withdrawal screen still requires a recipient check. The SDK can build the refund separately. We tested the refund flow with a simulated wallet and replayed earlier settlements. We did not refund a holder’s note.
+
 ### Who can sign?
 
 You can run the DAI signer on AWS Nitro. The public archive lacks the version approved for sUSDS, so holders depend on the existing signers.
