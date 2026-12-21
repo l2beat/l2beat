@@ -24,29 +24,30 @@ const SOURCE_SECTION_ID: Record<PrivacySectionSource['section'], SectionId> = {
 }
 
 /**
- * Turns contract and section sources into url sources pointing at anchors on
- * this page. Section sources are dropped when the page does not render that
- * section, so that no link is dead. A url source gets the day it was last
- * checked after its title.
+ * Resolves a contract or section source to a url source pointing at an anchor
+ * on this page. A section the page does not render resolves to undefined, so
+ * that no link is dead. A url source gets the day it was last checked after its
+ * title.
  */
 function getSourceResolver(sections: ProjectDetailsSection[]) {
   const titles = new Map(sections.map((s) => [s.props.id, s.props.title]))
-  return (source: PrivacySource): PrivacySource[] => {
+  return (source: PrivacySource): PrivacySource | undefined => {
     if ('url' in source) {
       const { title, url, checked } = source
-      return [{ url, title: checked ? `${title} (checked ${checked})` : title }]
+      return { url, title: checked ? `${title} (checked ${checked})` : title }
     }
     if ('contract' in source) {
       const { contract, title = contract } = source
-      return [{ title, url: `#${contract}` }]
+      return { title, url: `#${contract}` }
     }
     const id = SOURCE_SECTION_ID[source.section]
     const sectionTitle = titles.get(id)
-    if (sectionTitle === undefined) return []
-    return [{ title: source.title ?? sectionTitle, url: `#${id}` }]
+    if (sectionTitle === undefined) return undefined
+    return { title: source.title ?? sectionTitle, url: `#${id}` }
   }
 }
 
+/** Resolves the sources of every cell, dropping those that resolve to nothing. */
 export function resolvePrivacySources(
   adversaries: ProjectPrivacyAdversaries,
   sections: ProjectDetailsSection[],
@@ -56,20 +57,24 @@ export function resolvePrivacySources(
     ...adversaries,
     cells: mapValues(adversaries.cells, (cell) => ({
       ...cell,
-      sources: cell.sources?.flatMap(resolve),
+      sources: cell.sources?.flatMap((source) => resolve(source) ?? []),
     })),
   }
 }
 
+/**
+ * Resolves the source of every power and of the disclosure. Each has exactly
+ * one, so a source that resolves to nothing is kept as it is, which shows no
+ * link.
+ */
 export function resolveComplianceSources(
   compliance: ProjectPrivacyCompliance,
   sections: ProjectDetailsSection[],
 ): ProjectPrivacyCompliance {
   const resolve = getSourceResolver(sections)
-  // A source that resolves to nothing is kept as it is, which shows no link.
   const withLink = <T extends { source: PrivacySource }>(item: T): T => ({
     ...item,
-    source: resolve(item.source)[0] ?? item.source,
+    source: resolve(item.source) ?? item.source,
   })
   return {
     ...compliance,
