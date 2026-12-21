@@ -285,7 +285,7 @@ export const LEVEL_6: Level = {
     { kind: 'widget', widget: 'permutations' },
     {
       kind: 'prose',
-      text: `Every valid signature requires exactly **900 Keccak-256 hash calls** and **920 \`Keccak-f[1600]\` permutations**. Decoding is rigid: the verifier accepts only 40-byte public keys, 40-byte messages, and 6,772-byte signatures, returning a bare boolean. Because open EIP-8141 [PR #12932](https://github.com/ethereum/EIPs/pull/12932) passes the 40-byte key and message directly to \`LEANSPHINCS_VERIFIER\`, verification takes at most 920 permutations. At 25.5 gas per permutation (matching \`KECCAK256\`’s 6 gas per 32-byte word), \`920 × 25.5 = 23,460\`, which PR #12932 rounds to **23,500 gas** (plus 100 warm access). Without a precompile, the standalone Geas verifier [\`evm/asm/main.eas\`](${EVM_VERIFIER.href}) costs **~80.9k warm gas** on Prague (80,827 to 80,905 measured, 81,200 test cap).`,
+      text: `Every valid signature requires exactly **900 Keccak-256 hash calls** and **920 \`Keccak-f[1600]\` permutations**. Decoding is rigid: the verifier accepts only 40-byte public keys, 40-byte messages, and 6,772-byte signatures, returning a bare boolean. Because EIP-8141 passes the 40-byte key and message directly to \`LEANSPHINCS_VERIFIER\`, verification takes at most 920 permutations. At 25.5 gas per permutation (matching \`KECCAK256\`’s 6 gas per 32-byte word), \`920 × 25.5 = 23,460\`, rounded to **23,500 gas** (plus 100 warm access). Without a precompile, the standalone Geas verifier [\`evm/asm/main.eas\`](${EVM_VERIFIER.href}) costs **~80.9k warm gas** on Prague (80,827 to 80,905 measured, 81,200 test cap).`,
     },
     {
       kind: 'sources',

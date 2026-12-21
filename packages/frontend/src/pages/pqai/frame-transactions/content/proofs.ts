@@ -3,7 +3,7 @@
  * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { eip, eip8141, pr } from '../../article/content/sources'
+import { eip, eip8141 } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 
 export const PROOFS_INTRO = [
@@ -48,7 +48,7 @@ export const PROTOCOL_VERIFIERS_TABLE: TableData = {
 }
 
 export const PROTOCOL_VERIFIERS_NOTE =
-  'Verified natively by Ethereum clients and callable only from `PROOF` frames. The `leanSPHINCS` row shows the 160-bit, 40-byte `msg` parameters proposed for `hegota-devnet-1` in open PR #12932 (merged EIP-8141 still pins 144-bit at 21,200 gas). Addresses are provisional.'
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
   'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on the resolved `claim || proof` (including the two length bytes) and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'
@@ -79,6 +79,5 @@ export const PROOF_SOURCES = [
   eip8141('pure verification', 'pure-verification'),
   eip8141('aggregation', 'aggregation'),
   eip8141('non-EVM verifiers', 'non-evm-verifiers'),
-  pr(12932),
   eip(8288),
 ]

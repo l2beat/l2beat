@@ -150,7 +150,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
 
       heading(2, s.mempool.heading),
       MEMPOOL_INTRO,
-      heading(3, 'Relayed validation prefixes'),
+      heading(3, 'Relayed validation prefix'),
       table(
         ['Validation prefix', 'Frames, in order', 'Payer'],
         MEMPOOL_PREFIXES.map((p) => [

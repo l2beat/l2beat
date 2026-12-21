@@ -84,22 +84,24 @@ describe(simulate.name, () => {
     expect(simulate([expiry, expiry, SELF_VERIFY]).invalid?.frame).toEqual(1)
   })
 
-  it('relays each recognized shape after proof and expiry frames', () => {
+  it('relays self-paying transactions after proof and expiry frames', () => {
     const expiry: FrameSpec = { mode: 'VERIFY', target: 'expiry' }
-    for (const prefix of [
-      [SELF_VERIFY],
+    const verdict = simulate([PROOF, PROOF, expiry, SELF_VERIFY, CALL])
+    expect(verdict.mempool?.relayed).toEqual(true)
+  })
+
+  it('does not relay deploy, paymaster, or split-approval prefixes', () => {
+    const prefixes: FrameSpec[][] = [
       [DEPLOY, SELF_VERIFY],
       [ONLY_VERIFY, PAY],
       [DEPLOY, ONLY_VERIFY, PAY],
-    ]) {
-      const verdict = simulate([PROOF, PROOF, expiry, ...prefix, CALL])
-      expect(verdict.mempool?.relayed).toEqual(true)
+      [ONLY_VERIFY, { ...PAY, target: 'sender' }],
+    ]
+    for (const prefix of prefixes) {
+      const verdict = simulate([PROOF, ...prefix, CALL])
+      expect(verdict.invalid).toEqual(undefined)
+      expect(verdict.mempool?.relayed).toEqual(false)
     }
-  })
-
-  it('relays the sender paying in a frame of its own', () => {
-    const verdict = simulate([ONLY_VERIFY, { ...PAY, target: 'sender' }])
-    expect(verdict.mempool?.relayed).toEqual(true)
   })
 
   it('does not relay a SENDER frame in the validation prefix', () => {
@@ -127,12 +129,13 @@ describe(simulate.name, () => {
     const relayed = (proofs: FrameSpec[], after: FrameSpec[]) =>
       simulate([...proofs, ...after]).mempool?.relayed
     const secp = (n: number) => Array<FrameSpec>(n).fill(PROOF)
+    const expiry: FrameSpec = { mode: 'VERIFY', target: 'expiry' }
     // 3,000 to verify and 100 to enter each proof, then 100 for the sender.
     expect(relayed(secp(32), [SELF_VERIFY])).toEqual(true)
     expect(relayed(secp(33), [SELF_VERIFY])).toEqual(false)
-    // A paymaster's first access is cold (3,000 gas).
-    expect(relayed(secp(31), [ONLY_VERIFY, PAY])).toEqual(true)
-    expect(relayed(secp(32), [ONLY_VERIFY, PAY])).toEqual(false)
+    // An expiry frame's first access is cold (3,000 gas).
+    expect(relayed(secp(31), [expiry, SELF_VERIFY])).toEqual(true)
+    expect(relayed(secp(32), [expiry, SELF_VERIFY])).toEqual(false)
   })
 
   it('does not relay a VERIFY frame after the validation prefix', () => {
@@ -140,39 +143,6 @@ describe(simulate.name, () => {
     expect(verdict.invalid?.frame).toEqual(2)
     const late: FrameSpec = { mode: 'VERIFY', target: 'sender' }
     expect(simulate([SELF_VERIFY, late]).mempool?.relayed).toEqual(false)
-  })
-
-  it('rejects a canonical paymaster without a preceding secp256k1 proof frame', () => {
-    const canonicalPay: FrameSpec = {
-      mode: 'VERIFY',
-      target: 'canonicalPaymaster',
-      scope: 'payment',
-    }
-    const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
-    expect(simulate([ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(1)
-    expect(simulate([pq, ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(2)
-    expect(
-      simulate([PROOF, ONLY_VERIFY, canonicalPay]).mempool?.relayed,
-    ).toEqual(true)
-  })
-
-  it('rejects a canonical paymaster that does not approve payment', () => {
-    const canonical: FrameSpec = {
-      mode: 'VERIFY',
-      target: 'canonicalPaymaster',
-    }
-    const verdict = simulate([PROOF, SELF_VERIFY, canonical])
-    expect(verdict.invalid?.frame).toEqual(2)
-  })
-
-  it('counts the account a deploy frame creates toward the cap', () => {
-    const relayed = (proofs: number) =>
-      simulate([...Array<FrameSpec>(proofs).fill(PROOF), DEPLOY, SELF_VERIFY])
-        .mempool?.relayed
-    // 3,100 per proof, 3,000 to enter the factory, 12,000 to create the
-    // account, then 100 for the sender.
-    expect(relayed(27)).toEqual(true)
-    expect(relayed(28)).toEqual(false)
   })
 
   it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {

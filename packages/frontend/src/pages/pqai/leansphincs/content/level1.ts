@@ -3,7 +3,7 @@ import {
   PQ_PROOF_FRAME_GAS,
   PQ_TRANSFER_GAS,
 } from '../../article/content/costs'
-import { call, eip8141, pr } from '../../article/content/sources'
+import { call, eip8141 } from '../../article/content/sources'
 import { EVM_VERIFIER, FIPS_205, SPEC_FILE } from './sources'
 import type { Level } from './types'
 
@@ -65,7 +65,7 @@ export const LEVEL_1: Level = {
         {
           label: 'Gas to verify',
           value: '23,500',
-          note: 'proposed natively in EIP-8141 PR #12932 (~80.9k warm in standalone Geas EVM assembly)',
+          note: 'native in EIP-8141 (~80.9k warm in standalone Geas EVM assembly)',
         },
         {
           label: 'Keccak permutations to verify',
@@ -99,7 +99,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to the 160-bit parameters targeted for \`hegota-devnet-1\`. The scheme is still under audit.',
+      text: 'On December 14, 2026, [PR #90](https://github.com/ethereum/lean-sphincs/pull/90) moved [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) to these 160-bit parameters, and EIP-8141 merged them on December 21 (`PR #12932`). The scheme is still under audit.',
     },
     {
       kind: 'sources',
@@ -108,7 +108,6 @@ export const LEVEL_1: Level = {
         eip8141('protocol verifiers', 'protocol-verifiers'),
         SPEC_FILE,
         EVM_VERIFIER,
-        pr(12932),
         call('pqel', 1, '00:20:57'),
       ],
     },

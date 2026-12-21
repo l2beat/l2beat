@@ -3,7 +3,7 @@ import {
   BN254_FLOWS_PATH,
 } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { FRAME_TRANSACTIONS_PATH, LEANSPHINCS_PATH } from '../../pqaiPaths'
-import { EIP_8141_SPEC, LEAN_SPHINCS_REPO, pr, type Source } from './sources'
+import { EIP_8141_SPEC, LEAN_SPHINCS_REPO, type Source } from './sources'
 
 /**
  * The guide under the dashboard, written by research. Markdown, shared by the
@@ -129,7 +129,7 @@ export const FRAME_PIPELINE = [
   {
     tag: 'Proof frame',
     title: 'leanSPHINCS signature',
-    detail: '6,772 B verified natively for 23,500 gas (proposed)',
+    detail: '6,772 B verified natively for 23,500 gas',
   },
   {
     tag: 'Verify frame',
@@ -171,8 +171,8 @@ export const NEW_STACK: StackPiece[] = [
     title: 'leanSPHINCS',
     role: 'The hash-based signature scheme built on Keccak',
     summary:
-      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 23,500 gas (proposed for hegota-devnet-1), with 6,772-byte signatures until block-wide aggregation ships.',
-    sources: [pr(12932), LEAN_SPHINCS_REPO],
+      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 23,500 gas, with 6,772-byte signatures until block-wide aggregation ships.',
+    sources: [EIP_8141_SPEC, LEAN_SPHINCS_REPO],
     guide: {
       label: 'Explore leanSPHINCS level by level',
       href: LEANSPHINCS_PATH,
@@ -181,6 +181,7 @@ export const NEW_STACK: StackPiece[] = [
 ]
 
 export const FURTHER_READING = [
+  '[No need to move out: from EOA to PQ in one transaction](https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495), a walkthrough of Hegotá’s one-transaction EOA migration via default code and frame transactions.',
   '[PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2), the December 8, 2026 Ethereum Foundation update targeting Q1 2027.',
   `[A security warning about the BN254 curve](${BN254_ADVISORY.url}), the December 6, 2026 Ethereum Foundation advisory.`,
   `[BN254 flows tracker](${BN254_FLOWS_PATH}), live deposit and withdrawal flows across affected privacy protocols since the December 6 advisory.`,

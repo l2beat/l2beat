@@ -3,8 +3,8 @@ import type { Source } from '../../article/content/sources'
 /**
  * The normative leanSPHINCS specification is `formal/Scheme/Spec.lean` in
  * `ethereum/lean-sphincs`. This commit carries the 160-bit parameter set
- * targeted for `hegota-devnet-1` (identical `Spec.lean` to commit `27c690a4` in
- * open EIP-8141 PR #12932) together with the standalone Geas assembly verifier
+ * merged into EIP-8141 (identical `Spec.lean` to commit `27c690a4` pinned by
+ * EIP-8141 PR #12932) together with the standalone Geas assembly verifier
  * (PR #120) and QRPM quantum security proofs (PR #113).
  */
 export const LEAN_SPHINCS_COMMIT = 'd06a1ad1e1173ff2a8fcdcfd7233e633ab85423f'
