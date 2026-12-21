@@ -29,12 +29,12 @@ const HEADLINE_FIGURE_CLASS =
 
 interface Props {
   project: ProjectL2Entry
-  /** Overrides the column count, which otherwise follows the number of stats */
-  columns?: 3 | 4
+  /** Picks the column count that leaves no stat alone in the last row. */
+  noLoneStat?: boolean
   className?: string
 }
 
-export function ProjectL2Stats({ project, columns, className }: Props) {
+export function ProjectL2Stats({ project, noLoneStat, className }: Props) {
   const stats = compact([
     <ProjectSummaryStat
       key="tvs"
@@ -185,7 +185,13 @@ export function ProjectL2Stats({ project, columns, className }: Props) {
     ) : undefined,
   ])
 
-  const groups = columns ?? (stats.length > 4 ? 4 : 3)
+  const groups = noLoneStat
+    ? stats.length % 4 === 1
+      ? 3
+      : 4
+    : stats.length > 4
+      ? 4
+      : 3
   const partitioned = chunk(stats, groups)
 
   return (

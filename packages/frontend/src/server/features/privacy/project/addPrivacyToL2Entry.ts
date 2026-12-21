@@ -1,6 +1,7 @@
 import compact from 'lodash/compact'
 import type { RiskGroup } from '~/components/projects/sections/RiskSummarySection'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
+import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { describeWalkawayTest } from '~/pages/privacy/privacyWalkawayTest'
 import type { ProjectL2Entry } from '~/server/features/layer2s/project/getL2ProjectEntry'
 import { mergeRiskGroups } from '~/server/features/projects/mergeRiskGroups'
@@ -58,7 +59,7 @@ const METRICS = [
  *   before the charts.
  * - The rest follows the scaling page. Privacy metrics end the metrics, the
  *   exit window ends the risks, and the trusted setup follows the state
- *   validation that rests on it.
+ *   validation that rests on it, unless that section names it with the prover.
  * - The page has one description: the scaling one if it has one.
  * - The page has one value section: the privacy page's Value Locked has the
  *   same TVS config, so links to it land on Value Secured.
@@ -117,12 +118,40 @@ export function addPrivacyToL2Entry(
       },
     },
   ])
-  sections = insertSectionsBefore(
-    sections,
-    AFTER_VALIDATION,
-    compact([getPrivacyTrustedSetupsSection(privacy)]),
-  )
+  if (listsTrustedSetups(sections, privacy)) {
+    sections = withSectionAlias(
+      sections,
+      'state-validation',
+      PRIVACY_COLUMN_SECTION_IDS.trustedSetup,
+    )
+  } else {
+    sections = insertSectionsBefore(
+      sections,
+      AFTER_VALIDATION,
+      compact([getPrivacyTrustedSetupsSection(privacy)]),
+    )
+  }
   return { ...entry, sections: linkPrivacySources(sections, privacy) }
+}
+
+/** Whether the state validation section names every setup, with its prover. */
+function listsTrustedSetups(
+  sections: ProjectDetailsSection[],
+  privacy: PrivacyProjectDetails,
+) {
+  const listed = sections.flatMap((section) =>
+    section.type === 'StateValidationSection'
+      ? (section.props.proverInfos ?? []).flatMap((prover) =>
+          Object.values(prover.trustedSetups).flatMap(({ trustedSetups }) =>
+            trustedSetups.map((setup) => setup.id),
+          ),
+        )
+      : [],
+  )
+  return (
+    privacy.trustedSetups.length > 0 &&
+    privacy.trustedSetups.every((setup) => listed.includes(setup.id))
+  )
 }
 
 function withRiskGroups(
