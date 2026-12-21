@@ -1,6 +1,6 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
-  "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+  "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
   "category": "core",
   "ignoreRelatives": true
 }

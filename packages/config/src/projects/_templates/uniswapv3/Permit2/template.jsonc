@@ -1,5 +1,5 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "Permit2",
-  "description": "Signature-based token approval hub. Users grant it one ERC20 approval per token, then authorize spenders via time- and amount-bounded signed permits, revocable via lockdown. Immutable and ownerless; any spender with a valid permit can pull the permitted amount."
+  "description": "Users approve Permit2 once per token and sign permits for individual spenders. For allowance permits, lockdown clears current allowances. Advancing the nonce invalidates outstanding signatures for earlier nonces. Permit2 is immutable and has no owner."
 }

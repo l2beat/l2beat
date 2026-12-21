@@ -282,7 +282,7 @@ export const lido: BaseProject = {
         value: 'Permissionless',
         secondLine: `gated by DSM ${dsmQuorum}/${dsmGuardians}`,
         sentiment: 'good',
-        description: `Anyone can stake ETH for stETH, up to ${stakeLimitEth} ETH; deposits use up that limit and it refills over ${stakeLimitRefill}. Sending deposited ETH to new validators needs ${dsmQuorum} of ${dsmGuardians} guardian signatures, and any one guardian can pause that.`,
+        description: `Anyone can stake ETH for stETH, up to ${stakeLimitEth} ETH. Deposits use up that limit and it refills over ${stakeLimitRefill}. Sending pooled ETH to new validators needs ${dsmQuorum} of ${dsmGuardians} guardian signatures. Any guardian can pause these deposits.`,
       },
       operators: {
         value: 'Hybrid',

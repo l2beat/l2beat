@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x63a4536e92b22d9dfba91833bf73eccd387ed209
+Generated with discovered.json: 0x61454f1a1319c917ba3f641b0159c222a2ffa235
 
-# Diff at Tue, 15 Dec 2026 17:09:13 GMT:
+# Diff at Mon, 21 Dec 2026 08:21:41 GMT:
 
 - id: acc380b7
 - author: sekuba (<29250140+sekuba@users.noreply.github.com>)
@@ -15,7 +15,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract Permit2 (eth:0x000000000022D473030F116dDEE9F6B43aC78BA3) [uniswapv3/Permit2]
-    +++ description: Signature-based token approval hub. Users grant it one ERC20 approval per token, then authorize spenders via time- and amount-bounded signed permits, revocable via lockdown. Immutable and ownerless; any spender with a valid permit can pull the permitted amount.
+    +++ description: Users approve Permit2 once per token and sign permits for individual spenders. For allowance permits, lockdown clears current allowances. Advancing the nonce invalidates outstanding signatures for earlier nonces. Permit2 is immutable and has no owner.
 ```
 
 ```diff
@@ -39,7 +39,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract MetricFallbackRouter (eth:0x0B0c68870bE09E6849263a7925de6D87B59126b5) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -69,13 +69,13 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract NativeFallbackRouter (eth:0x23e5EF68CF1B6d4a19d7840ad729c8DA42FA012e) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
 +   Status: CREATED
     contract HashflowFallbackRouter (eth:0x29D7A3cd3485710585d4f3bee5E43fE28633915F) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -141,13 +141,13 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract NativeFallbackRouter (eth:0x5D4FA48eA95dca88E94549bf006B71B4fc956310) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
 +   Status: CREATED
     contract LiquoriceFallbackRouter (eth:0x60C0050d60Ca4ce90EB3E52CaE63F1d547b05d5A) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -159,7 +159,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract PropAMMFallbackRouter (eth:0x614c3e943dD8D3B907F99506d1c28a63117d4D11) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -219,7 +219,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract BebopFallbackRouter (eth:0x9597748b778910B7DEBd229bbf07Ddb9AD19F3b5) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -231,7 +231,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract LiquoriceFallbackRouter (eth:0x97ae425fa0416B9F7910424b52B934eC7b126000) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -249,7 +249,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract TychoFallbackRouter (eth:0xA4bC389e87011fED8e902166bF421A29Fa6ef633) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -279,13 +279,13 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract MetricFallbackRouter (eth:0xB5c9a380DC501440F26420CD8015a1586Fd6E9e1) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
 +   Status: CREATED
     contract HashflowFallbackRouter (eth:0xbB80e65C66775a6B0c35dd3A48916DB7d93eBd47) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff
@@ -345,7 +345,7 @@ TychoRouterV3 runs approved executors by delegatecall. New approvals take one da
 ```diff
 +   Status: CREATED
     contract BebopFallbackRouter (eth:0xE51A1f575671364f295f61F121992788631553a1) [fynd/FallbackRouter]
-    +++ description: Routes a swap through an alternative pool if the primary route fails or offers less output.
+    +++ description: Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.
 ```
 
 ```diff

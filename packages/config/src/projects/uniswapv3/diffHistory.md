@@ -1,3 +1,31 @@
+Generated with discovered.json: 0xb1642d558016d1bed6b9f5a9e69d688f6a2acbd5
+
+# Diff at Mon, 21 Dec 2026 08:21:44 GMT:
+
+- id: 73897d51
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@988497d75a6bfb0b62230dbd3e71e7d362211def block: 1786913047
+- current timestamp: 1786913047
+
+## Description
+
+Permit2 lockdown clears existing allowances. Invalidating unused allowance permits requires advancing the nonce.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786913047 (main branch discovery), not current.
+
+```diff
+    contract Permit2 (eth:0x000000000022D473030F116dDEE9F6B43aC78BA3) [uniswapv3/Permit2] {
+    +++ description: Users approve Permit2 once per token and sign permits for individual spenders. For allowance permits, lockdown clears current allowances. Advancing the nonce invalidates outstanding signatures for earlier nonces. Permit2 is immutable and has no owner.
+      description:
+-        "Signature-based token approval hub. Users grant it one ERC20 approval per token, then authorize spenders via time- and amount-bounded signed permits, revocable via lockdown. Immutable and ownerless; any spender with a valid permit can pull the permitted amount."
++        "Users approve Permit2 once per token and sign permits for individual spenders. For allowance permits, lockdown clears current allowances. Advancing the nonce invalidates outstanding signatures for earlier nonces. Permit2 is immutable and has no owner."
+    }
+```
+
 Generated with discovered.json: 0x82e0e83188dfb676d918e5a46313e30f255a4bbf
 
 # Diff at Mon, 14 Dec 2026 17:53:24 GMT:

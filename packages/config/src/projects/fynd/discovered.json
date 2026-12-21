@@ -12,7 +12,7 @@
         "0xea6870ee07ce35bfcdc4c18c2b8c3c938329760f8ebe44e73d3f03b580023341"
       ],
       "proxyType": "immutable",
-      "description": "Signature-based token approval hub. Users grant it one ERC20 approval per token, then authorize spenders via time- and amount-bounded signed permits, revocable via lockdown. Immutable and ownerless; any spender with a valid permit can pull the permitted amount.",
+      "description": "Users approve Permit2 once per token and sign permits for individual spenders. For allowance permits, lockdown clears current allowances. Advancing the nonce invalidates outstanding signatures for earlier nonces. Permit2 is immutable and has no owner.",
       "deployerAddress": "eth:0xD32Ff78579352cA78f416120A9f68b65c410871b",
       "sinceTimestamp": 1668647879,
       "sinceBlock": 15986406,
@@ -115,7 +115,7 @@
         "0x18973d54a97b26cb1036df204ff7f6ce1a99a0c4fcdd40a3f7989239b805fdf1"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796121659,
       "sinceBlock": 26534731,
@@ -290,7 +290,7 @@
         "0xf892ea567ee68d8161be4ca9228975846da5d420f6a18bcc92f58ca5779c4fc0"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796122007,
       "sinceBlock": 26534760,
@@ -327,7 +327,7 @@
         "0x53910f4f151aa2822408c027e356f768c5c4820db3ead1e4761f63a2e21419e1"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1790973083,
       "sinceBlock": 26107042,
@@ -669,7 +669,7 @@
         "0x3ec7f8efe050b3924c5ceda606e4763416d95b0f90889644a59d96a87999e738"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x39a695E90385945c83bA55fED0028Cf6dcaD486f",
       "sinceTimestamp": 1792674587,
       "sinceBlock": 26248361,
@@ -706,7 +706,7 @@
         "0x021ef47e6831aae5ed74477053d260a970546441b8e9fba9184ea0373c65fd2c"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1793143151,
       "sinceBlock": 26287292,
@@ -783,7 +783,7 @@
         "0xbe687a60243a0934218533890b94d16022fd6aa3d06159648db9f503563eb41c"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796121503,
       "sinceBlock": 26534718,
@@ -1054,7 +1054,7 @@
         "0x4c78ea6a78b8d0a8ff25b53f11bdad0236303fd6aa56dc34302fbd986741770e"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796121779,
       "sinceBlock": 26534741,
@@ -1107,7 +1107,7 @@
         "0x40a746edab51b90ea1351bdd10c0b4748471994bf3f9ffb8913c4fcb449576fc"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796122139,
       "sinceBlock": 26534771,
@@ -1201,7 +1201,7 @@
         "0xddb9892473acaae5ffde185f82a1b8af8dc2dbe023646647cc3beff7c1aa8413"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1790027771,
       "sinceBlock": 26028699,
@@ -1356,7 +1356,7 @@
         "0x234605e84ccdb090ddf7b582f5fe6d288a30f9448885f8888b37db2f9e77d343"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1790972807,
       "sinceBlock": 26107019,
@@ -1401,7 +1401,7 @@
         "0x0fd1553a32fde97eb4157260865a5cd73ff6664cdd10e5726ea930b5bbb485a4"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1796121887,
       "sinceBlock": 26534750,
@@ -1786,7 +1786,7 @@
         "0x78e90336bc14d825686144c7a18bfc9b8cc94d5a2549f8238247223680d76c33"
       ],
       "proxyType": "immutable",
-      "description": "Routes a swap through an alternative pool if the primary route fails or offers less output.",
+      "description": "Uses a fallback route if the primary route fails. Routers that compare quotes can also choose the fallback for a better price. NativeFallbackRouter always tries the primary route first.",
       "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
       "sinceTimestamp": 1790973011,
       "sinceBlock": 26107036,

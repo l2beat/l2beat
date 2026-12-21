@@ -4,12 +4,12 @@ Fynd finds a route to swap tokens across exchanges. Its server chooses the trade
 
 1. Fynd receives your wallet address, token pair, amount and slippage limit even if you decline the quote.
 2. The server supplies the router and Permit2 addresses and quotes an input amount. Your wallet authorizes spending as described below.
-3. Fynd requests a new quote and sends the returned transaction to your wallet. Check its receiver and minimum output before signing.
-4. TychoRouterV3 pulls the input, swaps it through each pool, deducts fees and pays the receiver. The transaction reverts if the output after fees falls below the encoded minimum.
+3. Fynd refreshes the quote and sends the transaction to your wallet. Check its receiver and minimum output before signing.
+4. TychoRouterV3 swaps your tokens and deducts fees. If the output falls short, the router can draw on the integrator’s vault up to the signed limit. The swap reverts if the final output falls below the encoded minimum.
 
 ### What survives cancellation?
 
-If the wallet has no code or the lookup fails, the app requests an unlimited token allowance for Permit2 when needed. A separate signed permit limits the router to the quoted amount. Check both spenders.
+If the wallet has no code or the lookup fails, the app requests an unlimited token allowance for Permit2 when needed. A separate signed permit limits the router to the quoted amount. Check both spenders. Clearing the router’s allowance in Permit2 leaves unused signatures valid. Advance the permit nonce to invalidate a signed permit before it expires.
 
 Wallets with code approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
 
