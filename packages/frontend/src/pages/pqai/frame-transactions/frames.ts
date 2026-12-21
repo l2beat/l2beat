@@ -331,7 +331,7 @@ function shapeMismatch(rest: FrameSpec[]) {
     return 'A SENDER frame runs inside the validation prefix, before anyone has paid.'
   }
   if (rest.some(isDeploy)) {
-    return 'Deployments during validation are excluded from the public mempool, though still valid via a private mempool.'
+    return 'Deployments during validation are excluded from the public mempool.'
   }
   if (rest.some((f) => f.mode === 'DEFAULT')) {
     return 'A DEFAULT frame runs inside the validation prefix, before anyone has paid.'
@@ -343,7 +343,7 @@ function shapeMismatch(rest: FrameSpec[]) {
     return 'Its validation prefix has a VERIFY frame that approves nothing.'
   }
   if (rest.some((f) => f.scope === 'payment' || f.scope === 'execution')) {
-    return 'Sponsored or two-step payment approval is excluded from the public mempool, though still valid via a private mempool.'
+    return 'Sponsored or two-step payment approval is excluded from the public mempool.'
   }
   return 'The public mempool only relays self-paying transactions where the sender approves execution and payment in one VERIFY frame.'
 }
