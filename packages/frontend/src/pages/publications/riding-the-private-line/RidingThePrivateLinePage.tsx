@@ -92,7 +92,7 @@ export function RidingThePrivateLinePage({
       <Callout
         color="gray"
         className="mx-auto mb-8 max-w-[720px] p-4 text-paragraph-15"
-        icon={<InfoIcon className="size-5 fill-primary" />}
+        icon={<InfoIcon className="size-5 fill-link" />}
         body={
           <>
             <strong>This is a snapshot.</strong> The maps show rides taken on{' '}

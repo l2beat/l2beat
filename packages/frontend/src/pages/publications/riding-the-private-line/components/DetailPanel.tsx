@@ -207,7 +207,7 @@ function VerdictDetails({ verdict }: { verdict: Verdict }) {
 }
 
 const CHIP =
-  'flex items-center gap-1.5 rounded-full border border-divider bg-surface-primary px-2.5 py-1.5 font-medium text-label-value-13'
+  'flex items-center gap-1.5 rounded-full border border-divider bg-surface-primary px-2.5 py-1.5 font-medium text-label-value-13 uppercase'
 
 function names(uses: LaneUse[], lanes: MapLane[]) {
   return uses
@@ -246,7 +246,8 @@ function Heading({
         {what && <span className="font-medium text-secondary"> {what}</span>}
       </h3>
       <p className="mt-1 text-paragraph-13 text-secondary [overflow-wrap:anywhere]">
-        {host}
+        {/* Trip data lists hosts with a plain space before the dot. */}
+        {host.replace(/ · /g, DOT_SEPARATOR)}
       </p>
     </div>
   )

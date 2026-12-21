@@ -134,12 +134,20 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   // The notch on the detail points at what is open on the map, while that is
   // in view.
   const [notch, setNotch] = useState<number>()
+  const activated = useRef<Element | null>(null)
+  const remember = (event: { target: EventTarget }) => {
+    if (event.target instanceof Element)
+      activated.current = event.target.closest('[data-anchor]')
+  }
   const placeNotch = useCallback(() => {
     const box = scrollRef.current
     const figure = figureRef.current
-    const anchor = selected
-      ? box?.querySelector(`[data-anchor="${selected}"]`)
-      : undefined
+    const anchors = selected
+      ? Array.from(box?.querySelectorAll(`[data-anchor="${selected}"]`) ?? [])
+      : []
+    // A step can show twice on one trip: point at the one the reader opened.
+    const anchor =
+      anchors.find((element) => element === activated.current) ?? anchors[0]
     if (!box || !figure || !anchor) return setNotch(undefined)
     const { left, width } = anchor.getBoundingClientRect()
     const view = box.getBoundingClientRect()
@@ -207,6 +215,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
           <RadioGroup
             name={`line-map-${protocol}`}
             aria-label="Trip"
+            variant="highlighted"
             value={tripIndex.toString()}
             onValueChange={(value) => pickTrip(Number(value))}
           >
@@ -234,7 +243,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
                   className={cn(
                     'h-8 rounded-lg border px-2.5 font-medium text-label-value-13 focus-visible:outline-2 focus-visible:outline-brand',
                     i === otherIndex
-                      ? 'border-primary bg-primary text-primary-invert'
+                      ? 'border-brand bg-brand text-white'
                       : 'border-divider',
                   )}
                 >
@@ -248,6 +257,8 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
         <div
           ref={scrollRef}
           onScroll={placeNotch}
+          onClickCapture={remember}
+          onKeyDownCapture={remember}
           className="overflow-x-auto overscroll-x-contain border-divider border-t"
           style={{ minHeight: getLineMapRows(map.lanes).height }}
         >

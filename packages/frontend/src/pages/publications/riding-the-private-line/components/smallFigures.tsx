@@ -15,7 +15,7 @@ import {
 } from '../trips/trips'
 import { ArticleFigure } from './ArticleFigure'
 import { Eyebrow } from './DetailPanel'
-import { VERDICT_TEXT, VerdictDot } from './marks'
+import { VerdictDot } from './marks'
 import { TripStrip } from './TripStrip'
 
 const VERDICT_VALUE_FILL = {
@@ -66,15 +66,15 @@ export function WhoGetsWhatFigure() {
             className={cn(
               'flex h-9 items-center gap-2 rounded-full border px-3 font-medium text-label-value-13 focus-visible:outline-2 focus-visible:outline-brand',
               id === lane.id
-                ? 'border-primary bg-primary text-primary-invert'
+                ? 'border-brand bg-brand text-white'
                 : 'border-divider bg-surface-primary',
             )}
           >
             <span
               className={cn(
                 'h-1 w-4 rounded-full',
-                // The swatch of a black line would vanish on a black button.
-                id === lane.id && 'ring-1 ring-primary-invert',
+                // The swatch of a pink line would vanish on a pink button.
+                id === lane.id && 'ring-1 ring-white',
               )}
               style={{ background: color }}
             />
@@ -85,6 +85,7 @@ export function WhoGetsWhatFigure() {
       <RadioGroup
         name="private-line-who-gets-what"
         aria-label="Trip"
+        variant="highlighted"
         className={cn('my-5', TRACK_ON_GREY)}
         value={tripIndex.toString()}
         onValueChange={(value) => setTripIndex(Number(value))}
@@ -116,7 +117,7 @@ export function WhoGetsWhatFigure() {
             <ol className="mt-2 flex flex-col gap-1 text-paragraph-14">
               {stops.map(({ stop, number, sealed }) => (
                 <li key={stop.id} className="flex gap-2">
-                  <span className="w-5 shrink-0 text-secondary tabular-nums">
+                  <span className="w-5 shrink-0 text-primary tabular-nums">
                     {number}
                   </span>
                   <span>
@@ -191,7 +192,7 @@ export function ScreeningFigure() {
                       </>
                     )}
                   </span>
-                  {station}
+                  <span className="uppercase tracking-wide">{station}</span>
                 </li>
               ))}
             </ol>
@@ -268,8 +269,7 @@ export function ScoreboardFigure() {
                     <td key={trip.id} className="py-3 pr-2">
                       <span
                         className={cn(
-                          'flex items-center gap-1.5 whitespace-nowrap font-medium',
-                          VERDICT_TEXT[verdict.sentiment],
+                          'flex items-center gap-1.5 whitespace-nowrap font-medium text-primary',
                         )}
                       >
                         <VerdictDot verdict={verdict} />
