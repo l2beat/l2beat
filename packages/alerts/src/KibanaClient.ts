@@ -74,6 +74,11 @@ export class KibanaClient {
     await this.request('POST', `${rulePath(id)}/${action}`)
   }
 
+  /** Makes the rule run with the key of this request from now on. */
+  async updateApiKey(id: string): Promise<void> {
+    await this.request('POST', `${rulePath(id)}/_update_api_key`)
+  }
+
   async deleteRule(id: string): Promise<void> {
     await this.request('DELETE', rulePath(id))
   }

@@ -5,6 +5,7 @@
   "scripts": {
     "pull": "tsx --env-file-if-exists=.env src/cli.ts pull && biome format --write rules data-views.json",
     "apply": "tsx --env-file-if-exists=.env src/cli.ts apply",
+    "rekey": "tsx --env-file-if-exists=.env src/cli.ts rekey",
     "format": "biome format .",
     "format:fix": "biome format --write .",
     "lint": "biome check --formatter-enabled=false .",

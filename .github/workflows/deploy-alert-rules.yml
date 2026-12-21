@@ -9,6 +9,9 @@ name: Deploy alert rules
 # one: a rule switched off or edited there would otherwise go unnoticed until
 # the next rule change.
 #
+# Started by hand with `rekey`, it makes every rule run with the key in the
+# Environment: the step between replacing the key and losing the old one.
+#
 # packages/alerts/README.md explains the rules.
 on:
   push:
@@ -19,6 +22,11 @@ on:
   schedule:
     - cron: '23 6 * * *'
   workflow_dispatch:
+    inputs:
+      rekey:
+        description: Make every rule run with the key now in the Environment. Run after replacing the key, before the old one expires or is deleted.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,7 +34,7 @@ permissions:
 
 jobs:
   rules:
-    name: ${{ github.event_name == 'push' && 'Apply to Kibana' || 'Compare with Kibana' }}
+    name: ${{ github.event_name == 'push' && 'Apply to Kibana' || inputs.rekey && 'Move the rules to the new key' || 'Compare with Kibana' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Holds the Kibana key, which can read the production logs and rewrite
@@ -89,8 +97,15 @@ jobs:
       # Without a commit to compare with, anything Kibana has differently
       # than the files is reported and fails the run.
       - name: Compare the rules with Kibana
-        if: ${{ github.event_name != 'push' }}
+        if: ${{ github.event_name != 'push' && !inputs.rekey }}
         run: pnpm --filter @l2beat/alerts run apply
+        env:
+          KIBANA_URL: ${{ secrets.KIBANA_URL }}
+          KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}
+
+      - name: Move the rules to the new key
+        if: ${{ inputs.rekey }}
+        run: pnpm --filter @l2beat/alerts run rekey
         env:
           KIBANA_URL: ${{ secrets.KIBANA_URL }}
           KIBANA_API_KEY: ${{ secrets.KIBANA_ALERTS_API_KEY }}
@@ -102,7 +117,7 @@ jobs:
         if: ${{ failure() }}
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_NOTIFICATION_WEBHOOK }}
-          WHAT: ${{ github.event_name == 'push' && 'a merged rule change did not reach Kibana' || 'Kibana does not run the rules as their files say' }}
+          WHAT: ${{ github.event_name == 'push' && 'a merged rule change did not reach Kibana' || inputs.rekey && 'some rules still run with the old key' || 'Kibana does not run the rules as their files say' }}
         run: |
           curl -sS --fail-with-body \
             -H "Content-Type: application/json" \

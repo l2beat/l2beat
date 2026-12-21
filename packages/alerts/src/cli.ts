@@ -25,7 +25,9 @@ const USAGE = `Usage:
                                anything would, or if a rule's last run failed.
                                <commit> is the one whose rules Kibana was last
                                given; without it every rule counts as new
-  pnpm apply ... --write       make those changes`
+  pnpm apply ... --write       make those changes
+  pnpm rekey                   make every rule that has a file run with the
+                               key of this call, after the key was replaced`
 
 main().catch((error) => {
   console.error(error)
@@ -47,6 +49,9 @@ async function main() {
       values.base,
       values.write === true,
     )
+    process.exitCode = ok ? 0 : 1
+  } else if (command === 'rekey') {
+    const ok = await rekey(KibanaClient.fromEnv(process.env))
     process.exitCode = ok ? 0 : 1
   } else {
     console.error(USAGE)
@@ -196,6 +201,30 @@ function getProblem(
 
 function toRuleFiles(rules: KibanaRule[], ids: Set<string>): RuleFile[] {
   return rules.filter((x) => ids.has(x.id)).map(toRuleFile)
+}
+
+/**
+ * Kibana runs a rule with the key that last wrote it, and the rule stops
+ * running when that key expires or is deleted. So after the key is replaced,
+ * every rule has to move to the new one before the old one goes.
+ */
+async function rekey(kibana: KibanaClient) {
+  const ids = new Set(readRules().map((x) => x.rule.id))
+  const rules = (await kibana.listRules()).filter((x) => ids.has(x.id))
+
+  let failed = 0
+  for (const { id, name } of rules) {
+    try {
+      await kibana.updateApiKey(id)
+    } catch (error) {
+      failed++
+      console.error(`  failed: ${name} (${id})`, error)
+    }
+  }
+  console.log(
+    `${rules.length - failed} of ${rules.length} rules now run with this key.`,
+  )
+  return failed === 0
 }
 
 /** Rewrites `rules/` and `data-views.json` to what Kibana has now. */

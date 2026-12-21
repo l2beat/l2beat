@@ -57,9 +57,14 @@ Kibana runs a rule with the key that last created or edited it. Every rule the w
 
 - `read` and `view_index_metadata` on every index a rule queries: the patterns in `src/logSources.ts`. Without it, a rule that the workflow wrote fails on every run or finds no logs.
 - In Kibana's default space, all on the rules of Stack Rules and of Logs (`feature_stackAlerts.all`, `feature_logs.all`), which own the rules here, and read on data views (`feature_indexPatterns.read`).
-- No expiry. A rule stops running when its key expires or is deleted.
 
-To replace the key, put the new one in the Environment first. Then select every rule in Kibana's rule list and choose "Update API key", which makes them run as you until the workflow next writes them. Delete the old key last.
+The key expires, and a rule stops running when the key it runs with expires or is deleted. So replacing the key takes three steps, in this order:
+
+1. Create the new key with the same privileges and put it in the Environment.
+2. Start the `Deploy alert rules` workflow by hand with `rekey` ticked. It makes every rule that has a file run with the new key (`pnpm rekey`).
+3. Only then delete the old key, or let it expire.
+
+Nothing warns before a key expires. Whoever creates a key should note its last day.
 
 The daily run also fails when Kibana could not run a rule the last time it tried. That is how a key that is gone, or cannot read an index, shows up.
 
@@ -85,5 +90,6 @@ Run in `packages/alerts`. `KIBANA_URL` and `KIBANA_API_KEY` come from the enviro
 | `pnpm apply` | Lists the rules that Kibana lacks, has differently than their files, has without a file, or could not run. Fails if it lists any. |
 | `pnpm apply --base <commit>` | Lists what would change in Kibana, given that it was last given the rules of `<commit>`. Fails if anything would. |
 | `pnpm apply ... --write` | Makes those changes. The workflow runs this with its own key. |
+| `pnpm rekey` | Makes every rule that has a file run with the key of this call. For after the key was replaced. |
 
 `data-views.json` maps the data view ids that some rules have as `index` to the index patterns they stand for.
