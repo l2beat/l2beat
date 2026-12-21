@@ -105,7 +105,7 @@ function StepDetails({ trip, index }: { trip: Trip; index: number }) {
       </p>
       {step.note && (
         <p className="text-paragraph-14">
-          <strong>On this trip.</strong> {step.note}
+          <strong>On this trip:</strong> {step.note}
         </p>
       )}
       {against.length > 0 && (

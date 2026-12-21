@@ -33,21 +33,21 @@ const PRIVACY_POOLS_VIEWS: [MapView, ...MapView[]] = [
     id: 'privacy-pools-map',
     trip: DEFAULT_TRIP,
     guide:
-      'The Your IP line runs across the whole map, and the pink Deposit address line starts again after the pool. A line on both sides is what ties your exit to your entry. Tap stop 13, the first one that gets both again.',
+      'The Your IP line runs across the whole map. The pink Deposit address line starts again after the pool. Tap stop 13, the first one that gets both again.',
   },
   {
     id: 'privacy-pools-advised',
     trip: ADVISED_TRIP,
     comparison: DEFAULT_TRIP,
     guide:
-      'This is the advised trip, with the default trip showing through. The faint stops are the ones the advice takes away, and the shaded ones are new. The Your IP line now stops at the VPN on both sides, and a dotted Exit IP line takes its place.',
+      'This is the advised trip, with the default trip showing through. The faint stops are the ones the advice takes away. The shaded ones are new. The Your IP line now stops at the VPN on both sides. A dotted Exit IP line takes its place.',
   },
   {
     id: 'privacy-pools-ideal',
     trip: IDEAL_TRIP,
     comparison: DEFAULT_TRIP,
     guide:
-      'This one is a design and not a ride, with the default trip showing through. The Deposit address line ends before the pool, and all five watchers turn green. Those verdicts are our projection.',
+      'This one is a design and not a ride, with the default trip showing through. The Deposit address line ends before the pool. All five watchers turn green, by our projection.',
   },
 ]
 

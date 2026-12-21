@@ -175,7 +175,7 @@ export function LineMapFigure({ protocol, views }: Props) {
         <span key={id} id={id} className="block scroll-mt-6" />
       ))}
       <p className="mx-auto mb-5 max-w-[720px] text-paragraph-16">
-        <strong>What to look for.</strong> {view.guide}
+        {view.guide}
       </p>
       <figure
         ref={figureRef}

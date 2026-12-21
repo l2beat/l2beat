@@ -16,24 +16,24 @@ import {
 
 const STEPS: { title: string; text: string }[] = [
   {
-    title: 'Lines are your data.',
-    text: 'Each line is one piece of it, like your IP address. It leaves your machine and runs left to right, in the order things happen.',
+    title: 'Lines',
+    text: 'your IP address and your deposit address leave your machine.',
   },
   {
-    title: 'Stops are who gets it.',
-    text: 'A circle is somebody who receives that line. A bar joins the lines one party gets together. Here Alchemy gets both your IP and your deposit address.',
+    title: 'Stops',
+    text: 'Alchemy reads both. The bar joins what one party gets together.',
   },
   {
-    title: 'The pool is where the trail should end.',
-    text: 'Deposits mix in there. Left of it you deposit, right of it you withdraw.',
+    title: 'Pool',
+    text: 'deposits mix here. You deposit on its left and withdraw on its right.',
   },
   {
-    title: 'The same line on both sides is the problem.',
-    text: 'Alchemy gets your deposit address again while you withdraw, which helps tie the withdrawal to the deposit.',
+    title: 'Both sides',
+    text: 'Alchemy gets your deposit address again while you withdraw.',
   },
   {
-    title: 'Watchers sit below.',
-    text: 'Each row is one kind of observer, and each mark is a stop it sees. The red diamond is where privacy breaks.',
+    title: 'Watchers',
+    text: 'one row per adversary we rate. Each mark is a stop it sees.',
   },
 ]
 
@@ -49,21 +49,16 @@ export function HowToReadFigure() {
               {i + 1}
             </span>
             <p>
-              <strong>{title}</strong> {text}
+              <strong>{title}:</strong> {text}
             </p>
           </li>
         ))}
       </ol>
       <p className="mt-5 text-paragraph-15">
-        Each map has tabs. The default trip is the app the way it is handed to
-        you. The advised trip takes every step of our review's advice. Pick
-        "compare with" on any trip and the other one shows through as ghosts.
-      </p>
-      <p className="mt-3 text-paragraph-15">
-        On the maps, tap a stop to read what it gets and who watches it. Tap a
-        numbered step to read that step of the review's advice, and a watcher to
-        light up its stops. The rosette above each map sums up the five verdicts
-        and links to the full review.
+        Each map has a tab per trip. The default trip uses the app as it comes.
+        The advised trip follows every step of our review's advice. "Compare
+        with" shows another trip through the one you picked. The rosette sums up
+        the trip's five verdicts.
       </p>
       <Legend />
     </ArticleFigure>
@@ -263,8 +258,8 @@ export function getComparisonLegend(otherName: string): LegendItem[] {
           <GhostDot x={20} y={11} />
         </LegendIcon>
       ),
-      label: 'Not on this trip.',
-      text: `Only the ${otherName} has this. A stop that is gone also has its name crossed out.`,
+      label: 'Not on this trip',
+      text: `only the ${otherName} has it. A stop that is gone has its name crossed out.`,
     },
     {
       icon: (
@@ -286,8 +281,8 @@ export function getComparisonLegend(otherName: string): LegendItem[] {
           </text>
         </LegendIcon>
       ),
-      label: 'New stop.',
-      text: `The ${otherName} does not have it.`,
+      label: 'New stop',
+      text: `the ${otherName} does not have it.`,
     },
     {
       icon: (
@@ -302,8 +297,8 @@ export function getComparisonLegend(otherName: string): LegendItem[] {
           <StopDot x={20} y={11} />
         </LegendIcon>
       ),
-      label: 'Gets something new.',
-      text: `This stop is on both trips, but gets this line only here, not on the ${otherName}.`,
+      label: 'Gets something new',
+      text: 'the stop is on both trips but gets this line only on this one.',
     },
   ]
 }
@@ -320,15 +315,6 @@ function Legend() {
           {
             icon: (
               <LegendIcon>
-                <LaneLine lane={address} x1={3} x2={37} y={11} />
-              </LegendIcon>
-            ),
-            label: 'Your data.',
-            text: 'The real value, one line for each piece.',
-          },
-          {
-            icon: (
-              <LegendIcon>
                 <LaneLine
                   lane={{ color: 'var(--secondary)', standIn: true }}
                   x1={3}
@@ -337,8 +323,8 @@ function Legend() {
                 />
               </LegendIcon>
             ),
-            label: 'Exit IP.',
-            text: 'A stand-in for yours: the stop sees the address of a VPN or Tor.',
+            label: 'Exit IP',
+            text: 'the stop sees a VPN or Tor address in place of yours.',
           },
           {
             icon: (
@@ -346,8 +332,8 @@ function Legend() {
                 <LaneLine lane={label} x1={3} x2={37} y={11} partial />
               </LegendIcon>
             ),
-            label: 'Partly there.',
-            text: 'From here on it is hidden inside a proof, or only sent sometimes.',
+            label: 'Partly there',
+            text: 'from here on hidden inside a proof or sent only sometimes.',
           },
           {
             icon: (
@@ -364,8 +350,8 @@ function Legend() {
                 />
               </LegendIcon>
             ),
-            label: 'End of the line.',
-            text: 'Nobody further right gets it.',
+            label: 'End of the line',
+            text: 'nobody further right gets it.',
           },
         ]}
       />
@@ -375,20 +361,11 @@ function Legend() {
           {
             icon: (
               <LegendIcon>
-                <StopDot x={20} y={11} />
-              </LegendIcon>
-            ),
-            label: 'Reads it.',
-            text: 'This party gets the data in the clear.',
-          },
-          {
-            icon: (
-              <LegendIcon>
                 <SealedDot x={20} y={11} />
               </LegendIcon>
             ),
-            label: 'Cannot read it.',
-            text: 'It holds the data encrypted, hashed or inside a proof.',
+            label: 'Cannot read it',
+            text: 'the stop holds the data encrypted, hashed or inside a proof.',
           },
           {
             icon: (
@@ -396,8 +373,8 @@ function Legend() {
                 <StopDot x={20} y={11} sometimes />
               </LegendIcon>
             ),
-            label: 'Only sometimes.',
-            text: 'This stop does not happen every time, like an error report.',
+            label: 'Only sometimes',
+            text: 'not on every trip, like an error report.',
           },
           {
             icon: (
@@ -415,8 +392,8 @@ function Legend() {
                 <StopDot x={20} y={11} />
               </LegendIcon>
             ),
-            label: 'Middleman in front.',
-            text: 'The data passes through Vercel, Cloudflare or Google first, so they see it too.',
+            label: 'Middleman in front',
+            text: 'Vercel, Cloudflare or Google relay the data and see it too.',
           },
           {
             icon: (
@@ -430,8 +407,8 @@ function Legend() {
                 <circle cx={34} cy={11} r={4.5} className="fill-primary" />
               </LegendIcon>
             ),
-            label: 'Same operator.',
-            text: 'One party runs all of these stops and can compare what each one got.',
+            label: 'Same operator',
+            text: 'one party runs these stops and can compare what each got.',
           },
         ]}
       />
@@ -453,17 +430,8 @@ function Legend() {
                 />
               </LegendIcon>
             ),
-            label: 'Your machine.',
-            text: 'Where every line starts. What stays here reaches nobody.',
-          },
-          {
-            icon: (
-              <LegendIcon>
-                <PoolShape x={8} width={24} top={0} bottom={22} />
-              </LegendIcon>
-            ),
-            label: 'The pool.',
-            text: 'Where deposits mix. Left of it you deposit, right of it you withdraw.',
+            label: 'Your machine',
+            text: 'what stays here reaches nobody.',
           },
           {
             icon: (
@@ -485,8 +453,8 @@ function Legend() {
                 </text>
               </LegendIcon>
             ),
-            label: 'A step of the advice.',
-            text: "The stops it groups. Tap it to read that step of the review's advice.",
+            label: 'Step of the advice',
+            text: 'the brace covers its stops. Tap it to read the step.',
           },
         ]}
       />
@@ -515,14 +483,10 @@ function Legend() {
                 ))}
               </LegendIcon>
             ),
-            label: 'Verdict.',
-            text: "Green is private, yellow at risk, red exposed. It stands next to the watcher's name.",
+            label: 'Verdict',
+            text: "next to each watcher's name. Green is private, yellow at risk, red exposed.",
           },
         ]}
-      />
-      <LegendGroup
-        title="When you compare trips"
-        items={getComparisonLegend('other trip')}
       />
     </div>
   )
@@ -553,7 +517,7 @@ export function LegendItems({
         >
           {icon}
           <span>
-            <strong>{label}</strong> {text}
+            <strong>{label}:</strong> {text}
           </span>
         </li>
       ))}

@@ -71,15 +71,15 @@ export const WATCH_MARK_LEGEND: Record<
   { label: string; text: string }
 > = {
   sees: {
-    label: 'Sees it, no link.',
-    text: 'Nothing here ties your withdrawal to your deposit.',
+    label: 'Sees it',
+    text: 'nothing here ties your withdrawal to your deposit.',
   },
   skipped: {
-    label: 'Avoidable leak.',
-    text: 'You can close this one by following our advice.',
+    label: 'Avoidable leak',
+    text: 'our advice closes it.',
   },
-  caution: { label: 'Risk.', text: 'Our review warns about this.' },
-  break: { label: 'Break.', text: 'This is what makes the verdict red.' },
+  caution: { label: 'Risk', text: 'our review warns about it.' },
+  break: { label: 'Break', text: 'this makes the verdict red.' },
 }
 
 export const VERDICT_FILL: Record<PrivacyAdversarySentiment, string> = {

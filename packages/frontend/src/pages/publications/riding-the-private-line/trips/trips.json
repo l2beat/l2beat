@@ -223,7 +223,7 @@
               "kind": "reads"
             }
           ],
-          "text": "0xbow serves the app's code on every visit, and its circuit files from artifacts.privacypools.com. Nothing pins them, so you run what is served that day.",
+          "text": "0xbow serves the app's code on every visit. Its circuit files come from artifacts.privacypools.com. Nothing pins them: you run what is served that day.",
           "watch": {
             "privilegedInsider": {
               "mark": "skipped",
@@ -252,7 +252,7 @@
               "mark": "caution",
               "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
               "quoted": true,
-              "onThisTrip": "On this trip: both sessions come from your own IP, so they match."
+              "onThisTrip": "On this trip: both sessions come from your own IP and match."
             }
           }
         },
@@ -282,7 +282,7 @@
             },
             "privilegedInsider": {
               "mark": "skipped",
-              "text": "Runs under 0xbow's key, so what it gets counts for 0xbow too.",
+              "text": "Runs under 0xbow's key. What it gets counts for 0xbow too.",
               "onThisTrip": "Skipped: step 2, Load. The release bundle reads through PublicNode."
             }
           }
@@ -367,7 +367,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "text": "Your wallet's own servers read your address for balances, prices and gas. They also estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
           "watch": {
             "networkObserver": {
               "mark": "skipped",
@@ -401,7 +401,7 @@
             },
             "chainAnalyst": {
               "mark": "sees",
-              "text": "Reads which address registered, and when."
+              "text": "Reads which address registered and when."
             },
             "futureAdversary": {
               "mark": "break",
@@ -436,7 +436,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "text": "Your address, asset and amount are public. The data that ties the deposit to its label goes onchain, encrypted to the ASP.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -521,7 +521,7 @@
               "mark": "caution",
               "text": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before.",
               "quoted": true,
-              "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
+              "onThisTrip": "On this trip: nobody is paid from the note. Nobody else learns its label."
             }
           }
         },
@@ -589,16 +589,16 @@
               "kind": "reads"
             }
           ],
-          "text": "You unlock the wallet, it reconnects, and the app opens on the deposit screen. Its balance polls send the wallet's address again until you switch to Withdraw. The sign-in then shows as a burst of pool reads.",
+          "text": "You unlock the wallet. It reconnects and the app opens on the deposit screen. Its balance polls send the wallet's address again until you switch to Withdraw. The sign-in then shows as a burst of pool reads.",
           "watch": {
             "networkObserver": {
               "mark": "break",
               "text": "Gets the deposit wallet's address in the withdrawal session, with your IP. The same session's reads can show which withdrawal it waits for.",
-              "onThisTrip": "Skipped: step 1, and the private window and account key of step 6."
+              "onThisTrip": "Skipped: step 1, plus the private window and account key of step 6."
             },
             "privilegedInsider": {
               "mark": "skipped",
-              "text": "Runs under 0xbow's key, so what it gets counts for 0xbow too.",
+              "text": "Runs under 0xbow's key. What it gets counts for 0xbow too.",
               "onThisTrip": "Skipped: step 2, Load. The release bundle reads through PublicNode."
             }
           }
@@ -625,7 +625,7 @@
             "networkObserver": {
               "mark": "skipped",
               "text": "Gets the deposit address in the withdrawal session, with your IP.",
-              "onThisTrip": "Skipped: step 1, and the account key of step 6."
+              "onThisTrip": "Skipped: step 1 and the account key of step 6."
             }
           }
         },
@@ -713,7 +713,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Submits your proof and takes its fee from the withdrawn amount. No relayer can change the recipient. On this trip it refused the first two tries, since its fee had risen after the quote, and sent nothing.",
+          "text": "Submits your proof and takes its fee from the withdrawn amount. No relayer can change the recipient. On this trip it refused the first two tries and sent nothing. Its fee had risen after the quote.",
           "watch": {
             "privilegedInsider": {
               "mark": "break",
@@ -795,13 +795,13 @@
         "pool": {
           "name": "The pool",
           "host": "PoolVault · a state tree of note commitments",
-          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it. The label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
         },
         "home2": {
           "name": "Your machine",
           "what": "same browser",
           "host": "signed in with the wallet",
-          "text": "The same browser profile, so the wallet connection is restored from its storage. The proof is built here, and the recipient is an address nobody has seen.",
+          "text": "The same browser profile restores the wallet connection from its storage. The proof is built here. The recipient is an address nobody has seen.",
           "keeps": [
             {
               "lane": "key",
@@ -1060,7 +1060,7 @@
         {
           "name": "Load",
           "text": "Install IPFS Desktop, set it up as its entry says, and use Import CAR on `site.car` from the v1.9.0 release. Open the app at `http://localhost:8080/ipfs/bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq`. A rebuild from the reviewed source gives the same CID.",
-          "note": "The entry: turn off providing, Bitswap serving, local discovery and router port mapping, so the node tells nobody what it holds."
+          "note": "Providing, Bitswap serving, local discovery and router port mapping are off. The node tells nobody what it holds."
         },
         {
           "name": "Deposit",
@@ -1173,7 +1173,7 @@
               "mark": "caution",
               "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
               "quoted": true,
-              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+              "onThisTrip": "On this trip: each session gets a new exit IP. The two do not match."
             }
           }
         },
@@ -1200,7 +1200,7 @@
               "mark": "sees",
               "text": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
               "quoted": true,
-              "onThisTrip": "On this trip: the wallet is connected only to deposit, and the address arrives with a stand-in IP."
+              "onThisTrip": "On this trip: the wallet connects only to deposit. The address arrives with a stand-in IP."
             }
           }
         },
@@ -1280,7 +1280,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "text": "Your wallet's own servers read your address for balances, prices and gas. They also estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -1313,7 +1313,7 @@
             },
             "chainAnalyst": {
               "mark": "sees",
-              "text": "Reads which address registered, and when."
+              "text": "Reads which address registered and when."
             },
             "futureAdversary": {
               "mark": "break",
@@ -1348,7 +1348,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "text": "Your address, asset and amount are public. The data that ties the deposit to its label goes onchain, encrypted to the ASP.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -1433,7 +1433,7 @@
               "mark": "caution",
               "text": "The ASP posts an approved list update minutes after most deposits, so the update first listing a label points to the deposits just before.",
               "quoted": true,
-              "onThisTrip": "On this trip: nobody is paid from the note, so nobody else learns its label."
+              "onThisTrip": "On this trip: nobody is paid from the note. Nobody else learns its label."
             }
           }
         },
@@ -1454,7 +1454,7 @@
               "kind": "starts"
             }
           ],
-          "text": "Reconnected before the session, so the exit session shows a different IP than the deposit session did.",
+          "text": "Reconnected before the session. The exit session shows a different IP than the deposit session did.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -1482,7 +1482,7 @@
               "mark": "caution",
               "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
               "quoted": true,
-              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+              "onThisTrip": "On this trip: each session gets a new exit IP. The two do not match."
             }
           }
         },
@@ -1597,7 +1597,7 @@
               "mark": "caution",
               "text": "0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions.",
               "quoted": true,
-              "onThisTrip": "On this trip: a new exit IP for each session, so the two do not match."
+              "onThisTrip": "On this trip: each session gets a new exit IP. The two do not match."
             }
           }
         },
@@ -1659,7 +1659,7 @@
           "name": "Your machine",
           "what": "wallet connected",
           "host": "localhost:8080/ipfs/bafybeihu7…k6jq",
-          "text": "The app runs from your own IPFS node, so nobody serves you its code. All keys derive from one signature of your wallet. Notes arrive in bulk and are decrypted here.",
+          "text": "The app runs from your own IPFS node. Nobody serves you its code. All keys derive from one signature of your wallet. Notes arrive in bulk and are decrypted here.",
           "keeps": [
             {
               "lane": "key",
@@ -1674,13 +1674,13 @@
         "pool": {
           "name": "The pool",
           "host": "PoolVault · a state tree of note commitments",
-          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it. The label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
         },
         "home2": {
           "name": "Your machine",
           "what": "private window, no wallet",
           "host": "signed in with the account key",
-          "text": "A fresh window that never connected a wallet. The proof is built here, and the recipient is an address nobody has seen.",
+          "text": "A fresh window that never connected a wallet. The proof is built here. The recipient is an address nobody has seen.",
           "keeps": [
             {
               "lane": "key",
@@ -2022,7 +2022,7 @@
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
-              "text": "Gets a stand-in IP, a different one in each session, so 0xbow cannot pair the two."
+              "text": "Gets a different stand-in IP in each session. 0xbow cannot pair the two."
             }
           }
         },
@@ -2049,7 +2049,7 @@
               "mark": "sees",
               "text": "A connected wallet's address reaches the default RPC, PublicNode on Ethereum, through the deposit screen's balance reads.",
               "quoted": true,
-              "onThisTrip": "On this trip: the wallet is connected only to deposit, and the address arrives with a stand-in IP."
+              "onThisTrip": "On this trip: the wallet connects only to deposit. The address arrives with a stand-in IP."
             }
           }
         },
@@ -2129,7 +2129,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your wallet's own servers read your address for balances, prices and gas, and estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
+          "text": "Your wallet's own servers read your address for balances, prices and gas. They also estimate the registration and the deposit. Whoever it submits through sees both before they are public.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -2162,11 +2162,11 @@
             },
             "chainAnalyst": {
               "mark": "sees",
-              "text": "Reads which address registered, and when."
+              "text": "Reads which address registered and when."
             },
             "futureAdversary": {
               "mark": "sees",
-              "text": "The published key belongs to a post-quantum scheme, so an elliptic-curve break opens no note."
+              "text": "The published key belongs to a post-quantum scheme. An elliptic-curve break opens no note."
             }
           }
         },
@@ -2195,7 +2195,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.",
+          "text": "Your address, asset and amount are public. The data that ties the deposit to its label goes onchain, encrypted to the ASP.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -2204,11 +2204,11 @@
             },
             "chainAnalyst": {
               "mark": "sees",
-              "text": "The app deposits common amounts only, so the amount pairs nothing."
+              "text": "The app deposits common amounts only. The amount pairs nothing."
             },
             "privilegedInsider": {
               "mark": "sees",
-              "text": "An upgrade of the contracts waits 30 days, so you can leave before it."
+              "text": "An upgrade of the contracts waits 30 days, enough time to leave before it lands."
             },
             "futureAdversary": {
               "mark": "sees",
@@ -2245,7 +2245,7 @@
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
-              "text": "The ASP decides once, at entry. A listed label stays listed, so no later list freezes its notes or narrows the set."
+              "text": "The ASP decides once, at entry. A listed label stays listed. No later list freezes its notes or narrows the set."
             }
           }
         },
@@ -2270,7 +2270,7 @@
             },
             "chainAnalyst": {
               "mark": "sees",
-              "text": "No payee holds a label, so an update names no deposit to anyone."
+              "text": "No payee holds a label. An update names no deposit to anyone."
             }
           }
         },
@@ -2291,7 +2291,7 @@
               "kind": "starts"
             }
           ],
-          "text": "A new session gets a new route, so the withdrawal leaves from a different exit than the deposit did.",
+          "text": "A new session gets a new route. The withdrawal leaves from a different exit than the deposit did.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -2317,7 +2317,7 @@
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
-              "text": "Gets a stand-in IP, a different one in each session, so 0xbow cannot pair the two."
+              "text": "Gets a different stand-in IP in each session. 0xbow cannot pair the two."
             }
           }
         },
@@ -2470,11 +2470,11 @@
             },
             "privilegedInsider": {
               "mark": "sees",
-              "text": "An upgrade of the contracts waits 30 days, so you can leave before it."
+              "text": "An upgrade of the contracts waits 30 days, enough time to leave before it lands."
             },
             "futureAdversary": {
               "mark": "sees",
-              "text": "Notes are encrypted with a post-quantum scheme, so the chain keeps nothing an elliptic-curve break opens."
+              "text": "Notes are encrypted with a post-quantum scheme. The chain keeps nothing an elliptic-curve break opens."
             }
           }
         }
@@ -2484,7 +2484,7 @@
           "name": "Your machine",
           "what": "wallet connected",
           "host": "the app, opened by its hash",
-          "text": "The app opens by its hash, so nobody serves you its code. Its keys derive from a seed of their own. The app and the wallet send every request through their route.",
+          "text": "The app opens by its hash. Nobody serves you its code. Its keys derive from a seed of their own. The app and the wallet send every request through their route.",
           "keeps": [
             {
               "lane": "key",
@@ -2499,13 +2499,13 @@
         "pool": {
           "name": "The pool",
           "host": "PoolVault · a state tree of note commitments",
-          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it, so the label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
+          "text": "A note is a private record of value in one asset, carrying the label of its deposit. A spend proves the label is on the ASP's latest list without showing it. The label line ends here. The asset is the one line that crosses, because a withdrawal names it. You wait a random time, until many others have moved funds in and out."
         },
         "home2": {
           "name": "Your machine",
           "what": "the app, no wallet",
           "host": "signed in with the account key",
-          "text": "The app keeps the exit apart from the deposit. It does not reconnect the wallet and asks for no balance. The proof is built here, and the recipient is an address nobody has seen.",
+          "text": "The app keeps the exit apart from the deposit. It does not reconnect the wallet and asks for no balance. The proof is built here. The recipient is an address nobody has seen.",
           "keeps": [
             {
               "lane": "key",
@@ -2531,7 +2531,7 @@
           "note": "Projected for this design.",
           "advised": "Link at risk",
           "asks": [
-            "The label is checked once, when a deposit is first spent. Later notes carry none, so no payee can date the deposit.",
+            "The label is checked once, when a deposit is first spent. Later notes carry none. A payee has nothing to date the deposit by.",
             "The app deposits and withdraws common amounts only."
           ]
         },
@@ -2544,7 +2544,7 @@
           "advised": "Link private",
           "asks": [
             "A route ships inside the app and the wallet, on by default. anon-rpc is an open standard for it.",
-            "Each account and each session gets a route of its own, and nothing leaves when it fails.",
+            "Each account and each session gets a route of its own. Nothing leaves when the route fails.",
             "The exit session never reconnects the wallet."
           ]
         },
@@ -2558,7 +2558,7 @@
           "asks": [
             "The app is a pinned release, opened by its hash.",
             "The app checks each viewing key against the Keystore.",
-            "The approved list only grows. The ASP can refuse a deposit at entry, and a listed label stays listed.",
+            "The approved list only grows. The ASP can refuse a deposit at entry. A listed label stays listed.",
             "Contract upgrades wait 30 days, which makes the exit window green."
           ]
         },
@@ -2586,7 +2586,7 @@
       "operator": {
         "id": "fdi",
         "name": "PPoI node",
-        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time and your new notes once, blinded."
       },
       "lanes": [
         {
@@ -2822,7 +2822,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "text": "The release, one public file. The review pins its sha256. The release rebuilds from its tag.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -3092,7 +3092,7 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "break",
@@ -3293,7 +3293,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account.",
+          "text": "Gets and submits the transaction the app built and proved, with its PPoIs. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
@@ -3326,7 +3326,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "text": "The broadcaster's account sends the transaction. No wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -3343,7 +3343,7 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "break",
@@ -3370,7 +3370,7 @@
               "kind": "reads"
             }
           ],
-          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "text": "After the transaction the app sends the PPoI of the new notes. The notes need it to be spent later. It goes over a Tor circuit of its own.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
@@ -3470,7 +3470,7 @@
       "operator": {
         "id": "fdi",
         "name": "PPoI node",
-        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time and your new notes once, blinded."
       },
       "lanes": [
         {
@@ -3697,7 +3697,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "text": "The release, one public file. The review pins its sha256. The release rebuilds from its tag.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -3933,7 +3933,7 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "break",
@@ -4107,7 +4107,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction, and a second one relayed it.",
+          "text": "Gets and submits the transaction the app built and proved, with its PPoIs. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction. A second one relayed it.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
@@ -4140,7 +4140,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "text": "The broadcaster's account sends the transaction. No wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -4157,7 +4157,7 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "break",
@@ -4184,7 +4184,7 @@
               "kind": "reads"
             }
           ],
-          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "text": "After the transaction the app sends the PPoI of the new notes. The notes need it to be spent later. It goes over a Tor circuit of its own.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
@@ -4279,7 +4279,7 @@
       "operator": {
         "id": "fdi",
         "name": "PPoI node",
-        "legend": "One host serves all of these stops. It gets a stand-in IP each time, and your new notes once, blinded."
+        "legend": "One host serves all of these stops. It gets a stand-in IP each time and your new notes once, blinded."
       },
       "lanes": [
         {
@@ -4510,7 +4510,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The release, one public file. The review pins its sha256, and the release rebuilds from its tag.",
+          "text": "The release, one public file. The review pins its sha256. The release rebuilds from its tag.",
           "watch": {
             "networkObserver": {
               "mark": "sees",
@@ -4746,7 +4746,7 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "sees",
@@ -4918,7 +4918,7 @@
               "kind": "reads"
             }
           ],
-          "text": "Gets the transaction the app built and proved, with its PPoIs, and submits it. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction, and a second one relayed it.",
+          "text": "Gets and submits the transaction the app built and proved, with its PPoIs. It is paid with a private fee note, which does not name you. If it refuses, the app can self-broadcast from a public account. On this trip the first broadcaster failed after it had received the transaction. A second one relayed it.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",
@@ -4951,7 +4951,7 @@
               "kind": "reads"
             }
           ],
-          "text": "The broadcaster's account sends the transaction, so no wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
+          "text": "The broadcaster's account sends the transaction. No wallet of yours pays gas. The fresh address is paid. Change stays in the pool as a note.",
           "watch": {
             "publicObserver": {
               "mark": "sees",
@@ -4968,11 +4968,11 @@
               "mark": "sees",
               "text": "Only the user holds viewing keys, and DAO upgrades wait 7 days.",
               "quoted": true,
-              "onThisTrip": "On this trip: you watch proposals, and unshield before one you reject executes."
+              "onThisTrip": "On this trip: you watch proposals and unshield before one you reject executes."
             },
             "futureAdversary": {
               "mark": "sees",
-              "text": "Notes are encrypted with a post-quantum scheme, so the chain keeps nothing an elliptic-curve break opens."
+              "text": "Notes are encrypted with a post-quantum scheme. The chain keeps nothing an elliptic-curve break opens."
             }
           }
         },
@@ -4993,7 +4993,7 @@
               "kind": "reads"
             }
           ],
-          "text": "After the transaction the app sends the PPoI of the new notes, so they can be spent later. It goes over a Tor circuit of its own.",
+          "text": "After the transaction the app sends the PPoI of the new notes. The notes need it to be spent later. It goes over a Tor circuit of its own.",
           "watch": {
             "privilegedInsider": {
               "mark": "sees",

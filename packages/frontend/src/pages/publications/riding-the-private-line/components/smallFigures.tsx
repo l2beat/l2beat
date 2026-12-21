@@ -210,7 +210,7 @@ export function FutureAdversaryFigure() {
     { protocol: 'railgun', index: ADVISED_TRIP },
   ] as const
   return (
-    <ArticleFigure title="Where the code-breaker waits on the advised trips">
+    <ArticleFigure title="Where the future adversary waits on the advised trips">
       <TripStrip
         hint="Tap a mark to read what opens there."
         rows={rows.map(({ protocol, index }) => {
@@ -239,7 +239,7 @@ export function ScoreboardFigure() {
   return (
     <ArticleFigure
       title="Five watchers, six trips"
-      caption="The ideal trips are designs nobody can ride yet, and their verdicts are our projection."
+      caption="The ideal trips are designs nobody can ride yet. Their verdicts are our projection."
     >
       <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
         <table className="w-full min-w-[600px] text-label-value-13">
