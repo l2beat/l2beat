@@ -23,7 +23,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
-      text: "the RPC provider of the user's wallet sees its address online minutes before each withdrawal.",
+      text: "the RPC provider of the user's wallet sees its address online minutes before a withdrawal made without a gift link.",
       see: ['networkObserver'],
     },
     {

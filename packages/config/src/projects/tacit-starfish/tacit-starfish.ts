@@ -515,15 +515,14 @@ export const tacitStarfish: ScalingProject = {
     zkCatalogId: ProjectId('starfishprover'),
     tokens: [
       getPrivacyToken(ETH, 1),
-      getPrivacyToken(ChainSpecificAddress.address(TAC_ADDRESS), 2),
       getPrivacyToken('0x6B175474E89094C44Da98b954EedeAC495271d0F', 3),
       getPrivacyToken('0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0', 4),
     ],
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description: `All ${OPS_OWNERS} owners of the ${OPS_NAME} can replace TAC inside the chain immediately, or ${OPS_THRESHOLD} of them after ${duration(OPS_DELAY)}, and the multisig has no power over ETH, DAI or wstETH.`,
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description: `No one can upgrade the contracts, and the ${OPS_NAME} can neither move ETH, DAI or wstETH nor stop their exits.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
@@ -539,7 +538,7 @@ export const tacitStarfish: ScalingProject = {
       walkawayTest: {
         passed: false,
         reason:
-          "Blocks need both provers, which only Tacit's leader runs, and the released app cannot finish the exodus payout.",
+          "The released app sends spends only to Tacit's node, and it cannot finish the exodus payout.",
       },
     }),
     reproducibility: {

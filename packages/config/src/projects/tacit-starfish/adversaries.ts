@@ -2,7 +2,6 @@ import {
   ADVICE_SNIPPETS as A,
   definePrivacyAdversaries,
   PRIVACY_ADVERSARY_SNIPPETS as S,
-  toolLink,
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
@@ -69,9 +68,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        'With any amount and no enforced wait, amount and timing can pair a withdrawal with its deposit among fewer than 1,000 TAC depositors.',
+        'With any amount and no enforced wait, amount and timing can pair a withdrawal with its deposit among fewer than 1,000 ETH depositors.',
       exposureContinued:
-        "ETH, the next most used asset, also has fewer than 1,000 depositors, wstETH and DAI fewer than 50 each. Exits are paid inside the leader's block, so no wallet of the user signs or pays gas for them.",
+        "wstETH and DAI have fewer than 50 depositors each. Exits are paid inside the leader's block, so no wallet of the user signs or pays gas for them.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -89,7 +88,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title:
             'Depositors are the refund addresses of Deposited events, per asset',
-          checked: '2026-12-18',
+          checked: '2026-12-21',
           url: 'https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#events',
         },
         {
@@ -108,11 +107,11 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       ],
     },
     networkObserver: {
-      sentiment: 'warning',
+      sentiment: 'good',
       exposureShort:
-        "An exit needs the depositing wallet connected, so that wallet's RPC provider gets its address minutes before the withdrawal lands.",
+        'A gift link lets a user withdraw with no wallet connected, so no third party sees the depositing address near the withdrawal.',
       exposureContinued:
-        "The app encrypts every node call and chain read for Tacit's servers, block logs included. When that route fails, chain reads go to public nodes in the clear, including those that name the connected wallet.",
+        "The default withdrawal needs the depositing wallet connected, and that wallet's RPC provider gets its address minutes before the withdrawal lands. The app encrypts every node call and chain read for Tacit's servers, block logs included. When that route fails, chain reads go to public nodes in the clear, including those that name the connected wallet.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -120,7 +119,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         asset: 'private',
         linkage: {
           verdict: 'atRisk',
-          note: "Private only with the user's own Ethereum node in the wallet and all traffic through an IP-hiding route.",
+          note: 'Private only when the withdrawal goes through a gift link opened with no wallet connected, over an IP-hiding route.',
         },
       },
       sources: [
@@ -146,14 +145,18 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           title: 'The hosts the page may call',
           url: WALLET + 'index.html#L6',
         },
+        {
+          title: 'A gift link is claimed to any address without a wallet',
+          url: WALLET + 'gift-ui.js#L439-L449',
+        },
       ],
     },
     privilegedInsider: {
       sentiment: 'warning',
       exposureShort:
-        'Tacit holds no key to any note, but it serves the app at each visit and its leader node receives every spend whole.',
+        'Tacit holds no key to any note, but it serves the app at each visit and sees each spend before a block mixes it with others.',
       exposureContinued:
-        "Each call carries a client token for the user's IP range and UTC day, which ties a same-day deposit and withdrawal from one IP range. Its servers also answer the name lookup before a private send, which shows them the payee.",
+        "Each spend comes with a client token for the user's IP range and UTC day, which ties a same-day deposit and withdrawal from one IP range. Its servers also answer the name lookup before a private send, which shows them the payee.",
       interior: {
         sender: 'private',
         recipient: {
@@ -198,7 +201,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         asset: 'atRisk',
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only for a user whose sign-in wallet never sends a transaction, so funds come in by a move or a gift link.',
+          note: 'Private only for a user whose sign-in wallet never sends a transaction, so funds come in from a Tornado Cash note or a gift link.',
         },
       },
       sources: [
@@ -213,10 +216,6 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title: 'A Tornado Cash note moves in without any wallet sending',
           url: WALLET + 'tornado.js#L1-L3',
-        },
-        {
-          title: 'TAC moves in from Tacit V1 without the wallet sending',
-          url: WALLET + 'move.js#L1-L3',
         },
         {
           title: 'A gift link is a private send the receiver sweeps',
@@ -234,15 +233,14 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Sign in',
-      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only by a move from a Tornado Cash note or from Tacit V1, or by a gift link, and publish no .wei name.',
+      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only from a Tornado Cash note or by a gift link, and publish no .wei name.',
       against: ['futureAdversary'],
       outside: true,
     },
     {
-      name: 'Wallet',
-      text: `Connect a wallet whose only Ethereum RPC is your own ${toolLink('ethereumNode')}, so no provider sees your address online before a withdrawal.`,
+      name: 'Gift link',
+      text: 'Withdraw through a gift link to yourself. Open it later with no wallet connected, and claim it to a new address.',
       against: ['networkObserver'],
-      outside: true,
     },
     {
       name: 'Deposit',
