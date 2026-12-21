@@ -234,7 +234,7 @@ export class RpcCounter implements Counter {
           level,
           count: 1,
           methodSelector: selector,
-          methodSignature: method.signature,
+          // No signature: that is what marks a call the rules cannot read
           methodName: method.name,
           contractName: method.contractName,
           contractAddress: operation.to ?? '',
@@ -328,8 +328,9 @@ export class RpcCounter implements Counter {
       case ENTRY_POINT_ADDRESS_0_7_0:
       case ENTRY_POINT_0_7_0_BASE_COPY:
       case ENTRY_POINT_0_7_0_ARBITRUM_COPY:
-      case ENTRY_POINT_0_7_0_POLYGON_FORWARDER:
         return 'ERC-4337 Entry Point 0.7.0'
+      case ENTRY_POINT_0_7_0_POLYGON_FORWARDER:
+        return 'ERC-4337 Entry Point 0.7.0 (forwarder)'
       case ENTRY_POINT_ADDRESS_0_8_0:
         return 'ERC-4337 Entry Point 0.8.0'
       case ENTRY_POINT_ADDRESS_0_9_0:

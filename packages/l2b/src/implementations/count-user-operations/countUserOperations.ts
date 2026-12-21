@@ -44,7 +44,13 @@ function countOperations(
     return { level, count: 1, name: selector, children: [] }
   }
 
-  const operations = method.count(operation.calldata)
+  let operations: Operation[]
+  try {
+    operations = method.count(operation.calldata)
+  } catch {
+    // The backend also counts a call its rule cannot read as one
+    return { level, count: 1, name: method.name ?? selector, children: [] }
+  }
   let count = 0
   const children: CountedOperation[] = []
   for (const operation of operations) {
