@@ -114,9 +114,10 @@ export function LiveRanking({
         </p>
       ) : (
         <>
-          {!sample && data && !selection && (
-            <div className="mt-3 text-secondary text-xs">
-              As of {formatTime(data.to)} UTC
+          {!sample && data && (
+            <div className="mt-3 text-secondary text-xs tabular-nums">
+              {/* While inspecting, the time of the frozen snapshot */}
+              As of {formatTime(selection?.end ?? data.to)} UTC
             </div>
           )}
           <div className="mt-2 grid grid-cols-3 gap-4">
