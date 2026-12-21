@@ -1,4 +1,4 @@
-import type { PrivacySummaryValue, PrivacyWalkawayTest } from '@l2beat/config'
+import type { PrivacySummaryValue } from '@l2beat/config'
 import { assertUnreachable } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import { anonymitySetCoverageNote } from '~/components/projects/sections/sectionCopy'
@@ -27,7 +27,7 @@ import {
 } from '~/server/markdown/renderProjectMarkdown'
 import { getProjectPath } from '~/utils/project/getProjectPath'
 import { PRIVACY_ASSESSMENT } from '../privacyAssessment'
-import { PRIVACY_WALKAWAY_TEST_TOOLTIPS } from '../privacyWalkawayTest'
+import { describeWalkawayTest } from '../privacyWalkawayTest'
 import {
   getReferenceAppDelivery,
   getReferenceAppLabel,
@@ -128,16 +128,20 @@ function getFacts(entry: ProjectPrivacyEntry) {
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds
- * to the scaling one: its row of privacy stats and its privacy rosette.
+ * to the scaling one: its row of privacy stats, its privacy rosette and the
+ * one rating no section of the page explains.
  */
 export function getPrivacySummaryMarkdown(
   privacy: PrivacySummary,
   /** The page's own: the adversaries are among them. */
   sections: ProjectDetailsSection[],
-): { facts: ProjectFact[]; risk: RosetteValue } {
+): { facts: ProjectFact[]; risks: RosetteValue[] } {
   return {
     facts: getProtocolFacts(privacy),
-    risk: privacyRisk(getPrivacyAdversariesSummary(sections)),
+    risks: [
+      privacyRisk(getPrivacyAdversariesSummary(sections)),
+      explainedRisk('Reproducibility', privacy.reproducibility),
+    ],
   }
 }
 
@@ -272,12 +276,6 @@ function privacyRisk(adversaries: PrivacyAdversariesSummary): RosetteValue {
     name: PRIVACY_ASSESSMENT.title,
     value: `${adversaries.promiseLabel}. ${perAdversary.join('; ')}.`,
   }
-}
-
-function describeWalkawayTest(walkawayTest: PrivacyWalkawayTest) {
-  return walkawayTest.passed
-    ? PRIVACY_WALKAWAY_TEST_TOOLTIPS.passed
-    : `${PRIVACY_WALKAWAY_TEST_TOOLTIPS.notPassed} ${walkawayTest.reason}`
 }
 
 function formatRelayerLabel({

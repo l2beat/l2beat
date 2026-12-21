@@ -214,7 +214,10 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       'Attributes',
       'Reference app',
     ])
-    expect(merged.risk.name).toEqual('Privacy')
+    expect(merged.risks.map((risk) => risk.name)).toEqual([
+      'Privacy',
+      'Reproducibility',
+    ])
   })
 
   it('keeps a multi-paragraph risk explanation inside its list item', () => {

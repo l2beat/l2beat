@@ -44,7 +44,7 @@ describe(renderL2ProjectMarkdown.name, () => {
     const summary = getSection(
       renderL2ProjectMarkdown(ENTRY, {
         facts: [{ label: 'Tracked on', value: 'Ethereum' }],
-        risk: { name: 'Privacy', value: 'Link privacy.' },
+        risks: [{ name: 'Privacy', value: 'Link privacy.' }],
       }),
       'Summary',
     )

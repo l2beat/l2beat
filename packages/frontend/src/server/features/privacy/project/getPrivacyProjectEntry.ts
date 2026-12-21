@@ -117,6 +117,7 @@ export type PrivacySummary = Pick<
   | 'trackedOn'
   | 'scalingProjects'
   | 'referenceApp'
+  | 'reproducibility'
 >
 
 export function getPrivacySummary(
@@ -130,6 +131,7 @@ export function getPrivacySummary(
     trackedOn: details.trackedOn,
     scalingProjects: details.scalingProjects,
     referenceApp: getReferenceApp(details),
+    reproducibility: details.reproducibility,
   }
 }
 
@@ -311,7 +313,6 @@ export async function getPrivacyProjectEntry(
     trustedSetup: toTrustedSetupSummaryValue(
       getPrivacyTrustedSetup(details.trustedSetups),
     ),
-    reproducibility: details.reproducibility,
     summary: {
       totalValueLockedUsd: details.hasTvl
         ? tvs.projects[details.id]?.breakdown.total

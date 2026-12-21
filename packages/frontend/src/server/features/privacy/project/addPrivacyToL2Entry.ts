@@ -1,6 +1,7 @@
 import compact from 'lodash/compact'
 import type { RiskGroup } from '~/components/projects/sections/RiskSummarySection'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
+import { describeWalkawayTest } from '~/pages/privacy/privacyWalkawayTest'
 import type { ProjectL2Entry } from '~/server/features/layer2s/project/getL2ProjectEntry'
 import { mergeRiskGroups } from '~/server/features/projects/mergeRiskGroups'
 import {
@@ -105,8 +106,16 @@ export function addPrivacyToL2Entry(
       getPrivacyAssetsBreakdownSection(privacy),
     ]),
   )
+  const exitWindow = getPrivacyExitWindowSection(privacy)
   sections = insertSectionsBefore(sections, TECHNOLOGY, [
-    getPrivacyExitWindowSection(privacy),
+    {
+      ...exitWindow,
+      props: {
+        ...exitWindow.props,
+        // The privacy page has it in its summary, which this page lacks.
+        walkawayTest: describeWalkawayTest(privacy.exitWindow.walkawayTest),
+      },
+    },
   ])
   sections = insertSectionsBefore(
     sections,

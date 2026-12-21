@@ -34,7 +34,7 @@ import { getL2ProjectApiUrls } from './getL2ProjectApiUrls'
 export function renderL2ProjectMarkdown(
   entry: ProjectL2Entry,
   /** What another section of the project adds to the summary, e.g. privacy. */
-  merged?: { facts: ProjectFact[]; risk: RosetteValue },
+  merged?: { facts: ProjectFact[]; risks: RosetteValue[] },
 ): string {
   const api = getL2ProjectApiUrls(entry)
   const summaryRisks = getSummaryRisks(entry)
@@ -59,7 +59,7 @@ export function renderL2ProjectMarkdown(
         ...(merged?.facts ?? []),
       ],
       // The HTML summary switches between the two rosettes.
-      risks: [...summaryRisks.risks, ...(merged ? [merged.risk] : [])],
+      risks: [...summaryRisks.risks, ...(merged?.risks ?? [])],
       description: entry.header.description,
     },
     header: {
