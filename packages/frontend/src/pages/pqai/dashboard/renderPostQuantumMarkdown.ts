@@ -30,6 +30,8 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { formatTimestamp } from '~/utils/dates'
+import { PQAI_GUIDES } from '../guides'
+import { renderPqaiGuidesMarkdown } from '../renderPqaiGuidesMarkdown'
 import { formatActivityPeriod, formatPercent, formatShare } from './formatShare'
 import {
   getPostQuantumTvsStats,
@@ -86,6 +88,7 @@ export function renderPostQuantumMarkdown({
     heading(1, 'PQAI'),
     POST_QUANTUM_DESCRIPTION,
     `Counting from ${formatTimestamp(POST_QUANTUM_COUNTDOWN.timestamp, { mode: 'datetime' })}: ${POST_QUANTUM_COUNTDOWN.url}`,
+    renderPqaiGuidesMarkdown('Guides', PQAI_GUIDES),
     renderTotals(projects, tvsChart),
     renderCryptography(projects),
     renderActivity(activity),
