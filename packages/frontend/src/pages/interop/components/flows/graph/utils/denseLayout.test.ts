@@ -30,7 +30,7 @@ describe(getDenseGeometry.name, () => {
 
   it('shrinks the circle to make room for labels', () => {
     expect(getDenseGeometry(25, 700, 700)).toEqual({
-      circleRadius: 220,
+      circleRadius: 218,
       hasLabels: true,
     })
   })
@@ -46,6 +46,30 @@ describe(getDenseGeometry.name, () => {
 describe(getSideLabels.name, () => {
   // As wide as "BNB Smart Chain", the longest name
   const LABEL_WIDTH = 100
+
+  it('keeps labels within the available width when all bubbles are large', () => {
+    for (const [count, size, width] of [
+      [13, 600, 650],
+      [16, 600, 750],
+      [25, 700, 700],
+    ] as const) {
+      const geometry = getDenseGeometry(count, size, width)
+      expect(geometry?.hasLabels).toEqual(true)
+      const ids = Array.from({ length: count }, (_, i) => `chain-${i}`)
+      const layout = computeGraphLayout(
+        ids,
+        ids.map((chainId) => ({ chainId, totalVolume: 1 })),
+        size,
+        false,
+        undefined,
+        geometry?.circleRadius,
+      )
+      const reach = [...getSideLabels(layout, size / 2).values()]
+        .filter((label) => label.textAnchor !== 'middle')
+        .map((label) => Math.abs(label.x - size / 2) + LABEL_WIDTH)
+      expect(Math.max(...reach)).toBeLessThanOrEqual(width / 2)
+    }
+  })
 
   it('never overlaps labels with each other', () => {
     for (let count = 8; count <= 40; count++) {

@@ -1,4 +1,4 @@
-import { REGULAR_CIRCLE_SHARE } from './denseLayout'
+import { DENSE_BUBBLE_ARC_SHARE, REGULAR_CIRCLE_SHARE } from './denseLayout'
 
 export interface ChainNodeLayout {
   x: number
@@ -12,9 +12,6 @@ export type FlowsGraphLayout = Map<string, ChainNodeLayout>
 const MIN_BUBBLE_RADIUS = 8
 const MAX_BUBBLE_RADIUS = 50
 const SMALL_SCREEN_MAX_BUBBLE_RADIUS = 35
-// Share of the arc between neighbours a bubble's radius may take up in the
-// dense layout. Below half, so bubbles never touch.
-const DENSE_BUBBLE_ARC_SHARE = 0.46
 
 /**
  * Places chains evenly around a circle and sizes each bubble

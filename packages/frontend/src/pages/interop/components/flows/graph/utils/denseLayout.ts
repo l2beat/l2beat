@@ -13,8 +13,13 @@ const MIN_ARC_BEFORE_LIST = 90
 const MAX_CIRCLE_SHARE = 0.42
 /** A circle smaller than this wastes the graph, so names go in the list. */
 const MIN_LABELLED_CIRCLE_SHARE = 0.25
-/** Width a side label needs next to the circle: the bubble, then the name. */
-const SIDE_LABEL_ROOM = 130
+/**
+ * Share of the arc between neighbours a bubble's radius may take up in the
+ * dense layout. Below half, so bubbles never touch.
+ */
+export const DENSE_BUBBLE_ARC_SHARE = 0.46
+/** Fits "BNB Smart Chain", the longest name. */
+const SIDE_LABEL_WIDTH = 100
 /** Vertical space of a side label: a name line and a net flow line. */
 export const SIDE_LABEL_HEIGHT = 28
 const SIDE_LABEL_GAP = 6
@@ -35,9 +40,15 @@ export function getDenseGeometry(
   availableWidth: number,
 ): DenseGeometry | undefined {
   const maxRadius = size * MAX_CIRCLE_SHARE
+  // Beside the circle there has to be room for the largest bubble, which grows
+  // with the circle, then the gap and the name.
+  const bubbleShare = (2 * Math.PI * DENSE_BUBBLE_ARC_SHARE) / chainCount
   const labelledRadius = Math.min(
     maxRadius,
-    availableWidth / 2 - SIDE_LABEL_ROOM,
+    Math.floor(
+      (availableWidth / 2 - SIDE_LABEL_GAP - SIDE_LABEL_WIDTH) /
+        (1 + bubbleShare),
+    ),
   )
   // Half of the labels are stacked on each side, so the circle has to be about
   // as tall as that stack for labels to stay next to their bubbles.
