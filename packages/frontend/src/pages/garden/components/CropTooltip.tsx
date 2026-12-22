@@ -18,6 +18,7 @@ import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { cn } from '~/utils/cn'
 import { CROP_CRITERIA } from '../cropCriteria'
 import type { GardenEntry } from '../getGardenData'
+import { CROPS_REVIEW_ID } from '../paths'
 
 /**
  * What a plant in the garden explains: the verdict and what it means for this
@@ -125,7 +126,7 @@ export function CropTooltip({
       )}
       {project.href && (
         <a
-          href={`${project.href}#crops`}
+          href={`${project.href}#${CROPS_REVIEW_ID}`}
           className="inline-flex items-center gap-1 self-start font-medium text-link text-paragraph-13 hover:underline"
         >
           Read the full review

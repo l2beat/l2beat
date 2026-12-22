@@ -1,34 +1,37 @@
-import { CropFindings, CropNote } from '~/components/garden/CropFindings'
-import { CropPlant, EASE_OUT_BACK } from '~/components/garden/CropPlant'
+import { useEffect, useState } from 'react'
 import {
-  CROP_BORDER,
-  CROP_INK,
-  CROP_SWATCH,
-  CROP_TINT,
-} from '~/components/garden/cropPalette'
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '~/components/core/Collapsible'
+import { CropFindings } from '~/components/garden/CropFindings'
+import { CropPlant } from '~/components/garden/CropPlant'
+import { CROP_INK } from '~/components/garden/cropPalette'
 import type { GardenListing, ResolvedCrops } from '~/components/garden/crops'
 import {
+  CROP_COLUMNS,
   type CropEntry,
   getCropStatusText,
   toCropEntries,
 } from '~/components/garden/crops'
 import { useEntranceHold } from '~/components/garden/useEntranceHold'
-import { Moon, Sun } from '~/pages/garden/assets/CelestialBodies'
+import { ChevronIcon } from '~/icons/Chevron'
+import { CROPS_REVIEW_ID } from '~/pages/garden/paths'
 import { cn } from '~/utils/cn'
 import { gardenVerdictText } from '../sectionCopy'
 
 // Layout follows the section's own width (container queries), because the
 // side nav collapsing under 1200px makes a landscape tablet wider than a 13"
-// laptop. Measured inner widths: 680-760px on 1280px laptops and portrait
-// tablets, 930-1110px on landscape tablets, 360-400px on phones. Four rooted
-// columns from 720px, two with inline chips from 520px, one below.
+// laptop.
 
 /** Seconds between neighbouring plants; longer and the last one feels late. */
 const STAGGER = 0.05
 
+const REVIEW_HASH = `#${CROPS_REVIEW_ID}`
+
 /**
- * The four plants stand full-size in one garden bed, and each roots straight
- * down into its own findings column, so nothing is behind a click.
+ * The four plants with only their names and ratings. The findings stay closed
+ * until asked for, so the picture is not buried in text.
  */
 export function CropsBed({
   crops,
@@ -42,62 +45,87 @@ export function CropsBed({
   const inGarden = listing === 'listed'
   const entries = toCropEntries(crops, ossification)
   const entranceHold = useEntranceHold()
+  const [isOpen, setIsOpen] = useState(false)
+
+  // The CROPS guide links straight to the review, so it must not land on a closed one.
+  useEffect(() => {
+    const openIfLinked = () => {
+      if (window.location.hash === REVIEW_HASH) setIsOpen(true)
+    }
+    openIfLinked()
+    window.addEventListener('hashchange', openIfLinked)
+    return () => window.removeEventListener('hashchange', openIfLinked)
+  }, [])
 
   return (
-    <div className={cn('@container', entranceHold)}>
-      <Verdict listing={listing} entries={entries} />
+    <Collapsible
+      id={CROPS_REVIEW_ID}
+      open={isOpen}
+      onOpenChange={setIsOpen}
+      className="@container scroll-mt-section-nav-card"
+    >
+      <p
+        className={cn(
+          'font-bold text-heading-20 leading-tight',
+          inGarden ? 'text-garden-accent' : 'text-primary',
+        )}
+      >
+        {gardenVerdictText(listing)}
+      </p>
       <div
         className={cn(
-          'relative mt-4 overflow-hidden rounded-t-xl border border-b-0',
+          'relative mt-4 overflow-hidden rounded-xl border',
           inGarden
             ? 'border-garden-border'
             : 'border-divider dark:border-transparent',
+          entranceHold,
         )}
       >
-        <Sky inGarden={inGarden} />
-        <div
-          className={cn(
-            'relative grid grid-cols-4 items-end',
-            // The sun and moon stand in the corner above the last plant's head.
-            inGarden ? 'pt-12' : 'pt-7',
-          )}
-        >
+        <Backdrop inGarden={inGarden} />
+        <div className="relative grid grid-cols-4 items-end pt-10">
           {entries.map((entry, index) => (
             <Plant key={entry.definition.key} entry={entry} index={index} />
           ))}
         </div>
         <Soil />
       </div>
-
-      <div
-        className={cn(
-          'grid grid-cols-4',
-          '@max-[719.9px]:grid-cols-2 @max-[719.9px]:gap-x-6 @max-[719.9px]:gap-y-8 @max-[719.9px]:pt-4',
-          '@max-[519.9px]:grid-cols-1',
-        )}
-      >
-        {entries.map((entry, index) => (
-          <Findings key={entry.definition.key} entry={entry} index={index} />
+      <div className="mt-3 grid grid-cols-4 @min-[520px]:gap-x-3 gap-x-1 text-center">
+        {entries.map((entry) => (
+          <CropRating key={entry.definition.key} entry={entry} />
         ))}
       </div>
-      {/* Standing caveats span the bed instead of lengthening their own column. */}
-      {entries.map(({ definition }) => (
-        <CropNote
-          key={definition.key}
-          note={definition.note}
-          className="mt-5 text-pretty @min-[520px]:text-paragraph-13 text-paragraph-14"
-        />
-      ))}
-    </div>
+      <CollapsibleTrigger className="mt-5 flex cursor-pointer items-center gap-1.5 font-medium text-link text-paragraph-15 hover:underline">
+        {isOpen ? 'Hide the full review' : 'Dig into the full review'}
+        <ChevronIcon className="group-data-[state=open]/Collapsible:-rotate-180 size-3 fill-current transition-transform duration-200" />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <div className="mt-3 divide-y divide-divider border-divider border-t">
+          {entries.map((entry) => (
+            <CropReview key={entry.definition.key} entry={entry} />
+          ))}
+        </div>
+      </CollapsibleContent>
+      {CROP_COLUMNS.map(
+        ({ key, shortNote }) =>
+          shortNote && (
+            <p
+              key={key}
+              className="mt-4 text-pretty text-paragraph-13 text-secondary"
+            >
+              {shortNote}
+            </p>
+          ),
+      )}
+    </Collapsible>
   )
 }
 
 function Plant({ entry, index }: { entry: CropEntry; index: number }) {
-  const { definition, evaluation } = entry
+  const { evaluation } = entry
   return (
     <div
-      role="img"
-      aria-label={`${definition.label}: ${getCropStatusText(evaluation.status, evaluation.sentiment)}`}
+      // The name and rating stand right below as text.
+      aria-hidden
       // The mound's centre sits 11.5% of the plant's height above its base;
       // shifting by that buries the lower half in the soil, so it reads as planted.
       className="flex translate-y-[11.5%] justify-center"
@@ -106,141 +134,71 @@ function Plant({ entry, index }: { entry: CropEntry; index: number }) {
         status={evaluation.status}
         sentiment={evaluation.sentiment}
         delay={index * STAGGER}
-        width={80}
+        width={86}
         soil="plain"
-        className="@max-[519.9px]:[&>svg]:h-[62px] @max-[519.9px]:[&>svg]:w-[53px]"
+        className="@max-[519.9px]:[&>svg]:h-[71px] @max-[519.9px]:[&>svg]:w-[60px]"
       />
     </div>
   )
 }
 
-/** The crop's letter under its plant. Dashed when the review is not final. */
-function LetterChip({
-  entry,
-  delay,
+function CropRating({ entry }: { entry: CropEntry }) {
+  return (
+    <div>
+      <p className="font-bold @min-[520px]:text-paragraph-15 text-xs leading-tight">
+        {entry.definition.label}
+      </p>
+      <CropStatus entry={entry} className="mt-1" />
+    </div>
+  )
+}
+
+function CropReview({ entry }: { entry: CropEntry }) {
+  return (
+    <div className="grid @min-[620px]:grid-cols-[180px_minmax(0,1fr)] gap-x-6 gap-y-2 py-4">
+      <div>
+        <h3 className="font-bold text-paragraph-15 leading-tight">
+          {entry.definition.label}
+        </h3>
+        <CropStatus entry={entry} className="mt-1" />
+      </div>
+      <CropFindings
+        evaluation={entry.evaluation}
+        ossification={entry.ossification}
+      />
+    </div>
+  )
+}
+
+function CropStatus({
+  entry: { evaluation },
   className,
 }: {
   entry: CropEntry
-  delay: number
   className?: string
 }) {
-  const { status, sentiment } = entry.evaluation
-  const isDashed = status === 'partiallyReviewed' || status === 'notReviewed'
   return (
-    <span
+    <p
       className={cn(
-        'relative grid place-items-center rounded-full border-[1.5px] font-bold',
-        // A solid backdrop under the tint keeps the sky from showing through.
-        'bg-surface-primary',
-        CROP_INK[sentiment],
-        isDashed ? 'border-crop-neutral border-dashed' : CROP_BORDER[sentiment],
+        'font-bold text-xs uppercase leading-tight',
+        CROP_INK[evaluation.sentiment],
         className,
       )}
-      style={{
-        animation: `garden-pop .3s ${EASE_OUT_BACK} ${delay}s backwards`,
-      }}
     >
-      <span
-        aria-hidden
-        className={cn('absolute inset-0 rounded-full', CROP_TINT[sentiment])}
-      />
-      <span className="relative">{entry.definition.letter}</span>
-    </span>
+      {getCropStatusText(evaluation.status, evaluation.sentiment)}
+    </p>
   )
 }
 
-function Findings({ entry, index }: { entry: CropEntry; index: number }) {
-  const { definition, evaluation, ossification } = entry
+function Backdrop({ inGarden }: { inGarden: boolean }) {
   return (
     <div
+      aria-hidden
       className={cn(
-        '@min-[720px]:px-3 @min-[720px]:pt-5 @min-[720px]:pb-2 @min-[720px]:first:pl-0 @min-[720px]:last:pr-0',
-        '@min-[900px]:px-5',
+        'absolute inset-0',
+        inGarden ? 'bg-garden-sky' : 'bg-surface-secondary/40',
       )}
     >
-      <h3 className="flex items-center gap-2 font-bold text-paragraph-15 leading-tight">
-        <LetterChip
-          entry={entry}
-          delay={index * STAGGER}
-          // Wide layouts stand each plant over its column, so the badge is only needed once the columns wrap.
-          className="@max-[719.9px]:grid hidden size-[22px] text-[11px]"
-        />
-        {definition.label}
-      </h3>
-      <p
-        className={cn(
-          'mt-1 font-semibold text-paragraph-14',
-          CROP_INK[evaluation.sentiment],
-        )}
-      >
-        {getCropStatusText(evaluation.status, evaluation.sentiment)}
-      </p>
-      {/* 13px only where four columns share a laptop-width section. */}
-      <div className="text-pretty @min-[720px]:@max-[899.9px]:text-paragraph-13 text-paragraph-14">
-        <CropFindings evaluation={evaluation} ossification={ossification} />
-      </div>
-    </div>
-  )
-}
-
-/** The verdict as a headline, with a swatch per crop so the tally can be read at a glance. */
-function Verdict({
-  listing,
-  entries,
-}: {
-  listing: GardenListing
-  entries: CropEntry[]
-}) {
-  const goodCount = entries.filter(
-    (e) => e.evaluation.sentiment === 'good',
-  ).length
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <p
-        className={cn(
-          'font-bold text-heading-20 leading-tight',
-          listing === 'listed' ? 'text-garden-accent' : 'text-primary',
-        )}
-      >
-        {gardenVerdictText(listing)}
-      </p>
-      <div className="flex items-center gap-2">
-        <span className="@min-[520px]:text-paragraph-13 text-paragraph-14 text-secondary">
-          {goodCount} of 4 rated good
-        </span>
-        <span className="flex gap-1" aria-hidden>
-          {entries.map((entry) => (
-            <span
-              key={entry.definition.key}
-              title={entry.definition.label}
-              className={cn(
-                'h-2 w-5 rounded-sm',
-                CROP_SWATCH[entry.evaluation.sentiment],
-              )}
-            />
-          ))}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-function Sky({ inGarden }: { inGarden: boolean }) {
-  return (
-    <div aria-hidden className="absolute inset-0">
-      <div
-        className={cn(
-          'absolute inset-0',
-          inGarden ? 'bg-garden-sky' : 'bg-surface-secondary/40',
-        )}
-      />
-      {inGarden && (
-        <>
-          <Sun className="absolute top-1.5 right-1.5 size-12 dark:hidden" />
-          <Moon className="absolute top-1.5 right-1.5 hidden size-12 dark:block" />
-          <Stars />
-        </>
-      )}
       <svg
         className="absolute inset-x-0 bottom-0 h-10 w-full"
         viewBox="0 0 1200 60"
@@ -255,36 +213,6 @@ function Sky({ inGarden }: { inGarden: boolean }) {
           }
         />
       </svg>
-    </div>
-  )
-}
-
-// Stars keep above the flower heads: between the leaves a star reads as a stray dot.
-const STARS = [
-  { left: '6%', top: '12%', size: 2 },
-  { left: '19%', top: '6%', size: 1.5 },
-  { left: '31%', top: '16%', size: 1.5 },
-  { left: '44%', top: '8%', size: 2 },
-  { left: '56%', top: '14%', size: 1.5 },
-  { left: '69%', top: '6%', size: 1.5 },
-  { left: '80%', top: '14%', size: 2 },
-]
-
-function Stars() {
-  return (
-    <div className="absolute inset-0 hidden dark:block">
-      {STARS.map((star) => (
-        <span
-          key={star.left}
-          className="absolute rounded-full bg-garden-moon/70"
-          style={{
-            left: star.left,
-            top: star.top,
-            width: star.size,
-            height: star.size,
-          }}
-        />
-      ))}
     </div>
   )
 }
