@@ -8,6 +8,7 @@ import {
   isGnosisSafe,
   isMulticallv3,
   LISTED_STANDARDS,
+  MAX_CALL_DEPTH,
   type Method,
   type Operation,
   UOPS_METHODS,
@@ -125,13 +126,17 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
       operation: Operation,
       methods: Method[],
       sentByEntryPoint: boolean,
+      depth: number,
     ): number => {
       if (operation.type === 'static' || operation.type === 'transfer') {
         return operation.count
       }
 
       const selector = operation.calldata.slice(0, 10)
-      const method = methods.find((m) => m.selector === selector)
+      const method =
+        depth <= MAX_CALL_DEPTH
+          ? methods.find((m) => m.selector === selector)
+          : undefined
 
       let operations: Operation[] | undefined
       try {
@@ -164,7 +169,12 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
       )
       let count = 0
       for (const operation of operations) {
-        count += countOperationsRecursive(operation, methods, isEntryPoint)
+        count += countOperationsRecursive(
+          operation,
+          methods,
+          isEntryPoint,
+          depth + 1,
+        )
       }
 
       return count
@@ -174,6 +184,7 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
       { type: 'recursive', calldata, to },
       methods,
       false,
+      0,
     )
   }
 }

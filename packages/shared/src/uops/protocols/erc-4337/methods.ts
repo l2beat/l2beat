@@ -1,5 +1,6 @@
 import { ethers } from 'ethers'
 import type { Method, Operation } from '../../types'
+import { decodeParameters } from '../boundedDecoding'
 import { defineMethod } from '../defineMethod'
 
 interface UserOperation {
@@ -362,7 +363,7 @@ function decodeCalldata(
     if (callType === CALLTYPE_BATCH) {
       const operations: Operation[] = []
 
-      const decodedParams = ethers.utils.defaultAbiCoder.decode(
+      const decodedParams = decodeParameters(
         ['tuple(address target, uint256 value, bytes callData)[]'],
         executionCalldata,
       )
