@@ -7,14 +7,11 @@ import type { ProjectSectionProps } from '../types'
 
 export interface PrivacyExitWindowSectionProps extends ProjectSectionProps {
   exitWindow: PrivacyExitWindow
-  /** The outcome in words, for a page whose summary leaves it out. */
-  walkawayTest?: string
 }
 
 /** The window of each channel behind the exit window stat. */
 export function PrivacyExitWindowSection({
   exitWindow,
-  walkawayTest,
   ...sectionProps
 }: PrivacyExitWindowSectionProps) {
   return (
@@ -54,11 +51,6 @@ export function PrivacyExitWindowSection({
           )
         })}
       </ul>
-      {walkawayTest && (
-        <p className="mt-6 text-paragraph-15 md:text-paragraph-16">
-          {walkawayTest}
-        </p>
-      )}
     </ProjectSection>
   )
 }

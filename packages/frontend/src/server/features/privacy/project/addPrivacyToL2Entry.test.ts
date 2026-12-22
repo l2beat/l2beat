@@ -55,7 +55,6 @@ function getSections({
     statuses: {},
     adversaries: { adversaries: [], cells: {} },
     assets: [],
-    exitWindow: { walkawayTest: { passed: true } },
     trustedSetups: setups.map((id) => ({ id, proofSystem: { id } })),
   } as unknown as PrivacyProjectDetails
   return addPrivacyToL2Entry(entry, privacy).sections

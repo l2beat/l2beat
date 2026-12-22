@@ -192,11 +192,13 @@ export function renderPrivacyAdvice({
   ])
 }
 
-/** Each channel's window. */
+/**
+ * Each channel's window. The walkaway test stays with the summary, which
+ * already explains it.
+ */
 export function renderPrivacyExitWindow({
   exitWindow,
-  walkawayTest,
-}: Pick<PrivacyExitWindowSectionProps, 'exitWindow' | 'walkawayTest'>) {
+}: Pick<PrivacyExitWindowSectionProps, 'exitWindow'>) {
   return joinBlocks([
     `${EXIT_WINDOW.intro} ${link(EXIT_WINDOW.methodologyLink, EXIT_WINDOW.methodologyHref)}`,
     bulletList(
@@ -205,7 +207,6 @@ export function renderPrivacyExitWindow({
         return `**${label}:** ${withSentiment(channel.value, channel.sentiment)}. ${channel.description}`
       }),
     ),
-    walkawayTest ?? '',
   ])
 }
 

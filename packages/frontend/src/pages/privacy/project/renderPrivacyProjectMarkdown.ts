@@ -1,4 +1,8 @@
-import type { PrivacySummaryValue } from '@l2beat/config'
+import type {
+  PrivacyExitWindow,
+  PrivacySummaryValue,
+  PrivacyWalkawayTest,
+} from '@l2beat/config'
 import { assertUnreachable } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import { anonymitySetCoverageNote } from '~/components/projects/sections/sectionCopy'
@@ -27,7 +31,7 @@ import {
 } from '~/server/markdown/renderProjectMarkdown'
 import { getProjectPath } from '~/utils/project/getProjectPath'
 import { PRIVACY_ASSESSMENT } from '../privacyAssessment'
-import { describeWalkawayTest } from '../privacyWalkawayTest'
+import { PRIVACY_WALKAWAY_TEST_TOOLTIPS } from '../privacyWalkawayTest'
 import {
   getReferenceAppDelivery,
   getReferenceAppLabel,
@@ -128,8 +132,8 @@ function getFacts(entry: ProjectPrivacyEntry) {
 
 /**
  * What the summary of a scaling project that is also a privacy protocol adds
- * to the scaling one: its row of privacy stats, its privacy rosette and the
- * one rating no section of the page explains.
+ * to the scaling one: its privacy stats, rosette and ratings. The scaling risks
+ * have an exit window of their own, so the privacy one says which it is.
  */
 export function getPrivacySummaryMarkdown(
   privacy: PrivacySummary,
@@ -140,6 +144,7 @@ export function getPrivacySummaryMarkdown(
     facts: getProtocolFacts(privacy),
     risks: [
       privacyRisk(getPrivacyAdversariesSummary(sections)),
+      exitWindowRisk('Privacy exit window', privacy.exitWindow),
       explainedRisk('Reproducibility', privacy.reproducibility),
     ],
   }
@@ -237,13 +242,17 @@ function getRiskProfile(entry: ProjectPrivacyEntry): RosetteValue[] {
   return [
     privacyRisk(getPrivacyAdversariesSummary(entry.sections)),
     explainedRisk('Trusted setup', entry.trustedSetup),
-    explainedRisk(
-      'Exit window',
-      entry.exitWindow,
-      describeWalkawayTest(entry.exitWindow.walkawayTest),
-    ),
+    exitWindowRisk('Exit window', entry.exitWindow),
     explainedRisk('Reproducibility', entry.reproducibility),
   ]
+}
+
+function exitWindowRisk(name: string, exitWindow: PrivacyExitWindow) {
+  return explainedRisk(
+    name,
+    exitWindow,
+    describeWalkawayTest(exitWindow.walkawayTest),
+  )
 }
 
 function explainedRisk(
@@ -276,6 +285,12 @@ function privacyRisk(adversaries: PrivacyAdversariesSummary): RosetteValue {
     name: PRIVACY_ASSESSMENT.title,
     value: `${adversaries.promiseLabel}. ${perAdversary.join('; ')}.`,
   }
+}
+
+function describeWalkawayTest(walkawayTest: PrivacyWalkawayTest) {
+  return walkawayTest.passed
+    ? PRIVACY_WALKAWAY_TEST_TOOLTIPS.passed
+    : `${PRIVACY_WALKAWAY_TEST_TOOLTIPS.notPassed} ${walkawayTest.reason}`
 }
 
 function formatRelayerLabel({

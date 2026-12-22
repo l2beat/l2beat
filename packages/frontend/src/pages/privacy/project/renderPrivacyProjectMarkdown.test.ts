@@ -216,6 +216,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     ])
     expect(merged.risks.map((risk) => risk.name)).toEqual([
       'Privacy',
+      'Privacy exit window',
       'Reproducibility',
     ])
   })
