@@ -110,6 +110,7 @@ export function DefiTvlSection({
         syncedUntil={data?.syncedUntil}
         isLoading={isLoading}
         project={project}
+        valueLabel="TVL"
         withEthStaked={shownInput.withEthStaked}
         unit={unit}
         milestones={milestones}

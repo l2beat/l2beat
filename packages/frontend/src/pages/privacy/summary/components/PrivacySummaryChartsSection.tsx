@@ -129,7 +129,7 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
   const tvlChart = (
     <div className="flex flex-col gap-4">
       <ChartCardHeader
-        title="Value locked"
+        title="Value secured"
         value={
           tvlStats !== undefined
             ? formatCurrency(tvlStats.total, 'usd')

@@ -60,8 +60,8 @@ const METRICS = [
  *   exit window ends the risks, and the trusted setup follows the state
  *   validation that rests on it, unless that section names it with the prover.
  * - The page has one description: the scaling one if it has one.
- * - The page has one value section: the privacy page's Value Locked has the
- *   same TVS config, so links to it land on Value Secured.
+ * - The page has one Value secured section: both pages read the same TVS
+ *   config, so links to the privacy page's land on it.
  * - The privacy page's hand-written risks join the generated risk summary.
  */
 export function addPrivacyToL2Entry(

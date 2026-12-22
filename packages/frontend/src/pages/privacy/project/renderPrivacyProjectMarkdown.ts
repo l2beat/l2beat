@@ -91,7 +91,7 @@ function getFacts(entry: ProjectPrivacyEntry) {
   return compact([
     // Without flow tracking the HTML leaves the stat out instead of showing N/A.
     (hasTvl || hasFlowTracking) && {
-      label: COPY.totalValueLocked,
+      label: COPY.valueSecured,
       value: formatTotalValueLocked(entry),
     },
     showAnonymitySet && {

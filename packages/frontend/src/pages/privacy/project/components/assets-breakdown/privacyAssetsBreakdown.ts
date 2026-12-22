@@ -7,7 +7,7 @@ export const PRIVACY_ASSETS_BREAKDOWN_HEADERS = {
   deposits7d: 'Deposits 7d',
   deposits30d: 'Deposits 30d',
   depositsTotal: 'Deposits total',
-  valueLocked: 'Value locked',
+  valueSecured: 'Value secured',
 } as const
 
 export function formatBucketLabel(label: string) {

@@ -143,7 +143,7 @@ function getColumns(anonymitySetTooltip: string | undefined) {
       columnHelper,
       columnHelper.accessor('totalValueLockedUsd', {
         id: OPTIONAL_COLUMNS.tvl,
-        header: 'TVL',
+        header: 'Value secured',
         cell: (ctx) => {
           if (!ctx.row.original.hasTvl) {
             return <NotApplicableBadge />

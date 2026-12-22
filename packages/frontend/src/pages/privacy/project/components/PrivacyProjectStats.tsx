@@ -118,7 +118,7 @@ export function PrivacyProjectStats({
       >
         {hasTvl && (
           <ProjectSummaryStat
-            title={COPY.totalValueLocked}
+            title={COPY.valueSecured}
             value={
               <TvlValue
                 totalValueLockedUsd={totalValueLockedUsd}
@@ -150,7 +150,7 @@ export function PrivacyProjectStats({
     >
       <ProjectSummaryStat
         className="max-md:hidden"
-        title={COPY.totalValueLocked}
+        title={COPY.valueSecured}
         value={
           !hasTvl ? (
             <NotApplicableBadge />
@@ -175,7 +175,7 @@ export function PrivacyProjectStats({
       />
       <ProjectSummaryStat
         className="md:hidden"
-        title={COPY.totalValueLocked}
+        title={COPY.valueSecured}
         value={
           hasTvl ? (
             <TvlValue

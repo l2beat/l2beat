@@ -205,7 +205,7 @@ export async function getPrivacyProjectEntry(
       type: 'TvsValueSection',
       props: {
         id: 'privacy-tvl',
-        title: 'Value locked',
+        title: 'Value secured',
         defaultRange: optionToRange('1y'),
         rangeControls: 'privacy',
         project: getChartProject(details),

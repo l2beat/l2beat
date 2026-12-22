@@ -34,11 +34,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('gives value locked, deposits and relayers with their change', () => {
+  it('gives value secured, deposits and relayers with their change', () => {
     const summary = getSection(renderPrivacyProjectMarkdown(ENTRY), 'Summary')
 
     expect(summary).toInclude(
-      '- Value locked: $412.00 M (+1.50% compared to seven days ago)',
+      '- Value secured: $412.00 M (+1.50% compared to seven days ago)',
       '- Anonymity set: 652 (0.1 ETH)',
       '- Assets tracked: 1',
       '- Buckets tracked: 2',
@@ -92,7 +92,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude(
       '- Metrics: Not tracked. Data tracking is not available for this project.',
     )
-    expect(summary).not.toInclude('Value locked')
+    expect(summary).not.toInclude('Value secured')
     expect(summary).not.toInclude('Deposits')
   })
 
@@ -141,13 +141,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude('- Live asset metrics: Not tracked.')
   })
 
-  it('marks value locked as not applicable when only flows are tracked', () => {
+  it('marks value secured as not applicable when only flows are tracked', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({ ...ENTRY, hasTvl: false }),
       'Summary',
     )
 
-    expect(summary).toInclude('- Value locked: N/A', '- Deposits 30d: 540')
+    expect(summary).toInclude('- Value secured: N/A', '- Deposits 30d: 540')
   })
 
   it('leads the warnings with the under review banner', () => {
@@ -278,7 +278,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '**Warning:** The relayer list is curated.',
     )
     expect(summary.indexOf('**Warning:**')).toBeLessThan(
-      summary.indexOf('- Value locked:'),
+      summary.indexOf('- Value secured:'),
     )
   })
 
@@ -291,7 +291,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Summary',
       '## Privacy',
       '## How to stay private',
-      '## Value Locked',
+      '## Value secured',
       '## Anonymity sets',
       '## Flows',
       '## Assets Breakdown',
@@ -498,7 +498,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(breakdown).toInclude(
       [
-        '| Asset | Buckets | Deposits 7d | Deposits 30d | Deposits total | Value locked |',
+        '| Asset | Buckets | Deposits 7d | Deposits 30d | Deposits total | Value secured |',
         '| --- | --- | --- | --- | --- | --- |',
         '| ETH | 2 | 120 ($300.00 K) | 540 ($1.35 M) | 98.00 K ($245.00 M) | $412.00 M |',
         '| ETH: 1 ETH bucket |  | 20 ($50.00 K) | 40 ($100.00 K) | 8.00 K ($20.00 M) | $12.00 M |',
@@ -813,7 +813,7 @@ const SECTIONS: ProjectDetailsSection[] = [
       },
     },
   },
-  chartSection('TvsValueSection', 'privacy-tvl', 'Value Locked'),
+  chartSection('TvsValueSection', 'privacy-tvl', 'Value secured'),
   chartSection(
     'PrivacyAnonymitySetSection',
     'privacy-anonymity-set',

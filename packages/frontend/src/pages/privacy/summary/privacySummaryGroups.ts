@@ -35,7 +35,7 @@ const COLUMNS = PRIVACY_SUMMARY_OPTIONAL_COLUMNS
 /**
  * Hiding the link, the recipient or the amount are different promises, so
  * protocols are only ranked against those making the same one. Each table
- * shows one headline number: TVL where funds stay in the protocol, the 30-day
+ * shows one headline number: value secured where funds stay in the protocol, the 30-day
  * volume where they only pass through.
  */
 const GROUPS: PrivacySummaryGroupConfig[] = [
