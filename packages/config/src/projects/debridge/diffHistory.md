@@ -1,3 +1,94 @@
+Generated with discovered.json: 0xab53715178253d3b39c46a9530d575c12e68bf3c
+
+# Diff at Mon, 21 Dec 2026 22:01:27 GMT:
+
+- id: fb91c1bb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1793874763
+- current timestamp: 1797890422
+
+## Description
+
+The Admin Multisig (5/8) replaces EOA 0x844e as admin of the DeBridgeIntentManager, DeBridgeAllowanceHolder and FeeTreasury. Without delay, it can upgrade the first and the last, and let any address spend all token approvals users gave to the AllowanceHolder.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3) [global/ProxyAdmin] {
+    +++ description: None
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract Admin Multisig (eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc","description":"grant and revoke fee withdrawal permissions.","role":".defaultAdminAC"}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0xddddddddd4B6472c5002F95610b194D1161223d0","description":"grant and revoke the ALLOWED_SPENDER_ROLE, i.e. authorize any address (including itself) to spend all outstanding user approvals of the deBridge intent system.","role":".defaultAdminAC"}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708","description":"set intent fill fees up to 100% with immediate effect (fees are not part of the user-signed intent), manage the trusted solver set, sweep funds held by the contract, and grant/revoke all roles.","role":".defaultAdminAC"}
+      receivedPermissions.18:
++        {"permission":"upgrade","from":"eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc","role":"admin","via":[{"address":"eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3"}]}
+      receivedPermissions.23:
++        {"permission":"upgrade","from":"eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708","role":"admin","via":[{"address":"eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F"}]}
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3","role":".owner"}
+      directlyReceivedPermissions.2:
++        {"permission":"act","from":"eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F","role":".owner"}
+    }
+```
+
+```diff
+    contract FeeTreasury (eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc) [debridge/FeeTreasury] {
+    +++ description: Holds fees collected by deBridge intent contracts. Authorized collectors can withdraw native tokens and ERC20 tokens to any recipient.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F) [global/ProxyAdmin] {
+    +++ description: None
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract DeBridgeAllowanceHolder (eth:0xddddddddd4B6472c5002F95610b194D1161223d0) [debridge/DeBridgeAllowanceHolder] {
+    +++ description: Immutable allowance sink of the deBridge intent system: users approve this contract (directly or as Permit2 spender) so that the upgradeable executor contracts never hold approvals themselves. Its transfer functions carry no intent-level checks: any ALLOWED_SPENDER_ROLE holder can move any approved token from any approver to any recipient.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager (eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708) [debridge/DeBridgeIntentManager] {
+    +++ description: Fills user-signed intents by creating DLN orders on their behalf: it pulls input tokens from users through the DeBridgeAllowanceHolder and forwards them into DlnSource in the same transaction, charging a variable fee that is not part of the user-signed intent.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
 Generated with discovered.json: 0xbef9ca6417452fc1e3d79c03cb1b3ce3caaf5135
 
 # Diff at Mon, 14 Dec 2026 17:52:48 GMT:

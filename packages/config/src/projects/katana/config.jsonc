@@ -4,6 +4,7 @@
   "import": ["../globalConfig.jsonc"],
   "maxAddresses": 200,
   "names": {
+    "eth:0xc3EE005931e07f3d5476544F605BD333158fCe77": "Katana vaultBridge Signer Multisig",
     "katana:0x4200000000000000000000000000000000000016": "L2ToL1MessagePasser"
   },
   "types": {

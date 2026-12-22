@@ -1,3 +1,504 @@
+Generated with discovered.json: 0x58e91cf3677858e7135708a14ede07d4b6e45cd8
+
+# Diff at Tue, 22 Dec 2026 07:40:58 GMT:
+
+- id: 7d9e464e
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797421338
+- current timestamp: 1797924996
+
+## Description
+
+The Bridge and the three token vaults, each on Ethereum and Taiko, and the TAIKO token run new code. Owners and upgrade paths are unchanged.
+Bridge: a claim fails if the signal service would accept any proof. Relayers must supply the full gas of a message.
+Vaults: each vault is the beacon of the bridged tokens it deploys, so one vault upgrade can change the logic of all of them. Tokens deployed earlier keep their own implementation.
+TAIKO: accounts can permanently renounce their votes. Renounced votes still count towards the supply behind the 10% veto threshold, which makes a veto harder to reach.
+Pending DAO proposals: Raiko2 v0.10.0 proof identities (executable from 2026-12-24), inbox requiring one SGX plus one ZK proof (from 2026-12-26).
+- Bridge: https://disco.l2beat.com/diff/eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6/eth:0x56438dC221456De95fBFAe0161AADF0384690882
+- Bridge (Taiko): https://disco.l2beat.com/diff/taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3/taiko:0xdb627bfD79e81fE42138Eb875287F94FAd5BBc64
+- ERC20Vault: https://disco.l2beat.com/diff/eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92/eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D
+- ERC20Vault (Taiko): https://disco.l2beat.com/diff/taiko:0x25D8465fD0C8D89bfdE910E47c41f4E465672B5c/taiko:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A
+- ERC721Vault: https://disco.l2beat.com/diff/eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802/eth:0xF166BEEc87503e997c88b090605F25f31F65A628
+- ERC721Vault (Taiko): https://disco.l2beat.com/diff/taiko:0x4cAb75DBE321084fD15c7AA9f7398e073A7EaBd0/taiko:0x10050d29cD19a7B18D0A34106965FAf318694ABF
+- ERC1155Vault: https://disco.l2beat.com/diff/eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E/eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8
+- ERC1155Vault (Taiko): https://disco.l2beat.com/diff/taiko:0xe148CceFFcd5494301c20e047634995C60611e57/taiko:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D
+- TAIKO token: https://disco.l2beat.com/diff/eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106/eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F
+
+## Watched changes
+
+```diff
+    contract ERC721Vault (eth:0x0b470dd3A0e1C41228856Fb319649E7c08f419Aa) [taiko/ERC721Vault] {
+    +++ description: Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      sourceHashes.1:
+-        "0x783ac50fedc4522f4b68132d77dbab84b7738869e0c79eccc12ecca89e33be01"
++        "0xc838f42a65b970b28050047ec2c85d41e73a403939168906f2a031c802be2583"
+      values.$bytecodeAddresses.0:
+-        "eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802"
+      values.$bytecodeAddresses.1:
++        "eth:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A"
+      values.$bytecodeAddresses.2:
++        "eth:0xF166BEEc87503e997c88b090605F25f31F65A628"
+      values.$implementation:
+-        "eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802"
++        "eth:0xF166BEEc87503e997c88b090605F25f31F65A628"
+      values.$pastUpgrades.7:
++        ["2026-12-21T06:36:35.000Z","0x2d69b3bc07954aba0eff720b9a1790142af102b3689222cb7d68c52760237310",["eth:0xF166BEEc87503e997c88b090605F25f31F65A628"]]
+      values.$upgradeCount:
+-        7
++        8
+      values.impl:
+-        "eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802"
++        "eth:0xF166BEEc87503e997c88b090605F25f31F65A628"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC721 tokens it deploys.
+      values.implementation:
++        "eth:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A"
+      implementationNames.eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802:
+-        "ERC721Vault"
+      implementationNames.eth:0xF166BEEc87503e997c88b090605F25f31F65A628:
++        "ERC721Vault"
+    }
+```
+
+```diff
+    contract Taiko Token (eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800) [taiko/TaikoToken] {
+    +++ description: ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting. Any account can permanently renounce its own voting power.
+      sourceHashes.1:
+-        "0x41ab29308b74d97dd20c9a343bb0ec5bf06ff5c16e1dce8e573ce3d11b24c37b"
++        "0x55e239cf5f248255d01d386acc7a8e038b7b9f3e48a282862948f9a8d18a2be0"
+      values.$bytecodeAddresses.1:
+-        "eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106"
+      values.$bytecodeAddresses.2:
++        "eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F"
+      values.$implementation:
+-        "eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106"
++        "eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F"
+      values.$pastUpgrades.7:
++        ["2026-12-21T06:36:35.000Z","0x2d69b3bc07954aba0eff720b9a1790142af102b3689222cb7d68c52760237310",["eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F"]]
+      values.$upgradeCount:
+-        7
++        8
+      values.impl:
+-        "eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106"
++        "eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F"
+      implementationNames.eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106:
+-        "TaikoToken"
+      implementationNames.eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F:
++        "TaikoToken"
+    }
+```
+
+```diff
+    contract DefaultResolver (eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e) [taiko/DefaultResolver] {
+    +++ description: Maps chainId-name pairs to contract addresses. Bridge and vault contracts resolve their counterparties through this registry, so changes in this mapping effectively act as contract upgrades. The pause function is intentionally disabled in this implementation.
+      values.namedAddresses.10.address:
+-        "eth:0x9ccB9eBa4335096c5B64f050C3c734632D497c3b"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.namedAddresses.11.address:
+-        "eth:0xD9c9dB7519011437C54BCD32495c0347A410bc4D"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.namedAddresses.12.address:
+-        "eth:0x35001aB6f53CF9fE583653Ca3F56cae75E8C385e"
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ERC20Vault (eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab) [taiko/ERC20Vault] {
+    +++ description: Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys.
+      sourceHashes.1:
+-        "0x3a8df12e5f7ee6611bebe6784bc06bdd7ff8cc3c63d230e0260ca7ef9c97ead8"
++        "0x31e707f2de36122055d99537ef41a41f562c0e2cf48b29e567b22b9e879d75c5"
+      values.$bytecodeAddresses.0:
++        "eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"
+      values.$bytecodeAddresses.2:
++        "eth:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9"
+      values.$bytecodeAddresses.2:
+-        "eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92"
+      values.$implementation:
+-        "eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92"
++        "eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"
+      values.$pastUpgrades.11:
++        ["2026-12-21T06:36:35.000Z","0x2d69b3bc07954aba0eff720b9a1790142af102b3689222cb7d68c52760237310",["eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"]]
+      values.$upgradeCount:
+-        11
++        12
+      values.impl:
+-        "eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92"
++        "eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC20 tokens it deploys.
+      values.implementation:
++        "eth:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9"
+      implementationNames.eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92:
+-        "ERC20Vault"
+      implementationNames.eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D:
++        "ERC20Vault"
+    }
+```
+
+```diff
+    contract ERC1155Vault (eth:0xaf145913EA4a56BE22E120ED9C24589659881702) [taiko/ERC1155Vault] {
+    +++ description: Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      sourceHashes.1:
+-        "0xf2cbbe079d267fc8e34c5014c14f0dd4269da004cf9c1dc223ac4cb9ec351163"
++        "0xef9d39e96ee33a0b48bfdfdf5d25f0333a4bc7b25be5a89c0d18cf79e3ac7009"
+      values.$bytecodeAddresses.0:
++        "eth:0x10050d29cD19a7B18D0A34106965FAf318694ABF"
+      values.$bytecodeAddresses.1:
+-        "eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E"
++        "eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8"
+      values.$implementation:
+-        "eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E"
++        "eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8"
+      values.$pastUpgrades.7:
++        ["2026-12-21T06:36:35.000Z","0x2d69b3bc07954aba0eff720b9a1790142af102b3689222cb7d68c52760237310",["eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8"]]
+      values.$upgradeCount:
+-        7
++        8
+      values.impl:
+-        "eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E"
++        "eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC1155 tokens it deploys.
+      values.implementation:
++        "eth:0x10050d29cD19a7B18D0A34106965FAf318694ABF"
+      implementationNames.eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E:
+-        "ERC1155Vault"
+      implementationNames.eth:0xd1164BF04da699FAc42188D8a5d0561611850Ee8:
++        "ERC1155Vault"
+    }
+```
+
+```diff
+    contract Bridge (eth:0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC) [taiko/Bridge] {
+    +++ description: Bridge escrow for ETH and cross-chain messages. Pausing stops all message flows. The immutable recallEnabled setting controls failed-message refunds. Successful ETH releases use the configured quota manager.
+      sourceHashes.1:
+-        "0x765f8d75f0a63f536ea3c68dd988c86a2d844ec6fb08baeabbe309578bb04a01"
++        "0x263913b88b0f6a932c64291b59687e07e75fefb80d1e8f4fd45536d708336835"
+      values.$bytecodeAddresses.0:
++        "eth:0x56438dC221456De95fBFAe0161AADF0384690882"
+      values.$bytecodeAddresses.4:
+-        "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6"
+      values.$implementation:
+-        "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6"
++        "eth:0x56438dC221456De95fBFAe0161AADF0384690882"
+      values.$pastUpgrades.15:
++        ["2026-12-21T01:05:59.000Z","0x9a60eb941f3d6cea983cdf1d4e740f07a0f1ba0932e77cf6c5636c7e8c777624",["eth:0x56438dC221456De95fBFAe0161AADF0384690882"]]
+      values.$upgradeCount:
+-        15
++        16
+      values.impl:
+-        "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6"
++        "eth:0x56438dC221456De95fBFAe0161AADF0384690882"
+      implementationNames.eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6:
+-        "Bridge"
+      implementationNames.eth:0x56438dC221456De95fBFAe0161AADF0384690882:
++        "Bridge"
+    }
+```
+
+```diff
+    contract PreconfWhitelist (eth:0xFD019460881e6EeC632258222393d5821029b2ac) [taiko/PreconfWhitelist] {
+    +++ description: Contains the whitelist of addresses eligible to propose batches on L1 and issue preconfirmations. It dynamically selects a single active operator for each epoch using a delayed Ethereum beacon block root as randomness. There is no fallback proposer path in this contract: non-selected operators cannot propose for the current epoch.
+      values.operatorMapping.0:
+-        "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768"
+      values.operatorMapping.1:
++        "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768"
+    }
+```
+
+```diff
+    contract Bridge (taiko:0x1670000000000000000000000000000000000001) [taiko/Bridge] {
+    +++ description: Bridge escrow holding preminted ETH on Taiko. Failed messages remain retryable, but message failure and source-chain refunds are disabled.
+      sourceHashes.1:
+-        "0x765f8d75f0a63f536ea3c68dd988c86a2d844ec6fb08baeabbe309578bb04a01"
++        "0x263913b88b0f6a932c64291b59687e07e75fefb80d1e8f4fd45536d708336835"
+      values.$implementation:
+-        "taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3"
++        "taiko:0xdb627bfD79e81fE42138Eb875287F94FAd5BBc64"
+      values.$pastUpgrades.10:
++        ["2026-12-21T01:15:09.000Z","0x536e63878f5a4884a9260f008198252822932b88d8075eb9d2e1713b577544a8",["taiko:0xdb627bfD79e81fE42138Eb875287F94FAd5BBc64"]]
+      values.$upgradeCount:
+-        10
++        11
+      values.impl:
+-        "taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3"
++        "taiko:0xdb627bfD79e81fE42138Eb875287F94FAd5BBc64"
+      implementationNames.taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3:
+-        "Bridge"
+      implementationNames.taiko:0xdb627bfD79e81fE42138Eb875287F94FAd5BBc64:
++        "Bridge"
+    }
+```
+
+```diff
+    contract ERC20Vault (taiko:0x1670000000000000000000000000000000000002) [taiko/ERC20Vault] {
+    +++ description: Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys.
+      sourceHashes.1:
+-        "0x3a8df12e5f7ee6611bebe6784bc06bdd7ff8cc3c63d230e0260ca7ef9c97ead8"
++        "0x31e707f2de36122055d99537ef41a41f562c0e2cf48b29e567b22b9e879d75c5"
+      values.$implementation:
+-        "taiko:0x25D8465fD0C8D89bfdE910E47c41f4E465672B5c"
++        "taiko:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A"
+      values.$pastUpgrades.6:
++        ["2026-12-21T06:39:51.000Z","0xf9ef02a1defd0015d5b7c88d433738b06aca23aec8e54da6c82a31102acfd9d8",["taiko:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A"]]
+      values.$upgradeCount:
+-        6
++        7
+      values.impl:
+-        "taiko:0x25D8465fD0C8D89bfdE910E47c41f4E465672B5c"
++        "taiko:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC20 tokens it deploys.
+      values.implementation:
++        "taiko:0x9A871574295b07d00afDbC3c4cFe26D230fa7810"
+      implementationNames.taiko:0x25D8465fD0C8D89bfdE910E47c41f4E465672B5c:
+-        "ERC20Vault"
+      implementationNames.taiko:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A:
++        "ERC20Vault"
+    }
+```
+
+```diff
+    contract ERC721Vault (taiko:0x1670000000000000000000000000000000000003) [taiko/ERC721Vault] {
+    +++ description: Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      sourceHashes.1:
+-        "0x783ac50fedc4522f4b68132d77dbab84b7738869e0c79eccc12ecca89e33be01"
++        "0xc838f42a65b970b28050047ec2c85d41e73a403939168906f2a031c802be2583"
+      values.$implementation:
+-        "taiko:0x4cAb75DBE321084fD15c7AA9f7398e073A7EaBd0"
++        "taiko:0x10050d29cD19a7B18D0A34106965FAf318694ABF"
+      values.$pastUpgrades.4:
++        ["2026-12-21T06:39:51.000Z","0xf9ef02a1defd0015d5b7c88d433738b06aca23aec8e54da6c82a31102acfd9d8",["taiko:0x10050d29cD19a7B18D0A34106965FAf318694ABF"]]
+      values.$upgradeCount:
+-        4
++        5
+      values.impl:
+-        "taiko:0x4cAb75DBE321084fD15c7AA9f7398e073A7EaBd0"
++        "taiko:0x10050d29cD19a7B18D0A34106965FAf318694ABF"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC721 tokens it deploys.
+      values.implementation:
++        "taiko:0xDC9c78a20B1ddBb206Aa7B4ce0aec77470f20CbB"
+      implementationNames.taiko:0x4cAb75DBE321084fD15c7AA9f7398e073A7EaBd0:
+-        "ERC721Vault"
+      implementationNames.taiko:0x10050d29cD19a7B18D0A34106965FAf318694ABF:
++        "ERC721Vault"
+    }
+```
+
+```diff
+    contract ERC1155Vault (taiko:0x1670000000000000000000000000000000000004) [taiko/ERC1155Vault] {
+    +++ description: Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      sourceHashes.1:
+-        "0xf2cbbe079d267fc8e34c5014c14f0dd4269da004cf9c1dc223ac4cb9ec351163"
++        "0xef9d39e96ee33a0b48bfdfdf5d25f0333a4bc7b25be5a89c0d18cf79e3ac7009"
+      values.$implementation:
+-        "taiko:0xe148CceFFcd5494301c20e047634995C60611e57"
++        "taiko:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"
+      values.$pastUpgrades.4:
++        ["2026-12-21T06:39:51.000Z","0xf9ef02a1defd0015d5b7c88d433738b06aca23aec8e54da6c82a31102acfd9d8",["taiko:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"]]
+      values.$upgradeCount:
+-        4
++        5
+      values.impl:
+-        "taiko:0xe148CceFFcd5494301c20e047634995C60611e57"
++        "taiko:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D"
++++ description: Immutable token logic that this vault serves as the beacon of the bridged ERC1155 tokens it deploys.
+      values.implementation:
++        "taiko:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9"
+      implementationNames.taiko:0xe148CceFFcd5494301c20e047634995C60611e57:
+-        "ERC1155Vault"
+      implementationNames.taiko:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D:
++        "ERC1155Vault"
+    }
+```
+
+```diff
+    contract DefaultResolver (taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984) [taiko/DefaultResolver] {
+    +++ description: Maps chainId-name pairs to contract addresses. Bridge and vault contracts resolve their counterparties through this registry, so changes in this mapping effectively act as contract upgrades. The pause function is intentionally disabled in this implementation.
+      values.namedAddresses.4.address:
+-        "taiko:0xD6601cdea5857338EbdEE4CF38298aff43f01431"
++        "taiko:0x0000000000000000000000000000000000000000"
+      values.namedAddresses.9.address:
+-        "taiko:0x71c2f41AEDe913AAEf2c62596E03702E348D6Cd0"
++        "taiko:0x0000000000000000000000000000000000000000"
+      values.namedAddresses.10.address:
+-        "taiko:0x7dF8bfBf0f09e94200b6a158b421e2CCaCc4830F"
++        "taiko:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC1155 (eth:0x10050d29cD19a7B18D0A34106965FAf318694ABF) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC721 (eth:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC20V2 (eth:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC20V2 (taiko:0x9A871574295b07d00afDbC3c4cFe26D230fa7810) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC1155 (taiko:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+```diff
++   Status: CREATED
+    contract BridgedERC721 (taiko:0xDC9c78a20B1ddBb206Aa7B4ce0aec77470f20CbB) [taiko/BridgedToken]
+    +++ description: Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.
+```
+
+## Source code changes
+
+```diff
+.../Bridge.sol                                     |  170 +-
+ .../Bridge.sol                                     |  170 +-
+ ...:0x10050d29cD19a7B18D0A34106965FAf318694ABF.sol | 2939 +++++++++++++++
+ ...:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9.sol | 2939 +++++++++++++++
+ ...:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9.sol | 3898 ++++++++++++++++++++
+ ...:0x9A871574295b07d00afDbC3c4cFe26D230fa7810.sol | 3898 ++++++++++++++++++++
+ ...:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A.sol | 3328 +++++++++++++++++
+ ...:0xDC9c78a20B1ddBb206Aa7B4ce0aec77470f20CbB.sol | 3328 +++++++++++++++++
+ .../ERC1155Vault.sol                               |  305 +-
+ .../ERC1155Vault.sol                               |  305 +-
+ .../ERC20Vault.sol                                 |  299 +-
+ .../ERC20Vault.sol                                 |  299 +-
+ .../ERC721Vault.sol                                |  305 +-
+ .../ERC721Vault.sol                                |  305 +-
+ .../Taiko Token/TaikoToken.sol                     |  199 +-
+ 15 files changed, 21807 insertions(+), 880 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797421338 (main branch discovery), not current.
+
+```diff
+    contract ERC721Vault (eth:0x0b470dd3A0e1C41228856Fb319649E7c08f419Aa) [taiko/ERC721Vault] {
+    +++ description: Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      description:
+-        "Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge, counterpart vaults and default bridged token implementation. Releases authenticate the bridge and source vault."
++        "Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault."
+      fieldMeta.resolver.description:
+-        "Immutable resolver selecting trusted bridge and vault counterparties and default token implementations."
++        "Immutable resolver selecting trusted bridge and vault counterparties."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC721 tokens it deploys."}
+    }
+```
+
+```diff
+    contract Taiko Token (eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800) [taiko/TaikoToken] {
+    +++ description: ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting. Any account can permanently renounce its own voting power.
+      description:
+-        "ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting."
++        "ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting. Any account can permanently renounce its own voting power."
+    }
+```
+
+```diff
+    contract DefaultResolver (eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e) [taiko/DefaultResolver] {
+    +++ description: Maps chainId-name pairs to contract addresses. Bridge and vault contracts resolve their counterparties through this registry, so changes in this mapping effectively act as contract upgrades. The pause function is intentionally disabled in this implementation.
+      fieldMeta.namedAddresses.description:
+-        "Current contract registrations, keyed by both chain ID and name. Counterparties and default bridged token implementations are security-critical."
++        "Current contract registrations, keyed by both chain ID and name. The counterparties are security-critical."
+    }
+```
+
+```diff
+    contract ERC20Vault (eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab) [taiko/ERC20Vault] {
+    +++ description: Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys.
+      description:
+-        "Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback."
++        "Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys."
+      fieldMeta.resolver.description:
+-        "Immutable registry resolving the bridge, counterpart vaults and default bridged token implementation."
++        "Immutable registry resolving the bridge and counterpart vaults."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC20 tokens it deploys."}
+    }
+```
+
+```diff
+    contract ERC1155Vault (eth:0xaf145913EA4a56BE22E120ED9C24589659881702) [taiko/ERC1155Vault] {
+    +++ description: Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      description:
+-        "Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge, counterpart vaults and default bridged token implementation. Releases authenticate the bridge and source vault."
++        "Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault."
+      fieldMeta.resolver.description:
+-        "Immutable resolver selecting trusted bridge and vault counterparties and default token implementations."
++        "Immutable resolver selecting trusted bridge and vault counterparties."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC1155 tokens it deploys."}
+    }
+```
+
+```diff
+    contract ERC20Vault (taiko:0x1670000000000000000000000000000000000002) [taiko/ERC20Vault] {
+    +++ description: Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys.
+      description:
+-        "Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback."
++        "Vault for canonical ERC20 tokens and their bridged representations. Deposits support standing approvals, ERC-2612 permits and Permit2 signatures. Successful deliveries consume token quota when a quota manager is configured. The bridge controls access to the refund callback. The vault is the beacon of the bridged tokens it deploys."
+      fieldMeta.resolver.description:
+-        "Immutable registry resolving the bridge, counterpart vaults and default bridged token implementation."
++        "Immutable registry resolving the bridge and counterpart vaults."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC20 tokens it deploys."}
+    }
+```
+
+```diff
+    contract ERC721Vault (taiko:0x1670000000000000000000000000000000000003) [taiko/ERC721Vault] {
+    +++ description: Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      description:
+-        "Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge, counterpart vaults and default bridged token implementation. Releases authenticate the bridge and source vault."
++        "Escrows canonical ERC721 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault."
+      fieldMeta.resolver.description:
+-        "Immutable resolver selecting trusted bridge and vault counterparties and default token implementations."
++        "Immutable resolver selecting trusted bridge and vault counterparties."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC721 tokens it deploys."}
+    }
+```
+
+```diff
+    contract ERC1155Vault (taiko:0x1670000000000000000000000000000000000004) [taiko/ERC1155Vault] {
+    +++ description: Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault.
+      description:
+-        "Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge, counterpart vaults and default bridged token implementation. Releases authenticate the bridge and source vault."
++        "Escrows canonical ERC1155 tokens and mints or burns their bridged representations. An immutable resolver selects the local bridge and counterpart vaults. The vault is the beacon of the bridged tokens it deploys. Releases authenticate the bridge and source vault."
+      fieldMeta.resolver.description:
+-        "Immutable resolver selecting trusted bridge and vault counterparties and default token implementations."
++        "Immutable resolver selecting trusted bridge and vault counterparties."
+      fieldMeta.implementation:
++        {"description":"Immutable token logic that this vault serves as the beacon of the bridged ERC1155 tokens it deploys."}
+    }
+```
+
+```diff
+    contract DefaultResolver (taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984) [taiko/DefaultResolver] {
+    +++ description: Maps chainId-name pairs to contract addresses. Bridge and vault contracts resolve their counterparties through this registry, so changes in this mapping effectively act as contract upgrades. The pause function is intentionally disabled in this implementation.
+      fieldMeta.namedAddresses.description:
+-        "Current contract registrations, keyed by both chain ID and name. Counterparties and default bridged token implementations are security-critical."
++        "Current contract registrations, keyed by both chain ID and name. The counterparties are security-critical."
+    }
+```
+
 Generated with discovered.json: 0xf1eb6a84dbe98df95e70ec842c3059d23b3c5837
 
 # Diff at Sun, 20 Dec 2026 09:39:33 GMT:

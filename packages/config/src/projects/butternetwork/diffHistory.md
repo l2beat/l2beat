@@ -1,3 +1,204 @@
+Generated with discovered.json: 0x7cee8ee9e997d436662a0bcb3cc69c8bcae3032e
+
+# Diff at Mon, 21 Dec 2026 22:12:15 GMT:
+
+- id: c3fa6f76
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1794824811
+- current timestamp: 1797891071
+
+## Description
+
+On Ethereum and Base:
+- The Butter Reserve pays out with 1 of 4 release signatures (before: 2 of 7).
+- The freeze window before a payout is 90s (before: 180s).
+- Safe 0xAAAa (2/3) is no longer an admin. One 3/5 Safe controls the bridge and another 3/5 Safe the reserve.
+- One new relayer, five in total.
+
+## Watched changes
+
+```diff
+    contract Butter Bridge (base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
++++ description: Seconds between an inbound message and the earliest release of its payment, the window to freeze it.
++++ severity: HIGH
+      values.releaseDelay:
+-        180
++        90
+    }
+```
+
+```diff
+    contract SafeL2 (base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"base:0xACC31A6756B60304C03d6626fc98c062E4539CCA","description":"upgrade the Butter Bridge, replace its verifier and reserve, replace the verifier's signer set and quorum, shorten the release delay, unfreeze payments and change all roles, without delay.","role":".adminRole"},{"permission":"interact","from":"base:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC","description":"allow any address as a withdrawal target and withdraw the reserve's funds to it without release signatures, and change all roles of the reserve, without delay.","role":".adminRole"}]
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (base:0xACC31A6756B60304C03d6626fc98c062E4539CCA) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
++++ description: Members of ADMIN_ROLE can reconfigure the AuthorityManager itself, including role membership and the function-to-role mappings that govern attached Butter contracts.
++++ severity: HIGH
+      values.adminRole.1:
+-        "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
+      values.relayers.4:
++        "base:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1"
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (base:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
++++ description: Members of ADMIN_ROLE can reconfigure the AuthorityManager itself, including role membership and the function-to-role mappings that govern attached Butter contracts.
++++ severity: HIGH
+      values.adminRole.1:
+-        "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
+    }
+```
+
+```diff
+    contract Butter Reserve (base:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
++++ severity: HIGH
+      values.releaseSigners.0:
+-        "base:0xF3F2F289f5b4698A9Aa57c530174157430EF9325"
++++ severity: HIGH
+      values.releaseSigners.1:
+-        "base:0x15C39a3C937B06DA2be9Ff4c533Dd253B085bbcc"
++++ severity: HIGH
+      values.releaseSigners.2:
+-        "base:0x67Dbe4A22215607DC71B21fFC540Eb6089Fc455d"
++++ severity: HIGH
+      values.releaseSigners.3:
+-        "base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
++++ severity: HIGH
+      values.releaseSigners.1:
++        "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"
++++ severity: HIGH
+      values.releaseSigners.6:
+-        "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"
++        "base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
++++ severity: HIGH
+      values.releaseThreshold:
+-        2
++        1
+    }
+```
+
+```diff
+    contract Butter Bridge (eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
++++ description: Seconds between an inbound message and the earliest release of its payment, the window to freeze it.
++++ severity: HIGH
+      values.releaseDelay:
+-        180
++        90
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA","description":"upgrade the Butter Bridge, replace its verifier and reserve, replace the verifier's signer set and quorum, shorten the release delay, unfreeze payments and change all roles, without delay.","role":".adminRole"}
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC","description":"allow any address as a withdrawal target and withdraw the reserve's funds to it without release signatures, and change all roles of the reserve, without delay.","role":".adminRole"}
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
++++ description: Members of ADMIN_ROLE can reconfigure the AuthorityManager itself, including role membership and the function-to-role mappings that govern attached Butter contracts.
++++ severity: HIGH
+      values.adminRole.1:
+-        "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
+      values.relayers.4:
++        "eth:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1"
+    }
+```
+
+```diff
+    contract Butter AuthorityManager (eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC) [butternetwork/AuthorityManager] {
+    +++ description: OpenZeppelin AccessManager-derived authority for the restricted functions of the Butter contracts that name it. Its role configuration controls who can change their validation, token and fee settings, pause them and upgrade them.
++++ description: Members of ADMIN_ROLE can reconfigure the AuthorityManager itself, including role membership and the function-to-role mappings that govern attached Butter contracts.
++++ severity: HIGH
+      values.adminRole.1:
+-        "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
+    }
+```
+
+```diff
+    contract Butter Reserve (eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
++++ severity: HIGH
+      values.releaseSigners.0:
+-        "eth:0xF3F2F289f5b4698A9Aa57c530174157430EF9325"
++++ severity: HIGH
+      values.releaseSigners.1:
+-        "eth:0x15C39a3C937B06DA2be9Ff4c533Dd253B085bbcc"
++++ severity: HIGH
+      values.releaseSigners.2:
+-        "eth:0x67Dbe4A22215607DC71B21fFC540Eb6089Fc455d"
++++ severity: HIGH
+      values.releaseSigners.3:
+-        "eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
++++ severity: HIGH
+      values.releaseSigners.1:
++        "eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"
++++ severity: HIGH
+      values.releaseSigners.6:
+-        "eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"
++        "eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
++++ severity: HIGH
+      values.releaseThreshold:
+-        2
++        1
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794824811 (main branch discovery), not current.
+
+```diff
+    contract Butter Reserve (base:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
++++ severity: HIGH
+      values.releaseSigners:
++        ["base:0xF3F2F289f5b4698A9Aa57c530174157430EF9325","base:0x15C39a3C937B06DA2be9Ff4c533Dd253B085bbcc","base:0x67Dbe4A22215607DC71B21fFC540Eb6089Fc455d","base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96","base:0x753553071C45bFD953862a96c31A2AA4184DC05b","base:0x98e86Bf8f703B98151e03379F01911FD168991EA","base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"]
+      fieldMeta.releaseSigners:
++        {"severity":"HIGH"}
+    }
+```
+
+```diff
+    contract Butter Reserve (eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
++++ severity: HIGH
+      values.releaseSigners:
++        ["eth:0xF3F2F289f5b4698A9Aa57c530174157430EF9325","eth:0x15C39a3C937B06DA2be9Ff4c533Dd253B085bbcc","eth:0x67Dbe4A22215607DC71B21fFC540Eb6089Fc455d","eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96","eth:0x753553071C45bFD953862a96c31A2AA4184DC05b","eth:0x98e86Bf8f703B98151e03379F01911FD168991EA","eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF"]
+      fieldMeta.releaseSigners:
++        {"severity":"HIGH"}
+    }
+```
+
+```diff
++   Status: CREATED
+    EOA (base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF)
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    EOA (base:0x753553071C45bFD953862a96c31A2AA4184DC05b)
+    +++ description: None
+```
+
 Generated with discovered.json: 0x117d12f3b3628c4d8cb7369db3a31b5177f59275
 
 # Diff at Mon, 14 Dec 2026 17:52:44 GMT:

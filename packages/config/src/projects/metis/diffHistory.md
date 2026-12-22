@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x5467746731e046be857e2fa48f11b47dc6a5be2c
+
+# Diff at Mon, 21 Dec 2026 22:11:05 GMT:
+
+- id: b788ee7b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797852190
+- current timestamp: 1797891001
+
+## Description
+
+The bridge is open: the `L1CrossDomainMessenger` is unpaused, so deposits and withdrawals work, with two exceptions.
+- The 14 withdrawals from the forged blocks stay blocked. Only another implementation upgrade can unblock them.
+- `L1StandardBridge` withdrawals to `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` stay blocked until the Metis Security Council unblocks the address.
+- 12,054 forged METIS circulate without backing in the escrow.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        true
++        false
+    }
+```
+
 Generated with discovered.json: 0x814afd53311ab5fbe78f2b6ed09f80190d0c9d37
 
 # Diff at Mon, 21 Dec 2026 11:25:03 GMT:

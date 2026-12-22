@@ -77,8 +77,10 @@ export const metis: ScalingProject = {
       'L1CrossDomainMessenger',
       'paused',
     )
-      ? 'The canonical bridge is paused: deposits and withdrawals revert. Metis blocks from 2026-12-12 to 2026-12-16 include deposits never made on Ethereum. A hard fork on 2026-12-20 removed 13,921 of the 25,975 unbacked METIS.'
+      ? 'The canonical bridge is paused: deposits and withdrawals revert.'
       : undefined,
+    headerWarning:
+      'Forged deposits minted 25,975 METIS on Metis in December 2026. A hard fork removed 13,921 of them. The other 12,054 circulate without backing in the Ethereum escrow.',
     description:
       'Metis Andromeda is an EVM-equivalent solution originally forked from Optimism OVM. It uses a decentralized Sequencer pool running Tendermint consensus and MPC module to sign transaction batches.',
     purposes: ['Universal'],
@@ -415,7 +417,7 @@ export const metis: ScalingProject = {
       url: 'https://etherscan.io/tx/0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc',
       date: '2026-12-15T00:00:00Z',
       description:
-        'Metis blocks included deposits absent from Ethereum. The bridge was paused on 2026-12-17.',
+        'Metis blocks included forged deposits. The bridge was paused from 2026-12-17 to 2026-12-21.',
       type: 'incident',
     },
     {
