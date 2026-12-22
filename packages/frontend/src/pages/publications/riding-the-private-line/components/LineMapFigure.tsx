@@ -1,12 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from 'react'
+import { useEffect, useId, useMemo, useReducer, useRef, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { CustomLink } from '~/components/link/CustomLink'
 import { useElementSize } from '~/hooks/useElementSize'
@@ -113,11 +105,14 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   // The notch on the detail points at what is open on the map, while that is
   // in view.
   const [notch, setNotch] = useState<number>()
-  const placeNotch = useCallback(() => {
+  const [hasMore, setHasMore] = useState(false)
+  const followMap = () => {
     const box = scrollRef.current
     const figure = figureRef.current
-    const anchor = selected && getAnchor(box)
-    if (!box || !figure || !anchor) return setNotch(undefined)
+    if (!box || !figure) return
+    setHasMore(box.scrollWidth - box.clientWidth - box.scrollLeft > 4)
+    const anchor = getAnchor(box)
+    if (!anchor) return setNotch(undefined)
     const { left, width } = anchor.getBoundingClientRect()
     const view = getView(box, anchor)
     const centre = left + width / 2
@@ -126,13 +121,6 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
         ? undefined
         : centre - figure.getBoundingClientRect().left,
     )
-  }, [selected])
-
-  const [hasMore, setHasMore] = useState(false)
-  const followMap = () => {
-    placeNotch()
-    const box = scrollRef.current
-    if (box) setHasMore(box.scrollWidth - box.clientWidth - box.scrollLeft > 4)
   }
 
   // A stop opened from the detail's buttons can be out of view on the map.
@@ -149,8 +137,13 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
     })
   }, [selected, reducedMotion])
 
-  // A detail that opens below the fold scrolls its top into view.
+  // A detail that opens below the fold scrolls its top into view. One kept
+  // from the last trip does not: that would pull the trip buttons away.
+  const lastTrip = useRef(tripIndex)
   useEffect(() => {
+    const switched = lastTrip.current !== tripIndex
+    lastTrip.current = tripIndex
+    if (switched) return
     const panel = panelRef.current
     if (!selected || !panel) return
     const room = window.innerHeight - panel.getBoundingClientRect().top
@@ -159,7 +152,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
       top: 240 - room,
       behavior: reducedMotion ? 'auto' : 'smooth',
     })
-  }, [selected, reducedMotion])
+  }, [selected, reducedMotion, tripIndex])
 
   const measured = width > 0
   const reviewHref = getPrivacyAdversariesSectionHref(PROJECT_HREFS[protocol])
@@ -247,9 +240,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
         <div
           ref={scrollRef}
           onScroll={followMap}
-          onFocus={(event) =>
-            revealFromLabels(event.currentTarget, event.target)
-          }
+          onFocus={(event) => revealFocus(event.currentTarget, event.target)}
           className={cn(
             'overflow-x-auto overscroll-x-contain border-divider border-t',
             hasMore && 'overflow-fade [--overflow-fade-right:30px]',
@@ -337,13 +328,16 @@ function getView(box: HTMLElement, target: Element) {
 
 /**
  * The browser takes a stop under the labels for visible, so a keyboard user
- * would lose sight of the focus. Pointer focus must not scroll: the stop would
+ * would lose sight of the focus. Nor does it scroll to a stop that gets the
+ * focus back when its detail closes. Pointer focus must not scroll: the stop would
  * move away between press and release.
  */
-function revealFromLabels(box: HTMLElement, target: Element) {
+function revealFocus(box: HTMLElement, target: Element) {
   if (getLabels(box)?.contains(target) || !target.matches(':focus-visible'))
     return
-  const band = target.querySelector('rect') ?? target
-  const hidden = getView(box, target).left - band.getBoundingClientRect().left
-  if (hidden > 0) box.scrollBy({ left: -hidden - 4 })
+  const band = (target.querySelector('rect') ?? target).getBoundingClientRect()
+  const view = getView(box, target)
+  if (band.left < view.left) box.scrollBy({ left: band.left - view.left - 4 })
+  else if (band.right > view.right)
+    box.scrollBy({ left: band.right - view.right + 4 })
 }

@@ -24,7 +24,8 @@ export function StopColumn({
   rows: Rows
   layout: LineMapLayout
   selected: boolean
-  onSelect: () => void
+  /** Left out for a stop on its way out, which nobody should land on. */
+  onSelect?: () => void
   watcher: PrivacyAdversaryId | undefined
 }) {
   const { x, left, right } = layout.columns.get(key) ?? {
@@ -47,7 +48,7 @@ export function StopColumn({
 
   return (
     <g
-      {...svgButtonProps(onSelect)}
+      {...(onSelect && svgButtonProps(onSelect))}
       aria-label={label}
       aria-pressed={selected}
       className="group cursor-pointer outline-none"

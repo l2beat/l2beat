@@ -7,6 +7,8 @@ export interface MapFrame {
   map: TripMap
   layout: LineMapLayout
   rows: Rows
+  /** Both ends of each line, by its key. */
+  lines: Map<string, [number, number]>
 }
 
 /** Moves what both maps have. What only `to` has is already in its place. */
@@ -15,7 +17,8 @@ export function mixFrames(
   to: MapFrame,
   progress: number,
 ): MapFrame {
-  const mixNumber = (a: number, b: number) => mix(a, b, progress)
+  // Exact at both ends, unlike a + (b - a) * progress.
+  const mixNumber = (a: number, b: number) => a * (1 - progress) + b * progress
   const mixYs = <K>(a: Map<K, number>, b: Map<K, number>) =>
     new Map([...b].map(([key, y]) => [key, mixNumber(a.get(key) ?? y, y)]))
   const mixBox = (a: typeof to.layout.pool, b: typeof to.layout.pool) => ({
@@ -57,9 +60,12 @@ export function mixFrames(
       lastWatcher: mixNumber(rowsA.lastWatcher, rowsB.lastWatcher),
       height: mixNumber(rowsA.height, rowsB.height),
     },
+    // A line that now ends at another stop grows or shrinks to it.
+    lines: new Map(
+      [...to.lines].map(([key, end]) => {
+        const start = from.lines.get(key) ?? end
+        return [key, [mixNumber(start[0], end[0]), mixNumber(start[1], end[1])]]
+      }),
+    ),
   }
-}
-
-export function mix(from: number, to: number, progress: number) {
-  return from + (to - from) * progress
 }

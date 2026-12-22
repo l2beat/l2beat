@@ -4,12 +4,18 @@ import { cn } from '~/utils/cn'
 import type { TripMap } from '../trips/compareTrips'
 import { type LineMapLayout, layoutLineMap } from '../trips/layoutLineMap'
 import {
+  getEnds,
+  getLineEnds,
+  getMachineBar,
+  getSegmentKey,
+} from '../trips/lineEnds'
+import {
   FIRST_LANE_Y,
   getLineMapRows,
   LANE_HEIGHT,
   type Rows,
 } from '../trips/lineMapRows'
-import { type MapFrame, mix } from '../trips/mixFrames'
+import type { MapFrame } from '../trips/mixFrames'
 import { WATCHERS } from '../trips/trips'
 import type { Segment } from '../trips/types'
 import type { Selection } from './mapState'
@@ -51,14 +57,16 @@ export function LineMap(props: Props) {
   const { map, width, onDraw } = props
   const narrow = width < NARROW
   const labelWidth = narrow ? 138 : 186
+  const layout = layoutLineMap(
+    map.columns,
+    width - labelWidth,
+    width < TOUCH ? 36 : 25,
+  )
   const { frame, glide } = useGlide({
     map,
+    layout,
     rows: getLineMapRows(map.lanes),
-    layout: layoutLineMap(
-      map.columns,
-      width - labelWidth,
-      width < TOUCH ? 36 : 25,
-    ),
+    lines: getLineEnds(map, layout),
   })
   useLayoutEffect(() => onDraw?.())
   return (
@@ -215,6 +223,7 @@ function MapBody({
   map,
   rows,
   layout,
+  lines,
   selected,
   onSelect,
   watcher,
@@ -278,24 +287,27 @@ function MapBody({
       <g className={cn(watcher && 'opacity-35')}>
         {other?.segments.map((segment) => (
           <SegmentLine
-            key={`${segment.lane}-${segment.from}`}
+            key={getSegmentKey(segment)}
             segment={segment}
+            ends={getEnds(segment, map, layout, true)}
             map={map}
             rows={rows}
-            layout={layout}
             faint
           />
         ))}
-        {trip.segments.map((segment) => (
-          <SegmentLine
-            key={`${segment.lane}-${segment.from}`}
-            segment={segment}
-            map={map}
-            rows={rows}
-            layout={layout}
-            glide={glide}
-          />
-        ))}
+        {trip.segments.map((segment) => {
+          const key = getSegmentKey(segment)
+          return (
+            <g key={key} style={fadeIn(glide, glide?.from.lines.has(key))}>
+              <SegmentLine
+                segment={segment}
+                ends={lines.get(key)}
+                map={map}
+                rows={rows}
+              />
+            </g>
+          )
+        })}
       </g>
       {glide && <Leaving {...glide} />}
       <PlaceCaption
@@ -379,12 +391,14 @@ function Leaving({ from, to, progress }: Glide) {
       style={{ opacity: 1 - progress }}
     >
       {from.map.trip.segments
-        .filter((segment) => !findSegment(to.map, segment))
+        .filter((segment) => !to.lines.has(getSegmentKey(segment)))
         .map((segment) => (
           <SegmentLine
-            key={`${segment.lane}-${segment.from}`}
+            key={getSegmentKey(segment)}
             segment={segment}
-            {...from}
+            ends={from.lines.get(getSegmentKey(segment))}
+            map={from.map}
+            rows={from.rows}
           />
         ))}
       {from.map.columns
@@ -395,7 +409,6 @@ function Leaving({ from, to, progress }: Glide) {
             column={column}
             {...from}
             selected={false}
-            onSelect={() => {}}
             watcher={undefined}
           />
         ))}
@@ -405,10 +418,6 @@ function Leaving({ from, to, progress }: Glide) {
 
 function fadeIn(glide: Glide | undefined, wasThere: boolean | undefined) {
   return glide && !wasThere ? { opacity: glide.progress } : undefined
-}
-
-function findSegment({ trip }: TripMap, { lane, from }: Segment) {
-  return trip.segments.find((s) => s.lane === lane && s.from === from)
 }
 
 /** The user's machine on both sides and the pool between them. */
@@ -534,31 +543,24 @@ function PlaceCaption({
 
 function SegmentLine({
   segment,
+  ends,
   map,
   rows,
-  layout,
   faint,
-  glide,
-}: MapFrame & {
+}: {
   segment: Segment
+  ends: [number, number] | undefined
+  map: TripMap
+  rows: Rows
   /** Belongs to the compared trip. */
   faint?: boolean
-  glide?: Glide
 }) {
   const lane = map.lanes.find((lane) => lane.id === segment.lane)
-  if (!lane || (faint && !segment.to)) return null
+  if (!lane || !ends || (faint && !segment.to)) return null
   const y = rows.lanes.get(segment.lane) ?? 0
-  const before = glide && findSegment(glide.from.map, segment)
-  let [x1, x2] = getEnds(segment, { map, layout }, faint)
-  if (before) {
-    // A line that now ends at another stop grows or shrinks to it.
-    const start = getEnds(before, glide.from)
-    const end = getEnds(segment, glide.to)
-    x1 = mix(start[0], end[0], glide.progress)
-    x2 = mix(start[1], end[1], glide.progress)
-  }
+  const [x1, x2] = ends
   return (
-    <g className={cn(faint && 'opacity-35')} style={fadeIn(glide, !!before)}>
+    <g className={cn(faint && 'opacity-35')}>
       <LaneLine
         lane={lane}
         x1={x1}
@@ -580,23 +582,6 @@ function SegmentLine({
       )}
     </g>
   )
-}
-
-function getEnds(
-  { from, to }: Segment,
-  { map, layout }: Pick<MapFrame, 'map' | 'layout'>,
-  faint?: boolean,
-): [number, number] {
-  const at = (ref: string) => {
-    if (ref === 'pool') return layout.pool.x + layout.pool.width / 2 - 9
-    const machine = map.trip.machines.findIndex(({ id }) => id === ref)
-    if (machine >= 0)
-      return getMachineBar(layout.machines[machine === 0 ? 0 : 1])
-    const column =
-      (faint && layout.columns.get(`ghost-${ref}`)) || layout.columns.get(ref)
-    return column?.x ?? 0
-  }
-  return [at(from), to ? at(to) : at(from) + 6]
 }
 
 /** Between the lanes, clear of the pool's caption and its ladder. */
@@ -634,9 +619,4 @@ function Caps({
       {children}
     </text>
   )
-}
-
-/** Where the lanes leave the machine. */
-function getMachineBar({ x, width }: { x: number; width: number }) {
-  return x + width - 11
 }
