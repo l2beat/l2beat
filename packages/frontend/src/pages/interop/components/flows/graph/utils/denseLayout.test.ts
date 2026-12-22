@@ -50,11 +50,16 @@ describe(computeGraphLayout.name, () => {
     )
 
   it('shrinks bubbles of the regular layout that would overlap', () => {
-    const [a, b] = [...layoutOf(Array(21).fill(1)).values()]
-    assert(a && b)
-    expect(a.radius + b.radius).toBeLessThanOrEqual(
-      Math.hypot(a.x - b.x, a.y - b.y) + 1e-6,
-    )
+    // Large next to small, except for the last and first: both are large
+    const volumes = Array.from({ length: 21 }, (_, i) => (i < 11 ? 100 : 20))
+    const nodes = [...layoutOf(volumes).values()]
+    for (const [i, a] of nodes.entries()) {
+      const b = nodes[(i + 1) % nodes.length]
+      assert(b)
+      expect(a.radius + b.radius).toBeLessThanOrEqual(
+        Math.hypot(a.x - b.x, a.y - b.y) + 1e-6,
+      )
+    }
   })
 
   it('keeps bubble sizes when they fit', () => {
