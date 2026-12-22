@@ -4,8 +4,8 @@ const PADDING = 6
 const MACHINE_WIDTH = 44
 const POOL_WIDTH = 44
 const POOL_GAP = 10
-/** Room for the last stop's slanted name and the verdicts. */
-const RIGHT = 96
+/** Room for the verdicts. */
+const VERDICT_WIDTH = 96
 const PHASE_GAP = 8
 /** Distance from a machine or the pool to the nearest stop, in stops. */
 const EDGE = 0.62
@@ -48,8 +48,10 @@ export function layoutLineMap(
     const before = previous(i)
     return before && before.stop.phase !== column.stop.phase ? PHASE_GAP : 0
   })
+  const last = columns[columns.length - 1]
+  const right = Math.max(VERDICT_WIDTH, last ? getNameReach(last) : 0)
   const fixed =
-    PADDING + MACHINE_WIDTH * 2 + POOL_WIDTH + POOL_GAP + RIGHT + sum(gaps)
+    PADDING + MACHINE_WIDTH * 2 + POOL_WIDTH + POOL_GAP + right + sum(gaps)
   const step = Math.max(
     minStep,
     Math.min(MAX_STEP, (available - fixed) / (sum(steps) + EDGE * 4)),
@@ -71,7 +73,7 @@ export function layoutLineMap(
   })
 
   return {
-    width: Math.ceil(Math.max(x + RIGHT, available)),
+    width: Math.ceil(Math.max(x + right, available)),
     step,
     columns: new Map(
       columns.map((column, i) => {
@@ -95,6 +97,15 @@ export function layoutLineMap(
     machines: [before, after],
     pool,
   }
+}
+
+/**
+ * How far a stop's slanted name reaches past its column. Estimated on the wide
+ * side from the 11.5px text, since the server cannot measure it.
+ */
+function getNameReach({ stop }: MapColumn) {
+  const length = stop.name.length * 6.5 + stop.what.length * 5.7
+  return length * Math.SQRT1_2 + 4
 }
 
 function sum(values: number[]) {

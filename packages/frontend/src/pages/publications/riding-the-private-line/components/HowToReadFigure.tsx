@@ -84,7 +84,7 @@ function ExampleMap() {
   const before = width * 0.42
   const pool = { left: width * 0.54, right: width * 0.64 }
   const machine = { width: 16, after: width * 0.67 }
-  const after = width * 0.79
+  const after = width * 0.77
   const last = width * 0.95
   const stops = [
     { x: before, name: 'Alchemy' },

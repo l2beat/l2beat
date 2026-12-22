@@ -181,6 +181,26 @@ describe(layoutLineMap.name, () => {
     expect(xs[before] ?? 0).toBeGreaterThan(layout.machines[1].x)
   })
 
+  // The last name slants past its column, where nothing but this room holds it.
+  // Compares Railgun, whose last name is long, with the same map given a longer one.
+  it('makes room for a long last name', () => {
+    const { columns } = compareTrips(getTrip('railgun', DEFAULT_TRIP))
+    const last = columns[columns.length - 1]
+    if (!last) throw new Error('No stops')
+    const roomAfterLast = (what: string) => {
+      const layout = layoutLineMap(
+        [...columns.slice(0, -1), { ...last, stop: { ...last.stop, what } }],
+        300,
+        28,
+      )
+      return layout.width - (layout.columns.get(last.key)?.x ?? 0)
+    }
+    // The name measures 117px in the browser.
+    const room = roomAfterLast(last.stop.what)
+    expect(room).toBeGreaterThan(117)
+    expect(roomAfterLast(last.stop.what.repeat(2))).toBeGreaterThan(room + 50)
+  })
+
   it('fills a wide box and outgrows a narrow one', () => {
     expect(layoutLineMap(columns, 2400, 28).width).toEqual(2400)
     expect(layoutLineMap(columns, 300, 28).width).toBeGreaterThan(300)

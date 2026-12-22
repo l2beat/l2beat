@@ -22,6 +22,8 @@ import { Phases } from './Phases'
 import { StopColumn } from './StopColumn'
 
 const NARROW = 640
+/** Up to a tablet's width stops are spaced for a finger. */
+const TOUCH = 800
 const POOL_CAPTION_Y = FIRST_LANE_Y + 40
 
 export const MACHINE_FILL =
@@ -48,7 +50,7 @@ export function LineMap(props: Props) {
   const layout = layoutLineMap(
     map.columns,
     width - labelWidth,
-    narrow ? 36 : 25,
+    width < TOUCH ? 36 : 25,
   )
   return (
     <div className="flex w-max">
@@ -73,6 +75,7 @@ function MapLabels({
       width={width}
       height={rows.height}
       viewBox={`0 0 ${width} ${rows.height}`}
+      data-labels
       className="sticky left-0 z-10 shrink-0 bg-surface-primary"
       role="group"
       aria-label="Lines and watchers"

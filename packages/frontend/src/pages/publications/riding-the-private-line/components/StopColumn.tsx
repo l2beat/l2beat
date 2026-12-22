@@ -73,11 +73,21 @@ export function StopColumn({
       <line
         x1={x}
         x2={x}
-        y1={FIRST_LANE_Y - 20}
+        y1={FIRST_LANE_Y - (ghost ? 20 : 9)}
         y2={top - 9}
         className="stroke-secondary opacity-70"
         strokeDasharray="1.5 3.5"
       />
+      {!ghost && (
+        <text
+          x={x}
+          y={FIRST_LANE_Y - 13}
+          textAnchor="middle"
+          className="fill-primary font-medium text-[10px] tabular-nums"
+        >
+          {number}
+        </text>
+      )}
       {stop.edge && !ghost && (
         <rect
           x={x - 11.5}

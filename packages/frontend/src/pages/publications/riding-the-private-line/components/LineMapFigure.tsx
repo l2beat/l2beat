@@ -102,7 +102,13 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   const compareLabelId = useId()
   const reducedMotion = usePrefersReducedMotion()
 
-  const close = () => dispatch({ type: 'close' })
+  const close = () => {
+    // The close button is about to go, so focus returns to what opened it.
+    getAnchor(scrollRef.current)
+      ?.closest<SVGElement>('[role="button"]')
+      ?.focus({ preventScroll: true })
+    dispatch({ type: 'close' })
+  }
 
   // The notch on the detail points at what is open on the map, while that is
   // in view.
@@ -110,13 +116,17 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   const placeNotch = useCallback(() => {
     const box = scrollRef.current
     const figure = figureRef.current
-    const anchor = selected && box?.querySelector('[data-anchor="true"]')
+    const anchor = selected && getAnchor(box)
     if (!box || !figure || !anchor) return setNotch(undefined)
     const { left, width } = anchor.getBoundingClientRect()
     const view = box.getBoundingClientRect()
+    const labels = getLabels(box)
+    const viewLeft = labels?.contains(anchor)
+      ? view.left
+      : (labels?.getBoundingClientRect().right ?? view.left)
     const centre = left + width / 2
     setNotch(
-      centre < view.left + 12 || centre > view.right - 12
+      centre < viewLeft + 12 || centre > view.right - 12
         ? undefined
         : centre - figure.getBoundingClientRect().left,
     )
@@ -222,6 +232,9 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
         <div
           ref={scrollRef}
           onScroll={placeNotch}
+          onFocus={(event) =>
+            revealFromLabels(event.currentTarget, event.target)
+          }
           className="overflow-x-auto overscroll-x-contain border-divider border-t"
           style={{ minHeight: getLineMapRows(map.lanes).height }}
         >
@@ -235,13 +248,6 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
             />
           )}
         </div>
-        {other && (
-          <LegendItems
-            items={getComparisonLegend(other.name.toLowerCase())}
-            className="grid gap-x-6 gap-y-2 border-divider border-t p-4 md:grid-cols-3 md:px-5"
-          />
-        )}
-
         {selected ? (
           <div
             ref={panelRef}
@@ -269,7 +275,38 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
             Tap a stop, a numbered step or a watcher to read it.
           </p>
         )}
+        {other && (
+          <LegendItems
+            items={getComparisonLegend(other.name.toLowerCase())}
+            className="grid gap-x-6 gap-y-2 border-divider border-t p-4 md:grid-cols-3 md:px-5"
+          />
+        )}
       </figure>
     </div>
   )
+}
+
+/** The shape on the map whose detail is open. */
+function getAnchor(box: HTMLElement | null) {
+  return box?.querySelector('[data-anchor="true"]')
+}
+
+/** The names that stay put while the map scrolls under them. */
+function getLabels(box: HTMLElement) {
+  return box.querySelector('[data-labels]')
+}
+
+/**
+ * The browser takes a stop under the labels for visible, so a keyboard user
+ * would lose sight of the focus. Pointer focus must not scroll: the stop would
+ * move away between press and release.
+ */
+function revealFromLabels(box: HTMLElement, target: Element) {
+  const labels = getLabels(box)
+  if (!labels || labels.contains(target) || !target.matches(':focus-visible'))
+    return
+  const band = target.querySelector('rect') ?? target
+  const hidden =
+    labels.getBoundingClientRect().right - band.getBoundingClientRect().left
+  if (hidden > 0) box.scrollBy({ left: -hidden - 4 })
 }

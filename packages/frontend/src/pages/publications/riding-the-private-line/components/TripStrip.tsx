@@ -24,6 +24,8 @@ export interface StripRow {
 
 const ROW_HEIGHT = 56
 const HEADER_HEIGHT = 26
+/** Widest a stop's tap area grows into the free space around it. */
+const MAX_TAP_WIDTH = 44
 
 /**
  * A trip reduced to one line per row, with the pool as a band through all of
@@ -177,6 +179,11 @@ function Row({
   }
   const end = xs.get(trip.stops[trip.stops.length - 1]?.id ?? '') ?? width
   const lane = 'lane' in shows ? getLane(trip, shows.lane) : undefined
+  const isMarked = (stop: Stop) =>
+    'watcher' in shows
+      ? !!stop.watch[shows.watcher]
+      : !!receives(stop, shows.lane)
+  const markedXs = trip.stops.filter(isMarked).map(({ id }) => xs.get(id) ?? 0)
 
   return (
     <g>
@@ -229,6 +236,7 @@ function Row({
             />
           )
         }
+        const tap = getTapArea(x, markedXs)
         return (
           <g
             key={stop.id}
@@ -255,7 +263,8 @@ function Row({
                 mark={watch.mark}
                 x={x}
                 y={y}
-                scale={Math.min(1.2, gap / 13)}
+                // A diamond is 16 wide, so neighbours stay apart.
+                scale={Math.min(1.2, gap / 17)}
               />
             )}
             {use?.kind === 'sealed' && <SealedDot x={x} y={y} />}
@@ -268,9 +277,26 @@ function Row({
                 strokeWidth={2.6}
               />
             )}
+            <rect
+              x={tap.left}
+              y={y - 14}
+              width={tap.right - tap.left}
+              height={32}
+              className="fill-transparent"
+            />
           </g>
         )
       })}
     </g>
   )
+}
+
+/** Reaches halfway to the next marked stop on each side. */
+function getTapArea(x: number, markedXs: number[]) {
+  const before = markedXs.filter((other) => other < x)
+  const after = markedXs.filter((other) => other > x)
+  return {
+    left: Math.max(x - MAX_TAP_WIDTH / 2, (Math.max(...before) + x) / 2),
+    right: Math.min(x + MAX_TAP_WIDTH / 2, (Math.min(...after) + x) / 2),
+  }
 }

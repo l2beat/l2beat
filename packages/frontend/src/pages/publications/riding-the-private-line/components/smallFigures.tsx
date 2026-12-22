@@ -230,6 +230,9 @@ export function FutureAdversaryFigure() {
   )
 }
 
+/** Keeps the watchers' names in view while the verdicts scroll. */
+const STICKY_CELL = 'sticky left-0 z-10 bg-surface-secondary'
+
 export function ScoreboardFigure() {
   const columns = (['privacyPools', 'railgun'] as const).flatMap((protocol) =>
     [DEFAULT_TRIP, ADVISED_TRIP].map((index) => getTrip(protocol, index)),
@@ -240,7 +243,7 @@ export function ScoreboardFigure() {
         <table className="w-full min-w-[480px] text-label-value-13">
           <thead>
             <tr className="text-subtitle-12 uppercase">
-              <td />
+              <td className={STICKY_CELL} />
               <th scope="colgroup" colSpan={2} className="pb-2 text-left">
                 Privacy Pools v2
               </th>
@@ -249,7 +252,7 @@ export function ScoreboardFigure() {
               </th>
             </tr>
             <tr className="text-subtitle-12 uppercase">
-              <td />
+              <td className={STICKY_CELL} />
               {columns.map(({ id, name }) => (
                 <th key={id} scope="col" className="pb-3 text-left">
                   {name.replace(' trip', '')}
@@ -260,7 +263,10 @@ export function ScoreboardFigure() {
           <tbody>
             {WATCHERS.map((watcher) => (
               <tr key={watcher.id} className="border-divider border-t">
-                <th scope="row" className="py-3 pr-3 text-left font-medium">
+                <th
+                  scope="row"
+                  className={cn(STICKY_CELL, 'py-3 pr-3 text-left font-medium')}
+                >
                   {watcher.name}
                 </th>
                 {columns.map((trip) => {
