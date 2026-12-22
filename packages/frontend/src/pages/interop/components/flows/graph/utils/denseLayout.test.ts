@@ -8,30 +8,25 @@ import {
 
 describe(getDenseGeometry.name, () => {
   it('keeps names under the bubbles while they have room', () => {
-    expect(getDenseGeometry(8, 350, 350)).toEqual(undefined)
-    expect(getDenseGeometry(12, 600, 650)).toEqual(undefined)
+    expect(getDenseGeometry(12, 350, 350)).toEqual(undefined)
+    expect(getDenseGeometry(21, 600, 650)).toEqual(undefined)
   })
 
-  it('moves names into a list on phones from 9 or 10 chains', () => {
-    expect(getDenseGeometry(9, 350, 350)?.hasLabels).toEqual(false)
-    expect(getDenseGeometry(10, 398, 350)?.hasLabels).toEqual(false)
-  })
-
-  it('moves names beside the circle sooner than into a list', () => {
-    expect(getDenseGeometry(12, 500, 650)?.hasLabels).toEqual(true)
-    expect(getDenseGeometry(12, 500, 500)).toEqual(undefined)
+  it('changes the layout once names run into each other', () => {
+    expect(getDenseGeometry(13, 350, 350)?.hasLabels).toEqual(false)
+    expect(getDenseGeometry(22, 600, 650)?.hasLabels).toEqual(true)
   })
 
   it('has labels when they fit beside the circle', () => {
-    expect(getDenseGeometry(25, 700, 900)).toEqual({
-      circleRadius: 283,
+    expect(getDenseGeometry(26, 700, 900)).toEqual({
+      circleRadius: 284,
       hasLabels: true,
     })
   })
 
   it('shrinks the circle to make room for labels', () => {
-    expect(getDenseGeometry(25, 700, 700)).toEqual({
-      circleRadius: 218,
+    expect(getDenseGeometry(26, 700, 700)).toEqual({
+      circleRadius: 219,
       hasLabels: true,
     })
   })
@@ -50,9 +45,9 @@ describe(getSideLabels.name, () => {
 
   it('keeps labels within the available space when all bubbles are large', () => {
     for (const [count, size, width] of [
-      [13, 600, 650],
-      [16, 600, 750],
-      [25, 700, 700],
+      [22, 600, 650],
+      [24, 600, 750],
+      [26, 700, 700],
     ] as const) {
       const geometry = getDenseGeometry(count, size, width)
       expect(geometry?.hasLabels).toEqual(true)

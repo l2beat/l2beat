@@ -3,13 +3,12 @@ import type { FlowsGraphLayout } from './computeGraphLayout'
 /** The circle's radius as a share of the graph, with names under the bubbles. */
 export const REGULAR_CIRCLE_SHARE = 0.4
 /**
- * The least arc per chain at which names stay under the bubbles. Names beside
- * the circle stay on the graph and clear of the flows, so they take over early.
- * A list under the graph is further from the bubbles, so it only takes over
- * where names could start to overlap: at 9 or 10 chains on phones.
+ * The least arc per chain at which names stay under the bubbles. Names may
+ * touch a neighbour slightly before that, which is still easier to follow than
+ * a different layout: this switches at 13 chains on a 390px phone, 22 on a
+ * laptop.
  */
-const MIN_ARC_BEFORE_SIDE_LABELS = 120
-const MIN_ARC_BEFORE_LIST = 102
+const MIN_REGULAR_ARC = 70
 const MAX_CIRCLE_SHARE = 0.42
 /** A circle smaller than this wastes the graph, so names go in the list. */
 const MIN_LABELLED_CIRCLE_SHARE = 0.25
@@ -39,6 +38,9 @@ export function getDenseGeometry(
   size: number,
   availableWidth: number,
 ): DenseGeometry | undefined {
+  const arcPerChain = (2 * Math.PI * size * REGULAR_CIRCLE_SHARE) / chainCount
+  if (arcPerChain >= MIN_REGULAR_ARC) return undefined
+
   const maxRadius = size * MAX_CIRCLE_SHARE
   // Around the circle there has to be room for the largest bubble, which grows
   // with the circle, then the gap and the label.
@@ -58,10 +60,6 @@ export function getDenseGeometry(
     size * MIN_LABELLED_CIRCLE_SHARE,
   )
   const hasLabels = labelledRadius >= minLabelledRadius
-
-  const arcPerChain = (2 * Math.PI * size * REGULAR_CIRCLE_SHARE) / chainCount
-  const minArc = hasLabels ? MIN_ARC_BEFORE_SIDE_LABELS : MIN_ARC_BEFORE_LIST
-  if (arcPerChain >= minArc) return undefined
 
   return { circleRadius: hasLabels ? labelledRadius : maxRadius, hasLabels }
 }
