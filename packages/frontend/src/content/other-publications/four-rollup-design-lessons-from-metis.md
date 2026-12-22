@@ -1,6 +1,6 @@
 ---
 title: "Four rollup design lessons from the Metis incident"
-description: "What the December 2026 Metis incident teaches about L1-defined chains, state-root proposing, sequencer trust, and silent invariants when modifying rollup codebases."
+description: "In December 2026, an attacker forged blocks on Metis without stealing any operator key. We use the incident to unpack four core principles for building and integrating with rollups."
 publishedOn: "2026-12-22"
 authorId: l2beat_research
 tag: Research
