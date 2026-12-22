@@ -162,3 +162,31 @@
 .article blockquote ol {
   @apply text-brand-deep;
 }
+
+.article .article-table {
+  @apply my-6 overflow-x-auto;
+}
+
+.article table {
+  @apply w-full min-w-[520px] border-collapse text-left;
+}
+
+.article thead tr {
+  @apply border-divider border-b;
+}
+
+.article th {
+  @apply py-2.5 pr-5 text-left align-bottom text-xs font-medium uppercase tracking-[0.04em] text-primary last:pr-0;
+}
+
+.article tbody tr {
+  @apply border-divider border-b last:border-b-0;
+}
+
+.article td {
+  @apply py-3 pr-5 align-top text-sm leading-[1.55] text-primary tabular-nums last:pr-0 md:text-[15px];
+}
+
+.article td code {
+  @apply text-[0.875em];
+}
