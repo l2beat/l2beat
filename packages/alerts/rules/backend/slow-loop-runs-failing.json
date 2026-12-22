@@ -1,0 +1,37 @@
+{
+  "id": "e15d9b23-ba81-4d08-8f71-0abf275e69da",
+  "name": "[Backend] Slow loop runs failing",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// These loops run every 10 minutes or slower, so \"[Backend] Loop runs failing (10 or more in 1h)\" can never count 10.",
+        "// The interop config plugins run every 12h: two failures in 26h is every run.",
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword == \"Run failed\"",
+        "  AND (service.name.keyword IN (\"LiveActivityCleaner\", \"InteropCleanerLoop\", \"InteropFinancialsReprocessLoop\")",
+        "    OR service.name.keyword LIKE \"InteropCompareLoop*\"",
+        "    OR service.name.keyword LIKE \"*ConfigPlugin*\")",
+        "| STATS failures_26h = COUNT(*), failures_6h = COUNT(*) WHERE @timestamp >= NOW() - 6 hours, last_failure = MAX(@timestamp) BY service.name.keyword",
+        "| WHERE CASE(service.name.keyword LIKE \"*ConfigPlugin*\", failures_26h >= 2, failures_6h >= 3)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
