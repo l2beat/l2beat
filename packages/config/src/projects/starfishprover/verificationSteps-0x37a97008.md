@@ -27,7 +27,7 @@ shasum -a 256 phase2-282
 # fae64faf8c14aeda28900a58bf138c4cb8da7e190c4b9aec93e666689a8a0000  phase2-282
 ```
 
-4. Compute the final randomness from the hash of Bitcoin block 978520 and drand quicknet round 34480294, the first round after that block's header timestamp (20:44:05 UTC). The tool checks the round's signature against drand's quicknet key. Tacit's closing notice named `phase2-282`, its hash and this block on GitHub at 20:40:50 UTC on 2 December 2026, before drand round 34480294 was released at 20:44:06 UTC (a Bitcoin header timestamp is miner-set, while drand rounds release on a fixed 3-second schedule).
+4. Compute the final randomness from the hash of Bitcoin block 978520 and drand quicknet round 34480294, the first round after that block's 20:44:05 UTC header timestamp. The tool checks the round's signature against drand's quicknet key. Tacit's closing notice named `phase2-282`, its hash and this block on GitHub at 20:40:50 UTC on 2 December 2026, before drand round 34480294 was released at 20:44:06 UTC. A Bitcoin header timestamp is miner-set, while drand rounds release on a fixed 3-second schedule.
 
 ```
 ./tacit-ceremony beacon 0000000000000000000045c787cea7e83e3153616f63aeb069ecdfd994ada214 34480294
