@@ -1,11 +1,9 @@
 // DO NOT MOVE ANYTHING ABOVE THIS LINE BELOW
 import './dotenv'
 
+import { logCrashesBeforeExit } from '@l2beat/backend-tools'
 import express from 'express'
-import {
-  logCrashesBeforeExit,
-  logMemoryPeriodically,
-} from './server/processHealth'
+import { logMemoryPeriodically } from './server/processHealth'
 import { createServer } from './server/server'
 import { getLogger } from './server/utils/logger'
 import { render } from './ssr/ServerEntry'

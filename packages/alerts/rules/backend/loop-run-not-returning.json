@@ -1,0 +1,34 @@
+{
+  "id": "d0897e0f-53dd-5ae6-b65e-c3849f9d9525",
+  "name": "[Backend] Loop run not returning",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A TimeLoop whose run never returns blocks every later run and logs no failure, so its data goes stale in silence.",
+        "// TimeLoop warns once a run has lasted 30 minutes, or 10 intervals if that is longer, and again each time that much passes.",
+        "// A loop that is slow by design shows here too: check duration_ms against what it normally takes. See packages/backend/src/tools/TimeLoop.ts",
+        "FROM l2beat-production-*, l2beat-tvs-production-*, l2beat-update-monitor-prod-*",
+        "| WHERE message.keyword == \"Run still going\"",
+        "| STATS duration_ms = MAX(parameters.durationMs), interval_ms = MAX(parameters.intervalMs), last_seen = MAX(@timestamp) BY service.name.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

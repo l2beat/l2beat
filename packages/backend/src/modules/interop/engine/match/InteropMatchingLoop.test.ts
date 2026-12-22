@@ -119,6 +119,7 @@ describe(InteropMatchingLoop.name, () => {
         getEvents: (type) => eventDb.getEvents(type),
         getEventTypes: () => eventDb.getEventTypes(),
         getEventCount: () => eventDb.getEventCount(),
+        takeEvictedCount: () => 0,
         find: (type, query) => eventDb.find(type, query),
         findAll: (type, query) => eventDb.findAll(type, query),
         findApproximate: (type, query, approximate) =>

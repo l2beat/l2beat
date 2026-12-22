@@ -18,6 +18,73 @@ import { TokenIngestionProcessor } from './TokenIngestionProcessor'
 import type { TokenRelationIngestion } from './TokenRelationIngestion'
 
 describe(TokenIngestionLoop.name, () => {
+  describe(TokenIngestionLoop.prototype.logQueueState.name, () => {
+    // Two summaries in a row: one with an entry pending for two hours, then
+    // an empty queue, which has to log zeros and not leave the fields out.
+    it('logs the count per state, as a warning while an entry has been pending for over an hour', async () => {
+      const logged: unknown[] = []
+      const messages: string[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => {
+              logged.push(entry.parameters)
+              messages.push(entry.message)
+            },
+            flush() {},
+          },
+        ],
+      })
+      const loop = new TokenIngestionLoop(
+        mockObject<Database>({}),
+        mockObject<TokenDatabase>({
+          tokenIngestionQueue: mockObject<TokenDatabase['tokenIngestionQueue']>(
+            {
+              getStateSummary: mockFn()
+                .resolvesToOnce([
+                  {
+                    state: 'pending',
+                    count: 3,
+                    oldestUpdatedAt: UnixTime.now() - 2 * UnixTime.HOUR,
+                  },
+                  { state: 'error', count: 2, oldestUpdatedAt: UnixTime.now() },
+                ])
+                .resolvesToOnce([]),
+            },
+          ),
+        }),
+        mockObject<TokenIngestionProcessor>({}),
+        stubRelationIngestion(),
+        logger,
+        { intervalMs: 60_000 },
+      )
+
+      await loop.logQueueState()
+      await loop.logQueueState()
+
+      expect(messages).toEqual([
+        'Token ingestion entry pending for too long',
+        'Token ingestion queue state',
+      ])
+      expect(logged).toEqual([
+        expect.subset({
+          pending: 3,
+          staged: 0,
+          conflict: 0,
+          error: 2,
+          oldestStagedAgeSeconds: 0,
+        }),
+        expect.subset({ pending: 0, error: 0, oldestPendingAgeSeconds: 0 }),
+      ])
+      const { oldestPendingAgeSeconds } = logged[0] as {
+        oldestPendingAgeSeconds: number
+      }
+      expect(oldestPendingAgeSeconds).toBeGreaterThanOrEqual(7200)
+      expect(oldestPendingAgeSeconds).toBeLessThan(7260)
+    })
+  })
+
   describe(TokenIngestionLoop.prototype.runOnce.name, () => {
     it('runs token relation ingestion before enqueueing and draining', async () => {
       const order: string[] = []

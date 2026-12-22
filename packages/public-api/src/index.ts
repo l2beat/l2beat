@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { getEnv } from '@l2beat/backend-tools'
+import { getEnv, logCrashesBeforeExit } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import {
   createDatabase,
@@ -35,6 +35,7 @@ function main() {
   const env = getEnv()
   const config = getConfig(env)
   const logger = createLogger(env)
+  logCrashesBeforeExit(logger)
   const logQueries = env.boolean('DATABASE_LOG_ENABLED', false)
   const db = logQueries
     ? wrapDatabaseWithQueryNames(

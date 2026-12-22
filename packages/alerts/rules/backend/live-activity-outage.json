@@ -1,0 +1,39 @@
+{
+  "id": "4b93c7d9-fe81-5de7-9bc5-306749f1f359",
+  "name": "[Backend] Live activity outage",
+  "enabled": true,
+  "tags": ["activity"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// No project has stored a live activity block for 5 minutes, so the live activity figures on the website are frozen.",
+        "// Each HeadFollower logs at most once a minute. Look for \"Run failed\" from HeadFollower.",
+        "// The rule waits for 3 runs in a row, about 15 minutes, so it stays quiet while a deploy restarts the backend.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"HeadFollower*\" AND message.keyword == \"Stored live activity blocks\"",
+        "// Without BY, STATS gives one row even when nothing matched, so an outage longer than the window still fires.",
+        "| STATS last_stored = MAX(@timestamp)",
+        "| WHERE last_stored IS NULL OR last_stored < NOW() - 5 minutes"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

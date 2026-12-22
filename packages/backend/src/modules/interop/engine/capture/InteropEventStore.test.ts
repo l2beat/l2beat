@@ -187,6 +187,30 @@ describe(InteropEventStore.name, () => {
     ])
   })
 
+  // A cap of 1 and three events: each event after the first pushes one out.
+  it('counts the events the cap pushed out since it was last asked', async () => {
+    const plugin = makePlugin()
+    const store = makeStore(
+      plugin,
+      {
+        interopEvent: mockObject<Database['interopEvent']>({
+          insertMany: mockFn().resolvesTo(undefined),
+          getUnmatched: mockFn().resolvesTo([]),
+        }),
+      },
+      1,
+    )
+
+    await store.saveNewEvents([
+      makeEvent(plugin, { txHash: '0xa', expiresAt: 1 }),
+      makeEvent(plugin, { txHash: '0xb', expiresAt: 2 }),
+      makeEvent(plugin, { txHash: '0xc', expiresAt: 3 }),
+    ])
+
+    expect(store.takeEvictedCount()).toEqual(2)
+    expect(store.takeEvictedCount()).toEqual(0)
+  })
+
   it('marks derived tx requests as fulfilled and removes them from memory', async () => {
     const plugin = makePlugin()
     const event = makeEvent(plugin)
