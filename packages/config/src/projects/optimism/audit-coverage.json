@@ -5,7 +5,7 @@
     "repository": "sergeyshemyakov/audit-dataset",
     "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
-  "discoveredAt": 1794994625,
+  "discoveredAt": 1797289000,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
@@ -1081,12 +1081,6 @@
       "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
       "blob": "0aaa4e851772572905e7124162a3c4edd5bc0238"
     },
-    "0abffe211c04": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol",
-      "blob": "0abffe211c04fe6119fb28e1be93f0b543e1f587"
-    },
     "0b275caef2fb": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
@@ -1098,6 +1092,12 @@
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/common/StorageAccessible.sol",
       "blob": "0b72714bacc7c6ebe6d72585672b2230e3024852"
+    },
+    "0b992d32d682": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a80a36b5dcec6cd022aac6d60d9059dc5c594050",
+      "path": "packages/contracts-bedrock/src/L1/OptimismPortal2.sol",
+      "blob": "0b992d32d682b39d7c992b4eb50076e44fffff91"
     },
     "0cc89cb39124": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -1111,12 +1111,6 @@
       "path": "packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol",
       "blob": "11522e3740d7cc2ed41fb72e4295656b2f683c85"
     },
-    "11c6ff64ccb8": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol",
-      "blob": "11c6ff64ccb8be5272ac84d04fa2995c96d0c549"
-    },
     "11fa919ac2f0": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
@@ -1128,6 +1122,12 @@
       "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
       "path": "contracts/base/ModuleManager.sol",
       "blob": "127b12e7ee3b714edb81ccb5c16add917574f96f"
+    },
+    "16248a5533ee": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L2/IL2ToL2CrossDomainMessenger.sol",
+      "blob": "16248a5533eeea799acee4e0b7ebaaf80439de95"
     },
     "16a1d377fea0": {
       "repository": "ethereum-optimism/optimism",
@@ -1146,6 +1146,18 @@
       "commit": "7f339a26424c499e7338045da5bab603762727a1",
       "path": "packages/contracts-bedrock/contracts/L1/ResourceMetering.sol",
       "blob": "1ac24cfad012b6a8a0ccf30ffe4feeec831a5225"
+    },
+    "1af639658663": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/L1/SystemConfig.sol",
+      "blob": "1af6396586633b8238bfe7fec27a9dc39651145a"
+    },
+    "1b81193f0802": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/dispute/SuperFaultDisputeGame.sol",
+      "blob": "1b81193f0802c4a16ccafd5cbadee1d6eb3fb2d3"
     },
     "1ba2faa6c37e": {
       "repository": "safe-fndn/safe-smart-account",
@@ -1212,12 +1224,6 @@
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
       "path": "packages/contracts-bedrock/src/libraries/Preinstalls.sol",
       "blob": "2019a49d122b7d5c4d669f2e8b9f1fa3146a2d69"
-    },
-    "206e1ba146f6": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/libraries/DevFeatures.sol",
-      "blob": "206e1ba146f6fd4dac9482514225f667048ad384"
     },
     "2104202e53bf": {
       "repository": "ethereum-optimism/optimism",
@@ -1315,17 +1321,17 @@
       "path": "packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol",
       "blob": "31f8e09a4acabd44e29ee45eb5eced14c54bed7b"
     },
-    "3222d929b963": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
-      "blob": "3222d929b963ff512448824767f89b77c5ebc833"
-    },
     "34c695bc5d58": {
       "repository": "mantle-xyz/mantle-v2",
       "commit": "840fdcb42fe257f1765fa1027480bc3c57ee07c3",
       "path": "packages/contracts-bedrock/contracts/governance/MintManager.sol",
       "blob": "34c695bc5d58b2e3f2935b1b2b3620ec2f0c331e"
+    },
+    "34daa3394822": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/dispute/DelayedWETH.sol",
+      "blob": "34daa3394822eccc7f1b391d79c66af62e4b0b00"
     },
     "35de8a9cd22c": {
       "repository": "mantle-xyz/mantle-v2",
@@ -1458,6 +1464,12 @@
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
       "path": "packages/contracts-bedrock/interfaces/L2/IL2ToL1MessagePasser.sol",
       "blob": "4629dbaba8d09fcacb9ba8b369ec1e2716a0b51b"
+    },
+    "464a01b224d2": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/libraries/DevFeatures.sol",
+      "blob": "464a01b224d2c25579477a1407c6f94a4dbcb8dd"
     },
     "4674b88e3db5": {
       "repository": "ethereum-optimism/optimism",
@@ -1609,11 +1621,29 @@
       "path": "era-contracts/lib/murky/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
       "blob": "5f48a43cce003d238a52069e50aecc6279a147e6"
     },
+    "5fff543de1db": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol",
+      "blob": "5fff543de1db68ff049a4b15d7532b5344cf0699"
+    },
+    "608ee1f08b8f": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
+      "blob": "608ee1f08b8ff3091e1d206697f6f0f500f313af"
+    },
     "60d75c0c84e7": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
       "path": "packages/contracts-bedrock/interfaces/dispute/IBigStepper.sol",
       "blob": "60d75c0c84e7252210df9ccae2fcedf028becf86"
+    },
+    "61e4a9b81e73": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol",
+      "blob": "61e4a9b81e73c8b3e2fc36f084fff45b9d35d2a2"
     },
     "61e6893e171c": {
       "repository": "ethereum-optimism/optimism",
@@ -1651,12 +1681,6 @@
       "path": "contracts/token/ERC20/ERC20.sol",
       "blob": "6858df3a8d894ee55edcd00cff59eaa78fa01de5"
     },
-    "69fe00ad124a": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "7799a2464f23b4e19abd5e29843545f960e677be",
-      "path": "packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol",
-      "blob": "69fe00ad124a87df11ad869a1bd39fdae1587867"
-    },
     "6c066ca7ff06": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
@@ -1668,12 +1692,6 @@
       "commit": "3092fc0a0898af7da45c4c183db70801aa8f005a",
       "path": "system-contracts/contracts/openzeppelin/token/ERC20/IERC20.sol",
       "blob": "6d1bab2a6be9760dbbf85c9e1af413fe780aafbb"
-    },
-    "6f2b16fd4bf1": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/dispute/DelayedWETH.sol",
-      "blob": "6f2b16fd4bf1e3bd7b32db85ac80afc6a044d42c"
     },
     "705bd327b0d6": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1764,6 +1782,12 @@
       "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
       "path": "contracts/utils/introspection/ERC165Checker.sol",
       "blob": "80d020ff7c1d2c73623fa050892d634514c3f869"
+    },
+    "811fcb9f9cf6": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L1/IL1StandardBridge.sol",
+      "blob": "811fcb9f9cf6c8ffacd337a356b2b0ae98365b11"
     },
     "812f2df34619": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1891,6 +1915,12 @@
       "path": "contracts/Safe.sol",
       "blob": "949a25eea38fc4b0f275f24d1bdee69e92cb4545"
     },
+    "9554082eb25a": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/dispute/AnchorStateRegistry.sol",
+      "blob": "9554082eb25a8d4f0053b9524354f9770955e718"
+    },
     "95b70a799ba0": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
@@ -1969,6 +1999,12 @@
       "path": "packages/contracts-bedrock/interfaces/universal/IProxy.sol",
       "blob": "a2c90f80828cb37ce2040e014b368f85551c2f27"
     },
+    "a326c81e1b25": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+      "blob": "a326c81e1b258b33e598a465105011c3d5781869"
+    },
     "a39200a4fcf8": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
@@ -1986,6 +2022,12 @@
       "commit": "840fdcb42fe257f1765fa1027480bc3c57ee07c3",
       "path": "packages/contracts-bedrock/contracts/universal/Proxy.sol",
       "blob": "a4b42eca0705a1e76bafac77a06ce0ccd01353db"
+    },
+    "a4de9bdc3ec8": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L2/IETHLiquidity.sol",
+      "blob": "a4de9bdc3ec80f4f6064b7d5b00e313bbce8b215"
     },
     "a70c37573cf7": {
       "repository": "ethereum-optimism/optimism",
@@ -2101,6 +2143,12 @@
       "path": "packages/contracts-bedrock/src/Safe/LivenessGuard.sol",
       "blob": "b9c6139cd384fdacf1bea77874020c0078c3833a"
     },
+    "bb0fa55ecb05": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol",
+      "blob": "bb0fa55ecb055a5e4e8800be64586aa1cb2545f2"
+    },
     "bcaf6bab5e65": {
       "repository": "ethereum-optimism/optimism",
       "commit": "7799a2464f23b4e19abd5e29843545f960e677be",
@@ -2113,17 +2161,17 @@
       "path": "packages/contracts-bedrock/src/cannon/libraries/MIPS64State.sol",
       "blob": "bce9237d9700625183b4c6962205d4dae1f94c50"
     },
-    "bcf1ac57175a": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "7799a2464f23b4e19abd5e29843545f960e677be",
-      "path": "packages/contracts-bedrock/src/dispute/SuperFaultDisputeGame.sol",
-      "blob": "bcf1ac57175ad227023028639ded489baea52a5b"
-    },
     "bfaeee29b0b3": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
       "path": "contracts/base/GuardManager.sol",
       "blob": "bfaeee29b0b3e1e4fa51e0908c5afaa13e0ee1c8"
+    },
+    "c0d7df14334f": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L1/IBridgeHook.sol",
+      "blob": "c0d7df14334fb6c02f657f776fa33d6394c0d9b0"
     },
     "c2846459370a": {
       "repository": "ethereum-optimism/optimism",
@@ -2148,6 +2196,12 @@
       "commit": "6d415c508be94ef8391ed6525df365452466da76",
       "path": "contracts/utils/Address.sol",
       "blob": "c44dfa17fe9b50a2b694482e06792bde4bb5fd06"
+    },
+    "c5771331b793": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol",
+      "blob": "c5771331b7934dcd2ca6d23fd930e8591fe6fc17"
     },
     "c595287872c9": {
       "repository": "ArbitrumFoundation/governance",
@@ -2196,12 +2250,6 @@
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/base/FallbackManager.sol",
       "blob": "ca992d7ddbf9c38e30faf8b454d5c0fa9049ec3e"
-    },
-    "cb13704a265f": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/L1/SystemConfig.sol",
-      "blob": "cb13704a265f3e351cf3b341500cedf12dba00bc"
     },
     "cc40cc7d2489": {
       "repository": "ethereum-optimism/optimism",
@@ -2377,12 +2425,6 @@
       "path": "contracts/proxies/SafeProxy.sol",
       "blob": "eb21260363a19f1a35ef34e323761e63cf5600e3"
     },
-    "ebbcf794704c": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/dispute/AnchorStateRegistry.sol",
-      "blob": "ebbcf794704cd7dc2169b582e73d05ffbc217e6e"
-    },
     "ecdaad390e86": {
       "repository": "code-423n4/2024-07-optimism",
       "commit": "70556044e5e080930f686c4e5acde420104bb2c4",
@@ -2407,6 +2449,12 @@
       "path": "contracts/token/ERC20/extensions/ERC20Burnable.sol",
       "blob": "eed086e731e44ca2eb26c0c2fdd641967815bb45"
     },
+    "f247ee2a0a47": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol",
+      "blob": "f247ee2a0a47c2ba6e98c6d5b79754438dab557d"
+    },
     "f3b8944f25b1": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
@@ -2419,11 +2467,17 @@
       "path": "contracts/interfaces/draft-IERC1822.sol",
       "blob": "f452b5e34b744cf925b808e42e338e7146b14a8c"
     },
-    "f5392c5a4926": {
+    "f6283d3d16e2": {
       "repository": "ethereum-optimism/optimism",
-      "commit": "8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b",
-      "path": "packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol",
-      "blob": "f5392c5a4926cf3737884fb985724d0121d91817"
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/libraries/BridgeHookTypes.sol",
+      "blob": "f6283d3d16e2ad06339691faf45098fb274197ee"
+    },
+    "f74eb60b054c": {
+      "repository": "ethereum-optimism/optimism",
+      "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+      "path": "packages/contracts-bedrock/src/L1/L1StandardBridge.sol",
+      "blob": "f74eb60b054cd05c722a115d97d30ef888de2d76"
     },
     "f775356ad924": {
       "repository": "ethereum-optimism/optimism",
@@ -2467,12 +2521,6 @@
       "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/ERC165.sol",
       "blob": "fc9b52f1f7cf29f69f82188b03753f4af5fd9517"
     },
-    "fcd06bb65778": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "aeed7033f7f739d8ecd4bd70a42ff09013bbc91e",
-      "path": "packages/contracts-bedrock/src/L1/L1StandardBridge.sol",
-      "blob": "fcd06bb65778dffdbd9cea177a159bd963f07e10"
-    },
     "fdf2d47c7762": {
       "repository": "ethereum-optimism/optimism",
       "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
@@ -2484,12 +2532,6 @@
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
       "path": "era-contracts/lib/murky/lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
       "blob": "fdfe774d635276cb9fbf6e5177ea2c5386091413"
-    },
-    "ff0da5f7990a": {
-      "repository": "ethereum-optimism/optimism",
-      "commit": "378ee24c9ca2e850fdf58154dd80a907877e98df",
-      "path": "packages/contracts-bedrock/src/L1/OptimismPortal2.sol",
-      "blob": "ff0da5f7990ac64f4f1e2ba54d11b59fb4ac114e"
     },
     "ffd027d89d8a": {
       "repository": "mantlenetworkio/mantle",
@@ -2841,740 +2883,6 @@
       "lines": 112,
       "status": "none"
     },
-    "e565cfa17434": {
-      "name": "Clone",
-      "kind": "abstract",
-      "lines": 380,
-      "status": "none"
-    },
-    "28cc2b40fa61": {
-      "name": "LibPosition",
-      "kind": "library",
-      "lines": 190,
-      "status": "identical",
-      "audited": { "object": "62f289b9befc", "lines": [15, 200] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "043c3c292b42": {
-      "name": "LibHash",
-      "kind": "library",
-      "lines": 10,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [168, 177] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "401eb66867f1": {
-      "name": "LibClaim",
-      "kind": "library",
-      "lines": 31,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [118, 144] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "3a8d9764d8a4": {
-      "name": "LibDuration",
-      "kind": "library",
-      "lines": 10,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [152, 161] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "f596c9295bd4": {
-      "name": "LibTimestamp",
-      "kind": "library",
-      "lines": 10,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [184, 193] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "50f26d5b74f2": {
-      "name": "LibClock",
-      "kind": "library",
-      "lines": 41,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [28, 68] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "e9aa0f101d68": {
-      "name": "Types",
-      "kind": "library",
-      "lines": 91,
-      "status": "identical",
-      "audited": { "object": "3c18c4e1bc15", "lines": [6, 96] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-l2-rereview-2026-06",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "3e463bddb22c": {
-      "name": "Hashing",
-      "kind": "library",
-      "lines": 147,
-      "status": "identical",
-      "audited": { "object": "9a1d3ebc1b29", "lines": [10, 139] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-l2-rereview-2026-06",
-        "cantina-interop-portal-2025-04",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05"
-      ]
-    },
-    "13d441dd1b0f": {
-      "name": "RLPWriter",
-      "kind": "library",
-      "lines": 155,
-      "status": "identical",
-      "audited": { "object": "510887ad897c", "lines": [9, 163] },
-      "reports": [
-        "cantina-interop-l2-rereview-2026-06",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "4676b736bef2": {
-      "name": "Encoding",
-      "kind": "library",
-      "lines": 336,
-      "status": "identical",
-      "audited": { "object": "edc9b5a6ea74", "lines": [11, 321] },
-      "reports": [
-        "cantina-interop-l2-rereview-2026-06",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "26ad7b61b37b": {
-      "name": "Math",
-      "kind": "library",
-      "lines": 218,
-      "status": "differs",
-      "audited": { "object": "c6ada8d393fe", "lines": [9, 336] },
-      "reports": [
-        "contracts__audits__2022-10-Checkpoints",
-        "contracts__audits__2022-10-ERC4626"
-      ],
-      "added": [[11, 11], [153, 189], [211, 215]],
-      "removed": [
-        [11, 11, 11],
-        [153, 144, 155],
-        [215, 177, 180],
-        [217, 182, 326]
-      ],
-      "covered": 183
-    },
-    "4185e87640c2": {
-      "name": "LibGameType",
-      "kind": "library",
-      "lines": 10,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [216, 225] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "dad13f394614": {
-      "name": "LibKeccak",
-      "kind": "library",
-      "lines": 380,
-      "status": "none"
-    },
-    "0900421b7dc4": {
-      "name": "LPPMetadataLib",
-      "kind": "library",
-      "lines": 76,
-      "status": "identical",
-      "audited": { "object": "26d0a17edae4", "lines": [20, 95] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "a8ac2aff9c48": {
-      "name": "IPreimageOracle",
-      "kind": "interface",
-      "lines": 111,
-      "status": "identical",
-      "audited": { "object": "3783f94f26a4", "lines": [7, 105] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "722461548a39": {
-      "name": "LocalPreimageKey",
-      "kind": "library",
-      "lines": 16,
-      "status": "identical",
-      "audited": { "object": "8e3574620738", "lines": [138, 153] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "offbeatlabs-incident-response-updates-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "6d4853d36d81": {
-      "name": "IBigStepper",
-      "kind": "interface",
-      "lines": 19,
-      "status": "identical",
-      "audited": { "object": "60d75c0c84e7", "lines": [27, 41] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "5fe8253cda76": {
-      "name": "IOwnable",
-      "kind": "interface",
-      "lines": 15,
-      "status": "identical",
-      "audited": { "object": "78a2a0632a32", "lines": [6, 20] },
-      "reports": [
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "ed326933a23e": {
-      "name": "IAddressManager",
-      "kind": "interface",
-      "lines": 8,
-      "status": "identical",
-      "audited": { "object": "ad59c52e0569", "lines": [8, 15] },
-      "reports": [
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "hashlock-celosuperchainconfig-2026-03",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "e2b40f3d642c": {
-      "name": "IProxyAdmin",
-      "kind": "interface",
-      "lines": 29,
-      "status": "identical",
-      "audited": { "object": "23f9c36c6f9e", "lines": [6, 34] },
-      "reports": [
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "hashlock-celosuperchainconfig-2026-03",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "b5dcc6adafd5": {
-      "name": "IProxyAdminOwnedBase",
-      "kind": "interface",
-      "lines": 11,
-      "status": "identical",
-      "audited": { "object": "b75870f3ae9e", "lines": [6, 16] },
-      "reports": [
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "hashlock-celosuperchainconfig-2026-03",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "28c2fba54f06": {
-      "name": "IInitializable",
-      "kind": "interface",
-      "lines": 3,
-      "status": "identical",
-      "audited": { "object": "a3bb74b82f3a", "lines": [4, 6] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "b667763fb033": {
-      "name": "IDisputeGame",
-      "kind": "interface",
-      "lines": 17,
-      "status": "identical",
-      "audited": { "object": "faa98e95c6b4", "lines": [7, 23] },
-      "reports": [
-        "cantina-opcmv2-2026-06",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "803ad8f660e7": {
-      "name": "IReinitializableBase",
-      "kind": "interface",
-      "lines": 8,
-      "status": "identical",
-      "audited": { "object": "d6d096a743bb", "lines": [4, 11] },
-      "reports": [
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "7d1791449349": {
-      "name": "LibGameId",
-      "kind": "library",
-      "lines": 37,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [83, 111] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "c957ce169cf6": {
-      "name": "IDisputeGameFactory",
-      "kind": "interface",
-      "lines": 71,
-      "status": "identical",
-      "audited": { "object": "a70c37573cf7", "lines": [9, 63] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "e60933e352ce": {
-      "name": "IResourceMetering",
-      "kind": "interface",
-      "lines": 24,
-      "status": "identical",
-      "audited": { "object": "1c5a5174b333", "lines": [4, 27] },
-      "reports": [
-        "cantina-base-200ms-blocks-2026-10",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "spearbit-safersafes-2025-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "9e1f6b2ac65d": {
-      "name": "ISuperchainConfig",
-      "kind": "interface",
-      "lines": 31,
-      "status": "identical",
-      "audited": { "object": "0909f3a5d633", "lines": [6, 36] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "hashlock-celosuperchainconfig-2026-03"
-      ]
-    },
-    "aeca468ac7c5": {
-      "name": "ISystemConfig",
-      "kind": "interface",
-      "lines": 104,
-      "status": "identical",
-      "audited": { "object": "11522e3740d7", "lines": [8, 110] },
-      "reports": ["cantina-upgrade20-2026-08", "cantina-upgrade21-2026-11"]
-    },
-    "9f38f3086c8f": {
-      "name": "IAnchorStateRegistry",
-      "kind": "interface",
-      "lines": 49,
-      "status": "identical",
-      "audited": { "object": "bcaf6bab5e65", "lines": [11, 56] },
-      "reports": ["cantina-opcmv2-2026-06", "cantina-upgrade20-2026-08"]
-    },
-    "3aa811a41203": {
-      "name": "IDelayedWETH",
-      "kind": "interface",
-      "lines": 58,
-      "status": "identical",
-      "audited": { "object": "69fe00ad124a", "lines": [8, 65] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08"
-      ]
-    },
-    "59c1837f9107": {
-      "name": "FixedPointMathLib",
-      "kind": "library",
-      "lines": 1069,
-      "status": "differs",
-      "audited": { "object": "d71da6d8ab30", "lines": [7, 1167] },
-      "reports": ["xuwinnie-solady-cbrt-proof"],
-      "added": [
-        [351, 351],
-        [372, 372],
-        [382, 382],
-        [405, 405],
-        [407, 418],
-        [433, 486],
-        [490, 493],
-        [495, 496],
-        [526, 526],
-        [530, 530],
-        [540, 540],
-        [544, 544],
-        [595, 595],
-        [689, 696],
-        [701, 713],
-        [724, 724],
-        [889, 889],
-        [897, 897]
-      ],
-      "removed": [
-        [351, 355, 355],
-        [372, 376, 376],
-        [382, 386, 386],
-        [405, 409, 417],
-        [407, 419, 421],
-        [432, 435, 442],
-        [485, 444, 484],
-        [501, 489, 513],
-        [525, 538, 538],
-        [526, 540, 540],
-        [530, 544, 544],
-        [539, 553, 553],
-        [540, 555, 555],
-        [544, 559, 559],
-        [568, 583, 590],
-        [595, 618, 618],
-        [689, 712, 722],
-        [701, 727, 751],
-        [720, 758, 758],
-        [724, 763, 763],
-        [889, 928, 928],
-        [897, 936, 936],
-        [900, 939, 946],
-        [974, 1017, 1065]
-      ],
-      "covered": 995
-    },
-    "a2abc9923bbe": {
-      "name": "LibVMStatus",
-      "kind": "library",
-      "lines": 10,
-      "status": "identical",
-      "audited": { "object": "fdf2d47c7762", "lines": [200, 209] },
-      "reports": [
-        "base-mt64cannon-2025-02",
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "code4rena-superchain-2024-08",
-        "milotruck-deputypausemodule-2025-01",
-        "radiantlabs-deputypausemodule-2024-12",
-        "sherlock-fault-proofs-2024-06",
-        "spearbit-fault-proofs-no-mips-2024-08",
-        "spearbit-mt-cannon-2025-02",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05",
-        "spearbit-verify-opcm-2025-07"
-      ]
-    },
-    "e304276af8e0": {
-      "name": "VMStatuses",
-      "kind": "library",
-      "lines": 13,
-      "status": "identical",
-      "audited": { "object": "8e3574620738", "lines": [122, 134] },
-      "reports": [
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11"
-      ]
-    },
-    "26dfb415c242": {
-      "name": "SuperFaultDisputeGame",
-      "kind": "contract",
-      "lines": 1211,
-      "status": "identical",
-      "audited": { "object": "bcf1ac57175a", "lines": [69, 1338] },
-      "reports": ["cantina-upgrade20-2026-08"]
-    },
     "ecedf963bc64": {
       "name": "Address",
       "kind": "library",
@@ -3618,6 +2926,25 @@
       "status": "identical",
       "audited": { "object": "8a405913baad", "lines": [9, 28] },
       "reports": ["sherlock-fault-proofs-2024-06"]
+    },
+    "26ad7b61b37b": {
+      "name": "Math",
+      "kind": "library",
+      "lines": 218,
+      "status": "differs",
+      "audited": { "object": "c6ada8d393fe", "lines": [9, 336] },
+      "reports": [
+        "contracts__audits__2022-10-Checkpoints",
+        "contracts__audits__2022-10-ERC4626"
+      ],
+      "added": [[11, 11], [153, 189], [211, 215]],
+      "removed": [
+        [11, 11, 11],
+        [153, 144, 155],
+        [215, 177, 180],
+        [217, 182, 326]
+      ],
+      "covered": 183
     },
     "9b73a9b5c9f6": {
       "name": "Burner",
@@ -3697,6 +3024,62 @@
       ],
       "covered": 151
     },
+    "5fe8253cda76": {
+      "name": "IOwnable",
+      "kind": "interface",
+      "lines": 15,
+      "status": "identical",
+      "audited": { "object": "78a2a0632a32", "lines": [6, 20] },
+      "reports": [
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
+      ]
+    },
+    "ed326933a23e": {
+      "name": "IAddressManager",
+      "kind": "interface",
+      "lines": 8,
+      "status": "identical",
+      "audited": { "object": "ad59c52e0569", "lines": [8, 15] },
+      "reports": [
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "hashlock-celosuperchainconfig-2026-03",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "e2b40f3d642c": {
+      "name": "IProxyAdmin",
+      "kind": "interface",
+      "lines": 29,
+      "status": "identical",
+      "audited": { "object": "23f9c36c6f9e", "lines": [6, 34] },
+      "reports": [
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "hashlock-celosuperchainconfig-2026-03",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
     "e59a41a9002d": {
       "name": "Storage",
       "kind": "library",
@@ -3718,13 +3101,37 @@
         "spearbit-upgrade16-2025-05"
       ]
     },
-    "bbe606f024e0": {
+    "e60933e352ce": {
+      "name": "IResourceMetering",
+      "kind": "interface",
+      "lines": 24,
+      "status": "identical",
+      "audited": { "object": "1c5a5174b333", "lines": [4, 27] },
+      "reports": [
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-safersafes-2025-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "42b732e2cb98": {
       "name": "Constants",
       "kind": "library",
-      "lines": 66,
+      "lines": 85,
       "status": "identical",
-      "audited": { "object": "d2a1a5d53e62", "lines": [11, 76] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "a326c81e1b25", "lines": [11, 95] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "e94fdead2835": {
       "name": "ProxyAdminOwnedBase",
@@ -3774,6 +3181,140 @@
         "spearbit-upgrade16-2025-05"
       ]
     },
+    "b5dcc6adafd5": {
+      "name": "IProxyAdminOwnedBase",
+      "kind": "interface",
+      "lines": 11,
+      "status": "identical",
+      "audited": { "object": "b75870f3ae9e", "lines": [6, 16] },
+      "reports": [
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "hashlock-celosuperchainconfig-2026-03",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "803ad8f660e7": {
+      "name": "IReinitializableBase",
+      "kind": "interface",
+      "lines": 8,
+      "status": "identical",
+      "audited": { "object": "d6d096a743bb", "lines": [4, 11] },
+      "reports": [
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "cb83c093097b": {
+      "name": "BridgeHookTypes",
+      "kind": "library",
+      "lines": 45,
+      "status": "identical",
+      "audited": { "object": "f6283d3d16e2", "lines": [6, 50] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "9722283106c3": {
+      "name": "IBridgeHook",
+      "kind": "interface",
+      "lines": 11,
+      "status": "identical",
+      "audited": { "object": "c0d7df14334f", "lines": [6, 11] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "28c2fba54f06": {
+      "name": "IInitializable",
+      "kind": "interface",
+      "lines": 3,
+      "status": "identical",
+      "audited": { "object": "a3bb74b82f3a", "lines": [4, 6] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "f596c9295bd4": {
+      "name": "LibTimestamp",
+      "kind": "library",
+      "lines": 10,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [184, 193] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "4185e87640c2": {
+      "name": "LibGameType",
+      "kind": "library",
+      "lines": 10,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [216, 225] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
     "3c463adb397f": {
       "name": "LibPosition",
       "kind": "library",
@@ -3798,6 +3339,73 @@
         "spearbit-u16a-2025-09",
         "spearbit-upgrade16-2025-05",
         "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "043c3c292b42": {
+      "name": "LibHash",
+      "kind": "library",
+      "lines": 10,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [168, 177] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "401eb66867f1": {
+      "name": "LibClaim",
+      "kind": "library",
+      "lines": 31,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [118, 144] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "b667763fb033": {
+      "name": "IDisputeGame",
+      "kind": "interface",
+      "lines": 17,
+      "status": "identical",
+      "audited": { "object": "faa98e95c6b4", "lines": [7, 23] },
+      "reports": [
+        "cantina-opcmv2-2026-06",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
       ]
     },
     "b17c95d0eccc": {
@@ -3827,6 +3435,22 @@
         "spearbit-verify-opcm-2025-07"
       ]
     },
+    "c957ce169cf6": {
+      "name": "IDisputeGameFactory",
+      "kind": "interface",
+      "lines": 71,
+      "status": "identical",
+      "audited": { "object": "a70c37573cf7", "lines": [9, 63] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
+      ]
+    },
     "40be5d862f0b": {
       "name": "ISuperchainConfig",
       "kind": "interface",
@@ -3835,21 +3459,50 @@
       "audited": { "object": "87f61e1d1015", "lines": [6, 37] },
       "reports": ["cantina-upgrade21-2026-11", "cantina-upgrade22-2026-11"]
     },
-    "9eaea1f2d8cf": {
+    "497403315aa4": {
       "name": "IAnchorStateRegistry",
       "kind": "interface",
-      "lines": 49,
+      "lines": 58,
       "status": "identical",
-      "audited": { "object": "11c6ff64ccb8", "lines": [11, 56] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "f247ee2a0a47", "lines": [11, 64] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
-    "09969954cf65": {
-      "name": "IOptimismPortal2",
+    "e9aa0f101d68": {
+      "name": "Types",
+      "kind": "library",
+      "lines": 91,
+      "status": "identical",
+      "audited": { "object": "3c18c4e1bc15", "lines": [6, 96] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-l2-rereview-2026-06",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "e3d3d6469bb1": {
+      "name": "ISystemConfig",
       "kind": "interface",
       "lines": 109,
       "status": "identical",
-      "audited": { "object": "0abffe211c04", "lines": [14, 107] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "c5771331b793", "lines": [8, 115] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "92a4f871b15b": {
+      "name": "IOptimismPortal2",
+      "kind": "interface",
+      "lines": 126,
+      "status": "identical",
+      "audited": { "object": "61e4a9b81e73", "lines": [16, 130] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "8de21e1b94f2": {
       "name": "IETHLockbox",
@@ -3859,13 +3512,39 @@
       "audited": { "object": "95b70a799ba0", "lines": [10, 39] },
       "reports": ["cantina-upgrade21-2026-11", "cantina-upgrade22-2026-11"]
     },
-    "e2a0c416952f": {
+    "bc7b4bbba5f3": {
       "name": "DelayedWETH",
       "kind": "contract",
-      "lines": 111,
+      "lines": 166,
       "status": "identical",
-      "audited": { "object": "6f2b16fd4bf1", "lines": [25, 135] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "34daa3394822", "lines": [27, 192] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "0900421b7dc4": {
+      "name": "LPPMetadataLib",
+      "kind": "library",
+      "lines": 76,
+      "status": "identical",
+      "audited": { "object": "26d0a17edae4", "lines": [20, 95] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
     },
     "fe0a638f2551": {
       "name": "PreimageKeyLib",
@@ -3883,6 +3562,12 @@
         "spearbit-u16a-2025-09",
         "spearbit-upgrade16-2025-05"
       ]
+    },
+    "dad13f394614": {
+      "name": "LibKeccak",
+      "kind": "library",
+      "lines": 380,
+      "status": "none"
     },
     "f808e23cc55e": {
       "name": "PreimageOracle",
@@ -4017,21 +3702,13 @@
       "audited": { "object": "9e4341e1ef4d", "lines": [31, 42] },
       "reports": ["cantina-upgrade21-2026-11", "cantina-upgrade22-2026-11"]
     },
-    "c2681a8ee353": {
+    "4772b0a9fc64": {
       "name": "SystemConfig",
       "kind": "contract",
-      "lines": 567,
+      "lines": 596,
       "status": "identical",
-      "audited": { "object": "cb13704a265f", "lines": [24, 587] },
-      "reports": ["cantina-upgrade21-2026-11"]
-    },
-    "c2604c37f449": {
-      "name": "AnchorStateRegistry",
-      "kind": "contract",
-      "lines": 356,
-      "status": "identical",
-      "audited": { "object": "ebbcf794704c", "lines": [25, 377] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "1af639658663", "lines": [24, 616] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "65bd70d23455": {
       "name": "EnumerableSet",
@@ -4141,6 +3818,51 @@
         "trust-superchainconfig-upgrade-2024-01"
       ]
     },
+    "3e463bddb22c": {
+      "name": "Hashing",
+      "kind": "library",
+      "lines": 147,
+      "status": "identical",
+      "audited": { "object": "9a1d3ebc1b29", "lines": [10, 139] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-l2-rereview-2026-06",
+        "cantina-interop-portal-2025-04",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05"
+      ]
+    },
+    "13d441dd1b0f": {
+      "name": "RLPWriter",
+      "kind": "library",
+      "lines": 155,
+      "status": "identical",
+      "audited": { "object": "510887ad897c", "lines": [9, 163] },
+      "reports": [
+        "cantina-interop-l2-rereview-2026-06",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
+      ]
+    },
+    "4676b736bef2": {
+      "name": "Encoding",
+      "kind": "library",
+      "lines": 336,
+      "status": "identical",
+      "audited": { "object": "edc9b5a6ea74", "lines": [11, 321] },
+      "reports": [
+        "cantina-interop-l2-rereview-2026-06",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
+      ]
+    },
     "aa01be4df73a": {
       "name": "SafeCall",
       "kind": "library",
@@ -4157,37 +3879,59 @@
       "audited": { "object": "ae0881b4bcb8", "lines": [89, 468] },
       "reports": ["cantina-upgrade21-2026-11", "cantina-upgrade22-2026-11"]
     },
-    "461e2043f644": {
+    "41431e9eb2a9": {
       "name": "DevFeatures",
       "kind": "library",
-      "lines": 42,
+      "lines": 39,
       "status": "identical",
-      "audited": { "object": "206e1ba146f6", "lines": [30, 72] },
-      "reports": ["cantina-upgrade20-2026-08", "cantina-upgrade21-2026-11"]
+      "audited": { "object": "464a01b224d2", "lines": [33, 73] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
-    "74d4d553f902": {
+    "91efba68ef78": {
       "name": "Predeploys",
       "kind": "library",
-      "lines": 645,
+      "lines": 663,
       "status": "identical",
-      "audited": { "object": "3222d929b963", "lines": [11, 647] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "608ee1f08b8f", "lines": [11, 665] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
-    "36c0aeb6fbe7": {
+    "07511f3dca3e": {
+      "name": "IL2ToL2CrossDomainMessenger",
+      "kind": "interface",
+      "lines": 162,
+      "status": "identical",
+      "audited": { "object": "16248a5533ee", "lines": [9, 163] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "2857de9dda5e": {
+      "name": "IETHLiquidity",
+      "kind": "interface",
+      "lines": 21,
+      "status": "identical",
+      "audited": { "object": "a4de9bdc3ec8", "lines": [4, 24] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "e004d6d4e7d2": {
       "name": "L1CrossDomainMessenger",
       "kind": "contract",
-      "lines": 131,
-      "status": "identical",
-      "audited": { "object": "f5392c5a4926", "lines": [24, 154] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "lines": 206,
+      "status": "differs",
+      "audited": { "object": "5fff543de1db", "lines": [27, 238] },
+      "reports": ["cantina-upgrade22-2026-11"],
+      "added": [[37, 37]],
+      "removed": [[37, 37, 37]],
+      "covered": 205
     },
-    "b01b28d1cc24": {
+    "6983fdc53c38": {
       "name": "ETHLockbox",
       "kind": "contract",
-      "lines": 214,
-      "status": "identical",
+      "lines": 217,
+      "status": "differs",
       "audited": { "object": "cfd7cf9055ef", "lines": [23, 245] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "reports": ["cantina-upgrade21-2026-11"],
+      "added": [[60, 60], [182, 183]],
+      "removed": [[60, 60, 60]],
+      "covered": 215
     },
     "e96550f77085": {
       "name": "ApproveLike",
@@ -4213,6 +3957,252 @@
       "added": [[12, 12]],
       "removed": [[12, 13, 13]],
       "covered": 36
+    },
+    "e565cfa17434": {
+      "name": "Clone",
+      "kind": "abstract",
+      "lines": 380,
+      "status": "none"
+    },
+    "3a8d9764d8a4": {
+      "name": "LibDuration",
+      "kind": "library",
+      "lines": 10,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [152, 161] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "50f26d5b74f2": {
+      "name": "LibClock",
+      "kind": "library",
+      "lines": 41,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [28, 68] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "a8ac2aff9c48": {
+      "name": "IPreimageOracle",
+      "kind": "interface",
+      "lines": 111,
+      "status": "identical",
+      "audited": { "object": "3783f94f26a4", "lines": [7, 105] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "722461548a39": {
+      "name": "LocalPreimageKey",
+      "kind": "library",
+      "lines": 16,
+      "status": "identical",
+      "audited": { "object": "8e3574620738", "lines": [138, 153] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "offbeatlabs-incident-response-updates-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "6d4853d36d81": {
+      "name": "IBigStepper",
+      "kind": "interface",
+      "lines": 19,
+      "status": "identical",
+      "audited": { "object": "60d75c0c84e7", "lines": [27, 41] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "9601f1f48fdc": {
+      "name": "IDelayedWETH",
+      "kind": "interface",
+      "lines": 64,
+      "status": "identical",
+      "audited": { "object": "bb0fa55ecb05", "lines": [8, 71] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "59c1837f9107": {
+      "name": "FixedPointMathLib",
+      "kind": "library",
+      "lines": 1069,
+      "status": "differs",
+      "audited": { "object": "d71da6d8ab30", "lines": [7, 1167] },
+      "reports": ["xuwinnie-solady-cbrt-proof"],
+      "added": [
+        [351, 351],
+        [372, 372],
+        [382, 382],
+        [405, 405],
+        [407, 418],
+        [433, 486],
+        [490, 493],
+        [495, 496],
+        [526, 526],
+        [530, 530],
+        [540, 540],
+        [544, 544],
+        [595, 595],
+        [689, 696],
+        [701, 713],
+        [724, 724],
+        [889, 889],
+        [897, 897]
+      ],
+      "removed": [
+        [351, 355, 355],
+        [372, 376, 376],
+        [382, 386, 386],
+        [405, 409, 417],
+        [407, 419, 421],
+        [432, 435, 442],
+        [485, 444, 484],
+        [501, 489, 513],
+        [525, 538, 538],
+        [526, 540, 540],
+        [530, 544, 544],
+        [539, 553, 553],
+        [540, 555, 555],
+        [544, 559, 559],
+        [568, 583, 590],
+        [595, 618, 618],
+        [689, 712, 722],
+        [701, 727, 751],
+        [720, 758, 758],
+        [724, 763, 763],
+        [889, 928, 928],
+        [897, 936, 936],
+        [900, 939, 946],
+        [974, 1017, 1065]
+      ],
+      "covered": 995
+    },
+    "a2abc9923bbe": {
+      "name": "LibVMStatus",
+      "kind": "library",
+      "lines": 10,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [200, 209] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "sherlock-fault-proofs-2024-06",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "e304276af8e0": {
+      "name": "VMStatuses",
+      "kind": "library",
+      "lines": 13,
+      "status": "identical",
+      "audited": { "object": "8e3574620738", "lines": [122, 134] },
+      "reports": [
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11"
+      ]
+    },
+    "c3953ad0d5ab": {
+      "name": "SuperFaultDisputeGame",
+      "kind": "contract",
+      "lines": 1212,
+      "status": "identical",
+      "audited": { "object": "1b81193f0802", "lines": [69, 1339] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "d768b8759414": {
       "name": "Context",
@@ -4384,6 +4374,21 @@
         "spearbit-upgrade16-2025-05"
       ]
     },
+    "9e1f6b2ac65d": {
+      "name": "ISuperchainConfig",
+      "kind": "interface",
+      "lines": 31,
+      "status": "identical",
+      "audited": { "object": "0909f3a5d633", "lines": [6, 36] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "hashlock-celosuperchainconfig-2026-03"
+      ]
+    },
     "1bc80c4939df": {
       "name": "ISystemConfig",
       "kind": "interface",
@@ -4490,6 +4495,75 @@
       "added": [[12, 12]],
       "removed": [[12, 12, 12]],
       "covered": 121
+    },
+    "28cc2b40fa61": {
+      "name": "LibPosition",
+      "kind": "library",
+      "lines": 190,
+      "status": "identical",
+      "audited": { "object": "62f289b9befc", "lines": [15, 200] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "7d1791449349": {
+      "name": "LibGameId",
+      "kind": "library",
+      "lines": 37,
+      "status": "identical",
+      "audited": { "object": "fdf2d47c7762", "lines": [83, 111] },
+      "reports": [
+        "base-mt64cannon-2025-02",
+        "cantina-base-200ms-blocks-2026-10",
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "code4rena-superchain-2024-08",
+        "milotruck-deputypausemodule-2025-01",
+        "radiantlabs-deputypausemodule-2024-12",
+        "spearbit-fault-proofs-no-mips-2024-08",
+        "spearbit-mt-cannon-2025-02",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "aeca468ac7c5": {
+      "name": "ISystemConfig",
+      "kind": "interface",
+      "lines": 104,
+      "status": "identical",
+      "audited": { "object": "11522e3740d7", "lines": [8, 110] },
+      "reports": ["cantina-upgrade20-2026-08", "cantina-upgrade21-2026-11"]
+    },
+    "9f38f3086c8f": {
+      "name": "IAnchorStateRegistry",
+      "kind": "interface",
+      "lines": 49,
+      "status": "identical",
+      "audited": { "object": "bcaf6bab5e65", "lines": [11, 56] },
+      "reports": ["cantina-opcmv2-2026-06", "cantina-upgrade20-2026-08"]
     },
     "33ef007036da": {
       "name": "SuperPermissionedDisputeGame",
@@ -5384,6 +5458,14 @@
       "audited": { "object": "949a25eea38f", "lines": [33, 465] },
       "reports": ["certora-safe-library-contracts-1-4-1"]
     },
+    "bbe606f024e0": {
+      "name": "Constants",
+      "kind": "library",
+      "lines": 66,
+      "status": "identical",
+      "audited": { "object": "d2a1a5d53e62", "lines": [11, 76] },
+      "reports": ["cantina-upgrade21-2026-11"]
+    },
     "d2b00ac101a0": {
       "name": "SuperchainConfig",
       "kind": "contract",
@@ -5429,23 +5511,6 @@
         "openzeppelin-zksync-fee-model-token-bridge-2023-03"
       ]
     },
-    "aeebc2fe3441": {
-      "name": "SafeCall",
-      "kind": "library",
-      "lines": 163,
-      "status": "identical",
-      "audited": { "object": "d92130fd5143", "lines": [6, 155] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-upgrade16-2025-05"
-      ]
-    },
     "e950fe694422": {
       "name": "ERC165Checker",
       "kind": "library",
@@ -5476,16 +5541,13 @@
         "spearbit-upgrade16-2025-05"
       ]
     },
-    "6a1ed4d6f29f": {
+    "ea01d91ed857": {
       "name": "L1StandardBridge",
       "kind": "contract",
-      "lines": 327,
-      "status": "differs",
-      "audited": { "object": "fcd06bb65778", "lines": [28, 318] },
-      "reports": ["cantina-u17-2025-10"],
-      "added": [[53, 53]],
-      "removed": [[53, 53, 53]],
-      "covered": 326
+      "lines": 336,
+      "status": "identical",
+      "audited": { "object": "f74eb60b054c", "lines": [29, 329] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "ebca5f58c1a4": {
       "name": "TransferHelper",
@@ -5812,13 +5874,48 @@
         "zellic-scroll-bridge-rollup-audit-2023-05"
       ]
     },
-    "8aded7c5ac18": {
+    "80d20dd9cf4f": {
+      "name": "IStandardBridge",
+      "kind": "interface",
+      "lines": 61,
+      "status": "identical",
+      "audited": { "object": "9afa315777a0", "lines": [6, 63] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-opcmv2-2026-06",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "cantina-upgrade22-2026-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-verify-opcm-2025-07"
+      ]
+    },
+    "f74f9e2009c5": {
+      "name": "IL1StandardBridge",
+      "kind": "interface",
+      "lines": 69,
+      "status": "identical",
+      "audited": { "object": "811fcb9f9cf6", "lines": [11, 71] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "45ae976cc084": {
       "name": "OptimismPortal2",
       "kind": "contract",
-      "lines": 823,
+      "lines": 993,
       "status": "identical",
-      "audited": { "object": "ff0da5f7990a", "lines": [38, 858] },
-      "reports": ["cantina-upgrade21-2026-11"]
+      "audited": { "object": "0b992d32d682", "lines": [41, 1038] },
+      "reports": ["cantina-upgrade22-2026-11"]
+    },
+    "35046cb2e1ec": {
+      "name": "AnchorStateRegistry",
+      "kind": "contract",
+      "lines": 426,
+      "status": "identical",
+      "audited": { "object": "9554082eb25a", "lines": [25, 444] },
+      "reports": ["cantina-upgrade22-2026-11"]
     },
     "7f6263045100": {
       "name": "LibClone",
@@ -5890,6 +5987,23 @@
       "reports": [
         "secure3-mantle-v2-public-contest-2024-04",
         "secure3-mantle-v2-public-contest-final-2024-05"
+      ]
+    },
+    "aeebc2fe3441": {
+      "name": "SafeCall",
+      "kind": "library",
+      "lines": 163,
+      "status": "identical",
+      "audited": { "object": "d92130fd5143", "lines": [6, 155] },
+      "reports": [
+        "cantina-custom-gas-token-2025-11",
+        "cantina-interop-portal-2025-04",
+        "cantina-u17-2025-10",
+        "cantina-u18-2026-01",
+        "cantina-upgrade20-2026-08",
+        "cantina-upgrade21-2026-11",
+        "spearbit-u16a-2025-09",
+        "spearbit-upgrade16-2025-05"
       ]
     },
     "cf5fe7b9b37e": {
@@ -6305,25 +6419,6 @@
       "status": "identical",
       "audited": { "object": "2002a7929b46", "lines": [21, 189] },
       "reports": ["cantina-upgrade22-2026-11"]
-    },
-    "80d20dd9cf4f": {
-      "name": "IStandardBridge",
-      "kind": "interface",
-      "lines": 61,
-      "status": "identical",
-      "audited": { "object": "9afa315777a0", "lines": [6, 63] },
-      "reports": [
-        "cantina-custom-gas-token-2025-11",
-        "cantina-interop-portal-2025-04",
-        "cantina-opcmv2-2026-06",
-        "cantina-u17-2025-10",
-        "cantina-u18-2026-01",
-        "cantina-upgrade20-2026-08",
-        "cantina-upgrade21-2026-11",
-        "cantina-upgrade22-2026-11",
-        "spearbit-u16a-2025-09",
-        "spearbit-verify-opcm-2025-07"
-      ]
     },
     "ebc961a8bd34": {
       "name": "L2ContractsManagerTypes",
@@ -6775,47 +6870,6 @@
       "@eth-optimism/contracts/iOVM/bridge/tokens/iOVM_L2ERC20Bridge.sol"
     ],
     "370e99cf5cac": ["contracts/l1/L1DAITokenBridge.sol"],
-    "e565cfa17434": ["lib/solady/src/utils/Clone.sol"],
-    "28cc2b40fa61": ["src/dispute/lib/LibPosition.sol"],
-    "043c3c292b42": ["src/dispute/lib/LibUDT.sol"],
-    "401eb66867f1": ["src/dispute/lib/LibUDT.sol"],
-    "3a8d9764d8a4": ["src/dispute/lib/LibUDT.sol"],
-    "f596c9295bd4": ["src/dispute/lib/LibUDT.sol"],
-    "50f26d5b74f2": ["src/dispute/lib/LibUDT.sol"],
-    "e9aa0f101d68": ["src/libraries/Types.sol"],
-    "3e463bddb22c": ["src/libraries/Hashing.sol"],
-    "13d441dd1b0f": ["src/libraries/rlp/RLPWriter.sol"],
-    "4676b736bef2": ["src/libraries/Encoding.sol"],
-    "26ad7b61b37b": [
-      "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
-    ],
-    "4185e87640c2": ["src/dispute/lib/LibUDT.sol"],
-    "dad13f394614": ["lib/lib-keccak/contracts/lib/LibKeccak.sol"],
-    "0900421b7dc4": ["src/cannon/libraries/CannonTypes.sol"],
-    "a8ac2aff9c48": ["interfaces/cannon/IPreimageOracle.sol"],
-    "722461548a39": ["src/dispute/lib/Types.sol"],
-    "6d4853d36d81": ["interfaces/dispute/IBigStepper.sol"],
-    "5fe8253cda76": ["interfaces/universal/IOwnable.sol"],
-    "ed326933a23e": ["interfaces/legacy/IAddressManager.sol"],
-    "e2b40f3d642c": ["interfaces/universal/IProxyAdmin.sol"],
-    "b5dcc6adafd5": [
-      "interfaces/L1/IProxyAdminOwnedBase.sol",
-      "interfaces/universal/IProxyAdminOwnedBase.sol"
-    ],
-    "28c2fba54f06": ["interfaces/dispute/IInitializable.sol"],
-    "b667763fb033": ["interfaces/dispute/IDisputeGame.sol"],
-    "803ad8f660e7": ["interfaces/universal/IReinitializableBase.sol"],
-    "7d1791449349": ["src/dispute/lib/LibUDT.sol"],
-    "c957ce169cf6": ["interfaces/dispute/IDisputeGameFactory.sol"],
-    "e60933e352ce": ["interfaces/L1/IResourceMetering.sol"],
-    "9e1f6b2ac65d": ["interfaces/L1/ISuperchainConfig.sol"],
-    "aeca468ac7c5": ["interfaces/L1/ISystemConfig.sol"],
-    "9f38f3086c8f": ["interfaces/dispute/IAnchorStateRegistry.sol"],
-    "3aa811a41203": ["interfaces/dispute/IDelayedWETH.sol"],
-    "59c1837f9107": ["lib/solady/src/utils/FixedPointMathLib.sol"],
-    "a2abc9923bbe": ["src/dispute/lib/LibUDT.sol"],
-    "e304276af8e0": ["src/dispute/lib/Types.sol"],
-    "26dfb415c242": ["src/dispute/SuperFaultDisputeGame.sol"],
     "ecedf963bc64": ["lib/openzeppelin-contracts/contracts/utils/Address.sol"],
     "b0006e2cedea": [
       "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
@@ -6825,24 +6879,49 @@
     ],
     "727591669b8c": ["lib/solmate/src/utils/FixedPointMathLib.sol"],
     "7d6554b6cb64": ["src/libraries/Arithmetic.sol"],
+    "26ad7b61b37b": [
+      "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+    ],
     "9b73a9b5c9f6": ["src/libraries/Burn.sol"],
     "433c37b5a737": ["src/libraries/Burn.sol"],
     "2d60ee7f3ed2": ["src/L1/ResourceMetering.sol"],
     "d44c0cfb8c85": ["src/libraries/Constants.sol"],
     "3f3d60f9e37d": ["src/universal/Proxy.sol"],
+    "5fe8253cda76": ["interfaces/universal/IOwnable.sol"],
+    "ed326933a23e": ["interfaces/legacy/IAddressManager.sol"],
+    "e2b40f3d642c": ["interfaces/universal/IProxyAdmin.sol"],
     "e59a41a9002d": ["src/libraries/Storage.sol"],
-    "bbe606f024e0": ["src/libraries/Constants.sol"],
+    "e60933e352ce": ["interfaces/L1/IResourceMetering.sol"],
+    "42b732e2cb98": ["src/libraries/Constants.sol"],
     "e94fdead2835": ["src/universal/ProxyAdminOwnedBase.sol"],
     "498007571a41": ["src/universal/ReinitializableBase.sol"],
     "34e3ca2fb900": ["src/universal/WETH98.sol"],
+    "b5dcc6adafd5": [
+      "interfaces/L1/IProxyAdminOwnedBase.sol",
+      "interfaces/universal/IProxyAdminOwnedBase.sol"
+    ],
+    "803ad8f660e7": ["interfaces/universal/IReinitializableBase.sol"],
+    "cb83c093097b": ["src/libraries/BridgeHookTypes.sol"],
+    "9722283106c3": ["interfaces/L1/IBridgeHook.sol"],
+    "28c2fba54f06": ["interfaces/dispute/IInitializable.sol"],
+    "f596c9295bd4": ["src/dispute/lib/LibUDT.sol"],
+    "4185e87640c2": ["src/dispute/lib/LibUDT.sol"],
     "3c463adb397f": ["src/dispute/lib/LibPosition.sol"],
+    "043c3c292b42": ["src/dispute/lib/LibUDT.sol"],
+    "401eb66867f1": ["src/dispute/lib/LibUDT.sol"],
+    "b667763fb033": ["interfaces/dispute/IDisputeGame.sol"],
     "b17c95d0eccc": ["src/dispute/lib/LibUDT.sol"],
+    "c957ce169cf6": ["interfaces/dispute/IDisputeGameFactory.sol"],
     "40be5d862f0b": ["interfaces/L1/ISuperchainConfig.sol"],
-    "9eaea1f2d8cf": ["interfaces/dispute/IAnchorStateRegistry.sol"],
-    "09969954cf65": ["interfaces/L1/IOptimismPortal2.sol"],
+    "497403315aa4": ["interfaces/dispute/IAnchorStateRegistry.sol"],
+    "e9aa0f101d68": ["src/libraries/Types.sol"],
+    "e3d3d6469bb1": ["interfaces/L1/ISystemConfig.sol"],
+    "92a4f871b15b": ["interfaces/L1/IOptimismPortal2.sol"],
     "8de21e1b94f2": ["interfaces/L1/IETHLockbox.sol"],
-    "e2a0c416952f": ["src/dispute/DelayedWETH.sol"],
+    "bc7b4bbba5f3": ["src/dispute/DelayedWETH.sol"],
+    "0900421b7dc4": ["src/cannon/libraries/CannonTypes.sol"],
     "fe0a638f2551": ["src/cannon/PreimageKeyLib.sol"],
+    "dad13f394614": ["lib/lib-keccak/contracts/lib/LibKeccak.sol"],
     "f808e23cc55e": ["src/cannon/PreimageOracle.sol"],
     "6d49c8c4c3a1": ["contracts/universal/Proxy.sol"],
     "21c9e76387ed": [
@@ -6858,8 +6937,7 @@
       "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol"
     ],
     "7d0beae8a7aa": ["src/libraries/Features.sol"],
-    "c2681a8ee353": ["src/L1/SystemConfig.sol"],
-    "c2604c37f449": ["src/dispute/AnchorStateRegistry.sol"],
+    "4772b0a9fc64": ["src/L1/SystemConfig.sol"],
     "65bd70d23455": [
       "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
     ],
@@ -6875,14 +6953,30 @@
     ],
     "4933ae177b35": ["src/universal/CrossDomainMessenger.sol"],
     "2f8ca1cb8cb7": ["src/universal/CrossDomainMessenger.sol"],
+    "3e463bddb22c": ["src/libraries/Hashing.sol"],
+    "13d441dd1b0f": ["src/libraries/rlp/RLPWriter.sol"],
+    "4676b736bef2": ["src/libraries/Encoding.sol"],
     "aa01be4df73a": ["src/libraries/SafeCall.sol"],
     "8efc80b7799e": ["src/universal/CrossDomainMessenger.sol"],
-    "461e2043f644": ["src/libraries/DevFeatures.sol"],
-    "74d4d553f902": ["src/libraries/Predeploys.sol"],
-    "36c0aeb6fbe7": ["src/L1/L1CrossDomainMessenger.sol"],
-    "b01b28d1cc24": ["src/L1/ETHLockbox.sol"],
+    "41431e9eb2a9": ["src/libraries/DevFeatures.sol"],
+    "91efba68ef78": ["src/libraries/Predeploys.sol"],
+    "07511f3dca3e": ["interfaces/L2/IL2ToL2CrossDomainMessenger.sol"],
+    "2857de9dda5e": ["interfaces/L2/IETHLiquidity.sol"],
+    "e004d6d4e7d2": ["src/L1/L1CrossDomainMessenger.sol"],
+    "6983fdc53c38": ["src/L1/ETHLockbox.sol"],
     "e96550f77085": ["contracts/l1/L1Escrow.sol"],
     "40319d181ecc": ["contracts/l1/L1Escrow.sol"],
+    "e565cfa17434": ["lib/solady/src/utils/Clone.sol"],
+    "3a8d9764d8a4": ["src/dispute/lib/LibUDT.sol"],
+    "50f26d5b74f2": ["src/dispute/lib/LibUDT.sol"],
+    "a8ac2aff9c48": ["interfaces/cannon/IPreimageOracle.sol"],
+    "722461548a39": ["src/dispute/lib/Types.sol"],
+    "6d4853d36d81": ["interfaces/dispute/IBigStepper.sol"],
+    "9601f1f48fdc": ["interfaces/dispute/IDelayedWETH.sol"],
+    "59c1837f9107": ["lib/solady/src/utils/FixedPointMathLib.sol"],
+    "a2abc9923bbe": ["src/dispute/lib/LibUDT.sol"],
+    "e304276af8e0": ["src/dispute/lib/Types.sol"],
+    "c3953ad0d5ab": ["src/dispute/SuperFaultDisputeGame.sol"],
     "d768b8759414": [
       "@openzeppelin/contracts/utils/Context.sol",
       "GovernanceToken.sol",
@@ -6908,6 +7002,7 @@
     "0255f34a839a": ["src/universal/ERC721Bridge.sol"],
     "c7852b22a645": ["src/libraries/Constants.sol"],
     "383d0a473e13": ["src/universal/ProxyAdminOwnedBase.sol"],
+    "9e1f6b2ac65d": ["interfaces/L1/ISuperchainConfig.sol"],
     "1bc80c4939df": ["interfaces/L1/ISystemConfig.sol"],
     "700c3d5545e0": ["src/libraries/DevFeatures.sol"],
     "1a109846495d": ["src/libraries/Predeploys.sol"],
@@ -6921,6 +7016,10 @@
     "d263e4b84ecd": ["interfaces/universal/IERC721Bridge.sol"],
     "bf98f394dbe3": ["interfaces/L2/IL2ERC721Bridge.sol"],
     "35b38a2e0c49": ["src/L1/L1ERC721Bridge.sol"],
+    "28cc2b40fa61": ["src/dispute/lib/LibPosition.sol"],
+    "7d1791449349": ["src/dispute/lib/LibUDT.sol"],
+    "aeca468ac7c5": ["interfaces/L1/ISystemConfig.sol"],
+    "9f38f3086c8f": ["interfaces/dispute/IAnchorStateRegistry.sol"],
     "33ef007036da": ["src/dispute/SuperPermissionedDisputeGame.sol"],
     "13057f5b2fd4": ["SynthetixBridgeEscrow.sol"],
     "68bacae49ce6": ["SynthetixBridgeEscrow.sol"],
@@ -7108,6 +7207,7 @@
       "contracts/Safe.sol",
       "lib/safe-contracts/contracts/Safe.sol"
     ],
+    "bbe606f024e0": ["src/libraries/Constants.sol"],
     "d2b00ac101a0": ["src/L1/SuperchainConfig.sol"],
     "e1662a0992cc": [
       "contracts/chugsplash/interfaces/iL1ChugSplashDeployer.sol"
@@ -7116,12 +7216,11 @@
     "33c1bc98e249": [
       "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
     ],
-    "aeebc2fe3441": ["src/libraries/SafeCall.sol"],
     "e950fe694422": [
       "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol"
     ],
     "c241e95f2bca": ["src/universal/StandardBridge.sol"],
-    "6a1ed4d6f29f": ["src/L1/L1StandardBridge.sol"],
+    "ea01d91ed857": ["src/L1/L1StandardBridge.sol"],
     "ebca5f58c1a4": ["TransferHelper.sol"],
     "7c7ea8275882": ["Forwarder.sol"],
     "cc04412bddca": ["WalletSimple.sol"],
@@ -7148,7 +7247,10 @@
     "6f6f5cc580d2": ["src/libraries/trie/MerkleTrie.sol"],
     "1e116b431cf7": ["src/libraries/trie/SecureMerkleTrie.sol"],
     "d0e269c9f6e8": ["src/vendor/AddressAliasHelper.sol"],
-    "8aded7c5ac18": ["src/L1/OptimismPortal2.sol"],
+    "80d20dd9cf4f": ["interfaces/universal/IStandardBridge.sol"],
+    "f74f9e2009c5": ["interfaces/L1/IL1StandardBridge.sol"],
+    "45ae976cc084": ["src/L1/OptimismPortal2.sol"],
+    "35046cb2e1ec": ["src/dispute/AnchorStateRegistry.sol"],
     "7f6263045100": ["lib/solady/src/utils/LibClone.sol"],
     "f6f30e301f28": ["src/dispute/DisputeGameFactory.sol"],
     "5d824c0b4563": ["contracts/GnosisSafeL2.sol"],
@@ -7156,6 +7258,7 @@
     "88d4a08d8eb5": ["contracts/SafeL2.sol"],
     "0662e345678a": ["contracts/universal/Semver.sol"],
     "1b07421e3b4d": ["contracts/legacy/DeployerWhitelist.sol"],
+    "aeebc2fe3441": ["src/libraries/SafeCall.sol"],
     "cf5fe7b9b37e": ["src/universal/CrossDomainMessenger.sol"],
     "040a1f47c4e5": ["interfaces/L2/IL2ToL1MessagePasser.sol"],
     "308cbbef6c4b": ["src/L2/L2CrossDomainMessenger.sol"],
@@ -7201,7 +7304,6 @@
     "40de3fd40246": ["interfaces/universal/IProxy.sol"],
     "b277570179e1": ["interfaces/legacy/IL1ChugSplashProxy.sol"],
     "f8d2ced2582b": ["src/universal/ProxyAdmin.sol"],
-    "80d20dd9cf4f": ["interfaces/universal/IStandardBridge.sol"],
     "ebc961a8bd34": ["src/libraries/L2ContractsManagerTypes.sol"],
     "30b1cd8a9829": ["interfaces/L2/IL2ContractsManager.sol"],
     "92d04530ad32": ["src/L2/L2ProxyAdmin.sol"],
@@ -7286,13 +7388,11 @@
     "b2400038371b": "Safe",
     "3e84ad780965": "Safe",
     "9f1625bb6f8b": "OpenZeppelin",
-    "e565cfa17434": "Solady",
-    "26ad7b61b37b": "OpenZeppelin",
-    "59c1837f9107": "Solady",
     "ecedf963bc64": "OpenZeppelin",
     "b0006e2cedea": "OpenZeppelin",
     "8f7da050ddb2": "OpenZeppelin",
     "727591669b8c": "solmate",
+    "26ad7b61b37b": "OpenZeppelin",
     "21c9e76387ed": "OpenZeppelin",
     "8d8dc0a58b96": "OpenZeppelin",
     "9c557c702fdd": "OpenZeppelin",
@@ -7300,6 +7400,8 @@
     "65bd70d23455": "OpenZeppelin",
     "f04119ddc474": "OpenZeppelin",
     "64b6456f336a": "OpenZeppelin",
+    "e565cfa17434": "Solady",
+    "59c1837f9107": "Solady",
     "d768b8759414": "OpenZeppelin",
     "9b385480472b": "OpenZeppelin",
     "f98775a7d0f9": "OpenZeppelin",
@@ -7430,45 +7532,6 @@
       ["a467358836f7", 427],
       ["370e99cf5cac", 533]
     ],
-    "978bc2e5622ff76d3e1bb6939f48fbb851c77d379669238d91aa2ac6163520ed": [
-      ["e565cfa17434", 5],
-      ["b61f946296f1", 389],
-      ["28cc2b40fa61", 399],
-      ["043c3c292b42", 601],
-      ["401eb66867f1", 619],
-      ["3a8d9764d8a4", 658],
-      ["f596c9295bd4", 677],
-      ["50f26d5b74f2", 695],
-      ["e9aa0f101d68", 801],
-      ["3e463bddb22c", 895],
-      ["13d441dd1b0f", 1048],
-      ["4676b736bef2", 1206],
-      ["26ad7b61b37b", 1552],
-      ["4185e87640c2", 1778],
-      ["dad13f394614", 1833],
-      ["0900421b7dc4", 2215],
-      ["a8ac2aff9c48", 2307],
-      ["722461548a39", 2421],
-      ["6d4853d36d81", 2474],
-      ["5fe8253cda76", 2496],
-      ["ed326933a23e", 2514],
-      ["e2b40f3d642c", 2523],
-      ["b5dcc6adafd5", 2553],
-      ["28c2fba54f06", 2565],
-      ["b667763fb033", 2569],
-      ["803ad8f660e7", 2587],
-      ["7d1791449349", 2598],
-      ["c957ce169cf6", 2649],
-      ["e60933e352ce", 2721],
-      ["9e1f6b2ac65d", 2746],
-      ["aeca468ac7c5", 2778],
-      ["9f38f3086c8f", 2883],
-      ["3aa811a41203", 2933],
-      ["59c1837f9107", 2995],
-      ["a2abc9923bbe", 4085],
-      ["e304276af8e0", 4103],
-      ["26dfb415c242", 4123]
-    ],
     "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4": [
       ["ecedf963bc64", 4],
       ["b0006e2cedea", 268],
@@ -7482,7 +7545,7 @@
       ["d44c0cfb8c85", 1186],
       ["3f3d60f9e37d", 1228]
     ],
-    "50724a5bae5373c1533fb329d804eb5325954a99d797a8c214e80f4622afc095": [
+    "d5a87d15393a34579297c8d6c2229006f8c1c0ea6a0e5f6491c8cb6d7a0bd9e7": [
       ["ecedf963bc64", 4],
       ["b0006e2cedea", 268],
       ["5fe8253cda76", 353],
@@ -7490,29 +7553,31 @@
       ["e2b40f3d642c", 380],
       ["e59a41a9002d", 412],
       ["e60933e352ce", 496],
-      ["bbe606f024e0", 525],
-      ["e94fdead2835", 600],
-      ["498007571a41", 691],
-      ["34e3ca2fb900", 715],
-      ["b61f946296f1", 847],
-      ["b5dcc6adafd5", 855],
-      ["803ad8f660e7", 867],
-      ["28c2fba54f06", 876],
-      ["f596c9295bd4", 892],
-      ["4185e87640c2", 910],
-      ["3c463adb397f", 928],
-      ["043c3c292b42", 1129],
-      ["401eb66867f1", 1147],
-      ["b667763fb033", 1184],
-      ["b17c95d0eccc", 1213],
-      ["c957ce169cf6", 1256],
-      ["40be5d862f0b", 1328],
-      ["9eaea1f2d8cf", 1361],
-      ["e9aa0f101d68", 1413],
-      ["aeca468ac7c5", 1505],
-      ["09969954cf65", 1610],
-      ["8de21e1b94f2", 1720],
-      ["e2a0c416952f", 1761]
+      ["42b732e2cb98", 525],
+      ["e94fdead2835", 619],
+      ["498007571a41", 710],
+      ["34e3ca2fb900", 734],
+      ["b61f946296f1", 866],
+      ["b5dcc6adafd5", 874],
+      ["803ad8f660e7", 886],
+      ["cb83c093097b", 897],
+      ["9722283106c3", 943],
+      ["28c2fba54f06", 955],
+      ["f596c9295bd4", 971],
+      ["4185e87640c2", 989],
+      ["3c463adb397f", 1007],
+      ["043c3c292b42", 1208],
+      ["401eb66867f1", 1226],
+      ["b667763fb033", 1263],
+      ["b17c95d0eccc", 1292],
+      ["c957ce169cf6", 1335],
+      ["40be5d862f0b", 1407],
+      ["497403315aa4", 1440],
+      ["e9aa0f101d68", 1501],
+      ["e3d3d6469bb1", 1593],
+      ["92a4f871b15b", 1703],
+      ["8de21e1b94f2", 1830],
+      ["bc7b4bbba5f3", 1873]
     ],
     "e403c672d6a39596963028174cffdeed1f3c443c6d83a8616a92f4215ab93846": [
       ["b61f946296f1", 4],
@@ -7524,70 +7589,41 @@
     "b721ae97e6346956bc0a2fad1d1a15d8edadd41f2e8d62f91cef3b90b53f3a88": [
       ["6d49c8c4c3a1", 7]
     ],
-    "4c234198b79c06c19320fcc886b4f09e641e6a7469795154df7e19ae8a1e667d": [
+    "d77f12843e7b762d178e8dbcc9ff16fce2e5fc1141fcac22aee097307de171b7": [
       ["5fe8253cda76", 3],
       ["ed326933a23e", 21],
       ["e2b40f3d642c", 30],
       ["e59a41a9002d", 62],
       ["e60933e352ce", 146],
-      ["bbe606f024e0", 175],
-      ["e94fdead2835", 250],
-      ["21c9e76387ed", 342],
-      ["8d8dc0a58b96", 579],
-      ["9c557c702fdd", 672],
-      ["a5d693e781e6", 706],
-      ["498007571a41", 784],
-      ["b61f946296f1", 808],
-      ["b5dcc6adafd5", 816],
-      ["40be5d862f0b", 828],
-      ["803ad8f660e7", 861],
-      ["8de21e1b94f2", 870],
-      ["28c2fba54f06", 901],
-      ["f596c9295bd4", 917],
-      ["4185e87640c2", 935],
-      ["3c463adb397f", 953],
-      ["043c3c292b42", 1154],
-      ["401eb66867f1", 1172],
-      ["b667763fb033", 1209],
-      ["b17c95d0eccc", 1238],
-      ["c957ce169cf6", 1281],
-      ["9eaea1f2d8cf", 1353],
-      ["e9aa0f101d68", 1405],
-      ["aeca468ac7c5", 1497],
-      ["09969954cf65", 1602],
-      ["7d0beae8a7aa", 1739],
-      ["c2681a8ee353", 1757]
-    ],
-    "78dcc4966acbb22c9bd54228b8e3f2818fb8cb10a1f1c5f16881d793568675f5": [
-      ["5fe8253cda76", 3],
-      ["ed326933a23e", 21],
-      ["e2b40f3d642c", 30],
-      ["e59a41a9002d", 62],
-      ["e60933e352ce", 146],
-      ["bbe606f024e0", 175],
-      ["e94fdead2835", 250],
-      ["ecedf963bc64", 342],
-      ["b0006e2cedea", 606],
-      ["498007571a41", 691],
-      ["b61f946296f1", 715],
-      ["b5dcc6adafd5", 723],
-      ["803ad8f660e7", 735],
-      ["4185e87640c2", 746],
-      ["f596c9295bd4", 764],
-      ["b17c95d0eccc", 782],
-      ["3c463adb397f", 827],
-      ["043c3c292b42", 1028],
-      ["401eb66867f1", 1046],
-      ["28c2fba54f06", 1083],
-      ["b667763fb033", 1097],
-      ["c957ce169cf6", 1115],
-      ["40be5d862f0b", 1196],
-      ["9eaea1f2d8cf", 1229],
-      ["e9aa0f101d68", 1281],
-      ["aeca468ac7c5", 1373],
-      ["09969954cf65", 1478],
-      ["8de21e1b94f2", 1588],
-      ["c2604c37f449", 1625]
+      ["42b732e2cb98", 175],
+      ["e94fdead2835", 269],
+      ["21c9e76387ed", 361],
+      ["8d8dc0a58b96", 598],
+      ["9c557c702fdd", 691],
+      ["a5d693e781e6", 725],
+      ["498007571a41", 803],
+      ["b61f946296f1", 827],
+      ["b5dcc6adafd5", 835],
+      ["40be5d862f0b", 847],
+      ["cb83c093097b", 882],
+      ["9722283106c3", 928],
+      ["803ad8f660e7", 940],
+      ["8de21e1b94f2", 949],
+      ["28c2fba54f06", 980],
+      ["f596c9295bd4", 996],
+      ["4185e87640c2", 1014],
+      ["3c463adb397f", 1032],
+      ["043c3c292b42", 1233],
+      ["401eb66867f1", 1251],
+      ["b667763fb033", 1288],
+      ["b17c95d0eccc", 1317],
+      ["c957ce169cf6", 1360],
+      ["497403315aa4", 1432],
+      ["e9aa0f101d68", 1493],
+      ["e3d3d6469bb1", 1585],
+      ["92a4f871b15b", 1695],
+      ["7d0beae8a7aa", 1849],
+      ["4772b0a9fc64", 1867]
     ],
     "91165b18bc52b85f474f8b51b031cd5b2fda6b8a1834604bc2e214fff49c28f9": [
       ["b61f946296f1", 4],
@@ -7618,7 +7654,7 @@
       ["741ae7846536", 89],
       ["39829bd4c20d", 179]
     ],
-    "f20a666f2d122b3d692cf7f1271d2acb6bc9a781f643df4e602b6c7cd72076f8": [
+    "f3c36db1933cbd2ce8d08a16558852d6ad1e5591f2d7b556cc5068325afc8740": [
       ["4933ae177b35", 6],
       ["21c9e76387ed", 16],
       ["8d8dc0a58b96", 253],
@@ -7629,70 +7665,120 @@
       ["4676b736bef2", 800],
       ["aa01be4df73a", 1139],
       ["e60933e352ce", 1308],
-      ["bbe606f024e0", 1337],
-      ["26ad7b61b37b", 1407],
-      ["8efc80b7799e", 1634],
-      ["5fe8253cda76", 2024],
-      ["ed326933a23e", 2042],
-      ["e2b40f3d642c", 2051],
-      ["e59a41a9002d", 2083],
-      ["e94fdead2835", 2175],
-      ["498007571a41", 2266],
-      ["b61f946296f1", 2290],
-      ["b5dcc6adafd5", 2298],
-      ["803ad8f660e7", 2310],
-      ["40be5d862f0b", 2319],
-      ["8de21e1b94f2", 2352],
-      ["28c2fba54f06", 2383],
-      ["f596c9295bd4", 2399],
-      ["4185e87640c2", 2417],
-      ["3c463adb397f", 2435],
-      ["043c3c292b42", 2636],
-      ["401eb66867f1", 2654],
-      ["b667763fb033", 2691],
-      ["b17c95d0eccc", 2720],
-      ["c957ce169cf6", 2763],
-      ["9eaea1f2d8cf", 2835],
-      ["aeca468ac7c5", 2885],
-      ["09969954cf65", 2990],
-      ["461e2043f644", 3141],
-      ["74d4d553f902", 3201],
-      ["36c0aeb6fbe7", 3852]
+      ["42b732e2cb98", 1337],
+      ["26ad7b61b37b", 1426],
+      ["8efc80b7799e", 1653],
+      ["5fe8253cda76", 2043],
+      ["ed326933a23e", 2061],
+      ["e2b40f3d642c", 2070],
+      ["e59a41a9002d", 2102],
+      ["e94fdead2835", 2194],
+      ["498007571a41", 2285],
+      ["b61f946296f1", 2309],
+      ["b5dcc6adafd5", 2317],
+      ["cb83c093097b", 2331],
+      ["9722283106c3", 2377],
+      ["803ad8f660e7", 2389],
+      ["40be5d862f0b", 2398],
+      ["8de21e1b94f2", 2431],
+      ["28c2fba54f06", 2462],
+      ["f596c9295bd4", 2478],
+      ["4185e87640c2", 2496],
+      ["3c463adb397f", 2514],
+      ["043c3c292b42", 2715],
+      ["401eb66867f1", 2733],
+      ["b667763fb033", 2770],
+      ["b17c95d0eccc", 2799],
+      ["c957ce169cf6", 2842],
+      ["497403315aa4", 2914],
+      ["e3d3d6469bb1", 2973],
+      ["92a4f871b15b", 3083],
+      ["41431e9eb2a9", 3254],
+      ["91efba68ef78", 3311],
+      ["7d0beae8a7aa", 4002],
+      ["07511f3dca3e", 4027],
+      ["2857de9dda5e", 4190],
+      ["e004d6d4e7d2", 4217]
     ],
-    "e066e6be15f985341fa7c00348e249b7d1908213bbf692ed06d7325903c885ff": [
+    "650e7ea2689cc30c2c488117507a580f070bba15132891d1fd687572caf996e0": [
       ["5fe8253cda76", 3],
       ["ed326933a23e", 21],
       ["e2b40f3d642c", 30],
       ["e59a41a9002d", 62],
       ["e60933e352ce", 146],
-      ["bbe606f024e0", 175],
-      ["e94fdead2835", 250],
-      ["ecedf963bc64", 342],
-      ["b0006e2cedea", 606],
-      ["498007571a41", 691],
-      ["b61f946296f1", 715],
-      ["b5dcc6adafd5", 723],
-      ["803ad8f660e7", 735],
-      ["40be5d862f0b", 744],
-      ["8de21e1b94f2", 777],
-      ["28c2fba54f06", 808],
-      ["f596c9295bd4", 824],
-      ["4185e87640c2", 842],
-      ["3c463adb397f", 860],
-      ["043c3c292b42", 1061],
-      ["401eb66867f1", 1079],
-      ["b667763fb033", 1116],
-      ["b17c95d0eccc", 1145],
-      ["c957ce169cf6", 1188],
-      ["9eaea1f2d8cf", 1260],
-      ["e9aa0f101d68", 1312],
-      ["aeca468ac7c5", 1404],
-      ["09969954cf65", 1509],
-      ["b01b28d1cc24", 1623]
+      ["42b732e2cb98", 175],
+      ["e94fdead2835", 269],
+      ["ecedf963bc64", 361],
+      ["b0006e2cedea", 625],
+      ["498007571a41", 710],
+      ["b61f946296f1", 734],
+      ["b5dcc6adafd5", 742],
+      ["cb83c093097b", 756],
+      ["9722283106c3", 802],
+      ["803ad8f660e7", 814],
+      ["40be5d862f0b", 823],
+      ["8de21e1b94f2", 856],
+      ["28c2fba54f06", 887],
+      ["f596c9295bd4", 903],
+      ["4185e87640c2", 921],
+      ["3c463adb397f", 939],
+      ["043c3c292b42", 1140],
+      ["401eb66867f1", 1158],
+      ["b667763fb033", 1195],
+      ["b17c95d0eccc", 1224],
+      ["c957ce169cf6", 1267],
+      ["497403315aa4", 1339],
+      ["e9aa0f101d68", 1400],
+      ["e3d3d6469bb1", 1492],
+      ["92a4f871b15b", 1602],
+      ["6983fdc53c38", 1733]
     ],
     "3bf9d3b11049fdc50fd983e86125c000161bbfc4ba5195b1c49ca126383ad9e8": [
       ["e96550f77085", 1],
       ["40319d181ecc", 7]
+    ],
+    "64d44fa3de20901db933f2d97468da07cdafe005ebc66b497972c34f25fc65c4": [
+      ["e565cfa17434", 5],
+      ["b61f946296f1", 389],
+      ["3c463adb397f", 399],
+      ["043c3c292b42", 600],
+      ["401eb66867f1", 618],
+      ["3a8d9764d8a4", 657],
+      ["f596c9295bd4", 676],
+      ["50f26d5b74f2", 694],
+      ["e9aa0f101d68", 800],
+      ["3e463bddb22c", 894],
+      ["13d441dd1b0f", 1047],
+      ["4676b736bef2", 1205],
+      ["26ad7b61b37b", 1551],
+      ["4185e87640c2", 1777],
+      ["dad13f394614", 1832],
+      ["0900421b7dc4", 2214],
+      ["a8ac2aff9c48", 2306],
+      ["722461548a39", 2420],
+      ["6d4853d36d81", 2473],
+      ["5fe8253cda76", 2495],
+      ["ed326933a23e", 2513],
+      ["e2b40f3d642c", 2522],
+      ["b5dcc6adafd5", 2552],
+      ["28c2fba54f06", 2564],
+      ["b667763fb033", 2568],
+      ["803ad8f660e7", 2586],
+      ["b17c95d0eccc", 2597],
+      ["c957ce169cf6", 2640],
+      ["cb83c093097b", 2714],
+      ["9722283106c3", 2760],
+      ["40be5d862f0b", 2772],
+      ["e60933e352ce", 2805],
+      ["e3d3d6469bb1", 2830],
+      ["92a4f871b15b", 2940],
+      ["8de21e1b94f2", 3067],
+      ["497403315aa4", 3098],
+      ["9601f1f48fdc", 3157],
+      ["59c1837f9107", 3225],
+      ["a2abc9923bbe", 4315],
+      ["e304276af8e0", 4333],
+      ["c3953ad0d5ab", 4353]
     ],
     "78bcac044e6867b02595a275b18e7d79465a570665c210eae873b0f918315bd7": [
       ["d768b8759414", 11],
@@ -7907,7 +7993,7 @@
       ["e1662a0992cc", 4],
       ["b6143c042ec8", 24]
     ],
-    "0e8360259c3c45dcd15e0533453b4de661fbf48a979445d7e5c777000319354e": [
+    "0c3fe31ea1e6d3d384a9e7d81b8d5ebd2033480619f3b9e7f6abf33cabc98ab2": [
       ["ecedf963bc64", 4],
       ["b0006e2cedea", 268],
       ["809d3ad2bcb8", 354],
@@ -7915,27 +8001,28 @@
       ["33c1bc98e249", 494],
       ["39694e72167f", 593],
       ["a4a11528bc42", 636],
-      ["aeebc2fe3441", 659],
-      ["f98775a7d0f9", 832],
-      ["efa75a106aeb", 848],
-      ["e950fe694422", 865],
-      ["197395080909", 981],
-      ["c241e95f2bca", 994],
-      ["5fe8253cda76", 1463],
-      ["ed326933a23e", 1481],
-      ["e2b40f3d642c", 1490],
-      ["e59a41a9002d", 1522],
-      ["e60933e352ce", 1606],
-      ["c7852b22a645", 1635],
-      ["383d0a473e13", 1707],
-      ["498007571a41", 1797],
-      ["b61f946296f1", 1821],
-      ["b5dcc6adafd5", 1829],
-      ["9e1f6b2ac65d", 1841],
-      ["1bc80c4939df", 1873],
-      ["700c3d5545e0", 1990],
-      ["1a109846495d", 2056],
-      ["6a1ed4d6f29f", 2322]
+      ["aa01be4df73a", 659],
+      ["f98775a7d0f9", 837],
+      ["efa75a106aeb", 853],
+      ["e950fe694422", 870],
+      ["197395080909", 986],
+      ["c241e95f2bca", 999],
+      ["5fe8253cda76", 1468],
+      ["ed326933a23e", 1486],
+      ["e2b40f3d642c", 1495],
+      ["e59a41a9002d", 1527],
+      ["e60933e352ce", 1611],
+      ["42b732e2cb98", 1640],
+      ["e94fdead2835", 1734],
+      ["498007571a41", 1825],
+      ["b61f946296f1", 1849],
+      ["b5dcc6adafd5", 1857],
+      ["40be5d862f0b", 1869],
+      ["e3d3d6469bb1", 1902],
+      ["41431e9eb2a9", 2041],
+      ["91efba68ef78", 2098],
+      ["cb83c093097b", 2764],
+      ["ea01d91ed857", 2820]
     ],
     "46d92cfd52cdad17b6078c4d3ef00f2f84250d68201a3a3c0d5ea5d66daaf716": [
       ["ebca5f58c1a4", 2],
@@ -7988,7 +8075,7 @@
       ["e304276af8e0", 2275],
       ["0ecfe6d600e6", 2295]
     ],
-    "3b0d726b32501c17ec23eb61b5d1de2ee4c88be55b21e01b9f6f941d97842493": [
+    "06cb24556ed867ffb1fe7b40f5dff1e093a99532e33aa6d4b7da8326d1a18c12": [
       ["ecedf963bc64", 4],
       ["b0006e2cedea", 268],
       ["8f7da050ddb2", 354],
@@ -8004,41 +8091,79 @@
       ["e2b40f3d642c", 1272],
       ["e59a41a9002d", 1304],
       ["e60933e352ce", 1388],
-      ["bbe606f024e0", 1417],
-      ["e94fdead2835", 1492],
-      ["b61f946296f1", 1584],
-      ["28c2fba54f06", 1592],
-      ["f596c9295bd4", 1608],
-      ["4185e87640c2", 1626],
-      ["3c463adb397f", 1644],
-      ["043c3c292b42", 1845],
-      ["401eb66867f1", 1863],
-      ["b667763fb033", 1900],
-      ["b5dcc6adafd5", 1918],
-      ["40be5d862f0b", 1930],
-      ["aeca468ac7c5", 1963],
-      ["803ad8f660e7", 2077],
-      ["b17c95d0eccc", 2088],
-      ["c957ce169cf6", 2131],
-      ["e9aa0f101d68", 2205],
-      ["09969954cf65", 2297],
-      ["8de21e1b94f2", 2407],
-      ["9eaea1f2d8cf", 2438],
-      ["a610cee1887b", 2491],
-      ["13d441dd1b0f", 2564],
-      ["4676b736bef2", 2722],
-      ["3e463bddb22c", 3061],
-      ["771f3da75e91", 3232],
-      ["7eadf5cfd6c0", 3468],
-      ["6f6f5cc580d2", 3612],
-      ["1e116b431cf7", 3826],
-      ["aa01be4df73a", 3870],
-      ["461e2043f644", 4065],
-      ["74d4d553f902", 4125],
-      ["a4a11528bc42", 4773],
-      ["d0e269c9f6e8", 4794],
-      ["7d0beae8a7aa", 4845],
-      ["8aded7c5ac18", 4863]
+      ["42b732e2cb98", 1417],
+      ["e94fdead2835", 1511],
+      ["b61f946296f1", 1603],
+      ["28c2fba54f06", 1611],
+      ["f596c9295bd4", 1627],
+      ["4185e87640c2", 1645],
+      ["3c463adb397f", 1663],
+      ["043c3c292b42", 1864],
+      ["401eb66867f1", 1882],
+      ["b667763fb033", 1919],
+      ["b5dcc6adafd5", 1937],
+      ["40be5d862f0b", 1949],
+      ["e3d3d6469bb1", 1982],
+      ["803ad8f660e7", 2101],
+      ["b17c95d0eccc", 2112],
+      ["c957ce169cf6", 2155],
+      ["cb83c093097b", 2229],
+      ["9722283106c3", 2275],
+      ["e9aa0f101d68", 2289],
+      ["92a4f871b15b", 2381],
+      ["8de21e1b94f2", 2508],
+      ["497403315aa4", 2539],
+      ["a610cee1887b", 2601],
+      ["13d441dd1b0f", 2674],
+      ["4676b736bef2", 2832],
+      ["3e463bddb22c", 3171],
+      ["771f3da75e91", 3342],
+      ["7eadf5cfd6c0", 3578],
+      ["6f6f5cc580d2", 3722],
+      ["1e116b431cf7", 3936],
+      ["aa01be4df73a", 3980],
+      ["41431e9eb2a9", 4178],
+      ["91efba68ef78", 4235],
+      ["a4a11528bc42", 4901],
+      ["d0e269c9f6e8", 4922],
+      ["39694e72167f", 4946],
+      ["80d20dd9cf4f", 4987],
+      ["f74f9e2009c5", 5049],
+      ["7d0beae8a7aa", 5146],
+      ["45ae976cc084", 5164]
+    ],
+    "cc85030113d487536dfccb3408de1acf9f27c8257a14cade59082f0848398cb5": [
+      ["5fe8253cda76", 3],
+      ["ed326933a23e", 21],
+      ["e2b40f3d642c", 30],
+      ["e59a41a9002d", 62],
+      ["e60933e352ce", 146],
+      ["42b732e2cb98", 175],
+      ["e94fdead2835", 269],
+      ["ecedf963bc64", 361],
+      ["b0006e2cedea", 625],
+      ["498007571a41", 710],
+      ["b61f946296f1", 734],
+      ["b5dcc6adafd5", 742],
+      ["803ad8f660e7", 754],
+      ["4185e87640c2", 765],
+      ["f596c9295bd4", 783],
+      ["b17c95d0eccc", 801],
+      ["3c463adb397f", 846],
+      ["043c3c292b42", 1047],
+      ["401eb66867f1", 1065],
+      ["28c2fba54f06", 1102],
+      ["b667763fb033", 1116],
+      ["c957ce169cf6", 1134],
+      ["cb83c093097b", 1217],
+      ["9722283106c3", 1263],
+      ["40be5d862f0b", 1275],
+      ["497403315aa4", 1308],
+      ["e9aa0f101d68", 1369],
+      ["e3d3d6469bb1", 1461],
+      ["92a4f871b15b", 1571],
+      ["8de21e1b94f2", 1698],
+      ["35046cb2e1ec", 1735]
     ],
     "2373c9b7fd0716116db3320ff38ef8b22c7aa6eab97c6e244b758971310718f2": [
       ["f04119ddc474", 11],
@@ -8460,17 +8585,12 @@
       "name": "L1DAITokenBridge",
       "source": "73713fb911af2b28ffe974b7e932f4e268cfec461874538920641b5fac48ba78"
     },
-    "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208": {
-      "name": "SuperFaultDisputeGame",
-      "source": "978bc2e5622ff76d3e1bb6939f48fbb851c77d379669238d91aa2ac6163520ed",
-      "critical": true
-    },
     "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162": {
       "name": "DelayedWETH",
       "source": "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4",
       "critical": true,
       "implementations": {
-        "eth:0xF024e96317907C3b8d8CB346B9FD9034c8640e15": "50724a5bae5373c1533fb329d804eb5325954a99d797a8c214e80f4622afc095"
+        "eth:0x03e166FB7C8C536BeDEb5164fBc28ad57aFd4660": "d5a87d15393a34579297c8d6c2229006f8c1c0ea6a0e5f6491c8cb6d7a0bd9e7"
       }
     },
     "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0": {
@@ -8483,15 +8603,7 @@
       "source": "b721ae97e6346956bc0a2fad1d1a15d8edadd41f2e8d62f91cef3b90b53f3a88",
       "critical": true,
       "implementations": {
-        "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377": "4c234198b79c06c19320fcc886b4f09e641e6a7469795154df7e19ae8a1e667d"
-      }
-    },
-    "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113": {
-      "name": "AnchorStateRegistry",
-      "source": "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4",
-      "critical": true,
-      "implementations": {
-        "eth:0x2b27299C577d4720100e2735b652444DcEa652D0": "78dcc4966acbb22c9bd54228b8e3f2818fb8cb10a1f1c5f16881d793568675f5"
+        "eth:0x66B88c1303a1c2ff4af31626f59B44a3a9Ee85a4": "d77f12843e7b762d178e8dbcc9ff16fce2e5fc1141fcac22aee097307de171b7"
       }
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
@@ -8504,20 +8616,25 @@
       "source": "55a663f13ae252d434de739613f062f73e1a8e67bc14509055b53c19e3e7d9d8",
       "critical": true,
       "implementations": {
-        "eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448": "f20a666f2d122b3d692cf7f1271d2acb6bc9a781f643df4e602b6c7cd72076f8"
+        "eth:0x8765C0Ca048Ad8879a712376D99ec427aF8e7DF2": "f3c36db1933cbd2ce8d08a16558852d6ad1e5591f2d7b556cc5068325afc8740"
       }
     },
-    "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43": {
+    "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624": {
       "name": "ETHLockbox",
       "source": "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4",
       "critical": true,
       "implementations": {
-        "eth:0xDF75E6b07E98873E36BA5c05508F80c1454e0aFe": "e066e6be15f985341fa7c00348e249b7d1908213bbf692ed06d7325903c885ff"
+        "eth:0x406948c860F07b24AD910F9C48C2677Cc7eB78D1": "650e7ea2689cc30c2c488117507a580f070bba15132891d1fd687572caf996e0"
       }
     },
     "eth:0x467194771dAe2967Aef3ECbEDD3Bf9a310C76C65": {
       "name": "L1DAIEscrow",
       "source": "3bf9d3b11049fdc50fd983e86125c000161bbfc4ba5195b1c49ca126383ad9e8"
+    },
+    "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8": {
+      "name": "SuperFaultDisputeGame",
+      "source": "64d44fa3de20901db933f2d97468da07cdafe005ebc66b497972c34f25fc65c4",
+      "critical": true
     },
     "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": {
       "name": "SuperchainProxyAdmin",
@@ -8586,7 +8703,7 @@
       "source": "7cf3e2c7fbc4658e4ccc065e683e630c1accfc83a82fb1451deb14f22be9645e",
       "critical": true,
       "implementations": {
-        "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891": "0e8360259c3c45dcd15e0533453b4de661fbf48a979445d7e5c777000319354e"
+        "eth:0x6689Ae0CE25899a9a5eF22ddD453d56edabBA36E": "0c3fe31ea1e6d3d384a9e7d81b8d5ebd2033480619f3b9e7f6abf33cabc98ab2"
       }
     },
     "eth:0xa3d596EAfaB6B13Ab18D40FaE1A962700C84ADEa": {
@@ -8611,7 +8728,15 @@
       "source": "b721ae97e6346956bc0a2fad1d1a15d8edadd41f2e8d62f91cef3b90b53f3a88",
       "critical": true,
       "implementations": {
-        "eth:0xb20B23af6071405C37dDDA0C0640e8eBb7899645": "3b0d726b32501c17ec23eb61b5d1de2ee4c88be55b21e01b9f6f941d97842493"
+        "eth:0x3Fdbe48F21e9509F815c7482AB213c16403cD414": "06cb24556ed867ffb1fe7b40f5dff1e093a99532e33aa6d4b7da8326d1a18c12"
+      }
+    },
+    "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E": {
+      "name": "AnchorStateRegistry",
+      "source": "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4",
+      "critical": true,
+      "implementations": {
+        "eth:0xb11Be60743211FdE36786E4A27F07Fab11F94165": "cc85030113d487536dfccb3408de1acf9f27c8257a14cade59082f0848398cb5"
       }
     },
     "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03": {
@@ -8626,7 +8751,7 @@
       "source": "2373c9b7fd0716116db3320ff38ef8b22c7aa6eab97c6e244b758971310718f2",
       "critical": true
     },
-    "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9": {
+    "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536": {
       "name": "DisputeGameFactory",
       "source": "353963d779ff273a1d264a5a33e5cf6afae15b73fa218ec1e78772696b169bf4",
       "critical": true,
@@ -8791,8 +8916,8 @@
         "timestamp": 1636668000,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 2, "differs": 14, "none": 30 },
-        "lines": { "total": 6078, "covered": 2134 },
+        "units": { "identical": 2, "differs": 14, "none": 31 },
+        "lines": { "total": 6559, "covered": 2134 },
         "reports": [
           "consensys-arbitrum-core-token-bridge-2021-11",
           "contracts__audits__2018-10",
@@ -8811,144 +8936,144 @@
         "timestamp": 1644192000,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 5, "differs": 15, "none": 26 },
-        "lines": { "total": 6078, "covered": 2412 },
+        "units": { "identical": 5, "differs": 15, "none": 27 },
+        "lines": { "total": 6559, "covered": 2412 },
         "reports": ["mixbytes-lido-aave-steth-2022-02"]
       },
       {
         "timestamp": 1649721600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 5, "differs": 15, "none": 26 },
-        "lines": { "total": 6078, "covered": 2412 },
+        "units": { "identical": 5, "differs": 15, "none": 27 },
+        "lines": { "total": 6559, "covered": 2412 },
         "reports": ["solidified-aztec-lido-bridge-2022-04-12"]
       },
       {
         "timestamp": 1651363200,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 15, "none": 25 },
-        "lines": { "total": 6078, "covered": 2494 },
+        "units": { "identical": 6, "differs": 15, "none": 26 },
+        "lines": { "total": 6559, "covered": 2494 },
         "reports": ["formal-verification__fv__reports__2022-05"]
       },
       {
         "timestamp": 1652659200,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 17, "none": 23 },
-        "lines": { "total": 6078, "covered": 2897 },
+        "units": { "identical": 6, "differs": 17, "none": 24 },
+        "lines": { "total": 6559, "covered": 2905 },
         "reports": ["openzeppelin-bedrock-bridge-2022-05"]
       },
       {
         "timestamp": 1653436800,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 17, "none": 23 },
-        "lines": { "total": 6078, "covered": 2900 },
+        "units": { "identical": 6, "differs": 17, "none": 24 },
+        "lines": { "total": 6559, "covered": 2908 },
         "reports": ["trailofbits-nitro-1-of-2-2022-03"]
       },
       {
         "timestamp": 1656028800,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 17, "none": 23 },
-        "lines": { "total": 6078, "covered": 2900 },
+        "units": { "identical": 6, "differs": 17, "none": 24 },
+        "lines": { "total": 6559, "covered": 2908 },
         "reports": ["consensys-nitro-contracts-2022-06"]
       },
       {
         "timestamp": 1658361600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 17, "none": 23 },
-        "lines": { "total": 6078, "covered": 2900 },
+        "units": { "identical": 6, "differs": 17, "none": 24 },
+        "lines": { "total": 6559, "covered": 2908 },
         "reports": ["oxorio-lido-l2-2022-07"]
       },
       {
         "timestamp": 1660521600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 6, "differs": 17, "none": 23 },
-        "lines": { "total": 6078, "covered": 2900 },
+        "units": { "identical": 6, "differs": 17, "none": 24 },
+        "lines": { "total": 6559, "covered": 2908 },
         "reports": ["oxorio-lido-governance-crosschain-bridges-2022-08"]
       },
       {
         "timestamp": 1661990400,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 8, "differs": 15, "none": 23 },
-        "lines": { "total": 6078, "covered": 2916 },
+        "units": { "identical": 8, "differs": 15, "none": 24 },
+        "lines": { "total": 6559, "covered": 2924 },
         "reports": ["statemind-lido-insurance-fund-2022-09"]
       },
       {
         "timestamp": 1662076800,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4476 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4484 },
         "reports": ["openzeppelin-bedrock-periphery-2022-09"]
       },
       {
         "timestamp": 1668038400,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4476 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4484 },
         "reports": ["trailofbits-invariant-testing-2022-11"]
       },
       {
         "timestamp": 1668470400,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4476 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4484 },
         "reports": ["contracts__audits__2022-10-ERC4626"]
       },
       {
         "timestamp": 1672963200,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4476 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4484 },
         "reports": ["trailofbits-governance-token-bridge-2023-06"]
       },
       {
         "timestamp": 1677801600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4502 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4510 },
         "reports": ["sherlock-bedrock-2023-03"]
       },
       {
         "timestamp": 1678233600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4502 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4510 },
         "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
       },
       {
         "timestamp": 1678320000,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4502 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4510 },
         "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
       },
       {
         "timestamp": 1679961600,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 15, "differs": 15, "none": 16 },
-        "lines": { "total": 6078, "covered": 4502 },
+        "units": { "identical": 15, "differs": 15, "none": 17 },
+        "lines": { "total": 6559, "covered": 4510 },
         "reports": ["ackee-safe-1-4-0"]
       },
       {
         "timestamp": 1685377355,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 18, "differs": 18, "none": 16 },
-        "lines": { "total": 6838, "covered": 5244 },
+        "units": { "identical": 18, "differs": 18, "none": 17 },
+        "lines": { "total": 7319, "covered": 5252 },
         "changes": [
           {
             "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
@@ -8971,8 +9096,8 @@
         "timestamp": 1686067127,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 50, "differs": 36, "none": 25 },
-        "lines": { "total": 15594, "covered": 11566 },
+        "units": { "identical": 50, "differs": 36, "none": 26 },
+        "lines": { "total": 16075, "covered": 11574 },
         "changes": [
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -8995,48 +9120,48 @@
         "timestamp": 1688169600,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 52, "differs": 34, "none": 25 },
-        "lines": { "total": 15594, "covered": 11616 },
+        "units": { "identical": 52, "differs": 34, "none": 26 },
+        "lines": { "total": 16075, "covered": 11624 },
         "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
       },
       {
         "timestamp": 1689552000,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 52, "differs": 34, "none": 25 },
-        "lines": { "total": 15594, "covered": 11616 },
+        "units": { "identical": 52, "differs": 34, "none": 26 },
+        "lines": { "total": 16075, "covered": 11624 },
         "reports": ["secure3-mantle-v1-contest-2023-07"]
       },
       {
         "timestamp": 1691625600,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 25, "none": 16 },
-        "lines": { "total": 15594, "covered": 13166 },
+        "units": { "identical": 70, "differs": 24, "none": 18 },
+        "lines": { "total": 16075, "covered": 13127 },
         "reports": ["code4rena-base-2023-08"]
       },
       {
         "timestamp": 1696291200,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 32, "none": 9 },
-        "lines": { "total": 15594, "covered": 13554 },
+        "units": { "identical": 70, "differs": 31, "none": 11 },
+        "lines": { "total": 16075, "covered": 13515 },
         "reports": ["contracts__audits__2023-10-v5.0"]
       },
       {
         "timestamp": 1704931200,
         "contracts": 10,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 32, "none": 9 },
-        "lines": { "total": 15594, "covered": 13564 },
+        "units": { "identical": 70, "differs": 31, "none": 11 },
+        "lines": { "total": 16075, "covered": 13525 },
         "reports": ["trust-superchainconfig-upgrade-2024-01"]
       },
       {
         "timestamp": 1705954799,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 79, "differs": 36, "none": 11 },
-        "lines": { "total": 17353, "covered": 14832 },
+        "units": { "identical": 79, "differs": 35, "none": 13 },
+        "lines": { "total": 17834, "covered": 14793 },
         "changes": [
           {
             "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
@@ -9049,16 +9174,16 @@
         "timestamp": 1707955200,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 79, "differs": 36, "none": 11 },
-        "lines": { "total": 17353, "covered": 14864 },
+        "units": { "identical": 79, "differs": 35, "none": 13 },
+        "lines": { "total": 17834, "covered": 14824 },
         "reports": ["cantina-mcp-l1-2024-02"]
       },
       {
         "timestamp": 1708983851,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 46, "none": 14 },
-        "lines": { "total": 16205, "covered": 13247 },
+        "units": { "identical": 65, "differs": 45, "none": 16 },
+        "lines": { "total": 16686, "covered": 13207 },
         "changes": [
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -9081,24 +9206,24 @@
         "timestamp": 1709510400,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 45, "none": 14 },
-        "lines": { "total": 16205, "covered": 13256 },
+        "units": { "identical": 66, "differs": 44, "none": 16 },
+        "lines": { "total": 16686, "covered": 13216 },
         "reports": ["secure3-mantle-v2-tectonic-2024-03"]
       },
       {
         "timestamp": 1710460800,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 45, "none": 14 },
-        "lines": { "total": 16205, "covered": 13256 },
+        "units": { "identical": 66, "differs": 44, "none": 16 },
+        "lines": { "total": 16686, "covered": 13216 },
         "reports": ["openzeppelin-mantle-v2-solidity-contracts-2024-03"]
       },
       {
         "timestamp": 1712868599,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 41, "none": 14 },
-        "lines": { "total": 16625, "covered": 13806 },
+        "units": { "identical": 70, "differs": 40, "none": 16 },
+        "lines": { "total": 17106, "covered": 13766 },
         "changes": [
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -9121,54 +9246,40 @@
         "timestamp": 1713398400,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 41, "none": 14 },
-        "lines": { "total": 16625, "covered": 13806 },
+        "units": { "identical": 70, "differs": 40, "none": 16 },
+        "lines": { "total": 17106, "covered": 13766 },
         "reports": ["secure3-mantle-v2-public-contest-2024-04"]
       },
       {
         "timestamp": 1714089600,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 41, "none": 14 },
-        "lines": { "total": 16625, "covered": 13774 },
+        "units": { "identical": 70, "differs": 40, "none": 16 },
+        "lines": { "total": 17106, "covered": 13734 },
         "reports": ["code4rena-taiko-2024-04"]
       },
       {
         "timestamp": 1715299200,
         "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 41, "none": 14 },
-        "lines": { "total": 16625, "covered": 13774 },
+        "units": { "identical": 70, "differs": 40, "none": 16 },
+        "lines": { "total": 17106, "covered": 13734 },
         "reports": ["secure3-mantle-v2-public-contest-final-2024-05"]
       },
       {
-        "timestamp": 1715887043,
-        "contracts": 12,
-        "withoutSource": 0,
-        "units": { "identical": 76, "differs": 49, "none": 23 },
-        "lines": { "total": 19566, "covered": 14997 },
-        "changes": [
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "added"
-          }
-        ]
-      },
-      {
         "timestamp": 1716940800,
-        "contracts": 12,
+        "contracts": 11,
         "withoutSource": 0,
-        "units": { "identical": 76, "differs": 49, "none": 23 },
-        "lines": { "total": 19566, "covered": 14997 },
+        "units": { "identical": 70, "differs": 40, "none": 16 },
+        "lines": { "total": 17106, "covered": 13734 },
         "reports": ["code4rena-zksync-era-2024-03"]
       },
       {
         "timestamp": 1717149791,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 106, "differs": 50, "none": 26 },
-        "lines": { "total": 22262, "covered": 17224 },
+        "units": { "identical": 100, "differs": 41, "none": 19 },
+        "lines": { "total": 19802, "covered": 15961 },
         "changes": [
           {
             "address": "eth:0x24424336F04440b1c28685a38303aC33C9D14a25",
@@ -9184,26 +9295,26 @@
       },
       {
         "timestamp": 1717632000,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 108, "differs": 51, "none": 23 },
-        "lines": { "total": 22262, "covered": 17664 },
+        "units": { "identical": 102, "differs": 42, "none": 16 },
+        "lines": { "total": 19802, "covered": 16401 },
         "reports": ["cantina-safe-extensions-2024-06"]
       },
       {
         "timestamp": 1717718400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 123, "differs": 48, "none": 11 },
-        "lines": { "total": 22262, "covered": 18718 },
+        "units": { "identical": 114, "differs": 36, "none": 10 },
+        "lines": { "total": 19802, "covered": 17072 },
         "reports": ["sherlock-fault-proofs-2024-06"]
       },
       {
         "timestamp": 1718037779,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 118, "differs": 59, "none": 12 },
-        "lines": { "total": 23376, "covered": 18887 },
+        "units": { "identical": 109, "differs": 47, "none": 11 },
+        "lines": { "total": 20916, "covered": 17241 },
         "changes": [
           {
             "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
@@ -9219,18 +9330,18 @@
       },
       {
         "timestamp": 1718755200,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 118, "differs": 59, "none": 12 },
-        "lines": { "total": 23376, "covered": 18887 },
+        "units": { "identical": 109, "differs": 47, "none": 11 },
+        "lines": { "total": 20916, "covered": 17241 },
         "reports": ["openzeppelin-taiko-protocol-2024-06"]
       },
       {
         "timestamp": 1723593600,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19000 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17323 },
         "reports": [
           "cantina-fault-proofs-mips-2024-08",
           "spearbit-fault-proofs-no-mips-2024-08"
@@ -9238,74 +9349,74 @@
       },
       {
         "timestamp": 1723766400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19000 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17323 },
         "reports": ["code4rena-superchain-2024-08"]
       },
       {
         "timestamp": 1724371200,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19000 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17323 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
       },
       {
         "timestamp": 1728777600,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19000 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17323 },
         "reports": ["trust-security-zksync-era-contracts-2024-10"]
       },
       {
         "timestamp": 1728864000,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19000 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17323 },
         "reports": ["mixbytes-lido-adi-2024-10"]
       },
       {
         "timestamp": 1733097600,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19023 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17340 },
         "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1735344000,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19023 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17340 },
         "reports": ["radiantlabs-deputypausemodule-2024-12"]
       },
       {
         "timestamp": 1736208000,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19023 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17340 },
         "reports": ["milotruck-deputypausemodule-2025-01"]
       },
       {
         "timestamp": 1736812800,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 130, "differs": 47, "none": 12 },
-        "lines": { "total": 23376, "covered": 19023 },
+        "units": { "identical": 116, "differs": 40, "none": 11 },
+        "lines": { "total": 20916, "covered": 17340 },
         "reports": ["certora-safe-1-5-0"]
       },
       {
         "timestamp": 1737729695,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 127, "differs": 46, "none": 13 },
-        "lines": { "total": 24104, "covered": 18816 },
+        "units": { "identical": 113, "differs": 39, "none": 12 },
+        "lines": { "total": 21644, "covered": 17133 },
         "changes": [
           {
             "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
@@ -9316,56 +9427,51 @@
       },
       {
         "timestamp": 1738800000,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 127, "differs": 46, "none": 13 },
-        "lines": { "total": 24104, "covered": 18816 },
+        "units": { "identical": 113, "differs": 39, "none": 12 },
+        "lines": { "total": 21644, "covered": 17133 },
         "reports": ["base-mt64cannon-2025-02"]
       },
       {
         "timestamp": 1740009600,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 127, "differs": 46, "none": 13 },
-        "lines": { "total": 24104, "covered": 18816 },
+        "units": { "identical": 113, "differs": 39, "none": 12 },
+        "lines": { "total": 21644, "covered": 17133 },
         "reports": ["spearbit-mt-cannon-2025-02"]
       },
       {
         "timestamp": 1741132800,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 127, "differs": 46, "none": 13 },
-        "lines": { "total": 24104, "covered": 18849 },
+        "units": { "identical": 113, "differs": 39, "none": 12 },
+        "lines": { "total": 21644, "covered": 17166 },
         "reports": ["spearbit-upgrade13-2025-02"]
       },
       {
         "timestamp": 1741478400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 128, "differs": 46, "none": 12 },
-        "lines": { "total": 24104, "covered": 18869 },
+        "units": { "identical": 114, "differs": 39, "none": 11 },
+        "lines": { "total": 21644, "covered": 17186 },
         "reports": ["cantina-eip7702-2025-02"]
       },
       {
         "timestamp": 1742342400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 128, "differs": 46, "none": 12 },
-        "lines": { "total": 24104, "covered": 18869 },
+        "units": { "identical": 114, "differs": 39, "none": 11 },
+        "lines": { "total": 21644, "covered": 17186 },
         "reports": ["spearbit-interop-contracts-2025-03"]
       },
       {
         "timestamp": 1743612623,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 112, "differs": 38, "none": 8 },
-        "lines": { "total": 18072, "covered": 15216 },
+        "units": { "identical": 98, "differs": 31, "none": 7 },
+        "lines": { "total": 15551, "covered": 13472 },
         "changes": [
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "upgraded"
-          },
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
             "name": "L1CrossDomainMessenger",
@@ -9390,18 +9496,18 @@
       },
       {
         "timestamp": 1743638400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 112, "differs": 38, "none": 8 },
-        "lines": { "total": 18072, "covered": 15216 },
+        "units": { "identical": 98, "differs": 31, "none": 7 },
+        "lines": { "total": 15551, "covered": 13472 },
         "reports": ["contracts__audits__2025-04-v5.3"]
       },
       {
         "timestamp": 1745511383,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 110, "differs": 41, "none": 8 },
-        "lines": { "total": 18473, "covered": 15491 },
+        "units": { "identical": 96, "differs": 34, "none": 7 },
+        "lines": { "total": 15952, "covered": 13747 },
         "changes": [
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -9422,10 +9528,10 @@
       },
       {
         "timestamp": 1747699200,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 120, "differs": 34, "none": 5 },
-        "lines": { "total": 18473, "covered": 16104 },
+        "units": { "identical": 105, "differs": 27, "none": 5 },
+        "lines": { "total": 15952, "covered": 14167 },
         "reports": [
           "spearbit-interop-portal-2025-05",
           "spearbit-upgrade16-2025-05"
@@ -9433,18 +9539,18 @@
       },
       {
         "timestamp": 1748390400,
-        "contracts": 14,
+        "contracts": 13,
         "withoutSource": 0,
-        "units": { "identical": 120, "differs": 34, "none": 5 },
-        "lines": { "total": 18473, "covered": 16104 },
+        "units": { "identical": 105, "differs": 27, "none": 5 },
+        "lines": { "total": 15952, "covered": 14167 },
         "reports": ["ackee-safe-1-5-0"]
       },
       {
         "timestamp": 1748963099,
-        "contracts": 15,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 143, "differs": 35, "none": 5 },
-        "lines": { "total": 20682, "covered": 18296 },
+        "units": { "identical": 128, "differs": 28, "none": 5 },
+        "lines": { "total": 18161, "covered": 16359 },
         "changes": [
           {
             "address": "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754",
@@ -9455,58 +9561,43 @@
       },
       {
         "timestamp": 1748995200,
-        "contracts": 15,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 143, "differs": 35, "none": 5 },
-        "lines": { "total": 20682, "covered": 18296 },
+        "units": { "identical": 128, "differs": 28, "none": 5 },
+        "lines": { "total": 18161, "covered": 16359 },
         "reports": ["cantina-interop-portal-2025-04"]
       },
       {
         "timestamp": 1751328000,
-        "contracts": 15,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 143, "differs": 35, "none": 5 },
-        "lines": { "total": 20682, "covered": 18302 },
+        "units": { "identical": 128, "differs": 28, "none": 5 },
+        "lines": { "total": 18161, "covered": 16365 },
         "reports": ["nethermind-nm-0561-celo-custom-gas-token-2025-07-01"]
       },
       {
         "timestamp": 1752624000,
-        "contracts": 15,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 143, "differs": 35, "none": 5 },
-        "lines": { "total": 20682, "covered": 18302 },
+        "units": { "identical": 128, "differs": 28, "none": 5 },
+        "lines": { "total": 18161, "covered": 16365 },
         "reports": ["spearbit-verify-opcm-2025-07"]
       },
       {
         "timestamp": 1752710400,
-        "contracts": 15,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 143, "differs": 35, "none": 5 },
-        "lines": { "total": 20682, "covered": 18302 },
+        "units": { "identical": 128, "differs": 28, "none": 5 },
+        "lines": { "total": 18161, "covered": 16365 },
         "reports": ["contracts__audits__2025-07-v5.4"]
       },
       {
         "timestamp": 1753379243,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 34, "none": 12 },
-        "lines": { "total": 29806, "covered": 24793 },
+        "units": { "identical": 162, "differs": 21, "none": 8 },
+        "lines": { "total": 21088, "covered": 18229 },
         "changes": [
-          {
-            "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-            "name": "AnchorStateRegistry",
-            "kind": "added"
-          },
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "upgraded"
-          },
-          {
-            "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-            "name": "ETHLockbox",
-            "kind": "added"
-          },
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
             "name": "L1CrossDomainMessenger",
@@ -9531,10 +9622,10 @@
       },
       {
         "timestamp": 1759422923,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 225, "differs": 38, "none": 14 },
-        "lines": { "total": 29713, "covered": 24587 },
+        "units": { "identical": 158, "differs": 25, "none": 10 },
+        "lines": { "total": 20995, "covered": 18023 },
         "changes": [
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -9555,48 +9646,43 @@
       },
       {
         "timestamp": 1759795200,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 34, "none": 12 },
-        "lines": { "total": 29713, "covered": 24701 },
+        "units": { "identical": 164, "differs": 21, "none": 8 },
+        "lines": { "total": 20995, "covered": 18137 },
         "reports": ["spearbit-u16a-2025-09"]
       },
       {
         "timestamp": 1761523200,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 35, "none": 11 },
-        "lines": { "total": 29713, "covered": 24738 },
+        "units": { "identical": 164, "differs": 21, "none": 8 },
+        "lines": { "total": 20995, "covered": 18137 },
         "reports": ["cantina-u17-2025-10"]
       },
       {
         "timestamp": 1762992000,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 35, "none": 11 },
-        "lines": { "total": 29713, "covered": 24739 },
+        "units": { "identical": 164, "differs": 21, "none": 8 },
+        "lines": { "total": 20995, "covered": 18138 },
         "reports": ["spearbit-safersafes-2025-11"]
       },
       {
         "timestamp": 1763424000,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 35, "none": 11 },
-        "lines": { "total": 29713, "covered": 24739 },
+        "units": { "identical": 164, "differs": 21, "none": 8 },
+        "lines": { "total": 20995, "covered": 18138 },
         "reports": ["cantina-custom-gas-token-2025-11"]
       },
       {
         "timestamp": 1764092795,
-        "contracts": 17,
+        "contracts": 14,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 35, "none": 11 },
-        "lines": { "total": 29826, "covered": 24852 },
+        "units": { "identical": 164, "differs": 21, "none": 8 },
+        "lines": { "total": 21083, "covered": 18226 },
         "changes": [
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "upgraded"
-          },
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
             "name": "L1CrossDomainMessenger",
@@ -9621,10 +9707,10 @@
       },
       {
         "timestamp": 1764596735,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 250, "differs": 38, "none": 13 },
-        "lines": { "total": 34396, "covered": 27427 },
+        "units": { "identical": 183, "differs": 24, "none": 10 },
+        "lines": { "total": 25653, "covered": 20801 },
         "changes": [
           {
             "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a",
@@ -9635,37 +9721,27 @@
       },
       {
         "timestamp": 1767225600,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 250, "differs": 38, "none": 13 },
-        "lines": { "total": 34396, "covered": 27425 },
+        "units": { "identical": 183, "differs": 24, "none": 10 },
+        "lines": { "total": 25653, "covered": 20800 },
         "reports": ["certora-lido-v3-2026-01"]
       },
       {
         "timestamp": 1768176000,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34396, "covered": 27453 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25653, "covered": 20828 },
         "reports": ["cantina-u18-2026-01"]
       },
       {
         "timestamp": 1770667859,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34502, "covered": 27559 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25719, "covered": 20894 },
         "changes": [
-          {
-            "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-            "name": "AnchorStateRegistry",
-            "kind": "upgraded"
-          },
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "upgraded"
-          },
           {
             "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
             "name": "OptimismPortal2",
@@ -9680,42 +9756,42 @@
       },
       {
         "timestamp": 1771200000,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34502, "covered": 27559 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25719, "covered": 20894 },
         "reports": ["certora-safe-allowance-v1-0-0"]
       },
       {
         "timestamp": 1772150400,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34502, "covered": 27559 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25719, "covered": 20894 },
         "reports": ["contracts__audits__2026-02-v5.6"]
       },
       {
         "timestamp": 1772236800,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34502, "covered": 27559 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25719, "covered": 20894 },
         "reports": ["hashlock-celo-optimism-superchain-2026-02"]
       },
       {
         "timestamp": 1774569600,
-        "contracts": 18,
+        "contracts": 15,
         "withoutSource": 0,
-        "units": { "identical": 251, "differs": 37, "none": 13 },
-        "lines": { "total": 34502, "covered": 27559 },
+        "units": { "identical": 184, "differs": 23, "none": 10 },
+        "lines": { "total": 25719, "covered": 20894 },
         "reports": ["cantina-policyenginestaking-2026-03"]
       },
       {
         "timestamp": 1778190599,
-        "contracts": 20,
+        "contracts": 17,
         "withoutSource": 0,
-        "units": { "identical": 262, "differs": 39, "none": 15 },
-        "lines": { "total": 38950, "covered": 31227 },
+        "units": { "identical": 195, "differs": 25, "none": 12 },
+        "lines": { "total": 30167, "covered": 24562 },
         "changes": [
           {
             "address": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
@@ -9731,54 +9807,39 @@
       },
       {
         "timestamp": 1779494400,
-        "contracts": 20,
+        "contracts": 17,
         "withoutSource": 0,
-        "units": { "identical": 263, "differs": 38, "none": 15 },
-        "lines": { "total": 38950, "covered": 31230 },
+        "units": { "identical": 196, "differs": 24, "none": 12 },
+        "lines": { "total": 30167, "covered": 24565 },
         "reports": ["cantina-u19-2026-05"]
       },
       {
         "timestamp": 1780876800,
-        "contracts": 20,
+        "contracts": 17,
         "withoutSource": 0,
-        "units": { "identical": 263, "differs": 38, "none": 15 },
-        "lines": { "total": 38950, "covered": 31233 },
+        "units": { "identical": 196, "differs": 24, "none": 12 },
+        "lines": { "total": 30167, "covered": 24568 },
         "reports": ["cantina-opcmv2-2026-06"]
       },
       {
         "timestamp": 1781740800,
-        "contracts": 20,
+        "contracts": 17,
         "withoutSource": 0,
-        "units": { "identical": 264, "differs": 37, "none": 15 },
-        "lines": { "total": 38950, "covered": 31244 },
+        "units": { "identical": 196, "differs": 26, "none": 10 },
+        "lines": { "total": 30167, "covered": 25029 },
         "reports": ["cantina-interop-l2-rereview-2026-06"]
       },
       {
         "timestamp": 1782428747,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 248, "differs": 57, "none": 11 },
-        "lines": { "total": 38933, "covered": 32622 },
+        "units": { "identical": 192, "differs": 41, "none": 8 },
+        "lines": { "total": 31192, "covered": 26710 },
         "changes": [
-          {
-            "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-            "name": "AnchorStateRegistry",
-            "kind": "upgraded"
-          },
           {
             "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
             "name": "DelayedWETH",
             "kind": "added"
-          },
-          {
-            "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
-            "name": "DisputeGameFactory",
-            "kind": "upgraded"
-          },
-          {
-            "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-            "name": "ETHLockbox",
-            "kind": "upgraded"
           },
           {
             "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
@@ -9804,10 +9865,10 @@
       },
       {
         "timestamp": 1783526401,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 282, "differs": 74, "none": 14 },
-        "lines": { "total": 45709, "covered": 38945 },
+        "units": { "identical": 226, "differs": 58, "none": 11 },
+        "lines": { "total": 37968, "covered": 33033 },
         "changes": [
           {
             "address": "oeth:0x4200000000000000000000000000000000000007",
@@ -9833,48 +9894,43 @@
       },
       {
         "timestamp": 1785283200,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 282, "differs": 74, "none": 14 },
-        "lines": { "total": 45709, "covered": 38945 },
+        "units": { "identical": 226, "differs": 58, "none": 11 },
+        "lines": { "total": 37968, "covered": 33033 },
         "reports": ["certora-safe-1-3-0"]
       },
       {
         "timestamp": 1785974400,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 282, "differs": 74, "none": 14 },
-        "lines": { "total": 45709, "covered": 38945 },
+        "units": { "identical": 226, "differs": 58, "none": 11 },
+        "lines": { "total": 37968, "covered": 33033 },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1786924800,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 282, "differs": 74, "none": 14 },
-        "lines": { "total": 45709, "covered": 38945 },
+        "units": { "identical": 226, "differs": 58, "none": 11 },
+        "lines": { "total": 37968, "covered": 33033 },
         "reports": ["nethermind-safe-1-3-0", "nethermind-safe-allowance-v1-0-0"]
       },
       {
         "timestamp": 1787184000,
-        "contracts": 21,
+        "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 284, "differs": 72, "none": 14 },
-        "lines": { "total": 45709, "covered": 38962 },
+        "units": { "identical": 228, "differs": 56, "none": 11 },
+        "lines": { "total": 37968, "covered": 33235 },
         "reports": ["cantina-upgrade20-2026-08"]
       },
       {
-        "timestamp": 1788049679,
-        "contracts": 23,
+        "timestamp": 1788049691,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 312, "differs": 74, "none": 17 },
-        "lines": { "total": 51687, "covered": 43691 },
+        "units": { "identical": 239, "differs": 56, "none": 12 },
+        "lines": { "total": 39505, "covered": 34392 },
         "changes": [
-          {
-            "address": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
-            "name": "SuperFaultDisputeGame",
-            "kind": "added"
-          },
           {
             "address": "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
             "name": "SuperPermissionedDisputeGame",
@@ -9884,10 +9940,10 @@
       },
       {
         "timestamp": 1790268683,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 317, "differs": 69, "none": 17 },
-        "lines": { "total": 51689, "covered": 43697 },
+        "units": { "identical": 244, "differs": 51, "none": 12 },
+        "lines": { "total": 39507, "covered": 34398 },
         "changes": [
           {
             "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
@@ -9908,34 +9964,34 @@
       },
       {
         "timestamp": 1790812800,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 317, "differs": 69, "none": 17 },
-        "lines": { "total": 51689, "covered": 43697 },
+        "units": { "identical": 244, "differs": 51, "none": 12 },
+        "lines": { "total": 39507, "covered": 34398 },
         "reports": ["cantina-base-200ms-blocks-2026-10"]
       },
       {
         "timestamp": 1792972800,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 317, "differs": 69, "none": 17 },
-        "lines": { "total": 51689, "covered": 43697 },
+        "units": { "identical": 244, "differs": 51, "none": 12 },
+        "lines": { "total": 39507, "covered": 34398 },
         "reports": ["blocksec-mantle-v2-elysium-2026-10"]
       },
       {
         "timestamp": 1794441600,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 317, "differs": 69, "none": 17 },
-        "lines": { "total": 51689, "covered": 43697 },
+        "units": { "identical": 244, "differs": 51, "none": 12 },
+        "lines": { "total": 39507, "covered": 34398 },
         "reports": ["trailofbits-l1-voting-system-2026-11"]
       },
       {
         "timestamp": 1794787200,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 317, "differs": 69, "none": 17 },
-        "lines": { "total": 51689, "covered": 43721 },
+        "units": { "identical": 244, "differs": 51, "none": 12 },
+        "lines": { "total": 39507, "covered": 34422 },
         "reports": [
           "cantina-upgrade21-2026-11",
           "mixbytes-lido-lend-easy-track-factories-2026-11"
@@ -9943,24 +9999,14 @@
       },
       {
         "timestamp": 1794871439,
-        "contracts": 23,
+        "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 333, "differs": 63, "none": 17 },
-        "lines": { "total": 53369, "covered": 45461 },
+        "units": { "identical": 256, "differs": 48, "none": 12 },
+        "lines": { "total": 41091, "covered": 36065 },
         "changes": [
-          {
-            "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
-            "name": "AnchorStateRegistry",
-            "kind": "upgraded"
-          },
           {
             "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
             "name": "DelayedWETH",
-            "kind": "upgraded"
-          },
-          {
-            "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
-            "name": "ETHLockbox",
             "kind": "upgraded"
           },
           {
@@ -9986,11 +10032,77 @@
         ]
       },
       {
-        "timestamp": 1794994625,
+        "timestamp": 1795468751,
+        "contracts": 20,
+        "withoutSource": 0,
+        "units": { "identical": 272, "differs": 51, "none": 15 },
+        "lines": { "total": 45569, "covered": 39625 },
+        "changes": [
+          {
+            "address": "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8",
+            "name": "SuperFaultDisputeGame",
+            "kind": "added"
+          }
+        ]
+      },
+      {
+        "timestamp": 1795651200,
+        "contracts": 20,
+        "withoutSource": 0,
+        "units": { "identical": 284, "differs": 43, "none": 11 },
+        "lines": { "total": 45569, "covered": 39898 },
+        "reports": ["cantina-upgrade22-2026-11"]
+      },
+      {
+        "timestamp": 1797258011,
         "contracts": 23,
         "withoutSource": 0,
-        "units": { "identical": 337, "differs": 61, "none": 15 },
-        "lines": { "total": 53369, "covered": 45576 }
+        "units": { "identical": 347, "differs": 60, "none": 15 },
+        "lines": { "total": 54715, "covered": 46983 },
+        "changes": [
+          {
+            "address": "eth:0xC004D3d0EAd9d2F9CdF4f59704c869ACa139b52E",
+            "name": "AnchorStateRegistry",
+            "kind": "added"
+          },
+          {
+            "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+            "name": "DelayedWETH",
+            "kind": "upgraded"
+          },
+          {
+            "address": "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+            "name": "DisputeGameFactory",
+            "kind": "added"
+          },
+          {
+            "address": "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624",
+            "name": "ETHLockbox",
+            "kind": "added"
+          },
+          {
+            "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+            "name": "L1CrossDomainMessenger",
+            "kind": "upgraded"
+          },
+          {
+            "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+            "name": "OptimismPortal2",
+            "kind": "upgraded"
+          },
+          {
+            "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+            "name": "SystemConfig",
+            "kind": "upgraded"
+          }
+        ]
+      },
+      {
+        "timestamp": 1797289000,
+        "contracts": 23,
+        "withoutSource": 0,
+        "units": { "identical": 347, "differs": 60, "none": 15 },
+        "lines": { "total": 54715, "covered": 46983 }
       }
     ],
     "undatedReports": []
