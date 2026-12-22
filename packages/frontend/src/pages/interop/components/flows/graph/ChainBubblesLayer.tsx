@@ -35,7 +35,8 @@ export function ChainBubblesLayer({
   dense,
   linkChains,
 }: ChainBubblesLayerProps) {
-  const { highlightedChains, toggleHighlightedChain } = useInteropFlows()
+  const { highlightedChains, pinnedChainId, toggleHighlightedChain } =
+    useInteropFlows()
   const sideLabels = dense?.hasLabels
     ? getSideLabels(layout, center)
     : undefined
@@ -67,7 +68,9 @@ export function ChainBubblesLayer({
         tapRadius={tapRadius}
         {...(linkChains
           ? { href: chain.href }
-          : { onClick: () => toggleHighlightedChain(chain.id) })}
+          : chain.id !== pinnedChainId && {
+              onClick: () => toggleHighlightedChain(chain.id),
+            })}
       />
     )
   })
@@ -99,6 +102,7 @@ function ChainBubble({
 }: ChainBubbleProps) {
   const { x, y, radius } = layout
   const iconSize = radius * 1.1
+  const netFlowText = `${netFlow > 0 ? '+' : ''}${formatCurrency(netFlow, 'usd')}`
 
   const highlighted = highlightedChains.includes(chain.id)
 
@@ -193,7 +197,7 @@ function ChainBubble({
               netFlow > 0 ? 'fill-positive' : 'fill-negative',
             )}
           >
-            {`${netFlow > 0 ? '+' : ''}${formatCurrency(netFlow, 'usd')}`}
+            {netFlowText}
           </text>
         </>
       ) : (
@@ -218,9 +222,33 @@ function ChainBubble({
       </a>
     )
   }
+  // The pinned chain can't be toggled
+  if (!onClick) return <g>{content}</g>
+
   return (
-    <g className={cn(onClick && 'cursor-pointer')} onClick={onClick}>
+    <g
+      role="button"
+      tabIndex={0}
+      aria-pressed={highlighted}
+      aria-label={`${chain.name}, net flow ${netFlowText}`}
+      className="group/chain cursor-pointer outline-none"
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        // Space would scroll the page
+        e.preventDefault()
+        if (!e.repeat) onClick()
+      }}
+    >
       {content}
+      <circle
+        cx={x}
+        cy={y}
+        r={radius + FOCUS_RING_GAP}
+        fill="none"
+        strokeWidth={2}
+        className="pointer-events-none stroke-brand opacity-0 group-focus-visible/chain:opacity-100"
+      />
     </g>
   )
 }
@@ -229,6 +257,7 @@ function ChainBubble({
 const UNDERLINE_GAP = 4
 
 const MAX_TAP_RADIUS = 16
+const FOCUS_RING_GAP = 4
 
 interface BubbleLabel {
   x: number
