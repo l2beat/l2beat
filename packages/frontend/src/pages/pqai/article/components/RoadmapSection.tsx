@@ -3,12 +3,11 @@ import { cn } from '~/utils/cn'
 import { ARTICLE_SECTIONS } from '../content/prose'
 import {
   DECISIONS_DUE,
+  ROADMAP_LEAD,
   TRACKER_ITEMS,
-  TRACKER_UPDATED_AT,
   type TrackerItem,
   type TrackerStatus,
 } from '../content/tracker'
-import { formatGuideDate } from '../formatGuideDate'
 import {
   ArticleSection,
   DatedEvents,
@@ -51,7 +50,7 @@ export function RoadmapSection() {
     <ArticleSection
       id={ARTICLE_SECTIONS.roadmap.id}
       title="What core developers are building"
-      lead={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected the week of December 21 and spec freeze targeted for December 29.`}
+      lead={ROADMAP_LEAD}
     >
       <DatedEvents events={DECISIONS_DUE} />
       <Proposals

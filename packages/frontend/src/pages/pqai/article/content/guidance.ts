@@ -50,7 +50,7 @@ const SPHINCS_REPO: Source = {
 
 const LEAN_SPHINCS_GEAS_GAS: Source = {
   label: 'ethereum/lean-sphincs README (Geas gas)',
-  href: 'https://github.com/ethereum/lean-sphincs/blob/d06a1ad1e1173ff2a8fcdcfd7233e633ab85423f/README.md',
+  href: 'https://github.com/ethereum/lean-sphincs/blob/395169fc92c7c378aa7f39ef9c06af38a2ace67c/README.md',
 }
 
 const ZK_CATALOG: Source = { label: 'ZK catalog', href: '/zk-catalog' }
@@ -134,7 +134,7 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Make the verifier swappable via an upgrade or pluggable contract. In plain EVM code, upstream ethereum/lean-sphincs reports ~80.9k warm execution gas on Prague (80,827 to 80,905 measured) for its 160-bit Geas verifier, versus ~146,000 gas in our local benchmarks for SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas/byte calldata floor (EIP-7976), signature bytes dominate cost (~433,000 gas for 6,772-byte leanSPHINCS, or 469,912 gas with full calldata, versus ~247,000 for 3,856-byte SLH-DSA), and current verifiers remain under audit. Meanwhile, committee members can rotate keys after every signature.',
+      'Make the verifier swappable via an upgrade or pluggable contract. In plain EVM code, upstream ethereum/lean-sphincs reports ~80.8k warm execution gas on Prague, 80,783 to 80,861 measured, for its 160-bit Geas verifier, versus ~146,000 gas in our local benchmarks for SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas/byte calldata floor (EIP-7976), signature bytes dominate cost: ~433,000 gas for 6,772-byte leanSPHINCS, or 469,912 gas with full calldata, versus ~247,000 for 3,856-byte SLH-DSA. Current verifiers remain under audit, so committee members can rotate keys after every signature.',
     later:
       'With frame transactions, committee signatures travel in proof frames verified natively (23,500 gas for 160-bit leanSPHINCS) and checked via HASCLAIM.',
     sources: [
@@ -187,7 +187,7 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and switch over later. Standalone EVM verifiers (~80.9k warm gas for 160-bit leanSPHINCS, ~146,000 for SLH-DSA-SHA2-128-24) remain under audit, and Glamsterdam’s calldata floor adds ~433,000 gas for a leanSPHINCS signature (~247,000 for SLH-DSA).',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and switch over later. Standalone EVM verifiers take ~80.8k warm gas for 160-bit leanSPHINCS or ~146,000 for SLH-DSA-SHA2-128-24, remain under audit, and Glamsterdam’s calldata floor adds ~433,000 gas for a leanSPHINCS signature (~247,000 for SLH-DSA).',
     later:
       'In frame transactions, 160-bit leanSPHINCS signatures verify natively for 23,500 gas.',
     sources: [SPHINCS_REPO, LEAN_SPHINCS_GEAS_GAS, eip(7976), eip(8141)],
@@ -216,7 +216,7 @@ export const APP_PATTERNS: AppPattern[] = [
     today:
       'No action yet: Ethereum’s consensus layer continues signing with BLS until it migrates to hash-based signatures.',
     later:
-      'If your contract verifies beacon chain state, its light client will need an updated verifier for the new consensus signature scheme.',
-    sources: [],
+      'If your contract verifies beacon chain state, its light client will need an updated verifier once consensus moves to hash-based signatures under PQ Orbit (EIP-8558), with light-client rules drafted in EIP-8566.',
+    sources: [eip(8558), pr(13007, 8566)],
   },
 ]

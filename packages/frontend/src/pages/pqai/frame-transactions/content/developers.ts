@@ -3,7 +3,7 @@
  * checklist and the new opcodes. Research's copy, following EIP-8141 at the
  * commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
-import { eip8141 } from '../../article/content/sources'
+import { eip, eip8141 } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 import type { FrameMode } from '../frames'
 
@@ -82,7 +82,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Audit `tx.origin` and `SELFDESTRUCT` assumptions',
-    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. In addition, `SELFDESTRUCT` (`0xFF`) reverts the current call frame inside any frame transaction, even when used only to sweep ETH.',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. Core developers dropped EIP-8141’s frame-only `SELFDESTRUCT` ban in favor of EIP-4758 (`SENDALL`), scheduled for Hegotá, which sends ETH to the beneficiary and halts without deleting code or storage.',
   },
   {
     title: 'Queue one transaction per sender',
@@ -98,8 +98,9 @@ export const CHECKLIST_SOURCES = [
   eip8141('transaction hash', 'transaction-hash'),
   eip8141('receipt encoding', 'receipt-encoding'),
   eip8141('backwards compatibility', 'backwards-compatibility'),
+  eip8141('forward compatibility', 'forward-compatibility'),
   eip8141('security considerations', 'security-considerations'),
-  eip8141('SELFDESTRUCT', 'selfdestruct'),
+  eip(4758),
 ]
 
 export const OPCODES_INTRO =
