@@ -1,6 +1,6 @@
 ---
 title: "Riding the private line"
-description: "Using Austin Griffith's 'transit authority' to visualize intermediaries in privacy apps"
+description: "Privacy Pools v2 and Railgun as transit maps: every intermediary that gets your data, stop by stop, and what changes when you follow our advice"
 publishedOn: "2026-12-17"
 authorId: l2beat_research
 tag: Research
