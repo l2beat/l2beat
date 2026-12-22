@@ -52,7 +52,10 @@ export function TripStrip({ rows, hint }: { rows: StripRow[]; hint: string }) {
           />
         )}
       </div>
-      <p className="mt-3 min-h-[3lh] text-paragraph-14" aria-live="polite">
+      <p
+        className="mt-3 min-h-[4lh] text-paragraph-14 sm:min-h-[3lh]"
+        aria-live="polite"
+      >
         {row && stop ? (
           <>
             <span className="font-bold">

@@ -2,7 +2,6 @@ import {
   useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useMemo,
   useReducer,
   useRef,
@@ -30,6 +29,7 @@ import { DetailPanel } from './DetailPanel'
 import { getComparisonLegend, LegendItems } from './HowToReadFigure'
 import { LineMap } from './LineMap'
 import { mapReducer } from './mapState'
+import { StopStepper } from './StopStepper'
 import { TripRosette } from './TripRosette'
 
 /** A way to open the map, which the article links to. */
@@ -119,20 +119,35 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
     const anchor = selected && getAnchor(box)
     if (!box || !figure || !anchor) return setNotch(undefined)
     const { left, width } = anchor.getBoundingClientRect()
-    const view = box.getBoundingClientRect()
-    const labels = getLabels(box)
-    const viewLeft = labels?.contains(anchor)
-      ? view.left
-      : (labels?.getBoundingClientRect().right ?? view.left)
+    const view = getView(box, anchor)
     const centre = left + width / 2
     setNotch(
-      centre < viewLeft + 12 || centre > view.right - 12
+      centre < view.left + 12 || centre > view.right - 12
         ? undefined
         : centre - figure.getBoundingClientRect().left,
     )
   }, [selected])
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new width or map moves the anchors
-  useLayoutEffect(placeNotch, [placeNotch, width, map])
+
+  const [hasMore, setHasMore] = useState(false)
+  const followMap = () => {
+    placeNotch()
+    const box = scrollRef.current
+    if (box) setHasMore(box.scrollWidth - box.clientWidth - box.scrollLeft > 4)
+  }
+
+  // A stop opened from the detail's buttons can be out of view on the map.
+  useEffect(() => {
+    const box = scrollRef.current
+    const anchor = selected?.type === 'stop' && getAnchor(box)
+    if (!box || !anchor) return
+    const band = anchor.getBoundingClientRect()
+    const view = getView(box, anchor)
+    if (band.left >= view.left && band.right <= view.right) return
+    box.scrollBy({
+      left: (band.left + band.right - view.left - view.right) / 2,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    })
+  }, [selected, reducedMotion])
 
   // A detail that opens below the fold scrolls its top into view.
   useEffect(() => {
@@ -231,11 +246,14 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
 
         <div
           ref={scrollRef}
-          onScroll={placeNotch}
+          onScroll={followMap}
           onFocus={(event) =>
             revealFromLabels(event.currentTarget, event.target)
           }
-          className="overflow-x-auto overscroll-x-contain border-divider border-t"
+          className={cn(
+            'overflow-x-auto overscroll-x-contain border-divider border-t',
+            hasMore && 'overflow-fade [--overflow-fade-right:30px]',
+          )}
           style={{ minHeight: getLineMapRows(map.lanes).height }}
         >
           {measured && (
@@ -245,6 +263,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
               selected={selected}
               onSelect={(target) => dispatch({ type: 'select', target })}
               watcher={watcher}
+              onDraw={followMap}
             />
           )}
         </div>
@@ -268,11 +287,18 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
             >
               <CloseIcon className="size-3.5 fill-primary" />
             </button>
+            {selected.type === 'stop' && (
+              <StopStepper
+                map={map}
+                stop={selected.id}
+                onSelect={(target) => dispatch({ type: 'select', target })}
+              />
+            )}
             <DetailPanel map={map} selected={selected} />
           </div>
         ) : (
           <p className="border-divider border-t px-4 py-3 text-paragraph-13 text-secondary md:px-5">
-            Tap a stop, a numbered step or a watcher to read it.
+            Select a stop, a numbered step or a watcher to read it.
           </p>
         )}
         {other && (
@@ -296,17 +322,28 @@ function getLabels(box: HTMLElement) {
   return box.querySelector('[data-labels]')
 }
 
+/** The part of the box where the target can be seen, clear of the labels. */
+function getView(box: HTMLElement, target: Element) {
+  const { left, right } = box.getBoundingClientRect()
+  const labels = getLabels(box)
+  return {
+    left:
+      !labels || labels.contains(target)
+        ? left
+        : labels.getBoundingClientRect().right,
+    right,
+  }
+}
+
 /**
  * The browser takes a stop under the labels for visible, so a keyboard user
  * would lose sight of the focus. Pointer focus must not scroll: the stop would
  * move away between press and release.
  */
 function revealFromLabels(box: HTMLElement, target: Element) {
-  const labels = getLabels(box)
-  if (!labels || labels.contains(target) || !target.matches(':focus-visible'))
+  if (getLabels(box)?.contains(target) || !target.matches(':focus-visible'))
     return
   const band = target.querySelector('rect') ?? target
-  const hidden =
-    labels.getBoundingClientRect().right - band.getBoundingClientRect().left
+  const hidden = getView(box, target).left - band.getBoundingClientRect().left
   if (hidden > 0) box.scrollBy({ left: -hidden - 4 })
 }

@@ -261,7 +261,7 @@ export function getComparisonLegend(otherName: string): LegendItem[] {
         </LegendIcon>
       ),
       label: 'Not on this trip',
-      text: `only the ${otherName} has it. A stop that is gone has its name crossed out.`,
+      text: `only the ${otherName} has it. Select it to see its name.`,
     },
     {
       icon: (
@@ -456,7 +456,7 @@ function Legend() {
               </LegendIcon>
             ),
             label: 'Step of the advice',
-            text: 'the brace covers its stops. Tap it to read the step.',
+            text: 'the brace covers its stops. Select it to read the step.',
           },
         ]}
       />

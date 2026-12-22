@@ -7,12 +7,14 @@ import {
   DEFAULT_TRIP,
   getPoolIndex,
   getTrip,
+  IDEAL_TRIP,
   PROTOCOL_NAMES,
   type ProtocolId,
   receives,
   TRIPS,
   WATCHERS,
 } from '../trips/trips'
+import type { Trip } from '../trips/types'
 import { ArticleFigure } from './ArticleFigure'
 import { Eyebrow } from './DetailPanel'
 import { VerdictDot } from './marks'
@@ -28,12 +30,38 @@ const VERDICT_VALUE_FILL = {
 const TRACK_ON_GREY =
   'bg-surface-tertiary primary-card:bg-surface-tertiary dark:bg-surface-tertiary'
 
+/** The same buttons on each trip, so they stay put when it changes. */
+const DATA = [
+  ...new Map(
+    // The advised trip has the stand-in IP next to the real one.
+    [ADVISED_TRIP, DEFAULT_TRIP, IDEAL_TRIP]
+      .flatMap((index) => getSharedLanes(getTrip('privacyPools', index)))
+      .map((lane) => [lane.id, lane]),
+  ).values(),
+]
+
+/** The most stops one side ever lists, to keep the article below still. */
+const MAX_LISTED = Math.max(
+  ...TRIPS.privacyPools.flatMap((trip) =>
+    getSharedLanes(trip).flatMap(({ id }) => {
+      const poolIndex = getPoolIndex(trip)
+      return [trip.stops.slice(0, poolIndex), trip.stops.slice(poolIndex)].map(
+        (stops) => stops.filter((stop) => receives(stop, id)).length,
+      )
+    }),
+  ),
+)
+
+function getSharedLanes(trip: Trip) {
+  return trip.lanes.filter((lane) => !lane.private)
+}
+
 /** Pick a piece of data and a trip, see who receives it on each side. */
 export function WhoGetsWhatFigure() {
   const [tripIndex, setTripIndex] = useState(DEFAULT_TRIP)
   const [laneId, setLaneId] = useState('addr')
   const trip = getTrip('privacyPools', tripIndex)
-  const lanes = trip.lanes.filter((lane) => !lane.private)
+  const lanes = getSharedLanes(trip)
   // The default trip has no stand-in IP, so that pick falls back to the IP.
   const lane = lanes.find(({ id }) => id === laneId) ?? lanes[0]
   if (!lane) return null
@@ -57,14 +85,15 @@ export function WhoGetsWhatFigure() {
   return (
     <ArticleFigure title="Who gets your data on Privacy Pools v2?">
       <div role="group" aria-label="Data" className="flex flex-wrap gap-1.5">
-        {lanes.map(({ id, name, color }) => (
+        {DATA.map(({ id, name, color }) => (
           <button
             key={id}
             type="button"
             aria-pressed={id === lane.id}
+            disabled={!lanes.some((lane) => lane.id === id)}
             onClick={() => setLaneId(id)}
             className={cn(
-              'flex h-9 items-center gap-2 rounded-full border px-3 font-medium text-label-value-13 focus-visible:outline-2 focus-visible:outline-brand',
+              'flex h-9 items-center gap-2 rounded-full border px-3 font-medium text-label-value-13 focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-40',
               id === lane.id
                 ? 'border-brand bg-brand text-white'
                 : 'border-divider bg-surface-primary',
@@ -99,7 +128,7 @@ export function WhoGetsWhatFigure() {
       <TripStrip
         // A stop picked on another trip or line says nothing about this one.
         key={`${trip.id}-${lane.id}`}
-        hint="Tap a stop to read everything it gets."
+        hint="Select a stop to read everything it gets."
         rows={[
           {
             id: lane.id,
@@ -114,7 +143,12 @@ export function WhoGetsWhatFigure() {
         {sides.map(({ title, stops }) => (
           <div key={title}>
             <Eyebrow>{title}</Eyebrow>
-            <ol className="mt-2 flex flex-col gap-1 text-paragraph-14">
+            <ol
+              className="mt-2 flex flex-col gap-1 text-paragraph-14"
+              style={{
+                minHeight: `calc(${MAX_LISTED} * (1lh + 4px))`,
+              }}
+            >
               {stops.map(({ stop, number, sealed }) => (
                 <li key={stop.id} className="flex gap-2">
                   <span className="w-5 shrink-0 text-primary tabular-nums">
@@ -212,7 +246,7 @@ export function FutureAdversaryFigure() {
   return (
     <ArticleFigure title="Where the future adversary waits on the advised trips">
       <TripStrip
-        hint="Tap a mark to read what opens there."
+        hint="Select a mark to read what opens there."
         rows={rows.map(({ protocol, index }) => {
           const trip = getTrip(protocol, index)
           const verdict = trip.verdicts.futureAdversary

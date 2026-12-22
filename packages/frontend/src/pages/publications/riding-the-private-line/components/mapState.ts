@@ -9,7 +9,7 @@ export type Selection =
 export interface MapState {
   trip: number
   comparison?: number
-  // Keep the filter while inspecting individual stops on this trip.
+  // Keep the filter while inspecting individual stops and switching trips.
   watcher?: PrivacyAdversaryId
   selected?: Selection
 }
@@ -27,9 +27,14 @@ export function mapReducer(state: MapState, action: Action): MapState {
     case 'open':
       return { trip: action.trip, comparison: action.comparison }
     case 'trip':
+      // The watcher stays, to show how its view changes between trips. Its
+      // detail comes along: without it, the next press on the watcher would
+      // drop the filter where a reader expects to open it.
       return {
         trip: action.index,
         comparison: comparison === action.index ? undefined : comparison,
+        watcher: state.watcher,
+        selected: state.watcher && { type: 'watcher', id: state.watcher },
       }
     case 'compare':
       return {

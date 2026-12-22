@@ -150,7 +150,13 @@ export function StopColumn({
         transform={`translate(${x + 3} ${FIRST_LANE_Y - 25}) rotate(-45)`}
         className={cn(
           'text-[11.5px]',
-          ghost ? 'fill-secondary line-through' : 'fill-primary font-bold',
+          ghost
+            ? cn(
+                // Shown one at a time, or they crowd out this trip's names.
+                'pointer-events-none fill-secondary line-through opacity-0 transition-opacity can-hover:group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none',
+                selected && 'opacity-100',
+              )
+            : 'fill-primary font-bold',
         )}
       >
         {isNew && '+ '}

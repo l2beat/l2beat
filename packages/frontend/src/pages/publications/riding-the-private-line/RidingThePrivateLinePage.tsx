@@ -36,7 +36,7 @@ const PRIVACY_POOLS_VIEWS: [MapView, ...MapView[]] = [
 
 const PRIVACY_POOLS_GUIDES: Record<number, string> = {
   [DEFAULT_TRIP]:
-    'The Your IP line runs across the whole map. The pink Deposit address line starts again after the pool. Tap stop 13, the first one that gets both again.',
+    'The Your IP line runs across the whole map. The pink Deposit address line starts again after the pool. Select stop 13, the first one that gets both again.',
   [ADVISED_TRIP]:
     'The Your IP line now stops at the VPN on both sides. A dotted Exit IP line takes its place. Compare with the default trip: faint stops are the ones the advice takes away, shaded ones are new.',
   [IDEAL_TRIP]:

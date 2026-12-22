@@ -6,7 +6,8 @@ import { LineMap } from './LineMap'
 import { mapReducer, type Selection } from './mapState'
 
 describe('Line map selection', () => {
-  it('clears the watcher and its detail when changing trips', () => {
+  // Switching trips is how a reader sees a watcher's verdict change.
+  it('keeps the watcher and its detail when changing trips', () => {
     const target = { type: 'watcher', id: 'networkObserver' } as const
     const watching = mapReducer(
       { trip: DEFAULT_TRIP },
@@ -14,11 +15,23 @@ describe('Line map selection', () => {
     )
     expect(watching.watcher).toEqual(target.id)
     const switched = mapReducer(watching, { type: 'trip', index: ADVISED_TRIP })
-    expect(switched.watcher).toEqual(undefined)
-    expect(switched.selected).toEqual(undefined)
-    expect(mapReducer(switched, { type: 'select', target }).selected).toEqual(
-      target,
+    expect(switched.watcher).toEqual(target.id)
+    expect(switched.selected).toEqual(target)
+  })
+
+  // The next trip may not have the stop. A filter left without its detail
+  // would turn off on the next press instead of opening.
+  it('swaps an open stop for the kept watcher when changing trips', () => {
+    const switched = mapReducer(
+      {
+        trip: DEFAULT_TRIP,
+        watcher: 'chainAnalyst',
+        selected: { type: 'stop', id: 'lifi', ghost: false },
+      },
+      { type: 'trip', index: ADVISED_TRIP },
     )
+    expect(switched.watcher).toEqual('chainAnalyst')
+    expect(switched.selected).toEqual({ type: 'watcher', id: 'chainAnalyst' })
   })
 
   it('keeps the filter while inspecting stops and drops a ghost when comparison ends', () => {

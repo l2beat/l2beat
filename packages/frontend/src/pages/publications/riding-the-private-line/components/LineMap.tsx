@@ -1,4 +1,5 @@
 import type { PrivacyAdversaryId } from '@l2beat/config'
+import { useLayoutEffect } from 'react'
 import { cn } from '~/utils/cn'
 import type { TripMap } from '../trips/compareTrips'
 import { type LineMapLayout, layoutLineMap } from '../trips/layoutLineMap'
@@ -8,6 +9,7 @@ import {
   LANE_HEIGHT,
   type Rows,
 } from '../trips/lineMapRows'
+import { type MapFrame, mix } from '../trips/mixFrames'
 import { WATCHERS } from '../trips/trips'
 import type { Segment } from '../trips/types'
 import type { Selection } from './mapState'
@@ -20,6 +22,7 @@ import {
 } from './marks'
 import { Phases } from './Phases'
 import { StopColumn } from './StopColumn'
+import { type Glide, useGlide } from './useGlide'
 
 const NARROW = 640
 /** Up to a tablet's width stops are spaced for a finger. */
@@ -36,6 +39,8 @@ interface Props {
   selected: Selection | undefined
   onSelect: (target: Selection) => void
   watcher: PrivacyAdversaryId | undefined
+  /** Runs before each paint, as the parts may have moved. */
+  onDraw?: () => void
 }
 
 /**
@@ -43,19 +48,29 @@ interface Props {
  * watchers below. The names stay put while the map scrolls under them.
  */
 export function LineMap(props: Props) {
-  const { map, width } = props
+  const { map, width, onDraw } = props
   const narrow = width < NARROW
   const labelWidth = narrow ? 138 : 186
-  const rows = getLineMapRows(map.lanes)
-  const layout = layoutLineMap(
-    map.columns,
-    width - labelWidth,
-    width < TOUCH ? 36 : 25,
-  )
+  const { frame, glide } = useGlide({
+    map,
+    rows: getLineMapRows(map.lanes),
+    layout: layoutLineMap(
+      map.columns,
+      width - labelWidth,
+      width < TOUCH ? 36 : 25,
+    ),
+  })
+  useLayoutEffect(() => onDraw?.())
   return (
     <div className="flex w-max">
-      <MapLabels {...props} rows={rows} width={labelWidth} narrow={narrow} />
-      <MapBody {...props} rows={rows} layout={layout} />
+      <MapLabels
+        {...props}
+        rows={frame.rows}
+        glide={glide}
+        width={labelWidth}
+        narrow={narrow}
+      />
+      <MapBody {...props} {...frame} glide={glide} />
     </div>
   )
 }
@@ -68,7 +83,13 @@ function MapLabels({
   watcher,
   selected,
   onSelect,
-}: Props & { rows: Rows; width: number; narrow: boolean }) {
+  glide,
+}: Props & {
+  rows: Rows
+  width: number
+  narrow: boolean
+  glide: Glide | undefined
+}) {
   const right = width - 22
   return (
     <svg
@@ -86,6 +107,7 @@ function MapLabels({
           <g
             key={lane.id}
             className={cn(lane.change === 'gone' && 'opacity-60')}
+            style={fadeIn(glide, glide?.from.rows.lanes.has(lane.id))}
           >
             <text
               x={right}
@@ -148,7 +170,10 @@ function MapLabels({
               cx={width - 10}
               cy={y}
               r={5.5}
-              className={VERDICT_FILL[verdict.sentiment]}
+              className={cn(
+                'transition-colors duration-200 motion-reduce:transition-none',
+                VERDICT_FILL[verdict.sentiment],
+              )}
             />
             {moved && (
               <g aria-hidden="true">
@@ -193,7 +218,8 @@ function MapBody({
   selected,
   onSelect,
   watcher,
-}: Props & { rows: Rows; layout: LineMapLayout }) {
+  glide,
+}: Props & MapFrame & { glide: Glide | undefined }) {
   const { trip, other, columns } = map
   const x = (key: string) => layout.columns.get(key)?.x ?? 0
   const dimmed = (watched: boolean) =>
@@ -267,9 +293,11 @@ function MapBody({
             map={map}
             rows={rows}
             layout={layout}
+            glide={glide}
           />
         ))}
       </g>
+      {glide && <Leaving {...glide} />}
       <PlaceCaption
         x={layout.pool.x + layout.pool.width / 2 + 4}
         // High up, clear of the padlock further down.
@@ -313,19 +341,21 @@ function MapBody({
       {columns.map((column) => (
         <g
           key={column.key}
-          className={dimmed(!!watcher && !!column.stop.watch[watcher])}
+          style={fadeIn(glide, glide?.from.layout.columns.has(column.key))}
         >
-          <StopColumn
-            column={column}
-            map={map}
-            rows={rows}
-            layout={layout}
-            selected={selected?.type === 'stop' && selected.id === column.key}
-            onSelect={() =>
-              onSelect({ type: 'stop', id: column.key, ghost: column.ghost })
-            }
-            watcher={watcher}
-          />
+          <g className={dimmed(!!watcher && !!column.stop.watch[watcher])}>
+            <StopColumn
+              column={column}
+              map={map}
+              rows={rows}
+              layout={layout}
+              selected={selected?.type === 'stop' && selected.id === column.key}
+              onSelect={() =>
+                onSelect({ type: 'stop', id: column.key, ghost: column.ghost })
+              }
+              watcher={watcher}
+            />
+          </g>
         </g>
       ))}
 
@@ -338,6 +368,47 @@ function MapBody({
       />
     </svg>
   )
+}
+
+/** The stops and lines the last map had and this one does not, fading out. */
+function Leaving({ from, to, progress }: Glide) {
+  return (
+    <g
+      aria-hidden="true"
+      className="pointer-events-none"
+      style={{ opacity: 1 - progress }}
+    >
+      {from.map.trip.segments
+        .filter((segment) => !findSegment(to.map, segment))
+        .map((segment) => (
+          <SegmentLine
+            key={`${segment.lane}-${segment.from}`}
+            segment={segment}
+            {...from}
+          />
+        ))}
+      {from.map.columns
+        .filter(({ key }) => !to.layout.columns.has(key))
+        .map((column) => (
+          <StopColumn
+            key={column.key}
+            column={column}
+            {...from}
+            selected={false}
+            onSelect={() => {}}
+            watcher={undefined}
+          />
+        ))}
+    </g>
+  )
+}
+
+function fadeIn(glide: Glide | undefined, wasThere: boolean | undefined) {
+  return glide && !wasThere ? { opacity: glide.progress } : undefined
+}
+
+function findSegment({ trip }: TripMap, { lane, from }: Segment) {
+  return trip.segments.find((s) => s.lane === lane && s.from === from)
 }
 
 /** The user's machine on both sides and the pool between them. */
@@ -467,30 +538,27 @@ function SegmentLine({
   rows,
   layout,
   faint,
-}: {
+  glide,
+}: MapFrame & {
   segment: Segment
-  map: TripMap
-  rows: Rows
-  layout: LineMapLayout
   /** Belongs to the compared trip. */
   faint?: boolean
+  glide?: Glide
 }) {
   const lane = map.lanes.find((lane) => lane.id === segment.lane)
   if (!lane || (faint && !segment.to)) return null
-  const at = (ref: string) => {
-    if (ref === 'pool') return layout.pool.x + layout.pool.width / 2 - 9
-    const machine = map.trip.machines.findIndex(({ id }) => id === ref)
-    if (machine >= 0)
-      return getMachineBar(layout.machines[machine === 0 ? 0 : 1])
-    const column =
-      (faint && layout.columns.get(`ghost-${ref}`)) || layout.columns.get(ref)
-    return column?.x ?? 0
-  }
   const y = rows.lanes.get(segment.lane) ?? 0
-  const x1 = at(segment.from)
-  const x2 = segment.to ? at(segment.to) : x1 + 6
+  const before = glide && findSegment(glide.from.map, segment)
+  let [x1, x2] = getEnds(segment, { map, layout }, faint)
+  if (before) {
+    // A line that now ends at another stop grows or shrinks to it.
+    const start = getEnds(before, glide.from)
+    const end = getEnds(segment, glide.to)
+    x1 = mix(start[0], end[0], glide.progress)
+    x2 = mix(start[1], end[1], glide.progress)
+  }
   return (
-    <g className={cn(faint && 'opacity-35')}>
+    <g className={cn(faint && 'opacity-35')} style={fadeIn(glide, !!before)}>
       <LaneLine
         lane={lane}
         x1={x1}
@@ -512,6 +580,23 @@ function SegmentLine({
       )}
     </g>
   )
+}
+
+function getEnds(
+  { from, to }: Segment,
+  { map, layout }: Pick<MapFrame, 'map' | 'layout'>,
+  faint?: boolean,
+): [number, number] {
+  const at = (ref: string) => {
+    if (ref === 'pool') return layout.pool.x + layout.pool.width / 2 - 9
+    const machine = map.trip.machines.findIndex(({ id }) => id === ref)
+    if (machine >= 0)
+      return getMachineBar(layout.machines[machine === 0 ? 0 : 1])
+    const column =
+      (faint && layout.columns.get(`ghost-${ref}`)) || layout.columns.get(ref)
+    return column?.x ?? 0
+  }
+  return [at(from), to ? at(to) : at(from) + 6]
 }
 
 /** Between the lanes, clear of the pool's caption and its ladder. */
