@@ -6,7 +6,7 @@ authorId: l2beat_research
 tag: Research
 ---
 
-Austin Griffith's [Ethereum Transit Authority](https://ethereumtransitauthority.com) maps every intermediary who can read your data on an ordinary Ethereum transaction. Today we ride two private lines, Privacy Pools v2 and Railgun, with real ETH. We note every station that got a look at us.
+Austin Griffith's [Ethereum Transit Authority](https://ethereumtransitauthority.com) maps every intermediary who can read your data on an ordinary Ethereum transaction. Today we ride two private lines, Privacy Pools v2 and Railgun, and we note every station.
 
 The maps read like his: one line per piece of your data, one stop per party that receives it. Time runs left to right. A line that shows up on both sides of the pool lets somebody tie your withdrawal to your deposit.
 
