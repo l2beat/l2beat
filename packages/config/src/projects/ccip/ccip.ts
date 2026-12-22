@@ -63,14 +63,22 @@ assert(
   Object.values(v2SourceRoutes).every((r) => r.isEnabled),
   'ccip: a v2 source chain is disabled, update detailedDescription.md',
 )
-// a zero onRamp on the MainRouter turns off sending to that chain
+const cursedSubjects = discovery.getContractValue<string[]>(
+  'RMN',
+  'cursedSubjects',
+)
+// Sending through the MainRouter reverts if it has no onRamp for the chain, or
+// if the chain is cursed (CursedByRMN in the onRamp)
 const v2OnRamp = discovery.getContract('EthereumOnRamp_v2_0').address
 const routerOnRamps = discovery.getContractValue<Record<string, string>>(
   'MainRouter',
   'onRamps',
 )
 const v2OutboundChains = v2Chains.filter(
-  (chain) => routerOnRamps[chain] === v2OnRamp,
+  (chain) =>
+    routerOnRamps[chain] === v2OnRamp &&
+    !cursedSubjects.includes('GLOBAL_CURSE') &&
+    !cursedSubjects.includes(chain),
 )
 // the description names the shared default CCV the CommitteeVerifier resolver
 const committeeVerifier = discovery.getContract('CommitteeVerifier').address
@@ -133,10 +141,6 @@ assert(
       .filter((c) => c !== rmnCurseTimelock)
       .every((c) => discovery.isEOA(ChainSpecificAddress(c))),
   'ccip: RMN authorized callers are no longer the curse timelock and an EOA, update detailedDescription.md',
-)
-const cursedSubjects = discovery.getContractValue<string[]>(
-  'RMN',
-  'cursedSubjects',
 )
 const currentCurses = cursedSubjects.includes('GLOBAL_CURSE')
   ? ' It currently applies a global curse.'
