@@ -45,7 +45,7 @@ export function getDenseGeometry(
   // Around the circle there has to be room for the largest bubble, which grows
   // with the circle, then the gap and the label.
   const bubbleShare = (2 * Math.PI * DENSE_BUBBLE_ARC_SHARE) / chainCount
-  const labelledRadius = Math.floor(
+  let labelledRadius = Math.floor(
     (Math.min(
       availableWidth / 2 - SIDE_LABEL_WIDTH,
       size / 2 - SIDE_LABEL_HEIGHT,
@@ -59,9 +59,37 @@ export function getDenseGeometry(
     (chainCount * SIDE_LABEL_HEIGHT) / 4 - 30,
     size * MIN_LABELLED_CIRCLE_SHARE,
   )
+  // Labels that move apart reach further up and down, less so on a smaller circle
+  while (
+    labelledRadius >= minLabelledRadius &&
+    getLabelsReach(chainCount, labelledRadius, bubbleShare) > size / 2
+  ) {
+    labelledRadius--
+  }
   const hasLabels = labelledRadius >= minLabelledRadius
 
   return { circleRadius: hasLabels ? labelledRadius : maxRadius, hasLabels }
+}
+
+/** How far labels reach above or below the centre when all bubbles are large. */
+function getLabelsReach(
+  chainCount: number,
+  circleRadius: number,
+  bubbleShare: number,
+) {
+  const radius = circleRadius * bubbleShare
+  const layout: FlowsGraphLayout = new Map(
+    Array.from({ length: chainCount }, (_, i) => {
+      const angle = (2 * Math.PI * i) / chainCount - Math.PI / 2
+      const x = circleRadius * Math.cos(angle)
+      const y = circleRadius * Math.sin(angle)
+      return [`${i}`, { x, y, radius, angle }]
+    }),
+  )
+  const reaches = [...getSideLabels(layout, 0).values()].map(({ y }) =>
+    Math.abs(y),
+  )
+  return Math.max(...reaches) + SIDE_LABEL_HEIGHT / 2
 }
 
 export interface SideLabel {

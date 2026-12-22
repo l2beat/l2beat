@@ -74,7 +74,20 @@ export function computeGraphLayout(
     })
   }
 
+  if (denseCircleRadius === undefined) shrinkToFit([...layout.values()])
   return layout
+}
+
+/** Scales all bubbles down together, if needed, so that no neighbours overlap. */
+function shrinkToFit(nodes: ChainNodeLayout[]) {
+  let scale = 1
+  for (const [i, node] of nodes.entries()) {
+    const next = nodes[(i + 1) % nodes.length]
+    if (!next || next === node) continue
+    const distance = Math.hypot(node.x - next.x, node.y - next.y)
+    scale = Math.min(scale, distance / (node.radius + next.radius))
+  }
+  for (const node of nodes) node.radius *= scale
 }
 
 /**

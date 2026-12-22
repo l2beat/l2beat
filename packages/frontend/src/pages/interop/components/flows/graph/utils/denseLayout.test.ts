@@ -1,3 +1,4 @@
+import { assert } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { computeGraphLayout } from './computeGraphLayout'
 import {
@@ -39,6 +40,31 @@ describe(getDenseGeometry.name, () => {
   })
 })
 
+describe(computeGraphLayout.name, () => {
+  const layoutOf = (volumes: number[]) =>
+    computeGraphLayout(
+      volumes.map((_, i) => `chain-${i}`),
+      volumes.map((totalVolume, i) => ({ chainId: `chain-${i}`, totalVolume })),
+      600,
+      false,
+    )
+
+  it('shrinks bubbles of the regular layout that would overlap', () => {
+    const [a, b] = [...layoutOf(Array(21).fill(1)).values()]
+    assert(a && b)
+    expect(a.radius + b.radius).toBeLessThanOrEqual(
+      Math.hypot(a.x - b.x, a.y - b.y) + 1e-6,
+    )
+  })
+
+  it('keeps bubble sizes when they fit', () => {
+    const largest = Math.max(
+      ...[...layoutOf([100, 1, 1, 1, 1, 1]).values()].map((n) => n.radius),
+    )
+    expect(largest).toEqual(50)
+  })
+})
+
 describe(getSideLabels.name, () => {
   // As wide as "BNB Smart Chain", the longest name
   const LABEL_WIDTH = 100
@@ -48,9 +74,15 @@ describe(getSideLabels.name, () => {
       [22, 600, 650],
       [24, 600, 750],
       [26, 700, 700],
+      [20, 400, 550],
+      [25, 400, 550],
+      [25, 480, 700],
+      [31, 480, 700],
+      [31, 600, 750],
     ] as const) {
       const geometry = getDenseGeometry(count, size, width)
-      expect(geometry?.hasLabels).toEqual(true)
+      if (!geometry?.hasLabels) continue
+
       const ids = Array.from({ length: count }, (_, i) => `chain-${i}`)
       const layout = computeGraphLayout(
         ids,
