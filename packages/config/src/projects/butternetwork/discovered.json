@@ -1,7 +1,7 @@
 {
   "name": "butternetwork",
-  "timestamp": 1794824811,
-  "configHash": "0x69bf2c3fd0762d58eb70dea500d948e521051b64980b2d0599060002d40984e0",
+  "timestamp": 1797891071,
+  "configHash": "0x75e74959f34b268a7844a8634cf0ab0216b1dba47c5e92d8e065600887e0af1e",
   "entries": [
     {
       "name": "Butter Bridge",
@@ -65,7 +65,7 @@
         "paused": false,
         "relayChainId": 22776,
         "relayMos": "base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56",
-        "releaseDelay": 180,
+        "releaseDelay": 90,
         "reserve": "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
         "selfChainId": 8453,
         "UPGRADE_INTERFACE_VERSION": "5.0.0",
@@ -105,6 +105,33 @@
       "category": { "name": "External Bridges", "priority": 1 }
     },
     {
+      "address": "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF",
+      "type": "EOA",
+      "sourceHashes": [
+        "0x75edcc789e2feb6dd3863127fde1296f7df029e9ba2e9a8aa0ea96c257bc9432"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "base:0xe40ccB2D94975c51bff0C004eFDfd9B3a5796fA4",
+        "CUSTOM_STORAGE_ROOT": "0x653ff6dcbda533c3c7d8ffb646da3e510d0de40f237170c4da3f874472aecb00",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "SmartWallet",
+          "version": "1.1.0",
+          "chainId": 8453,
+          "verifyingContract": "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "base:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getOwnerKeys": [],
+        "IMPLEMENTATION": "base:0xe40ccB2D94975c51bff0C004eFDfd9B3a5796fA4",
+        "namespace": "SmartWallet.ERC7201.CustomStorage",
+        "ownerAt": [],
+        "ownerCount": 0
+      }
+    },
+    {
       "address": "base:0x0cDAe5da23b64bFeCD421d6487FFEABF6558828d",
       "type": "EOA",
       "proxyType": "EOA"
@@ -135,6 +162,33 @@
       "proxyType": "EOA"
     },
     {
+      "address": "base:0x753553071C45bFD953862a96c31A2AA4184DC05b",
+      "type": "EOA",
+      "sourceHashes": [
+        "0x75edcc789e2feb6dd3863127fde1296f7df029e9ba2e9a8aa0ea96c257bc9432"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "base:0xe40ccB2D94975c51bff0C004eFDfd9B3a5796fA4",
+        "CUSTOM_STORAGE_ROOT": "0x653ff6dcbda533c3c7d8ffb646da3e510d0de40f237170c4da3f874472aecb00",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "SmartWallet",
+          "version": "1.1.0",
+          "chainId": 8453,
+          "verifyingContract": "base:0x753553071C45bFD953862a96c31A2AA4184DC05b",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "base:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getOwnerKeys": [],
+        "IMPLEMENTATION": "base:0xe40ccB2D94975c51bff0C004eFDfd9B3a5796fA4",
+        "namespace": "SmartWallet.ERC7201.CustomStorage",
+        "ownerAt": [],
+        "ownerCount": 0
+      }
+    },
+    {
       "address": "base:0x852635F18c394a39aeA93813d36AD1077b8dC9d9",
       "type": "EOA",
       "proxyType": "EOA"
@@ -146,6 +200,11 @@
     },
     {
       "address": "base:0x8d2823A8E8351a7FB9E7BeDF71f02A17efa142fE",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "base:0x98e86Bf8f703B98151e03379F01911FD168991EA",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -188,6 +247,11 @@
       }
     },
     {
+      "address": "base:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "SafeL2",
       "address": "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA",
       "type": "Contract",
@@ -215,7 +279,7 @@
         "getChainId": 8453,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 19,
+        "nonce": 30,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -239,10 +303,7 @@
       "values": {
         "$immutable": true,
         "ADMIN_ROLE": 0,
-        "adminRole": [
-          "base:0x9987463102993e177b107e0cE97a0420428D1999",
-          "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
-        ],
+        "adminRole": ["base:0x9987463102993e177b107e0cE97a0420428D1999"],
         "expiration": 604800,
         "guardians": [
           "base:0xDB3fF8ab8C1B853B0fA6B56f53b6bB181F51828B",
@@ -254,7 +315,8 @@
           "base:0x8d2823A8E8351a7FB9E7BeDF71f02A17efa142fE",
           "base:0x5C32207180259DA36B698E30Bc08cc62efA46d57",
           "base:0xBb0D81cadF3A905a12E4f4238eA354BB703C22d0",
-          "base:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c"
+          "base:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c",
+          "base:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1"
         ],
         "targetFunctionRoles": {
           "base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": [
@@ -293,6 +355,11 @@
         "base:0xACC31A6756B60304C03d6626fc98c062E4539CCA": "AuthorityManager"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "address": "base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "base:0xBb0D81cadF3A905a12E4f4238eA354BB703C22d0",
@@ -356,10 +423,7 @@
       "values": {
         "$immutable": true,
         "ADMIN_ROLE": 0,
-        "adminRole": [
-          "base:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF",
-          "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
-        ],
+        "adminRole": ["base:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF"],
         "expiration": 604800,
         "minSetback": 432000,
         "PUBLIC_ROLE": "18446744073709551615",
@@ -434,10 +498,17 @@
         "authority": "base:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC",
         "mos": "base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56",
         "paused": false,
-        "releaseThreshold": 2
+        "releaseSigners": [
+          "base:0x753553071C45bFD953862a96c31A2AA4184DC05b",
+          "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF",
+          "base:0x98e86Bf8f703B98151e03379F01911FD168991EA",
+          "base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
+        ],
+        "releaseThreshold": 1
       },
       "fieldMeta": {
         "authority": { "severity": "HIGH" },
+        "releaseSigners": { "severity": "HIGH" },
         "releaseThreshold": { "severity": "HIGH" },
         "paused": { "severity": "MEDIUM" }
       },
@@ -530,7 +601,7 @@
         "domainSeparator": "0x21b52aa4087adcd904653773a1816bb567183880057f8673af3fb355016dc414",
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 2,
+        "nonce": 3,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -611,7 +682,7 @@
         "paused": false,
         "relayChainId": 22776,
         "relayMos": "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56",
-        "releaseDelay": 180,
+        "releaseDelay": 90,
         "reserve": "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
         "selfChainId": 1,
         "UPGRADE_INTERFACE_VERSION": "5.0.0",
@@ -651,6 +722,11 @@
       "category": { "name": "External Bridges", "priority": 1 }
     },
     {
+      "address": "eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x0cDAe5da23b64bFeCD421d6487FFEABF6558828d",
       "type": "EOA",
       "proxyType": "EOA"
@@ -681,6 +757,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x753553071C45bFD953862a96c31A2AA4184DC05b",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x852635F18c394a39aeA93813d36AD1077b8dC9d9",
       "type": "EOA",
       "proxyType": "EOA"
@@ -692,6 +773,11 @@
     },
     {
       "address": "eth:0x8d2823A8E8351a7FB9E7BeDF71f02A17efa142fE",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x98e86Bf8f703B98151e03379F01911FD168991EA",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -734,6 +820,11 @@
         "eth:0x9987463102993e177b107e0cE97a0420428D1999": "SafeProxy",
         "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762": "SafeL2"
       }
+    },
+    {
+      "address": "eth:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "Butter Verifier",
@@ -812,7 +903,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 39,
+        "nonce": 52,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -839,10 +930,7 @@
         ],
         "$immutable": true,
         "ADMIN_ROLE": 0,
-        "adminRole": [
-          "eth:0x9987463102993e177b107e0cE97a0420428D1999",
-          "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
-        ],
+        "adminRole": ["eth:0x9987463102993e177b107e0cE97a0420428D1999"],
         "expiration": 604800,
         "guardians": [
           "eth:0xDB3fF8ab8C1B853B0fA6B56f53b6bB181F51828B",
@@ -855,7 +943,8 @@
           "eth:0x8d2823A8E8351a7FB9E7BeDF71f02A17efa142fE",
           "eth:0x5C32207180259DA36B698E30Bc08cc62efA46d57",
           "eth:0xBb0D81cadF3A905a12E4f4238eA354BB703C22d0",
-          "eth:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c"
+          "eth:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c",
+          "eth:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1"
         ],
         "targetFunctionRoles": {
           "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": [
@@ -896,6 +985,11 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "address": "eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xBb0D81cadF3A905a12E4f4238eA354BB703C22d0",
       "type": "EOA",
       "proxyType": "EOA"
@@ -919,10 +1013,7 @@
         ],
         "$immutable": true,
         "ADMIN_ROLE": 0,
-        "adminRole": [
-          "eth:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF",
-          "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA"
-        ],
+        "adminRole": ["eth:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF"],
         "expiration": 604800,
         "minSetback": 432000,
         "PUBLIC_ROLE": "18446744073709551615",
@@ -1003,10 +1094,17 @@
         "authority": "eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC",
         "mos": "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56",
         "paused": false,
-        "releaseThreshold": 2
+        "releaseSigners": [
+          "eth:0x753553071C45bFD953862a96c31A2AA4184DC05b",
+          "eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF",
+          "eth:0x98e86Bf8f703B98151e03379F01911FD168991EA",
+          "eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96"
+        ],
+        "releaseThreshold": 1
       },
       "fieldMeta": {
         "authority": { "severity": "HIGH" },
+        "releaseSigners": { "severity": "HIGH" },
         "releaseThreshold": { "severity": "HIGH" },
         "paused": { "severity": "MEDIUM" }
       },
@@ -1045,7 +1143,7 @@
         "domainSeparator": "0xf44f47c910be99188c55b72c5f61ba1ad94c8ddc79451de3bc8b79d7ce2c0001",
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 2,
+        "nonce": 3,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -1387,6 +1485,88 @@
       "function setTargetClosed(address target, bool closed)",
       "function setTargetFunctionRole(address target, bytes4[] selectors, uint64 roleId)",
       "function updateAuthority(address target, address newAuthority)"
+    ],
+    "base:0xe40ccB2D94975c51bff0C004eFDfd9B3a5796fA4": [
+      "error DelegateAndRevert(bool success, bytes ret)",
+      "error ExpiryPassed(uint48 expiry)",
+      "error IndexOutOfBounds()",
+      "error InitialOwnersLengthIsZero()",
+      "error InvalidCallData()",
+      "error InvalidCaller(address owner)",
+      "error InvalidInitialization()",
+      "error InvalidKeyHash(bytes32 keyHash)",
+      "error InvalidNonce(uint256 nonce)",
+      "error InvalidNonceKey(uint256 nonce)",
+      "error InvalidSignature()",
+      "error InvalidSpender()",
+      "error InvalidTokenForTransfer()",
+      "error InvalidValidatorDataLength(uint256 actual, uint256 required)",
+      "error InvalidValidatorImpl(address validatorImpl)",
+      "error NativeAllowanceExceeded()",
+      "error NonAdminSelfCall()",
+      "error NotEntryPoint()",
+      "error NotFromSelf()",
+      "error NotInitializing()",
+      "error SafeERC20FailedOperation(address token)",
+      "error TokenAllowanceExceeded()",
+      "error TransferNativeFailed()",
+      "error UnauthorizedCallContext()",
+      "error UnauthorizedInitialization()",
+      "error UpgradeFailed()",
+      "error ValidatorAlreadyExists()",
+      "error ValidatorNotFound()",
+      "event ApproveToken(address indexed owner, address indexed token, address indexed spender, uint256 amount)",
+      "event ExecuteSuccessEvent(bytes32 indexed intentHash, address caller)",
+      "event Initialized(uint64 version)",
+      "event NativeAllowanceUpdated(address indexed spender, uint256 newAllowance)",
+      "event NonceConsumed(uint192 key, uint64 nonce)",
+      "event OwnerAdded(bytes32 keyHash, address validator, uint256 settings)",
+      "event OwnerRemoved(bytes32 keyHash, address validator)",
+      "event OwnerUpdated(bytes32 keyHash, address newValidator, uint256 settings)",
+      "event RelayerExecuteSuccessEvent(bytes32 indexed intentHash, address sender, uint256 nonce)",
+      "event TokenAllowanceUpdated(address indexed token, address indexed spender, uint256 newAllowance)",
+      "event TransferFromNative(address indexed owner, address indexed spender, address indexed recipient, uint256 amount)",
+      "event TransferFromToken(address indexed owner, address indexed spender, address indexed token, address recipient, uint256 amount)",
+      "event Upgraded(address indexed implementation)",
+      "event WalletInitialized()",
+      "function CUSTOM_STORAGE_ROOT() view returns (bytes32)",
+      "function IMPLEMENTATION() view returns (address)",
+      "function addOwner(bytes32 keyHash, address validator, uint256 settings)",
+      "function batchApproveToken(tuple(address token, address spender, uint256 amount)[] approvals) returns (bool)",
+      "function delegateAndRevert(address target, bytes data)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function entryPoint() pure returns (address)",
+      "function execute(tuple(address target, uint256 value, bytes data)[] calls)",
+      "function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32)",
+      "function executeWithRelayer(tuple(tuple(address target, uint256 value, bytes data)[] calls, uint256 nonce) batchedCall, bytes validatorData)",
+      "function getExpiration(uint256 settings) pure returns (uint40)",
+      "function getHook(uint256 settings) pure returns (address)",
+      "function getImmutableFactory() view returns (address)",
+      "function getNonce(uint192 key) view returns (uint64)",
+      "function getOwnerKeys() view returns (bytes32[])",
+      "function getOwnerSettings(bytes32 keyHash) view returns (address validator, address hook, uint40 expiration, bool adminStatus, bool expired)",
+      "function getTokenAllowance(address token, address spender) view returns (uint256 allowance)",
+      "function getUserOpHashWithoutChainId(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp) view returns (bytes32)",
+      "function getVerifiedValidator(bytes32 keyHash) view returns (address)",
+      "function hasOwner(bytes32 keyHash) view returns (bool)",
+      "function hashTypedData(bytes32 structHash) view returns (bytes32 digest)",
+      "function hashTypedDataSansChainId(bytes32 structHash) view returns (bytes32 digest)",
+      "function initialize(tuple(bytes32 keyHash, address validator)[] initialOwners)",
+      "function isAdmin(uint256 settings) pure returns (bool)",
+      "function isSettingsExpired(uint256 settings) view returns (bool)",
+      "function isValidSignature(bytes32 _hash, bytes signature) view returns (bytes4)",
+      "function namespace() pure returns (string)",
+      "function ownerAt(uint256 index) view returns (bytes32)",
+      "function ownerCount() view returns (uint256)",
+      "function packSettings(bool adminFlag, uint40 expiration, address hook) pure returns (uint256)",
+      "function proxiableUUID() view returns (bytes32)",
+      "function removeOwner(bytes32 keyHash)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function transferFromNative(address recipient, uint256 amount) returns (bool)",
+      "function transferFromToken(address token, address recipient, uint256 amount) returns (bool)",
+      "function updateOwner(bytes32 keyHash, address newValidator, uint256 newSettings)",
+      "function upgradeToAndCall(address newImplementation, bytes data) payable",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash, uint256 missingAccountFunds) returns (uint256 validationData)"
     ],
     "base:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e": [
       "event AddedOwner(address indexed owner)",
@@ -1861,9 +2041,19 @@
     "butternetwork/FeeService": "0x59bc080e41feb8a5a9cb198f05d18a1246b160883c5a7b58f8978eaa6577ba7e",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
-  "usedBlockNumbers": { "base": 58172181, "ethereum": 26426985 },
-  "permissionsConfigHash": "0xdf55333aedda3f901b3ffade5de1753f5c72d30cc5880a45c11b00eaa5d687f9",
+  "usedBlockNumbers": { "base": 73503481, "ethereum": 26681664 },
+  "permissionsConfigHash": "0x830d990b1722984b55c5b3a9e8cc70f7c506b295e6931dfcfb746e13319edbf0",
   "permissions": {
+    "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
+        }
+      ]
+    },
     "base:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [
         {
@@ -1891,6 +2081,16 @@
           "from": "base:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
           "description": "pause the Butter Bridge, freeze pending payments, extend the release delay, lower limits, close routes, disable tokens, revoke trusted addresses, sweep stray balances into the reserve and remove signers from the verifier.",
           "role": ".guardians"
+        }
+      ]
+    },
+    "base:0x753553071C45bFD953862a96c31A2AA4184DC05b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
         }
       ]
     },
@@ -1924,6 +2124,16 @@
         }
       ]
     },
+    "base:0x98e86Bf8f703B98151e03379F01911FD168991EA": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
+        }
+      ]
+    },
     "base:0x9987463102993e177b107e0cE97a0420428D1999": {
       "receivedPermissions": [
         {
@@ -1934,19 +2144,13 @@
         }
       ]
     },
-    "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA": {
+    "base:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "base:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
-          "description": "upgrade the Butter Bridge, replace its verifier and reserve, replace the verifier's signer set and quorum, shorten the release delay, unfreeze payments and change all roles, without delay.",
-          "role": ".adminRole"
-        },
-        {
-          "permission": "interact",
-          "from": "base:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC",
-          "description": "allow any address as a withdrawal target and withdraw the reserve's funds to it without release signatures, and change all roles of the reserve, without delay.",
-          "role": ".adminRole"
+          "description": "submit inbound messages with a proof to the Butter Bridge and release pending payments after the delay.",
+          "role": ".relayers"
         }
       ]
     },
@@ -1966,6 +2170,16 @@
           "permission": "act",
           "from": "base:0xfeE31a1FD7FcA0E05428ff751242e46F6D5769a6",
           "role": ".authority"
+        }
+      ]
+    },
+    "base:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
         }
       ]
     },
@@ -2018,6 +2232,16 @@
         }
       ]
     },
+    "eth:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
+        }
+      ]
+    },
     "eth:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [
         {
@@ -2045,6 +2269,16 @@
           "from": "eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
           "description": "pause the Butter Bridge, freeze pending payments, extend the release delay, lower limits, close routes, disable tokens, revoke trusted addresses, sweep stray balances into the reserve and remove signers from the verifier.",
           "role": ".guardians"
+        }
+      ]
+    },
+    "eth:0x753553071C45bFD953862a96c31A2AA4184DC05b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
         }
       ]
     },
@@ -2078,6 +2312,16 @@
         }
       ]
     },
+    "eth:0x98e86Bf8f703B98151e03379F01911FD168991EA": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
+        }
+      ]
+    },
     "eth:0x9987463102993e177b107e0cE97a0420428D1999": {
       "receivedPermissions": [
         {
@@ -2088,6 +2332,16 @@
         }
       ]
     },
+    "eth:0x9c9A4b36da9C3dc7161CcE8e70EaD290055Df9d1": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
+          "description": "submit inbound messages with a proof to the Butter Bridge and release pending payments after the delay.",
+          "role": ".relayers"
+        }
+      ]
+    },
     "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA": {
       "receivedPermissions": [
         {
@@ -2095,18 +2349,6 @@
           "from": "eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
           "description": "pause the Butter Bridge, freeze pending payments, extend the release delay, lower limits, close routes, disable tokens, revoke trusted addresses, sweep stray balances into the reserve and remove signers from the verifier.",
           "role": ".guardians"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
-          "description": "upgrade the Butter Bridge, replace its verifier and reserve, replace the verifier's signer set and quorum, shorten the release delay, unfreeze payments and change all roles, without delay.",
-          "role": ".adminRole"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC",
-          "description": "allow any address as a withdrawal target and withdraw the reserve's funds to it without release signatures, and change all roles of the reserve, without delay.",
-          "role": ".adminRole"
         }
       ]
     },
@@ -2121,6 +2363,16 @@
           "permission": "act",
           "from": "eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B",
           "role": ".authority"
+        }
+      ]
+    },
+    "eth:0xB29Ae6Cd54F572Bc6c0C363094ac4E604adAFE96": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c",
+          "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve.",
+          "role": ".releaseSigners"
         }
       ]
     },

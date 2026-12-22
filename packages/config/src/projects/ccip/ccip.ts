@@ -103,7 +103,7 @@ const usdcMechanisms = Object.values(
   ),
 )
 assert(
-  usdcMechanisms.every((m) => ['CCV', 'LOCK_RELEASE', 'CCTP_V1'].includes(m)),
+  usdcMechanisms.every((m) => ['CCV', 'LOCK_RELEASE'].includes(m)),
   'ccip: a USDC route uses another child pool, update detailedDescription.md',
 )
 const usdcRoutes = (mechanism: string) =>
@@ -159,7 +159,6 @@ export const ccip: BaseProject = {
       committeeSignerCount: String(committeeSignerCount),
       usdcCcvRoutes: usdcRoutes('CCV'),
       usdcLockReleaseRoutes: usdcRoutes('LOCK_RELEASE'),
-      usdcCctpV1Routes: usdcRoutes('CCTP_V1'),
       currentCurses,
     }),
     plugins: [

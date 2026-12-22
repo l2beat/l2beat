@@ -1,3 +1,111 @@
+Generated with discovered.json: 0x2bc84fa58d4e1dbc2032567ab9e2f82ac800b032
+
+# Diff at Mon, 21 Dec 2026 22:11:00 GMT:
+
+- id: aa33a771
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797420079
+- current timestamp: 1797890884
+
+## Description
+
+- Polygon Multisig 2 (3/6) can upgrade the MigrationManager and shares its admin and pauser roles with the Polygon Labs Engineering/Security Multisig (2/8), which lost the upgrade power.
+- A new 2/3 Safe replaces the Engineering/Security Multisig as signer of the three vaultBridge multisigs (2/3 each), which can upgrade the vault bridge tokens.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0x263b251D67BB154DD6b8352539466ACE7948ED56) [global/ProxyAdmin] {
+    +++ description: None
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052"
++        "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"
+    }
+```
+
+```diff
+    contract Katana vaultBridge Multisig 1 (eth:0x2De242e27386e224E5fbF110EA8406d5B70740ec) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052"
++        "eth:0xc3EE005931e07f3d5476544F605BD333158fCe77"
+    }
+```
+
+```diff
+    contract MigrationManager (eth:0x417d01B64Ea30C4E163873f3a1f77b727c689e02) [polygon-cdk/MigrationManager] {
+    +++ description: Helper contract for the vaultBridge tokens on Layer 2. If any vbTokens are minted 'natively' on Layer 2, this contract can receive the underlying assets and lock them in the Layer 1 vaults.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.1:
++        "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"
+      values.accessControl.PAUSER_ROLE.members.1:
++        "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"
+    }
+```
+
+```diff
+    contract Katana yieldRecipient Mulsitig (eth:0x67C912fF560951526BffDff66dFbD4DF8AE23756) [GnosisSafe] {
+    +++ description: None
+      values.$members.2:
+-        "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277"
+      values.multisigThreshold:
+-        "2 of 6 (33%)"
++        "2 of 5 (40%)"
+    }
+```
+
+```diff
+    contract Polygon Labs Engineering/Security Multisig (eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x417d01B64Ea30C4E163873f3a1f77b727c689e02","role":"admin","via":[{"address":"eth:0x263b251D67BB154DD6b8352539466ACE7948ED56"}]}]
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"eth:0x263b251D67BB154DD6b8352539466ACE7948ED56","role":".owner"}]
+    }
+```
+
+```diff
+    contract Katana vaultBridge Multisig 2 (eth:0xA8C31B2edd84c654d06d626383f4154D1E40C5Ff) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052"
++        "eth:0xc3EE005931e07f3d5476544F605BD333158fCe77"
+    }
+```
+
+```diff
+    contract Polygon Multisig 2 (eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.9:
++        {"permission":"upgrade","from":"eth:0x417d01B64Ea30C4E163873f3a1f77b727c689e02","role":"admin","via":[{"address":"eth:0x263b251D67BB154DD6b8352539466ACE7948ED56"}]}
+      directlyReceivedPermissions.1:
++        {"permission":"act","from":"eth:0x263b251D67BB154DD6b8352539466ACE7948ED56","role":".owner"}
+    }
+```
+
+```diff
+    contract Katana vaultBridge Multisig 3 (eth:0xf4F2f5F6bAdBE05433C4604320ecC56BbECBC04E) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
+-        "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052"
++        "eth:0xc3EE005931e07f3d5476544F605BD333158fCe77"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Katana vaultBridge Signer Multisig (eth:0xc3EE005931e07f3d5476544F605BD333158fCe77) [GnosisSafe]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../Katana vaultBridge Signer Multisig/Safe.sol    | 1216 ++++++++++++++++++++
+ .../SafeProxy.p.sol                                |   42 +
+ 2 files changed, 1258 insertions(+)
+```
+
 Generated with discovered.json: 0xe1624109d82f6ef5770a4cbd30e9bfc9ede090d4
 
 # Diff at Wed, 16 Dec 2026 14:10:15 GMT:
