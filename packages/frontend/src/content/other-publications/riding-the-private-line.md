@@ -20,7 +20,7 @@ The cryptography rarely gives you away. The services around it do. Across the pr
 
 <!-- figure: how-to-read -->
 
-### Privacy Pools v2, off the shelf
+### Privacy Pools v2
 
 <!-- figure: privacy-pools -->
 
