@@ -22,7 +22,7 @@ Use standard output and a metadata-preserving editor for files with access contr
 
 The formatter checks delimiters and statement endings. It does not validate the full Clingo grammar. It rejects `#script`, `#theory` and theory atoms such as `&op{a} << 5`, whose operators can be defined in another file. For a discovery field used as an aggregate bound, use an explicit filter such as `&limit:raw { a }` to distinguish it from a theory atom.
 
-Discovery treats dots as part of a field name. Leave a space before a period or range after a bare field, as in `delay(D) :- D = &delay .`.
+Discovery treats dots as part of a field name. Leave a space before a period or range after a bare field, as in `delay(D) :- D = &delay .`. Numeric keys are valid too. In a discovery template, write `3 & 1` for bitwise AND because `3&1` substitutes field `1`.
 
 Discovery includes whitespace from project and template `model.lp` files in its permission hashes. After editing those files, rerun `l2b model-permissions` for affected projects. Formatting the shared `_clingo/modelPermissions.lp` rules leaves those hashes unchanged.
 

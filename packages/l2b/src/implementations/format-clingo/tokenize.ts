@@ -61,23 +61,13 @@ function substitutionEnd(source: string, start: number) {
   return i
 }
 
-// A field can follow a term with or without a space, e.g. 1&suffix or 3 &offset:raw.
+// In p(3&1), &1 can be either a discovery field or bitwise AND.
+// Keeping the original adjacency preserves both interpretations.
 function substitutionAfterTerm(
   source: string,
   start: number,
   topLevel: boolean,
-  identifierPrefix = false,
 ) {
-  // Keep 3&1 as bitwise AND and prefix&1 as an interpolated identifier.
-  if (
-    !identifierPrefix &&
-    source[start] === '&' &&
-    isDigit(source[start + 1])
-  ) {
-    let n = start + 1
-    while (isDigit(source[n])) n++
-    if (n === fieldEnd(source, start)) return start
-  }
   // In X=Y&mask. the final dot terminates the statement.
   const end = substitutionEnd(source, start)
   return topLevel && source[end - 1] === '.' ? start : end
@@ -184,7 +174,7 @@ function tokenEnd(
   if (isNameChar(c) || c === "'" || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
     if (c === '#' || (source[i] !== '@' && source[i] !== '&')) return i
-    return substitutionAfterTerm(source, i, topLevel, !isDigit(c))
+    return substitutionAfterTerm(source, i, topLevel)
   }
   return operators.has(source.slice(start, start + 2)) ? start + 2 : i
 }

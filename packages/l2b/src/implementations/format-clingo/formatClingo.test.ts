@@ -95,10 +95,10 @@ describe(formatClingo.name, () => {
     check('p(prefix&1,1&2.key).', 'p(prefix&1, 1&2.key).\n')
     check(
       'p(1&2.foo:raw,1&2..foo:raw,1&2).',
-      'p(1&2.foo:raw, 1&2..foo:raw, 1 & 2).\n',
+      'p(1&2.foo:raw, 1&2..foo:raw, 1&2).\n',
     )
     check('p(X):-X=3 &1.', 'p(X) :- X = 3 & 1.\n')
-    check('a. p :- 3 &1 {a}.', 'a.\np :- 3 & 1 { a }.\n')
+    check('a. p :- 3 &1 {a}.', 'a.\np :- 3 &1 { a }.\n')
     check('a. p :- q(X),3 &X {a}.', 'a.\np :- q(X), 3 &X { a }.\n')
   })
 
@@ -136,11 +136,13 @@ describe(formatClingo.name, () => {
     expect(() => formatClingo('delay(D) :- D = &delay.')).toThrow()
   })
 
-  it('keeps named substitutions adjacent to digits and spaces numeric AND', () => {
-    check(
-      'p(1&suffix:raw,1&suffix,3&1).',
-      'p(1&suffix:raw, 1&suffix, 3 & 1).\n',
-    )
+  it('preserves numeric field references without creating new ones', () => {
+    check('p(3&1,3 & 1,3& 1).', 'p(3&1, 3 & 1, 3 & 1).\n')
+    check('p(X):-X=3&1 .', 'p(X) :- X = 3&1 .\n')
+  })
+
+  it('keeps named substitutions adjacent to digits', () => {
+    check('p(1&suffix:raw,1&suffix,3&1).', 'p(1&suffix:raw, 1&suffix, 3&1).\n')
     check('p(12&$.suffix,1&_part).', 'p(12&$.suffix, 1&_part).\n')
     check(
       'p(1&2:raw,1&2part,not&suffix).',
@@ -171,7 +173,7 @@ describe(formatClingo.name, () => {
 
   it('allows bitwise and in aggregate bounds', () => {
     check('a. p :- 3 & 1 { a }.', 'a.\np :- 3 & 1 { a }.\n')
-    check('a. p :- 3&1{a}.', 'a.\np :- 3 & 1 { a }.\n')
+    check('a. p :- 3&1{a}.', 'a.\np :- 3&1 { a }.\n')
     check('a. p :- 3 & (1) { a }.', 'a.\np :- 3 & (1) { a }.\n')
   })
 
