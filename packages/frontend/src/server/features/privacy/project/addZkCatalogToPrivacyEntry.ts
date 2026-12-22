@@ -14,8 +14,9 @@ import { linkPrivacySources } from './privacySections'
  *
  * - The catalog's proof system, trusted setups, verifiers and program hashes
  *   go where the privacy page has its own trusted setups, which say less.
- * - The page has one value section: the catalog's Value Secured is the same
- *   value, so links to it land on Value Locked. TODO: decide which to show.
+ * - The page has one value section, Value Locked, the name used for privacy
+ *   protocols. The catalog's Value Secured is the same value, so links to it
+ *   land there.
  */
 export function addZkCatalogToPrivacyEntry(
   entry: ProjectPrivacyEntry,
