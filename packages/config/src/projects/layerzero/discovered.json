@@ -1,7 +1,7 @@
 {
   "name": "layerzero",
   "timestamp": 1797890880,
-  "configHash": "0x258ec085fcb663d7b53079495ad633fdbccd688b7d2a5c155e45d4dee9b1f408",
+  "configHash": "0xca7b7823e2960d3a4d74258a5e3de18e8da2bfadcf2efdcf0714d4511ffe1201",
   "entries": [
     {
       "address": "eth:0x0000000000000000000000000000000000000001",
@@ -241,10 +241,7 @@
         "Proposer": ["eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"],
         "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
         "TIMELOCK_ADMIN_ROLE": "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
-        "timelockAdminAC": [
-          "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
-          "eth:0x0000000000000000000000000000000000000001"
-        ]
+        "timelockAdminAC": ["eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1"]
       },
       "fieldMeta": {
         "getMinDelay": { "severity": "HIGH" },
@@ -1571,18 +1568,8 @@
     "scroll/L1Timelock": "0xcf9c044d422b5c1956fd203a134ddfccd2f18a0bd8c9044b35729ce1d91ed5b0"
   },
   "usedBlockNumbers": { "ethereum": 26681648 },
-  "permissionsConfigHash": "0x61ff7b5ebb40fae5e43cd0ccc16ea61d4f32ff0d42fd2beb96f52f24b116eac0",
+  "permissionsConfigHash": "0x94fdf54769ed6468f66044f122302c467a5ef1b959c11d5311622bdd3acd9fb5",
   "permissions": {
-    "eth:0x0000000000000000000000000000000000000001": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
-          "description": "update the minimum delay and manage all access control roles of the timelock.",
-          "role": ".timelockAdminAC"
-        }
-      ]
-    },
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [
         {

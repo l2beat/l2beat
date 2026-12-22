@@ -39,10 +39,9 @@ const v2DestRoutes = discovery.getContractValue<Record<string, V2Route>>(
   'EthereumOnRamp_v2_0',
   'destChainConfigs',
 )
-const v2SourceRoutes = discovery.getContractValue<Record<string, V2Route>>(
-  'EthereumOffRamp_v2_0',
-  'sourceChainConfigs',
-)
+const v2SourceRoutes = discovery.getContractValue<
+  Record<string, V2Route & { isEnabled: boolean }>
+>('EthereumOffRamp_v2_0', 'sourceChainConfigs')
 const v2Routes = [
   ...Object.values(v2DestRoutes),
   ...Object.values(v2SourceRoutes),
@@ -59,6 +58,19 @@ assert(
   v2Chains.length === Object.keys(v2DestRoutes).length &&
     v2Chains.every((chain) => chain in v2DestRoutes),
   'ccip: v2 OnRamp and OffRamp route to different chains, update detailedDescription.md',
+)
+assert(
+  Object.values(v2SourceRoutes).every((r) => r.isEnabled),
+  'ccip: a v2 source chain is disabled, update detailedDescription.md',
+)
+// a zero onRamp on the MainRouter turns off sending to that chain
+const v2OnRamp = discovery.getContract('EthereumOnRamp_v2_0').address
+const routerOnRamps = discovery.getContractValue<Record<string, string>>(
+  'MainRouter',
+  'onRamps',
+)
+const v2OutboundChains = v2Chains.filter(
+  (chain) => routerOnRamps[chain] === v2OnRamp,
 )
 // the description names the shared default CCV the CommitteeVerifier resolver
 const committeeVerifier = discovery.getContract('CommitteeVerifier').address
@@ -155,6 +167,7 @@ export const ccip: BaseProject = {
         permissionLessExecutionThresholdFmt,
       ),
       v2ChainCount: String(v2Chains.length),
+      v2OutboundChainCount: String(v2OutboundChains.length),
       committeeThreshold: String([...committeeThresholds][0]),
       committeeSignerCount: String(committeeSignerCount),
       usdcCcvRoutes: usdcRoutes('CCV'),

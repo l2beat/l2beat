@@ -9,8 +9,9 @@ Generated with discovered.json: 0x5467746731e046be857e2fa48f11b47dc6a5be2c
 
 ## Description
 
-The bridge is open: the `L1CrossDomainMessenger` is unpaused, so deposits and withdrawals work.
+The bridge is open: the `L1CrossDomainMessenger` is unpaused, so deposits and withdrawals work, with two exceptions.
 - The 14 withdrawals from the forged blocks stay blocked. Only another implementation upgrade can unblock them.
+- `L1StandardBridge` withdrawals to `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` stay blocked until the Metis Security Council unblocks the address.
 - 12,054 forged METIS circulate without backing in the escrow.
 
 ## Watched changes

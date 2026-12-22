@@ -10,7 +10,7 @@ Each directional route has default CCVs and can additionally have lane-mandated 
 
 A v2-compatible token pool can require its own CCVs. A pool without custom requirements uses the route defaults, while custom pool CCVs can replace that fallback. For token-only transfers, the pool determines the token-specific verification policy. When a receiver is called, its verifier policy is also enforced. The destination OffRamp independently derives and enforces the complete required set from the route, token pool and receiver policies.
 
-Ethereum's v2 ramps have routes to and from {{v2ChainCount}} chains, all with empty lane-mandated CCV lists. Every route instead has the same CommitteeVerifier resolver as its sole default CCV.
+Ethereum's v2 ramps are configured for {{v2ChainCount}} chains. All of them are enabled as sources on the OffRamp, while the MainRouter sends to {{v2OutboundChainCount}}. No route has lane-mandated CCVs. Every route has the same CommitteeVerifier resolver as its sole default CCV.
 
 A finality request selects exactly one mode: full finality, the chain's safe head, or an explicit block depth. Full finality is always accepted, while each verifier, pool and executor declares which faster modes it accepts.
 

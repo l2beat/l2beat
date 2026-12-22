@@ -21,6 +21,18 @@
     }
   },
   "overrides": {
+    // 0x1 is the ecrecover precompile, so it cannot use its admin role. The
+    // accessControl field still lists it.
+    "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1": {
+      "fields": {
+        "timelockAdminAC": {
+          "edit": [
+            "filter",
+            ["!=", "eth:0x0000000000000000000000000000000000000001"]
+          ]
+        }
+      }
+    },
     // Holds no role in the endpoint or the message libraries: delivery is
     // permissionless and its fee is quoted and paid in the sender's own
     // transaction, so an upgrade can stall delivery or misprice fees but not
