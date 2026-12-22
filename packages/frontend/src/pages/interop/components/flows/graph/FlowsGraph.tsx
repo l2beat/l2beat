@@ -6,6 +6,7 @@ import { ChainBubblesLayer } from './ChainBubblesLayer'
 import { FlowsLogo } from './FlowsLogo'
 import { ParticleLayer } from './ParticleLayer'
 import { computeGraphLayout } from './utils/computeGraphLayout'
+import type { DenseGeometry } from './utils/denseLayout'
 
 interface FlowsGraphProps {
   interopChains: InteropChainWithIcon[]
@@ -13,6 +14,7 @@ interface FlowsGraphProps {
   data: InteropFlowsGraphData
   size: number
   isSmallScreen: boolean
+  dense: DenseGeometry | undefined
   baseDollarsPerParticle?: number
   topChainId?: string
   linkChains?: boolean
@@ -24,6 +26,7 @@ export function FlowsGraph({
   data,
   size,
   isSmallScreen,
+  dense,
   baseDollarsPerParticle,
   topChainId,
   linkChains,
@@ -36,8 +39,16 @@ export function FlowsGraph({
         size,
         isSmallScreen,
         topChainId,
+        dense?.circleRadius,
       ),
-    [visibleChainIds, data.chainData, size, isSmallScreen, topChainId],
+    [
+      visibleChainIds,
+      data.chainData,
+      size,
+      isSmallScreen,
+      topChainId,
+      dense?.circleRadius,
+    ],
   )
 
   const center = size / 2
@@ -76,6 +87,8 @@ export function FlowsGraph({
         layout={layout}
         chainData={data.chainData}
         isSmallScreen={isSmallScreen}
+        center={center}
+        dense={dense}
         linkChains={linkChains}
       />
     </svg>
