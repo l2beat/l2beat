@@ -162,7 +162,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Default account details and open spec tweaks',
     status: 'Open PRs',
-    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Open follow-ups explore moving default-account keys into a minimal Keystore and answering calls (PR #13003, PR #13015, PR #12993), replacing frame state gas with reservoir gas in devnet-2 (PR #12981), restricting `APPROVE` to `VERIFY` frames (PR #12907), and refining `SELFDESTRUCT` handling alongside EIP-4758 (PR #13016).',
+    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Open follow-ups explore moving default-account keys into a minimal Keystore and answering calls (PR #13003, PR #13015, PR #12993), replacing frame state gas with reservoir gas in devnet-2 (PR #12981), restricting `APPROVE` to `VERIFY` frames (PR #12907), and an alternative to EIP-4758 that keeps EIP-6780 for other contracts and only prevents deleting `tx.sender` (PR #13016).',
     sources: [
       pr(12975),
       pr(12993),
@@ -191,10 +191,6 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
         label: 'ethereum/lean-sphincs v0.1',
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
       },
-      {
-        label: 'leanVM bindings-v0.26.0',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.26.0',
-      },
     ],
   },
   {
@@ -210,11 +206,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
-    title: 'SSZ vs RLP framing',
+    title: 'SSZ tree hashing vs linear hashing',
     status: 'Decision Dec 29',
-    body: '`hegota-devnet-1` uses RLP encoding with the 40-byte `SHAKE256` signing hash, while the choice between SSZ and RLP (PR #12845) is deferred to ACDE #252 on December 29.',
+    body: '`hegota-devnet-1` uses linear hashing over RLP with the 40-byte `SHAKE256` signing hash. PR #12845 keeps RLP wire encoding while switching signing and commitment hashes to SSZ tree hashes, with the decision expected at ACDE #252 on December 29.',
     sources: [
       call('acde', 251, '00:30:35'),
+      call('acdt', 108, '01:22:18'),
       pr(12845),
       discordThread('allcoredevs', 'ACDE 251', '2026-12-17'),
     ],
@@ -355,7 +352,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Target for Hegotá spec freeze and the SSZ vs RLP decision, alongside remaining crypto-verifier items. On the agenda, lightclient proposed freezing scope before the Jan 16 to 18 Lisbon interop for mid-February testnets.',
+      'Target for Hegotá spec freeze and the choice between linear hashing and SSZ tree hashing, alongside remaining crypto-verifier items. On the agenda, lightclient proposed freezing scope before the Jan 16 to 18 Lisbon interop, with the first testnet in mid-February at the earliest.',
     sources: [
       {
         label: 'ACDE #252 agenda',

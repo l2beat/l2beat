@@ -106,7 +106,7 @@ export const THREAT_MAP: ThreatRow[] = [
     whatBreaks:
       'Relies on elliptic-curve pairings, carrying both quantum exposure and algebraic cryptanalysis risk.',
     replacement:
-      'Hash-based leanXMSS consensus signatures via PQ Orbit (EIP-8558, Izar headliner).',
+      'Hash-based leanXMSS consensus signatures via PQ Orbit (EIP-8558), the headliner for Izar after Hegotá.',
   },
   {
     primitive: 'Keccak-256 & STARKs',

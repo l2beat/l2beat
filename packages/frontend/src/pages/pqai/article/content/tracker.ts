@@ -25,7 +25,7 @@ export const TRACKER_UPDATED_AT = '2026-12-22'
 /** Target date for Hegotá spec freeze and remaining scope decisions (ACDE #252). */
 export const SCOPE_DECISION_DATE = '2026-12-29'
 
-export const ROADMAP_LEAD = `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and Izar, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Hegotá’s core execution scope was set on December 17, Izar adopted PQ Orbit as its headliner on December 22, and Hegotá spec freeze is targeted for December 29.`
+export const ROADMAP_LEAD = `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and Izar (the upgrade after Hegotá), as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Hegotá’s core execution scope was set on December 17, Izar adopted PQ Orbit as its headliner on December 22, and Hegotá spec freeze is targeted for December 29.`
 
 /** Status for Hegotá, in the terms All Core Devs use. */
 export type TrackerStatus =
@@ -70,7 +70,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'EIP-8141 merged 160-bit leanSPHINCS, witness-free transaction hashes, one-transaction EOA migration via default-code delegation at 0x8141, self-paying public mempool rules, and a forward-compatibility section. On December 21 to 22, core developers dropped EIP-8141’s frame-only SELFDESTRUCT ban in favor of EIP-4758 (SFI’d for Hegotá at ACDC #194) and cut tests-hegota-devnet@v1.0.0. hegota-devnet-1 uses RLP framing and keeps frame base gas at 12,000, deferring 9,000 gas, reservoir gas (PR #12981), and SSZ vs RLP (PR #12845, decided December 29) to devnet-2. Open follow-ups explore Keystore-backed default accounts (PR #13003, PR #13015, PR #12993) and restricting APPROVE to VERIFY frames (PR #12907).',
+      'EIP-8141 merged 160-bit leanSPHINCS, witness-free transaction hashes, one-transaction EOA migration via default-code delegation at 0x8141, self-paying public mempool rules, and a forward-compatibility section. On December 21 to 22, core developers dropped EIP-8141’s frame-only SELFDESTRUCT ban in favor of EIP-4758 (SFI’d for Hegotá at ACDC #194) and cut tests-hegota-devnet@v1.0.0. hegota-devnet-1 uses linear RLP hashing and keeps frame base gas at 12,000, deferring 9,000 gas, reservoir gas (PR #12981), and the choice between linear hashing and SSZ tree hashing over RLP wire encoding (PR #12845, decision expected December 29) to devnet-2. Open follow-ups explore Keystore-backed default accounts (PR #13003, PR #13015, PR #12993) and restricting APPROVE to VERIFY frames (PR #12907).',
     sources: [
       call('acde', 245, '00:23:06'),
       call('acdt', 108, '01:08:09'),
@@ -101,7 +101,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on Keccak (Keccak-256 for verification, SHAKE256 for key derivation). EIP-8141 specifies the 160-bit parameter set (6,772-byte signatures, 40-byte keys and messages, 23,500 verification gas), up from the 144-bit parameters running on hegota-devnet-0.',
     latest:
-      'PR #12932 merged 160-bit leanSPHINCS into EIP-8141 on December 21 for hegota-devnet-1, matching ethereum/lean-sphincs v0.1 with 130,687 standard or 33,981,680 automated signing requests, a ~80.8k warm-gas Geas EVM verifier on Prague, and QRPM proofs updated on December 22 to separate quantum depth from signing requests. Standalone EIP drafts for leanSPHINCS and its protocol verifier opened on December 22 (PR #13011, PR #13013). At ACDE #251, a keccak-f[1600] opcode (EIP-8563) was set default in while SLH-DSA protocol verifiers (EIP-8562) were placed at PFI, default out.',
+      'PR #12932 merged 160-bit leanSPHINCS into EIP-8141 on December 21 for hegota-devnet-1, matching ethereum/lean-sphincs v0.1 with 130,687 standard or 33,981,680 automated signing requests and a ~80.8k warm-gas Geas EVM verifier on Prague. On December 22, ethereum/lean-sphincs PR #163 updated the QRPM proofs to separate quantum depth from signing requests, and standalone EIP drafts opened for leanSPHINCS and its protocol verifier (PR #13011, PR #13013). At ACDE #251, a keccak-f[1600] opcode (EIP-8563) was set default in while SLH-DSA protocol verifiers (EIP-8562) were placed at PFI, default out.',
     sources: [
       pr(12932),
       pr(13011),
@@ -115,8 +115,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
       },
       {
-        label: 'leanVM bindings-v0.26.0',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.26.0',
+        label: 'ethereum/lean-sphincs#163',
+        href: 'https://github.com/ethereum/lean-sphincs/pull/163',
       },
       {
         label: '160-bit security rationale',
@@ -208,12 +208,17 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     oneLiner:
       'Lets validators and builders commit post-quantum keys before BLS breaks.',
     summary:
-      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS (EIP-8530). Unregistered validators would be exited at the consensus switch with a 16,384-epoch withdrawal delay.',
+      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS in Izar (EIP-8558, building on EIP-8530). Unregistered 0x01 and 0x02 validators are exited at the consensus switch with a 16,384-epoch withdrawal delay. Validators still on legacy 0x00 BLS withdrawal credentials must upgrade them beforehand: they cannot register, cannot change credentials after Izar, and have their balances locked in state.',
     latest:
-      'At ACDC #194 on December 22, core developers dropped EIP-8483’s registration fee from 0.0005 ETH to 0 ETH for hegota-devnet-2, while hegota-devnet-1 keeps the frozen bytecode with leanVM bindings-v0.25.0. They also SFI’d EIP-8560 as a Core EIP for Glamsterdam, disabling attester slashings until Izar while keeping proposer slashings, shipped in consensus-specs v1.7.1. leanXMSS is considered frozen absent audit findings, with three staggered audits running from December 23 to January 4. A mini-fork roughly four days before Izar will halt registration processing ahead of the transition.',
+      'At ACDC #194 on December 22, core developers dropped EIP-8483’s registration fee from 0.0005 ETH to 0 ETH for hegota-devnet-2, while hegota-devnet-1 keeps the frozen bytecode with leanVM bindings-v0.25.0. They also SFI’d EIP-8560 as a Core EIP for Glamsterdam, disabling attester slashings until Izar while keeping proposer slashings, shipped in consensus-specs v1.7.1. leanXMSS is considered frozen absent audit findings, with three staggered audits starting between December 23 and January 4. A mini-fork roughly four days before Izar will halt registration processing ahead of the transition.',
     sources: [
       eip(8530),
+      eip(8558),
       eip(8560),
+      {
+        label: 'ACDC #193 (Dec 10)',
+        href: 'https://forkcast.org/calls/acdc/193/',
+      },
       call('acdc', 194, '00:09:19'),
       call('acdc', 194, '00:15:10'),
       call('acdc', 194, '01:02:37'),
@@ -222,6 +227,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       {
         label: 'consensus-specs v1.7.1',
         href: 'https://github.com/ethereum/consensus-specs/releases/tag/v1.7.1',
+      },
+      {
+        label: 'consensus-specs#6019',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6019',
       },
       {
         label: 'leanVM bindings-v0.25.0',
@@ -237,14 +246,16 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     oneLiner:
       'Moves beacon chain attestations from BLS to leanXMSS via PQ Orbit.',
     summary:
-      'Replaces BLS validator attestations with hash-based leanXMSS signatures without waiting for leanVM proof aggregation. A core committee of ~7,000 seats (7,168 in consensus-specs) votes every epoch for fork choice and finality, while a sampled orbit participates in proposals and rewards. Max effective balance rises 4× to 8,192 ETH, trading some economic finality and small-staker reward variance for faster post-quantum protection.',
+      'Replaces BLS validator attestations with hash-based leanXMSS signatures without waiting for leanVM proof aggregation. A core committee of 7,168 seats votes every epoch for fork choice and finality, while a sampled orbit of 1,024 seats also attests for scaled rewards without counting toward finality. These seat counts follow consensus-specs, while EIP-8558’s draft still lists 6,144 and 2,048. Every active, unslashed validator remains eligible to propose blocks. Max effective balance rises 4× to 8,192 ETH, trading lower economic finality and higher small-staker reward variance for faster post-quantum protection.',
     latest:
-      'SFI’d as the Izar headliner at ACDC #194 on December 22 and merged into consensus-specs (PR #6044), keeping GossipSub as the baseline P2P stack and using a mini-fork roughly four days before Izar to freeze registrations. Client and staking teams flagged late April or early May 2027 as more realistic than Q1. Light-client verification of core votes is drafted in EIP-8566, while leanVM merged a formal proof of its pinned x86-64 and AArch64 verifier assembly on December 22.',
+      'SFI’d as the Izar headliner at ACDC #194 on December 22 and merged into consensus-specs (PR #6044), keeping GossipSub as the baseline P2P stack and using a mini-fork roughly four days before Izar to freeze registrations. Lido contributors called Q1 2027 unrealistic, with one estimating April 20 at best and early May realistically, while end of March remains an aspirational target. Light-client verification of core votes is drafted in EIP-8566, while leanVM merged a formal proof of its pinned x86-64 and AArch64 verifier assembly on December 22.',
     sources: [
       call('acdc', 194, '01:07:28'),
       call('acdc', 194, '00:28:43'),
       call('acdc', 194, '00:50:33'),
       call('acdc', 194, '01:00:38'),
+      call('acdc', 194, '01:16:57'),
+      call('acdc', 194, '01:17:55'),
       pr(13007, 8566),
       {
         label: 'consensus-specs#6044',
@@ -268,7 +279,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Proposed native verification for ML-DSA (Dilithium), NIST’s lattice-based standard, declined in October in favor of hash-based signatures. Accounts can still verify lattice schemes in contract code: in our local benchmarks of ZKNOX’s unaudited Yul/SWAR verifiers, ML-DSA-44 takes ~894,000 execution gas (~1.54M total under Glamsterdam’s calldata floor for its 21.2 KB expanded key, or ~32.5M one-time EIP-8037 state gas via SSTORE2), Keccak-based ETH-Dilithium takes ~539,000 gas, and Falcon-512 takes ~635,000 gas.',
     latest:
-      'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Hegotá, with a final round targeted for the week of December 21. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
+      'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Hegotá, pending final scope decisions at ACDE #252 on December 29. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
     sources: [
       call('acde', 247, '01:27:03'),
       call('acde', 251, '01:17:46'),
@@ -297,7 +308,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'Compresses all post-quantum signatures in a block into one STARK proof.',
     summary:
       'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (6,772 bytes under the 160-bit hegota-devnet-1 parameters, up from 5,646 bytes on devnet-0) stop consuming block space individually.',
-    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas even after December’s base-cost and proof-floor cuts. Developers target EIP-8288 for a subsequent I* upgrade and are choosing leanSPHINCS parameters so users only migrate once. EIP-8288’s draft still uses 32-byte key and message fields and needs an update for 40-byte 160-bit leanSPHINCS.`,
+    latest: `Hegotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas even after December’s base-cost and proof-floor cuts. Earlier roadmap sketches tentatively targeted EIP-8288 for Izar or a later upgrade, though Izar now ships PQ Orbit without waiting for leanVM aggregation. Developers are choosing leanSPHINCS parameters so users only migrate once, and EIP-8288’s draft still needs an update from 32-byte to 40-byte key and message fields.`,
     sources: [
       call('aa', 8, '00:16:08'),
       call('focil', 47, '00:17:15'),
@@ -314,7 +325,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Replaces the KZG commitments and proofs used by EIP-4844 blobs with Merkle roots and a hash-based STARK proof. Rollups would submit blobs via frame transactions using a new versioned-hash format. The draft does not yet specify how smart contracts verify blob contents onchain, which rollups currently do via the KZG point-evaluation precompile.',
     latest:
-      'Targeted for Izar alongside STARK aggregation (EIP-8288), leaving KZG in place for Hegotá. An emergency fallback from blobs to calldata is impractical under Glamsterdam’s 64-gas/byte floor (EIP-7976): at recent mainnet levels (~5.85 blobs per block average, peaking at 20), calldata would consume ~49M gas on average (nearly half the 100M target) and ~168M at peak against a 200M limit.',
+      'Tentatively targeted after Hegotá, leaving KZG in place for Hegotá. Earlier discussions paired it with STARK aggregation for Izar, predating Izar’s PQ Orbit headliner decision. An emergency fallback from blobs to calldata is impractical under Glamsterdam’s 64-gas/byte floor (EIP-7976): at recent mainnet levels (~5.85 blobs per block average, peaking at 20), calldata would consume ~49M gas on average (nearly half the 100M target) and ~168M at peak against a 200M limit.',
     sources: [
       discordThread('pq-cl', BLOB_THREAD, '2026-11-29'),
       discordThread('pq-cl', BLOB_THREAD, '2026-11-30'),
@@ -363,7 +374,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'ACDE #252: Hegotá spec freeze target',
     description:
-      'Moved from December 31 to Tuesday December 29 at 14:00 UTC. Targets Hegotá spec freeze, the SSZ vs RLP framing decision (PR #12845), and remaining crypto-verifier items including EIP-8563 (keccak-f) and extra signature verifiers. On the agenda, lightclient proposed freezing scope before the January 16 to 18 Lisbon interop for mid-February testnets.',
+      'Moved from December 31 to Tuesday December 29 at 14:00 UTC. Targets Hegotá spec freeze, the choice between linear hashing and SSZ tree hashing (PR #12845), and remaining crypto-verifier items including EIP-8563 (keccak-f) and extra signature verifiers. On the agenda, lightclient proposed freezing scope before the January 16 to 18 Lisbon interop, with the first testnet in mid-February at the earliest.',
     sources: [
       {
         label: 'ACDE #252 agenda',
@@ -394,7 +405,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027',
     title: 'Hegotá and Izar on mainnet',
     description:
-      'No mainnet dates are set. On December 8, the Ethereum Foundation favored Q1 2027 for Hegotá, while client teams estimated end of Q1 to May or June 2027 and on December 22 pointed to late April or early May as more realistic for Izar (PQ Orbit).',
+      'No mainnet dates are set. On December 8, the Ethereum Foundation favored Q1 2027 for Hegotá, while client teams estimated end of Q1 to May or June 2027. For Izar (PQ Orbit), Lido contributors on December 22 called Q1 unrealistic, with one estimating April 20 at best and early May realistically, while end of March remains an aspirational target.',
     sources: [
       PQAI_2_POST,
       call('acde', 250, '00:24:21'),

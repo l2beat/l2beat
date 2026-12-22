@@ -82,7 +82,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Audit `tx.origin` and `SELFDESTRUCT` assumptions',
-    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. Core developers dropped EIP-8141’s frame-only `SELFDESTRUCT` ban in favor of EIP-4758 (`SENDALL`), scheduled for Hegotá, which sends ETH to the beneficiary and halts without deleting code or storage.',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. Core developers dropped EIP-8141’s frame-only `SELFDESTRUCT` ban in favor of EIP-4758 (`SENDALL`), scheduled for Hegotá across all transactions, which sends ETH to the beneficiary and halts without deleting code or storage.',
   },
   {
     title: 'Queue one transaction per sender',

@@ -131,7 +131,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Independent verification' },
     {
       kind: 'prose',
-      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`395169fc92\`](${PINNED_TREE}) and run \`cd formal && lake exe cache get && lake build\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`cd evm && make test\` to check the Geas bytecode, test the EVM verifier and measure gas, and \`python3 scripts/check.py\` to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
+      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`395169fc92\`](${PINNED_TREE}) and run \`(cd formal && lake exe cache get && lake build)\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`(cd evm && make test)\` to check the Geas bytecode, test the EVM verifier and measure gas, and \`python3 scripts/check.py\` from the checkout root to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
     },
     {
       kind: 'sources',
