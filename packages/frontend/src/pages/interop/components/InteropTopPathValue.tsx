@@ -28,7 +28,10 @@ function TopPathChain({ chain }: { chain: InteropTopPathChain }) {
   )
 
   return chain.href ? (
-    <a href={chain.href} className="flex items-center gap-1 hover:underline">
+    <a
+      href={chain.href}
+      className="flex items-center gap-1 text-link underline-offset-[0.3em] hover:underline"
+    >
       {content}
     </a>
   ) : (
