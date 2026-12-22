@@ -57,11 +57,15 @@ export function FlowsGraphPanel({
   const showGraph =
     hasEnoughChains && hasEnoughProtocols && !isLoading && !!data
   const { selectedChains } = useInteropFlows()
-  const dense = getDenseGeometry(
-    showGraph ? activeChains.length : selectedChains.length,
-    size ?? 0,
-    rowWidth,
-  )
+  // The list has no links, and the home page shows few enough chains without it
+  const dense =
+    size && !linkChains
+      ? getDenseGeometry(
+          showGraph ? activeChains.length : selectedChains.length,
+          size,
+          rowWidth,
+        )
+      : undefined
 
   return (
     <div

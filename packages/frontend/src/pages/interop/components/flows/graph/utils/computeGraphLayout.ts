@@ -1,3 +1,5 @@
+import { REGULAR_CIRCLE_SHARE } from './denseLayout'
+
 export interface ChainNodeLayout {
   x: number
   y: number
@@ -42,7 +44,7 @@ export function computeGraphLayout(
 
   const centerX = size / 2
   const centerY = size / 2
-  const circleRadius = denseCircleRadius ?? size * 0.4
+  const circleRadius = denseCircleRadius ?? size * REGULAR_CIRCLE_SHARE
 
   const arcRadius =
     denseCircleRadius !== undefined

@@ -7,8 +7,18 @@ import {
 } from './denseLayout'
 
 describe(getDenseGeometry.name, () => {
-  it('keeps the regular layout for up to 15 chains', () => {
-    expect(getDenseGeometry(15, 700, 900)).toEqual(undefined)
+  it('keeps names under the bubbles while they have room', () => {
+    expect(getDenseGeometry(9, 350, 350)).toEqual(undefined)
+    expect(getDenseGeometry(12, 600, 650)).toEqual(undefined)
+  })
+
+  it('moves names into a list on phones from 10 chains', () => {
+    expect(getDenseGeometry(10, 350, 350)?.hasLabels).toEqual(false)
+  })
+
+  it('moves names beside the circle sooner than into a list', () => {
+    expect(getDenseGeometry(13, 600, 650)?.hasLabels).toEqual(true)
+    expect(getDenseGeometry(13, 500, 500)?.hasLabels).toEqual(undefined)
   })
 
   it('has labels when they fit beside the circle', () => {
@@ -38,7 +48,7 @@ describe(getSideLabels.name, () => {
   const LABEL_WIDTH = 100
 
   it('never overlaps labels with each other', () => {
-    for (let count = 16; count <= 40; count++) {
+    for (let count = 8; count <= 40; count++) {
       for (const [size, width] of [
         [480, 700],
         [600, 750],

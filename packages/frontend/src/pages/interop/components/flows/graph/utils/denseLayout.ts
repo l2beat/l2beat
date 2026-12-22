@@ -1,8 +1,18 @@
 import type { FlowsGraphLayout } from './computeGraphLayout'
 
-/** Above this many chains, names under the bubbles overlap their neighbours. */
-const DENSE_LAYOUT_MIN_CHAINS = 16
+/** The circle's radius as a share of the graph, with names under the bubbles. */
+export const REGULAR_CIRCLE_SHARE = 0.4
+/**
+ * The least arc per chain at which names stay under the bubbles. Names beside
+ * the circle stay on the graph and clear of the flows, so they take over early.
+ * A list under the graph is further from the bubbles, so it only takes over
+ * where names would start to overlap: at 10 chains on phones.
+ */
+const MIN_ARC_BEFORE_SIDE_LABELS = 120
+const MIN_ARC_BEFORE_LIST = 90
 const MAX_CIRCLE_SHARE = 0.42
+/** A circle smaller than this wastes the graph, so names go in the list. */
+const MIN_LABELLED_CIRCLE_SHARE = 0.25
 /** Width a side label needs next to the circle: the bubble, then the name. */
 const SIDE_LABEL_ROOM = 130
 /** Vertical space of a side label: a name line and a net flow line. */
@@ -18,14 +28,12 @@ export interface DenseGeometry {
   hasLabels: boolean
 }
 
-/** Returns undefined when there are few enough chains for the regular layout. */
+/** Returns undefined when names have enough room under the bubbles. */
 export function getDenseGeometry(
   chainCount: number,
   size: number,
   availableWidth: number,
 ): DenseGeometry | undefined {
-  if (chainCount < DENSE_LAYOUT_MIN_CHAINS) return undefined
-
   const maxRadius = size * MAX_CIRCLE_SHARE
   const labelledRadius = Math.min(
     maxRadius,
@@ -33,11 +41,17 @@ export function getDenseGeometry(
   )
   // Half of the labels are stacked on each side, so the circle has to be about
   // as tall as that stack for labels to stay next to their bubbles.
-  const minLabelledRadius = (chainCount * SIDE_LABEL_HEIGHT) / 4 - 30
+  const minLabelledRadius = Math.max(
+    (chainCount * SIDE_LABEL_HEIGHT) / 4 - 30,
+    size * MIN_LABELLED_CIRCLE_SHARE,
+  )
+  const hasLabels = labelledRadius >= minLabelledRadius
 
-  return labelledRadius >= minLabelledRadius
-    ? { circleRadius: labelledRadius, hasLabels: true }
-    : { circleRadius: maxRadius, hasLabels: false }
+  const arcPerChain = (2 * Math.PI * size * REGULAR_CIRCLE_SHARE) / chainCount
+  const minArc = hasLabels ? MIN_ARC_BEFORE_SIDE_LABELS : MIN_ARC_BEFORE_LIST
+  if (arcPerChain >= minArc) return undefined
+
+  return { circleRadius: hasLabels ? labelledRadius : maxRadius, hasLabels }
 }
 
 export interface SideLabel {

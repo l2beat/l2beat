@@ -38,8 +38,8 @@ export function ChainsLegend({ chains, chainData }: Props) {
                 disabled={chain.id === pinnedChainId}
                 onClick={() => toggleHighlightedChain(chain.id)}
                 className={cn(
-                  'flex min-h-8 w-full cursor-pointer items-center gap-1.5 rounded-sm border border-transparent px-1 text-left text-label-value-12 disabled:cursor-default',
-                  isHighlighted && 'border-brand bg-brand/15',
+                  'flex min-h-8 w-full cursor-pointer items-center gap-1.5 rounded-sm px-1 text-left text-label-value-12 disabled:cursor-default',
+                  isHighlighted && 'bg-brand text-white',
                 )}
               >
                 <img src={chain.iconUrl} alt="" className="size-4 shrink-0" />
@@ -47,7 +47,8 @@ export function ChainsLegend({ chains, chainData }: Props) {
                 <span
                   className={cn(
                     'ml-auto shrink-0 font-medium',
-                    netFlow > 0 ? 'text-positive' : 'text-negative',
+                    !isHighlighted &&
+                      (netFlow > 0 ? 'text-positive' : 'text-negative'),
                   )}
                 >
                   {`${netFlow > 0 ? '+' : ''}${formatCurrency(netFlow, 'usd')}`}
