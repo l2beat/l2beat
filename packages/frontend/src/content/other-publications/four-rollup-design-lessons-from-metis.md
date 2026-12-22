@@ -71,7 +71,7 @@ Unlike Security Councils behind cold hardware signers, a sequencer runs on publi
 
 Before Metis halted L1 posting on December 16 at 06:17 UTC, its [last posted batch](https://etherscan.io/tx/0xa0768540396d15f88e45e4dd2d7670a3144d71f803a5b35d5ad143160f625c05) ended at December 15 at 18:11 UTC. Comparing attacker exits against that cutoff shows how much value moved purely on preconfirmations:
 
-| Exit (third-party tags) | L2 time (UTC) | Sweep or payout | Posted to L1 | Delay |
+| Events | L2 time (UTC) | Sweep or payout | Posted to L1 | Delay |
 | --- | --- | --- | --- | --- |
 | 99 METIS to KuCoin | Dec 15 08:25 | Swept in 15 min | Dec 15 13:57 | 5h 32m |
 | 5,000 METIS to XT.com | Dec 15 14:55 | Swept in 10 min | Dec 15 18:53 | 3h 58m |
