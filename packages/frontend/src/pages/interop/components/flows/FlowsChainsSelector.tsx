@@ -1,6 +1,6 @@
 import { ChainsMultiSelect } from '../chain-selector/ChainsMultiSelect'
 import type { InteropChainWithIcon } from '../chain-selector/types'
-import { MAX_SELECTED_CHAINS, MIN_SELECTED_CHAINS } from './consts'
+import { MIN_SELECTED_CHAINS } from './consts'
 import { useInteropFlows } from './utils/InteropFlowsContext'
 
 export function FlowsChainsSelector({
@@ -12,6 +12,7 @@ export function FlowsChainsSelector({
     selectedChains,
     pinnedChainId,
     toggleChainSelection,
+    selectAllChains,
     deselectAllChains,
   } = useInteropFlows()
 
@@ -21,8 +22,8 @@ export function FlowsChainsSelector({
       selectedChains={selectedChains}
       pinnedChainId={pinnedChainId}
       onToggle={toggleChainSelection}
+      onSelectAll={selectAllChains}
       onDeselectAll={deselectAllChains}
-      max={MAX_SELECTED_CHAINS}
       min={MIN_SELECTED_CHAINS}
     />
   )

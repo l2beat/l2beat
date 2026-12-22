@@ -9,7 +9,7 @@ import {
 import { useQueryParam } from '~/hooks/useQueryParam'
 import type { ProtocolDisplayable } from '~/server/features/layer2s/interop/types'
 import type { InteropChainWithIcon } from '../../chain-selector/types'
-import { MAX_SELECTED_CHAINS } from '../consts'
+import { MAX_DEFAULT_SELECTED_CHAINS } from '../consts'
 
 const CHAINS_QUERY_KEY = 'chains'
 const PROTOCOLS_QUERY_KEY = 'protocols'
@@ -19,6 +19,7 @@ interface InteropFlowsContextType {
   selectedProtocols: string[]
   allChains: InteropChainWithIcon[]
   toggleChainSelection: (chainId: string) => void
+  selectAllChains: () => void
   deselectAllChains: () => void
   pinnedChainId: string | undefined
   toggleProtocolSelection: (protocolId: string) => void
@@ -72,7 +73,7 @@ export function InteropFlowsProvider({
     return [
       ...(pinnedChainId ? [pinnedChainId] : []),
       ...selected.filter((id) => id !== pinnedChainId),
-    ].slice(0, MAX_SELECTED_CHAINS)
+    ].slice(0, MAX_DEFAULT_SELECTED_CHAINS)
   }, [allChainIds, defaultSelectedChains, pinnedChainId])
 
   const [chainsParam, setChainsParam] = useQueryParam(
@@ -94,7 +95,7 @@ export function InteropFlowsProvider({
     return [
       ...(pinnedChainId ? [pinnedChainId] : []),
       ...unlockedSelectedChains,
-    ].slice(0, MAX_SELECTED_CHAINS)
+    ]
   }, [chainsParam, allChainIds, pinnedChainId])
 
   const [highlightedChainIds, setHighlightedChainIds] = useState<string[]>([])
@@ -122,7 +123,7 @@ export function InteropFlowsProvider({
       const canonical = [
         ...(pinnedChainId ? [pinnedChainId] : []),
         ...unlockedSelectedChains,
-      ].slice(0, MAX_SELECTED_CHAINS)
+      ]
       setChainsParam(canonical.join(','))
     },
     [allChainIds, pinnedChainId, setChainsParam],
@@ -146,13 +147,14 @@ export function InteropFlowsProvider({
         setSelectedChains(selectedChains.filter((id) => id !== chainId))
         return
       }
-      if (selectedChains.length >= MAX_SELECTED_CHAINS) {
-        return
-      }
       setSelectedChains([...selectedChains, chainId])
     },
     [pinnedChainId, selectedChains, setSelectedChains],
   )
+
+  const selectAllChains = useCallback(() => {
+    setSelectedChains(allChainIds)
+  }, [allChainIds, setSelectedChains])
 
   const deselectAllChains = useCallback(() => {
     setSelectedChains(pinnedChainId ? [pinnedChainId] : [])
@@ -228,6 +230,7 @@ export function InteropFlowsProvider({
         pinnedChainId,
         selectedProtocols,
         toggleChainSelection,
+        selectAllChains,
         deselectAllChains,
         toggleProtocolSelection,
         selectAllProtocols,

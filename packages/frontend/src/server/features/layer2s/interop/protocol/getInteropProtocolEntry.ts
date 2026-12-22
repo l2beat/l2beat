@@ -4,7 +4,7 @@ import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { InteropChainWithIcon } from '~/pages/interop/components/chain-selector/types'
-import { MAX_SELECTED_CHAINS } from '~/pages/interop/components/flows/consts'
+import { MAX_DEFAULT_SELECTED_CHAINS } from '~/pages/interop/components/flows/consts'
 import type { InteropSelection } from '~/pages/interop/utils/types'
 import type { InteropProtocolDashboardData } from '~/server/features/layer2s/interop/getInteropProtocolData'
 import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
@@ -87,7 +87,7 @@ export async function getInteropProtocolEntry(
   if (data?.entry) {
     const sortedChains = sortChainsByFlowVolume(interopChains, data.flows)
     const defaultSelectedChains = sortedChains
-      .slice(0, MAX_SELECTED_CHAINS)
+      .slice(0, MAX_DEFAULT_SELECTED_CHAINS)
       .map((chain) => chain.id)
 
     if (data.flows.length > 0) {

@@ -7,7 +7,7 @@ import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
 import { type Manifest, manifest } from '~/utils/Manifest'
-import { MAX_SELECTED_CHAINS } from '../components/flows/consts'
+import { MAX_DEFAULT_SELECTED_CHAINS } from '../components/flows/consts'
 import type { InteropQuery } from '../InteropRouter'
 import { getFlowChainOrderByVolume } from '../utils/getFlowChainOrderByVolume'
 import { getInitialInteropSelection } from '../utils/getInitialInteropSelection'
@@ -133,7 +133,7 @@ async function getCachedData(
     // prefetch that exact query to hydrate it from cache.
     await helpers.queryClient.prefetchQuery(
       helpers.trpc.interop.flows.queryOptions({
-        chains: defaultFlowChainOrder.slice(0, MAX_SELECTED_CHAINS),
+        chains: defaultFlowChainOrder.slice(0, MAX_DEFAULT_SELECTED_CHAINS),
         protocolIds,
       }),
     )

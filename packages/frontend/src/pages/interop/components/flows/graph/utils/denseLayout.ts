@@ -1,0 +1,122 @@
+import type { FlowsGraphLayout } from './computeGraphLayout'
+
+/** Above this many chains, names under the bubbles overlap their neighbours. */
+const DENSE_LAYOUT_MIN_CHAINS = 16
+const MAX_CIRCLE_SHARE = 0.42
+/** Width a side label needs next to the circle: the bubble, then the name. */
+const SIDE_LABEL_ROOM = 130
+/** Vertical space of a side label: a name line and a net flow line. */
+export const SIDE_LABEL_HEIGHT = 28
+const SIDE_LABEL_GAP = 6
+
+export interface DenseGeometry {
+  circleRadius: number
+  /**
+   * Whether names fit beside the circle. When they don't (phones), the graph
+   * shows icons only and the chains are listed under it.
+   */
+  hasLabels: boolean
+}
+
+/** Returns undefined when there are few enough chains for the regular layout. */
+export function getDenseGeometry(
+  chainCount: number,
+  size: number,
+  availableWidth: number,
+): DenseGeometry | undefined {
+  if (chainCount < DENSE_LAYOUT_MIN_CHAINS) return undefined
+
+  const maxRadius = size * MAX_CIRCLE_SHARE
+  const labelledRadius = Math.min(
+    maxRadius,
+    availableWidth / 2 - SIDE_LABEL_ROOM,
+  )
+  // Half of the labels are stacked on each side, so the circle has to be about
+  // as tall as that stack for labels to stay next to their bubbles.
+  const minLabelledRadius = (chainCount * SIDE_LABEL_HEIGHT) / 4 - 30
+
+  return labelledRadius >= minLabelledRadius
+    ? { circleRadius: labelledRadius, hasLabels: true }
+    : { circleRadius: maxRadius, hasLabels: false }
+}
+
+export interface SideLabel {
+  x: number
+  /** Vertical centre of the label. */
+  y: number
+  textAnchor: 'start' | 'middle' | 'end'
+}
+
+/**
+ * Places horizontal labels outside the circle, next to their bubbles. Where
+ * neighbours would overlap, labels move away from the horizontal axis, into
+ * the free space above and below the circle.
+ */
+export function getSideLabels(
+  layout: FlowsGraphLayout,
+  center: number,
+): Map<string, SideLabel> {
+  const labels = new Map<string, SideLabel>()
+  const quadrants = new Map<string, { id: string; label: SideLabel }[]>()
+  const poles: { id: string; label: SideLabel; up: boolean }[] = []
+
+  for (const [id, node] of layout) {
+    const cos = Math.cos(node.angle)
+    const sin = Math.sin(node.angle)
+    const offset = node.radius + SIDE_LABEL_GAP
+    const isPole = Math.abs(cos) < 1e-6
+    const label: SideLabel = {
+      x: node.x + offset * cos,
+      y: node.y + (offset + SIDE_LABEL_HEIGHT / 2) * sin,
+      textAnchor: isPole ? 'middle' : cos > 0 ? 'start' : 'end',
+    }
+    labels.set(id, label)
+
+    const up = node.y < center
+    if (isPole) {
+      poles.push({ id, label, up })
+      continue
+    }
+    const key = `${cos > 0}-${up}`
+    quadrants.set(key, [...(quadrants.get(key) ?? []), { id, label }])
+  }
+
+  // Closest label to the horizontal axis on each side, so that the first
+  // labels above and below it keep their distance too.
+  for (const isRight of [true, false]) {
+    let previousY: number | undefined
+    const below = quadrants.get(`${isRight}-false`) ?? []
+    for (const { label } of below.sort((a, b) => a.label.y - b.label.y)) {
+      if (previousY !== undefined) {
+        label.y = Math.max(label.y, previousY + SIDE_LABEL_HEIGHT)
+      }
+      previousY = label.y
+    }
+    previousY = below[0]?.label.y
+    const above = quadrants.get(`${isRight}-true`) ?? []
+    for (const { label } of above.sort((a, b) => b.label.y - a.label.y)) {
+      if (previousY !== undefined) {
+        label.y = Math.min(label.y, previousY - SIDE_LABEL_HEIGHT)
+      }
+      previousY = label.y
+    }
+  }
+
+  // The top and bottom labels are centred, so they reach over the start of
+  // their neighbours' labels and have to clear them.
+  for (const { label, up } of poles) {
+    const neighbours = [true, false].flatMap((isRight) =>
+      (quadrants.get(`${isRight}-${!up ? 'false' : 'true'}`) ?? [])
+        .filter((n) => Math.abs(n.label.x - label.x) < POLE_LABEL_HALF_WIDTH)
+        .map((n) => n.label.y),
+    )
+    if (neighbours.length === 0) continue
+    label.y = up
+      ? Math.min(label.y, Math.min(...neighbours) - SIDE_LABEL_HEIGHT)
+      : Math.max(label.y, Math.max(...neighbours) + SIDE_LABEL_HEIGHT)
+  }
+
+  return labels
+}
+
+const POLE_LABEL_HALF_WIDTH = 55
