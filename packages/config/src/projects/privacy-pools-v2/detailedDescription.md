@@ -8,7 +8,7 @@ A note is a private record of value in one asset, owned by an Ethereum address a
 
 ### Labels
 
-Each deposit gets a label, a private ID that only the depositor and the ASP can tie to the deposit. Every note created from the deposit's funds carries the same label, including notes paid to others, so each recipient learns it. Notes from different deposits never merge. Each private spend proves that its notes' labels are on the ASP's latest list. Anyone who knows a label can hash it, find the list update that first approved it and look at the deposits made just before.
+Each deposit gets a label, a private ID that every note created from those funds inherits. Only the depositor and the ASP, and in some cases the recipient, can tie a label to its deposit. Notes from different deposits never merge. The [approved list](#privacy-approved-list), controlled by the ASP, determines which labels can be spent privately.
 
 ### Flow
 
@@ -24,7 +24,7 @@ All keys derive from one signature of the user's wallet. Contract wallets and si
 
 ### App
 
-The rated app is the website's v1.9.0 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool's events whole from the ASP but offers only 0xbow's relayer. Its connection settings route requests through Tor, with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Its Nym option fails to connect, because the app pins an older Nym client than the onchain record names. Privacy Pools v2 is deployed on BNB Chain, Citrea, Optimism, Base, Arbitrum and Robinhood Chain, which ETHBEAT does not track.
+The rated app is the website's v1.9.1 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool's events whole from the ASP but offers only 0xbow's relayer. Its connection settings route requests through Nym, or through Tor with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Privacy Pools v2 is deployed on BNB Chain, Citrea, Optimism, Base, Arbitrum and Robinhood Chain, which ETHBEAT does not track.
 
 ### Swaps and yield
 

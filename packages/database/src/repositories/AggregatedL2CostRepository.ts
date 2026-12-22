@@ -91,7 +91,8 @@ export class AggregatedL2CostRepository extends BaseRepository {
     if (records.length === 0) return 0
 
     const rows = records.map(toRow)
-    await this.batch(rows, 5_000, async (batch) => {
+    // Seventeen parameters per row must fit PostgreSQL's 65,535 bind limit.
+    await this.batch(rows, 3_000, async (batch) => {
       await this.db
         .insertInto('AggregatedL2Cost')
         .values(batch)

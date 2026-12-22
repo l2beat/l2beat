@@ -1,7 +1,8 @@
 import type { Project } from '@l2beat/config'
-import { UnixTime, unique } from '@l2beat/shared-pure'
+import { type UnixTime, unique } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
@@ -150,7 +151,7 @@ export async function getInteropTokenData(
   const data: InteropTokenDashboardData = {
     token,
     flows: flows.slice(0, TOKEN_DASHBOARD_TOP_FLOWS_LIMIT),
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     topProtocol: topProtocols.toSorted(
       (a, b) => b.volume.value - a.volume.value,
     )[0],
@@ -213,11 +214,11 @@ function getTokenDataSelection(params: InteropTokenParams): InteropTokenParams {
   }
 }
 
-function getMockInteropTokenData({
+async function getMockInteropTokenData({
   tokenId,
   from,
   to,
-}: InteropTokenParams): InteropTokenDashboardData {
+}: InteropTokenParams): Promise<InteropTokenDashboardData> {
   const srcChain = from[0] ?? 'ethereum'
   const dstChain = to.find((chain) => chain !== srcChain) ?? 'optimism'
   const token: TokenData = {
@@ -243,14 +244,16 @@ function getMockInteropTokenData({
     flows: [],
   }
 
+  const flows = [{ srcChain, dstChain, volume: 10_000_000 }]
+
   return {
     token,
-    flows: [{ srcChain, dstChain, volume: 10_000_000 }],
-    topPath: { chainA: srcChain, chainB: dstChain, volume: 10_000_000 },
+    flows,
+    topPath: await getTopPath(flows),
     topProtocol: undefined,
     topProtocols: [],
     entries: [],
     zeroTransferProtocols: [],
-    snapshotTimestamp: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+    snapshotTimestamp: getMockNow(),
   }
 }

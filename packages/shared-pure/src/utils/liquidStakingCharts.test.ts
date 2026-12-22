@@ -8,6 +8,7 @@ import {
   getLiquidStakingChartDays,
   getLiquidStakingQueueWaits,
   LIQUID_STAKING_FIRST_DAY,
+  type LiquidStakingBadRatePeriods,
   type LiquidStakingSnapshotLike,
 } from './liquidStakingCharts.js'
 
@@ -36,7 +37,10 @@ describe(computeLiquidStakingYieldChart.name, () => {
     const network = Array.from({ length: 32 }, (_, i) =>
       day(START + i * DAY, 1_000_000n + 10n * BigInt(i), 0n),
     )
-    const charts = compute([], [], network, new Map([[DAY_31, 3_000]]))
+    const charts = compute([], [], {
+      network,
+      ethPrices: new Map([[DAY_31, 3_000]]),
+    })
     const point = charts.yield[0]
     expect(present(point?.ethStaked)).toBeCloseTo(999_310, 1e-6)
     expect(present(point?.ethStakedUsd)).toBeCloseTo(999_310 * 3_000, 1e-3)
@@ -55,7 +59,7 @@ describe(computeLiquidStakingYieldChart.name, () => {
         : day(START + i * DAY, 999_000n + 10n * BigInt(i), 1_000n),
     )
     // The 1,000 ETH left the active stake on 21 of the window's 30 days.
-    expect(present(compute([], [], network).yield[0]?.network)).toBeCloseTo(
+    expect(present(compute([], [], { network }).yield[0]?.network)).toBeCloseTo(
       ((65 * 30) / (999_155 - (1_000 * 21) / 30)) * (365 / 30),
       1e-12,
     )
@@ -65,9 +69,89 @@ describe(computeLiquidStakingYieldChart.name, () => {
     const network = Array.from({ length: 32 }, (_, i) =>
       day(START + i * DAY, 1_000_000n, 0n),
     )
-    const point = compute([], [], network).yield[0]
+    const point = compute([], [], { network }).yield[0]
     expect(point?.ethStaked).not.toEqual(null)
     expect(point?.ethStakedUsd).toEqual(null)
+  })
+
+  it('has no yield to a rate in a bad rate period', () => {
+    const snapshots = [
+      snapshot('sweth', START + DAY, 1.0),
+      snapshot('sweth', DAY_31, 1.06),
+    ]
+    expect(compute(['sweth'], snapshots).yield[0]?.projects.sweth).not.toEqual(
+      null,
+    )
+
+    const badRatePeriods = new Map([
+      ['sweth', [{ from: DAY_31 - HOUR, to: DAY_31 + HOUR }]],
+    ])
+    const charts = compute(['sweth'], snapshots, { badRatePeriods })
+    expect(charts.yield[0]?.projects.sweth).toEqual(null)
+  })
+
+  it('has no yield from a rate in a bad rate period', () => {
+    const snapshots = [
+      snapshot('sweth', START + DAY, 1.06),
+      snapshot('sweth', DAY_31, 1.0),
+    ]
+    expect(compute(['sweth'], snapshots).yield[0]?.projects.sweth).not.toEqual(
+      null,
+    )
+
+    const badRatePeriods = new Map([
+      ['sweth', [{ from: START + DAY, to: START + DAY + HOUR }]],
+    ])
+    const charts = compute(['sweth'], snapshots, { badRatePeriods })
+    expect(charts.yield[0]?.projects.sweth).toEqual(null)
+  })
+
+  it('keeps the yields of windows with neither end in a bad rate period', () => {
+    // A rate inflated by 6% from day 40, and set back on day 50.
+    const rateOn = (i: number) =>
+      (1 + 0.0001 * i) * (i >= 40 && i < 50 ? 1.06 : 1)
+    const snapshots = Array.from({ length: 91 }, (_, i) =>
+      snapshot('sweth', START + i * DAY, rateOn(i)),
+    )
+    const days = Array.from({ length: 60 }, (_, i) =>
+      UnixTime(START + (31 + i) * DAY),
+    )
+    const yields = (badRatePeriods: LiquidStakingBadRatePeriods) =>
+      computeLiquidStakingYieldChart({
+        days,
+        projectIds: ['sweth', 'lido'],
+        snapshots: [
+          ...snapshots,
+          ...snapshots.map((s) => ({ ...s, projectId: 'lido' })),
+        ],
+        badRatePeriods,
+        network: [],
+        ethPrices: new Map(),
+      })
+
+    const before = yields(new Map())
+    const after = yields(
+      new Map([['sweth', [{ from: START + 40 * DAY, to: START + 50 * DAY }]]]),
+    )
+
+    // Only windows that end (days 40 to 49) or start (days 70 to 79) in the
+    // period lose their yield.
+    const inPeriod = (i: number) => i >= 40 && i < 50
+    days.forEach((day, i) => {
+      const dayIndex = (day - START) / DAY
+      const lost = inPeriod(dayIndex) || inPeriod(dayIndex - 30)
+      expect(after[i]?.projects.sweth).toEqual(
+        lost ? null : before[i]?.projects.sweth,
+      )
+      expect(before[i]?.projects.sweth).not.toEqual(null)
+      // Other projects keep theirs.
+      expect(after[i]?.projects.lido).toEqual(before[i]?.projects.lido)
+    })
+    // A window with the whole period inside it comes out as usual.
+    expect(present(after[60 - 31]?.projects.sweth)).toBeCloseTo(
+      (rateOn(60) / rateOn(30) - 1) * (365 / 30),
+      1e-12,
+    )
   })
 })
 
@@ -195,6 +279,26 @@ describe(computeLiquidStakingCostOfExitChart.name, () => {
       (0.001 * 365) / annualYield,
       1e-9,
     )
+  })
+
+  it('leaves the market unpriced, not free, while the yield reads a bad rate', () => {
+    const snapshots = [
+      snapshot('rsweth', START + DAY, 1.0),
+      // The sale fetches 1% under the rate.
+      snapshot('rsweth', DAY_31, 1.06, {
+        marketExitEth: (10_494n * ETH) / 10_000n,
+        marketExitValueEth: (106n * ETH) / 100n,
+      }),
+    ]
+    expect(
+      present(compute(['rsweth'], snapshots).costOfExit[0]?.projects.rsweth),
+    ).toBeCloseTo((0.01 * 365) / (0.06 * (365 / 30)), 1e-9)
+
+    const badRatePeriods = new Map([
+      ['rsweth', [{ from: DAY_31, to: DAY_31 + HOUR }]],
+    ])
+    const charts = compute(['rsweth'], snapshots, { badRatePeriods })
+    expect(charts.costOfExit[0]?.projects.rsweth).toEqual(null)
   })
 
   it('takes the market only when a pool could fill the sale for most of the day', () => {
@@ -518,8 +622,15 @@ describe(getLiquidStakingChartDays.name, () => {
 function compute(
   projectIds: string[],
   snapshots: LiquidStakingSnapshotLike[],
-  network: EthereumStakingDayLike[] = [],
-  ethPrices = new Map<number, number>(),
+  {
+    network = [],
+    ethPrices = new Map(),
+    badRatePeriods = new Map(),
+  }: {
+    network?: EthereumStakingDayLike[]
+    ethPrices?: Map<number, number>
+    badRatePeriods?: LiquidStakingBadRatePeriods
+  } = {},
 ) {
   const days = [UnixTime(DAY_31)]
   return {
@@ -527,6 +638,7 @@ function compute(
       days,
       projectIds,
       snapshots,
+      badRatePeriods,
       network,
       ethPrices,
     }),
@@ -534,6 +646,7 @@ function compute(
       days,
       projectIds,
       snapshots,
+      badRatePeriods,
     }),
   }
 }

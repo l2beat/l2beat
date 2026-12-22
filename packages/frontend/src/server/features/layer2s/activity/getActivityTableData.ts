@@ -4,6 +4,8 @@ import groupBy from 'lodash/groupBy'
 import partition from 'lodash/partition'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
   calculatePercentageChange,
@@ -188,6 +190,8 @@ async function getMockActivityTableData(): Promise<ActivityTableData> {
     whereNot: ['archivedAt'],
   })
 
+  const now = getMockNow()
+
   return Object.fromEntries(
     projects.map((project) => [
       project.id,
@@ -195,44 +199,44 @@ async function getMockActivityTableData(): Promise<ActivityTableData> {
         tps: {
           pastDayCount: {
             value: 19,
-            change: Math.random(),
+            change: seededNoise('activity-change', project.id, 'tps-7d'),
             changePeriod: '7D',
           },
           summedCount: {
             value: 1500,
-            change: Math.random(),
+            change: seededNoise('activity-change', project.id, 'tps-30d'),
             changePeriod: 'last30d',
           },
           maxCount: {
             value: 30,
-            timestamp: UnixTime.now(),
+            timestamp: now,
           },
           totalCount: {
             value: 50000,
-            sinceTimestamp: UnixTime.now() - 365 * UnixTime.DAY,
+            sinceTimestamp: now - 365 * UnixTime.DAY,
           },
         },
         uops: {
           pastDayCount: {
             value: 20,
-            change: Math.random(),
+            change: seededNoise('activity-change', project.id, 'uops-7d'),
             changePeriod: '7D',
           },
           summedCount: {
             value: 1550,
-            change: Math.random(),
+            change: seededNoise('activity-change', project.id, 'uops-30d'),
             changePeriod: 'last30d',
           },
           maxCount: {
             value: 30,
-            timestamp: UnixTime.now() - 1 * UnixTime.DAY,
+            timestamp: now - 1 * UnixTime.DAY,
           },
         },
         ratio: 1.1,
         syncState: {
           isSynced: true,
-          syncedUntil: UnixTime.now(),
-          target: UnixTime.now(),
+          syncedUntil: now,
+          target: now,
         },
       } satisfies ActivityProjectTableData,
     ]),

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "CRISPAztecProgram",
+  "category": "core",
+  "description": "CRISP encrypted-ballot E3 application for polls whose ballots are cast on Aztec. Voters register with a ZKPassport proof of age or nationality. It sends each round to a contract on Aztec, takes the root of the ballots from the Aztec Outbox, checks that an OpenVM tally proof is bound to that root, and decodes the threshold-decrypted tally.",
+  "ignoreRelatives": ["inbox", "outbox", "availBridge", "vectorx"],
+  "ignoreMethods": [
+    "censusLimitOf",
+    "decodeTally",
+    "e3IdOf",
+    "earliestVotingStart",
+    "getParamsHash",
+    "getRound",
+    "remoteRoundId",
+    "scopeHashOf",
+    "scopeOf"
+  ],
+  "fields": {
+    "interfold": {
+      "description": "Bound E3 coordinator."
+    },
+    "openVmVerifier": {
+      "description": "Immutable OpenVM receipt verifier of the tally proof.",
+      "type": "CODE_CHANGE"
+    },
+    "imageId": {
+      "description": "OpenVM image ID of the tally program, copied from the receipt verifier. It must agree with the protocol ciphertext verifier for successful completion.",
+      "type": "CODE_CHANGE"
+    },
+    "availReceiptVerifier": {
+      "description": "Immutable OpenVM receipt verifier of the proof that every counted ballot was published on Avail.",
+      "type": "CODE_CHANGE"
+    },
+    "availImageId": {
+      "description": "Immutable image ID of the program that proves the ballots were published on Avail.",
+      "type": "CODE_CHANGE"
+    },
+    "l2Program": {
+      "description": "Aztec contract that registers voters and collects ballots. It is set once and cannot change.",
+      "type": "CODE_CHANGE"
+    },
+    "inbox": {
+      "description": "Aztec Inbox that carries rounds to the Aztec contract. The Aztec rollup is outside this discovery perimeter."
+    },
+    "outbox": {
+      "description": "Aztec Outbox that carries ballot roots back. The Aztec rollup is outside this discovery perimeter."
+    }
+  }
+}

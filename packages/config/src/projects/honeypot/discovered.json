@@ -14,6 +14,10 @@
       "sinceTimestamp": 1694553335,
       "sinceBlock": 18122866,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x33436035441927Df1a73FE3AAC5906854632e53d",
+          "eth:0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735"
+        ],
         "$immutable": true,
         "getConsensus": "eth:0x9DB17B9426E6d3d517a969994E7ADDadbCa9C45f",
         "getTemplateHash": "0x64523866b6437fd593d8c0c65f88f59717f2eefa81422cc4921214423c819bf2",
@@ -34,6 +38,7 @@
       "sinceTimestamp": 1694457347,
       "sinceBlock": 18114934,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x9DB17B9426E6d3d517a969994E7ADDadbCa9C45f"
       },
@@ -51,7 +56,7 @@
       "proxyType": "immutable",
       "sinceTimestamp": 1690464923,
       "sinceBlock": 17784733,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x59b22D57D4f067708AB0c00552767405926dc768": "InputBox"
       }
@@ -72,6 +77,9 @@
       "sinceTimestamp": 1690464947,
       "sinceBlock": 17784735,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x59b22D57D4f067708AB0c00552767405926dc768"
+        ],
         "$immutable": true,
         "getInputBox": "eth:0x59b22D57D4f067708AB0c00552767405926dc768"
       },
@@ -90,6 +98,7 @@
       "sinceTimestamp": 1694456915,
       "sinceBlock": 18114898,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getHistory": "eth:0x385485FcaCD8AdB70C8A5a6B07155C907e78FAd9",
         "owner": "eth:0x79Ec6ba3352216E496FCfEd1d2e86Ee15eed3861"

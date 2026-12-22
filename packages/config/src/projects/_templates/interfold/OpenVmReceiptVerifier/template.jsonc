@@ -3,6 +3,10 @@
   "displayName": "OpenVmReceiptVerifier",
   "category": "core",
   "description": "Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "verifier": "fixed"
+  },
   "fields": {
     "verifier": {
       "description": "Immutable generated OpenVM Halo2 verifier that checks the proof."
@@ -16,7 +20,7 @@
       "type": "CODE_CHANGE"
     },
     "imageId": {
-      "description": "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it.",
+      "description": "Hash of the Halo2 verifier address and both commitments. The contract that uses this verifier pins it.",
       "type": "CODE_CHANGE"
     }
   }

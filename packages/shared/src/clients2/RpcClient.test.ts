@@ -8,6 +8,20 @@ import { NotFoundOnRpcError, RpcClient } from './RpcClient'
 
 describe(RpcClient.name, () => {
   describe(RpcClient.create.name, () => {
+    it('reads the rate of the underlying HTTP limiter', () => {
+      const rpc = RpcClient.create({
+        url: 'http://localhost',
+        chain: 'ethereum',
+        http: new HttpClient(),
+        logger: Logger.SILENT,
+        callsPerMinute: 120,
+        retryStrategy: 'TEST',
+      })
+      expect(rpc.getRateLimit()).toEqual({
+        queueLength: 0,
+        effectiveCallsPerMinute: 120,
+      })
+    })
     it('does not retry a block the RPC has not got', async () => {
       const results = [null]
       const requests = await countRequests(results, (client) =>
@@ -170,6 +184,25 @@ describe(RpcClient.name, () => {
     })
   })
 
+  describe(RpcClient.prototype.getBlockCallFrames.name, () => {
+    it('traces the block by its number', async () => {
+      const frames = [
+        {
+          txHash: '0xa',
+          result: { type: 'CALL', from: '0x1', to: '0x2', input: '0x' },
+        },
+      ]
+      const traceBlockByNumber = mockFn().resolvesTo(frames)
+      const client = new RpcClient(
+        mockObject<EthRpcClient>({ traceBlockByNumber }),
+        'ethereum',
+      )
+
+      expect(await client.getBlockCallFrames(100)).toEqual(frames)
+      expect(traceBlockByNumber).toHaveBeenOnlyCalledWith(100n)
+    })
+  })
+
   describe(RpcClient.prototype.getTransactionReceipt.name, () => {
     it('keeps the block hash, event emitter and log index', async () => {
       const client = new RpcClient(
@@ -251,6 +284,31 @@ describe(RpcClient.name, () => {
         address: addresses,
         topics,
       })
+    })
+
+    it('logs each split, as the old client did', async () => {
+      const getLogs = mockFn<EthRpcClient['getLogs']>()
+        .rejectsWithOnce(
+          new Error(
+            'RPC call failed. RPC code: -32602, message: Log response size exceeded',
+          ),
+        )
+        .resolvesTo([])
+      const logger = mockObject<Logger>({ warn: () => {} })
+      const client = new RpcClient(
+        mockObject<EthRpcClient>({ getLogs }),
+        'ethereum',
+        undefined,
+        logger,
+      )
+
+      await client.getLogs(100, 200)
+
+      expect(logger.warn).toHaveBeenOnlyCalledWith(
+        'Limit exceeded for logs. Splitting in half',
+        { from: 100, to: 200, midpoint: 150 },
+      )
+      expect(getLogs).toHaveBeenCalledTimes(3)
     })
 
     it('does not split a single block when limit exceeded', async () => {

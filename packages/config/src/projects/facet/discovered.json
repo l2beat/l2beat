@@ -1,7 +1,7 @@
 {
   "name": "facet",
-  "timestamp": 1796919961,
-  "configHash": "0x1888f3c84a7c8ab0da41cdaadc48256000c1102fdfb911d5ed23c0f3ee2f0e46",
+  "timestamp": 1797335338,
+  "configHash": "0xef3858adb7b1c0e5c53d16961820b984ff3b9565e6acc5c00c75c8c8a71b6abc",
   "entries": [
     {
       "name": "Inbox",
@@ -18,18 +18,44 @@
         "0x97d9122c66a2045a07c8c163882895fb9a24992eae1d46dd20f4c59be49a275d",
         "0x97d9122c66a2045a07c8c163882895fb9a24992eae1d46dd20f4c59be49a275d"
       ],
-      "proxyType": "EIP1967 proxy",
+      "proxyType": "ERC1967Factory proxy",
       "description": "Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.",
       "deployerAddress": "eth:0xD66Cb98865181a890ffee5654fAe1D6b4D1827a7",
       "sinceTimestamp": 1734701579,
       "sinceBlock": 21444055,
       "values": {
         "$admin": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x0490244C989b73952DeaF2AE075DE2E72e877570",
+          "eth:0x0B39aa0121f3c9D873BE01C6A54422477fa926E7",
+          "eth:0x1673540243E793B0e77C038D4a88448efF524DcE",
+          "eth:0x314d660b083675f415cCAA9c545FeedF377d1006",
+          "eth:0x70DdEe29E1f8FbF9A0c67f2726A3fdEBBa1F391d",
+          "eth:0xE4ddF79B5FbFF2A7c862c2783f9ac585842eecEb",
+          "eth:0xe4DDf79B5abFf2a7c862c2783F9ac585842eeceb"
+        ],
+        "$factory": "eth:0x0000000000006396FF2a80c067f99B3d2Ab4Df24",
         "$implementation": "eth:0x0490244C989b73952DeaF2AE075DE2E72e877570",
-        "$pastUpgrades": [],
+        "$pastUpgrades": [
+          [
+            "2024-12-20T13:32:59.000Z",
+            "0xc49cbcb42ab1522fbde6dffc00542ffef5fb8f27478c5f47cbf39d8301d0cc13",
+            ["eth:0x100524b68fe88035623F1309Bb3Db9b64e924724"]
+          ],
+          [
+            "2025-01-20T18:56:47.000Z",
+            "0x0343fc5db0f45af45200f25fe5e204bbb5b78a7ce46b8a1728a203be2c387491",
+            ["eth:0x68c56f4D88846A4Cdce966d92D92a0636baf40FE"]
+          ],
+          [
+            "2026-11-12T20:09:47.000Z",
+            "0x4fdfcf90351732d241ac496ba9a0f2dc920dfdabffc5ba51866b7d32dbcbdacb",
+            ["eth:0x0490244C989b73952DeaF2AE075DE2E72e877570"]
+          ]
+        ],
         "$precompiles": ["ecrecover"],
         "$precompilesIncomplete": true,
-        "$upgradeCount": 0,
+        "$upgradeCount": 3,
         "depositsClosed": true,
         "getAdmin": "eth:0x0000000000000000000000000000000000000000",
         "isLocked": true
@@ -76,17 +102,20 @@
       "sinceTimestamp": 1779135407,
       "sinceBlock": 25124426,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1"
+        ],
         "$immutable": true,
         "AGG_VKEY": "0x0083a8b50160475a7a5911c03dfdee30f6c8a83112a71c5c1125cfb96148b8c2",
-        "anchorL2BlockNumber": 5204260,
-        "anchorProposalId": 823,
-        "anchorRoot": "0x486aa6c8b60b3418b5b3e60d85be8c74f22a61934572a4293a9ab07b512b95c9",
+        "anchorL2BlockNumber": 5240260,
+        "anchorProposalId": 843,
+        "anchorRoot": "0x01f7a3dafc3050d17c5653b5e0a254f49948d74eb7cc4a7aec0e148730518d02",
         "canonicalProposalFor": [],
         "canonicalProposalIdFor": [],
         "CHALLENGER_BOND": "10000000000000000000",
         "computeL2Timestamp": [],
         "FALLBACK_TIMEOUT_SECS": 1209600,
-        "getProposalsLength": 852,
+        "getProposalsLength": 872,
         "isInFallbackWindow": [],
         "L2_BLOCK_TIME": 12,
         "L2_START_TIMESTAMP": 1778518859,
@@ -125,6 +154,7 @@
       "sinceTimestamp": 1748550023,
       "sinceBlock": 22590744,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
@@ -148,6 +178,9 @@
       "sinceTimestamp": 1733593847,
       "sinceBlock": 21352215,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"
+        ],
         "$immutable": true,
         "facetProxyAddress": "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"
       },
@@ -170,6 +203,9 @@
       "sinceTimestamp": 1754512679,
       "sinceBlock": 23084460,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "blacklistedRoots": [],
@@ -217,6 +253,7 @@
       "sinceTimestamp": 1748550083,
       "sinceBlock": 22590749,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xa4594c59bbc142f3b81c3ecb7f50a7c34bc9af7c4c444b5d48b795427e285913",
@@ -251,6 +288,9 @@
       "sinceTimestamp": 1754512643,
       "sinceBlock": 23084457,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66"
+        ],
         "$immutable": true,
         "AGG_VKEY": "0x0083a8b50160475a7a5911c03dfdee30f6c8a83112a71c5c1125cfb96148b8c2",
         "anchorL2BlockNumber": 3780460,
@@ -298,6 +338,7 @@
       "sinceTimestamp": 1751301179,
       "sinceBlock": 22818451,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activeVerifiers": [
           {
@@ -357,7 +398,7 @@
       "deployerAddress": "eth:0x23B0caA3782b5CE6Be7A54655A5DD2791335EAFC",
       "sinceTimestamp": 1733855519,
       "sinceBlock": 21373913,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x8F75466D69a52EF53C7363F38834bEfC027A2909": "L1ChugSplashProxy"
       },
@@ -377,6 +418,7 @@
       "sinceTimestamp": 1767733343,
       "sinceBlock": 24178194,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activeVerifiers": [
           {
@@ -422,6 +464,9 @@
       "sinceTimestamp": 1795206131,
       "sinceBlock": 26458664,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "blacklistedRoots": [],
@@ -470,6 +515,7 @@
       "sinceTimestamp": 1701094787,
       "sinceBlock": 18663532,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -478,6 +524,7 @@
           "eth:0x75deB70b12689e9CaeF4b316eDD04F213Af06127"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x4a566a7839f4fa7ba86474f484e7e11b96ee4927109cfcfdddad250cd7a3fec3",
         "getChainId": 1,
@@ -507,7 +554,13 @@
       "deployerAddress": "eth:0x23B0caA3782b5CE6Be7A54655A5DD2791335EAFC",
       "sinceTimestamp": 1733593775,
       "sinceBlock": 21352209,
-      "values": { "$immutable": true, "$precompilesIncomplete": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"
+        ],
+        "$immutable": true,
+        "$precompilesIncomplete": true
+      },
       "implementationNames": {
         "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25": "FacetSafeProxy"
       }
@@ -571,6 +624,7 @@
       "sinceBlock": 0,
       "values": {
         "$admin": "facet:0x4200000000000000000000000000000000000018",
+        "$adminProvenance": "slot",
         "$implementation": "facet:0xC0D3C0d3C0d3c0d3C0d3C0D3c0D3c0d3c0D30016",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1179,7 +1233,7 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
-  "usedBlockNumbers": { "ethereum": 26600985, "facet": 5256285 },
+  "usedBlockNumbers": { "ethereum": 26635506, "facet": 5290899 },
   "permissionsConfigHash": "0xd039b2f51592bed52828c2fc843b76d318e2147b8101ae15d8c58a6970cd9327",
   "permissions": {
     "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {

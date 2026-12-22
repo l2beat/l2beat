@@ -4,10 +4,13 @@ import {
   PRIVACY_ADVERSARY_SNIPPETS as S,
 } from '../../common/privacyAdversaries'
 
-// v1.privacypools.com serves main 8b3fbf0 (v2.17.0 and a Next.js bump), whose
-// diff from this pin touches no network code.
-const WEBSITE =
-  'https://github.com/0xbow-io/privacy-pools-website/blob/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76/src/'
+// The ambire-common submodule of Ambire 7.2.3 (tag v7.2.3 at 4eb3704), whose
+// release zip a rebuild matches.
+const AMBIRE_COMMON =
+  'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/'
+// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
+const KOHAKU =
+  'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
 // v1.2.1, the circuits behind the verified verifiers.
 const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
@@ -56,26 +59,29 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     networkObserver: {
       sentiment: 'good',
       exposureShort:
-        "The website works in Tor Browser and scans every pool whole, matching notes locally without revealing the user's deposits to third parties.",
+        'In a browser profile of its own, the private account syncs every pool whole and matches notes locally, revealing no deposit to third parties.',
       exposureContinued:
-        "Cloaked Relay receives amount, asset and recipient with the first quote. The website's receipt check names no withdrawal hash. 0xbow's Google Analytics runs without a consent prompt and records the hash of any explorer link the user opens. On a quiet pool, the RPC can time a wallet sign-in against the withdrawal the same session waits for.",
+        "Cloaked Relay gets recipient and amount with every quote. The providers behind Ambire's RPC get each recipient as the user types it.",
       sources: [
         {
-          title: 'Sign-in with a recovery phrase needs no wallet',
-          url: WEBSITE + 'providers/AuthProvider.tsx#L39-L47',
-        },
-        {
-          title: 'Pools scanned whole from deployment',
-          url: WEBSITE + 'utils/dataService.ts#L11-L34',
-        },
-        {
-          title: 'Relayed withdrawals confirmed without naming the hash',
-          url: WEBSITE + 'utils/relayedReceipt.ts#L1-L44',
+          title:
+            'Max privacy turns off every other service and every network but Ethereum',
+          url: AMBIRE_COMMON + 'src/controllers/main/main.ts#L3032-L3046',
         },
         {
           title:
-            'Recipient sent on confirm, or with the first quote where the relayer requires it',
-          url: WEBSITE + 'utils/quotePhases.ts#L4-L140',
+            "Pools read whole from fatlabs' signed copy, then from the RPC",
+          url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L74',
+        },
+        {
+          title: 'Depositor checks ask about all new depositors at once',
+          url:
+            AMBIRE_COMMON +
+            'src/controllers/privacyPools/privacyPools.ts#L397-L432',
+        },
+        {
+          title: 'Every listed relayer gets recipient and amount with a quote',
+          url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
         },
       ],
     },
@@ -84,7 +90,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
       exposureShort:
         'The ASP postman can publish a new approved list at any time with no delay, and withdrawals must prove against the latest one.',
       exposureContinued:
-        "It can deny the user a private exit or publish a list containing only their deposit, reducing their anonymity set to one. The website counts the anonymity set it shows from 0xbow's own feed, not from the list the user's withdrawal proves against. 0xbow's website and ASP feeds see every session's IP and Fast Relay, its relayer, each recipient it relays, so 0xbow can pair deposit and exit sessions. It can also change the website at any time.",
+        "It can deny the user a private exit or publish a list containing only their deposit, reducing their anonymity set to one. 0xbow's ASP feed gets each sync's IP and its Fast Relay every recipient and amount, so 0xbow can pair deposit and exit sessions by IP. With the defaults, Ambire's RPC gets the depositing account and each recipient in one profile.",
       sources: [
         {
           contract: 'PrivacyPoolsEntrypoint',
@@ -95,8 +101,8 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
           title: 'validWithdrawal: only the latest ASP root is accepted',
         },
         {
-          title: "Displayed anonymity set counted from 0xbow's amount feed",
-          url: WEBSITE + 'hooks/useASP.ts#L63-L75',
+          title: "Ambire's own RPC is the wallet's default for Ethereum",
+          url: AMBIRE_COMMON + 'src/consts/networks.ts#L12-L13',
         },
         {
           title: "0xbow's v2 app lists Fast Relay as its own relayer",
@@ -107,20 +113,16 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        'An elliptic-curve break recovers nothing about a recovery-phrase account, since commitments are Poseidon hashes and nothing is encrypted onchain.',
-      exposureContinued: S.walletSignatureAccounts(),
+        'An elliptic-curve break recovers nothing, since commitments are Poseidon hashes and the key behind the notes never signs a transaction.',
+      exposureContinued: 'Nothing is encrypted onchain.',
       sources: [
         {
           title: 'Commitment circuit (Poseidon)',
           url: CIRCUITS + 'commitment.circom',
         },
         {
-          title: 'Wallet-signature seed derivation',
-          url: WEBSITE + 'utils/walletSeed.ts#L40-L80',
-        },
-        {
-          title: 'Random recovery phrase option',
-          url: WEBSITE + 'utils/seedPhrase.ts#L3-L7',
+          title: 'Note secrets are signatures of a key used for nothing else',
+          url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
         },
         { section: 'trusted-setups' },
       ],
@@ -129,8 +131,8 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Deposit',
-      text: `Create your account from a recovery phrase, not from a wallet signature. ${A.largestPool} Your usual browser and wallet will do, since the deposit is public.`,
-      against: ['futureAdversary', 'chainAnalyst'],
+      text: `In Ambire, give the private account a recovery phrase of its own and deposit from your usual account. ${A.largestPool}`,
+      against: ['chainAnalyst', 'networkObserver'],
     },
     {
       name: 'Wait',
@@ -139,9 +141,9 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
       randomWait: true,
     },
     {
-      name: 'Sign in',
-      text: `${A.torBrowser} Sign in with your recovery phrase, so no wallet address is queried. Open no explorer links in that session.`,
-      against: ['networkObserver'],
+      name: 'Separate',
+      text: `Once the deposit shows as approved, check the [7.2.3 release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against its hash and load it unpacked in a new browser profile. Turn on max privacy and import only the private account's phrase. ${A.ipHidingRoute('Ambire')}`,
+      against: ['networkObserver', 'privilegedInsider'],
       outside: true,
     },
     {

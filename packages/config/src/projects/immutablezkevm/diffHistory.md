@@ -1,3 +1,242 @@
+Generated with discovered.json: 0x09d1f11a6f8b5f339de294f31c08993031a6fdc2
+
+# Diff at Thu, 17 Dec 2026 14:15:47 GMT:
+
+- id: d73123c9
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1772614819
+- current timestamp: 1797504976
+
+## Description
+
+Refresh `immutablezkevm` discovery to pick up the upgraded `AxelarGateway`, `AxelarServiceGovernance`, and `AxelarAuthWeighted`, modeled through the shared `axelar/*` templates.
+
+## Watched changes
+
+```diff
+    contract AxelarGateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [axelar/AxelarGateway] {
+    +++ description: Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation.
+      sourceHashes.1:
+-        "0xc1a528b419310a96bdf3cdd6e8c3ae0ca76414a6c47559e9b39381cae14fbe12"
++        "0xce0f50f9511a7175bf9206e9246ddb0df93d584c77cabcae67b1542245f7ae7c"
+      values.$bytecodeAddresses.0:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.$bytecodeAddresses.1:
+-        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
++        "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0"
+      values.$implementation:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.$pastUpgrades.9:
++        ["2026-11-12T00:07:35.000Z","0x412a5698beb96a03e4927b8cbedf35e3399699e0312a9d3b2bbaeab4dc1fd169",["eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"]]
+      values.$upgradeCount:
+-        9
++        10
+      values.authModule:
+-        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
++        "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0"
+      values.governance:
+-        "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66"
++        "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525"
+      values.implementation:
+-        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
++        "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960"
+      values.paused:
++        false
+      values.pauser:
++        "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF"
+      implementationNames.eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098:
+-        "AxelarGateway"
+      implementationNames.eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960:
++        "AxelarGateway"
+      template:
++        "axelar/AxelarGateway"
+      description:
++        "Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation."
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract AxelarAuthWeighted (eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0) [N/A]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract InterchainGovernance (eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [axelar/AxelarAuthWeighted]
+    +++ description: Weighted validator signature verification module used by the Axelar Gateway.
+```
+
+```diff
++   Status: CREATED
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [axelar/AxelarServiceGovernance]
+    +++ description: Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator.
+```
+
+## Source code changes
+
+```diff
+.../AxelarAuthWeighted.sol                         |   2 +-
+ .../AxelarGateway/AxelarGateway.sol                | 196 +++++--
+ .../AxelarServiceGovernance.sol}                   | 587 +++++++++++----------
+ 3 files changed, 482 insertions(+), 303 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1772614819 (main branch discovery), not current.
+
+```diff
+    contract AxelarGateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      name:
+-        "AxelarGatewayProxyMultisig"
++        "AxelarGateway"
+      sourceHashes.1:
++        "0xc1a528b419310a96bdf3cdd6e8c3ae0ca76414a6c47559e9b39381cae14fbe12"
+      proxyType:
+-        "immutable"
++        "Axelar proxy"
+      values.$bytecodeAddresses.0:
++        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
+      values.$bytecodeAddresses.1:
++        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
+      values.$bytecodeAddresses.2:
++        "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"
+      values.$immutable:
+-        true
+      values.$implementation:
++        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
+      values.$pastUpgrades:
++        [["2022-03-02T19:54:40.000Z","0x680f83631a2288b45997619247b9b8f385dcf80fdec5bba479c4fce26ea8e6e7",["eth:0x59C38B3A349BCf7e46b024Cddfb4778229609C28"]],["2022-04-28T16:27:39.000Z","0x50848f5e6afe00c30b6911c95de896725aa453e51f5bf941d484c5eee113cb33",["eth:0xBD3e8d41874bC123fB6913a2a6c6C8984c71876c"]],["2022-05-09T17:27:03.000Z","0x78ced8b5edfc79dad979666b40c5c19224c265fcf8e559bea2078f69c2d1ee3f",["eth:0xBc421722aDd7AD3cF23e7BbEFE709330bbfD6188"]],["2022-06-09T01:50:50.000Z","0x5344ca726c0a87185bb2e124398f230cb3353765834f554b32539e22dd71a12e",["eth:0x46E1F8E746ee9037fA42b3a718dcE6c36CB3f16f"]],["2022-08-29T17:23:40.000Z","0x7d2d73f72a273a7f8995744d8a4737c14b128d2df15318d632bb7452a1ef5fc2",["eth:0x212207006e5Ae344481Fa34a6F4960EB0f302Ff5"]],["2022-12-08T00:29:47.000Z","0xa75765b7fbdc94a8625940f66bcce34423d5ed463e6cc5cc129770814b5f3e98",["eth:0xEd9938294aCF9EE52D097133CA2cAafF0C804F16"]],["2023-10-23T21:13:23.000Z","0x23e155b748b569a1c7b26692ccef22da39a65a0cc7b3214e7a5bd1a8bfb518a9",["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]],["2023-10-24T06:02:35.000Z","0x4b3d43d30af4c0ceafe04e65253a137f8c7cfe58c266bc4f9b580b122621d17b",["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]],["2023-10-29T02:12:23.000Z","0x5f29d6eccb046d7d92d563231170f817e8a942f76106a86e5defe79d9d00ff19",["eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"]]]
+      values.$upgradeCount:
++        9
+      values.allTokensFrozen:
++        false
+      values.authModule:
++        "eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0"
+      values.contractId:
++        "0xad2ae48b4d93c587cd1f0f8f269b84f57dbe98bbe5c61c4b6d324e6a667b3625"
+      values.governance:
++        "eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66"
+      values.implementation:
++        "eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098"
+      values.mintLimiter:
++        "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68"
+      values.tokenDeployer:
++        "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"
+      implementationNames.eth:0x99B5FA03a5ea4315725c43346e55a6A6fbd94098:
++        "AxelarGateway"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract TokenDeployer (eth:0xb28478319B64f8D47e19A120209A211D902F8b8f) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract Multisig (eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract AxelarAuthWeighted (eth:0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract InterchainGovernance (eth:0xfDF36A30070ea0241d69052ea85ff44Ad0476a66) [N/A]
+    +++ description: None
+```
+
+Generated with discovered.json: 0x427e7da706a8acd67634073de38cb84a75fc8422
+
+# Diff at Mon, 14 Dec 2026 17:52:59 GMT:
+
+- id: 4fba27ce
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1772614819
+- current timestamp: 1772614819
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1772614819 (main branch discovery), not current.
+
+```diff
+    contract AxelarGatewayProxyMultisig (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RootAxelarBridgeAdaptor (eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract ChildERC20 (eth:0x8804A8aA1F18f23aE8A456dD73806FdA3219FaD1) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x616374696F6e2875696e74323536206e6F6e6365"]
+    }
+```
+
+```diff
+    contract Bridge (eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0xdDA0d9448Ebe3eA43aFecE5Fa6401F5795c19333"]
+    }
+```
+
+```diff
+    contract OwnerMultisig (eth:0xD2C37fC6fD89563187f3679304975655e448D192) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xdE2BCd3F0297d29c25e83228E5A33C0b43b51Ec8) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xdb214503fccd4cd4e4778360fedf424aa102db37
 
 # Diff at Mon, 07 Dec 2026 10:10:58 GMT:

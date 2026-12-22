@@ -36,6 +36,12 @@ describe(getYAxisTicks.name, () => {
     ).toEqual({ domain: [1, 3.2], ticks: [1, 3, 3.2] })
   })
 
+  it('ends a fit domain at the data on each side, zero among its ticks', () => {
+    expect(
+      getYAxisTicks([-1600, 2850], { domain: 'fit', tickCount: 5 }, 2),
+    ).toEqual({ domain: [-1600, 2850], ticks: [-1000, 0, 1000, 2000] })
+  })
+
   it('steps by whole numbers when asked', () => {
     expect(getYAxisTicks([0, 1], {}, 1).ticks).toEqual([0, 0.5, 1])
     expect(getYAxisTicks([0, 1], { integer: true }, 1).ticks).toEqual([0, 1, 2])

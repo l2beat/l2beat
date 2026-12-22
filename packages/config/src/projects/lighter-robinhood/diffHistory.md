@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x920f50e949ba1efde860b0ae75061c21f1bd91ab
+
+# Diff at Mon, 14 Dec 2026 17:53:03 GMT:
+
+- id: 7517d635
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796919975
+- current timestamp: 1796919975
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919975 (main branch discovery), not current.
+
+```diff
+    contract SafeL2 (robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SafeL2 (robinhood:0x8Caf9FF9392F39E87cBC65A130c026caaCD321ef) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "robinhood:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0xb926f36bd0d4fb0ad2418d576f0df97b684d8dc6
 
 # Diff at Thu, 10 Dec 2026 16:27:18 GMT:

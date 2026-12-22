@@ -18,10 +18,6 @@
     },
     "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
       "category": "non-critical"
-    },
-    "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
-      "ignoreMethods": ["hashForEpoch"],
-      "ignoreInWatchMode": ["currentEpoch"]
     }
   }
 }

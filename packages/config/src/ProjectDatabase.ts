@@ -82,6 +82,7 @@ const schema = {
   auditCoverage: 'TEXT',
   auditScope: 'TEXT',
   auditPerimeter: 'TEXT',
+  postQuantum: 'TEXT',
   versions: 'TEXT',
 
   archivedAt: 'INTEGER',

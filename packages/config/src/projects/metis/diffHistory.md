@@ -1,3 +1,438 @@
+Generated with discovered.json: 0x5467746731e046be857e2fa48f11b47dc6a5be2c
+
+# Diff at Mon, 21 Dec 2026 22:11:05 GMT:
+
+- id: b788ee7b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797852190
+- current timestamp: 1797891001
+
+## Description
+
+The bridge is open: the `L1CrossDomainMessenger` is unpaused, so deposits and withdrawals work, with two exceptions.
+- The 14 withdrawals from the forged blocks stay blocked. Only another implementation upgrade can unblock them.
+- `L1StandardBridge` withdrawals to `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` stay blocked until the Metis Security Council unblocks the address.
+- 12,054 forged METIS circulate without backing in the escrow.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        true
++        false
+    }
+```
+
+Generated with discovered.json: 0x814afd53311ab5fbe78f2b6ed09f80190d0c9d37
+
+# Diff at Mon, 21 Dec 2026 11:25:03 GMT:
+
+- id: 5b5a4479
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@54a644d291495a89b2379d8382cbf538d6c902e6 block: 1767796662
+- current timestamp: 1797852190
+
+## Description
+
+The Metis Security Council upgraded `L1CrossDomainMessenger` three times via `Lib_AddressManager` on December 17 and 18, 2026 (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`, `eth:0x891f3a15e880f757385575c4703890b04eB475aF`, and `eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`). Metis has not published source code for these upgrades.
+
+Resulting state:
+- `L1CrossDomainMessenger` is paused (`paused() == true`), causing `L1StandardBridge` deposits and all messenger withdrawals to revert.
+- The Metis Security Council (`Lib_AddressManager` owner) can pause and unpause the contract (`pauseAuthority`) and block or unblock `L1StandardBridge` withdrawal recipients (`recipientBlockAuthority`), with `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` currently blocked.
+- 14 L2-to-L1 message hashes are blocked in `blockedMessages`. Because `owner()` remains the zero address, only another implementation upgrade can unblock them.
+- Withdrawals proven against four `StateCommitmentChain` batches (49581 and 49589-49591) are rejected.
+- On December 19, 2026, the Metis Security Council also upgraded `LockingInfo` (`eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549`) and `LockingPool` (`eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d`) so forced sequencer exits pay METIS rewards directly on Ethereum while the bridge remains paused, and force-exited three sequencers.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
+      template:
+-        "metis/L1CrossDomainMessenger"
++        "metis/L1CrossDomainMessenger_v2"
+      sourceHashes.1:
+-        "0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"
++        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
+      description:
+-        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function."
++        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1."
+      values.$bytecodeAddresses.0:
++        "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff"
+      values.$bytecodeAddresses.1:
++        "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9"
+      values.$bytecodeAddresses.3:
++        "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b"
+      values.$bytecodeAddresses.5:
++        "eth:0x4200000000000000000000000000000000000010"
+      values.$bytecodeAddresses.6:
++        "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
+      values.$bytecodeAddresses.7:
++        "eth:0x891f3a15e880f757385575c4703890b04eB475aF"
+      values.$bytecodeAddresses.8:
++        "eth:0x918778e825747a892b17C66fe7D24C618262867d"
+      values.$bytecodeAddresses.9:
++        "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6"
+      values.$bytecodeAddresses.10:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      values.$implementation:
+-        "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F"
++        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"
+      values.$pastUpgrades.2:
++        ["2026-12-17T12:11:59.000Z","0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc",["eth:0x1726ddeB41a42E771E716c92a99849d25E156F86"]]
+      values.$pastUpgrades.3:
++        ["2026-12-17T16:37:47.000Z","0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0",["eth:0x891f3a15e880f757385575c4703890b04eB475aF"]]
+      values.$pastUpgrades.4:
++        ["2026-12-18T10:12:47.000Z","0x6e7692753d2a2ad15fa2d6bebc84f96d535303143c57fbb53cc0d7810fc89897",["eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"]]
+      values.$upgradeCount:
+-        2
++        5
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        false
++        true
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages:
++        ["0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9","0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0","0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d","0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee","0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09","0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038","0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e","0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91","0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8","0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075","0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052","0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d","0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb","0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"]
++++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
+      values.blockedWithdrawalRecipients:
++        ["eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"]
+      values.pauseAuthority:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      values.recipientBlockAuthority:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      implementationNames.eth:0xc1Ce5240B42AB158027095f658d530F9989b414F:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D:
++        "L1CrossDomainMessenger"
+      fieldMeta:
++        {"blockedWithdrawalRecipients":{"description":"Recipients that withdrawals through the L1StandardBridge can no longer be sent to."},"paused":{"description":"True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."},"blockedMessages":{"description":"Hashes of L2 to L1 messages that can no longer be relayed."}}
+    }
+```
+
+```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      sourceHashes.1:
+-        "0x8b6e10cca8888556fcd3263162d736e6fc9167bfd16d4dc1e5d024873d47888f"
++        "0x1879588334c2a25a3b55b69b63c1dc161af51210e858e8ebb0b189865c57857b"
+      values.$implementation:
+-        "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC"
++        "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC:
+-        "LockingInfo"
+      implementationNames.eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549:
++        "LockingInfo"
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"block (censor) or unblock withdrawals through the L1StandardBridge to any recipient.","role":".recipientBlockAuthority"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"pause and unpause the contract, which stops deposits through the L1StandardBridge and all withdrawals.","role":".pauseAuthority"}
+    }
+```
+
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      sourceHashes.1:
+-        "0x915496b47fde4721f0192e6b05a119b0f4c37c0e007183d2af90c9af98f40ff6"
++        "0x039d9e302bdc1cade673638c95d0d765c63587b65c33b08a03d05f491fedf39d"
+      values.$implementation:
+-        "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60"
++        "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60:
+-        "LockingPool"
+      implementationNames.eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d:
++        "MainnetLockingPool"
+    }
+```
+
+## Source code changes
+
+```diff
+.../L1CrossDomainMessenger.sol                     | 1175 ++++++++++++--------
+ .../LockingInfo/LockingInfo.sol                    |   88 +-
+ .../LockingPool/MainnetLockingPool.sol}            |  110 +-
+ 3 files changed, 869 insertions(+), 504 deletions(-)
+```
+
+Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a
+
+# Diff at Mon, 14 Dec 2026 17:53:05 GMT:
+
+- id: 23897a6c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1767796662
+- current timestamp: 1767796662
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x4200000000000000000000000000000000000007"]
+    }
+```
+
+```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-SCC-batches (eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9) [metis/ChainStorageContainer-SCC-batches] {
+    +++ description: Storage container for SCC batches.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3) [metis/DisputeGameFactory_Metis] {
+    +++ description: Factory contract for creating dispute games. Unlike in standard OP Stack chains, games are not created to propose state roots. Instead, games are created on demand by the permissioned `GameCreator` only should a dispute arise.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x918778e825747a892b17C66fe7D24C618262867d","eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"]
+    }
+```
+
+```diff
+    contract MetisConfig (eth:0x2aA4E192994757c5fAB87Ba13812B89564EA57Ff) [metis/MetisConfig] {
+    +++ description: Contract used to manage configuration of global Metis values.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FaultProofLockingPool (eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb) [metis/FaultProofLockingPool] {
+    +++ description: The FaultProofLockingPool is a contract that allows sequencers to lock their funds for a certain period of time. The contract is used in the Metis protocol to ensure that sequencers have enough funds to cover the potential losses from disputes. It currently has a balance of 0 METIS.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-CTC-batches (eth:0x38473Feb3A6366757A249dB2cA4fBB2C663416B7) [metis/ChainStorageContainer-CTC-batches] {
+    +++ description: Storage container for CTC batches.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FaultDisputeGame (eth:0x388DEfE576077257074F77c727aA5F2e3B815E21) [metis/FaultDisputeGame] {
+    +++ description: Contract for handling fault disputes (should games be created). Successfully disputed batches are marked as disputed to the StateCommitmentChain.
+      values.$bytecodeAddresses:
++        ["eth:0x918778e825747a892b17C66fe7D24C618262867d","eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057","eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738"]
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b) [metis/L1StandardBridge] {
+    +++ description: Main entry point for users depositing ERC20 tokens and ETH that do not require custom gateway.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x420000000000000000000000000000000000000A","eth:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000"]
+    }
+```
+
+```diff
+    contract Metis Multisig (eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21) [GnosisSafe] {
+    +++ description: Can pause, censor, instantly upgrade the bridge and upgrade other critical contracts in the system.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MVM_ProposerRegistry (eth:0x5669d0C8C28B7E2c3d10eD246bEb042bDdd12E18) [metis/MVM_ProposerRegistry] {
+    +++ description: The Proposer Registry contains the addresses of the current active proposers for the chain.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CanonicalTransactionChain (eth:0x56a76bcC92361f6DF8D75476feD8843EdC70e1C9) [metis/CanonicalTransactionChain] {
+    +++ description: The Canonical Transaction Chain (CTC) contract is an append-only log of transactions which must be applied to the OVM state. Given that transactions batch hashes are sent to an EOA address, it allows any account to enqueue() a transaction, which the Sequencer must eventually append to the rollup state.
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111"]
+    }
+```
+
+```diff
+    contract BondManager (eth:0x595801b85628ec6979C420988b8843A40F850528) [metis/BondManager] {
+    +++ description: The Bond Manager contract will handle deposits in the form of an ERC20 token from bonded Proposers. It will also handle the accounting of gas costs spent by a Verifier during the course of a challenge. In the event of a successful challenge, the faulty Proposer's bond will be slashed, and the Verifier's gas costs will be refunded. Current mock implementation allows only OVM_Proposer to propose new state roots. No slashing is implemented.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract RewardEscrowerMultisig (eth:0x62478E4eeb4070fE399866aB05e821AB97200947) [GnosisSafe] {
+    +++ description: Escrows staking rewards for Sequencers.
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x789a64284e29d2225430606D3D89a9336870BBbC) [metis/PreimageOracle] {
+    +++ description: Oracle for providing preimages.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MVM_DiscountOracle (eth:0x7f6B0b7589febc40419a8646EFf9801b87397063) [metis/MVM_DiscountOracle] {
+    +++ description: Oracle specifying user fees for sending L1 -> Metis messages and other parameters for cross-chain communication.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract MVM_InboxSenderManager (eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0) [metis/MVM_InboxSenderManager] {
+    +++ description: Container contract for designated sequencer addresses.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Lib_AddressManager (eth:0x918778e825747a892b17C66fe7D24C618262867d) [metis/Lib_AddressManager] {
+    +++ description: Contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Metis Token (eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e) [metis/METISToken] {
+    +++ description: Metis token contract.
+      values.$bytecodeAddresses:
++        ["eth:0x20616c6C6f77616e6365526F6c65733A20616363","eth:0x45524332303a207472616E7366657220616d6F75","eth:0x656420616C6C6F77616E63652062656c6F77207A"]
+    }
+```
+
+```diff
+    contract StateCommitmentChain (eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6) [metis/MVM_StateCommitmentChain] {
+    +++ description: The State Commitment Chain (SCC) stores a list of proposed state roots in a linked ChainStorageContainer contract. Only a permissioned state root proposer (MVM_Proposer) can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ChainStorageContainer-CTC-queue (eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57) [metis/ChainStorageContainer-CTC-queue] {
+    +++ description: Storage container for CTC queue.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Metis Security Council Minority (eth:0xAd07701EE9348d2B9e7De061883C10574c543279) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract MIPS (eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057) [metis/MIPS] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x789a64284e29d2225430606D3D89a9336870BBbC"]
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DelayedWMetis (eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738) [metis/DelayedWMetis] {
+    +++ description: Delayed wrapped Metis token contract.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"]
+    }
+```
+
 Generated with discovered.json: 0x0488b0a9f41c5cfb337a53b4f02bc0ec2338b9b9
 
 # Diff at Mon, 07 Dec 2026 10:11:17 GMT:

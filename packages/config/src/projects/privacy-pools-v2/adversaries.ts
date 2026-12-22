@@ -6,25 +6,25 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.9.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.9.1 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1',
   since: '2026-11-18',
-  version: '1.9.0',
+  version: '1.9.1',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
+      cid: 'bafybeieh6rzy7ey7yeh34dedcbeyisorgx2cpbqzcgbayllod36l53jbpa',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: 'b04611f6388424a2bf82442952dc0ff3ec4a6c9f',
+    commit: '3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34',
   },
   checkedApps: [
     {
@@ -90,8 +90,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        "A note's label passes to every later payee, and the ASP update that first approved it often leaves one candidate deposit.",
-      exposureContinued: `The ASP adds ten labels per update, decoys included, so an update that follows a single deposit names it. Without a payee, a relayed exit of a common amount hides among every approved deposit of its asset. Any amount is allowed, so an unusual amount, or a share count only one deposit day produces, pairs a deposit with its withdrawal. ${S.walletFingerprint('relayer')}`,
+        "Each recipient can use the note's label and the timing of ASP updates to narrow down the source, often to one deposit.",
+      exposureContinued: `The ASP posts an [approved list](#privacy-approved-list) update minutes after most deposits, so the update first listing a label points to the deposits just before. An unusual amount or a share count unique to one deposit day can link a withdrawal to its deposit. ${S.walletFingerprint('relayer')}`,
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -151,7 +151,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         },
         {
           title: "The deposit screen polls a connected wallet's balances",
-          url: WEBSITE + 'components/home/action-hub.tsx#L2412-L2427',
+          url: WEBSITE + 'components/home/action-hub.tsx#L2381-L2396',
         },
       ],
     },

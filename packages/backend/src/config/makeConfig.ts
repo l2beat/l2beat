@@ -12,6 +12,7 @@ import { getDefiTvlConfig } from './features/defiTvl'
 import { getGasFeesConfig } from './features/gasFees'
 import { getInteropFeatureConfig } from './features/interop'
 import { getLiquidStakingConfig } from './features/liquidStaking'
+import { getPostQuantumConfig } from './features/postQuantum'
 import { getPrivacyConfig } from './features/privacy'
 import { getTrackedTxsConfig } from './features/trackedTxs'
 import { getTvsConfig } from './features/tvs'
@@ -131,6 +132,7 @@ export async function makeConfig(
       flags.isEnabled('liquid-staking') &&
       (await getLiquidStakingConfig(ps, flags)),
     gasFees: flags.isEnabled('gas-fees') && getGasFeesConfig(env),
+    postQuantum: flags.isEnabled('post-quantum') && getPostQuantumConfig(env),
     trackedTxsConfig:
       flags.isEnabled('tracked-txs') && (await getTrackedTxsConfig(ps, flags)),
 
@@ -198,6 +200,9 @@ function getNotificationsConfig(
   flags: FeatureFlags,
   deploymentEnv: DeploymentEnvironment,
 ): Config['notifications'] {
+  const uopsWebhookUrl = env.optionalString(
+    'NOTIFICATIONS_UOPS_DISCORD_WEBHOOK_URL',
+  )
   return {
     updateMonitor: flags.isEnabled('notifications', 'updateMonitor') && {
       discordWebhookUrl: env.string(
@@ -220,6 +225,13 @@ function getNotificationsConfig(
         'NOTIFICATIONS_ETHEREUM_BLOBS_DISCORD_WEBHOOK_URL',
       ),
     },
+    // Optional, as deployments enable every flag by default and this one
+    // shipped before its webhook existed
+    uops: flags.isEnabled('notifications', 'uops') &&
+      uopsWebhookUrl !== undefined && {
+        discordWebhookUrl: uopsWebhookUrl,
+        backofficeEnvironment: deploymentEnv,
+      },
   }
 }
 

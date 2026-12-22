@@ -31,6 +31,7 @@ import { createNativeRollupsRouter } from './native-rollups/NativeRollupsRouter'
 import { createNewNameRouter } from './new-name/NewNameRouter'
 import { NotFoundHandler } from './not-found/NotFoundHandler'
 import { createOssificationRouter } from './ossification/OssificationRouter'
+import { createPqaiRouter } from './pqai/PqaiRouter'
 import { createPrivacyRouter } from './privacy/PrivacyRouter'
 import { createPublicationsRouter } from './publications/PublicationsRouter'
 import { createStagesRouter } from './stages/StagesRouter'
@@ -72,6 +73,7 @@ export function createServerPageRouter(
     createZkCatalogRouter,
     createGovernanceRouter,
     createNativeRollupsRouter,
+    createPqaiRouter,
     createFaqRouter,
     createGardenRouter,
     createAboutUsRouter,

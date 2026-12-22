@@ -1,6 +1,6 @@
 {
   "name": "stargate",
-  "timestamp": 1795438910,
+  "timestamp": 1797890876,
   "configHash": "0x363c3969d8d4f73632c73e9fce9b1ba695bf1435d9336244b989e7c199962733",
   "entries": [
     {
@@ -94,14 +94,14 @@
         "owner": "arb1:0x184257d5b9e25A12D1dCafB697bFAaFE0F5CA150",
         "planner": "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "3140837864000000000000",
+        "poolBalance": "2347887378000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "arb1:0x0000000000000000000000000000000000000000",
         "treasurer": "arb1:0x146c8e409C113ED87C6183f4d25c50251DFfbb3a",
-        "treasuryFee": 133068247,
-        "tvl": "27685351000000000000"
+        "treasuryFee": 136925977,
+        "tvl": "24704550000000000000"
       },
       "implementationNames": {
         "arb1:0xA45B5130f36CDcA45667738e2a258AB09f4A5f7F": "StargatePoolNative"
@@ -153,14 +153,14 @@
         "owner": "arb1:0x184257d5b9e25A12D1dCafB697bFAaFE0F5CA150",
         "planner": "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 535211420351,
+        "poolBalance": 1073058400030,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "arb1:0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
         "treasurer": "arb1:0x146c8e409C113ED87C6183f4d25c50251DFfbb3a",
-        "treasuryFee": 11870105694,
-        "tvl": 74242869700
+        "treasuryFee": 13722375588,
+        "tvl": 74123921140
       },
       "implementationNames": {
         "arb1:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3": "StargatePoolUSDC"
@@ -207,14 +207,14 @@
         "owner": "base:0x7c20d58Cb9f3F3CF73b79a3fBDA3fFf412D7D82D",
         "planner": "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 827891890782,
+        "poolBalance": 3335136040332,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "base:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "treasurer": "base:0xd47b03ee6d86Cf251ee7860FB2ACf9f91B9fD4d7",
-        "treasuryFee": 12137956759,
-        "tvl": 33991486136
+        "treasuryFee": 14394202802,
+        "tvl": 33983743980
       },
       "implementationNames": {
         "base:0x27a16dc786820B16E5c9028b75B99F6f604b5d26": "StargatePoolUSDC"
@@ -321,14 +321,14 @@
         "owner": "base:0x7c20d58Cb9f3F3CF73b79a3fBDA3fFf412D7D82D",
         "planner": "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "1933409885000000000000",
+        "poolBalance": "756415407000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "base:0x0000000000000000000000000000000000000000",
         "treasurer": "base:0xd47b03ee6d86Cf251ee7860FB2ACf9f91B9fD4d7",
-        "treasuryFee": 120257582,
-        "tvl": "94065148000000000000"
+        "treasuryFee": 122345381,
+        "tvl": "92875955000000000000"
       },
       "implementationNames": {
         "base:0xdc181Bd607330aeeBEF6ea62e03e5e1Fb4B6F7C7": "StargatePoolNative"
@@ -336,11 +336,6 @@
     },
     {
       "address": "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x00BD5C12508a346e4355c8Ee085aE2BCB742E814",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -358,6 +353,7 @@
       "sinceTimestamp": 1716837503,
       "sinceBlock": 19963243,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "admin": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "getTransferGasLimit": 2300,
@@ -379,6 +375,8 @@
       "sinceBlock": 19093746,
       "values": {
         "$admin": "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0",
         "$pastUpgrades": [
           [
@@ -423,6 +421,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "blockedLibrary": "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862",
@@ -473,7 +474,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "messageLibType": 2,
         "version": {
           "major": "18446744073709551615",
@@ -506,6 +509,11 @@
       "sinceTimestamp": 1716837323,
       "sinceBlock": 19963228,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xD646CD9Dff77097b454a5a148BeaE6615e3bC2e2",
+          "eth:0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "deficitOffset": 0,
@@ -549,6 +557,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x502dA99DEB1E79FEfacE951bD9F7605d3F26dEc6",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "LayerZero DVN",
       "address": "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b",
       "type": "Contract",
@@ -562,6 +575,7 @@
       "sinceTimestamp": 1706307995,
       "sinceBlock": 19093742,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -579,11 +593,6 @@
       }
     },
     {
-      "address": "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
       "type": "EOA",
       "proxyType": "EOA"
@@ -594,7 +603,7 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x69784C33E460ab284b32eEA886C2Eb5bA8B5Aa01",
+      "address": "eth:0x6a2FD45C6d6070Ed25e5cd7d7142b9a54AfEbA5A",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -612,6 +621,9 @@
       "sinceTimestamp": 1716837383,
       "sinceBlock": 19963233,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
@@ -670,6 +682,9 @@
       "sinceTimestamp": 1716837371,
       "sinceBlock": 19963232,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
         "getTransferGasLimit": 2300,
@@ -688,16 +703,6 @@
       }
     },
     {
-      "address": "eth:0x6d695bDb416274d37fb877f5f46A3F20c9343D80",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "ReadLib1002",
       "address": "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D",
       "type": "Contract",
@@ -711,6 +716,9 @@
       "sinceTimestamp": 1730488859,
       "sinceBlock": 21094853,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getTreasuryAndNativeFeeCap": [
           "eth:0x0000000000000000000000000000000000000000",
@@ -755,6 +763,10 @@
       "sinceTimestamp": 1716837299,
       "sinceBlock": 19963227,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xfcb42A0e352a08AbD50b8EE68d01f581B6Dfd80A"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "deficitOffset": 0,
@@ -774,14 +786,14 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "2612197525000000000000",
+        "poolBalance": "2504072324000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0x0000000000000000000000000000000000000000",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 74919848,
-        "tvl": "189958552000000000000"
+        "treasuryFee": 76252680,
+        "tvl": "189957441000000000000"
       },
       "implementationNames": {
         "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931": "StargatePoolNative"
@@ -808,6 +820,11 @@
       "sinceTimestamp": 1756256951,
       "sinceBlock": 23229076,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
+          "eth:0xBb363939D8B8C492c529c7c80D69fec4619e5d3a"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "burnAdmin": "eth:0x0000000000000000000000000000000000000000",
@@ -829,7 +846,7 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 2458300784673,
+        "poolBalance": 2374582258657,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
@@ -844,6 +861,11 @@
     },
     {
       "address": "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x7af22925107A18f27A86F53e75a81073A9B751e2",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -868,6 +890,11 @@
       "sinceTimestamp": 1716837359,
       "sinceBlock": 19963231,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x17BBC9BD51A52aAf4d2CC6652630DaF4fdB358F7",
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "burnAdmin": "eth:0x0000000000000000000000000000000000000000",
@@ -889,14 +916,14 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 1935926850974,
+        "poolBalance": 1896048885450,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 312349296958,
-        "tvl": 1096819851760
+        "treasuryFee": 342253760423,
+        "tvl": 909361920498
       },
       "implementationNames": {
         "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973": "StargatePoolMigratable"
@@ -916,6 +943,9 @@
       "sinceTimestamp": 1780425035,
       "sinceBlock": 25231499,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "creditsBurned": [],
@@ -955,6 +985,13 @@
               [13, [[30151, 31942]]]
             ],
             "reason": "Minting 26332.395649 USDT for arbitrum (eid 30110), 47295.908170 USDT for avalanche (eid 30106), 139002.869454 USDT for bsc (eid 30102), 2829.443156 USDT for coredao (eid 30153), 125011.714920 USDT for ethereum (eid 30101), 38272.026229 USDT for kava (eid 30177), 62874.011651 USDT for mantle (eid 30181), 39563.827179 USDT for metis (eid 30151), 17422.465496 USDT for optimism (eid 30111), 7308.496081 USDT for polygon (eid 30109), 0.031942 ETH for metis (eid 30151), to consolidate balance and credit as part of USDT pools deprecation next Oct 23rd, 2026"
+          },
+          {
+            "batches": [
+              [1, [[30214, 12296384609]]],
+              [13, [[30214, 291218], [30217, 313841], [30324, 65973]]]
+            ],
+            "reason": "Restore Stargate V2 pool credits for the December 15, 2026 deprecation"
           }
         ],
         "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
@@ -1018,6 +1055,7 @@
       "sinceTimestamp": 1706307875,
       "sinceBlock": 19093732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5"
       },
@@ -1030,38 +1068,6 @@
       "address": "eth:0xA37b4a8A5538d2f21c4eA8a27Db8eda8C6260D1D",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "DVN",
-      "address": "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd",
-      "type": "Contract",
-      "template": "layerzero/DVN",
-      "sourceHashes": [
-        "0x15af06d40884e87fb02496ccba2e672b9d7029e4a65d508bc519c657981216f9"
-      ],
-      "proxyType": "immutable",
-      "description": "Defines the logic that validates LayerZero Packets for this DVN.",
-      "deployerAddress": "eth:0xB52Fa54FC261398058c3Ac7B8dD442D7d8B9F0B6",
-      "sinceTimestamp": 1732036019,
-      "sinceBlock": 21223166,
-      "values": {
-        "$immutable": true,
-        "$precompiles": ["ecrecover"],
-        "allowlistSize": 0,
-        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "defaultMultiplierBps": 12000,
-        "getSigners": ["eth:0x6d695bDb416274d37fb877f5f46A3F20c9343D80"],
-        "localEidV2": 30101,
-        "paused": false,
-        "priceFeed": "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113",
-        "quorum": 1,
-        "signerSize": 1,
-        "vid": 101,
-        "workerFeeLib": "eth:0x8FDc0d92647537694F5971b2Ca495977a072D990"
-      },
-      "implementationNames": {
-        "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": "DVN"
-      }
     },
     {
       "name": "Nethermind DVN",
@@ -1077,6 +1083,7 @@
       "sinceTimestamp": 1706489567,
       "sinceBlock": 19108732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -1094,6 +1101,11 @@
       }
     },
     {
+      "address": "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "SendUln302",
       "address": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
       "type": "Contract",
@@ -1107,6 +1119,9 @@
       "sinceTimestamp": 1706307839,
       "sinceBlock": 19093729,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getExecutorConfig": {
           "maxMessageSize": 10000,
@@ -1141,24 +1156,25 @@
       "sinceTimestamp": 1748566235,
       "sinceBlock": 22592087,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$members": [
           "eth:0x67D4d42CEB2144C7CB92e820CA74000910563B23",
-          "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c",
-          "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e",
+          "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE",
+          "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
           "eth:0x771dcAcB96024d1e55Fd21Fe8a8187AA7EC9e77e",
           "eth:0xD144dad189f060Bf6fda615CcA60479329Dd9e35",
           "eth:0xdFE4027209C795B84d39FfBfF86bf73572571BAd",
           "eth:0x2be094F1C9AaF76aD3A789EA4f047BBE7D1DB552",
-          "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
-          "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
+          "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9",
+          "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33"
         ],
         "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],
         "LEAF_ENCODING_VERSION": 1,
-        "nonce": 656,
+        "nonce": 670,
         "ONE_SIG_ID": 30101,
         "seed": "0xa8c6099081c03ac4c11ed511690f296077e94d44cf99bebc8c349cf972f87340",
         "totalExecutors": 1,
@@ -1189,22 +1205,23 @@
       "sinceTimestamp": 1755895787,
       "sinceBlock": 23199114,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$members": [
-          "eth:0xfD3F88EcA6cC5301b6d7068a09dc924aE9dFA3c3",
-          "eth:0x00BD5C12508a346e4355c8Ee085aE2BCB742E814",
-          "eth:0xf02CC4dc84aC59Bd6089BAddcEB9d4Ef3AEFb0f0",
-          "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523",
-          "eth:0x69784C33E460ab284b32eEA886C2Eb5bA8B5Aa01",
           "eth:0xA37b4a8A5538d2f21c4eA8a27Db8eda8C6260D1D",
-          "eth:0xc6A38f3dA88Ff791e296C6e05cd669d22a979e03"
+          "eth:0xc85aFb9a1bBAa945cB332A0a1937D71dF229CA01",
+          "eth:0xc6A38f3dA88Ff791e296C6e05cd669d22a979e03",
+          "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523",
+          "eth:0x7af22925107A18f27A86F53e75a81073A9B751e2",
+          "eth:0x502dA99DEB1E79FEfacE951bD9F7605d3F26dEc6",
+          "eth:0xDDBB3ff1F4C50FA3304E33e4C9E2B46E24280101"
         ],
         "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],
         "LEAF_ENCODING_VERSION": 1,
-        "nonce": 442,
+        "nonce": 522,
         "ONE_SIG_ID": 30101,
         "seed": "0x7fc77f9996dcec5457f6b2911fdeffc01f0fbc4e9ee1a4100979d004ea0709e6",
         "totalExecutors": 1,
@@ -1240,6 +1257,11 @@
       "sinceTimestamp": 1716837347,
       "sinceBlock": 19963230,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x5DaAee9EF143faFF495B581e9863570e83F99d31",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "burnAdmin": "eth:0x0000000000000000000000000000000000000000",
@@ -1261,14 +1283,14 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 45299936033732,
+        "poolBalance": 37743191050889,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 305941831756,
-        "tvl": 2094440056576
+        "treasuryFee": 319968139839,
+        "tvl": 1094429874577
       },
       "implementationNames": {
         "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7": "StargatePoolUSDC"
@@ -1288,6 +1310,9 @@
       "sinceTimestamp": 1706307863,
       "sinceBlock": 19093731,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getUlnConfig": {
           "confirmations": 20,
@@ -1296,8 +1321,8 @@
           "optionalDVNThreshold": 0,
           "requiredDVNs": [
             "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b",
-            "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd",
-            "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5"
+            "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5",
+            "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C"
           ],
           "optionalDVNs": []
         },
@@ -1317,6 +1342,11 @@
     },
     {
       "address": "eth:0xc6A38f3dA88Ff791e296C6e05cd669d22a979e03",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xc85aFb9a1bBAa945cB332A0a1937D71dF229CA01",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -1341,6 +1371,11 @@
       "sinceTimestamp": 1716837335,
       "sinceBlock": 19963229,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
+          "eth:0xF14EEe033D8b00101aB147F87cB238a2d3E74940"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "deficitOffset": 0,
@@ -1379,6 +1414,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0xDDBB3ff1F4C50FA3304E33e4C9E2B46E24280101",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xdFE4027209C795B84d39FfBfF86bf73572571BAd",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1389,17 +1429,45 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xf02CC4dc84aC59Bd6089BAddcEB9d4Ef3AEFb0f0",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xfD3F88EcA6cC5301b6d7068a09dc924aE9dFA3c3",
+      "name": "Canary Sponsored DVN",
+      "address": "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C",
+      "type": "Contract",
+      "template": "layerzero/DVN",
+      "sourceHashes": [
+        "0x15af06d40884e87fb02496ccba2e672b9d7029e4a65d508bc519c657981216f9"
+      ],
+      "proxyType": "immutable",
+      "description": "Defines the logic that validates LayerZero Packets for this DVN.",
+      "deployerAddress": "eth:0xB8FF877ed78Ba520Ece21B1de7843A8a57cA47Cb",
+      "sinceTimestamp": 1788980351,
+      "sinceBlock": 25941761,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "allowlistSize": 0,
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultMultiplierBps": 12000,
+        "getSigners": ["eth:0x6a2FD45C6d6070Ed25e5cd7d7142b9a54AfEbA5A"],
+        "localEidV2": 30101,
+        "paused": false,
+        "priceFeed": "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113",
+        "quorum": 1,
+        "signerSize": 1,
+        "vid": 101,
+        "workerFeeLib": "eth:0x7B924cf67dD4D862e048348c7C160D5B7E00b1c0"
+      },
+      "implementationNames": {
+        "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C": "DVN"
+      }
+    },
+    {
+      "address": "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -1449,14 +1517,14 @@
         "owner": "oeth:0xec230013182261343F235B8c92b443f90A8A3c86",
         "planner": "oeth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 559129324428,
+        "poolBalance": 1983037868319,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "oeth:0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
         "treasurer": "oeth:0x644abb1e17291b4403966119d15Ab081e4a487e9",
-        "treasuryFee": 3908824673,
-        "tvl": 1306691095224
+        "treasuryFee": 5456559534,
+        "tvl": 1306580497647
       },
       "implementationNames": {
         "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0": "StargatePoolUSDC"
@@ -1507,14 +1575,14 @@
         "owner": "oeth:0xec230013182261343F235B8c92b443f90A8A3c86",
         "planner": "oeth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "196888969000000000000",
+        "poolBalance": "227580830000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "oeth:0x0000000000000000000000000000000000000000",
         "treasurer": "oeth:0x644abb1e17291b4403966119d15Ab081e4a487e9",
-        "treasuryFee": 56640793,
-        "tvl": "17374256000000000000"
+        "treasuryFee": 56779678,
+        "tvl": "14531535000000000000"
       },
       "implementationNames": {
         "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3": "StargatePoolNative"
@@ -2954,89 +3022,6 @@
       "function upgrade(address proxy, address implementation)",
       "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
     ],
-    "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": [
-      "constructor(uint32 _localEidV2, uint32 _vid, address[] _messageLibs, address _priceFeed, address[] _signers, uint64 _quorum, address[] _admins)",
-      "error DVN_DuplicatedHash(bytes32 executableHash)",
-      "error DVN_InstructionExpired()",
-      "error DVN_InvalidRole(bytes32 role)",
-      "error DVN_InvalidSignatures()",
-      "error DVN_InvalidTarget(address target)",
-      "error DVN_InvalidVid(uint32 vid)",
-      "error DVN_OnlySelf()",
-      "error MultiSig_InvalidSigner()",
-      "error MultiSig_OnlySigner()",
-      "error MultiSig_QuorumIsZero()",
-      "error MultiSig_SignersSizeIsLessThanQuorum(uint64 signersSize, uint64 quorum)",
-      "error MultiSig_StateAlreadySet(address signer, bool active)",
-      "error MultiSig_StateNotSet(address signer, bool active)",
-      "error MultiSig_UnorderedSigners()",
-      "error Transfer_NativeFailed(address _to, uint256 _value)",
-      "error Transfer_ToAddressIsZero()",
-      "error Worker_NotAllowed()",
-      "error Worker_OnlyMessageLib()",
-      "error Worker_RoleRenouncingDisabled()",
-      "event ExecuteFailed(uint256 _index, bytes _data)",
-      "event HashAlreadyUsed(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures) param, bytes32 _hash)",
-      "event Paused(address account)",
-      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
-      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
-      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
-      "event SetDefaultMultiplierBps(uint16 multiplierBps)",
-      "event SetDstConfig(tuple(uint32 dstEid, uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)[] params)",
-      "event SetPriceFeed(address priceFeed)",
-      "event SetSupportedOptionTypes(uint32 dstEid, uint8[] optionTypes)",
-      "event SetWorkerLib(address workerLib)",
-      "event Unpaused(address account)",
-      "event UpdateQuorum(uint64 _quorum)",
-      "event UpdateSigner(address _signer, bool _active)",
-      "event VerifierFeePaid(uint256 fee)",
-      "event VerifySignaturesFailed(uint256 idx)",
-      "event Withdraw(address lib, address to, uint256 amount)",
-      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
-      "function allowlistSize() view returns (uint64)",
-      "function assignJob(tuple(uint32 dstEid, bytes packetHeader, bytes32 payloadHash, uint64 confirmations, address sender) _param, bytes _options) payable returns (uint256 totalFee)",
-      "function assignJob(uint16 _dstEid, uint16, uint64 _confirmations, address _sender) returns (uint256 totalFee)",
-      "function assignJob(address _sender, bytes, bytes _cmd, bytes _options) payable returns (uint256 fee)",
-      "function defaultMultiplierBps() view returns (uint16)",
-      "function dstConfig(uint32 dstEid) view returns (uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)",
-      "function execute(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures)[] _params)",
-      "function getFee(uint32 _dstEid, uint64 _confirmations, address _sender, bytes _options) view returns (uint256 fee)",
-      "function getFee(uint16 _dstEid, uint16, uint64 _confirmations, address _sender) view returns (uint256 fee)",
-      "function getFee(address _sender, bytes, bytes _cmd, bytes _options) view returns (uint256 fee)",
-      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
-      "function getSigners() view returns (address[])",
-      "function getSupportedOptionTypes(uint32 _eid) view returns (uint8[])",
-      "function grantRole(bytes32 _role, address _account)",
-      "function hasAcl(address _sender) view returns (bool)",
-      "function hasRole(bytes32 role, address account) view returns (bool)",
-      "function hashCallData(uint32 _vid, address _target, bytes _callData, uint256 _expiration) pure returns (bytes32)",
-      "function isSigner(address _signer) view returns (bool)",
-      "function localEidV2() view returns (uint32)",
-      "function paused() view returns (bool)",
-      "function priceFeed() view returns (address)",
-      "function quorum() view returns (uint64)",
-      "function quorumChangeAdmin(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures) _param)",
-      "function renounceRole(bytes32, address) pure",
-      "function revokeRole(bytes32 _role, address _account)",
-      "function setDefaultMultiplierBps(uint16 _multiplierBps)",
-      "function setDstConfig(tuple(uint32 dstEid, uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)[] _params)",
-      "function setPaused(bool _paused)",
-      "function setPriceFeed(address _priceFeed)",
-      "function setQuorum(uint64 _quorum)",
-      "function setSigner(address _signer, bool _active)",
-      "function setSupportedOptionTypes(uint32 _eid, uint8[] _optionTypes)",
-      "function setWorkerFeeLib(address _workerFeeLib)",
-      "function signerSize() view returns (uint256)",
-      "function signers(address _signer) view returns (bool)",
-      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
-      "function usedHashes(bytes32 executableHash) view returns (bool used)",
-      "function verifySignatures(bytes32 _hash, bytes _signatures) view returns (bool, uint8)",
-      "function vid() view returns (uint32)",
-      "function withdrawFee(address _lib, address _to, uint256 _amount)",
-      "function withdrawFeeFromUlnV2(address _lib, address _to, uint256 _amount)",
-      "function withdrawToken(address _token, address _to, uint256 _amount)",
-      "function workerFeeLib() view returns (address)"
-    ],
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": [
       "constructor(uint32 _vid, address[] _messageLibs, address _priceFeed, address[] _signers, uint64 _quorum, address[] _admins)",
       "error DVN_DuplicatedHash(bytes32 executableHash)",
@@ -3486,6 +3471,89 @@
       "function withdrawPlannerFee()",
       "function withdrawTreasuryFee(address _to, uint64 _amountSD)"
     ],
+    "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C": [
+      "constructor(uint32 _localEidV2, uint32 _vid, address[] _messageLibs, address _priceFeed, address[] _signers, uint64 _quorum, address[] _admins)",
+      "error DVN_DuplicatedHash(bytes32 executableHash)",
+      "error DVN_InstructionExpired()",
+      "error DVN_InvalidRole(bytes32 role)",
+      "error DVN_InvalidSignatures()",
+      "error DVN_InvalidTarget(address target)",
+      "error DVN_InvalidVid(uint32 vid)",
+      "error DVN_OnlySelf()",
+      "error MultiSig_InvalidSigner()",
+      "error MultiSig_OnlySigner()",
+      "error MultiSig_QuorumIsZero()",
+      "error MultiSig_SignersSizeIsLessThanQuorum(uint64 signersSize, uint64 quorum)",
+      "error MultiSig_StateAlreadySet(address signer, bool active)",
+      "error MultiSig_StateNotSet(address signer, bool active)",
+      "error MultiSig_UnorderedSigners()",
+      "error Transfer_NativeFailed(address _to, uint256 _value)",
+      "error Transfer_ToAddressIsZero()",
+      "error Worker_NotAllowed()",
+      "error Worker_OnlyMessageLib()",
+      "error Worker_RoleRenouncingDisabled()",
+      "event ExecuteFailed(uint256 _index, bytes _data)",
+      "event HashAlreadyUsed(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures) param, bytes32 _hash)",
+      "event Paused(address account)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event SetDefaultMultiplierBps(uint16 multiplierBps)",
+      "event SetDstConfig(tuple(uint32 dstEid, uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)[] params)",
+      "event SetPriceFeed(address priceFeed)",
+      "event SetSupportedOptionTypes(uint32 dstEid, uint8[] optionTypes)",
+      "event SetWorkerLib(address workerLib)",
+      "event Unpaused(address account)",
+      "event UpdateQuorum(uint64 _quorum)",
+      "event UpdateSigner(address _signer, bool _active)",
+      "event VerifierFeePaid(uint256 fee)",
+      "event VerifySignaturesFailed(uint256 idx)",
+      "event Withdraw(address lib, address to, uint256 amount)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function allowlistSize() view returns (uint64)",
+      "function assignJob(tuple(uint32 dstEid, bytes packetHeader, bytes32 payloadHash, uint64 confirmations, address sender) _param, bytes _options) payable returns (uint256 totalFee)",
+      "function assignJob(uint16 _dstEid, uint16, uint64 _confirmations, address _sender) returns (uint256 totalFee)",
+      "function assignJob(address _sender, bytes, bytes _cmd, bytes _options) payable returns (uint256 fee)",
+      "function defaultMultiplierBps() view returns (uint16)",
+      "function dstConfig(uint32 dstEid) view returns (uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)",
+      "function execute(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures)[] _params)",
+      "function getFee(uint32 _dstEid, uint64 _confirmations, address _sender, bytes _options) view returns (uint256 fee)",
+      "function getFee(uint16 _dstEid, uint16, uint64 _confirmations, address _sender) view returns (uint256 fee)",
+      "function getFee(address _sender, bytes, bytes _cmd, bytes _options) view returns (uint256 fee)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getSigners() view returns (address[])",
+      "function getSupportedOptionTypes(uint32 _eid) view returns (uint8[])",
+      "function grantRole(bytes32 _role, address _account)",
+      "function hasAcl(address _sender) view returns (bool)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function hashCallData(uint32 _vid, address _target, bytes _callData, uint256 _expiration) pure returns (bytes32)",
+      "function isSigner(address _signer) view returns (bool)",
+      "function localEidV2() view returns (uint32)",
+      "function paused() view returns (bool)",
+      "function priceFeed() view returns (address)",
+      "function quorum() view returns (uint64)",
+      "function quorumChangeAdmin(tuple(uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures) _param)",
+      "function renounceRole(bytes32, address) pure",
+      "function revokeRole(bytes32 _role, address _account)",
+      "function setDefaultMultiplierBps(uint16 _multiplierBps)",
+      "function setDstConfig(tuple(uint32 dstEid, uint64 gas, uint16 multiplierBps, uint128 floorMarginUSD)[] _params)",
+      "function setPaused(bool _paused)",
+      "function setPriceFeed(address _priceFeed)",
+      "function setQuorum(uint64 _quorum)",
+      "function setSigner(address _signer, bool _active)",
+      "function setSupportedOptionTypes(uint32 _eid, uint8[] _optionTypes)",
+      "function setWorkerFeeLib(address _workerFeeLib)",
+      "function signerSize() view returns (uint256)",
+      "function signers(address _signer) view returns (bool)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function usedHashes(bytes32 executableHash) view returns (bool used)",
+      "function verifySignatures(bytes32 _hash, bytes _signatures) view returns (bool, uint8)",
+      "function vid() view returns (uint32)",
+      "function withdrawFee(address _lib, address _to, uint256 _amount)",
+      "function withdrawFeeFromUlnV2(address _lib, address _to, uint256 _amount)",
+      "function withdrawToken(address _token, address _to, uint256 _amount)",
+      "function workerFeeLib() view returns (address)"
+    ],
     "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0": [
       "constructor(string _lpTokenName, string _lpTokenSymbol, address _token, uint8 _tokenDecimals, uint8 _sharedDecimals, address _endpoint, address _owner)",
       "error InvalidLocalDecimals()",
@@ -3771,12 +3839,12 @@
     "stargate/Treasurer": "0x893e4b5c910be84ccc45d870bef75de4b3fc748040df291137faab3705c83c24"
   },
   "usedBlockNumbers": {
-    "arbitrum": 526811421,
-    "base": 61242676,
-    "ethereum": 26478002,
-    "optimism": 159920066
+    "arbitrum": 535485058,
+    "base": 73502506,
+    "ethereum": 26681647,
+    "optimism": 161146049
   },
-  "permissionsConfigHash": "0x2b2b21238be971eb2df41761c92c231590089dba940e5d1670ce7a49fe7715c1",
+  "permissionsConfigHash": "0xe25e658279365224729f72f676f37ee370191d23ccf332cd3df9afba8301ae0d",
   "permissions": {
     "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
@@ -4043,22 +4111,22 @@
         }
       ]
     },
-    "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
-      "directlyReceivedPermissions": [
-        {
-          "permission": "upgrade",
-          "from": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
-          "role": "admin"
-        }
-      ]
-    },
-    "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": {
+    "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
+        }
+      ]
+    },
+    "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
+          "role": "admin"
         }
       ]
     },

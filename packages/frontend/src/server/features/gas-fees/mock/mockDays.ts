@@ -4,10 +4,11 @@ import {
   gasFeesTokenOf,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { jitter, seededNoise } from '~/server/features/utils/seededNoise'
+import { utcDay } from '~/utils/dates'
 import { l1FeeInGas, operatorFee } from '../daily/feeRules'
 import type { GasFeesDay } from '../daily/getGasFeesDays'
-import { eachDay, utcDay } from '../days'
-import { jitter, seededNoise } from './seededNoise'
+import { eachDay } from '../days'
 
 interface MockChain {
   txs: number

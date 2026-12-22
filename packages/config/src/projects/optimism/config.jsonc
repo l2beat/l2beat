@@ -91,6 +91,22 @@
     "eth:0x2d91e6F2bcF6CD1df90E1FAF9714E18705EA331f": {
       "ignoreDiscovery": true
     },
+    // ETHLockbox shared with Unichain: both portals are authorized on it. Not
+    // following them keeps Unichain's contracts out of this project.
+    "eth:0x28CaC9a54B762422239Bac2698ce7aFc72280624": {
+      "description": "Escrow contract storing the ETH of the canonical bridge. It is shared with Unichain: the OptimismPortal2 of each chain can unlock ETH from it, and it keeps no balance per chain.",
+      "ignoreRelatives": ["authorizedPortals", "authorizedLockboxes"]
+    },
+    // SuperFaultDisputeGame: the template text says each game commits only to
+    // its own chain, which no longer holds on the shared DisputeGameFactory.
+    "eth:0x4dEB67dfFB9030d8cbf8F067dF7b1a99db4cb7e8": {
+      "description": "Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. OP Mainnet and Unichain share one DisputeGameFactory, and the games of their proposer commit to the roots of both chains in one super root. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it."
+    },
+    // OPContractsManager 10.0.0: Ignored so discovery doesn't follow it into
+    // bare implementations; authority is the SuperchainProxyAdminOwner.
+    "eth:0x7d060B2f703c7A32Bb0D3775DA2E6c4Cc0cDdd56": {
+      "ignoreDiscovery": true
+    },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
       "description": "Modular contract to be used together with the LivenessModule. Tracks liveness / activity of Safe owners.",
       "ignoreInWatchMode": ["timeSinceLastETHbeatInteraction"],
@@ -258,7 +274,7 @@
       "description": "Collecting sequencer, base- and L1 fees from L2.",
       "ignoreInWatchMode": ["getNextSequenceId"]
     },
-    "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9": {
+    "eth:0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536": {
       "ignoreInWatchMode": ["gameCount"],
       "ignoreMethods": ["gameAtIndex"],
       "fields": {

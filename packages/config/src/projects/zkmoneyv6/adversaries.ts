@@ -5,11 +5,11 @@ import {
 } from '../../common/privacyAdversaries'
 import type { PrivacyExposureMap } from '../../types'
 
-// zk.money Desktop v0.1.28, the reference client. Its vendor/oxide submodule
+// zk.money Desktop v0.1.33, the reference client. Its vendor/oxide submodule
 // is Oxide 5204144. The approved enclave image builds from Oxide 3b5e1f7c8
 // (zkmoney-public f90b3f2). The cited Oxide lines are the same in both.
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 // v6.0.0
@@ -28,7 +28,7 @@ const INTERIOR: PrivacyExposureMap = {
   amount: 'private',
   asset: {
     verdict: 'exposed',
-    note: 'DAI and sUSDS use separate portals and token contracts.',
+    note: 'DAI, sUSDS and ETH use separate portals and token contracts.',
   },
   linkage: 'private',
 }
@@ -68,7 +68,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        "A DAI withdrawal hides among the DAI portal's depositors, an sUSDS one among the sUSDS portal's.",
+        'A withdrawal hides only among the depositors of the same asset, since DAI, sUSDS and ETH each have their own portal.',
       exposureContinued:
         "Each payment shows the payee the payer's Aztec address, and with it any name the payer claimed. The anonymity set is small.",
       interior: {
@@ -104,7 +104,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
       exposureShort:
         "Alchemy, called under Aztec Labs' key, sees an account's deposit addresses and withdrawals in one session unless the user sets their own Ethereum node.",
       exposureContinued:
-        "PublicNode receives each withdrawal recipient as it is entered, and Across each withdrawal to another chain, through endpoints the settings do not replace. Desktop has no Tor setting, and Chrome's WalletConnect traffic uses UDP, which bypasses a Tor route unless UDP is blocked.",
+        "PublicNode receives each DAI withdrawal recipient as it is entered, and Across each withdrawal to another chain, through endpoints the settings do not replace. Desktop has no Tor setting, and Chrome's WalletConnect traffic uses UDP, which bypasses a Tor route unless UDP is blocked.",
       interior: {
         ...INTERIOR,
         sender: {
@@ -124,7 +124,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: 'Every L1 client reads the configured L1 RPC',
-          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L76-L79`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L128-L131`,
         },
         {
           title: 'Withdrawal recipients are checked on a fixed Optimism RPC',
@@ -132,7 +132,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L88-L102`,
+          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L92-L106`,
         },
       ],
     },
@@ -168,11 +168,11 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: "Deposit claims ask the Aztec node for the deposit's message",
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L139`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L144`,
         },
         {
           title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L216-L217`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L258-L259`,
         },
       ],
     },
@@ -206,7 +206,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         {
           title: "Each sweep announces the deposit's secret to its recipient",
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L429-L449`,
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L423-L443`,
         },
       ],
     },

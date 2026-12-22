@@ -90,8 +90,8 @@ export const fluidkey: BaseProject = {
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       // Expo web entry bundle of the served app.
-      build: 'entrypoint-71ee2b846f8dabc07806801cc43cdecb',
-      checked: '2026-12-10',
+      build: 'entrypoint-72526033d77a9d3a764bc9b0404dfd99',
+      checked: '2026-12-21',
     },
     trackedOn: [
       'ethereum',

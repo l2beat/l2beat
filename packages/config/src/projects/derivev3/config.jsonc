@@ -18,11 +18,17 @@
     "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78": "DeriveTimelock",
     "eth:0x5F8D40613d49179376a200cc808d322f4331453a": "Derive Bypass Multisig",
     "eth:0x169a99B9958386a5D91E732Ed08B344946A92391": "Derive Multisig",
-    "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8": "Derive Guardian Multisig"
+    "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8": "Derive Guardian Multisig",
+    "eth:0xa4556B53286206A9B50e65700C4372c9Be62b934": "PhylaxMultisig"
   },
   "overrides": {
     "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": {
       "ignoreDiscovery": true
+    },
+    // Phylax CredibleRegistry, read by the CredibleSafeGuard of the Derive Safes. Its timelock
+    // is modelled in the phylax project; the defaultAdmin permission already carries its delay.
+    "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70": {
+      "ignoreRelatives": ["timelock"]
     },
     "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78": {
       // Executors are the individual signers of the proposer multisig and can only execute
@@ -32,14 +38,6 @@
           "permissions": [
             { "type": "interact", "description": "propose transactions." },
             { "type": "act", "delay": "{{getMinDelay}}" }
-          ]
-        },
-        "Executor": {
-          "permissions": [
-            {
-              "type": "interact",
-              "description": "execute transactions that are ready."
-            }
           ]
         }
       }

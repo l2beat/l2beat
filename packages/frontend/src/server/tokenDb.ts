@@ -1,4 +1,8 @@
-import { createTokenDatabase, type TokenDatabase } from '@l2beat/database'
+import {
+  createTokenDatabase,
+  type TokenDatabase,
+  wrapDatabaseWithQueryNames,
+} from '@l2beat/database'
 import { env } from '~/env'
 import {
   createConnectionTag,
@@ -7,7 +11,6 @@ import {
   pool,
   statementTimeout,
 } from './database'
-import { wrapDatabaseWithQueryNames } from './utils/requestContext'
 
 let db: TokenDatabase | undefined
 

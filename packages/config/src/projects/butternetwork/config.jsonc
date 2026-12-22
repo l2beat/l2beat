@@ -144,6 +144,20 @@
             }
           ]
         },
+        "releaseSigners": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "call",
+            "method": "function releaseSigners() view returns (address[])",
+            "args": []
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve."
+            }
+          ]
+        },
         "releaseThreshold": {
           "severity": "HIGH",
           "handler": {
@@ -294,6 +308,20 @@
             }
           ]
         },
+        "releaseSigners": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "call",
+            "method": "function releaseSigners() view returns (address[])",
+            "args": []
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "sign releases of the reserve's funds, as listed release signers of the unverified reserve."
+            }
+          ]
+        },
         "releaseThreshold": {
           "severity": "HIGH",
           "handler": {
@@ -318,6 +346,33 @@
           }
         }
       }
+    },
+    // Release signers of the Reserve, EIP-7702 EOAs that delegate to a
+    // SmartWallet (0xe40ccB2D…). Its settings getters decode an argument or
+    // revert through the delegation and hold no signer state.
+    "base:0x02f1B31db486A97Beeb3ef7A89fED19cFebc41fF": {
+      "ignoreMethods": [
+        "getExpiration",
+        "getHook",
+        "getImmutableFactory",
+        "getSeq",
+        "isAdmin",
+        "isSettingsExpired",
+        "proxiableUUID"
+      ],
+      "ignoreRelatives": ["entryPoint"]
+    },
+    "base:0x753553071C45bFD953862a96c31A2AA4184DC05b": {
+      "ignoreMethods": [
+        "getExpiration",
+        "getHook",
+        "getImmutableFactory",
+        "getSeq",
+        "isAdmin",
+        "isSettingsExpired",
+        "proxiableUUID"
+      ],
+      "ignoreRelatives": ["entryPoint"]
     },
     "base:0xfeE31a1FD7FcA0E05428ff751242e46F6D5769a6": {
       "ignoreMethods": ["baseGas", "chainGasPrice"],

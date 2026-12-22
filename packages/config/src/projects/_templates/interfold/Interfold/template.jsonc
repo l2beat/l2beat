@@ -26,7 +26,8 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
+          "mutates": ["bfvCiphertextVerifier"],
+          "description": "pause or unpause new requests; replace the registry, bonding, slashing, refund and node-release dependencies; allow fee assets and register or unregister E3 programs; replace proof verifiers; and change pricing (including the flat randomness fee), timeouts, parameter sets and committee thresholds without an onchain delay."
         }
       ]
     },
@@ -35,12 +36,13 @@
       "type": "RISK_PARAMETER"
     },
     "registeredE3Programs": {
-      "description": "E3 application contracts permanently allowlisted by governance. Registration cannot be revoked in the current implementation.",
+      "description": "E3 application contracts currently allowlisted by governance.",
       "type": "CODE_CHANGE",
       "handler": {
         "type": "event",
         "select": "e3Program",
-        "add": { "event": "event E3ProgramRegistered(address e3Program)" }
+        "add": { "event": "event E3ProgramRegistered(address e3Program)" },
+        "remove": { "event": "event E3ProgramUnregistered(address e3Program)" }
       }
     },
     "bfvPkVerifier": {

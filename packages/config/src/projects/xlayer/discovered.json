@@ -26,6 +26,8 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xeb69cC681E8D4a557b30DFFBAd85aFfD47a2CF2E",
         "$pastUpgrades": [
           [
@@ -122,6 +124,8 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x33Dadc2d1aA9BB613A7AE6B28425eA00D44c6998",
         "$pastUpgrades": [
           [
@@ -163,6 +167,7 @@
       "sinceTimestamp": 1740762647,
       "sinceBlock": 21946249,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
@@ -205,6 +210,14 @@
         "_legacypendingVKeyManager": "eth:0x0000000000000000000000000000000000000000",
         "_legacyvKeyManager": "eth:0x0000000000000000000000000000000000000000",
         "$admin": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
+          "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+        ],
         "$implementation": "eth:0x0D49fD0d79723e4D24AaC83f604ED2D3d5fC0f21",
         "$pastUpgrades": [
           [
@@ -310,6 +323,9 @@
       "sinceTimestamp": 1761037247,
       "sinceBlock": 23624911,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1fb8cdFc6831fc866Ed9C51aF8817Da5c287aDD3"
+        ],
         "$immutable": true,
         "oracle": "eth:0x1fb8cdFc6831fc866Ed9C51aF8817Da5c287aDD3",
         "stateVersion": 7,
@@ -332,6 +348,7 @@
       "sinceTimestamp": 1761567143,
       "sinceBlock": 23668700,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0xE88CfA9D4a4fae1413914baD9796A72D13d035b9",
         "isUpgrading": false,
@@ -372,6 +389,10 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0xfCA51bf5bDc5aC16B86F859d6BEe90cfdF6fEb72",
         "$pastUpgrades": [
           [
@@ -520,6 +541,8 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x8ee6fB13c6c9a7e401531168E196Fbf8b05cEabB",
         "$pastUpgrades": [
           [
@@ -556,6 +579,10 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111"
+        ],
         "$implementation": "eth:0xa0fEfC3A457F6A1aE2d81FC172D6dE090a9F4033",
         "$pastUpgrades": [
           [
@@ -630,6 +657,8 @@
       "sinceBlock": 23668695,
       "values": {
         "$admin": "eth:0xC6901aBf8D39079d6b028dA550BB643f10840552",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xe78543A6bE59F5561717B69a2AD7c83DA9249572",
         "$pastUpgrades": [
           [
@@ -684,6 +713,10 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000014"
+        ],
         "$implementation": "eth:0xFbd06fCb2a023d89a7ae9BeE89d157C5264cf42b",
         "$pastUpgrades": [
           [
@@ -724,6 +757,12 @@
       "sinceTimestamp": 1782788543,
       "sinceBlock": 25427677,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x000590BB65ab1864a7AD46d6B957cC9a4F2C149d",
+          "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B",
+          "eth:0x98BA64d8c8Dd33bD75F2154214BFd849d0D5c17B",
+          "eth:0x9D4c8FAEadDdDeeE1Ed0c92dAbAD815c2484f675"
+        ],
         "$immutable": true,
         "accessManager": "eth:0x98BA64d8c8Dd33bD75F2154214BFd849d0D5c17B",
         "aggregationVkey": "0x00d9be2980d484ba29aaa1e0d27648b8182df8616a4ec85c3c2b528b29d1a085",
@@ -808,6 +847,9 @@
       "sinceTimestamp": 1782788459,
       "sinceBlock": 25427670,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9D4c8FAEadDdDeeE1Ed0c92dAbAD815c2484f675"
+        ],
         "$immutable": true,
         "challengers": ["eth:0x736E68Af2CbF2aB0E46E4310fE5Ae568b3642FF6"],
         "DEPLOYMENT_TIMESTAMP": 1782788459,
@@ -862,6 +904,8 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0xE8b516B3Bf9A6593696462953d98991202f890Ee",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x74Fac1D45B98bae058F8F566201c9A81B85C7D50",
         "$pastUpgrades": [
           [
@@ -938,6 +982,10 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000010"
+        ],
         "$implementation": "eth:0x2978527d5D1372C32fEdC182FDE7559c0471d051",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -974,6 +1022,7 @@
       "sinceTimestamp": 1762742567,
       "sinceBlock": 23765949,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -982,6 +1031,7 @@
           "eth:0x11CAA37c9e9Da2621bB45Af77cB7debEE3881d2E"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x38d9636c7b122886d9e7a34b9092644cdc20158a5a9c0ad0148913c21b4ecf2c",
         "getChainId": 1,
@@ -1008,6 +1058,7 @@
       "sinceTimestamp": 1761567083,
       "sinceBlock": 23668695,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0x0000000000000000000000000000000000000000",
         "isUpgrading": false,
@@ -1042,6 +1093,7 @@
       "sinceTimestamp": 1761567071,
       "sinceBlock": 23668694,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x6eE7BDa7AF04F61ccf93aB4b8DB2289aBe76C6aA"
       },
@@ -1064,6 +1116,7 @@
       "sinceTimestamp": 1761567143,
       "sinceBlock": 23668700,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6"
       },
@@ -1086,6 +1139,7 @@
       "sinceTimestamp": 1789439375,
       "sinceBlock": 25979879,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "addressManager": "eth:0x0000000000000000000000000000000000000000",
         "isUpgrading": false,
@@ -1111,6 +1165,13 @@
       "sinceTimestamp": 1761567143,
       "sinceBlock": 23668700,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x000590BB65ab1864a7AD46d6B957cC9a4F2C149d",
+          "eth:0x1B8A252A71bC8997d3871aF420895B5845212fC6",
+          "eth:0x305D1C0EED9a0291686f3BfDf1F5E54aaeeF80e4",
+          "eth:0x736E68Af2CbF2aB0E46E4310fE5Ae568b3642FF6",
+          "eth:0xE43944421681170648E10007f73816e04F74394F"
+        ],
         "$immutable": true,
         "absolutePrestate": "0x038512e02c4c3f7bdaec27d00edf55b7155e0905301e1a88083e4e0a6764d54c",
         "absolutePrestateDecoded": "v1.3.1 (govApproved)",
@@ -1216,6 +1277,9 @@
       "sinceBlock": 23668700,
       "values": {
         "$admin": "eth:0x313ce9Cec2070B519f13BDaFe07eabb4f215FEE6",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000007"
+        ],
         "$immutable": false,
         "$implementation": "eth:0xb686F13AfF1e427a1f993F29ab0F2E7383729FE0",
         "$pastUpgrades": [
@@ -1273,6 +1337,7 @@
       "sinceTimestamp": 1789439375,
       "sinceBlock": 25979879,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2488,9 +2553,9 @@
     "succinct/OPSuccinct/OPSuccinctFaultDisputeGame": "0x941ed16f5158ec2fcfd64540f5eff08a11a298d3514f88b190f9902846dbf225"
   },
   "usedBlockNumbers": { "ethereum": 25989455 },
-  "permissionsConfigHash": "0x2cf6cff2d1a5457c0cc2928e0947d1e2810289cd66f229f71e68d74dc740eba7",
+  "permissionsConfigHash": "0xe358865450dca2acf54b9db7dda8c7ef1986da9908318d9c2ba05a41cf3074c0",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c",
+    "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f",
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
   "permissions": {
@@ -2538,8 +2603,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "description": "add new routes from proof selector to verifier / pessimisticVkey for pessimistic proofs.",
+          "role": ".addPpRouteAC",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2569,8 +2645,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "description": "upgrade the implementation of wrapped tokens deployed by the bridge.",
+          "role": ".proxiedTokensManager",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2588,8 +2675,19 @@
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "description": "manage all access control roles, add new rollup types (which are implementation contracts that can then be upgraded to by connected projects), update any connected projects to new rollup types, migrate to pessimistic proofs and rollback batches, connect existing rollups to the PolygonRollupManager.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2602,25 +2700,32 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)",
           "via": [
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
             }
           ]
         },
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "via": [
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         },
         {
           "permission": "upgrade",
@@ -2630,8 +2735,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2643,8 +2759,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2656,8 +2783,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         },
@@ -2669,8 +2807,19 @@
             { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
             {
               "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-              "delay": 259200,
-              "condition": "(no delay if in emergency state)"
+              "condition": "if in emergency state"
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A" },
+            {
+              "address": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
+              "delay": 259200
             }
           ]
         }
@@ -2680,8 +2829,13 @@
           "permission": "act",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "delay": 259200,
+          "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         }
       ]
     },
@@ -3043,8 +3197,13 @@
           "permission": "act",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "delay": 259200,
+          "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "condition": "if in emergency state"
         },
         {
           "permission": "interact",
@@ -3067,10 +3226,8 @@
         {
           "permission": "interact",
           "from": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-          "delay": 259200,
-          "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "condition": "(no delay if in emergency state)"
+          "description": "propose, cancel and execute transactions in the timelock and manage all access control roles.",
+          "role": ".timelockAdminAC"
         }
       ]
     },

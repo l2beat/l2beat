@@ -1,5 +1,7 @@
 Regeneration steps below require Linux OS, they will produce a different hash on MacOS.
 
+The build host CPU must support ADX (any recent x86_64 Intel or AMD CPU): the `blst` dependency compiles its ADX code only when it detects ADX on the build host. Under x86_64 emulation without ADX (e.g. Rosetta), add `ENV CFLAGS="-D__ADX__"` to the Rust stage of `etc/docker/Dockerfile.nitro-enclave` to get the same image.
+
 Prepare:
 
 1. Install docker <https://docs.docker.com/get-started/get-docker/>

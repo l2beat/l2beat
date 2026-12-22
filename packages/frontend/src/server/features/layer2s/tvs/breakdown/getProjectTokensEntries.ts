@@ -5,6 +5,7 @@ import type { FilterableEntry } from '~/components/table/filters/filterableValue
 import { env } from '~/env'
 import { categoryToLabel } from '~/pages/layer2s/project/tvs-breakdown/components/tables/categoryToLabel'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import {
   calculatePercentageChange,
@@ -222,7 +223,7 @@ async function getMockTvsBreakdownForProjectData(
         [
           TokenId(t.id),
           {
-            timestamp: UnixTime.now(),
+            timestamp: getMockNow(),
             configurationId: 'any',
             projectId: project.id,
             tokenId: TokenId('1'),
@@ -241,7 +242,7 @@ async function getMockTvsBreakdownForProjectData(
     tokenValuesMap,
     new Map(),
     chains,
-    UnixTime.now(),
+    getMockNow(),
   )
 
   return entries

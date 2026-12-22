@@ -7,6 +7,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
@@ -103,7 +104,7 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254, and the operator's signatures are checked only inside them, so anyone who can break the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
     redWarning: {
       text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
       detailAnchor: 'permissions',
@@ -182,11 +183,11 @@ export const zkapi: BaseProject = {
       url: 'https://chat.openanonymity.ai',
       since: '2026-10-12',
       delivery: { type: 'hosted' },
-      // build.json of the served build DNZ27ZG3 names oa-chat 601fa9a5. The
+      // build.json of the served build Z5HBXFZC names oa-chat d2aefeee. The
       // landing and sign-in pages and the Fathom loader come from a private
-      // repository, so the app counts as closed. Sources pin 601fa9a5.
-      build: 'DNZ27ZG3',
-      checked: '2026-12-10',
+      // repository, so the app counts as closed. Sources pin d2aefeee.
+      build: 'Z5HBXFZC',
+      checked: '2026-12-21',
       checkedApps: [
         {
           name: 'openzk.app',
@@ -195,7 +196,7 @@ export const zkapi: BaseProject = {
             "Sends request proofs and withdrawals through OpenZK's own server, so OpenZK also sees each request's time and budget.",
           fix: "Send zkAPI calls straight to Open Anonymity's servers, so only the operator sees them, as in OA Chat.",
           source: 'https://openzk.app/zkapi/browser-config.json',
-          checked: '2026-10-30',
+          checked: '2026-12-21',
         },
       ],
     },

@@ -3,6 +3,10 @@
   "name": "katana",
   "import": ["../globalConfig.jsonc"],
   "maxAddresses": 200,
+  "names": {
+    "eth:0xc3EE005931e07f3d5476544F605BD333158fCe77": "Katana vaultBridge Signer Multisig",
+    "katana:0x4200000000000000000000000000000000000016": "L2ToL1MessagePasser"
+  },
   "types": {
     "OpSuccinctRollupConfigHash": {
       "typeCaster": "Mapping",
@@ -117,11 +121,14 @@
       // AddressManager of this chain: its owner can repoint the ResolvedDelegateProxy implementations
       "critical": true
     },
-    // OPContractsManagerV2 (v7.1.17): shared OP-stack upgrade tooling, referenced by
-    // SystemConfig.lastUsedOPCM since the 2026-09-01 upgrade. Ignored so discovery doesn't
-    // follow it into the OPCM container/utils/validator and bare implementations.
-    // Upgrade authority is the ProxyAdmin owner (Polygon Multisig 2), which delegatecalls it.
+    // OPContractsManagerV2 7.1.17 and 9.0.3 (Upgrade 21 tooling), referenced by
+    // SystemConfig.lastUsedOPCM. Ignored so discovery doesn't follow them into the OPCM
+    // container/utils/validator and bare implementations. Upgrade authority is the ProxyAdmin
+    // owner (Polygon Multisig 2), which delegatecalls them.
     "eth:0x6FD5B86B93A0405c1eF082ED6Ed3b28e94f022f4": {
+      "ignoreDiscovery": true
+    },
+    "eth:0x3EDa4dF28aC3Dc1CBB49796410052c3ca32b1E6b": {
       "ignoreDiscovery": true
     },
     // ---- Ossification perimeter ----
@@ -129,23 +136,28 @@
     // shared-polygon-cdk, AgglayerBridgeL2 + L2 GER manager here). State validity is the
     // AggchainFEP (OP Succinct) proof wrapped in the pessimistic proof that the
     // AgglayerManager verifies through the AgglayerGateway and its SP1 verifiers (module).
-    // The forked OptimismPortal2 rejects ETH deposits and direct L1StandardBridge /
-    // L1ERC721Bridge deposits. The L2ToL1MessagePasser predeploy reverted every
-    // withdrawal ("Withdrawals are disabled", L2 upgrade 0x8ff7fb4b, 2025-05-08 23:42)
-    // until the Karst L2 hardfork (2026-09-23 16:00:01 UTC) replaced it with the standard
-    // implementation: withdrawals can be initiated on L2 again, but the DisputeGameFactory
-    // has created no games, so none can be proven on L1. The portal, L1StandardBridge,
-    // L1CrossDomainMessenger and DelayedWETH hold 0 ETH, and no token was ever sent to
-    // the L1StandardBridge. The OP dispute-game / messenger / token
-    // bridge stack therefore protects no assets today, but it stays critical through the
-    // shared opstack templates: the critical flag has no per-address "false", ERC20
-    // deposits through L1StandardBridge -> L1CrossDomainMessenger are not blocked by the
-    // portal check, and OPCM upgrades swapped the portal fork for other versions before
-    // (all deposits were disabled from 2025-05-08 23:31 until the 2026-05-22 upgrade
-    // 0x46d8e0a3 re-enabled zero-value forced transactions). Conservative and without
-    // effect on the score: every L1 change to this stack so far shipped in the same OPCM
-    // transaction as a portal / SystemConfig upgrade, and the Karst replacement of its L2
-    // predeploys falls within 24 hours of an AggchainFEP config change.
+    // The forked OptimismPortal2 (6.1.0-agglayer) rejects ETH deposits, direct
+    // L1StandardBridge / L1ERC721Bridge deposits and L1CrossDomainMessenger messages to the
+    // L2 token bridges. The L2ToL1MessagePasser predeploy reverts every withdrawal
+    // ("Withdrawals are disabled"), and the DisputeGameFactory has created no games. The
+    // portal, ETHLockbox, L1StandardBridge, L1CrossDomainMessenger and DelayedWETH hold 0 ETH,
+    // and no token was ever sent to the L1StandardBridge. The OP dispute-game / messenger /
+    // token bridge stack therefore protects no assets today, but its L1 contracts stay
+    // critical through the shared opstack templates: the critical flag has no per-address
+    // "false", and OPCM upgrades swapped the portal fork for other versions before (all
+    // deposits were disabled from 2025-05-08 23:31 until the 2026-05-22 upgrade 0x46d8e0a3
+    // re-enabled zero-value forced transactions). Conservative and without effect on the
+    // score: every L1 change to this stack so far shipped in the same OPCM transaction as a
+    // portal / SystemConfig upgrade.
+    // L2ToL1MessagePasser: unverified since the Polygon Multisig 2 upgrade to "1.2.0-agglayer"
+    // (katana tx 0x7aee3e10..., 1796644375), whose bytecode reverts initiateWithdrawal and receive
+    // with "Withdrawals are disabled". It left the perimeter with that upgrade, a removal, so
+    // untilTimestamp is the second before it. It keeps the earlier history (disabled 2025-05-08
+    // by 0x8ff7fb4b, re-enabled by the Karst hardfork 2026-09-23).
+    "katana:0x4200000000000000000000000000000000000016": {
+      "description": "Predeploy that records L2-to-L1 messages for the OP stack bridge. Its unverified implementation reverts every withdrawal with \"Withdrawals are disabled\".",
+      "critical": { "untilTimestamp": 1796644374 }
+    },
     // The vault-bridge tokens (vbETH, vbUSDC, vbUSDT, vbWBTC, vbUSDS) hold the backing of
     // the vb* assets on Katana and are upgradeable by Katana vaultBridge multisigs, so they
     // and their ProxyAdmins are critical (escrow rule). Their MigrationManager is not: it

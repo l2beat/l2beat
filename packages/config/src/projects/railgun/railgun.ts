@@ -6,6 +6,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
@@ -178,7 +179,7 @@ export const railgun: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. RAIL stakers can upgrade the pool and its verifiers by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} before it can execute.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -273,16 +274,16 @@ export const railgun: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'RailOxide-v0.3.0-rc.3-x86_64.flatpak',
-          hash: 'd24b3216c6ba7a76a8bf4fcf29536bcfa0d6e890672e31f6fa1a484e7844024c',
+          file: 'RailOxide-v0.3.0-rc.4-x86_64.flatpak',
+          hash: '1c13603036889fc67dea0ea1029d4b140ec4360d2c182c612fb7a1144a82d725',
         },
         rebuild:
-          'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/.github/workflows/flatpak-release.yml',
+          'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/.github/workflows/flatpak-release.yml',
       },
-      version: '0.3.0-rc.3',
+      version: '0.3.0-rc.4',
       source: {
         repository: 'https://github.com/triamazikamno/railoxide',
-        commit: 'ef96f15b6d288c17643dc541179f44bf2cf6bb47',
+        commit: '07e644780d065f32dc9fb8cd891f7941955379a6',
       },
       checkedApps: [
         {
@@ -302,7 +303,7 @@ export const railgun: BaseProject = {
           fix: "Read stealth account balances from the user's RPC only.",
           source:
             'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
-          checked: '2026-11-18',
+          checked: '2026-12-21',
         },
         {
           name: 'Terminal Wallet',
@@ -334,7 +335,7 @@ export const railgun: BaseProject = {
       ],
     },
     trackedOn: ['ethereum'],
-    // Chains RailOxide v0.3.0-rc.3 serves (railgun-rust crates/core/src/deployment.rs).
+    // Chains RailOxide v0.3.0-rc.4 serves (railgun-rust crates/core/src/deployment.rs).
     runsOn: [
       ProjectId('arbitrum'),
       ProjectId('base'),

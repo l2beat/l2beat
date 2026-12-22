@@ -1,8 +1,13 @@
 {
   "name": "layerzero",
-  "timestamp": 1795438904,
-  "configHash": "0x258ec085fcb663d7b53079495ad633fdbccd688b7d2a5c155e45d4dee9b1f408",
+  "timestamp": 1797890880,
+  "configHash": "0xca7b7823e2960d3a4d74258a5e3de18e8da2bfadcf2efdcf0714d4511ffe1201",
   "entries": [
+    {
+      "address": "eth:0x0000000000000000000000000000000000000001",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
     {
       "name": "Executor",
       "address": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
@@ -15,6 +20,8 @@
       "sinceBlock": 19093746,
       "values": {
         "$admin": "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0",
         "$pastUpgrades": [
           [
@@ -60,6 +67,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"
+        ],
         "$immutable": true,
         "$precompilesIncomplete": true,
         "blockedLibrary": "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862",
@@ -77,7 +87,7 @@
         "nativeToken": "eth:0x0000000000000000000000000000000000000000",
         "NIL_PAYLOAD_HASH": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
-        "rsETHAdapterDelegate": "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d",
+        "rsETHAdapterDelegate": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
         "rsETHReceiveLibraryFromUnichain": {
           "lib": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "isDefault": false
@@ -114,7 +124,9 @@
       "sinceTimestamp": 1706307671,
       "sinceBlock": 19093715,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "messageLibType": 2,
         "version": {
           "major": "18446744073709551615",
@@ -127,17 +139,17 @@
       }
     },
     {
+      "address": "eth:0x27F1F5EAD369D989e339d6315122878C338CB051",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x2be094F1C9AaF76aD3A789EA4f047BBE7D1DB552",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
       "address": "eth:0x33307eFcFB13FA15d5DcDA4CF6AdADF298175544",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x3392fd462d9710Fbf3A5703818b9920C119DC080",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -155,6 +167,7 @@
       "sinceTimestamp": 1706495231,
       "sinceBlock": 19109198,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -177,6 +190,77 @@
       "proxyType": "EOA"
     },
     {
+      "name": "RsETHOFTAdapter Timelock",
+      "address": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+      "type": "Contract",
+      "template": "scroll/L1Timelock",
+      "sourceHashes": [
+        "0xb473930cd81ee45e44828aef3a7301db4dd1ddb5aa55cb97b0310cb2d07293b0"
+      ],
+      "proxyType": "immutable",
+      "description": "A timelock with access control. The current minimum delay is 10d. Proposals that passed their minimum delay can be executed by anyone.",
+      "critical": true,
+      "deployerAddress": "eth:0xc6160F5bC3C673AC390f11c492E8ED0d0693579A",
+      "sinceTimestamp": 1715008391,
+      "sinceBlock": 19811860,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": []
+          },
+          "TIMELOCK_ADMIN_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": [
+              "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+              "eth:0x0000000000000000000000000000000000000001"
+            ]
+          },
+          "PROPOSER_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"]
+          },
+          "EXECUTOR_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["eth:0x0000000000000000000000000000000000000000"]
+          },
+          "CANCELLER_ROLE": {
+            "adminRole": "TIMELOCK_ADMIN_ROLE",
+            "members": ["eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"]
+          }
+        },
+        "Canceller": ["eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"],
+        "CANCELLER_ROLE": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "Executor": ["eth:0x0000000000000000000000000000000000000000"],
+        "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+        "getMinDelay": 864000,
+        "getMinDelayFormatted": "10d",
+        "Proposer": ["eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"],
+        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "TIMELOCK_ADMIN_ROLE": "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
+        "timelockAdminAC": ["eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1"]
+      },
+      "fieldMeta": {
+        "getMinDelay": { "severity": "HIGH" },
+        "timelockAdminAC": { "severity": "MEDIUM" },
+        "getMinDelayFormatted": { "severity": "HIGH" },
+        "accessControl": { "severity": "MEDIUM" },
+        "Proposer": { "severity": "MEDIUM" },
+        "Canceller": { "severity": "MEDIUM" },
+        "Executor": {
+          "severity": "MEDIUM",
+          "description": "Executing proposals is only open to all addresses if this resolves to the 0x0 address"
+        }
+      },
+      "implementationNames": {
+        "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1": "TimelockController"
+      },
+      "category": { "name": "Governance", "priority": 3 }
+    },
+    {
       "address": "eth:0x51C59785639CCa31c09D0833749e76A5D945C9F3",
       "type": "EOA",
       "proxyType": "EOA"
@@ -195,6 +279,7 @@
       "sinceTimestamp": 1706307995,
       "sinceBlock": 19093742,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -212,16 +297,6 @@
       }
     },
     {
-      "address": "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x61f45F63e06aa0DAE039BcFDa2c4Aab017441Ee7",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
       "type": "EOA",
       "proxyType": "EOA"
@@ -232,17 +307,7 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x6d695bDb416274d37fb877f5f46A3F20c9343D80",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x746d6a9f789999799AE7f5d62Aa70422F86826b6",
+      "address": "eth:0x6a2FD45C6d6070Ed25e5cd7d7142b9a54AfEbA5A",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -260,6 +325,9 @@
       "sinceTimestamp": 1730488859,
       "sinceBlock": 21094853,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getTreasuryAndNativeFeeCap": [
           "eth:0x0000000000000000000000000000000000000000",
@@ -302,6 +370,10 @@
       "sinceTimestamp": 1707185231,
       "sinceBlock": 19166120,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+        ],
         "$immutable": true,
         "approvalRequired": true,
         "composeMsgSender": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
@@ -311,7 +383,7 @@
         "oApp": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
         "oAppVersion": { "senderVersion": 1, "receiverVersion": 1 },
         "oftVersion": { "interfaceId": "0x02e49c2c", "version": 1 },
-        "owner": "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d",
+        "owner": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
         "peerUnichain": "unichain:0x0000000000000000000000000000000000000000",
         "preCrime": "eth:0x0000000000000000000000000000000000000000",
         "SEND": 1,
@@ -345,6 +417,7 @@
       "sinceTimestamp": 1706307875,
       "sinceBlock": 19093732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5"
       },
@@ -367,12 +440,13 @@
       "sinceTimestamp": 1732036019,
       "sinceBlock": 21223166,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
-        "getSigners": ["eth:0x6d695bDb416274d37fb877f5f46A3F20c9343D80"],
+        "getSigners": ["eth:0x6a2FD45C6d6070Ed25e5cd7d7142b9a54AfEbA5A"],
         "localEidV2": 30101,
         "paused": false,
         "priceFeed": "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113",
@@ -399,6 +473,7 @@
       "sinceTimestamp": 1706489567,
       "sinceBlock": 19108732,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
@@ -421,6 +496,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "GnosisSafe",
       "address": "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d",
       "type": "Contract",
@@ -435,6 +515,7 @@
       "sinceTimestamp": 1715005223,
       "sinceBlock": 19811600,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -442,21 +523,21 @@
           "eth:0xf6715D31589672eA1Adc2fE9aab31bD161F8ec03",
           "eth:0x51C59785639CCa31c09D0833749e76A5D945C9F3",
           "eth:0xd4C9d49bBda1F074ba8363bfc5D72Fd2a9dFC77F",
-          "eth:0x3392fd462d9710Fbf3A5703818b9920C119DC080",
+          "eth:0xB93fc6823EF3EA58F20Cb1d67e68ED46FD8Bc2b1",
           "eth:0x33307eFcFB13FA15d5DcDA4CF6AdADF298175544",
           "eth:0xb859DD2Cb50F19a53Ad25b279750ba5DEC76D306",
           "eth:0xFCc1C98F887C93C38Deb5e38A6Fb820AD3fB9DFD",
-          "eth:0x61f45F63e06aa0DAE039BcFDa2c4Aab017441Ee7",
-          "eth:0x7Da5A697980E53Ecc137c0f7E96F4Cb656130098",
-          "eth:0x746d6a9f789999799AE7f5d62Aa70422F86826b6"
+          "eth:0x27F1F5EAD369D989e339d6315122878C338CB051",
+          "eth:0x7Da5A697980E53Ecc137c0f7E96F4Cb656130098"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 6,
         "domainSeparator": "0x0655f07c5e4870059d3d504f319f9b29efce350208a163197b093c66abf5f8f2",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "6 of 11 (55%)",
-        "nonce": 172,
+        "multisigThreshold": "6 of 10 (60%)",
+        "nonce": 177,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -466,6 +547,11 @@
     },
     {
       "address": "eth:0xb859DD2Cb50F19a53Ad25b279750ba5DEC76D306",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xB93fc6823EF3EA58F20Cb1d67e68ED46FD8Bc2b1",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -483,6 +569,9 @@
       "sinceTimestamp": 1706307839,
       "sinceBlock": 19093729,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getExecutorConfig": {
           "maxMessageSize": 10000,
@@ -533,24 +622,25 @@
       "sinceTimestamp": 1748566235,
       "sinceBlock": 22592087,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$members": [
           "eth:0x67D4d42CEB2144C7CB92e820CA74000910563B23",
-          "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c",
-          "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e",
+          "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE",
+          "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
           "eth:0x771dcAcB96024d1e55Fd21Fe8a8187AA7EC9e77e",
           "eth:0xD144dad189f060Bf6fda615CcA60479329Dd9e35",
           "eth:0xdFE4027209C795B84d39FfBfF86bf73572571BAd",
           "eth:0x2be094F1C9AaF76aD3A789EA4f047BBE7D1DB552",
-          "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
-          "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
+          "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9",
+          "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33"
         ],
         "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],
         "LEAF_ENCODING_VERSION": 1,
-        "nonce": 656,
+        "nonce": 670,
         "ONE_SIG_ID": 30101,
         "seed": "0xa8c6099081c03ac4c11ed511690f296077e94d44cf99bebc8c349cf972f87340",
         "totalExecutors": 1,
@@ -580,6 +670,9 @@
       "sinceTimestamp": 1706307863,
       "sinceBlock": 19093731,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c"
+        ],
         "$immutable": true,
         "getUlnConfig": {
           "confirmations": 64,
@@ -635,6 +728,11 @@
     },
     {
       "address": "eth:0xFCc1C98F887C93C38Deb5e38A6Fb820AD3fB9DFD",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9",
       "type": "EOA",
       "proxyType": "EOA"
     }
@@ -837,6 +935,44 @@
       "function withdrawFeeFromUlnV2(address _lib, address _to, uint256 _amount)",
       "function withdrawToken(address _token, address _to, uint256 _amount)",
       "function workerFeeLib() view returns (address)"
+    ],
+    "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1": [
+      "constructor(uint256 minDelay, address[] proposers, address[] executors, address admin)",
+      "event CallExecuted(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data)",
+      "event CallScheduled(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data, bytes32 predecessor, uint256 delay)",
+      "event Cancelled(bytes32 indexed id)",
+      "event MinDelayChange(uint256 oldDuration, uint256 newDuration)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function CANCELLER_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function EXECUTOR_ROLE() view returns (bytes32)",
+      "function PROPOSER_ROLE() view returns (bytes32)",
+      "function TIMELOCK_ADMIN_ROLE() view returns (bytes32)",
+      "function cancel(bytes32 id)",
+      "function execute(address target, uint256 value, bytes payload, bytes32 predecessor, bytes32 salt) payable",
+      "function executeBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) payable",
+      "function getMinDelay() view returns (uint256 duration)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getTimestamp(bytes32 id) view returns (uint256 timestamp)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function hashOperation(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt) pure returns (bytes32 hash)",
+      "function hashOperationBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) pure returns (bytes32 hash)",
+      "function isOperation(bytes32 id) view returns (bool registered)",
+      "function isOperationDone(bytes32 id) view returns (bool done)",
+      "function isOperationPending(bytes32 id) view returns (bool pending)",
+      "function isOperationReady(bytes32 id) view returns (bool ready)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
+      "function renounceRole(bytes32 role, address account)",
+      "function revokeRole(bytes32 role, address account)",
+      "function schedule(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function scheduleBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function updateDelay(uint256 newDelay)"
     ],
     "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": [
       "constructor(uint32 _vid, address[] _messageLibs, address _priceFeed, address[] _signers, uint64 _quorum, address[] _admins)",
@@ -1428,10 +1564,11 @@
     "layerzero/OneSigMultisig": "0xc11771171058a9b7b769e672624ae0e1bc69bd278173d8b2fd0260d666354861",
     "layerzero/ReadLib1002": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "layerzero/ReceiveUln302": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
-    "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e"
+    "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e",
+    "scroll/L1Timelock": "0xcf9c044d422b5c1956fd203a134ddfccd2f18a0bd8c9044b35729ce1d91ed5b0"
   },
-  "usedBlockNumbers": { "ethereum": 26478001 },
-  "permissionsConfigHash": "0xc6cf140b18ca91fa6ae5609999f05e0df9df78494926fcb9bf4c0ed468c9783e",
+  "usedBlockNumbers": { "ethereum": 26681648 },
+  "permissionsConfigHash": "0x94fdf54769ed6468f66044f122302c467a5ef1b959c11d5311622bdd3acd9fb5",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [
@@ -1456,6 +1593,28 @@
           "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
+        }
+      ]
+    },
+    "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "description": "manage all settings of the LZ crosschain security stack for the respective OApp: change libraries, DVN configs etc.",
+          "role": ".rsETHAdapterDelegate"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+          "description": "update the minimum delay and manage all access control roles of the timelock.",
+          "role": ".timelockAdminAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+          "description": "can configure the OFT adapter, including LayerZero peer and delegate settings.",
+          "role": ".owner"
         }
       ]
     },
@@ -1569,13 +1728,57 @@
           "permission": "interact",
           "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
           "description": "manage all settings of the LZ crosschain security stack for the respective OApp: change libraries, DVN configs etc.",
-          "role": ".rsETHAdapterDelegate"
+          "role": ".rsETHAdapterDelegate",
+          "via": [
+            {
+              "address": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+              "delay": 864000
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+          "description": "update the minimum delay and manage all access control roles of the timelock.",
+          "role": ".timelockAdminAC",
+          "via": [
+            {
+              "address": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+              "delay": 864000
+            }
+          ]
         },
         {
           "permission": "interact",
           "from": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
           "description": "can configure the OFT adapter, including LayerZero peer and delegate settings.",
-          "role": ".owner"
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+              "delay": 864000
+            }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+          "delay": 864000,
+          "role": ".Proposer"
         }
       ]
     }

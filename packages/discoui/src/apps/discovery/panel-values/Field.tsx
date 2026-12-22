@@ -5,6 +5,7 @@ import { type ConfigModels, useConfigModels } from '../hooks/useConfigModels'
 import { usePanelStore } from '../store/panel-store'
 import { FieldValueDisplay, HEX_WORD_LENGTH } from './FieldValueDisplay'
 import { FieldConfigDialog } from './field-config-dialog/FieldConfigDialog'
+import { getFieldMutators } from './fieldMutators'
 import { PastUpgradesDisplay } from './PastUpgradesDisplay'
 import { buildPastUpgradeRows } from './pastUpgrades'
 
@@ -49,6 +50,12 @@ export function FieldDisplay({ field, address }: FieldDisplayProps) {
   ]
   const severity = getSeverityAnnotation(field.name, configModel, templateModel)
   const annotations = getAnnotations(field.name, configModel, templateModel)
+  const mutators = getFieldMutators(
+    field.name,
+    configModel,
+    templateModel,
+    toSourceTitle,
+  )
   const isBlock = isBlockValue(field)
 
   return (
@@ -65,11 +72,28 @@ export function FieldDisplay({ field, address }: FieldDisplayProps) {
             <Annotation annotation={severity} isSeverity />
           </div>
         )}
-        {annotations.length > 0 && (
-          <div className="@[480px]:-mt-[3px] @[480px]:col-span-1 col-span-full @[480px]:col-start-1 row-start-2 flex flex-wrap gap-x-3 @[480px]:pr-4 pr-3 @[480px]:pb-[5px] pl-3">
+        {(annotations.length > 0 || mutators.length > 0) && (
+          <div className="@[480px]:-mt-[3px] @[480px]:col-span-1 col-span-full @[480px]:col-start-1 row-start-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 @[480px]:pr-4 pr-3 @[480px]:pb-[5px] pl-3">
             {annotations.map((annotation) => (
               <Annotation key={annotation.text} annotation={annotation} />
             ))}
+            {mutators.length > 0 && (
+              <span className="inline-flex flex-wrap items-baseline gap-1 font-mono text-[11px] text-coffee-400 leading-4">
+                <span>mutated by</span>
+                {mutators.map(({ actorField, isFromConfig, title }) => (
+                  <button
+                    key={actorField}
+                    type="button"
+                    onClick={() => revealField({ address, name: actorField })}
+                    title={title}
+                    className="rounded-xs bg-aux-orange/15 px-1 text-aux-orange hover:bg-aux-orange/25 hover:underline"
+                  >
+                    {actorField}
+                    {isFromConfig && <ConfigMark />}
+                  </button>
+                ))}
+              </span>
+            )}
           </div>
         )}
         <div
@@ -115,9 +139,37 @@ export function FieldDisplay({ field, address }: FieldDisplayProps) {
                 {permission.role && (
                   <span className="text-coffee-400"> ({permission.role})</span>
                 )}
+                {permission.retires && (
+                  <span
+                    className="ml-1.5 rounded-xs bg-aux-yellow/15 px-1 text-[10px] text-aux-yellow"
+                    title="Permission can retire or sweep this contract in place"
+                  >
+                    retires
+                  </span>
+                )}
                 {source === 'config' && <ConfigMark />}
               </span>
-              <span className="text-coffee-300">{permission.description}</span>
+              <div className="min-w-0 text-coffee-300">
+                {permission.description && (
+                  <span>{permission.description}</span>
+                )}
+                {permission.mutates && permission.mutates.length > 0 && (
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1 font-mono text-[11px]">
+                    <span className="text-coffee-400">mutates</span>
+                    {permission.mutates.map((target) => (
+                      <button
+                        key={target}
+                        type="button"
+                        onClick={() => revealField({ address, name: target })}
+                        className="rounded-xs bg-aux-orange/15 px-1 text-aux-orange hover:bg-aux-orange/25 hover:underline"
+                        title={`Jump to field ${target}`}
+                      >
+                        {target}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </Fragment>
           ))}
         </div>
@@ -168,6 +220,21 @@ function getAnnotations(
 ): FieldAnnotation[] {
   const annotations: FieldAnnotation[] = []
 
+  const depInConfig = formatDependency(
+    configModel.getFieldDependency(fieldName),
+  )
+  const depInTemplate = formatDependency(
+    templateModel.getFieldDependency(fieldName),
+  )
+  const dependency = depInConfig ?? depInTemplate
+  if (dependency !== undefined) {
+    annotations.push({
+      text: `dependency: ${dependency}`,
+      isFromConfig: depInConfig !== undefined,
+      title: toSourceTitle('dependency', depInConfig, depInTemplate),
+    })
+  }
+
   const handlerInConfig = configModel.getFieldHandler(fieldName)?.type
   const handlerInTemplate = templateModel.getFieldHandler(fieldName)?.type
   const handler = handlerInConfig ?? handlerInTemplate
@@ -205,6 +272,13 @@ function getAnnotations(
     }
   }
   return annotations
+}
+
+function formatDependency(
+  dep: 'fixed' | '$self' | false | undefined,
+): string | undefined {
+  if (dep === undefined) return undefined
+  return dep === false ? 'false' : dep
 }
 
 function isListed(list: true | string[] | undefined, fieldName: string) {

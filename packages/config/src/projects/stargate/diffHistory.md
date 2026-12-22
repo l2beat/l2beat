@@ -1,3 +1,300 @@
+Generated with discovered.json: 0x2c1d0d204ca441e803adc07a48017973c4f2dd57
+
+# Diff at Mon, 21 Dec 2026 22:09:00 GMT:
+
+- id: 6d9895f5
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1795438910
+- current timestamp: 1797890876
+
+## Description
+
+- Messages from Arbitrum need the Canary Sponsored DVN instead of the Canary DVN ([diff](https://disco.l2beat.com/diff/eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd/eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C)). Both have the same single signer.
+- The Stargate Multisig 2 minted pool credits for Scroll, Manta and Abstract, without a crosschain message, for the deprecation of their pools.
+
+## Watched changes
+
+```diff
+    contract CreditMessagingMintableBurnable (eth:0x9b4D17b45d60B8173a5904b85a7bAaeC291E9173) [stargate/CreditMessagingMintableBurnable] {
+    +++ description: A LayerZero OApp owned by Stargate that is used for the virtual crosschain accounting of available tokens to the local pools. A local pool thus has a record of how many tokens are available when bridging to another remote pool. The permissioned Planner role can move these credits across chains, the owner can increase/decrease them arbitrarily.
++++ description: Credits minted manually by the owner without crosschain messages.
+      values.creditsMinted.4:
++        {"batches":[[1,[[30214,12296384609]]],[13,[[30214,291218],[30217,313841],[30324,65973]]]],"reason":"Restore Stargate V2 pool credits for the December 15, 2026 deprecation"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN]
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$members.1:
+-        "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c"
++        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
+      values.$members.2:
+-        "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e"
++        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
+      values.$members.7:
+-        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
++        "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9"
+      values.$members.8:
+-        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
++        "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33"
+    }
+```
+
+```diff
+    contract Stargate Multisig 2 (eth:0xBE634B030FEAaB661300667EaF82510a3a025413) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$members.0:
+-        "eth:0xfD3F88EcA6cC5301b6d7068a09dc924aE9dFA3c3"
+      values.$members.1:
+-        "eth:0x00BD5C12508a346e4355c8Ee085aE2BCB742E814"
+      values.$members.2:
+-        "eth:0xf02CC4dc84aC59Bd6089BAddcEB9d4Ef3AEFb0f0"
+      values.$members.3:
+-        "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523"
+      values.$members.4:
+-        "eth:0x69784C33E460ab284b32eEA886C2Eb5bA8B5Aa01"
+      values.$members.1:
++        "eth:0xc85aFb9a1bBAa945cB332A0a1937D71dF229CA01"
+      values.$members.3:
++        "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523"
+      values.$members.4:
++        "eth:0x7af22925107A18f27A86F53e75a81073A9B751e2"
+      values.$members.5:
++        "eth:0x502dA99DEB1E79FEfacE951bD9F7605d3F26dEc6"
+      values.$members.6:
++        "eth:0xDDBB3ff1F4C50FA3304E33e4C9E2B46E24280101"
+    }
+```
+
+```diff
+    contract ReceiveUln302 (eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2) [layerzero/ReceiveUln302] {
+    +++ description: LayerZero-deployed receive library, defining the validation of received messages.
+      values.getUlnConfig.requiredDVNs.1:
+-        "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd"
+      values.getUlnConfig.requiredDVNs.2:
++        "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Canary Sponsored DVN (eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C) [layerzero/DVN]
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+```
+
+## Source code changes
+
+```diff
+.../stargate/{.flat@1795438910/DVN.sol => .flat/Canary Sponsored DVN.sol} | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+```
+
+Generated with discovered.json: 0xe78b69dfd23de80463800bcda69ff001b5b025c4
+
+# Diff at Mon, 14 Dec 2026 17:53:20 GMT:
+
+- id: 44bb80bd
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1795438910
+- current timestamp: 1795438910
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438910 (main branch discovery), not current.
+
+```diff
+    contract Treasurer (eth:0x1041D127b2d4BC700F0F563883bC689502606918) [stargate/Treasurer] {
+    +++ description: Permissions proxy allowing addresses to act through it.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LayerZero Executor (eth:0x173272739Bd7Aa6e4e214714048a9fE699453059) [N/A] {
+    +++ description: Upgradeable contract referenced as an executor by LayerZero message libraries. Its current implementation is unverified, so execution and fee handling cannot be checked against source.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EndpointV2 (eth:0x1a44076050125825900e736c501f859c50fE728c) [layerzero/EndpointV2] {
+    +++ description: A contract that is part of the LayerZero messaging protocol. The Stargate OApp owner can configure verification (MessageLib) and execution settings here.
+      values.$bytecodeAddresses:
++        ["eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"]
+    }
+```
+
+```diff
+    contract BlockedMessageLib (eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862) [layerzero/BlockedMessageLib] {
+    +++ description: Simple LayerZero library that blocks all messages if selected.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract StargatePool (eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D) [stargate/StargatePool] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0xD646CD9Dff77097b454a5a148BeaE6615e3bC2e2","eth:0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa"]
+    }
+```
+
+```diff
+    contract LayerZero DVN (eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CreditMessaging (eth:0x6b8aD17795d89B283e6D0362A87A403f3544bb9d) [stargate/CreditMessaging] {
+    +++ description: A LayerZero OApp owned by Stargate that is used for the virtual crosschain accounting of available tokens to the local pools. A local pool thus has a record of how many tokens are available when bridging to another remote pool. The permissioned Planner role can move these credits.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract TokenMessagingEthereum (eth:0x6d6620eFa72948C5f68A3C8646d58C00d3f4A980) [stargate/TokenMessaging] {
+    +++ description: A LayerZero OApp owned by Stargate that manages bridging messages from all pools on Ethereum. It can batch messages with a 'bus' mode or dispatch them immediately (taxi) for higher fees.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract ReadLib1002 (eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D) [layerzero/ReadLib1002] {
+    +++ description: LayerZero library used to read state from remote blockchains.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract StargatePoolNative (eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931) [stargate/StargatePoolNative] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0xfcb42A0e352a08AbD50b8EE68d01f581B6Dfd80A"]
+    }
+```
+
+```diff
+    contract StargatePoolEURC (eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c) [stargate/StargatePool] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c","eth:0xBb363939D8B8C492c529c7c80D69fec4619e5d3a"]
+    }
+```
+
+```diff
+    contract StargatePoolMigratable (eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973) [stargate/StargatePoolMigratable] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x17BBC9BD51A52aAf4d2CC6652630DaF4fdB358F7","eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract CreditMessagingMintableBurnable (eth:0x9b4D17b45d60B8173a5904b85a7bAaeC291E9173) [stargate/CreditMessagingMintableBurnable] {
+    +++ description: A LayerZero OApp owned by Stargate that is used for the virtual crosschain accounting of available tokens to the local pools. A local pool thus has a record of how many tokens are available when bridging to another remote pool. The permissioned Planner role can move these credits across chains, the owner can increase/decrease them arbitrarily.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Nethermind DVN (eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5) [layerzero/DVN] {
+    +++ description: One of the registered DVNs for the OApp acts through this smart contract. They are allowed to verify LayerZero messages for the Stargate bridge and enable their execution at the destination.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SendUln302 (eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1) [layerzero/SendUln302] {
+    +++ description: Send Library used by LayerZero, defining the protocol/execution of sent messages.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Stargate Multisig 2 (eth:0xBE634B030FEAaB661300667EaF82510a3a025413) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StargatePoolUSDC (eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7) [stargate/StargatePoolUSDC] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0x5DaAee9EF143faFF495B581e9863570e83F99d31","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]
+    }
+```
+
+```diff
+    contract ReceiveUln302 (eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2) [layerzero/ReceiveUln302] {
+    +++ description: LayerZero-deployed receive library, defining the validation of received messages.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract StargatePool (eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3) [stargate/StargatePool] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e","eth:0xF14EEe033D8b00101aB147F87cB238a2d3E74940"]
+    }
+```
+
 Generated with discovered.json: 0x1cc55171f0e614e7b9896a608f3647a83a071a1d
 
 # Diff at Mon, 07 Dec 2026 10:12:05 GMT:

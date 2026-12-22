@@ -99,6 +99,12 @@ export const pageLoaders = {
     (await import('./governance/GovernancePage')).GovernancePage,
   NativeRollupsPage: async () =>
     (await import('./native-rollups/NativeRollupsPage')).NativeRollupsPage,
+  PqaiPage: async () => (await import('./pqai/PqaiPage')).PqaiPage,
+  FrameTransactionsPage: async () =>
+    (await import('./pqai/frame-transactions/FrameTransactionsPage'))
+      .FrameTransactionsPage,
+  LeanSphincsPage: async () =>
+    (await import('./pqai/leansphincs/LeanSphincsPage')).LeanSphincsPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,
@@ -135,6 +141,12 @@ export const pageLoaders = {
   MonthlyUpdatePage: async () =>
     (await import('./publications/monthly-updates/MonthlyUpdatePage'))
       .MonthlyUpdatePage,
+  RidingThePrivateLinePage: async () =>
+    (
+      await import(
+        './publications/riding-the-private-line/RidingThePrivateLinePage'
+      )
+    ).RidingThePrivateLinePage,
   PublicationsPage: async () =>
     (await import('./publications/PublicationsPage')).PublicationsPage,
 }

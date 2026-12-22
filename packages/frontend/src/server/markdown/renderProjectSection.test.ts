@@ -3,6 +3,7 @@ import { EthereumAddress, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { RosetteValue } from '~/components/rosette/types'
+import { env } from '~/env'
 import { absolutizeLinks } from './markdown'
 import { renderProjectMarkdown } from './renderProjectMarkdown'
 import { renderProjectSection } from './renderProjectSection'
@@ -432,6 +433,66 @@ describe(renderProjectSection.name, () => {
     )
   })
 
+  describe('PQ-related labels', () => {
+    const original = env.CLIENT_SIDE_POST_QUANTUM_ENABLED
+    afterEach(() => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = original
+    })
+
+    const renderBoth = () =>
+      [
+        render({
+          type: 'MilestonesAndIncidentsSection',
+          props: {
+            id: 'milestones-and-incidents',
+            title: 'Milestones & incidents',
+            milestones: [
+              {
+                type: 'general',
+                title: 'Proofs move to BLS12-381',
+                url: 'https://example.com/step',
+                date: '2026-12-10T00:00:00Z',
+                postQuantum: { updateId: 'update-1' },
+              },
+            ],
+          },
+        }),
+        render({
+          type: 'UpdatesSection',
+          props: {
+            id: 'updates',
+            title: 'Updates',
+            projectId: ProjectId('arbitrum'),
+            updates: [
+              {
+                id: 'update-1',
+                date: '2026-09-01',
+                timestamp: UnixTime(1_788_000_000),
+                description: 'New verifier.',
+                isHighSeverity: false,
+                changeCount: 3,
+                postQuantum: true,
+              },
+            ],
+          },
+        }),
+      ].join('\n')
+
+    it('mark a milestone and the update it names', () => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = true
+      const markdown = renderBoth()
+      expect(markdown).toInclude(
+        '- 2026-12-10 (PQ-related): [Proofs move to BLS12-381](https://example.com/step).',
+      )
+      expect(markdown).toInclude('(PQ-related, 3 changes)')
+    })
+
+    it('are left out without the PQAI page, as on the HTML page', () => {
+      env.CLIENT_SIDE_POST_QUANTUM_ENABLED = false
+      expect(renderBoth()).not.toInclude('PQ-related')
+    })
+  })
+
   it('carries the liveness anomalies and tracked transactions around the chart', () => {
     const markdown = render({
       type: 'LivenessSection',
@@ -452,6 +513,7 @@ describe(renderProjectSection.name, () => {
             failureMechanism: undefined,
           },
         ],
+        anomaliesAsOf: UnixTime(1_788_007_200),
         hasTrackedContractsChanged: false,
         trackedTransactions: {
           batchSubmissions: undefined,
@@ -537,6 +599,67 @@ describe(renderProjectSection.name, () => {
       '### Privacy\n\nNot reviewed',
       '[See the CROPS guide](https://ethbeat.org/crops).',
     )
+  })
+
+  it('lists the economics figures with their days and data starts', () => {
+    const day = (i: number) =>
+      UnixTime.fromDate(new Date('2026-11-01')) + i * UnixTime.DAY
+    const markdown = render({
+      type: 'EconomicsSection',
+      props: {
+        id: 'economics',
+        title: 'Economics',
+        liquidStaking: { entries: [] },
+        ethSupply: {
+          days: [0, 1].map((i) => ({
+            timestamp: day(i),
+            supplyAtStart: 121_999_000 + i * 1_000,
+            issuance: 2_000,
+            burn: 1_000,
+            ethPriceUsd: i === 0 ? 3_000 : null,
+          })),
+          isStale: true,
+          anchor: {
+            timestamp: UnixTime.fromDate(new Date('2024-01-01')),
+            totalSupply: 120_181_893.908,
+            source: {
+              name: 'ultrasound.money',
+              url: 'https://ultrasound.money',
+            },
+          },
+          records: {
+            mostBurned: {
+              timestamp: day(-1000),
+              value: 17_000,
+              since: UnixTime.fromDate(new Date('2024-01-01')),
+            },
+            mostIssued: undefined,
+          },
+          staking: {
+            timestamp: day(1),
+            ethStaked: 36_000_000,
+            ethStakedUsd: 108_000_000_000,
+            networkYield: 0.03,
+          },
+        },
+      },
+    })
+
+    expect(markdown).toInclude(
+      '- Daily data through: 2 Nov 2026 UTC (delayed)',
+      '- Total supply: 122,001,000 ETH (end of 2 Nov 2026 UTC)',
+      '- Past 2 days: 4,000 ETH issued, 2,000 ETH burned, net +2,000 ETH',
+      '- Burn offset, past 2 days: 50.0% of issuance burned',
+      '- Burn rate, past 2 days: 1,000 ETH per day on average',
+      '- ETH price: $3,000 (1 Nov 2026)',
+      '- ETH market cap: $365.99 B (1 Nov 2026)',
+      '- Most burned day since Jan 2024: 17,000 ETH on 5 Feb 2024',
+      '- Staked: 36,000,000 ETH, $108.00 B (2 Nov 2026). Balance of all active Ethereum validators.',
+      '- Network yield: 3.00% per year',
+      '- Supply anchor: 120,181,894 ETH at the start of 1 Jan 2024 UTC, from [ultrasound.money](https://ultrasound.money)',
+      '### Liquid staking',
+    )
+    expect(markdown).not.toInclude('Most issued')
   })
 
   it('names the DA layers a project posts to, or posted to once it stopped, linking those with a page', () => {

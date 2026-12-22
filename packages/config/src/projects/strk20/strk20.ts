@@ -152,18 +152,22 @@ export const strk20: BaseProject = {
     referenceApp: {
       name: 'Bramble',
       icon: 'bramble',
-      url: 'https://chromewebstore.google.com/detail/jcfafpefcpcejehepoednnollpeenpop',
+      url: 'https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13',
       since: '2026-10-27',
       delivery: {
-        type: 'latestOnly',
-        store: 'Chrome Web Store',
+        type: 'pinned',
+        pin: {
+          type: 'sha256',
+          file: 'bramble-0.10.13.zip',
+          hash: '9a8252631dbf695216bac0a513113113c734193a2d0b17e64a236482f6d06cd9',
+        },
         rebuild:
-          'https://github.com/starknet-innovation/bramble/blob/898879ff5007d5b9e7c387205341f597de635f09/BUILDING.md',
+          'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/BUILDING.md',
       },
-      version: '0.10.11',
+      version: '0.10.13',
       source: {
         repository: 'https://github.com/starknet-innovation/bramble',
-        commit: '898879ff5007d5b9e7c387205341f597de635f09',
+        commit: '829adb3ddbf090b158e4ce653a135eac1f6cedf2',
       },
       checkedApps: [
         {
@@ -174,7 +178,7 @@ export const strk20: BaseProject = {
           fix: 'Let users set their own discovery service and prover, as Bramble does.',
           source:
             'https://chromewebstore.google.com/detail/dlcobpjiigpikoobohmabehhmhfoodbb',
-          checked: '2026-10-30',
+          checked: '2026-12-21',
         },
         {
           name: 'Xverse extension',
@@ -184,7 +188,7 @@ export const strk20: BaseProject = {
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
-          checked: '2026-12-10',
+          checked: '2026-12-21',
         },
         {
           name: 'Haven web app',
@@ -193,7 +197,7 @@ export const strk20: BaseProject = {
             "Reads the account's balances and transfers through PublicNode's public RPC, with no setting for the user's own node.",
           fix: 'Let users set their own RPC, as Bramble does.',
           source: 'https://go.haven.hn',
-          checked: '2026-11-18',
+          checked: '2026-12-21',
         },
         {
           name: 'OffMarket web app',
@@ -202,7 +206,7 @@ export const strk20: BaseProject = {
             'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on, so FullStory can link them.',
           fix: 'Remove FullStory from the pages that handle private actions.',
           source: 'https://offmarket.cx',
-          checked: '2026-10-30',
+          checked: '2026-12-21',
         },
       ],
     },
@@ -217,9 +221,9 @@ export const strk20: BaseProject = {
             'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.none,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           description:
-            "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
+            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,

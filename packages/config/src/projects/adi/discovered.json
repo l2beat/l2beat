@@ -1,7 +1,7 @@
 {
   "name": "adi",
   "timestamp": 1796919120,
-  "configHash": "0x3774f1aa17c556f9511bb2239aa6e141319a80aec82d83040aa19f57d1b04a1c",
+  "configHash": "0x793aea89c39f5ffb3c4419cd983bed8f7516ff4a80ed6ddda8396046bc7ddcb3",
   "entries": [
     {
       "name": "L1GenesisUpgrade",
@@ -17,7 +17,7 @@
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1795546091,
       "sinceBlock": 26486910,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22": "L1GenesisUpgrade"
       },
@@ -38,6 +38,7 @@
       "sinceTimestamp": 1795546127,
       "sinceBlock": 26486913,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "fflonkVerifier0": "eth:0xc880bf4D956e2c567744D9Dc874007190647099D",
         "fflonkVerifier1": "eth:0x0000000000000000000000000000000000000000",
@@ -111,6 +112,13 @@
       "sinceTimestamp": 1764062519,
       "sinceBlock": 23874898,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x1111111111111111111111111111111111111111",
+          "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
+          "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+          "eth:0xFc8f137EcD3883F49Ae223aD35BF87e238a24ec3"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8",
@@ -218,6 +226,7 @@
         "baseTokenGasPriceMultiplierDenominator": 1,
         "baseTokenGasPriceMultiplierNominator": 1,
         "baseTokenSupportsTotalSupply": true,
+        "chainTypeManagerOwner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "depositsPaused": false,
         "facetAddresses": [
           "eth:0xe699ecCF853Acc0e79a84321Ecb006789C4031E8",
@@ -491,6 +500,12 @@
       "sinceBlock": 23874860,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40",
+          "eth:0x31926DDa7084130eB9A3f06a8AdC74516F954e49",
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0x721Be1A2E996Da13FDd46240e4aB84787e185EF0",
         "$pastUpgrades": [
           [
@@ -604,6 +619,12 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"
+        ],
         "$implementation": "eth:0xB4e6c5C582c391838A275b7412ed3FEc8ec012a5",
         "$pastUpgrades": [
           [
@@ -660,6 +681,7 @@
       "sinceTimestamp": 1764062519,
       "sinceBlock": 23874898,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -699,6 +721,8 @@
       "sinceBlock": 26486922,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x5d7704Cc23718a6528D160fB15ba1C616f3D12fe",
         "$pastUpgrades": [
           [
@@ -730,6 +754,7 @@
       "sinceTimestamp": 1764060395,
       "sinceBlock": 23874721,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -769,6 +794,13 @@
       "sinceBlock": 26486819,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+          "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0x3f5D788205365caFa0a0077C28be93E5fD1363C8",
         "$pastUpgrades": [
           [
@@ -814,6 +846,7 @@
       "sinceTimestamp": 1764061739,
       "sinceBlock": 23874833,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7"
       },
@@ -843,6 +876,10 @@
       "sinceBlock": 26486905,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0xC7729Cb82ee91631Ce185e80eC15B1fC61747B77",
         "$pastUpgrades": [
           [
@@ -876,6 +913,7 @@
       "sinceTimestamp": 1768895063,
       "sinceBlock": 24274577,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "l1DAValidators": [
           {
@@ -923,6 +961,11 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D",
         "$pastUpgrades": [
           [
@@ -980,8 +1023,10 @@
       "sinceTimestamp": 1795546115,
       "sinceBlock": 26486912,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
         "verificationKeyHash": "0xfe26bcecbb6472b26a2bd14ef114111d5f0d9084e6ef2eb2b55055aa18669ae7"
       },
       "fieldMeta": {
@@ -1022,6 +1067,11 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+          "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1"
+        ],
         "$implementation": "eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D",
         "$pastUpgrades": [
           [
@@ -1077,6 +1127,8 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x389dCAFb2F03815a475662839B4e74B52062a0AC",
         "$pastUpgrades": [
           [
@@ -1155,6 +1207,42 @@
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
+      "name": "HypernativeGuard",
+      "address": "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xff772207a977fe0f41c43e68592eef3e79aaaf205a03f623b2f262cd26a50241"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "eth:0x5311cF941042C1A68bA8Cbf60DAD63Ae379a1f53",
+      "sinceTimestamp": 1789552583,
+      "sinceBlock": 25989279,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x95f0c748f60624ddAd536d979993fA23FD86021a"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "activateRevokeTimelockHash": "0x7e8aa166272117ef11c36676b1cddfb109beac9798d5e7556ca26e5b716a45de",
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "disableRevokeTimelockHash": "0x78bc9cd9dc854e470a480f09f8fb4b5d1e3b316f2f0356e03cb6bdf2be0381f5",
+        "DOMAIN_SEPARATOR": "0xfa5283645fb52367f11c834b71ac01e094dd4855edffc74219f007983e0a29d0",
+        "enablePassThroughModeHash": "0xebdaddf327a5ac5d417ea78ab0407e574a8976dc37af4e4d44fd0353249ec4c9",
+        "getPassThroughTimelockBlock": 0,
+        "getPolicyExtensions": [],
+        "getRevokeTimelockBlock": 0,
+        "isPassThroughMode": true,
+        "isPassThroughTimelockTriggered": false,
+        "isRevokeTimelockTriggered": false,
+        "KEEPER_ROLE": "0xfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab",
+        "revokingHash": "0xfe779345925377e9979112c76ee8da7b13e80995f47580abdac09c5db0dffa0a",
+        "safeAddress": "eth:0x95f0c748f60624ddAd536d979993fA23FD86021a"
+      },
+      "implementationNames": {
+        "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D": "HypernativeGuard"
+      }
+    },
+    {
       "name": "ProxyAdmin",
       "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
       "type": "Contract",
@@ -1167,6 +1255,7 @@
       "sinceTimestamp": 1764060395,
       "sinceBlock": 23874721,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95"
       },
@@ -1189,6 +1278,7 @@
       "sinceTimestamp": 1764060383,
       "sinceBlock": 23874720,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "executedCount": 20,
         "minDelay": 259200,
@@ -1232,6 +1322,10 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0x912a3228bA0c813E47D0d4171e51449FE8c41f30",
         "$pastUpgrades": [
           [
@@ -1306,6 +1400,7 @@
       "sinceTimestamp": 1787918987,
       "sinceBlock": 25853648,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -1314,6 +1409,7 @@
           "eth:0xA1B9199081E5B849b998b1148a1d4921adb2A1b1"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D",
         "$threshold": 2,
         "domainSeparator": "0xfa5283645fb52367f11c834b71ac01e094dd4855edffc74219f007983e0a29d0",
         "getChainId": 1,
@@ -1349,6 +1445,11 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+          "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"
+        ],
         "$implementation": "eth:0xb40258c1A2d28d004b366624634e5596d8a7F793",
         "$pastUpgrades": [
           [
@@ -1389,6 +1490,7 @@
       "sinceTimestamp": 1764065627,
       "sinceBlock": 23875154,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -1397,6 +1499,7 @@
           "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xff0f21f1d4e54623674deebba268dd2240bf5e9954e2b33108847c3e6cca5e32",
         "getChainId": 1,
@@ -1430,8 +1533,10 @@
       "sinceTimestamp": 1795546103,
       "sinceBlock": 26486911,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
+        "$stateless": true,
         "verificationKeyHash": "0x6f36a08c517b060fa97308cdb3e23b04842ff839d451a753ec8fae1a5408304a"
       },
       "fieldMeta": {
@@ -1465,6 +1570,8 @@
       "sinceBlock": 23874833,
       "values": {
         "$admin": "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5",
         "$pastUpgrades": [
           [
@@ -1523,6 +1630,10 @@
       "sinceBlock": 23874833,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb"
+        ],
         "$implementation": "eth:0x351e7a12107e43d4D893B4534B192bea14e95C36",
         "$pastUpgrades": [
           [
@@ -1653,6 +1764,12 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ],
         "$implementation": "eth:0x0DCA682400D8D0d651Bb38016d31504EcbFd1c3c",
         "$pastUpgrades": [
           [
@@ -1706,6 +1823,7 @@
       "sinceTimestamp": 1764065627,
       "sinceBlock": 23875154,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -1714,6 +1832,7 @@
           "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x5469e02fce6511dbe7b1de45a128e714e41aba9960aa194baade5f0cf9750fc1",
         "getChainId": 1,
@@ -1740,6 +1859,11 @@
       "sinceTimestamp": 1764060407,
       "sinceBlock": 23874722,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+          "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"
+        ],
         "$immutable": true,
         "ERA_CHAIN_ID": 270,
         "L1_ASSET_ROUTER": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
@@ -1768,7 +1892,7 @@
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1768895063,
       "sinceBlock": 24274577,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0xFB630a206E6D7485cB9DFa929859E1a977F0a211": "BlobsL1DAValidatorZKsyncOS"
       }
@@ -2699,6 +2823,85 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
+    "eth:0x7aB639ACD3270E11C919901beE259F9F3449550D": [
+      "constructor(address _safeAddress, address _keeper)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error AtLeastOneKeeperRequired()",
+      "error CannotRevokeTimelockHashes()",
+      "error InvalidKeeperSignature()",
+      "error KeeperNotFound()",
+      "error OnlyKeeper()",
+      "error OnlyKeeperOrSafe()",
+      "error OnlySafe()",
+      "error PolicyExtensionAlreadyExists()",
+      "error PolicyExtensionNotFound()",
+      "error PolicyExtensionNotValid()",
+      "error TimelockNotCompleted()",
+      "error TimelockNotTriggered()",
+      "error UnapprovedHash()",
+      "error ZeroAddress()",
+      "event HashApproved(bytes32 hash, uint8 hashType)",
+      "event HashRevoked(bytes32 hash, uint8 hashType)",
+      "event PassThroughModeDisabled()",
+      "event PassThroughModeEnabled()",
+      "event PassThroughTimelockActivated(uint256 timestamp)",
+      "event PassThroughTimelockDisabled(uint256 timestamp)",
+      "event PolicyExtensionAdded(address policyExtension)",
+      "event PolicyExtensionRemoved(address policyExtension)",
+      "event RevokeTimelockActivated(uint256 timestamp)",
+      "event RevokeTimelockDisabled(uint256 timestamp)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function DOMAIN_SEPARATOR() view returns (bytes32)",
+      "function KEEPER_ROLE() view returns (bytes32)",
+      "function activatePassThroughTimelock()",
+      "function activateRevokeTimelock()",
+      "function activateRevokeTimelockHash() view returns (bytes32)",
+      "function addPolicyExtension(address _policyExtension)",
+      "function approveFunctionCallHash(bytes32 functionCallTxHash)",
+      "function approveHash(bytes32 txHash)",
+      "function approveNonceFreeHash(bytes32 nonceFreeTxHash)",
+      "function approvedFunctionCallHashes(bytes32 functionCallTxHash) view returns (bool)",
+      "function approvedNonceFreeTxHashes(bytes32 nonceFreeTxHash) view returns (bool)",
+      "function approvedTxHashes(bytes32 txHash) view returns (bool)",
+      "function checkAfterExecution(bytes32, bool)",
+      "function checkTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, address executor) view",
+      "function disablePassThroughMode()",
+      "function disablePassThroughTimelock()",
+      "function disableRevokeTimelock()",
+      "function disableRevokeTimelockHash() view returns (bytes32)",
+      "function enablePassThroughMode()",
+      "function enablePassThroughModeHash() view returns (bytes32)",
+      "function getFunctionCallHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver) pure returns (bytes32)",
+      "function getNonceFreeTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver) pure returns (bytes32)",
+      "function getPassThroughTimelockBlock() view returns (uint256)",
+      "function getPolicyExtensions() view returns (address[])",
+      "function getPrivilegedOperationHash(address to, bytes data, uint8 operation) pure returns (bytes32)",
+      "function getRevokeTimelockBlock() view returns (uint256)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
+      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
+      "function getRoleMembers(bytes32 role) view returns (address[])",
+      "function grantKeeperRole(address _keeper)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function isPassThroughMode() view returns (bool)",
+      "function isPassThroughTimelockTriggered() view returns (bool)",
+      "function isRevokeTimelockTriggered() view returns (bool)",
+      "function removePolicyExtension(address _policyExtension)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeFunctionCallHash(bytes32 functionCallTxHash)",
+      "function revokeHash(bytes32 txHash)",
+      "function revokeKeeperRole(address _keeper)",
+      "function revokeNonceFreeHash(bytes32 nonceFreeTxHash)",
+      "function revokeRole(bytes32 role, address account)",
+      "function revokingHash() view returns (bytes32)",
+      "function safeAddress() view returns (address)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)"
+    ],
     "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217": [
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
       "function changeProxyAdmin(address proxy, address newAdmin)",
@@ -3292,7 +3495,7 @@
     "shared-zk-stack/ChainRegistrationSender": "0x9c034c60d17f05c6ce5bf60a17e402d2233b77439d6c74ff0a8151e8a6e982a3",
     "shared-zk-stack/ChainTypeManager_v31": "0xeb707c1765ac33e7605fed599bfb01e601f8f7c6f233f50f97ddcc240cb69781",
     "shared-zk-stack/CTMDeploymentTracker": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
-    "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
+    "shared-zk-stack/Diamond": "0xcbef20c0ca38bf944aa9a3567ac28ff348daec5e306b1945884d2d80b7bbc65f",
     "shared-zk-stack/L1AssetRouter": "0xc1bb5a7fd2afe6899ca1e9385569467241167cd21964c21604e55e2864b76ab9",
     "shared-zk-stack/L1AssetTracker": "0x2b472b10384f8534765dab6c641085e02a0a0bdcf732d5739e2220694e28077f",
     "shared-zk-stack/L1GenesisUpgrade": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
@@ -3307,7 +3510,7 @@
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
   "usedBlockNumbers": { "ethereum": 26600915 },
-  "permissionsConfigHash": "0x278e6f36ade8deeada466f4fcc2d8af37818bb1f4cb10889ac4a498d8230547c",
+  "permissionsConfigHash": "0xa839630decb485058c0455e1a1daf1559a87071ca07536a342014a71cf43b974",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [
@@ -3519,6 +3722,12 @@
           "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
           "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
           "role": ".owner"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner"
         }
       ]
     },
@@ -3653,6 +3862,18 @@
           "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
           "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
           "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner",
           "via": [
             {
               "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",

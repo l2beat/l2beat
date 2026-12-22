@@ -1,9 +1,35 @@
 import type { OsiLicense } from '@l2beat/config'
 import type { ReactNode } from 'react'
-import { cn } from '~/utils/cn'
+import { CheckIcon } from '~/icons/Check'
+import { ClockIcon } from '~/icons/Clock'
+import { InfoIcon } from '~/icons/Info'
+import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { ResolvedCropEvaluation } from './crops'
 
-/** The findings in full, as the project page lists them. */
+type FindingKind = 'missing' | 'good' | 'info' | 'notReviewed'
+
+const FINDING: Record<FindingKind, { label: string; icon: ReactNode }> = {
+  missing: {
+    label: 'What is missing',
+    icon: <RoundedWarningIcon sentiment="warning" className="size-4" />,
+  },
+  good: {
+    label: "What's good",
+    icon: <CheckIcon className="size-4 fill-none stroke-2 stroke-crop-good" />,
+  },
+  info: {
+    label: 'Additional consideration',
+    icon: <InfoIcon className="size-4 fill-link" />,
+  },
+  notReviewed: {
+    label: 'Not reviewed yet',
+    icon: (
+      <ClockIcon className="size-4 text-secondary [&_path]:stroke-current" />
+    ),
+  },
+}
+
+/** The findings in full, the problems first, each marked by what it means for the rating. */
 export function CropFindings({
   evaluation,
   ossification,
@@ -11,65 +37,62 @@ export function CropFindings({
   evaluation: ResolvedCropEvaluation
   ossification: string[]
 }) {
+  // A property the protocol makes no claim to has nothing to tick off.
+  const pointKind = evaluation.status === 'fullyTransparent' ? 'info' : 'good'
   return (
-    <>
-      <CropSection
-        title="What's good"
-        items={evaluation.points}
-        license={evaluation.license}
-      />
-      <CropSection title="What is missing" items={evaluation.missing} />
-      <CropSection
-        title="Additional considerations"
-        items={evaluation.additionalConsiderations}
-      />
-      <CropSection title="Not reviewed yet" items={evaluation.notReviewed} />
-      <CropSection title="Ossification" items={ossification} />
-    </>
+    <ul className="flex flex-col gap-2 text-pretty text-paragraph-14">
+      {evaluation.missing.map((item) => (
+        <Finding key={item} kind="missing">
+          {item}
+        </Finding>
+      ))}
+      {evaluation.license && (
+        <Finding kind="good">
+          <CropLicenseText license={evaluation.license} />
+        </Finding>
+      )}
+      {evaluation.points.map((item) => (
+        <Finding key={item} kind={pointKind}>
+          {item}
+        </Finding>
+      ))}
+      {evaluation.additionalConsiderations.map((item) => (
+        <Finding key={item} kind="info">
+          {item}
+        </Finding>
+      ))}
+      {/* A measurement and not a strength: a low score belongs here too, so no tick. */}
+      {ossification.length > 0 && (
+        <Finding kind="info">
+          <span className="font-medium">Ossification.</span>{' '}
+          {ossification.join(' ')}
+        </Finding>
+      )}
+      {evaluation.notReviewed.map((item) => (
+        <Finding key={item} kind="notReviewed">
+          <span className="font-medium">Not reviewed yet:</span> {item}
+        </Finding>
+      ))}
+    </ul>
   )
 }
 
-/** The standing caveat for a crop - see `CropDefinition.note`. */
-export function CropNote({
-  note,
-  className,
+function Finding({
+  kind,
+  children,
 }: {
-  note: string | undefined
-  className?: string
+  kind: FindingKind
+  children: ReactNode
 }) {
-  if (!note) {
-    return null
-  }
-  return <p className={cn('mt-1.5 text-secondary', className)}>{note}</p>
-}
-
-function CropSection({
-  title,
-  items,
-  license,
-}: {
-  title: string
-  items: string[]
-  /** Rendered as the first bullet. */
-  license?: OsiLicense | undefined
-}) {
-  if (!license && items.length === 0) {
-    return null
-  }
+  const { label, icon } = FINDING[kind]
   return (
-    <>
-      <p className="mt-3 font-medium text-[12px] text-primary">{title}</p>
-      <ul className="mt-1 flex flex-col gap-1">
-        {license && (
-          <CropBullet>
-            <CropLicenseText license={license} />
-          </CropBullet>
-        )}
-        {items.map((item) => (
-          <CropBullet key={item}>{item}</CropBullet>
-        ))}
-      </ul>
-    </>
+    <li className="flex gap-2 text-primary">
+      <span title={label} className="mt-0.5 flex size-4 shrink-0">
+        <span aria-hidden>{icon}</span>
+        <span className="sr-only">{label}: </span>
+      </span>
+      <span>{children}</span>
+    </li>
   )
 }
 

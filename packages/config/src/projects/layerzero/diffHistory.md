@@ -1,3 +1,253 @@
+Generated with discovered.json: 0x205faf7202d5dd4825ceea45bf96efd00eeabf73
+
+# Diff at Tue, 22 Dec 2026 08:14:51 GMT:
+
+- id: 9668160e
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1795438904
+- current timestamp: 1797890880
+
+## Description
+
+- The rsETH adapter is owned by a timelock with a 10d delay, which is also its LayerZero delegate. Changes to its peers, DVNs and libraries wait 10d. The former owner, a 6/10 Safe, is the only proposer and canceller.
+- The Canary DVN has a new signer (1/1).
+
+## Watched changes
+
+```diff
+    contract EndpointV2 (eth:0x1a44076050125825900e736c501f859c50fE728c) [layerzero/EndpointV2] {
+    +++ description: Part of the LayerZero messaging protocol. OApp owners or their delegates can configure custom verification- (message libraries) and execution settings here.
++++ description: The address delegated by the rsETH OFT adapter to configure its LayerZero endpoint settings.
+      values.rsETHAdapterDelegate:
+-        "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"
++        "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1"
+    }
+```
+
+```diff
+    contract RsETHOFTAdapter (eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3) [layerzero/OFTAdapter] {
+    +++ description: An OApp in the LayerZero protocol that adapts an existing ERC20 token into the OFT standard. Its owner can configure peers and LayerZero security settings for connected routes.
+      values.owner:
+-        "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d"
++        "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1"
+    }
+```
+
+```diff
+    contract Canary DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.getSigners.0:
+-        "eth:0x6d695bDb416274d37fb877f5f46A3F20c9343D80"
++        "eth:0x6a2FD45C6d6070Ed25e5cd7d7142b9a54AfEbA5A"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb3696a817D01C8623E66D156B6798291fa10a46d) [GnosisSafe] {
+    +++ description: None
+      values.$members.4:
+-        "eth:0x3392fd462d9710Fbf3A5703818b9920C119DC080"
++        "eth:0xB93fc6823EF3EA58F20Cb1d67e68ED46FD8Bc2b1"
+      values.$members.8:
+-        "eth:0x61f45F63e06aa0DAE039BcFDa2c4Aab017441Ee7"
++        "eth:0x27F1F5EAD369D989e339d6315122878C338CB051"
+      values.$members.10:
+-        "eth:0x746d6a9f789999799AE7f5d62Aa70422F86826b6"
+      values.multisigThreshold:
+-        "6 of 11 (55%)"
++        "6 of 10 (60%)"
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x1a44076050125825900e736c501f859c50fE728c","description":"manage all settings of the LZ crosschain security stack for the respective OApp: change libraries, DVN configs etc.","role":".rsETHAdapterDelegate","via":[{"address":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","delay":864000}]}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","description":"cancel queued transactions.","role":".Canceller"}
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","description":"propose transactions.","role":".Proposer"}
+      receivedPermissions.0.via:
++        [{"address":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","delay":864000}]
+      receivedPermissions.0.role:
+-        ".rsETHAdapterDelegate"
++        ".timelockAdminAC"
+      receivedPermissions.0.description:
+-        "manage all settings of the LZ crosschain security stack for the respective OApp: change libraries, DVN configs etc."
++        "update the minimum delay and manage all access control roles of the timelock."
+      receivedPermissions.0.from:
+-        "eth:0x1a44076050125825900e736c501f859c50fE728c"
++        "eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1"
+      receivedPermissions.1.via:
++        [{"address":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","delay":864000}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1","delay":864000,"role":".Proposer"}]
+    }
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$members.1:
+-        "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c"
++        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
+      values.$members.2:
+-        "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e"
++        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
+      values.$members.7:
+-        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
++        "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9"
+      values.$members.8:
+-        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
++        "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract RsETHOFTAdapter Timelock (eth:0x49bD9989E31aD35B0A62c20BE86335196A3135B1) [scroll/L1Timelock]
+    +++ description: A timelock with access control. The current minimum delay is 10d. Proposals that passed their minimum delay can be executed by anyone.
+```
+
+## Source code changes
+
+```diff
+.../layerzero/.flat/RsETHOFTAdapter Timelock.sol   | 1466 ++++++++++++++++++++
+ 1 file changed, 1466 insertions(+)
+```
+
+Generated with discovered.json: 0x9db77d5f38b724cce7a07b79ac8167f7277444e6
+
+# Diff at Mon, 14 Dec 2026 17:53:02 GMT:
+
+- id: 39b32ea3
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1795438904
+- current timestamp: 1795438904
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438904 (main branch discovery), not current.
+
+```diff
+    contract Executor (eth:0x173272739Bd7Aa6e4e214714048a9fE699453059) [N/A] {
+    +++ description: Upgradeable contract referenced as an executor by LayerZero message libraries. Its current implementation is unverified, so execution and fee handling cannot be checked against source.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EndpointV2 (eth:0x1a44076050125825900e736c501f859c50fE728c) [layerzero/EndpointV2] {
+    +++ description: Part of the LayerZero messaging protocol. OApp owners or their delegates can configure custom verification- (message libraries) and execution settings here.
+      values.$bytecodeAddresses:
++        ["eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"]
+    }
+```
+
+```diff
+    contract BlockedMessageLib (eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862) [layerzero/BlockedMessageLib] {
+    +++ description: Simple LayerZero library that blocks all messages if selected.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Horizen DVN (eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LayerZero DVN (eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ReadLib1002 (eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D) [layerzero/ReadLib1002] {
+    +++ description: LayerZero library used to read state from remote blockchains.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract RsETHOFTAdapter (eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3) [layerzero/OFTAdapter] {
+    +++ description: An OApp in the LayerZero protocol that adapts an existing ERC20 token into the OFT standard. Its owner can configure peers and LayerZero security settings for connected routes.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Canary DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Netherming DVN (eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb3696a817D01C8623E66D156B6798291fa10a46d) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SendUln302 (eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1) [layerzero/SendUln302] {
+    +++ description: Send Library used by LayerZero, defining the protocol/execution of sent messages.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ReceiveUln302 (eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2) [layerzero/ReceiveUln302] {
+    +++ description: LayerZero-deployed receive library, defining the validation of received messages.
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
+    }
+```
+
 Generated with discovered.json: 0xee001b84c0e8a6d14f5cf2ca8d877d65e70fdda2
 
 # Diff at Mon, 07 Dec 2026 10:11:05 GMT:

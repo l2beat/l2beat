@@ -14,11 +14,9 @@
       "ignoreDiscovery": true
     },
     "eth:0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852": {
-      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"]
-    },
-    "eth:0x97e8B3e46a251A657A56CEe8c24E4C0F1864be64": {
+      "ignoreInWatchMode": ["permissionedGamesTotal", "gameCount"],
       "fields": {
-        "proposer": {
+        "proposerFromDGF": {
           "permissions": [
             {
               "type": "interact",
@@ -26,7 +24,7 @@
             }
           ]
         },
-        "challenger": {
+        "challengerFromDGF": {
           "permissions": [
             {
               "type": "interact",

@@ -1,6 +1,6 @@
 {
   "name": "grvt",
-  "timestamp": 1795691813,
+  "timestamp": 1797503539,
   "configHash": "0x2084c1e51035868baf0c9a414d9ff9295ca19404533437794a0eacdebaec6748",
   "entries": [
     {
@@ -21,6 +21,7 @@
       "sinceTimestamp": 1794547991,
       "sinceBlock": 26403974,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x736258fdd7dc998A1180333AFec1C045868EAcdf",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -51,6 +52,8 @@
       "sinceBlock": 24782027,
       "values": {
         "$admin": "eth:0x421a3f9b8665174B4FcF5fD4A9012B79be457f51",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xF1d59A0D1eC7C0B66B9E04bCAE0130302b3c599C",
         "$pastUpgrades": [
           [
@@ -99,6 +102,7 @@
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "$beacon": "eth:0x829bD0cA27893de561fdb173DDBcb8B6f40f7bF6",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xE6b3bFDcDaB61c9522D8CC43f5Db4Ccee304A4c1",
         "$pastUpgrades": [
           [
@@ -138,7 +142,7 @@
         "positionBreakdown": [
           {
             "token": "eth:0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
-            "amount": "1498571247686685907659843",
+            "amount": "1242316553081685907659843",
             "kind": 0
           },
           {
@@ -171,8 +175,8 @@
           "eth:0xE1753F2e00940cC31213dd92013cF019DFE4ca1d"
         ],
         "swapsPaused": false,
-        "totalExposure": 18277120198706,
-        "totalExposureStrict": 18277120198706,
+        "totalExposure": 18027199715581,
+        "totalExposureStrict": 18027199715581,
         "tvlTokens": [
           "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
           "eth:0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
@@ -220,6 +224,8 @@
       "sinceBlock": 24782004,
       "values": {
         "$admin": "eth:0x2B19C664F7b1D389A6a9d483acd283098613D84A",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xac2b5c60Fc27fB47333f0416F8F2dAe600Ee50fb",
         "$pastUpgrades": [
           [
@@ -268,6 +274,7 @@
       "sinceTimestamp": 1775013371,
       "sinceBlock": 24782004,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -294,6 +301,10 @@
       "sinceBlock": 23397515,
       "values": {
         "$admin": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"
+        ],
         "$implementation": "eth:0x26C45Df28dABb4DC43fC980913C0501cBC3D69F2",
         "$pastUpgrades": [
           [
@@ -378,6 +389,7 @@
       "sinceTimestamp": 1782104147,
       "sinceBlock": 25370882,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "authorizedVaults": ["eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45"],
         "authorizedWithdrawers": [
@@ -412,6 +424,7 @@
       "sinceTimestamp": 1729305923,
       "sinceBlock": 20996715,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -424,12 +437,13 @@
           "eth:0x9A4484BBDae765A84c802Cf0A4777D8b16AB1270"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x595c085e1d2c5de315ddc014fe37e43279cdbccafa1bf9295d15b850b2d57550",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 98,
+        "nonce": 100,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -451,6 +465,8 @@
       "sinceBlock": 21313725,
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x8319feDe99061C6723c86D366a903e8fa3a0f541",
         "$pastUpgrades": [
           [
@@ -507,6 +523,7 @@
       "sinceTimestamp": 1775013647,
       "sinceBlock": 24782027,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -540,6 +557,7 @@
       "sinceTimestamp": 1775013563,
       "sinceBlock": 24782020,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -614,6 +632,8 @@
       "sinceBlock": 26306312,
       "values": {
         "$admin": "eth:0x8196Df3c158E67963021e869e972d2c2254Ed485",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xD73adD2f6253C465c92584bAe8a1419dd3c49e91",
         "$pastUpgrades": [
           [
@@ -709,6 +729,7 @@
       "sinceTimestamp": 1785559379,
       "sinceBlock": 25657701,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -721,6 +742,7 @@
           "eth:0x293d3512083507664Ee5EDe44c0477f600e3A3BE"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x78127ead45fe7340f431e1854f946a33a5b92d95144f7e724bc14b5503d1d22d",
         "getChainId": 1,
@@ -756,6 +778,7 @@
       "sinceTimestamp": 1730797559,
       "sinceBlock": 21120440,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -805,6 +828,7 @@
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "$beacon": "eth:0xb0a45B7336550665e3A59901E383b7d08a617C01",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0x7E0ee1A4AF682C50293676a381b854bA8F66165B",
         "$pastUpgrades": [
           [
@@ -827,19 +851,19 @@
         "positionBreakdown": [
           {
             "token": "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a",
-            "amount": 49693296,
+            "amount": 49774124,
             "kind": 0
           }
         ],
-        "totalExposure": 49693296,
-        "totalExposureStrict": 49693296,
+        "totalExposure": 49774124,
+        "totalExposureStrict": 49774124,
         "tvlTokens": [
           "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
           "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a"
         ],
         "vault": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
         "vaultToken": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
-        "withdrawableExposure": 49693296
+        "withdrawableExposure": 49774124
       },
       "implementationNames": {
         "eth:0x646123424BEcBF14a7542bc44340AdB241BA32b3": "BeaconProxy",
@@ -857,6 +881,10 @@
       "sinceBlock": 25745038,
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0xd932BE3129d0D92A9032686734d0661f0250C33D"
+        ],
         "$implementation": "eth:0xd932BE3129d0D92A9032686734d0661f0250C33D",
         "$pastUpgrades": [
           [
@@ -886,7 +914,7 @@
       "deployerAddress": "eth:0x428F188b7590453C0481a613Fb7f81AE5894e579",
       "sinceTimestamp": 1793372051,
       "sinceBlock": 26306298,
-      "values": { "$immutable": true },
+      "values": { "$bytecodeAddresses": [], "$immutable": true },
       "implementationNames": {
         "eth:0x68b7e779b0219401ec1959067a30597b34E0de56": "Bootstrap"
       }
@@ -905,6 +933,9 @@
       "sinceTimestamp": 1793372219,
       "sinceBlock": 26306312,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89"
+        ],
         "$immutable": true,
         "registry": "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89"
       },
@@ -935,6 +966,7 @@
       "sinceTimestamp": 1793372219,
       "sinceBlock": 26306312,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x736258fdd7dc998A1180333AFec1C045868EAcdf",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -979,6 +1011,7 @@
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "$beacon": "eth:0xC7df7afF67830D7169ee4824f9FC1Da06521A7a8",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xca831CA00A0D8D47c5A8b99a22b1503392C24f3C",
         "$pastUpgrades": [
           [
@@ -1003,18 +1036,18 @@
         "positionBreakdown": [
           {
             "token": "eth:0xE1753F2e00940cC31213dd92013cF019DFE4ca1d",
-            "amount": "10700856744215151716697624",
+            "amount": "6186529310703636133999120",
             "kind": 0
           },
           {
             "token": "eth:0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
-            "amount": 10000000000,
+            "amount": 727000000000,
             "kind": 1
           }
         ],
         "sGhoToken": "eth:0xE1753F2e00940cC31213dd92013cF019DFE4ca1d",
-        "totalExposure": 10951404268103,
-        "totalExposureStrict": 10951404268103,
+        "totalExposure": 6347768493855,
+        "totalExposureStrict": 6347768493855,
         "tvlTokens": [
           "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
           "eth:0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
@@ -1024,7 +1057,7 @@
         "vault": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
         "vaultToken": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "vaultTokenDecimals": 6,
-        "withdrawableExposure": 10951404268103
+        "withdrawableExposure": 6347768493855
       },
       "implementationNames": {
         "eth:0x89D76f493AECaEe10caBbC1a67dbdC92E947b85E": "BeaconProxy",
@@ -1050,7 +1083,11 @@
       "deployerAddress": "eth:0x043DA37F21c4C83b97b546724c75600c2D0C9E16",
       "sinceTimestamp": 1739108927,
       "sinceBlock": 21809358,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0x907b30407249949521Bf0c89A43558dae200146A": "ValidiumL1DAValidator"
       },
@@ -1077,6 +1114,11 @@
       "sinceBlock": 26403974,
       "values": {
         "$admin": "eth:0x0516f36192d16D8EaeEED4a541810f50218E97f4",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89",
+          "eth:0x727D6B4503C07afe7a90A2CfEFEacCd889B3274B"
+        ],
         "$implementation": "eth:0x414f3BD3B2F6eE7bbCc9692D5Eed06BAEdE10946",
         "$pastUpgrades": [
           [
@@ -1102,20 +1144,32 @@
           },
           "OPERATOR_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952"]
+            "members": [
+              "eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952",
+              "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205"
+            ]
           },
           "REBALANCER_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952"]
+            "members": [
+              "eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952",
+              "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205"
+            ]
           }
         },
         "axcessVaultList": ["eth:0x3Ad29b602a7AB3A15b9D7C74324C83Fe9e705b11"],
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "initialized": true,
-        "operator": ["eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952"],
+        "operator": [
+          "eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952",
+          "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205"
+        ],
         "paused": false,
         "pauser": [],
-        "rebalancer": ["eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952"],
+        "rebalancer": [
+          "eth:0x0AaBB14Da51F3c2ddB678A73f71239760fc9e952",
+          "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205"
+        ],
         "registry": "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89"
       },
       "fieldMeta": {
@@ -1148,13 +1202,14 @@
       "sinceTimestamp": 1751879327,
       "sinceBlock": 22866325,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "executedCount": 60,
+        "executedCount": 61,
         "minDelay": 0,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "scheduledShadowCount": 0,
-        "scheduledTransparentCount": 60,
+        "scheduledTransparentCount": 61,
         "securityCouncil": "eth:0x0000000000000000000000000000000000000000"
       },
       "fieldMeta": {
@@ -1250,6 +1305,14 @@
       "sinceBlock": 24782001,
       "values": {
         "$admin": "eth:0xF57Be7cB5B1c5e37fDb19DdF8E5A359A5e381575",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x0A3Ba8bF3Ee44E5234d8D2426926F0FA7891e16D",
+          "eth:0x0f469B779b17422D0Df92223018b32B4d1Fa46e0",
+          "eth:0x9758D37c55ccC6997319BA9a6C33af3B50183217",
+          "eth:0x9a41c2a824004aa9a80eAd4FAc5f0a5a2679Ecdd",
+          "eth:0xc4E55Ad2325954b7cF29ba7CaB5e23d0AcE1e09b"
+        ],
         "$implementation": "eth:0x1f9D91f85fdeC6A2dE1AE0612CbD0242D4CdacCF",
         "$pastUpgrades": [
           [
@@ -1367,35 +1430,35 @@
           ],
           "statuses": [
             {
-              "idle": 914705999,
+              "idle": 0,
               "strategy": 1302837281,
-              "total": 2217543280,
+              "total": 1302837281,
               "skippedStrategies": 0
             },
             {
               "idle": 0,
-              "strategy": 49740438,
-              "total": 49740438,
+              "strategy": 49821342,
+              "total": 49821342,
               "skippedStrategies": 0
             },
             {
               "idle": 0,
-              "strategy": 10000000000,
-              "total": 10000000000,
+              "strategy": 727000000000,
+              "total": 727000000000,
               "skippedStrategies": 0
             },
             {
               "idle": 0,
-              "strategy": "26869275872421903484925096",
-              "total": "26869275872421903484925096",
+              "strategy": "22354948438910387902226592",
+              "total": "22354948438910387902226592",
               "skippedStrategies": 0
             },
             { "idle": 0, "strategy": 0, "total": 0, "skippedStrategies": 0 },
             { "idle": 0, "strategy": 0, "total": 0, "skippedStrategies": 0 },
             {
               "idle": 0,
-              "strategy": "2639719925318385079838515",
-              "total": "2639719925318385079838515",
+              "strategy": "2383465230713385079838515",
+              "total": "2383465230713385079838515",
               "skippedStrategies": 0
             }
           ]
@@ -1455,6 +1518,7 @@
       "sinceTimestamp": 1786587911,
       "sinceBlock": 25743092,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1517,6 +1581,15 @@
       "sinceBlock": 26306662,
       "values": {
         "$admin": "eth:0xf311e82885d51425cd6798eD44AF3b8FA7DF03F6",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1E320cA83d359D3b6E825c50935AED0953fbEb4E",
+          "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89",
+          "eth:0x817E902EDf38200114d35189bd7Af319B6F647f7",
+          "eth:0xdd7dd3b5076Cf89440d05585FF56d246386207BE",
+          "eth:0xe28E94D684f03b161cdd0F18E4E31ba3979CED44",
+          "eth:0xfEB516d9D946dD487A9346F6fee11f40C6945eE4"
+        ],
         "$implementation": "eth:0x28F188A3b89f24B838D0a6e37c7602b5F319DbAF",
         "$pastUpgrades": [
           [
@@ -1622,6 +1695,14 @@
       "sinceBlock": 21313725,
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x0646563696d616c73206D757374206265203e203",
+          "eth:0x130c481D1BdAd95B881b9bDd08185B1b1bDDd959",
+          "eth:0x1d985D5B1d0818995858DBDb881B9BDD081cd95d",
+          "eth:0x726567697374727920686173206e6F20636f6465",
+          "eth:0x7661756C7420626561636f6e206973207A65726f"
+        ],
         "$implementation": "eth:0x8bc3249fEc4f61440Af91Ea2F3506F156039297C",
         "$pastUpgrades": [
           [
@@ -1728,6 +1809,13 @@
       "sinceTimestamp": 1731379871,
       "sinceBlock": 21168735,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x1111111111111111111111111111111111111111",
+          "eth:0x4a9928907Fa80dd3c0cFBd2d30BF44160F092714",
+          "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
+          "eth:0xc16161C7f704388285fE58db287F6216a350dAFA"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -1875,6 +1963,7 @@
         "baseTokenGasPriceMultiplierDenominator": 1,
         "baseTokenGasPriceMultiplierNominator": 1,
         "baseTokenSupportsTotalSupply": true,
+        "chainTypeManagerOwner": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
         "depositsPaused": false,
         "facetAddresses": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -2012,7 +2101,7 @@
           "eth:0x907b30407249949521Bf0c89A43558dae200146A",
           1
         ],
-        "getFirstUnprocessedPriorityTx": 5412,
+        "getFirstUnprocessedPriorityTx": 5544,
         "getL2BootloaderBytecodeHash": "0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37",
         "getL2DefaultAccountBytecodeHash": "0x010005d9ae0fb8ab4bc73a1b9934c344139a2ea02894394fe79633cdd0463f29",
         "getL2EvmEmulatorBytecodeHash": "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60",
@@ -2021,7 +2110,7 @@
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getPriorityQueueSize": 0,
-        "getPriorityTreeRoot": "0x8c236136d65298862816aea7e4b2603d686af26bd8f8021df0f7b188ebbe6c80",
+        "getPriorityTreeRoot": "0x6f5fb6ef2152507230be14ac2f59f90a1b19b391b5ae5bc66500b84d23a1beda",
         "getPriorityTreeStartIndex": 440,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 141733920768,
@@ -2029,13 +2118,13 @@
         "getRollupDAManager": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
         "getSemverProtocolVersion": [0, 33, 0],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 136069,
-        "getTotalBatchesExecuted": 136031,
-        "getTotalBatchesVerified": 136060,
-        "getTotalBlocksCommitted": 136069,
-        "getTotalBlocksExecuted": 136031,
-        "getTotalBlocksVerified": 136060,
-        "getTotalPriorityTxs": 5412,
+        "getTotalBatchesCommitted": 142985,
+        "getTotalBatchesExecuted": 142946,
+        "getTotalBatchesVerified": 142971,
+        "getTotalBlocksCommitted": 142985,
+        "getTotalBlocksExecuted": 142946,
+        "getTotalBlocksVerified": 142971,
+        "getTotalPriorityTxs": 5544,
         "getTransactionFilterer": "eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a",
         "getVerifier": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
         "getVerifierParams": {
@@ -2143,6 +2232,7 @@
       "sinceTimestamp": 1730964035,
       "sinceBlock": 21134244,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "minDelay": 0,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
@@ -2176,6 +2266,7 @@
       "values": {
         "$admin": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "$beacon": "eth:0x829bD0cA27893de561fdb173DDBcb8B6f40f7bF6",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xE6b3bFDcDaB61c9522D8CC43f5Db4Ccee304A4c1",
         "$pastUpgrades": [
           [
@@ -2253,8 +2344,8 @@
           "eth:0xE1753F2e00940cC31213dd92013cF019DFE4ca1d"
         ],
         "swapsPaused": false,
-        "totalExposure": 1318786954435,
-        "totalExposureStrict": 1318786954435,
+        "totalExposure": 1321633618923,
+        "totalExposureStrict": 1321633618923,
         "tvlTokens": [
           "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
           "eth:0x96F6eF951840721AdBF46Ac996b59E0235CB985C",
@@ -2304,6 +2395,7 @@
       "sinceTimestamp": 1793376431,
       "sinceBlock": 26306662,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x736258fdd7dc998A1180333AFec1C045868EAcdf",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -2326,6 +2418,7 @@
       "sinceTimestamp": 1775013335,
       "sinceBlock": 24782001,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
@@ -2334,6 +2427,11 @@
       "implementationNames": {
         "eth:0xF57Be7cB5B1c5e37fDb19DdF8E5A359A5e381575": "ProxyAdmin"
       }
+    },
+    {
+      "address": "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205",
+      "type": "EOA",
+      "proxyType": "EOA"
     }
   ],
   "abis": {
@@ -3946,14 +4044,14 @@
     "grvt/UpgradeAuthority": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "grvt/YieldRecipientTreasury": "0x4190868e223c0dd5ed5dd5e5f6ec517c93399fb182c38a0fe67c45634d6fe15a",
     "shared-zk-stack/ChainAdmin": "0x8be9e939e27d818ead1d430f9f603f4143a5f3d809e6f287aa3d463e5a8f5b8b",
-    "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
+    "shared-zk-stack/Diamond": "0xcbef20c0ca38bf944aa9a3567ac28ff348daec5e306b1945884d2d80b7bbc65f",
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f",
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26499017 },
-  "permissionsConfigHash": "0x2c38ceda442823c801c9d76fc249bc3a0cb1095ec38c569074881e87d056a80e",
+  "usedBlockNumbers": { "ethereum": 26649480 },
+  "permissionsConfigHash": "0x6736b731b2cd3563177a0683da2f30fecbe61a8a212b093cbe8e95f3ba38ba09",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba"
   },
   "permissions": {
     "eth:0x0516f36192d16D8EaeEED4a541810f50218E97f4": {
@@ -4021,18 +4119,6 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "allocate the funds of the GRVTL1TreasuryVault to whitelisted strategies and withdraw them back to the vault.",
           "role": ".allocator"
@@ -4048,14 +4134,6 @@
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "pause allocations to strategies, yield harvests and bridging to GRVT in the GRVTL1TreasuryVault.",
           "role": ".pauser"
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "delay": 172800,
-          "role": ".Executor"
         }
       ]
     },
@@ -4228,6 +4306,33 @@
         },
         {
           "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin",
@@ -4381,6 +4486,15 @@
         },
         {
           "permission": "upgrade",
+          "from": "eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner",
+          "via": [
+            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
+          ]
+        },
+        {
+          "permission": "upgrade",
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "role": "admin",
           "via": [
@@ -4425,6 +4539,18 @@
           "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
           "description": "cancel queued transactions.",
           "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+              "delay": 172800
+            }
+          ]
         },
         {
           "permission": "interact",
@@ -4616,6 +4742,12 @@
         },
         {
           "permission": "act",
+          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
+          "delay": 172800,
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "act",
           "from": "eth:0x6308ee1Ebdb8D5E60bB88D3EA3b56CE326193e7D",
           "role": ".owner"
         },
@@ -4628,7 +4760,7 @@
           "permission": "act",
           "from": "eth:0xcAc7375CaA2A8E3024Cd8FB44309ee3246e9B0d3",
           "delay": 259200,
-          "role": ".Executor"
+          "role": ".Proposer"
         },
         {
           "permission": "act",
@@ -4662,18 +4794,6 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "allocate the funds of the GRVTL1TreasuryVault to whitelisted strategies and withdraw them back to the vault.",
           "role": ".allocator"
@@ -4695,14 +4815,6 @@
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "description": "pause allocations to strategies, yield harvests and bridging to GRVT in the GRVTL1TreasuryVault.",
           "role": ".pauser"
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
-          "delay": 172800,
-          "role": ".Executor"
         }
       ]
     },
@@ -5114,9 +5226,33 @@
         },
         {
           "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "change the veto threshold, all delays, the veto guardian, the veto override role and the timelock, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x397558336796b6BD704946C4da1A7885e00a28f7",
+          "description": "add and remove council members by minting and burning their seats.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc",
+          "description": "change the veto governor, all delays and the proposal threshold, and make arbitrary calls as this contract.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E",
+          "description": "upgrade the chain's Diamond proxy facets and verifier via ChainTypeManager.executeUpgrade.",
+          "role": ".chainTypeManagerOwner"
         }
       ]
     },
@@ -5136,6 +5272,22 @@
           "permission": "upgrade",
           "from": "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0xF7fE6d207CFA4622aCB05B11CC2f718956839205": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xa9e3AE58880702e02513225BC911d51781C60938",
+          "description": "bridge the compartment's funds to its vault on GRVT.",
+          "role": ".rebalancer"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xa9e3AE58880702e02513225BC911d51781C60938",
+          "description": "deposit the compartment's funds into its listed Axcess loan vaults and withdraw them back to the compartment.",
+          "role": ".operator"
         }
       ]
     },
@@ -5272,6 +5424,53 @@
         }
       ]
     },
+    "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "description": "start (queue) upgrades.",
+          "role": ".L2_PROTOCOL_GOVERNOR",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "role": ".Executor"
+        }
+      ]
+    },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
         {
@@ -5327,55 +5526,41 @@
         }
       ]
     },
-    "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
+    "zksync:0x5850cb2858e9c6CAE0EB9bD940531F6108b320fc": {
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "description": "start (queue) upgrades.",
-          "role": ".L2_PROTOCOL_GOVERNOR",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "cancel queued transactions.",
-          "role": ".Canceller"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "execute transactions that are ready.",
-          "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "propose transactions.",
-          "role": ".Proposer"
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "submit protocol upgrade proposals, which pass unless they are vetoed, and execute the passed ones.",
+          "role": ".COUNCIL"
         }
-      ],
+      ]
+    },
+    "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B": {
       "directlyReceivedPermissions": [
         {
-          "permission": "act",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "role": ".Executor"
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC"
         }
       ]
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "veto protocol upgrade proposals before and during the veto period.",
+          "role": ".vetoGuardian"
+        },
         {
           "permission": "interact",
           "from": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf",
@@ -5413,6 +5598,61 @@
           "delay": 259200,
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
+        }
+      ]
+    },
+    "zksync:0xfE93c81F5D761cFf1587565E25b25692f1C08718": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zksync:0x1A5386b85B18D431d7C1aa1BD51322B93b4f1cB4",
+          "description": "revive a vetoed protocol upgrade proposal within 14d after its veto period ends.",
+          "role": ".vetoOverrideRole",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "description": "manage all access control roles and change the minimum delay.",
+          "role": ".timelockAdminAC",
+          "via": [
+            {
+              "address": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+              "delay": 86400
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zksync:0x6094EE26c7c3f1b6B8DBf5B575aFf136D4C9970B",
+          "delay": 86400,
+          "role": ".Executor"
         }
       ]
     }

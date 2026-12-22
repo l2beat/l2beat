@@ -47,7 +47,7 @@ export const moneroCakeWallet: BaseProject = {
       ],
       socialMedia: ['https://x.com/cakewallet', 'https://x.com/monero'],
       other: [
-        'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/PRIVACY.md',
+        'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/PRIVACY.md',
         'https://changenow.io/faq/kyc-aml',
         'https://kycnot.me/service/trocador',
       ],
@@ -64,14 +64,14 @@ export const moneroCakeWallet: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'Cake_Wallet_v6.5.4-arm64-v8a.apk',
-          hash: 'f9eee98888b432df7069e8756b8a6655767e467dfb2f7f5ebb4fa0b90d4cd2b4',
+          file: 'Cake_Wallet_v6.7.0-arm64-v8a.apk',
+          hash: 'cf0f85fd1f4d1bd2bd288cec46b522b575a23f4cee5c87e5df263bc5eee9dede',
         },
       },
-      version: '6.5.4',
+      version: '6.7.0',
       source: {
         repository: 'https://github.com/cake-tech/cake_wallet',
-        commit: 'ae2765659afce6b353d20504830b81198b2fc5e2',
+        commit: '4d7e5174139b25f47b0b2f2c86e8078b867e6c32',
       },
       checkedApps: [
         {

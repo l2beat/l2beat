@@ -1,12 +1,13 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 
 export async function getAggregatedInteropSnapshotTimestamp(): Promise<
   UnixTime | undefined
 > {
   if (env.MOCK) {
-    return UnixTime.toStartOf(UnixTime.now(), 'hour')
+    return getMockNow()
   }
   const db = getDb()
 

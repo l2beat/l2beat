@@ -1,3 +1,968 @@
+Generated with discovered.json: 0x1b7e11596b705e8abbda7bbb65698d6947d2d213
+
+# Diff at Wed, 16 Dec 2026 10:02:15 GMT:
+
+- id: 7a12d7c3
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@31604b7973b7c4917eda64df96e5bc9d29e7e20a block: 1796886520
+- current timestamp: 1797415233
+
+## Description
+
+The ConfidentialSwap market maker 0xD872…30fe is a plain EOA without an EIP-7702 delegation.
+
+## Watched changes
+
+```diff
+    EOA (eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe) {
+    +++ description: None
+      sourceHashes:
+-        ["0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"]
+      proxyType:
+-        "EIP7702 EOA"
++        "EOA"
+      values:
+-        {"$implementation":"eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B","delegationManager":"eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3","DOMAIN_VERSION":"1","eip712Domain":{"fields":"0x0f","name":"EIP7702StatelessDeleGator","version":"1","chainId":1,"verifyingContract":"eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe","salt":"0x0000000000000000000000000000000000000000000000000000000000000000","extensions":[]},"entryPoint":"eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032","getDeposit":0,"getDomainHash":"0x453a77b4f2a960fc023491780a7e261b19f544175efb54278e7c77c888c70542","getNonce":0,"NAME":"EIP7702StatelessDeleGator","PACKED_USER_OP_TYPEHASH":"0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18","VERSION":"1.3.0"}
+    }
+```
+
+Generated with discovered.json: 0x76cae9517d981964391a9e565e968d56341f2dba
+
+# Diff at Mon, 14 Dec 2026 23:01:33 GMT:
+
+- id: d02230a0
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@934f50394679a1b29bc972d1e45171ed2ab96d54 block: 1796886520
+- current timestamp: 1796886520
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886520 (main branch discovery), not current.
+
+```diff
+    contract RoxcUSDCDepositBatcher (eth:0x084fd3a517D6DaE1f8E3E5481b65107fd7e5eEc1) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xB1B18Ad1F16D744c470cb6B09Cb826AfFcc9EB30","eth:0xc207d3f66537D7F66456808379A0E560cF20Da36","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract VaultBatcherConfidentialRouter (eth:0x11c6Acfd368DDFAB97d15649eB8043C0197fac4C) [zama/VaultBatcherConfidentialRouter] {
+    +++ description: Ownerless router that splits one confidential deposit or redemption across several vault batchers. It accepts only wrappers listed in the ConfidentialTokenWrappersRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0xeb5015fF021DB115aCe010f23F55C2591059bBA0"]
+    }
+```
+
+```diff
+    contract PendleUSDCDepositBatcher (eth:0x1B731EC615165094Ec4d695b0a1c8eE31366Cf84) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x55C1B6e461a6334B567bAF0FEb5D728715446f05","eth:0xb6e5299fc56053DD5440104Fd6Fd2A3CD064edbC","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialSteakUSDTWrapper (eth:0x1F6A937119c0c34Db0a2c4F000386a3BfD4A9e73) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDCpRedeemBatcher (eth:0x2B5eB25dA24dcd00A825487c60401F9736091006) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x2ebBd099f66b0ca94DD82B4c06fe3eEf6AFf853c","eth:0x5dc53a23AdC9f2Bed98de6F59F7F309a7c71FF2B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract RoxUSDCyDepositBatcher (eth:0x2dEAFB36F3B118d434CDE4708e8350eae918724d) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x4FCCF8046FB7FB7AB76321BD39C27453e396B88f","eth:0xE0181090c22579B6A217f1522cbf8c9f1F0C1965","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDCpWrapper (eth:0x2ebBd099f66b0ca94DD82B4c06fe3eEf6AFf853c) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract BbqTGBPRedeemBatcher (eth:0x2FB51a8fe20D9cc830b9CA5251f8d845eb5BAAa7) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762","eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9","eth:0xbeeffABcd0dB09589Dd21854aa760C52aB4bf04F"]
+    }
+```
+
+```diff
+    contract ZamaDeFiGovCore (eth:0x31bBD7a242A38372DE92CA304fE29C12C90A382C) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
+    }
+```
+
+```diff
+    contract BbqUSDCDepositBatcher (eth:0x321C9AaB1390100f6e7fE1735a928ec0F16252f0) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x501b014f86a73A7199E00cB31C0e9565Ac51e51B","eth:0xbeeff2C5bF38f90e3482a8b19F12E5a6D2FCa757","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract SteakcUSDCDepositBatcherV1 (eth:0x324EA89FD3784036673BfE6Ffee2334A088F40Cc) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ZamaDeFiMultisig (eth:0x37c8bfa303f173350eefCB6D4a995E68FFbdF3FD) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
+    }
+```
+
+```diff
+    contract ConfidentialBridge (eth:0x38Ee554f5D9018e802814fD3A1EAF0BE904537C7) [zama/ConfidentialBridge] {
+    +++ description: LayerZero application that moves ciphertext handles between FHEVM host chains. A sender needs ACL rights on every handle it sends, and the receiving bridge derives new handles on its chain. The bridge holds no tokens and exchanges messages only with the peers its owner sets. Its owner is always the ACL owner.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x1a44076050125825900e736c501f859c50fE728c","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe1ABa6e9a34832B65E30662800a9b4C3D8A91591"]
+    }
+```
+
+```diff
+    contract SteakcUSDCRedeemBatcher (eth:0x3a906d6509EB4171Ee9fC71D083fb1638BaF083D) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract HCULimit (eth:0x3b4da65e45Fda2CAa0285A735ab4361a44F171E2) [zama/ZamaHCULimit_v0_5_0] {
+    +++ description: Tracks and enforces per-transaction and per-block homomorphic computation unit limits for FHEVM operation requests. v0.3.0 adds pricing for the fheSum and fheIsIn operations. v0.5.0 adds a computation allowlist: while it is activated, FHE operations revert for callers that are not listed.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xE1d75FC9dA3a7d11a32a4FE2Ac94fBFD8335d8B9","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract RoxcUSDCRedeemBatcher (eth:0x43e8f7B280B19637d2A7e3008657282AaF2C0E4b) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xB1B18Ad1F16D744c470cb6B09Cb826AfFcc9EB30","eth:0xc207d3f66537D7F66456808379A0E560cF20Da36","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SteakcUSDCRedeemBatcherV2 (eth:0x4Ad6368aD783644F1BB780F0A0F00cD77ca06400) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialYzPRVTWrapper (eth:0x4Ee9f7127989cACE1929217190C098b7499e8d4E) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDCsRedeemBatcher (eth:0x4f555b54842E609bA62843E0Ab4Ff184A436772e) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x77F8207ee451441336538bA07a2F425780dED8DB","eth:0xA2EAaD0D586cF9FD73bb2c09cF6A7E3e187D68cd","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialRoxUSDCyWrapper (eth:0x4FCCF8046FB7FB7AB76321BD39C27453e396B88f) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialBbqUSDCWrapper (eth:0x501b014f86a73A7199E00cB31C0e9565Ac51e51B) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract PAPYRedeemBatcher (eth:0x52FfC3Aa2372D42d1cB413C0E36659ffF1e58EC1) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x9ABb8f3dC2863B1F108DeD7ea41902fEF6732A8c","eth:0xB344e331A3cDa61D329fb3Cca2Be5942da87c418","eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2"]
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDTpWrapper (eth:0x63a60aCC304b84eF829b263f28e7b636Bf77d45A) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialSteakcUSDCWrapper (eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69E55790880d0ABa56E48Ee1f7fc3834b0F5c223) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SteakcUSDCDepositBatcherV2 (eth:0x6e05F3bE50c7890Ba10B30e9492b20683d5cC707) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract Staking (Coprocessor) (eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8) [zama/ProtocolStaking] {
+    +++ description: Staking contract that escrows ZAMA, issues non-transferable staked voting tokens, and mints protocol rewards to eligible stakers at a configurable reward rate.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xABb3D8698401d955B2342c0487C5e5b5F50f5620","eth:0xeaBD906bE5E72F1a7949c8DC5E7Fb047Db7E7EAE"]
+    }
+```
+
+```diff
+    contract ConfidentialSatcUSDCWrapper (eth:0x724E28b71C689B005fC245E047487a892c68bDB2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDTsDepositBatcher (eth:0x7320830992a924e6D2f3D3E9A74fbd103E9A20AE) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x500aE64100D7DbDb640531085C2F5d40cDC8930D","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbaC6DeDf2C10D6D381F9DBd9EFd69D93FfCef50B"]
+    }
+```
+
+```diff
+    contract SteakUSDTDepositBatcher (eth:0x737F4558c0cC7C29b56dd13c34B68e967C91E399) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x1F6A937119c0c34Db0a2c4F000386a3BfD4A9e73","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbeef003C68896c7D2c3c60d363e8d71a49Ab2bf9"]
+    }
+```
+
+```diff
+    contract ConfidentialXAUTWrapper (eth:0x73cc9aF9d6BEFdb3c3fAf8a5E8c05Cb95FdaEEf1) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialFAUSDeWrapper (eth:0x76A3f985315aAc9789Cb5BF8A5bb83BFF55FD5a6) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract KMSVerifier (eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03) [zama/ZamaKMSVerifier_v0_4_0] {
+    +++ description: Ethereum host-chain verifier for public decryption results produced through the Zama Gateway Decryption contract. Since v0.3.0 it is a stateless proof checker: KMS signer sets and thresholds are read from the ProtocolConfig contract, and confidential token wrappers accept a decrypted value when it is signed by the threshold of the current or any explicitly selected non-destroyed KMS context. v0.4.0 also accepts proofs whose extra data names a key epoch beside the KMS context.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x920E494Dda62C2e07fdc23434c6B5084C218da43","eth:0xD8236B57394f90726b26aB25D38CeAC776E1a7C4","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDCsWrapper (eth:0x77F8207ee451441336538bA07a2F425780dED8DB) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDTsRedeemBatcher (eth:0x79e621c35B93329bbB6F06D9635981B9a5f4a255) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x500aE64100D7DbDb640531085C2F5d40cDC8930D","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbaC6DeDf2C10D6D381F9DBd9EFd69D93FfCef50B"]
+    }
+```
+
+```diff
+    contract SteakUSDTRedeemBatcher (eth:0x7Afb2CD6D41C379e3d8B46f206346b63A67F4d43) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x1F6A937119c0c34Db0a2c4F000386a3BfD4A9e73","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbeef003C68896c7D2c3c60d363e8d71a49Ab2bf9"]
+    }
+```
+
+```diff
+    contract BbqUSDCRedeemBatcher (eth:0x807C367dA7B9228643b06390e199E33ccA7Cc533) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x501b014f86a73A7199E00cB31C0e9565Ac51e51B","eth:0xbeeff2C5bF38f90e3482a8b19F12E5a6D2FCa757","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialBbqUSDTWrapper (eth:0x80Ae7dbCe3c1696d3eeD04Ec8348c3C432322273) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialZAMAWrapper (eth:0x80CB147Fd86dC6dEe3Eee7e4Cee33d1397d98071) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmcWBTCRedeemBatcher (eth:0x83540Af3adFc4d3133139D57D4BAB17828902F05) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x3d5EcCb62974178236A768A7ef14D3ce468Fbe91","eth:0xF921A5B0634f4236B21A4e948317abf9a2E86B6f","eth:0xd86aE89C089B380f064Fe01899B4071F1eb6Bb3d"]
+    }
+```
+
+```diff
+    contract ConfidentialBRONWrapper (eth:0x85dE671c3bec1aDeD752c3Cea943521181C826bc) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDCsDepositBatcher (eth:0x87356ade88315aed3aC61B42caCC3a263730B1BD) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x77F8207ee451441336538bA07a2F425780dED8DB","eth:0xA2EAaD0D586cF9FD73bb2c09cF6A7E3e187D68cd","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialPENDLEWrapper (eth:0x8900123F7e17709C1D80eda1E611A9503Cf1B3df) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x8c0E2c46F96756C49DBd6723F4C57a03a254B4B0) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ConfidentialSwap (eth:0x8Fe22dC7e624c02b1805d41E09741490E1018C01) [zama/ConfidentialSwap] {
+    +++ description: Request-for-quote protocol for swaps between confidential tokens. A maker escrows an encrypted intent that hides the real order among candidate orders, whitelisted market makers quote every candidate in a sealed-bid auction, and the revealed winner settles within the settlement window or the maker reclaims the escrow.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x02Bd05802bD1A47A50b385cBe63925D0E06bb192","eth:0x47C4312c32cF51FCdCF59043A10Fb5FDD943D948","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xC4C5B59C61f248aD7FfD06473CAF317EF2adabc3","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D","eth:0xf675538991Bc8Dacd4CEA94eff33e38A164DDF10"]
+    }
+```
+
+```diff
+    contract SteakcUSDCRedeemBatcherV1 (eth:0x96Cd3Faa7483783Ac2Eb715f6333361500F1eec9) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x97E18544e156724E4076945F10c288ecBBC94e54) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ArmUSDTpRedeemBatcher (eth:0x99384d982399a9D890873E402EC04DEE7dad8737) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x63a60aCC304b84eF829b263f28e7b636Bf77d45A","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xBf29043164660C60A2a72Cd15FFe2304e87B6838"]
+    }
+```
+
+```diff
+    contract ConfidentialPAPYWrapper (eth:0x9ABb8f3dC2863B1F108DeD7ea41902fEF6732A8c) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract SteakcUSDCDepositBatcher (eth:0xA07c00A3b955B805B3Ea76b086f95a3e793715D5) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458","eth:0xbEEF00A59B577423653A1526c7009bdE103F542B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialFcUSDTWrapper (eth:0xA28A369Df348ac232E4DAF7B0Ef90280d8707D7F) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialPPLUSWrapper (eth:0xa7B2F4C31e71E4cD95e457EcbBaF4F7710AE3D2C) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialTGBPWrapper (eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmcWBTCDepositBatcher (eth:0xAC82e75FBA31122c1FEb575ebc371aA2EF78604D) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x3d5EcCb62974178236A768A7ef14D3ce468Fbe91","eth:0xF921A5B0634f4236B21A4e948317abf9a2E86B6f","eth:0xd86aE89C089B380f064Fe01899B4071F1eb6Bb3d"]
+    }
+```
+
+```diff
+    contract ConfidentialUSDTWrapper (eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract FAUSDeDepositBatcher (eth:0xae09d50C6B6E91D9FBE50D168eA6567759e930f8) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x32401B9fb79065Bc15949DE0BD43927492f02F0C","eth:0x76A3f985315aAc9789Cb5BF8A5bb83BFF55FD5a6","eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2"]
+    }
+```
+
+```diff
+    contract ConfidentialRoxcUSDCWrapper (eth:0xB1B18Ad1F16D744c470cb6B09Cb826AfFcc9EB30) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ZamaGovCore (eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
+    }
+```
+
+```diff
+    contract ConfidentialPendleUSDCWrapper (eth:0xb6e5299fc56053DD5440104Fd6Fd2A3CD064edbC) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialBbqTGBPWrapper (eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDTsWrapper (eth:0xbaC6DeDf2C10D6D381F9DBd9EFd69D93FfCef50B) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract PauserSet (eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C) [zama/ZamaPauserSet] {
+    +++ description: Maintains the pauser account set used in pause-control checks.
+      values.$bytecodeAddresses:
++        ["eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract ZamaGovMultisigB (eth:0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
+    }
+```
+
+```diff
+    contract FcUSDTDepositBatcher (eth:0xbEbee65445dAD2F31628ADd14535fd0B3fC915b4) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xA28A369Df348ac232E4DAF7B0Ef90280d8707D7F","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xb48C056C5608bA2Ee4cD94AF2bF4b1F25295Bd7e"]
+    }
+```
+
+```diff
+    contract ConfidentialNOPALWrapper (eth:0xBf8E1DBD6564dccCCB81A23438a92794E129ECFf) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x84B425c6A3089c5f47B62c85F2EcdC48De1751B8","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ACL (eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6) [zama/ZamaACL_v0_5_0] {
+    +++ description: Ethereum host-chain access-control registry for encrypted handles, storing handle allowances and delegation state for ciphertext references. Its public-decryption and user-delegation events are mirrored into the Gateway MultichainACL by coprocessor consensus. Since v0.4.0 users can delegate user decryption of their handles across all app contracts at once via a wildcard delegation. Since v0.5.0 the ConfidentialBridge can grant transient access to handles like the FHEVMExecutor, and an account can record a cutoff that invalidates its earlier decryption signatures, which no contract here reads.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x2E198C41b17D421F02506193110Da50EC181776e","eth:0x38Ee554f5D9018e802814fD3A1EAF0BE904537C7","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C"]
+    }
+```
+
+```diff
+    contract ConfidentialEEARNWrapper (eth:0xCB3435eB17c3E78c79DF5896462fb85DFe640cd5) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract InputVerifier (eth:0xCe0FC2e05CFff1B719EFF7169f7D80Af770c8EA2) [zama/ZamaInputVerifier] {
+    +++ description: Ethereum host-chain verifier for encrypted input attestations produced by the Zama Gateway InputVerification contract. The FHEVMExecutor calls it before accepting user-provided ciphertext handles.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0xc4a1a1BaE73ca6aceb2FAa62ce08BfAbCd2323b6","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract ArmUSDCpDepositBatcher (eth:0xd26F1546e7aFD5881F132967637957416802865A) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x2ebBd099f66b0ca94DD82B4c06fe3eEf6AFf853c","eth:0x5dc53a23AdC9f2Bed98de6F59F7F309a7c71FF2B","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract FcUSDTRedeemBatcher (eth:0xd2f3f554F995c12e2BfE5E155397cB6272643744) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xA28A369Df348ac232E4DAF7B0Ef90280d8707D7F","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xb48C056C5608bA2Ee4cD94AF2bF4b1F25295Bd7e"]
+    }
+```
+
+```diff
+    contract PendleUSDCRedeemBatcher (eth:0xD671b562fdecE574da12295D1680F6a7a0af2963) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x55C1B6e461a6334B567bAF0FEb5D728715446f05","eth:0xb6e5299fc56053DD5440104Fd6Fd2A3CD064edbC","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ProtocolConfig (eth:0xD8236B57394f90726b26aB25D38CeAC776E1a7C4) [zama/ZamaProtocolConfig_v0_2_0] {
+    +++ description: Ethereum host-chain registry of KMS node sets, per-context thresholds, and context lifecycle, introduced in the v0.3.0 KMSVerifier upgrade. A KMS context snapshots node transaction senders and signers; the four per-context thresholds (public decryption, user decryption, key generation, MPC) can be retuned by the ACL owner for any live context, including the current one. Since v0.2.0 a context the ACL owner defines starts pending: it activates only after all of its own node transaction senders and n - t transaction senders of the previous committee confirm it, and all of its signers attest the reshared keys of its first epoch. The same owner can instead store a context as active at once through mirrorKmsContextAndEpoch, a path written for replica chains that nothing disables on Ethereum. Older contexts remain selectable for public decryption proofs until destroyed. Expected enclave measurements (PCR values) are emitted with a new context and hashed into its anchor, and no contract checks them.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x4b66f6cA0Aeab874d0c1824A92A19384cB7A69B2","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract FHEVMExecutor (eth:0xD82385dADa1ae3E969447f20A3164F6213100e75) [zama/ZamaFHEVMExecutor_v0_6_0] {
+    +++ description: FHEVM executor that accepts encrypted operation requests, accounts for computation usage, and stores ciphertext handles for operation results. v0.5.0 rejects plaintext scalar operands and trivial-encryption inputs that do not fit their FHE type, checks division by zero in the shared binary-operation path, and adds a checkHandleType view that asserts the type of an initialized handle. v0.6.0 adds the fheMulDiv operation.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x43Bc564dFFcc50610ac78E3D5334328436b8fD8F","eth:0xCe0FC2e05CFff1B719EFF7169f7D80Af770c8EA2"]
+    }
+```
+
+```diff
+    contract ConfidentialWBTCWrapper (eth:0xd86aE89C089B380f064Fe01899B4071F1eb6Bb3d) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialWETHWrapper (eth:0xda9396b82634Ea99243cE51258B6A5Ae512D4893) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract BbqUSDTDepositBatcher (eth:0xe1Bc291CF6fD71173dB73D58f1b25fC371B9Aa6D) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x80Ae7dbCe3c1696d3eeD04Ec8348c3C432322273","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbeeff07d991C04CD640DE9F15C08ba59c4FEDEb7"]
+    }
+```
+
+```diff
+    contract PAPYDepositBatcher (eth:0xe396FD82a7Aa2F89C16505c1AD46e91F3bc7d3b0) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x9ABb8f3dC2863B1F108DeD7ea41902fEF6732A8c","eth:0xB344e331A3cDa61D329fb3Cca2Be5942da87c418","eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2"]
+    }
+```
+
+```diff
+    contract ZamaGovMultisigA (eth:0xE43c73aAb2b6aBBad6d0461997ce1cfea5ABe66f) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FAUSDeRedeemBatcher (eth:0xE7761e3864b077728cafE4E18e9c8C23B6F896D0) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x32401B9fb79065Bc15949DE0BD43927492f02F0C","eth:0x76A3f985315aAc9789Cb5BF8A5bb83BFF55FD5a6","eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2"]
+    }
+```
+
+```diff
+    contract ConfidentialUSDCWrapper (eth:0xe978F22157048E5DB8E5d07971376e86671672B2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract Staking (KMS) (eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab) [zama/ProtocolStaking] {
+    +++ description: Staking contract that escrows ZAMA, issues non-transferable staked voting tokens, and mints protocol rewards to eligible stakers at a configurable reward rate.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xABb3D8698401d955B2342c0487C5e5b5F50f5620","eth:0xeaBD906bE5E72F1a7949c8DC5E7Fb047Db7E7EAE"]
+    }
+```
+
+```diff
+    contract ConfidentialAUSDWrapper (eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ConfidentialTokenWrappersRegistry (eth:0xeb5015fF021DB115aCe010f23F55C2591059bBA0) [zama/ConfidentialTokenWrappersRegistry] {
+    +++ description: Registry for Zama confidential token wrappers.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xA989D32d7348e0Da8145C6282E839dfC4DB8954f"]
+    }
+```
+
+```diff
+    contract ConfidentialRe7coUSDCWrapper (eth:0xeFA9c986810E848aB3284dE7D19884E3096CC0E0) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract KMSGeneration (eth:0xf102cC9A9D2174630c394f5b7B7D63104E348daa) [zama/ZamaKMSGeneration_v0_2_0] {
+    +++ description: Orchestrates FHE key and CRS generation on the Ethereum host chain, taking over the workflows removed from the Gateway KMSGeneration in v0.5.0. The ACL owner triggers and aborts generations; KMS node transaction senders registered in ProtocolConfig submit EIP-712-signed responses that activate a key or CRS once the ProtocolConfig key-generation threshold is reached. v0.2.0 binds each request to the current KMS context and epoch and lists the completed key and CRS ids.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x206372734469676573742c627974657320657874","eth:0xD8236B57394f90726b26aB25D38CeAC776E1a7C4","eth:0xa31991Fb9123C0f836c45b03D2724D00641b95e6","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6"]
+    }
+```
+
+```diff
+    contract RoxUSDCyRedeemBatcher (eth:0xf18Ad9F94a7EA994FdCbC5fD5C5Da326a341d8a8) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x4FCCF8046FB7FB7AB76321BD39C27453e396B88f","eth:0xE0181090c22579B6A217f1522cbf8c9f1F0C1965","eth:0xe978F22157048E5DB8E5d07971376e86671672B2"]
+    }
+```
+
+```diff
+    contract ConfidentialArmcWBTCWrapper (eth:0xF921A5B0634f4236B21A4e948317abf9a2E86B6f) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract ArmUSDTpDepositBatcher (eth:0xFb21951F291E742f24aB4F5c0c11e7BC8864142A) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x63a60aCC304b84eF829b263f28e7b636Bf77d45A","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xBf29043164660C60A2a72Cd15FFe2304e87B6838"]
+    }
+```
+
+```diff
+    contract BbqUSDTRedeemBatcher (eth:0xFc659Fa98AC62970cAe2C594Be32fe4F8b844Ea3) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0x80Ae7dbCe3c1696d3eeD04Ec8348c3C432322273","eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50","eth:0xbeeff07d991C04CD640DE9F15C08ba59c4FEDEb7"]
+    }
+```
+
+```diff
+    contract ConfidentialNvHOMEWrapper (eth:0xFcAbd11434e98cEDB57e4B3416189f600A509E2E) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x14e609595474874Dd6b6128376E336EfADfdBE37","eth:0x50157CFfD6bBFA2DECe204a89ec419c23ef5755D","eth:0x6737F17e31cf26a1b62fb0362acC5a16CB156F49","eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03","eth:0x89420269f61e4db00545cd99da0aEcA7fF0912f9","eth:0x901F8942346f7AB3a01F6D7613119Bca447Bb030","eth:0x92C920834Ec8941d2C77D188936E1f7A6f49c127","eth:0xAB0075E77fe06083f52bdf10e2ccDB3712483057","eth:0xCD1D89E311bce4C8DEa9a0857a0c9A4E153D4041","eth:0xD82385dADa1ae3E969447f20A3164F6213100e75","eth:0xD99Cb9Fc3c42c87f2A4A12e8Fd60318d6bDdf985","eth:0xbE0E383937d564D7FF0BC3b46c51f0bF8d5C311A","eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA","eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6","eth:0xe3a9105a3a932253A70F126eb1E3b589C643dD24","eth:0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D"]
+    }
+```
+
+```diff
+    contract BbqTGBPDepositBatcher (eth:0xfD899e481C7349d107005feFb1d19F33923b481A) [zama/VaultBatcherConfidential] {
+    +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
+      values.$bytecodeAddresses:
++        ["eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762","eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9","eth:0xbeeffABcd0dB09589Dd21854aa760C52aB4bf04F"]
+    }
+```
+
+```diff
+    contract MultichainACL (zama:0x055d9FD50a612A9027716ec8db663E7D68562468) [zama/MultichainACL] {
+    +++ description: Gateway-side ACL mirror that records coprocessor consensus for host-chain public decryption permissions, account handle allowances, and delegated user-decryption access. For Ethereum, it mirrors ACL events emitted by the L1 ACL contract registered in GatewayConfig.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract Decryption (zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) [zama/Decryption_v0_6_0] {
+    +++ description: Gateway contract that orchestrates public and user decryption requests and checks committed ciphertext material. Each request pins a KMS context at request time (explicitly through extraData or the then-current context) and rejects unknown or destroyed contexts; responses must reference the pinned context. Requests recorded before v0.5.0 fall back to the context declared by each response. KMS nodes enforce host-chain ACL state offchain, and Ethereum KMSVerifier verifies public results against this contract's EIP-712 domain. v0.6.0 adds a unified user decryption request that covers direct and delegated access: the contract checks its format and no signature, and leaves the signature and ACL checks to the KMS nodes.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract KMSGeneration (zama:0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3) [zama/KMSGeneration_v0_5_0] {
+    +++ description: View-only gateway contract retaining historical queries for previously generated FHE keys and CRS materials. All state-changing key-generation, CRS-generation, PRSS, and key-resharing workflows were removed in v0.5.0 after their move to Ethereum.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract SafeL2 (zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE) [GnosisSafe] {
+    +++ description: Gateway owner Safe. Its LayerZero governance module is outside the Zama Gateway protocol surface covered here.
+      values.$safeGuard:
++        "zama:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProtocolPayment (zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) [zama/ProtocolPayment] {
+    +++ description: Gateway fee contract that charges ZAMA fees for encrypted input verification, public decryption, and user decryption requests, then forwards the collected fees to the configured fee burner sender.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract InputVerification (zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287) [zama/InputVerification_v0_5_0] {
+    +++ description: Gateway contract that receives encrypted input verification requests from registered and enabled host chains, collects coprocessor responses, and emits a threshold-signed attestation once coprocessor consensus is reached. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single response finalizes verification or rejection and the attestation carries only its signature. Ethereum InputVerifier verifies attestations against this contract's EIP-712 domain.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract CiphertextCommits (zama:0xd82cF70FC102028cd01acB87D0E107780ae4F41F) [zama/CiphertextCommits_v0_5_0] {
+    +++ description: Gateway contract that stores ciphertext and SNS ciphertext digests after coprocessor consensus, allowing decryption requests to reference committed ciphertext material. Digests referencing unregistered or disabled host chains are rejected. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single submission commits the material on its own.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract GatewayConfig (zama:0xDE537Be194777A56f8B19d14079E6a78249390ab) [zama/GatewayConfig_v0_7_0] {
+    +++ description: Central configuration contract for the Zama Gateway. A KMS context snapshots node transaction senders, signers, and workflow thresholds; the owner can create new contexts, retune the thresholds of any live context, and destroy non-current contexts, which immediately invalidates them for decryption. Registered host chains can be disabled, re-enabled, or removed by the owner. Since v0.7.0 the owner can designate a priority coprocessor transaction sender whose single response finalizes coprocessor consensus in InputVerification and CiphertextCommits, making the coprocessor majority threshold inert, and coprocessor set and threshold updates are applied live without pausing InputVerification.
+      values.$adminProvenance:
++        "ownerFallback"
+    }
+```
+
 Generated with discovered.json: 0x1d0f3778bd5808335981f1284e453bb348c12526
 
 # Diff at Thu, 10 Dec 2026 07:10:09 GMT:

@@ -7,6 +7,10 @@
     "owner": {
       "permissions": [
         {
+          "type": "upgrade",
+          "description": "upgrade the GatewayMinter implementation."
+        },
+        {
           "type": "interact",
           "description": "configure supported tokens, mint authorities, attestation signers, pauser, denylister, and transfer ownership."
         }

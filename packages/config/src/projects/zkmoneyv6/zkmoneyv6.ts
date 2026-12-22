@@ -61,6 +61,15 @@ const susdsUnderlying = getTokenByAddress(
     ),
   ).toString(),
 )
+const wethPortal = discovery.getContract('OxidePortal_WETH')
+const wethUnderlying = getTokenByAddress(
+  ChainSpecificAddress.address(
+    discovery.getContractValue<ChainSpecificAddress>(
+      'OxidePortal_WETH',
+      'UNDERLYING',
+    ),
+  ).toString(),
+)
 const steakUsdcPortal = discovery.getContract('OxidePortal_steakUSDC')
 const steakUsdcUnderlying = getTokenByAddress(
   ChainSpecificAddress.address(
@@ -75,6 +84,9 @@ for (const name of [
   'OxidePortal',
   'OxidePortal_sUSDS',
   'OxidePortal_steakUSDC',
+  'OxidePortal_AZTEC',
+  'OxidePortal_WETH',
+  'OxidePortal_WBTC',
 ]) {
   assert(
     !discovery.getContractValue<boolean>(name, '_$frozen'),
@@ -230,6 +242,14 @@ const susdsDepositRate = discovery.getContractValueBigInt(
   'OxidePortal_sUSDS',
   'RATE',
 )
+const wethDepositLimit = discovery.getContractValueBigInt(
+  'OxidePortal_WETH',
+  'GLOBAL_LIMIT',
+)
+const wethDepositRate = discovery.getContractValueBigInt(
+  'OxidePortal_WETH',
+  'RATE',
+)
 
 /** [deposit address factory, beneficiary fee, sweep tip] */
 type FactoryFees = [ChainSpecificAddress, string | number, string | number]
@@ -264,6 +284,7 @@ function factoryFees(portalAddress: ChainSpecificAddress, factory: string) {
 const daiDeposit = factoryFees(portal.address, 'DepositSIPAFactory')
 const daiRegistration = factoryFees(portal.address, 'RegistrationSIPAFactory')
 const susdsDeposit = factoryFees(susdsPortal.address, 'DepositSIPAFactory')
+const wethDeposit = factoryFees(wethPortal.address, 'DepositSIPAFactory')
 
 const descriptionValues = {
   transactionAmountCap: formatToken(transactionAmountCap),
@@ -279,6 +300,19 @@ const descriptionValues = {
   susdsDepositRefillTime: formatSeconds(
     Number(susdsDepositLimit / susdsDepositRate),
     { fullUnit: true },
+  ),
+  wethTransactionAmountCap: formatToken(
+    discovery.getContractValueBigInt('OxidePortal_WETH', 'TX_AMOUNT_CAP'),
+    wethUnderlying,
+  ),
+  wethDepositLimit: formatToken(wethDepositLimit, wethUnderlying),
+  wethDepositRefillTime: formatSeconds(
+    Number(wethDepositLimit / wethDepositRate),
+    { fullUnit: true },
+  ),
+  wethDepositFee: formatToken(
+    wethDeposit.beneficiaryFee + wethDeposit.sweepTip,
+    wethUnderlying,
   ),
   depositFee: formatToken(daiDeposit.beneficiaryFee + daiDeposit.sweepTip),
   registrationSweepFee: formatToken(
@@ -472,7 +506,7 @@ export const zkmoneyv6: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger on Aztec Network for DAI payments and sUSDS savings, with funds escrowed on Ethereum.',
+      'A shielded ledger on Aztec Network for DAI payments, sUSDS savings and ETH holdings, with funds escrowed on Ethereum.',
     detailedDescription: readProjectMarkdown(
       'zkmoneyv6',
       'detailedDescription',
@@ -516,6 +550,10 @@ export const zkmoneyv6: BaseProject = {
       address: steakUsdcPortal.address,
       tokens: [steakUsdcUnderlying.symbol],
     }),
+    discovery.getEscrowDetails({
+      address: wethPortal.address,
+      tokens: [wethUnderlying.symbol],
+    }),
   ],
   tvsInfo: {
     associatedTokens: [],
@@ -525,22 +563,22 @@ export const zkmoneyv6: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'zk.money Desktop',
-      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.28',
+      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33',
       since: '2026-10-28',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'zkmoney-desktop-linux-x86_64.AppImage',
-          hash: '3a999e4e858e3c96f885edc6a56375de4d1de1e93bad920ab9dfe2ed3b8e848f',
+          hash: 'c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5',
         },
         rebuild:
-          'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/.github/workflows/release-web-wallet-desktop.yml',
+          'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml',
       },
-      version: '0.1.28',
+      version: '0.1.33',
       source: {
         repository: 'https://github.com/aztec-labs-eng/zkmoney',
-        commit: '3fa62ef61175532564790cbecbfd73e97d9bc4e1',
+        commit: '9213be557b5ebe906f739a0dac3032f38d554070',
       },
       checkedApps: [
         {
@@ -550,7 +588,7 @@ export const zkmoneyv6: BaseProject = {
             "Runs whatever code Aztec Labs' server sends on each visit, so a changed build could read the user's viewing keys.",
           fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
           source: 'https://wallet.zk.money',
-          checked: '2026-11-18',
+          checked: '2026-12-21',
         },
       ],
     },

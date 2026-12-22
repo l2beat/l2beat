@@ -1,3 +1,175 @@
+Generated with discovered.json: 0xb5a31030de399451685f59917635d67d0415dd3f
+
+# Diff at Thu, 17 Dec 2026 14:15:45 GMT:
+
+- id: 7c71d6c8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Move `AxelarGateway`, `AxelarServiceGovernance`, and `AxelarAuthWeighted` into shared `axelar/*` templates (adding `Gateway.pauser` and `AxelarServiceGovernance.operator` permissions) so `axelar` and `immutablezkevm` share one model.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [axelar/AxelarAuthWeighted] {
+    +++ description: Weighted validator signature verification module used by the Axelar Gateway.
+      template:
++        "axelar/AxelarAuthWeighted"
+      description:
++        "Weighted validator signature verification module used by the Axelar Gateway."
+    }
+```
+
+```diff
+    contract Gateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [axelar/AxelarGateway] {
+    +++ description: Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation.
+      template:
++        "axelar/AxelarGateway"
+      description:
++        "Cross-chain gateway contract that verifies validator-signed commands through its authModule and allows governance to upgrade its implementation."
+    }
+```
+
+```diff
+    EOA (eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","description":"pause or unpause the Gateway without delay, or transfer the pauser role.","role":".pauser"}
+    }
+```
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [axelar/AxelarServiceGovernance] {
+    +++ description: Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator.
+      receivedPermissions.0.description:
+-        "upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance."
++        "upgrade the Gateway after the governance timelock or immediately via executeOperatorProposal once a proposal is approved."
+      template:
++        "axelar/AxelarServiceGovernance"
+      description:
++        "Governance executor that receives cross-chain proposals from the governance chain and executes them after the configured minimum timelock delay or immediately through the operator."
+    }
+```
+
+```diff
+    EOA (eth:0xc8a8399c3D1207f4e109673be7047604737c1D56) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525","description":"execute approved proposals immediately via executeOperatorProposal without waiting for the timelock, or transfer operatorship.","role":".operator"}]
+    }
+```
+
+Generated with discovered.json: 0x778176d29341a8e95a97ad321bc536c7d2d65966
+
+# Diff at Mon, 14 Dec 2026 23:36:43 GMT:
+
+- id: ce160201
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","description":"upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.","role":".governance"}]
+    }
+```
+
+Generated with discovered.json: 0x5cff60c395065cf8457a4f62deb966937b95515d
+
+# Diff at Mon, 14 Dec 2026 17:52:42 GMT:
+
+- id: d5645e3d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC","eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b"]
+    }
+```
+
+```diff
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Gateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960","eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0","eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"]
+    }
+```
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"]
+    }
+```
+
+```diff
+    contract AxelarGasServiceOperators (eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenDeployer (eth:0xb28478319B64f8D47e19A120209A211D902F8b8f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Multisig (eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xe9c9d12f845b3af72f258e14383a764ec47a665b
 
 # Diff at Mon, 07 Dec 2026 10:10:13 GMT:

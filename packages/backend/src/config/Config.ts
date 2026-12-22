@@ -15,6 +15,7 @@ import type { createRemoteJWKSet } from 'jose'
 import type { DefiTvlConfig } from '../modules/defi-tvl/types'
 import type { GasFeesConfig } from '../modules/gas-fees/types'
 import type { LiquidStakingConfig } from '../modules/liquid-staking/types'
+import type { PostQuantumConfig } from '../modules/post-quantum/types'
 import type { PrivacyConfig } from '../modules/privacy/types'
 import type {
   AmountConfig,
@@ -43,6 +44,7 @@ export interface Config {
   readonly defiTvl: DefiTvlConfig | false
   readonly liquidStaking: LiquidStakingConfig | false
   readonly gasFees: GasFeesConfig | false
+  readonly postQuantum: PostQuantumConfig | false
   readonly trackedTxsConfig: TrackedTxsConfig | false
   readonly activity: ActivityConfig | false
   readonly updateMonitor: UpdateMonitorConfig | false
@@ -158,6 +160,7 @@ export interface ActivityConfigProject {
   activityConfig: ProjectActivityConfig
   /** Stores the blocks at the head of its EVM chain as they come, for live views */
   followHead: boolean
+  explorerUrl: string | undefined
 }
 
 export interface MetricsAuthConfig {
@@ -220,6 +223,13 @@ export interface NotificationsConfig {
   readonly ethereumBlobs:
     | {
         discordWebhookUrl: string
+      }
+    | false
+  /** Checked hourly, about the standards the UOPS counter does not read */
+  readonly uops:
+    | {
+        discordWebhookUrl: string
+        backofficeEnvironment: DeploymentEnvironment
       }
     | false
 }

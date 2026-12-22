@@ -1,3 +1,480 @@
+Generated with discovered.json: 0x8f0d963d09ee53fb39cbb9332dde9e5dd74d8a93
+
+# Diff at Mon, 21 Dec 2026 20:59:09 GMT:
+
+- id: 3caefd68
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797414820
+- current timestamp: 1797886679
+
+## Description
+
+A [proposal](https://etherscan.io/address/0xC1253c7718b81C3022Ae50B6D248bb7710425859) in voting would point tornadocash.eth at a new build of the classic app that only changes gas fee settings. If it passes, it can be executed from 2026-12-27 on.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      values.proposalCount:
+-        76
++        77
+    }
+```
+
+Generated with discovered.json: 0x785765a38828250ef115e01aa4f14d722d31237b
+
+# Diff at Mon, 14 Dec 2026 17:53:23 GMT:
+
+- id: 73ed4094
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886497
+- current timestamp: 1796886497
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886497 (main branch discovery), not current.
+
+```diff
+    contract Pool_50K_cDAI (eth:0x03893a7c7463AE47D46bc7f091665f1893656003) [tornado-cash/cTornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 50K cDAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xc00e94Cb662C3520282E6f5717214004A7f26888","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract Pool_10K_DAI (eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730) [tornado-cash/ERC20Tornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 10K DAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract Pool_1000_USDT (eth:0x0836222F2B2B24A3F36f98668Ed8F0B38D1a872f) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 1000 USDT deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract WithdrawVerifier (eth:0x09193888b3f38C82dEdfda55259A82C0E7De875E) [tornado-cash/WithdrawVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado anonymity-mining withdrawal proofs.
+      values.$bytecodeAddresses:
++        ["eth:0x63616c61722D6669656c6476657269666965722d"]
+    }
+```
+
+```diff
+    contract Pool_0.1_ETH (eth:0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc) [tornado-cash/TornadoCash_Eth_01] {
+    +++ description: Fixed-denomination Tornado Cash pool for 0.1 ETH deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Pool_100_USDT (eth:0x169AD27A470D064DEDE56a2D3ff727986b15D52B) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 100 USDT deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Pool_0.1_WBTC (eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1) [tornado-cash/ERC20Tornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 0.1 WBTC deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract Pool_0.01_ETH (eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination pool for 0.01 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Pool_5K_cDAI (eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 5K cDAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Pool_100K_DAI (eth:0x23773E65ed146A459791799d01336DB287f25334) [tornado-cash/ERC20Tornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 100K DAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract Pool_500K_cDAI (eth:0x2717c5e28cf931547B621a5dddb772Ab6A35B701) [tornado-cash/cTornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 500K cDAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xc00e94Cb662C3520282E6f5717214004A7f26888","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract TornadoVault (eth:0x2F50508a8a3D323B91336FA3eA6ae50E55f32185) [tornado-cash/TornadoVault] {
+    +++ description: Vault that escrows locked TORN of governance participants who wish to receive voting rights.
+      values.$bytecodeAddresses:
++        ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C"]
+    }
+```
+
+```diff
+    contract Pool_0.03_ETH (eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination pool for 0.03 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract TornadoTreesV1 (eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417) [tornado-cash/TornadoTreesV1] {
+    +++ description: Anonymity Mining - Legacy Tornado Trees contract that records deposit and withdrawal leaves from TornadoProxyV1 and maintains the roots later consumed by migration and mining logic.
+      values.$bytecodeAddresses:
++        ["eth:0x125b98DbDc9C9958dd081DdA5d1A191c985DD85B","eth:0x6234c4C2734D2B246AE074492F402D8f58ff3226","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0x905b63Fff465B9fFBF41DeA908CEb12478ec7601","eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2","eth:0xbFA347D89Ac54F7C2De2433458cb98A85fc03CEd"]
+    }
+```
+
+```diff
+    contract Pool_1000_USDC (eth:0x4736dCf1b7A3d580672CcE6E7c65cd5cc9cFBa9D) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 1000 USDC deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Pool_1_ETH (eth:0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination Tornado Cash pool for 1 ETH deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Proposal (eth:0x4B6C07B8940a7602fE4332AFa915b366e56eAce5) [tornado-cash/Proposal] {
+    +++ description: Anonymity Mining - One-off governance proposal payload that deployed the newer Tornado Trees and proxy wiring, migrated legacy tree state, and disabled old mineable instances on the legacy proxy.
+      values.$bytecodeAddresses:
++        ["eth:0x125b98DbDc9C9958dd081DdA5d1A191c985DD85B","eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417","eth:0x746Aebc06D2aE31B71ac51429A19D54E797878E9","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0x905b63Fff465B9fFBF41DeA908CEb12478ec7601","eth:0xCd0C1853E67Fd6e864736F6c634300060c003355","eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6"]
+    }
+```
+
+```diff
+    contract TornadoTreesV2 (eth:0x527653eA119F3E6a1F5BD18fbF4714081D7B31ce) [tornado-cash/TornadoTreesV2] {
+    +++ description: Anonymity Mining - Upgradeable batch-based Tornado Trees contract that reuses legacy tree state, queues new leaves from the newer proxy, and accepts batched root updates proven by a verifier.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x125b98DbDc9C9958dd081DdA5d1A191c985DD85B","eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"]
+    }
+```
+
+```diff
+    contract RelayerRegistry (eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2) [tornado-cash/RelayerRegistry] {
+    +++ description: Upgradeable registry of relayers, their worker addresses and their staked TORN. The app lists the relayers registered here, while the pools pay any relayer a withdrawal names.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7","eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0xD4416b13d2b3a9aBae7AcD5D6C2BbDBE25686401"]
+    }
+```
+
+```diff
+    contract TornadoStakingRewards (eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29) [tornado-cash/TornadoStakingRewards] {
+    +++ description: Staking contract that escrows TORN staked by relayers. With time, their stake is subtracted from for being officially registered as relayers and receiving fees from each withdrawal, and is redirected as TORN rewards for governance participants who are locking their TORN for voting/staking.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract RewardSwap (eth:0x5cab7692D4E94096462119ab7bF57319726Eed2A) [tornado-cash/RewardSwap] {
+    +++ description: Anonymity Mining - Liquidity schedule that pays out TORN rewards for anonymity mining. Only the Miner contract can draw from it or adjust the reward weight.
+      values.$bytecodeAddresses:
++        ["eth:0x746Aebc06D2aE31B71ac51429A19D54E797878E9","eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x2F50508a8a3D323B91336FA3eA6ae50E55f32185","eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0xFA4C1f3f7D5dd7c12a9Adb82Cd7dDA542E3d59ef","eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4"]
+    }
+```
+
+```diff
+    contract FeeManager (eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7) [tornado-cash/FeeManager] {
+    +++ description: Upgradeable fee manager that derives relayer burn fees for each Tornado instance from registry settings and Uniswap TWAP data.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1F98431c8aD98523631AE4a59f267346ea31F984","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0xB20c66C4DE72433F3cE747b58B86830c459CA911","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+    }
+```
+
+```diff
+    contract Pool_1_WBTC (eth:0x610B717796ad172B316836AC95a2ffad065CeaB4) [tornado-cash/ERC20Tornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 1 WBTC deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract DepositTree (eth:0x6234c4C2734D2B246AE074492F402D8f58ff3226) [tornado-cash/OwnableMerkleTree] {
+    +++ description: Anonymity Mining - Legacy Poseidon merkle tree that stores deposit or withdrawal leaves for TornadoTreesV1. Only its owner can insert leaves.
+      values.$bytecodeAddresses:
++        ["eth:0x7065636966696564206C65617665734F776E6162"]
+    }
+```
+
+```diff
+    contract TreeUpdateVerifier (eth:0x653477c392c16b0765603074f157314Cc4f40c32) [tornado-cash/TreeUpdateVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado mining account-tree update proofs.
+      values.$bytecodeAddresses:
++        ["eth:0x63616c61722D6669656c6476657269666965722d"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TornadoProxyV2 (eth:0x722122dF12D4e14e13Ac3b6895a86e84145b6967) [tornado-cash/TornadoProxyV2] {
+    +++ description: Anonymity Mining - Newer immutable Tornado proxy that routes deposits and withdrawals to supported pool instances and records them in the upgraded Tornado Trees contract.
+      values.$bytecodeAddresses:
++        ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"]
+    }
+```
+
+```diff
+    contract Pool_3_ETH (eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination pool for 3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Miner (eth:0x746Aebc06D2aE31B71ac51429A19D54E797878E9) [tornado-cash/Miner] {
+    +++ description: Anonymity Mining - Mining and reward-distribution contract for Tornado anonymity mining. It verifies reward and withdrawal proofs, maintains account roots, and routes TORN rewards through the swap contract.
+      values.$bytecodeAddresses:
++        ["eth:0x125B9d985B1a59081858d8dBDD5b9D081c9BDbDD","eth:0x24B73B30b634B2103932BBB0B93210383937B7B3","eth:0x5cab7692D4E94096462119ab7bF57319726Eed2A","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract TORN (eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C) [tornado-cash/TORN] {
+    +++ description: TORN governance token contract. Transfers start paused and can later be toggled by governance, which also controls the paused-transfer allowlist and token rescue functions.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x2062616c616E636545524332303A207472616E73","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x656420616C6C6F77616E63652062656c6F77207A","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract MiMCHasher (eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe) [N/A] {
+    +++ description: MiMC hasher used by every Tornado pool for commitment-tree operations (linked library in the 2019 pools, constructor argument in the 2021 pools), manually verified against the pinned Tornado circomlib generator.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract RewardVerifier (eth:0x88fd245fEdeC4A936e700f9173454D1931B4C307) [tornado-cash/RewardVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado anonymity-mining reward proofs.
+      values.$bytecodeAddresses:
++        ["eth:0x63616c61722D6669656c6476657269666965722d"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TornadoProxyV1 (eth:0x905b63Fff465B9fFBF41DeA908CEb12478ec7601) [tornado-cash/TornadoProxyV1] {
+    +++ description: Anonymity Mining - Legacy immutable Tornado proxy that routes deposits and withdrawals to pool instances and records them in the legacy Tornado Trees contract.
+      values.$bytecodeAddresses:
++        ["eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract Pool_10_ETH (eth:0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination Tornado Cash pool for 10 ETH deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract PoseidonHasher2 (eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with two inputs (Tornado's 35-partial-round variant) used by the legacy DepositTree and WithdrawalTree to hash tree nodes, manually verified against the pinned Tornado circomlib generator.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Pool_100_ETH (eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination Tornado Cash pool for 100 ETH deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x656e74436F756c64206e6f742070617920676173","eth:0x686f6c64206e6565647320746F20626520677265","eth:0x746174696320706172744d6574686F642063616E"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract InstanceRegistry (eth:0xB20c66C4DE72433F3cE747b58B86830c459CA911) [tornado-cash/InstanceRegistry] {
+    +++ description: Upgradeable registry of supported Tornado Cash pool instances and their mutable per-instance fee and routing configuration.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE"]
+    }
+```
+
+```diff
+    contract Pool_10_WBTC (eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498) [tornado-cash/ERC20Tornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 10 WBTC deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract WithdrawalTree (eth:0xbFA347D89Ac54F7C2De2433458cb98A85fc03CEd) [tornado-cash/OwnableMerkleTree] {
+    +++ description: Anonymity Mining - Legacy Poseidon merkle tree that stores deposit or withdrawal leaves for TornadoTreesV1. Only its owner can insert leaves.
+      values.$bytecodeAddresses:
++        ["eth:0x7065636966696564206C65617665734F776E6162"]
+    }
+```
+
+```diff
+    contract Pool_30_ETH (eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination pool for 30 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract Verifier (eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A) [tornado-cash/Verifier] {
+    +++ description: Groth16 verifier contract used by Tornado Cash pool withdrawal proofs.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Pool_5M_cDAI (eth:0xD21be7248e0197Ee08E0c20D4a96DEBdaC3D20Af) [tornado-cash/cTornado] {
+    +++ description: Fixed-denomination Tornado Cash pool for 5M cDAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x75626D69747465644554482076616C7565206973","eth:0x7563636565644D65726b6c652074726565206973","eth:0x7570706f73656420746f206265203020666f7220","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe","eth:0xc00e94Cb662C3520282E6f5717214004A7f26888","eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"]
+    }
+```
+
+```diff
+    contract Pool_100_DAI (eth:0xD4B88Df4D29F5CedD6857912842cff3b20C8Cfa3) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 100 DAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract PoseidonHasher (eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with three inputs (Tornado's 35-partial-round variant) used by TornadoTreesV1 to hash deposit and withdrawal leaves, manually verified against the pinned Tornado circomlib generator.
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract TornadoRouter (eth:0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b) [tornado-cash/TornadoRouter] {
+    +++ description: Router contract that validates supported instances, forwards deposits and withdrawals, and subtracts from relayer stake through the relayer registry during withdrawals.
+      values.$bytecodeAddresses:
++        ["eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2","eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce","eth:0x8595bFb0D940DfEDC98943FA8a907091203f25EE","eth:0xB20c66C4DE72433F3cE747b58B86830c459CA911"]
+    }
+```
+
+```diff
+    contract Pool_100_USDC (eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 100 USDC deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract BatchTreeUpdateVerifier (eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6) [tornado-cash/BatchTreeUpdateVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for batched Tornado Trees root updates.
+      values.$bytecodeAddresses:
++        ["eth:0x63616c61722D6669656c6476657269666965722d"]
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract Pool_0.3_ETH (eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774) [tornado-cash/TornadoCash_eth] {
+    +++ description: Fixed-denomination pool for 0.3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+      values.$bytecodeAddresses:
++        ["eth:0x75626d69747465647061796D656e7420746F205f","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
+```diff
+    contract GasCompensationVault (eth:0xFA4C1f3f7D5dd7c12a9Adb82Cd7dDA542E3d59ef) [tornado-cash/GasCompensationVault] {
+    +++ description: Vault that escrows ETH for governance gas-compensation payouts and can return unused funds to governance.
+      values.$bytecodeAddresses:
++        ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"]
+    }
+```
+
+```diff
+    contract Pool_1000_DAI (eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144) [tornado-cash/TornadoCash_erc20_v1] {
+    +++ description: Fixed-denomination Tornado Cash pool for 1000 DAI deposits.
+      values.$bytecodeAddresses:
++        ["eth:0x2e20546F6B656e2072657475726e732066616C73","eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"]
+    }
+```
+
 Generated with discovered.json: 0x8d475aa018e9953cde8bd7b908ef153016757428
 
 # Diff at Thu, 10 Dec 2026 07:09:24 GMT:

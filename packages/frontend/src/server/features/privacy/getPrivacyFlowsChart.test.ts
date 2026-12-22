@@ -1,10 +1,44 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { getPrivacyFlowsChartWindow } from './getPrivacyFlowsChart'
+import {
+  getEmptyChartFrom,
+  getPrivacyFlowsChartWindow,
+} from './getPrivacyFlowsChart'
 
 // rangeToResolution reads the real clock, so the ranges are anchored to today.
 const DAY = UnixTime.toStartOf(UnixTime.now(), 'day')
 const NOW = DAY + 10 * UnixTime.HOUR + 10 * UnixTime.MINUTE
+
+describe(getEmptyChartFrom.name, () => {
+  it('starts at the range start for all buckets', () => {
+    expect(
+      getEmptyChartFrom(UnixTime(10 * UnixTime.DAY), undefined, 'day'),
+    ).toEqual(10 * UnixTime.DAY)
+  })
+
+  it('starts on the day the selected buckets started', () => {
+    expect(
+      getEmptyChartFrom(
+        UnixTime(10 * UnixTime.DAY),
+        20 * UnixTime.DAY + 3600,
+        'day',
+      ),
+    ).toEqual(20 * UnixTime.DAY)
+  })
+
+  it('starts the whole history of selected buckets when they started', () => {
+    expect(getEmptyChartFrom(null, 20 * UnixTime.DAY + 3600, 'day')).toEqual(
+      20 * UnixTime.DAY,
+    )
+    expect(getEmptyChartFrom(null, undefined, 'day')).toEqual(null)
+  })
+
+  it('keeps a range start after the buckets started', () => {
+    expect(
+      getEmptyChartFrom(UnixTime(30 * UnixTime.DAY), 20 * UnixTime.DAY, 'day'),
+    ).toEqual(30 * UnixTime.DAY)
+  })
+})
 
 describe(getPrivacyFlowsChartWindow.name, () => {
   it('charts complete hours up to the furthest indexed height', () => {

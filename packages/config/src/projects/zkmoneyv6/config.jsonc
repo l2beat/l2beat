@@ -22,12 +22,17 @@
     "eth:0x13010e90e7f565f3b8244dc7d742d36215f75937",
     "eth:0xd9a52180cf5f0f8378df03bb7bb54d23413ca2b5",
     "eth:0x36988cca06290292485d8ce52b8b55e30de99ff3",
+    "eth:0x4cf15b2724e5eef579a08f79574ec8354edbaf9b",
+    "eth:0x7e6cb1bf72afb3338d07f6a5014c239b071e6888",
     "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a",
     "eth:0x7929694e5353ebe5908305ad680dd600b08a99ff",
+    // Payout contract of ETH withdrawals and of moves into steakUSDC.
+    "eth:0xb1ccd623cbc0a7342dc4a79ea54806dad998c742",
     // Deposit subsidies the Oxide manifest lists per portal.
     "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088",
     "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286",
     "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088",
+    "eth:0xb213f9d275531bf66ac42447b8a27ca2fa701e2f",
     // Bridge-out to other chains through Across, which the features document
     // turns on.
     "eth:0x482fcb714eb34075453a9e5954ebee9c85bc9142"
@@ -37,13 +42,19 @@
     "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9": "SwapEscrow",
     "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8": "OxidePortal_sUSDS",
     "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf": "OxidePortal_steakUSDC",
+    "eth:0x0eBfB56810Fa95e8B0A4cAFe4a58fF1A630F5635": "OxidePortal_AZTEC",
+    "eth:0x1343b7E36E0B1aA3d6682BCB772196e24363e416": "OxidePortal_WETH",
+    "eth:0x9A7cB6392306A15C48F0DC34475b7cA6bdE3D2E4": "OxidePortal_WBTC",
     "eth:0xf4e5723fadccb2c809109f434e3398c68a8662d0": "PlainWithdrawalExecutor_sUSDS",
     "eth:0x5773073834628c430276da525adf48d9cf657689": "PlainWithdrawalExecutor_steakUSDC",
     "eth:0xd9a52180cf5f0f8378df03bb7bb54d23413ca2b5": "StablecoinWithdrawalExecutor_sUSDS",
     "eth:0x36988cca06290292485d8ce52b8b55e30de99ff3": "StablecoinWithdrawalExecutor_steakUSDC",
+    "eth:0x4cf15b2724e5eef579a08f79574ec8354edbaf9b": "PlainWithdrawalExecutor_WETH",
+    "eth:0x7e6cb1bf72afb3338d07f6a5014c239b071e6888": "StablecoinWithdrawalExecutor_WETH",
     "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088": "DepositSubsidy",
     "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286": "DepositSubsidy_sUSDS",
     "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088": "DepositSubsidy_steakUSDC",
+    "eth:0xb213f9d275531bf66ac42447b8a27ca2fa701e2f": "DepositSubsidy_WETH",
     "eth:0x92270578f3A311B3ced0019a4E15701e7405b4AE": "MigrationExecutor_sUSDS",
     // replaced stacks, distinct from the templates' names
     "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a": "PreviousPlainWithdrawalExecutor",

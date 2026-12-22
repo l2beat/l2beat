@@ -1,6 +1,13 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Core rollup contract that manages the state of the rollup and its ZK fault proof system.",
+  "retirement": {
+    "kind": "user",
+    "reason": "Immutable L1 rollup contract anchoring state roots and withdrawals."
+  },
+  "dependencies": {
+    "VERIFIER": "fixed"
+  },
   "ignoreMethods": [
     "getProposal",
     "gameOver",

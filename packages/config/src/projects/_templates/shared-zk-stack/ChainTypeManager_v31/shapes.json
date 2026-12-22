@@ -10,5 +10,11 @@
     "address": "eth:0x7a309e4e852B01fB1448D8A46365D69B03a88bd1",
     "chain": "ethereum",
     "blockNumber": 26334746
+  },
+  "EraChainTypeManager_v34.sol": {
+    "hash": "0xb454a3fbc796e7a3f865ee308271e0ee9f91b15ffa2d17e97b860005980e4840",
+    "address": "eth:0xe642b64aC222503573fFBeBfbd7bB7f072C99eF7",
+    "chain": "ethereum",
+    "blockNumber": 26649481
   }
 }

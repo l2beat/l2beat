@@ -7,6 +7,7 @@ import {
   getChartTimeRangeFromData,
 } from '~/components/core/chart/utils/getChartTimeRangeFromData'
 import { LiveIndicator } from '~/components/LiveIndicator'
+import { PercentChange } from '~/components/PercentChange'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useIsClient } from '~/hooks/useIsClient'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
@@ -15,11 +16,7 @@ import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn25
 import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
-import {
-  type ChartRange,
-  type ChartResolution,
-  rangeToResolution,
-} from '~/utils/range/range'
+import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { getRangeLabel, getTvlStats } from '../../privacyChartStats'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
@@ -28,7 +25,7 @@ import {
   PrivacyFlowsMetricControls,
 } from '../../project/components/PrivacyFlowsMetricControls'
 import { PrivacyTvlBreakdownChart } from '../../summary/components/PrivacyTvlBreakdownChart'
-import { AWAITING_DATA, BN254_ADVISORY_MILESTONE } from '../bn254Advisory'
+import { BN254_ADVISORY_MILESTONE } from '../bn254Advisory'
 import {
   BN254_FLOWS_CHARTS_NOTE,
   BN254_FLOWS_DATA_NOTES,
@@ -38,12 +35,11 @@ import {
   getFreshnessNote,
   getLiveFreshnessNote,
 } from '../bn254FlowsCopy'
-import { formatUsd } from '../formatFigures'
 import { addLiveHours, addLiveValue, followHourlyData } from '../liveCharts'
 import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254AdvisoryFigures } from './Bn254AdvisoryFigures'
 import { Bn254FiguresSource } from './Bn254Number'
-import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
+import { Bn254ProtocolsTable } from './Bn254ProtocolsTable'
 import { Bn254RecentFlows } from './Bn254RecentFlows'
 
 export interface Bn254FlowsTrackerProps {
@@ -131,10 +127,6 @@ function Bn254FlowsCharts({
   tracker: Bn254Tracker
   defaultRange: ChartRange
   live: LiveBn254Tracker | undefined
-  /**
-   * The figures on the page now. The charts follow where their hourly data
-   * ends, and the net flow is the one in the stats.
-   */
   shown: Bn254Tracker
 }) {
   const trpc = useTRPC()
@@ -210,7 +202,7 @@ function Bn254FlowsCharts({
     return [timeRange[0], flowsData.countedTo] satisfies ChartTimeRangeValue
   }, [flowsData, flowsResolution])
 
-  const tvsStats = useMemo(() => getTvlStats(tvsData?.chart), [tvsData])
+  const change = useMemo(() => getTvlStats(tvsData?.chart)?.change, [tvsData])
 
   const rangeControls = (
     <PrivacyFlowsChartRangeControls range={range} setRange={setRange} with24h />
@@ -220,13 +212,21 @@ function Bn254FlowsCharts({
       <ChartCardHeader
         title="Value secured"
         accessory={accessory}
-        value={tvsStats && formatUsd(tvsStats.total)}
-        change={tvsStats?.change}
-        rangeLabel={getRangeLabel(tvs.shownInput.range)}
-        isLoading={tvs.isLoading}
-        isPlaceholderData={tvs.isPlaceholderData}
+        subtitle={
+          change !== undefined &&
+          Number.isFinite(change) && (
+            <>
+              <PercentChange
+                value={change}
+                className="min-w-0 text-label-value-13"
+              />
+              {' / '}
+              {getRangeLabel(tvs.shownInput.range)}
+            </>
+          )
+        }
         meta={
-          <ChartMeta resolution={tvsResolution} isLive={tvsData !== tvs.data}>
+          <ChartMeta isLive={tvsData !== tvs.data}>
             <ChartTimeRange
               isPlaceholderData={tvs.isPlaceholderData}
               timeRange={tvsTimeRange}
@@ -250,22 +250,11 @@ function Bn254FlowsCharts({
       <ChartCardHeader
         title="Deposits and withdrawals"
         accessory={accessory}
-        value={
-          shown.totals.flows ? (
-            <NetFlow key={metric} flows={shown.totals.flows} metric={metric} />
-          ) : (
-            AWAITING_DATA
-          )
-        }
-        valueLabel={shown.totals.flows && 'net flow since advisory'}
         metaAccessory={
           <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
         }
         meta={
-          <ChartMeta
-            resolution={flowsResolution}
-            isLive={flowsData !== flows.data}
-          >
+          <ChartMeta isLive={flowsData !== flows.data}>
             <ChartTimeRange
               isPlaceholderData={flows.isPlaceholderData}
               timeRange={flowsTimeRange}
@@ -313,19 +302,10 @@ function Bn254FlowsCharts({
   )
 }
 
-const RESOLUTION_LABELS: Record<ChartResolution, string> = {
-  hour: 'Hourly data',
-  'six hours': '6-hour data',
-  day: 'Daily data',
-}
-
-/** The chart's dates, then that it is live, or how fine its points are. */
 function ChartMeta({
-  resolution,
   isLive,
   children,
 }: {
-  resolution: ChartResolution
   /** The chart ends at the newest block. */
   isLive: boolean
   children: ReactNode
@@ -333,14 +313,10 @@ function ChartMeta({
   return (
     <div className="flex flex-wrap items-center gap-x-2">
       {children}
-      {isLive ? (
+      {isLive && (
         <span className="flex items-center gap-1.5 font-medium text-label-value-13">
           <LiveIndicator className="shrink-0" />
           Live
-        </span>
-      ) : (
-        <span className="font-normal text-label-value-13 text-secondary">
-          {RESOLUTION_LABELS[resolution]}
         </span>
       )}
     </div>

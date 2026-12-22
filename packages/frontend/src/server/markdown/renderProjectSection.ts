@@ -16,6 +16,10 @@ import type {
   ProjectSectionId,
 } from '~/components/projects/sections/types'
 import { NO_BRIDGE_RISK } from '~/components/rosette/grissini/noBridgeRisk'
+import {
+  POST_QUANTUM_TAG_LABEL,
+  showsPostQuantumTags,
+} from '~/pages/pqai/postQuantumTag'
 import type { DefiDependency } from '~/server/features/defi/resolveDefiDependencies'
 import type { UnverifiedContractEntry } from '~/utils/project/contracts-and-permissions/getUnverifiedContractEntries'
 import { configMarkdown } from './configMarkdown'
@@ -51,9 +55,11 @@ import {
   renderL2TvsSection,
   renderLivenessSection,
   renderPrivacyAnonymitySetSection,
+  renderPrivacyApprovedListSection,
   renderThroughputSection,
 } from './renderSectionCharts'
 import { renderGardenCropsSection } from './renderSectionCrops'
+import { renderEconomicsSection } from './renderSectionEconomics'
 import { renderUpgradesAndGovernance } from './renderSectionGovernance'
 import { renderLiquidStakingSection } from './renderSectionLiquidStaking'
 import {
@@ -307,6 +313,7 @@ const SECTION_BODIES: { [T in SectionType]: SectionBody<SectionProps<T>> } = {
   ),
   GardenCropsSection: renderGardenCropsSection,
   InteropFlowsSection: pointToHtmlPage('The interactive flows chart is shown'),
+  EconomicsSection: renderEconomicsSection,
   InteropTokenOnchainDeploymentsSection: renderOnchainDeployments,
   InteropTokenProtocolsSection: pointToHtmlPage(
     'The interactive protocols table is shown',
@@ -328,6 +335,7 @@ const SECTION_BODIES: { [T in SectionType]: SectionBody<SectionProps<T>> } = {
   LivenessSection: renderLivenessSection,
   PrivacyAdversariesSection: renderPrivacyAdversaries,
   PrivacyAnonymitySetSection: renderPrivacyAnonymitySetSection,
+  PrivacyApprovedListSection: renderPrivacyApprovedListSection,
   PrivacyAssetsBreakdownSection: renderPrivacyAssetsBreakdown,
   PrivacyFlowsSection: pointToHtmlPage('The interactive flows chart is shown'),
   PrivacyAdviceSection: renderPrivacyAdvice,
@@ -386,10 +394,12 @@ function renderDependency(dependency: DefiDependency) {
 
 function renderMilestone(milestone: Milestone) {
   const date = milestone.date.slice(0, 'YYYY-MM-DD'.length)
-  const kind =
-    milestone.type === 'incident' || milestone.type === 'disclosure'
-      ? ` (${milestone.type})`
-      : ''
+  const labels = [
+    (milestone.type === 'incident' || milestone.type === 'disclosure') &&
+      milestone.type,
+    milestone.postQuantum && showsPostQuantumTags() && POST_QUANTUM_TAG_LABEL,
+  ].filter(Boolean)
+  const kind = labels.length > 0 ? ` (${labels.join(', ')})` : ''
   const description = milestone.description ? ` ${milestone.description}` : ''
   return `${date}${kind}: ${link(milestone.title, milestone.url)}.${description}`
 }

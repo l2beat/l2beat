@@ -1,3 +1,88 @@
+Generated with discovered.json: 0x5b0e87295dda4672f697f85cd67daac2eccb45c1
+
+# Diff at Mon, 14 Dec 2026 17:52:40 GMT:
+
+- id: dcb7332d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1767634866
+- current timestamp: 1767634866
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767634866 (main branch discovery), not current.
+
+```diff
+    contract CommitteeUSDC (eth:0x23Cab3CF1aa7B929Df5e9f3712aCA3A6Fb9494E4) [starkex/Committee] {
+    +++ description: Data Availability Committee (DAC) contract verifying and storing data availability claims from DAC Members (via a multisignature check). The threshold of valid signatures is 3.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapterUSDT (eth:0x40e1e5Ece49A878062fA9F87eA6dc81281098B22) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`770346231394331402493200980986217737662224545740427952627288191358999988146`), which can be changed until the adapter is finalized.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CommitteeUSDT (eth:0x7249082BfAFE9BCA502d38a686Ef3df37A0cf800) [starkex/Committee] {
+    +++ description: Data Availability Committee (DAC) contract verifying and storing data availability claims from DAC Members (via a multisignature check). The threshold of valid signatures is 3.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract StarkPerpetualUSDC (eth:0xA1D5443F2FB80A5A55ac804C948B45ce4C52DCbb) [starkex/StarkPerpetual] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d113d154d39517D1561254D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x149154555154D517D512535157d1561412549151","eth:0x14D654D5115357d054d4d15517d393d517D4d155","eth:0x14D654D5115357d512535157d3D5551110551151","eth:0x206E6F7420636f6e7461696E20616c6c20726571","eth:0x24b63632B3B0b6102130B630b731b2902234b333","eth:0x2970726f6772616D4F757470757420696E76616C","eth:0x2aA729AAA82827A92a22a22fa32AA721aa24A7a7","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x697A6520286d6F64732F666F726365642F636f6E","eth:0x6d736748617368206f7574206F662072616E6765","eth:0x736574436f6e66696729554E535550504f525445","eth:0x8C43C9bec15d82D153C52518030e0a9590ABD35d"]
+    }
+```
+
+```diff
+    contract PerpetualEscapeVerifier (eth:0xaadFdB9CAc145c65f2284fBe24600d07fb37F7BD) [edgex/PerpetualEscapeVerifier] {
+    +++ description: Special verifier for the escape() function.
+      values.$bytecodeAddresses:
++        ["eth:0x3737b232a4b23C103737BA1034B7103a3932b297"]
+    }
+```
+
+```diff
+    contract ApexAdminMultisig (eth:0xC532d2976209A56DdF4a99B844130f7c0daCa7B6) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract StarkPerpetualUSDT (eth:0xe53A6eD882Eb3f90cCe0390DDB04c876C5482E6b) [starkex/StarkPerpetual] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x149154555154D517D512535157d1561412549151","eth:0x14D654D5115357d054d4d15517d393d517D4d155","eth:0x14D654D5115357d512535157d3D5551110551151","eth:0x206E6F7420636f6e7461696E20616c6c20726571","eth:0x24b63632B3B0b6102130B630b731b2902234b333","eth:0x2970726f6772616D4F757470757420696E76616C","eth:0x2aA729AAA82827A92a22a22fa32AA721aa24A7a7","eth:0x3167617e913BF59afb90e5ec1A7B32D4Ea03eae4","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x697A6520286d6F64732F666F726365642F636f6E","eth:0x6d736748617368206f7574206F662072616E6765","eth:0x736574436f6e66696729554E535550504f525445"]
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapterUSDC (eth:0xE741e26573782ae3C0ea9EC710FA99Fcd27fB953) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`2530337539466159944237001094809327283009177793361359619481044346150483328860`), which can be changed until the adapter is finalized.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x001cb4c97cc1476e286e0053294bf038d45a155b
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

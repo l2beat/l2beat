@@ -19,6 +19,7 @@ import {
 } from '~/server/features/audits/getContractsAuditInfo'
 import type { SevenDayTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import type { ProjectsChangeReport } from '~/server/features/projects-change-report/getProjectsChangeReport'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { getDiagramParams } from '~/utils/project/getDiagramParams'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import type { TechnologyContract } from '../../../components/projects/sections/ContractEntry'
@@ -313,7 +314,7 @@ function makeTechnologyContract(
     impactfulChange,
     upgradeableBy: item.upgradableBy,
     upgradeConsiderations: item.upgradeConsiderations,
-    pastUpgrades: getPastUpgradesData(pastUpgrades),
+    pastUpgrades: getPastUpgradesData(pastUpgrades, getServerNow()),
     escrow,
     audit,
   }

@@ -366,4 +366,99 @@ describe(AccessControlHandler.name, () => {
       ignoreRelative: undefined,
     })
   })
+
+  it('fetches logs from a referenced target address when configured', async () => {
+    const contractAddress = ChainSpecificAddress.random()
+    const routerAddress = ChainSpecificAddress.random()
+    const upgrader = EthereumAddress.random()
+    const UPGRADER_ROLE = utils.solidityKeccak256(['string'], ['UPGRADER_ROLE'])
+
+    const provider = mockObject<IProvider>({
+      chain: 'ethereum',
+      blockNumber: 123,
+      timestamp: 456,
+      async getLogs(providedAddress) {
+        expect(providedAddress).toEqual(routerAddress)
+        return [RoleGranted(UPGRADER_ROLE, upgrader)]
+      },
+    })
+
+    const handler = new AccessControlHandler(
+      'upgraders',
+      {
+        type: 'accessControl',
+        address: '{{ ACCESS_ROUTER }}',
+        roleNames: { [UPGRADER_ROLE]: 'UPGRADER_ROLE' },
+        pickRoleMembers: 'UPGRADER_ROLE',
+      },
+      [],
+    )
+    expect(handler.dependencies).toEqual(['ACCESS_ROUTER'])
+
+    const value = await handler.execute(provider, contractAddress, {
+      ACCESS_ROUTER: {
+        field: 'ACCESS_ROUTER',
+        value: ChainSpecificAddress.address(routerAddress).toString(),
+      },
+    })
+
+    expect(value).toEqual({
+      field: 'upgraders',
+      value: [ChainSpecificAddress.fromLong('ethereum', upgrader).toString()],
+      ignoreRelative: undefined,
+    })
+
+    // Also accepts lowercase chain-prefixed target addresses
+    const lowercaseValue = await handler.execute(provider, contractAddress, {
+      ACCESS_ROUTER: {
+        field: 'ACCESS_ROUTER',
+        value: routerAddress.toString().toLowerCase(),
+      },
+    })
+    expect(lowercaseValue).toEqual(value)
+  })
+
+  it('rejects missing, malformed, and cross-chain target addresses', async () => {
+    const contractAddress = ChainSpecificAddress.random()
+    const provider = mockObject<IProvider>({
+      chain: 'ethereum',
+      blockNumber: 123,
+      timestamp: 456,
+      async getLogs() {
+        return []
+      },
+    })
+
+    const refHandler = new AccessControlHandler(
+      'upgraders',
+      { type: 'accessControl', address: '{{ ACCESS_ROUTER }}' },
+      [],
+    )
+
+    // Missing referenced field
+    await expect(
+      refHandler.execute(provider, contractAddress, {}),
+    ).toBeRejected()
+
+    // Malformed address string
+    await expect(
+      refHandler.execute(provider, contractAddress, {
+        ACCESS_ROUTER: { field: 'ACCESS_ROUTER', value: 'not-an-address' },
+      }),
+    ).toBeRejected()
+
+    // Cross-chain target address
+    const arbTarget = ChainSpecificAddress.fromLong(
+      'arbitrum',
+      EthereumAddress.random(),
+    )
+    await expect(
+      refHandler.execute(provider, contractAddress, {
+        ACCESS_ROUTER: {
+          field: 'ACCESS_ROUTER',
+          value: arbTarget.toString(),
+        },
+      }),
+    ).toBeRejectedWith('does not match contract chain')
+  })
 })

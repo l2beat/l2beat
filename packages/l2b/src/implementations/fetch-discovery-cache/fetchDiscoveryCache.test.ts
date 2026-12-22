@@ -30,7 +30,8 @@ describe(fetchDiscoveryCache.name, () => {
       'ethereum.getSource-v3.0x2': 'source 2',
       'arbitrum.getDeployment.0x3': 'deployment',
       'ethereum.getBlock.100': 'block',
-      'ethereum.getBlockNumberAtOrBefore.1700000000': 'block number',
+      'ethereum.getBlockNumberAtOrBefore.1700000000': 'stale block number',
+      'ethereum.getBlockNumberAtOrBefore-v2.1700000000': 'block number',
       'ethereum.call.100.0x1.0x2': 'call',
       'ethereum.getLogs.0x1.0.100.0x2': 'logs',
     })
@@ -51,7 +52,7 @@ describe(fetchDiscoveryCache.name, () => {
     expect(await cache.get('arbitrum.getDeployment.0x3')).toEqual('deployment')
     expect(await cache.get('ethereum.getBlock.100')).toEqual('block')
     expect(
-      await cache.get('ethereum.getBlockNumberAtOrBefore.1700000000'),
+      await cache.get('ethereum.getBlockNumberAtOrBefore-v2.1700000000'),
     ).toEqual('block number')
     expect(await cache.get('ethereum.call.100.0x1.0x2')).toEqual(undefined)
     expect(await cache.get('ethereum.getLogs.0x1.0.100.0x2')).toEqual(undefined)

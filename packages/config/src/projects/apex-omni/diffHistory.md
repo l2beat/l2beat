@@ -1,3 +1,386 @@
+Generated with discovered.json: 0xeeaf26887cfab97ae1d5015c7951a056dbeb2e19
+
+# Diff at Thu, 17 Dec 2026 11:01:03 GMT:
+
+- id: ca426378
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796982407
+- current timestamp: 1796982407
+
+## Description
+
+Add UpgradeGatekeeper template with notice period, readyForUpgrade check, and conditional master act permission, and remove un-callable transferMastership permission from ZkLink templates.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796982407 (main branch discovery), not current.
+
+```diff
+    contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
+      description:
+-        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
++++ description: Notice period in seconds read from mainContract.
+      values.noticePeriod:
++        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
+      template:
++        "apex-omni/UpgradeGatekeeper"
+      fieldMeta:
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract ZkLink Main (arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a) [apex-omni/ZkLink_main] {
+    +++ description: The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.
+      fieldMeta.getMaster.description:
+-        "Address authorized to change the proxy implementation and transfer mastership."
++        "Address authorized to change the proxy implementation."
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190","description":"transfer mastership of the UpgradeGatekeeper.","role":".getMaster"}
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin","via":[{"address":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster","via":[{"address":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190"}]}
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
++++ description: Notice period in seconds read from mainContract.
+      values.noticePeriod:
++        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
+      receivedPermissions:
+-        [{"permission":"interact","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
+      template:
++        "apex-omni/UpgradeGatekeeper"
+      description:
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
+      fieldMeta:
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD","description":"transfer mastership of the UpgradeGatekeeper.","role":".getMaster"}
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin","via":[{"address":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster","via":[{"address":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD"}]}
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract ZkLink Base (base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      fieldMeta.getMaster.description:
+-        "Address authorized to change the proxy implementation and transfer mastership."
++        "Address authorized to change the proxy implementation."
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
++++ description: Notice period in seconds read from mainContract.
+      values.noticePeriod:
++        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
+      receivedPermissions:
+-        [{"permission":"interact","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
+      template:
++        "apex-omni/UpgradeGatekeeper"
+      description:
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
+      fieldMeta:
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract ZkLink BNB (bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      fieldMeta.getMaster.description:
+-        "Address authorized to change the proxy implementation and transfer mastership."
++        "Address authorized to change the proxy implementation."
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C","description":"transfer mastership of the UpgradeGatekeeper.","role":".getMaster"}
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin","via":[{"address":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster","via":[{"address":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C"}]}
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract ZkLink Ethereum (eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      fieldMeta.getMaster.description:
+-        "Address authorized to change the proxy implementation and transfer mastership."
++        "Address authorized to change the proxy implementation."
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xF9f8794A2D9885C36D06aA25fc25a8cAda276B94) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.3:
++        {"permission":"interact","from":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753","description":"transfer mastership of the UpgradeGatekeeper.","role":".getMaster"}
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster","via":[{"address":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin","via":[{"address":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753"}]}
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
+      description:
+-        "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period."
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
++++ description: Notice period in seconds read from mainContract.
+      values.noticePeriod:
++        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
+      template:
++        "apex-omni/UpgradeGatekeeper"
+      fieldMeta:
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
++++ description: Notice period in seconds read from mainContract.
+      values.noticePeriod:
++        0
++++ description: Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode.
+      values.readyForUpgrade:
++        true
+      receivedPermissions:
+-        [{"permission":"interact","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
+      template:
++        "apex-omni/UpgradeGatekeeper"
+      description:
++        "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently."
+      fieldMeta:
++        {"noticePeriod":{"description":"Notice period in seconds read from mainContract."},"readyForUpgrade":{"description":"Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."},"getMaster":{"severity":"HIGH"}}
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
+    }
+```
+
+```diff
+    contract ZkLink Mantle (mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      fieldMeta.getMaster.description:
+-        "Address authorized to change the proxy implementation and transfer mastership."
++        "Address authorized to change the proxy implementation."
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (mantle:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059","description":"transfer mastership of the UpgradeGatekeeper.","role":".getMaster"}
+      receivedPermissions.4:
++        {"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin","via":[{"address":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059"}]}
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster","via":[{"address":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059"}]}
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059","role":".getMaster"}]
+    }
+```
+
+Generated with discovered.json: 0xd169054fd0a231d9076459030d35487468e9c721
+
+# Diff at Mon, 14 Dec 2026 17:52:40 GMT:
+
+- id: 6fc8a447
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796982407
+- current timestamp: 1796982407
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796982407 (main branch discovery), not current.
+
+```diff
+    contract Verifier (arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F) [N/A] {
+    +++ description: PLONK verifier used to validate aggregated L2 block proofs and zero-knowledge exit proofs.
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "arb1:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EmptyVerifier (base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "base:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EmptyVerifier (bnb:0x1202e0557A23531D09015C802e993d6423685FfB) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "bnb:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZkLink Ethereum (eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      values.$bytecodeAddresses:
++        ["eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF","eth:0x7777777777777777777777777777777777777777","eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1","eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE","eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract EmptyVerifier (eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba) [N/A] {
+    +++ description: Placeholder verifier for chains without pairing support. It rejects all block and exit proofs.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LayerZeroBridge (eth:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453) [apex-omni/LZSyncHashBridgeV2] {
+    +++ description: A LayerZero (v1 endpoint) bridge that relays synchronization hashes and block confirmations between zkLink chains. Messages are only accepted from the trusted remote bridges set by its governor, and the governor-set minimum gas is forwarded for execution on the destination chain.
+      values.$bytecodeAddresses:
++        ["eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF","eth:0x43616c6c6572206973206E6f74207A6b4C696E6b"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xF9f8794A2D9885C36D06aA25fc25a8cAda276B94) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract EmptyVerifier (mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (mantle:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      values.$safeGuard:
++        "mantle:0x0000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0xfacfadb4cad829ed8126ba3a96f594b4e76040ba
 
 # Diff at Fri, 11 Dec 2026 10:49:23 GMT:

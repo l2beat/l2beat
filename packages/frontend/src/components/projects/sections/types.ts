@@ -9,6 +9,7 @@ import type { DefiTvlSectionProps } from './defi/DefiTvlSection'
 import type { LiquidStakingSectionProps } from './defi/LiquidStakingSection'
 import type { LiquidStakingYieldAndExitSectionProps } from './defi/LiquidStakingYieldAndExitSection'
 import type { ExternalDependenciesSectionProps } from './ExternalDependenciesSection'
+import type { EconomicsSectionProps } from './economics/EconomicsSection'
 import type { GardenCropsSectionProps } from './GardenCropsSection'
 import type { GrissiniRiskAnalysisSectionProps } from './GrissiniRiskAnalysisSection'
 import type { GroupSectionProps } from './GroupSection'
@@ -29,6 +30,7 @@ import type { PermissionsSectionProps } from './permissions/PermissionsSection'
 import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
+import type { PrivacyApprovedListSectionProps } from './privacy/PrivacyApprovedListSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
 import type { PrivacyExitWindowSectionProps } from './privacy/PrivacyExitWindowSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
@@ -85,6 +87,7 @@ export type SectionId =
   | 'onchain-deployments'
   | 'privacy-tvl'
   | 'privacy-anonymity-set'
+  | 'privacy-approved-list'
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
   | 'privacy-adversaries'
@@ -93,6 +96,7 @@ export type SectionId =
   | 'external-dependencies'
   | 'defi-tokens'
   | 'liquid-staking'
+  | 'economics'
   | 'yield-and-exit'
   | 'crops'
   | 'unaudited-lines'
@@ -315,6 +319,11 @@ interface ProjectDetailsLiquidStakingSection {
   props: ProjectDetailsProps<LiquidStakingSectionProps>
 }
 
+interface ProjectDetailsEconomicsSection {
+  type: 'EconomicsSection'
+  props: ProjectDetailsProps<EconomicsSectionProps>
+}
+
 interface ProjectDetailsLiquidStakingYieldAndExitSection {
   type: 'LiquidStakingYieldAndExitSection'
   props: ProjectDetailsProps<LiquidStakingYieldAndExitSectionProps>
@@ -328,6 +337,11 @@ interface ProjectDetailsPrivacyFlowsSection {
 interface ProjectDetailsPrivacyAnonymitySetSection {
   type: 'PrivacyAnonymitySetSection'
   props: ProjectDetailsProps<PrivacyAnonymitySetSectionProps>
+}
+
+interface ProjectDetailsPrivacyApprovedListSection {
+  type: 'PrivacyApprovedListSection'
+  props: ProjectDetailsProps<PrivacyApprovedListSectionProps>
 }
 
 interface ProjectDetailsPrivacyAdversariesSection {
@@ -400,9 +414,11 @@ export type ProjectDetailsSection = {
   | ProjectDetailsDefiTvlSection
   | ProjectDetailsDefiTokensSection
   | ProjectDetailsLiquidStakingSection
+  | ProjectDetailsEconomicsSection
   | ProjectDetailsLiquidStakingYieldAndExitSection
   | ProjectDetailsPrivacyFlowsSection
   | ProjectDetailsPrivacyAnonymitySetSection
+  | ProjectDetailsPrivacyApprovedListSection
   | ProjectDetailsPrivacyAssetsBreakdownSection
   | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection

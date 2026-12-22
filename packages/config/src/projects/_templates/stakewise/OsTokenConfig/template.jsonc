@@ -35,7 +35,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer, with no delay."
+          "description": "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer."
         }
       ]
     },

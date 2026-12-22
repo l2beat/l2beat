@@ -1,3 +1,161 @@
+Generated with discovered.json: 0xf30505d79c7b8e9d4d1caa3981083a1ad1c92314
+
+# Diff at Thu, 17 Dec 2026 09:56:52 GMT:
+
+- id: cf7a5efe
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1794568206
+- current timestamp: 1794568206
+
+## Description
+
+Add explicit UUPS upgrade permissions on owner for Circle GatewayMinter and GatewayWallet.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568206 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x2A6A86466F181721ec8ff946967b56f1AA4758c5) {
+    +++ description: None
+      receivedPermissions.1.description:
++        "upgrade the GatewayWallet implementation."
+      receivedPermissions.1.role:
+-        "admin"
++        ".owner"
+    }
+```
+
+```diff
+    EOA (eth:0x3c54FFa14d01EF3A555106007A4fED6E8964aAB6) {
+    +++ description: None
+      receivedPermissions.1.description:
++        "upgrade the GatewayMinter implementation."
+      receivedPermissions.1.role:
+-        "admin"
++        ".owner"
+    }
+```
+
+Generated with discovered.json: 0xb2f92a8304d71796e22157266e334652917283ee
+
+# Diff at Mon, 14 Dec 2026 17:53:16 GMT:
+
+- id: 34d4fff3
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1794568206
+- current timestamp: 1794568206
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568206 (main branch discovery), not current.
+
+```diff
+    contract MessageTransmitter (eth:0x0a992d191DEeC32aFe36203Ad87D7d289a738F81) [tokens/circle/MessageTransmitter] {
+    +++ description: Part of CCTP
+      values.$bytecodeAddresses:
++        ["eth:0x45434453413A20696E76616c6964207369676E61","eth:0x5061757361626C653A2063616C6C657220697320","eth:0x65206E6F6E63652E20417474656d707465642074","eth:0x75636365656454797065644d656D566965772F63","eth:0xB2f38107A18f8599331677C14374Fd3A952fb2c8"]
+    }
+```
+
+```diff
+    contract GatewayMinter (eth:0x2222222d7164433c4C09B0b0D809a9b52C04C205) [tokens/circle/GatewayMinter] {
+    +++ description: Entrypoint or minter of USDC on this chain for the Gateway protocol.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xc2ff68068362AEa1ca22a3896d05B2B812ce51B1"]
+    }
+```
+
+```diff
+    contract TokenMessengerV2 (eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x3a20696E73756666696369656e742062616C616e","eth:0x44656E796C69737461626C653a206163636f756E","eth:0x75636365656444656E796C69737461626c653A20","eth:0x81D40F21F12A8F0E3252Bccb954D722d4c464B64"]
+    }
+```
+
+```diff
+    contract GatewayWallet (eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE) [tokens/circle/GatewayWallet] {
+    +++ description: Exit point or burner of USDC on this chain for the Gateway protocol.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0xB8Fef48C49E97bAf12BC34fd53C221E00d7b2D62","eth:0xF7a6D9D7Df917c072ac8987A820c58aA27A0e798"]
+    }
+```
+
+```diff
+    contract MessageTransmitterV2 (eth:0x81D40F21F12A8F0E3252Bccb954D722d4c464B64) [tokens/circle/MessageTransmitter] {
+    +++ description: Part of CCTP
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x20617420307868616e646c655265636569766555","eth:0x5369676e6174757265207468726573686F6C6420","eth:0x75636365656454797065644d656D566965772F63"]
+    }
+```
+
+```diff
+    contract USD Coin Token (eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) [tokens/circle/USDC] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x20616c6c6f77616E636546696174546f6B656e3A","eth:0x2062616C616E636546696174546f6b656E3a2063","eth:0x656420616C6C6F77616E63652062656c6F77207A","eth:0x75636365656446696174546F6b656E3a206e6577","eth:0x800C32EaA2a6c93cF4CB51794450ED77fBfbB172"]
+    }
+```
+
+```diff
+    contract SeizureRegistry (eth:0xA669f564133A1612dbd6f5E579863aA0a34448Bd) [N/A] {
+    +++ description: USDC minter that re-mints seized balances: the secondary market burner records the balance of a blocklisted address once per address and CCTP domain and mints the same amount of USDC on Ethereum to an allowlisted recipient. The blocklisted balance stays frozen and is not burned, and the recorded amount is not verified onchain.
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x58bAC990b6BAaB92140bC0eFA849e7A0c50237bC","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"]
+    }
+```
+
+```diff
+    contract TokenMessenger (eth:0xBd3fa81B58Ba92a82136038B25aDec7066af3155) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      values.$bytecodeAddresses:
++        ["eth:0x0a992d191DEeC32aFe36203Ad87D7d289a738F81","eth:0x52656D6f746520546f6B656e4d657373656e6765","eth:0x5361666545524332303A204552433230206f7065","eth:0xB2f38107A18f8599331677C14374Fd3A952fb2c8"]
+    }
+```
+
+```diff
+    contract TokenMinter (eth:0xc4922d64a24675E16e1586e3e3Aa56C06fABe907) [tokens/circle/TokenMinter] {
+    +++ description: Part of CCTP: Used for automated access control for minting.
+      values.$bytecodeAddresses:
++        ["eth:0x416464726573733a20696E73756666696369656E"]
+    }
+```
+
+```diff
+    contract MasterMinter (eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17) [shared-circle/MasterMinter] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract TokenMinterV2 (eth:0xfd78EE919681417d192449715b2594ab58f5D002) [tokens/circle/TokenMinter] {
+    +++ description: Part of CCTP: Used for automated access control for minting.
+      values.$bytecodeAddresses:
++        ["eth:0x416464726573733a20696E73756666696369656E"]
+    }
+```
+
 Generated with discovered.json: 0x97ccde58608ca55ab43bfa105bf534c1799519b3
 
 # Diff at Mon, 07 Dec 2026 10:11:40 GMT:

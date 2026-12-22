@@ -4,6 +4,8 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
   ChartRange,
@@ -20,6 +22,8 @@ import {
 export const PrivacyFlowsChartParams = v.object({
   projectIds: v.array(v.string()),
   range: ChartRange,
+  /** Only the flows of these buckets of the projects. All when left out. */
+  bucketIds: v.array(v.string()).optional(),
 })
 
 export type PrivacyFlowsChartParams = v.infer<typeof PrivacyFlowsChartParams>
@@ -54,7 +58,12 @@ export async function getPrivacyFlowsChart(
     ids: params.projectIds.map(ProjectId),
     select: ['privacyInfo'],
   })
-  const buckets = getPrivacyFlowBuckets(projects)
+  const buckets = getPrivacyFlowBuckets(projects).filter(
+    (bucket) => !params.bucketIds || params.bucketIds.includes(bucket.id),
+  )
+  if (params.bucketIds && buckets.length === 0) {
+    return { chart: [], syncedUntil: undefined }
+  }
   const records = await db.syncMetadata.getByFeatureAndIds(
     'privacy',
     buckets.map((bucket) => bucket.id),
@@ -67,7 +76,7 @@ export async function getPrivacyFlowsChart(
   )
   const step = UnixTime.periodToSeconds(resolution)
 
-  const [rows, firstTimestamp] = await Promise.all([
+  const [allRows, firstProjectTimestamp] = await Promise.all([
     db.privacyFlowEvent.getBucketedByProjectIds(
       params.projectIds,
       from,
@@ -76,13 +85,25 @@ export async function getPrivacyFlowsChart(
     ),
     db.privacyFlowEvent.getFirstTimestampByProjectIds(params.projectIds),
   ])
+  const rows = params.bucketIds
+    ? allRows.filter((row) => params.bucketIds?.includes(row.bucketId))
+    : allRows
+  // A bucket can start years after its project, and is indexed from its
+  // start, so the chart of selected buckets starts with them.
+  const bucketsSince = params.bucketIds
+    ? Math.min(...buckets.map((bucket) => bucket.sinceTimestamp))
+    : undefined
+  const firstTimestamp = bucketsSince ?? firstProjectTimestamp
 
   if (rows.length === 0) {
-    if (from === null || to - step < from) {
+    const emptyFrom = getEmptyChartFrom(from, bucketsSince, resolution)
+    // Without sync metadata nothing is known to be indexed, so no flows is
+    // no data, not a quiet pool.
+    if (sync === undefined || emptyFrom === null || to - step < emptyFrom) {
       return { chart: [], syncedUntil }
     }
     return {
-      chart: generateTimestamps([from, to - step], resolution).map(
+      chart: generateTimestamps([emptyFrom, to - step], resolution).map(
         (timestamp) => [timestamp, 0, 0, 0, 0],
       ),
       syncedUntil,
@@ -176,24 +197,43 @@ export function getPrivacyFlowsChartWindow(
   }
 }
 
+/**
+ * Where a chart without flows starts: at the range start, but not before the
+ * selected buckets existed, so a pool reads as quiet only once it was there.
+ * On the whole history, selected buckets start when they did; all of a
+ * project's buckets, with no rows, give no chart.
+ */
+export function getEmptyChartFrom(
+  from: UnixTime | null,
+  bucketsSince: number | undefined,
+  resolution: ChartResolution,
+): number | null {
+  if (bucketsSince === undefined) return from
+  const since = UnixTime.toStartOf(UnixTime(bucketsSince), resolution)
+  return from === null ? since : Math.max(from, since)
+}
+
 function getMockPrivacyFlowsChart(
   params: PrivacyFlowsChartParams,
 ): PrivacyFlowsChartResponse {
   const resolution = rangeToResolution(params.range)
   const days = rangeToDays(params.range) ?? 365
-  const to = UnixTime.toStartOf(UnixTime.now(), resolution)
+  const to = UnixTime.toStartOf(getMockNow(), resolution)
   const from = params.range[0] ?? to - days * UnixTime.DAY
+  const key = [...params.projectIds, ...(params.bucketIds ?? [])].sort().join()
+  const noise = (...keys: (string | number)[]) =>
+    seededNoise('privacy-flows', key, ...keys)
 
   const chart = generateTimestamps([from, to], resolution).map(
     (timestamp): PrivacyFlowsChartPoint => {
-      const depositsCount = Math.round(Math.random() * 100)
-      const withdrawalsCount = Math.round(Math.random() * 100)
+      const depositsCount = Math.round(noise(timestamp, 'deposits') * 100)
+      const withdrawalsCount = Math.round(noise(timestamp, 'withdrawals') * 100)
       return [
         timestamp,
         depositsCount,
         withdrawalsCount,
-        depositsCount * (Math.random() * 9000 + 1000),
-        withdrawalsCount * (Math.random() * 9000 + 1000),
+        depositsCount * (noise(timestamp, 'deposit-usd') * 9000 + 1000),
+        withdrawalsCount * (noise(timestamp, 'withdrawal-usd') * 9000 + 1000),
       ]
     },
   )

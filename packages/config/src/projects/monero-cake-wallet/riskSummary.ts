@@ -27,7 +27,7 @@ export const moneroCakeWalletRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "an opened wallet holds a token with a remote logo, which loads outside Tor and shows Moralis the user's IP.",
+      text: "the user relies on built-in Tor alone, so the WalletConnect relay sees the user's IP each time an Ethereum wallet opens.",
       see: ['networkObserver'],
     },
     {

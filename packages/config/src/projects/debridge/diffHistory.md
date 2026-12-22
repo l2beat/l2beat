@@ -1,3 +1,341 @@
+Generated with discovered.json: 0xab53715178253d3b39c46a9530d575c12e68bf3c
+
+# Diff at Mon, 21 Dec 2026 22:01:27 GMT:
+
+- id: fb91c1bb
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1793874763
+- current timestamp: 1797890422
+
+## Description
+
+The Admin Multisig (5/8) replaces EOA 0x844e as admin of the DeBridgeIntentManager, DeBridgeAllowanceHolder and FeeTreasury. Without delay, it can upgrade the first and the last, and let any address spend all token approvals users gave to the AllowanceHolder.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3) [global/ProxyAdmin] {
+    +++ description: None
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract Admin Multisig (eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc","description":"grant and revoke fee withdrawal permissions.","role":".defaultAdminAC"}
+      receivedPermissions.11:
++        {"permission":"interact","from":"eth:0xddddddddd4B6472c5002F95610b194D1161223d0","description":"grant and revoke the ALLOWED_SPENDER_ROLE, i.e. authorize any address (including itself) to spend all outstanding user approvals of the deBridge intent system.","role":".defaultAdminAC"}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708","description":"set intent fill fees up to 100% with immediate effect (fees are not part of the user-signed intent), manage the trusted solver set, sweep funds held by the contract, and grant/revoke all roles.","role":".defaultAdminAC"}
+      receivedPermissions.18:
++        {"permission":"upgrade","from":"eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc","role":"admin","via":[{"address":"eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3"}]}
+      receivedPermissions.23:
++        {"permission":"upgrade","from":"eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708","role":"admin","via":[{"address":"eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F"}]}
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3","role":".owner"}
+      directlyReceivedPermissions.2:
++        {"permission":"act","from":"eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F","role":".owner"}
+    }
+```
+
+```diff
+    contract FeeTreasury (eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc) [debridge/FeeTreasury] {
+    +++ description: Holds fees collected by deBridge intent contracts. Authorized collectors can withdraw native tokens and ERC20 tokens to any recipient.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F) [global/ProxyAdmin] {
+    +++ description: None
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract DeBridgeAllowanceHolder (eth:0xddddddddd4B6472c5002F95610b194D1161223d0) [debridge/DeBridgeAllowanceHolder] {
+    +++ description: Immutable allowance sink of the deBridge intent system: users approve this contract (directly or as Permit2 spender) so that the upgradeable executor contracts never hold approvals themselves. Its transfer functions carry no intent-level checks: any ALLOWED_SPENDER_ROLE holder can move any approved token from any approver to any recipient.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager (eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708) [debridge/DeBridgeIntentManager] {
+    +++ description: Fills user-signed intents by creating DLN orders on their behalf: it pulls input tokens from users through the DeBridgeAllowanceHolder and forwards them into DlnSource in the same transaction, charging a variable fee that is not part of the user-signed intent.
+      values.accessControl.DEFAULT_ADMIN_ROLE.members.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+      values.defaultAdminAC.0:
+-        "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"
++        "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"
+    }
+```
+
+Generated with discovered.json: 0xbef9ca6417452fc1e3d79c03cb1b3ce3caaf5135
+
+# Diff at Mon, 14 Dec 2026 17:52:48 GMT:
+
+- id: e5c06406
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1793874763
+- current timestamp: 1793874763
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793874763 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract IntentManagerValidator (eth:0x4247c6f71407359E4C8D29787E98D752F264CD4b) [debridge/IntentManagerValidator] {
+    +++ description: Immutable allowlist contract referenced by DlnSource: addresses holding the INTENT_MANAGER_ROLE can create DLN orders with custom or zero protocol fees. It grants no access to existing funds.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeBridgeGate (eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA) [debridge/DeBridgeGate] {
+    +++ description: Central hub of the deBridge messaging protocol on this chain: it emits cross-chain submissions (asset transfers and/or arbitrary messages), locks and releases native assets, mints and burns deBridge-wrapped assets (deTokens), and executes claimed submissions after their validator signatures are checked by the SignatureVerifier. Claiming is permissionless: anyone can execute a submission that carries enough validator signatures.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract ExternalCallAdapter (eth:0x61eF2e01E603aEB5Cd96F9eC9AE76cc6A68f6cF9) [debridge/ExternalCallAdapter] {
+    +++ description: Escrow and dispatcher for external calls attached to DLN orders: it receives the taker's funds of orders that carry calldata and releases them when the calldata is executed by the registered executor, or refunds the order authority on cancellation.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeBridgeRouter (eth:0x663DC15D3C1aC63ff12E45Ab68FeA3F0a883C251) [debridge/DeBridgeRouter] {
+    +++ description: Optional periphery router that can swap input tokens via whitelisted DEX routers and forward the proceeds into the DLN contracts (order creation, or order fulfillment on the hardcoded DlnDestination via fillCrossChain) in a single transaction. It does not custody funds across transactions and is not part of the DLN critical path.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f"]
+    }
+```
+
+```diff
+    contract DeBridgeAllowanceHolder_v0_1_4 (eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A) [debridge/DeBridgeAllowanceHolder_v0_1_4] {
+    +++ description: Upgradeable approval holder for deBridge intents. Authorized spenders can transfer any approved token from any user to any recipient, through direct allowances or Permit2. Transfers carry no intent-level checks.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Admin Multisig (eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FeeTreasury (eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc) [debridge/FeeTreasury] {
+    +++ description: Holds fees collected by deBridge intent contracts. Authorized collectors can withdraw native tokens and ERC20 tokens to any recipient.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeBridgeTokenDeployer (eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464) [debridge/DeBridgeTokenDeployer] {
+    +++ description: Deploys deBridge-wrapped token (deToken) contracts when an asset is bridged to this chain for the first time (callable only by the DeBridgeGate). All deTokens are beacon proxies whose beacon is this contract itself, so its tokenImplementation applies to every deToken on this chain at once.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract CallProxy (eth:0x8a0C79F5532f3b2a16AD1E4282A5DAF81928a824) [debridge/CallProxy] {
+    +++ description: Sandbox that executes arbitrary calldata attached to claimed cross-chain submissions on behalf of the DeBridgeGate. Calls are performed from this contract's address with attacker-choosable target and data, so external contracts must never trust it as a caller; it isolates such calls from the gate's balances.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x115490cC8C08185C1C1c9BdD994819985A5B1959","eth:0x746f55696e7433325f6F75744F66426f756E6473"]
+    }
+```
+
+```diff
+    contract SignatureVerifier (eth:0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c) [debridge/SignatureVerifier] {
+    +++ description: Validation layer of the deBridge messaging protocol on this chain: it accepts a cross-chain submission if at least minConfirmations of the registered validators (oracles) have signed its submission ID with a plain ECDSA signature, and every validator flagged as 'required' has signed. There is no other proof system.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xA7b88A746FA457578D5abd6234471f07D895F46b) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xA813476c73514012F5825Cbd408d05A19742714e) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ExternalCallExecutor (eth:0xAE0361b1C3454b297129e01046057F1D294c7974) [N/A] {
+    +++ description: The default executor in the ExternalCallAdapter: it executes external calldata attached to DLN orders.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xb54CD1e74f232C6de444464C81f81D13E6978816) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract SimpleFeeProxy (eth:0xC2bAC0DB5B18B0c3225581Ba14BD0B448c623636) [debridge/SimpleFeeProxy] {
+    +++ description: The only contract allowed to withdraw protocol fees accrued in the DeBridgeGate. Fees are paid out directly to the caller of withdrawFees(), so the effective fee destination is whoever holds the FEE_COLLECTOR_ROLE.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xC86ab72dc6da7eF91a96650f3BC23125cD997130) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeBridgeToken (eth:0xCAceBE8c354b70Fa6E3107f3F6F699e4Fbb3A98B) [debridge/DeBridgeToken] {
+    +++ description: Implementation contract for deBridge-wrapped tokens (deTokens). Minting and burning of deTokens is restricted to the MINTER_ROLE, which is held by the DeBridgeGate.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager_v0_8_0 (eth:0xd2a4cA9DA7B84c16B888df340d96a5a92aA44F07) [debridge/DeBridgeIntentManager_v0_8_0] {
+    +++ description: Fills signed user intents through DLN orders or same-chain swaps. It pulls approved tokens through its configurable allowance holder. Fees, the DLN source and the fee recipient are configurable independently of user signatures.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x06a24A18fb23432230fB2B5083c055CeB4949aCB","eth:0x22e2C2fE6b1f9a534A57075deb960DB3dE9Cc286","eth:0x5e768D866D9Db79eb05c6C9C9052CDe20062AB2c","eth:0x5eFBE272E41196913Ab2d37d7f07418547D15F38","eth:0xB9c00d0ec7A0c4bDeeB620F40Fe370A820bd7e83","eth:0xC94bCdE8d173464cb5Ed99B4A480C9Ff7b38b9E7","eth:0xD347dBE541fB4c29556f1fE1b670dc7bAE58479b","eth:0xa7381306164853A43da031F3f273829dB9390Cd8"]
+    }
+```
+
+```diff
+    contract DeBridgeAllowanceHolder (eth:0xddddddddd4B6472c5002F95610b194D1161223d0) [debridge/DeBridgeAllowanceHolder] {
+    +++ description: Immutable allowance sink of the deBridge intent system: users approve this contract (directly or as Permit2 spender) so that the upgradeable executor contracts never hold approvals themselves. Its transfer functions carry no intent-level checks: any ALLOWED_SPENDER_ROLE holder can move any approved token from any approver to any recipient.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager (eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708) [debridge/DeBridgeIntentManager] {
+    +++ description: Fills user-signed intents by creating DLN orders on their behalf: it pulls input tokens from users through the DeBridgeAllowanceHolder and forwards them into DlnSource in the same transaction, charging a variable fee that is not part of the user-signed intent.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x38aa43CF24c1891F4809D28Bf8a92746889DC916","eth:0x3d92369fe7AF14d17188ee180C3BDc0CDCf45396","eth:0x3e792C59F39392C9Fd8BE8DE45552E1c21Cd6389","eth:0x47d89fAf0685c53B4fFB93748D5c5a1F1084571A","eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc","eth:0x76FCFd92867dD0fc8dD2EB083DC984BB61a86396","eth:0xDDdDddDdDdddDDddDDddDDDDdDdDDdDDdDDDDDDd","eth:0xEf8E6335f4FF88e79f8d91a61c13863f0CC0844b","eth:0xceda83D0da4B2f891dAd4da53aA8cc8F11dd7779","eth:0xddddddddd4B6472c5002F95610b194D1161223d0","eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66","eth:0xf059DA4406442Ba4eC1E0bE3C0612401d6d439A4","eth:0xf1Eac156cc84eE21c6921385537433a8A7350e13"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xE4427af3555CD9303D728C491364FAdFDD7494Fe) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DlnDestination (eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f) [debridge/DlnDestination] {
+    +++ description: Destination side of the deBridge Liquidity Network (DLN) intent protocol: takers fulfill orders here permissionlessly by paying the 'take' amount, which is forwarded to the order recipient in the same transaction (this contract holds no user funds). The taker then sends an unlock message back to the source chain's DlnSource through the deBridge messaging protocol to claim the escrowed maker funds.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA"]
+    }
+```
+
+```diff
+    contract DlnSource (eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66) [debridge/DlnSource] {
+    +++ description: Source-side escrow of the deBridge Liquidity Network (DLN) intent protocol: users lock the 'give' funds of a cross-chain order directly in this contract. Funds are released to the taker (claimUnlock) or refunded to the maker (claimCancel) only on a message from the DlnDestination configured for the order's destination chain, authenticated via the CallProxy of the deBridge messaging protocol (i.e. ultimately by deBridge validator signatures).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4247c6f71407359E4C8D29787E98D752F264CD4b","eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA","eth:0xa614f803b6fd780986A42C78EC9c7f77E6Ded13b"]
+    }
+```
+
 Generated with discovered.json: 0x260ac55746c22c7903b398279cb7a428b223e4c3
 
 # Diff at Mon, 07 Dec 2026 10:10:35 GMT:

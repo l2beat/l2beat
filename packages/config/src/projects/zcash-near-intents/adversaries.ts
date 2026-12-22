@@ -10,7 +10,7 @@ const INTENTS =
 const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/66d239120981ba58ae92f73dc6860e0369b4ad28/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/09ae37ae906bdac3b43d113f7ed7cdfcc4d9fcff/'
+  'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/'
 const DOCS = 'https://docs.near-intents.org/'
@@ -117,7 +117,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
           title: 'Private queries keep transparent lookups from lightwalletd',
           url:
             VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/README.md#L335-L347',
+            'rust/src/wallet/sync_engine/enhancement/README.md#L376-L388',
         },
         {
           title: 'Each PIR request takes its own Tor circuit',
@@ -227,7 +227,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'Enhance swap privacy is off until the user turns it on',
-          url: VIZOR + 'lib/src/app_bootstrap.dart#L871-L882',
+          url: VIZOR + 'lib/src/app_bootstrap.dart#L852-L863',
         },
         {
           title: "A one-time key is hashed from the account's secret key",

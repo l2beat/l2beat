@@ -71,22 +71,22 @@ export const zcashNearIntents: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Vizor for Linux',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.67',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72',
       since: '2026-11-18',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'Vizor-linux-x86_64.AppImage',
-          hash: 'f08bef36c3dfbd1036424ce384fe707bdb38d25b59228b79ca88dad9fb93f9c1',
+          hash: '3c9e49b7702ca1175b75358417a06fcf21d789ec374d97b873d74175cf46f342',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/09ae37ae906bdac3b43d113f7ed7cdfcc4d9fcff/fastlane/linux/Fastfile',
+          'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/fastlane/linux/Fastfile',
       },
-      version: '0.0.67',
+      version: '0.0.72',
       source: {
         repository: 'https://github.com/chainapsis/vizor-wallet',
-        commit: '09ae37ae906bdac3b43d113f7ed7cdfcc4d9fcff',
+        commit: 'c4724921633f784a6086babc045b03a83a8d8d75',
       },
       checkedApps: [
         {
@@ -119,7 +119,7 @@ export const zcashNearIntents: BaseProject = {
             "Its built-in Tor skips the Zcash wallet, so the lightwalletd server gets each transaction it sends with the user's IP.",
           fix: "Route the Zcash wallet's lightwalletd connections through the built-in Tor.",
           source:
-            'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/cw_zcash/lib/src/zcash_wallet.dart#L176-L200',
+            'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_zcash/lib/src/zcash_wallet.dart#L172-L196',
         },
         {
           name: 'Brave Wallet',

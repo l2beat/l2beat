@@ -1,7 +1,7 @@
 {
   "name": "apex-omni",
   "timestamp": 1796982407,
-  "configHash": "0x1a087ee27a7ac688e1811238e3afce5a54ce5e0f39f0c7cc174b1a64f0806320",
+  "configHash": "0xb5817211eeb74d67284f1fe08fd729eb8c7228733df86305ab592a577b6e6ac4",
   "entries": [
     {
       "address": "arb1:0x22c89137525b593Dd2A18434348b550ffA5984Fe",
@@ -23,6 +23,7 @@
       "sinceBlock": 219222458,
       "values": {
         "$admin": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+        "$adminProvenance": "slot",
         "$implementation": "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -43,11 +44,12 @@
       "name": "UpgradeGatekeeper",
       "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "arb1:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731698,
       "sinceBlock": 219222767,
@@ -60,9 +62,20 @@
           "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": "UpgradeGatekeeper"
@@ -134,7 +147,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -210,6 +223,7 @@
           "arb1:0x2A2A180373391915738aB1F89a1B258893361964",
           "arb1:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xcb00e9afef3de60ebf9b23735e4e18ac8147f9d669d5de3ef968123edae5cedb",
         "getChainId": 42161,
@@ -352,6 +366,7 @@
       "sinceBlock": 16731095,
       "values": {
         "$admin": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+        "$adminProvenance": "slot",
         "$implementation": "base:0xbb205c59a53cA04D86D2c6858cC9f82603275ADC",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -377,10 +392,12 @@
       "name": "UpgradeGatekeeper",
       "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "base:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251617,
       "sinceBlock": 16731135,
@@ -393,9 +410,20 @@
           "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 1
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": "UpgradeGatekeeper"
@@ -426,6 +454,7 @@
           "base:0x2A2A180373391915738aB1F89a1B258893361964",
           "base:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x1173780e54306194d292e312e4781929620119fdc3fab248c15d01955a645feb",
         "getChainId": 8453,
@@ -512,7 +541,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -630,6 +659,7 @@
       "sinceBlock": 39393706,
       "values": {
         "$admin": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+        "$adminProvenance": "slot",
         "$implementation": "bnb:0x54dB01A8D4C7A6404fD234A009e89418b16796dB",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -675,10 +705,12 @@
       "name": "UpgradeGatekeeper",
       "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "bnb:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731965,
       "sinceBlock": 39393747,
@@ -691,9 +723,20 @@
           "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": "UpgradeGatekeeper"
@@ -762,7 +805,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -818,6 +861,7 @@
           "bnb:0x2A2A180373391915738aB1F89a1B258893361964",
           "bnb:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "bnb:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xb569137978f6ba75a0699f5705387e7edfb57b91148ec72cf983174cd674ea6c",
         "getChainId": 56,
@@ -935,6 +979,13 @@
       "sinceBlock": 20037300,
       "values": {
         "$admin": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+        "$bytecodeAddresses": [
+          "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
+          "eth:0x7777777777777777777777777777777777777777",
+          "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+        ],
         "$implementation": [
           "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1",
           "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
@@ -983,7 +1034,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1029,6 +1080,7 @@
       "sinceTimestamp": 1689406727,
       "sinceBlock": 17697369,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -1041,6 +1093,7 @@
           "eth:0xd8F26118505417Ef6468Ac8A2AE1E5117245Db92"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xdea3734fcf6eac004498be36cd83f3eb4ffee19eb4144d6d3bc2861ee5d0ea74",
         "getChainId": 1,
@@ -1129,6 +1182,8 @@
       "sinceBlock": 20037292,
       "values": {
         "$admin": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [],
         "$implementation": "eth:0xD6C54b6BC87BCB5F96De3fA8538c548f47829a08",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1154,6 +1209,10 @@
       "sinceTimestamp": 1785955823,
       "sinceBlock": 25690628,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
+          "eth:0x43616c6c6572206973206E6f74207A6b4C696E6b"
+        ],
         "$immutable": true,
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 4,
@@ -1223,6 +1282,7 @@
       "sinceTimestamp": 1718456123,
       "sinceBlock": 20097326,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -1234,6 +1294,7 @@
           "eth:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x218e0fdaf5d4b4715b7d3ba1d0bc9e311d24032da77fa47ba9ce87d0a1c037c5",
         "getChainId": 1,
@@ -1251,15 +1312,17 @@
       "name": "UpgradeGatekeeper",
       "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
-      "description": "Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "eth:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731383,
       "sinceBlock": 20037302,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getMaster": "eth:0xF9f8794A2D9885C36D06aA25fc25a8cAda276B94",
         "mainContract": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
@@ -1268,9 +1331,20 @@
           "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 2
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": "UpgradeGatekeeper"
@@ -1295,6 +1369,7 @@
       "sinceBlock": 66060398,
       "values": {
         "$admin": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+        "$adminProvenance": "slot",
         "$implementation": "mantle:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1320,10 +1395,12 @@
       "name": "UpgradeGatekeeper",
       "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
       "type": "Contract",
+      "template": "apex-omni/UpgradeGatekeeper",
       "sourceHashes": [
         "0x79e413df099ed6b1f0679dd44d054e27d4f83befaa24d1772c3c2311767b5388"
       ],
       "proxyType": "immutable",
+      "description": "Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.",
       "deployerAddress": "mantle:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1720251194,
       "sinceBlock": 66060441,
@@ -1336,9 +1413,20 @@
           "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c"
         ],
         "nextTargets": [],
+        "noticePeriod": 0,
         "noticePeriodFinishTimestamp": 0,
+        "readyForUpgrade": true,
         "upgradeStatus": 0,
         "versionId": 1
+      },
+      "fieldMeta": {
+        "noticePeriod": {
+          "description": "Notice period in seconds read from mainContract."
+        },
+        "readyForUpgrade": {
+          "description": "Whether mainContract allows finishUpgrade() to execute. Returns false in exodus mode."
+        },
+        "getMaster": { "severity": "HIGH" }
       },
       "implementationNames": {
         "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": "UpgradeGatekeeper"
@@ -1412,7 +1500,7 @@
         },
         "getMaster": {
           "severity": "HIGH",
-          "description": "Address authorized to change the proxy implementation and transfer mastership."
+          "description": "Address authorized to change the proxy implementation."
         },
         "getNoticePeriod": {
           "description": "Delay before a scheduled upgrade can be completed."
@@ -1483,6 +1571,7 @@
           "mantle:0x2A2A180373391915738aB1F89a1B258893361964",
           "mantle:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$safeGuard": "mantle:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0x5acebc4f701521fe8b0c518f05a8b05870afa794a71584a332684f5c39ef6fc1",
         "getChainId": 5000,
@@ -2946,6 +3035,7 @@
   },
   "usedTemplates": {
     "apex-omni/LZSyncHashBridgeV2": "0x511be2caa5510cf6a7961c2ec6ee693bd4f56295ac3214d0bbac82f93dd33c92",
+    "apex-omni/UpgradeGatekeeper": "0xd02dcc7e866a29123860346648c85900d7145b0b39cd466beb1feee03b2c02aa",
     "apex-omni/ZkLink_LZEscrow": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "apex-omni/ZkLink_main": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
@@ -2957,16 +3047,10 @@
     "ethereum": 26606165,
     "mantle": 104426047
   },
-  "permissionsConfigHash": "0x30bf35d1bfbf0698a1732703d396ae60fa76ccdee6be6b114265fe97072745d4",
+  "permissionsConfigHash": "0xf274d6803612dc1a07318b32619afcfad65aa83ad098380f9c37f2eae84151ec",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
@@ -2993,6 +3077,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3008,6 +3098,29 @@
           "from": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
+          "role": "admin",
+          "via": [
+            { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+          "role": ".getMaster",
+          "via": [
+            { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3022,13 +3135,7 @@
       ]
     },
     "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
@@ -3043,6 +3150,12 @@
     },
     "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
         {
           "permission": "interact",
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
@@ -3060,6 +3173,29 @@
           "from": "base:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
+          "role": "admin",
+          "via": [
+            { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
+          "role": ".getMaster",
+          "via": [
+            { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3074,13 +3210,7 @@
       ]
     },
     "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
@@ -3095,6 +3225,12 @@
     },
     "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
         {
           "permission": "interact",
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
@@ -3112,6 +3248,29 @@
           "from": "bnb:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
+          "role": "admin",
+          "via": [
+            { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
+          "role": ".getMaster",
+          "via": [
+            { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C",
+          "role": ".getMaster"
         }
       ]
     },
@@ -3144,17 +3303,40 @@
           "from": "eth:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
+          "role": ".getMaster",
+          "via": [
+            { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753",
+          "role": ".getMaster"
         }
       ]
     },
     "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
@@ -3168,13 +3350,7 @@
       ]
     },
     "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
-          "description": "transfer mastership.",
-          "role": ".getMaster"
-        },
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
@@ -3201,6 +3377,12 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+          "description": "transfer mastership of the UpgradeGatekeeper.",
+          "role": ".getMaster"
+        },
+        {
+          "permission": "interact",
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "description": "add tokens, pause and unpause token deposits.",
           "role": ".networkGovernor"
@@ -3216,6 +3398,29 @@
           "from": "mantle:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "description": "change the trusted remote bridges and the LayerZero messaging configuration (message libraries and verifiers), which together determine which synchronization hashes and block confirmations are accepted, set the minimum destination gas, force-resume blocked message delivery and change the bridge governor.",
           "role": ".governor"
+        },
+        {
+          "permission": "upgrade",
+          "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
+          "role": "admin",
+          "via": [
+            { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
+          "role": ".getMaster",
+          "via": [
+            { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059",
+          "role": ".getMaster"
         }
       ]
     }

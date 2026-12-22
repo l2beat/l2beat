@@ -9,10 +9,10 @@ import type { PrivacyExposureMap } from '../../types'
 // Railgun names no reference wallet. The cells are rated with RailOxide, the
 // most private released open-source client we found.
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/'
+  'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/'
 // The Railgun library the pinned RailOxide release builds on.
 const RAILGUN_RUST =
-  'https://github.com/triamazikamno/railgun-rust/blob/f5b18218b59f040b611ff6fe7bc14fd34423c412/crates/'
+  'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -98,7 +98,7 @@ export function railgunAdversaries(upgradeDelay: string) {
           },
           {
             title: 'A custom RPC list replaces the public pool',
-            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L274-L285`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L295-L306`,
           },
         ],
       },

@@ -375,8 +375,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_Es6ksr6cYA2kzPJm9pRLYUfiH1m4',
-      checked: '2026-12-10',
+      build: 'dpl_3DPgZCxMK68JdPaSpUSao17FtxtZ',
+      checked: '2026-12-21',
       checkedApps: [
         {
           name: 'Zerion',
@@ -385,7 +385,7 @@ export const zamaCw: BaseProject = {
             "Decrypts the user's confidential balances on Zerion's servers, so Zerion sees every amount the user reveals.",
           fix: 'Decrypt balances on the device under a key only the device holds.',
           source:
-            'https://github.com/zeriontech/zerion-wallet-extension/blob/dc9be458cd0e08be170058ba256bd4144e362f0a/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
+            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
         },
         {
           name: 'Bron',
@@ -395,7 +395,7 @@ export const zamaCw: BaseProject = {
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
-          checked: '2026-10-27',
+          checked: '2026-12-21',
         },
       ],
     },

@@ -16,7 +16,8 @@ Each vote is one E3 (encrypted execution environment), a computation over encryp
 
 ### Voting
 
-A CRISP vote sets who may vote in one of three ways. It reads voting power from a token at a snapshot, as Interfold governance votes do. Otherwise it uses an address list, built from token holders or supplied by the requester. Interfold's governance must post each list's Merkle root, so it controls these lists. Each voter counts with their token weight or with the same weight as everyone else. With equal weights, the totals leave nothing to match against.
+A CRISP vote sets who may vote in one of four ways. It reads voting power from a token at a snapshot, as Interfold governance votes do. Otherwise it uses an address list, built from token holders or supplied by the requester. Interfold's governance must post each list's Merkle root, so it controls these lists. In votes cast on Aztec, voters register an address with a ZKPassport proof of their ID document, which can also be checked for age or nationality. Anyone who has read the document's chip, such as the issuing state, can link it to that address. Each voter counts with their token weight or with the same weight as everyone else. With equal weights, the totals leave nothing to match against.
+
 
 ### App
 

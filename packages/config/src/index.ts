@@ -17,5 +17,10 @@ export {
   type InteropChain,
 } from './global/interopChains'
 export { HOMEPAGE_MILESTONES } from './global/milestones'
+export { POST_QUANTUM_PRIMITIVES } from './global/postQuantumPrimitives'
 export { type Project, ProjectService } from './ProjectService'
+export {
+  getPostQuantumMilestones,
+  getPostQuantumUpdateId,
+} from './postQuantum/postQuantumMilestones'
 export type * from './types'
