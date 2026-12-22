@@ -1,0 +1,34 @@
+{
+  "id": "f9ee57a1-6ff1-5d77-8e7c-7aaf760200f6",
+  "name": "[Interop] Lanes carried forward for 6h",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A lane whose syncer is behind keeps the figures of the previous snapshot. Once is normal; in every",
+        "// snapshot for 6h the page shows old volume as current.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropAggregatingIndexer\" AND message.keyword == \"Aggregated interop transfers saved to db\"",
+        "| STATS snapshots = COUNT(*), carried = COUNT(*) WHERE parameters.carriedForwardLanes > 0, most_lanes = MAX(parameters.carriedForwardLanes)",
+        "| WHERE snapshots >= 5 AND carried == snapshots"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

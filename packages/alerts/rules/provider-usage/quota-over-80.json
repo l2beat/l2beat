@@ -1,0 +1,34 @@
+{
+  "id": "37d0e19d-91f8-5e53-90c8-efba7f67bccd",
+  "name": "[Provider usage] Quota over 80%",
+  "enabled": true,
+  "tags": ["provider-usage"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The burn rules compare a day with the budget for a day. This one reads how much of the period's quota is gone.",
+        "FROM provider-usage*",
+        "| WHERE message == \"Usage\" AND parameters.scope == \"account\"",
+        "| STATS used = LAST(parameters.usage.used, @timestamp), quota = LAST(parameters.usage.limit, @timestamp) BY parameters.provider, parameters.account",
+        "| EVAL used_share = ROUND(TO_DOUBLE(used) / quota, 2)",
+        "| WHERE used_share >= 0.8"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

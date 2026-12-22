@@ -1,0 +1,34 @@
+{
+  "id": "2a4ed708-68b5-5e4a-83cf-8b329adfe1d1",
+  "name": "[Provider usage] Collector silent for 3h",
+  "enabled": true,
+  "tags": ["provider-usage"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Every burn rule reads what the collector writes, so they all go quiet with it. It runs every hour.",
+        "FROM provider-usage*",
+        "| WHERE message == \"Collection finished\"",
+        "// Without BY, STATS gives one row even when nothing matched.",
+        "| STATS last_run = MAX(@timestamp)",
+        "| WHERE last_run IS NULL OR last_run < NOW() - 3 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "968f0b1d-9d0d-5ebc-9087-4868cca5f61c",
+  "name": "[Watch Monitor] Watches failing or run timed out",
+  "enabled": true,
+  "tags": ["Watch Monitor"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// \"Watch update finished\" is logged even when every watch failed, and that is all the 3h rule reads.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"WatchMonitor\" AND message.keyword == \"Watch update finished\"",
+        "| EVAL failed_share = TO_DOUBLE(parameters.failedCount) / parameters.totalCount",
+        "| STATS runs = COUNT(*), timed_out = COUNT(*) WHERE parameters.timedOut == true, worst_failed_share = MAX(failed_share)",
+        "| WHERE timed_out >= 1 OR worst_failed_share >= 0.25"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

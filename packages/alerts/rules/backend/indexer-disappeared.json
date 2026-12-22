@@ -1,0 +1,38 @@
+{
+  "id": "87907830-74ed-57df-8319-b6577d6252c0",
+  "name": "[Backend] Indexer disappeared",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The silent rules only look at indexers that still send Heartbeat. One that a flag or a config change",
+        "// took out sends none, and nothing else notices. Expected after archiving a project; listed for two days.",
+        "FROM l2beat-production-*, l2beat-tvs-production-* METADATA _index",
+        "| WHERE message.keyword == \"Heartbeat\"",
+        "| EVAL deployment = CASE(_index LIKE \"l2beat-tvs-*\", \"tvs\", \"backend\")",
+        "| STATS last_heartbeat = MAX(@timestamp) BY deployment, service.name.keyword",
+        "// A deployment that is down has its own rule, and would list every indexer here.",
+        "| INLINE STATS newest = MAX(last_heartbeat) BY deployment",
+        "| WHERE newest >= NOW() - 30 minutes AND last_heartbeat < NOW() - 2 hours",
+        "| KEEP deployment, service.name.keyword, last_heartbeat"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 48,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

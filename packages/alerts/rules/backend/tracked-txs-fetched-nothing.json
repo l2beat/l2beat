@@ -1,0 +1,34 @@
+{
+  "id": "c6cea32c-ab6d-54bf-9cac-d4fc582242d1",
+  "name": "[Backend] Tracked txs fetched nothing",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// An empty answer from Dune counts as a successful update and moves the height, which leaves a hole",
+        "// in liveness and costs. One empty hour happens; every run in 3h does not.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"TrackedTxsIndexer*\" AND message.keyword == \"Fetched txs\"",
+        "| STATS runs = COUNT(*), most_txs = MAX(parameters.txs)",
+        "| WHERE runs >= 2 AND most_txs == 0"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

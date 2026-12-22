@@ -1,0 +1,33 @@
+{
+  "id": "41f1f610-13e0-5047-b052-79c226e44e78",
+  "name": "[Watch Monitor] Same watch failing (3 or more in 6h)",
+  "enabled": true,
+  "tags": ["Watch Monitor"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// \"[Update Monitor] Project discovery failing\" reads the update monitor's index; the watch monitor runs in the backend.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"WatchMonitor.*\" AND message.keyword == \"Task failed\"",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY parameters.taskId.keyword",
+        "| WHERE failures >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

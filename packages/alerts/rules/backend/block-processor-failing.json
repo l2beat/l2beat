@@ -1,0 +1,33 @@
+{
+  "id": "7fc4b482-b2a2-5656-8cfb-d53b55b149dd",
+  "name": "[Backend] Block processor failing, blocks skipped",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// BlockIndexer catches a processor that throws and moves on to the next block, with a successful Metrics.",
+        "// Liveness anomaly detection or interop capture never sees that block again.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"BlockIndexer*\" AND message.keyword == \"Processor failed\"",
+        "| STATS failed_blocks = COUNT(*), last_failure = MAX(@timestamp) BY service.name.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

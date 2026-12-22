@@ -1,0 +1,34 @@
+{
+  "id": "45ba5c7f-0020-547f-8253-ca389fffca60",
+  "name": "[Interop] Config plugin keeps old config",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// These plugins catch their own failure, so not even \"Run failed\" is logged. They run every 12h:",
+        "// two in 26h is every run. New tokens and chains are not captured until one succeeds.",
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword IN (\"Failed to update config\", \"Failed to update assets\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY service.name.keyword",
+        "| WHERE failures >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "46868617-7874-5879-b397-9cde1dbd2fb4",
+  "name": "[Interop] Unmatched events near the cap",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The matcher keeps unmatched events in memory, up to INTEROP_EVENT_CAP (500,000). At the cap it drops",
+        "// the event closest to expiry without a log, and that transfer is never matched.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropMatchingLoop\" AND message.keyword == \"Matching finished\"",
+        "| STATS events = MAX(parameters.events)",
+        "| WHERE events >= 400000"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
