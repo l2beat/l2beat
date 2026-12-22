@@ -7,6 +7,7 @@ import partition from 'lodash/partition'
 import round from 'lodash/round'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { calculatePercentageChange } from '~/utils/calculatePercentageChange'
 import { sumByResolutionAndProject } from './utils/sumByResolutionAndProject'
@@ -240,7 +241,7 @@ function getMockDaThroughputTableData(
             daLayerId,
             {
               syncedUntil:
-                UnixTime.toStartOf(UnixTime.now(), 'day') - 1 * UnixTime.DAY,
+                UnixTime.toStartOf(getMockNow(), 'day') - 1 * UnixTime.DAY,
               pastDayData: {
                 largestPoster: {
                   name: 'Base',
@@ -284,7 +285,7 @@ function getMockDaThroughputTableData(
                 avgThroughputPerSecond: 100000,
               },
               syncedUntil:
-                UnixTime.toStartOf(UnixTime.now(), 'day') - 1 * UnixTime.DAY,
+                UnixTime.toStartOf(getMockNow(), 'day') - 1 * UnixTime.DAY,
               maxThroughputPerSecond: 400000,
               maxRegistered: {
                 value: 390000,

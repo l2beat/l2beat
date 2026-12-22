@@ -3,9 +3,9 @@ import {
   measureOssificationBand,
   type OssificationHistory,
 } from '@l2beat/shared/frontend'
-import { UnixTime } from '@l2beat/shared-pure'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { env } from '~/env'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import type { OssificationStats } from '../projects/ossification/getOssificationStats'
 import { describeOssification } from './describeOssification'
 import { isCropsAttested } from './getAttestationsMeta'
@@ -31,7 +31,7 @@ export async function getGardenCropsSection(
   }
   const { crops, listing } =
     project.garden.verdicts[
-      measureOssificationBand(project.ossificationHistory, UnixTime.now())
+      measureOssificationBand(project.ossificationHistory, getServerNow())
     ]
   return {
     type: 'GardenCropsSection',

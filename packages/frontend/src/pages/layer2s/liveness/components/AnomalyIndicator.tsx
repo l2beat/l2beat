@@ -11,14 +11,17 @@ import { isAnomalyOngoing } from '~/utils/project/liveness/isAnomalyOngoing'
 
 interface Props {
   anomalies: LivenessAnomaly[]
+  /** The server's time when it read the anomalies */
+  anomaliesAsOf: UnixTime
   href?: string
 }
 
-export function AnomalyIndicator({ anomalies, href }: Props) {
-  const indicators = toAnomalyIndicatorEntries(anomalies)
+export function AnomalyIndicator({ anomalies, anomaliesAsOf, href }: Props) {
+  const indicators = toAnomalyIndicatorEntries(anomalies, anomaliesAsOf)
   const uptimePercentage = calculateUptimePercentage(
     anomalies,
     indicators.length,
+    anomaliesAsOf,
   )
   const hasOngoing = anomalies.some(isAnomalyOngoing)
 
@@ -71,8 +74,11 @@ export function AnomalyIndicator({ anomalies, href }: Props) {
   )
 }
 
-function calculateUptimePercentage(anomalies: LivenessAnomaly[], days: number) {
-  const now = UnixTime.now()
+function calculateUptimePercentage(
+  anomalies: LivenessAnomaly[],
+  days: number,
+  now: UnixTime,
+) {
   const windowStart = now - (days - 1) * UnixTime.DAY
   const totalHours = days * 24
 
@@ -107,8 +113,10 @@ function calculateUptimePercentage(anomalies: LivenessAnomaly[], days: number) {
   return Math.floor(percentage)
 }
 
-function toAnomalyIndicatorEntries(anomalies: LivenessAnomaly[]) {
-  const now = UnixTime.now()
+function toAnomalyIndicatorEntries(
+  anomalies: LivenessAnomaly[],
+  now: UnixTime,
+) {
   // We want to show last 30 days with today included so we start 29 days ago
   const thirtyDaysAgo = now - 29 * UnixTime.DAY
   let dayInLoop = thirtyDaysAgo

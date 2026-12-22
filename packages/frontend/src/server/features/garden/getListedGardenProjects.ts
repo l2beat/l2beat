@@ -1,6 +1,7 @@
 import type { Project } from '@l2beat/config'
 import { measureOssificationBand } from '@l2beat/shared/frontend'
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { ProjectId } from '@l2beat/shared-pure'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import { getAttestationsMeta } from './getAttestationsMeta'
 
@@ -46,7 +47,7 @@ export async function getListedGardenProjects() {
   ])
   // An evaluation shows only once the attester has attested it.
   const attested = new Set(attestation.current?.projectIds)
-  const now = UnixTime.now()
+  const now = getServerNow()
   const listed = reviewed
     .filter((project) => attested.has(project.id))
     .map((project) => ({

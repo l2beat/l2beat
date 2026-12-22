@@ -3,6 +3,7 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { POST_QUANTUM_CHART_RANGE } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { optionToDays } from '~/utils/range/range'
 
 /**
@@ -123,8 +124,14 @@ function getMockRecords(window: DayWindow): CurveVerifyingTxsDailyRecord[] {
       records.push({ timestamp: day, status: 'missing' })
       continue
     }
-    const transactions = Math.round(1_500_000 + Math.random() * 300_000)
-    const share = 0.025 + 0.008 * Math.sin(index / 20) + Math.random() * 0.002
+    const transactions = Math.round(
+      1_500_000 +
+        seededNoise('curve-verifying-txs', day, 'transactions') * 300_000,
+    )
+    const share =
+      0.025 +
+      0.008 * Math.sin(index / 20) +
+      seededNoise('curve-verifying-txs', day, 'share') * 0.002
     records.push({
       timestamp: day,
       status: 'complete',

@@ -3,6 +3,7 @@ import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 
 type GroupedAnomalies = Record<string, RealTimeAnomalyRecord[]>
 
@@ -18,7 +19,7 @@ export async function getApprovedOngoingAnomalies(): Promise<GroupedAnomalies> {
 }
 
 function getMockedApprovedOngoingAnomalies(): GroupedAnomalies {
-  const now = UnixTime.now()
+  const now = getMockNow()
   return {
     kinto: [
       {
