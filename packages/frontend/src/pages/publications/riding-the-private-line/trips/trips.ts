@@ -25,7 +25,7 @@ export const PROJECT_HREFS: Record<ProtocolId, string> = {
   railgun: '/privacy/projects/railgun',
 }
 
-export const RIDDEN_ON = '10 December 2026'
+export const RIDDEN_ON = '17 December 2026'
 
 /** Order of the trips in `TRIPS`. */
 export const DEFAULT_TRIP = 0
