@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xa26e4d6d100729b57deaa97e7a82147532f22a9c
+Generated with discovered.json: 0x7e5e8fa80efa8f6766a8fe40968232061f0b66ef
 
-# Diff at Mon, 21 Dec 2026 21:04:33 GMT:
+# Diff at Tue, 22 Dec 2026 08:14:25 GMT:
 
 - id: fbaf9ad3
 - author: sekuba (<29250140+sekuba@users.noreply.github.com>)
@@ -40,6 +40,21 @@ A second voting program is allowlisted for E3 requests: CRISPAztecProgram, an im
 .../interfold/.flat/AvailReceiptVerifier.sol       |    96 +
  .../projects/interfold/.flat/CRISPAztecProgram.sol | 11590 +++++++++++++++++++
  2 files changed, 11686 insertions(+)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+    contract OpenVmReceiptVerifier (eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330) [interfold/OpenVmReceiptVerifier] {
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+      fieldMeta.imageId.description:
+-        "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it."
++        "Hash of the Halo2 verifier address and both commitments. The contract that uses this verifier pins it."
+    }
 ```
 
 Generated with discovered.json: 0x4d3a67343a33a2edc82d50a39b0da2058e41cbd2
