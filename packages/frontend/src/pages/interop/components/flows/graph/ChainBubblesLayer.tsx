@@ -170,12 +170,7 @@ function ChainBubble({
             underlineWidths?.map((width, index) => {
               const lineY =
                 label.nameY + index * label.nameLineHeight + UNDERLINE_GAP
-              const x1 =
-                label.textAnchor === 'start'
-                  ? label.x
-                  : label.textAnchor === 'end'
-                    ? label.x - width
-                    : label.x - width / 2
+              const x1 = label.x - width / 2
               return (
                 <line
                   key={index}

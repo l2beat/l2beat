@@ -6,10 +6,10 @@ export const REGULAR_CIRCLE_SHARE = 0.4
  * The least arc per chain at which names stay under the bubbles. Names beside
  * the circle stay on the graph and clear of the flows, so they take over early.
  * A list under the graph is further from the bubbles, so it only takes over
- * where names would start to overlap: at 10 chains on phones.
+ * where names could start to overlap: at 9 or 10 chains on phones.
  */
 const MIN_ARC_BEFORE_SIDE_LABELS = 120
-const MIN_ARC_BEFORE_LIST = 90
+const MIN_ARC_BEFORE_LIST = 102
 const MAX_CIRCLE_SHARE = 0.42
 /** A circle smaller than this wastes the graph, so names go in the list. */
 const MIN_LABELLED_CIRCLE_SHARE = 0.25
@@ -40,15 +40,16 @@ export function getDenseGeometry(
   availableWidth: number,
 ): DenseGeometry | undefined {
   const maxRadius = size * MAX_CIRCLE_SHARE
-  // Beside the circle there has to be room for the largest bubble, which grows
-  // with the circle, then the gap and the name.
+  // Around the circle there has to be room for the largest bubble, which grows
+  // with the circle, then the gap and the label.
   const bubbleShare = (2 * Math.PI * DENSE_BUBBLE_ARC_SHARE) / chainCount
-  const labelledRadius = Math.min(
-    maxRadius,
-    Math.floor(
-      (availableWidth / 2 - SIDE_LABEL_GAP - SIDE_LABEL_WIDTH) /
-        (1 + bubbleShare),
-    ),
+  const labelledRadius = Math.floor(
+    (Math.min(
+      availableWidth / 2 - SIDE_LABEL_WIDTH,
+      size / 2 - SIDE_LABEL_HEIGHT,
+    ) -
+      SIDE_LABEL_GAP) /
+      (1 + bubbleShare),
   )
   // Half of the labels are stacked on each side, so the circle has to be about
   // as tall as that stack for labels to stay next to their bubbles.

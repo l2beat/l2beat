@@ -8,22 +8,23 @@ import {
 
 describe(getDenseGeometry.name, () => {
   it('keeps names under the bubbles while they have room', () => {
-    expect(getDenseGeometry(9, 350, 350)).toEqual(undefined)
+    expect(getDenseGeometry(8, 350, 350)).toEqual(undefined)
     expect(getDenseGeometry(12, 600, 650)).toEqual(undefined)
   })
 
-  it('moves names into a list on phones from 10 chains', () => {
-    expect(getDenseGeometry(10, 350, 350)?.hasLabels).toEqual(false)
+  it('moves names into a list on phones from 9 or 10 chains', () => {
+    expect(getDenseGeometry(9, 350, 350)?.hasLabels).toEqual(false)
+    expect(getDenseGeometry(10, 398, 350)?.hasLabels).toEqual(false)
   })
 
   it('moves names beside the circle sooner than into a list', () => {
-    expect(getDenseGeometry(13, 600, 650)?.hasLabels).toEqual(true)
-    expect(getDenseGeometry(13, 500, 500)?.hasLabels).toEqual(undefined)
+    expect(getDenseGeometry(12, 500, 650)?.hasLabels).toEqual(true)
+    expect(getDenseGeometry(12, 500, 500)).toEqual(undefined)
   })
 
   it('has labels when they fit beside the circle', () => {
     expect(getDenseGeometry(25, 700, 900)).toEqual({
-      circleRadius: 294,
+      circleRadius: 283,
       hasLabels: true,
     })
   })
@@ -47,7 +48,7 @@ describe(getSideLabels.name, () => {
   // As wide as "BNB Smart Chain", the longest name
   const LABEL_WIDTH = 100
 
-  it('keeps labels within the available width when all bubbles are large', () => {
+  it('keeps labels within the available space when all bubbles are large', () => {
     for (const [count, size, width] of [
       [13, 600, 650],
       [16, 600, 750],
@@ -64,7 +65,12 @@ describe(getSideLabels.name, () => {
         undefined,
         geometry?.circleRadius,
       )
-      const reach = [...getSideLabels(layout, size / 2).values()]
+      const labels = [...getSideLabels(layout, size / 2).values()]
+      const rise = labels.map(
+        (label) => Math.abs(label.y - size / 2) + SIDE_LABEL_HEIGHT / 2,
+      )
+      expect(Math.max(...rise)).toBeLessThanOrEqual(size / 2)
+      const reach = labels
         .filter((label) => label.textAnchor !== 'middle')
         .map((label) => Math.abs(label.x - size / 2) + LABEL_WIDTH)
       expect(Math.max(...reach)).toBeLessThanOrEqual(width / 2)
