@@ -134,7 +134,7 @@ function getMetric(
   if (tvs) {
     return {
       kind: 'usd',
-      label: project.scalingInfo ? 'TVS' : 'TVL',
+      label: project.defiInfo ? 'TVL' : 'TVS',
       value: tvs.breakdown.total,
       change: tvs.change.total,
     }

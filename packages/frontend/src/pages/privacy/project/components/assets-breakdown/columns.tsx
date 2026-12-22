@@ -7,7 +7,7 @@ import { PRIVACY_ASSETS_BREAKDOWN_HEADERS as HEADERS } from './privacyAssetsBrea
 
 const columnHelper = createColumnHelper<PrivacyAsset>()
 
-// Value locked leads, so phones see it without a sideways scroll; the
+// Value secured leads, so phones see it without a sideways scroll; the
 // bucket count is descriptive and comes last.
 export const privacyAssetsBreakdownColumns = [
   columnHelper.accessor('symbol', {
@@ -16,8 +16,8 @@ export const privacyAssetsBreakdownColumns = [
     meta: { cellClassName: 'font-bold text-base' },
   }),
   columnHelper.accessor((row) => row.totalValueUsd, {
-    id: 'valueLocked',
-    header: HEADERS.valueLocked,
+    id: 'valueSecured',
+    header: HEADERS.valueSecured,
     cell: (ctx) => {
       const value = ctx.getValue()
       return value === null ? '—' : formatCurrency(value, 'usd')

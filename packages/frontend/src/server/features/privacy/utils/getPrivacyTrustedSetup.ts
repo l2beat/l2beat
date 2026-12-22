@@ -74,8 +74,25 @@ function getTrustedSetupLabel(
 export function toTrustedSetupSummaryValue(
   trustedSetup: PrivacyTrustedSetup,
 ): PrivacyTrustedSetupSummary {
+  // Some ceremonies publish several counts. Only attribute the summary
+  // count to a phase when both the unit and the number match uniquely.
+  const unit =
+    trustedSetup.participantCount !== undefined
+      ? 'participants'
+      : 'contributions'
+  const count = trustedSetup.participantCount ?? trustedSetup.contributionCount
+  const phases = [trustedSetup.phases?.phase1, trustedSetup.phases?.phase2]
+  const matches = phases.map(
+    (phase) =>
+      count !== undefined && phase?.unit === unit && phase.count === count,
+  )
+  const label = trustedSetup.label
+  const value =
+    label && matches[0] !== matches[1]
+      ? `${label} (phase ${matches[0] ? 1 : 2})`
+      : (label ?? trustedSetup.name)
   return {
-    value: trustedSetup.label ?? trustedSetup.name,
+    value,
     sentiment: TRUSTED_SETUP_RISK_TO_SENTIMENT[trustedSetup.risk],
     description: `${trustedSetup.name}: ${trustedSetup.shortDescription}`,
     risk: trustedSetup.risk,

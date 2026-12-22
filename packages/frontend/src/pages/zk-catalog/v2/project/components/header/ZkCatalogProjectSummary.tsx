@@ -20,8 +20,10 @@ import type { TrustedSetupsByProofSystem } from '~/server/features/zk-catalog/ut
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
 import { TechStackCell } from '../../../components/TechStackCell'
+import { TechStackTag } from '../../../components/TechStackTag'
 import { TrustedSetupCell } from '../../../components/TrustedSetupCell'
 import { VerifiedCountWithDetails } from '../../../components/VerifiedCountWithDetails'
+import { VERIFIER_STATUS_ORDER } from '../../../components/zkCatalogUi'
 
 interface Props {
   project: ProjectZkCatalogEntry
@@ -60,6 +62,87 @@ export function ProjectZkCatalogSummary({ project }: Props) {
         <MobileProjectLinks projectLinks={project.header.links} />
       </div>
     </section>
+  )
+}
+
+export type ZkCatalogSummary = Pick<
+  ProjectZkCatalogEntry['header'],
+  'trustedSetupsByProofSystem' | 'techStack'
+>
+
+/** What a page built on another section shows of the ZK Catalog summary. */
+export interface ZkCatalogMergedSummary extends ZkCatalogSummary {
+  /** One per trusted setup that rests on a single participant. */
+  trustedSetupWarnings: string[]
+  /** Left out when the project is its own creator. */
+  creator?: string
+}
+
+/** The kinds of proofs, like Groth16. */
+export function ProofSystemTags({
+  trustedSetupsByProofSystem,
+}: Pick<ZkCatalogSummary, 'trustedSetupsByProofSystem'>) {
+  return (
+    <span className="flex flex-wrap items-center gap-1 max-md:justify-end">
+      {Object.entries(trustedSetupsByProofSystem).map(
+        ([key, { trustedSetups }]) =>
+          trustedSetups[0] && (
+            <TechStackTag
+              key={key}
+              tag={trustedSetups[0].proofSystem}
+              displayType="type"
+            />
+          ),
+      )}
+    </span>
+  )
+}
+
+/** How many verifiers there are and who reproduced them. */
+export function VerifierCounts({
+  trustedSetupsByProofSystem,
+}: Pick<ZkCatalogSummary, 'trustedSetupsByProofSystem'>) {
+  return Object.entries(trustedSetupsByProofSystem).map(
+    ([key, { verifiers }]) => {
+      const total = verifierTotalCount(verifiers)
+      if (total === 0) return null
+      const statuses = VERIFIER_STATUS_ORDER.filter(
+        (status) => verifiers[status]?.count,
+      )
+      return (
+        <span key={key} className="flex items-center gap-1.5 whitespace-nowrap">
+          <CustomLink href="#verifiers">
+            {total} {total === 1 ? 'verifier' : 'verifiers'}
+          </CustomLink>
+          <VerifiedCountWithDetails
+            data={verifiers}
+            horizontal
+            hideCount={statuses.length === 1}
+          />
+        </span>
+      )
+    },
+  )
+}
+
+/** The zkVM and SNARK tags, then the final wrap's, in one line. */
+export function TechStackTags({
+  techStack,
+}: Pick<ZkCatalogSummary, 'techStack'>) {
+  const tags = [...(techStack.zkVM ?? []), ...(techStack.snark ?? [])]
+  const finalWrap = techStack.finalWrap ?? []
+  return (
+    <span className="flex flex-wrap items-center gap-1 max-md:justify-end">
+      {tags.map((tag, i) => (
+        <TechStackTag key={`${tag.name}-${i}`} tag={tag} />
+      ))}
+      {tags.length > 0 && finalWrap.length > 0 && (
+        <FilledArrowIcon className="fill-secondary" />
+      )}
+      {finalWrap.map((tag, i) => (
+        <TechStackTag key={`${tag.name}-${i}`} tag={tag} />
+      ))}
+    </span>
   )
 }
 
@@ -303,7 +386,12 @@ function VerifierStatusBlock({
     <div
       className={mobile ? 'flex flex-col gap-1.5' : 'flex items-center gap-2'}
     >
-      <p className="text-label-value-13 leading-4">Verifiers</p>
+      <a
+        href="#verifiers"
+        className="text-label-value-13 text-primary leading-4 hover:underline"
+      >
+        Verifiers
+      </a>
       <VerifiedCountWithDetails data={verifiers} horizontal />
     </div>
   )
@@ -464,7 +552,8 @@ function TvsStat({
         value ? (
           <span className="mb-0.5 flex items-center gap-2">
             <ValueWithPercentageChange
-              containerClassName="flex-nowrap"
+              showPeriod
+              containerClassName="max-md:justify-end gap-y-1"
               className="text-nowrap font-semibold text-label-value-20! tabular-nums leading-6!"
               changeClassName="text-label-value-14 font-bold"
               change={change}

@@ -1,14 +1,10 @@
 import { definePrivacyRisks } from '../../common/privacyRisks'
 
 export const payyRiskSummary = definePrivacyRisks({
-  stolen: [
-    'the verifier or the circuits accept an invalid withdrawal.',
-    'the PayyMultisig deploys a malicious [upgrade](#upgrades-and-governance) of RollupV1 or overwrites its state root, with no delay.',
-  ],
+  stolen: ['the verifier or the circuits accept an invalid withdrawal.'],
   lost: [
     'a user loses the note data or the keys required to spend their notes.',
-    'the offchain transaction data becomes unavailable, as data availability is not verified on Ethereum.',
-    'the operators stop including withdrawals in proven state updates, as there is no forced exit mechanism.',
+    'the operators permanently stop proving state updates and users cannot withdraw independently.',
   ],
   privacy: [
     {

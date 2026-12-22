@@ -11,7 +11,13 @@ import {
 import {
   describeProofSystemTrustedSetups,
   formatTag,
+  formatVerifierCounts,
 } from '~/server/markdown/zkSectionBodies'
+import { getProjectPath } from '~/utils/project/getProjectPath'
+import type {
+  ZkCatalogMergedSummary,
+  ZkCatalogSummary,
+} from './components/header/ZkCatalogProjectSummary'
 
 /** The markdown alternate of the ZK catalog project page, from the entry the HTML page renders. */
 export function renderZkCatalogProjectMarkdown(
@@ -19,7 +25,7 @@ export function renderZkCatalogProjectMarkdown(
 ): string {
   return renderProjectMarkdown({
     name: entry.name,
-    pagePath: `/zk-catalog/${entry.slug}`,
+    pagePath: getProjectPath(entry.slug),
     summary: {
       warnings: compact([
         ...getProjectStatusWarnings(entry),
@@ -41,8 +47,6 @@ export function renderZkCatalogProjectMarkdown(
 
 /** Labels follow the header and the summary block at the top of the HTML page. */
 function getFacts({ creator, header }: ProjectZkCatalogEntry) {
-  const { zkVM = [], snark = [], finalWrap = [] } = header.techStack
-  const zkVMTags = [...zkVM, ...snark]
   return compact([
     creator && { label: 'Creator', value: creator },
     header.tvs.value > 0 && {
@@ -52,6 +56,37 @@ function getFacts({ creator, header }: ProjectZkCatalogEntry) {
     ...Object.values(header.trustedSetupsByProofSystem).map((proofSystem) =>
       getTrustedSetupsFact(proofSystem),
     ),
+    ...getTechStackFacts(header),
+  ])
+}
+
+/**
+ * What the summary of a page built on another section shows of the project.
+ * That page rates the trusted setup itself, so here are only the proofs.
+ */
+export function getZkCatalogSummaryFacts(zkCatalog: ZkCatalogMergedSummary) {
+  return compact([
+    zkCatalog.creator !== undefined && {
+      label: 'Creator',
+      value: zkCatalog.creator,
+    },
+    ...Object.values(zkCatalog.trustedSetupsByProofSystem).flatMap(
+      ({ trustedSetups: [setup], verifiers }) =>
+        setup
+          ? [
+              { label: 'Proof system', value: formatTag(setup.proofSystem) },
+              { label: 'Verifiers', value: formatVerifierCounts(verifiers) },
+            ]
+          : [],
+    ),
+    ...getTechStackFacts(zkCatalog),
+  ])
+}
+
+function getTechStackFacts({ techStack }: Pick<ZkCatalogSummary, 'techStack'>) {
+  const { zkVM = [], snark = [], finalWrap = [] } = techStack
+  const zkVMTags = [...zkVM, ...snark]
+  return compact([
     zkVMTags.length > 0 && {
       label: 'Main prover',
       value: zkVMTags.map(formatTag).join(', '),

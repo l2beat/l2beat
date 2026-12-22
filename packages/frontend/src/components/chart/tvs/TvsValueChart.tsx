@@ -1,5 +1,6 @@
 import type { Milestone } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
+import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type {
   ChartMeta,
@@ -36,6 +37,8 @@ interface Props {
   resolution: ChartResolution
   project?: ChartProject
   milestones?: Milestone[]
+  /** What the value is called, e.g. "TVL" on DeFi pages. */
+  valueLabel?: string
   /** Draws `ethStaked`, which the TVL is a part of. */
   withEthStaked?: boolean
   unit?: ChartUnit
@@ -43,22 +46,10 @@ interface Props {
 
 type Key = 'value' | 'ethStaked'
 
-const valueMeta = {
-  value: {
-    label: 'TVL',
-    color: 'var(--chart-pink)',
-    indicatorType: { shape: 'line' },
-  },
-} satisfies ChartMeta
-
-const withEthStakedMeta = {
-  ...valueMeta,
-  ethStaked: {
-    label: 'Total ETH staked',
-    color: 'var(--chart-ethereum-secondary)',
-    indicatorType: { shape: 'line' },
-  },
-} satisfies ChartMeta
+const COLORS: Record<Key, string> = {
+  value: 'var(--chart-pink)',
+  ethStaked: 'var(--chart-ethereum-secondary)',
+}
 
 export function TvsValueChart({
   data,
@@ -68,12 +59,16 @@ export function TvsValueChart({
   resolution,
   project,
   milestones,
+  valueLabel = 'Value secured',
   withEthStaked,
   unit = 'usd',
 }: Props) {
   // The total first, so the TVL is drawn over it
   const keys: Key[] = withEthStaked ? ['ethStaked', 'value'] : ['value']
-  const meta = withEthStaked ? withEthStakedMeta : valueMeta
+  const meta = useMemo(
+    () => getMeta(valueLabel, withEthStaked),
+    [valueLabel, withEthStaked],
+  )
   return (
     <ChartContainer
       isPlaceholderData={isPlaceholderData}
@@ -86,10 +81,10 @@ export function TvsValueChart({
     >
       <TimeSeriesChart
         data={data}
-        ariaLabel="Value secured"
+        ariaLabel={valueLabel}
         series={keys.map((key) => ({
           key,
-          ...tinted(withEthStakedMeta[key].color),
+          ...tinted(COLORS[key]),
         }))}
         yAxis={{
           tickCount: 4,
@@ -107,6 +102,25 @@ export function TvsValueChart({
       />
     </ChartContainer>
   )
+}
+
+function getMeta(valueLabel: string, withEthStaked = false): ChartMeta {
+  const value: ChartMeta = {
+    value: {
+      label: valueLabel,
+      color: COLORS.value,
+      indicatorType: { shape: 'line' },
+    },
+  }
+  if (!withEthStaked) return value
+  return {
+    ...value,
+    ethStaked: {
+      label: 'Total ETH staked',
+      color: COLORS.ethStaked,
+      indicatorType: { shape: 'line' },
+    },
+  }
 }
 
 function TvsValueChartTooltip({

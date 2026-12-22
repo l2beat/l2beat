@@ -1,81 +1,66 @@
-import type { DehydratedState } from '@tanstack/react-query'
-import { HydrationBoundary } from '@tanstack/react-query'
-import { HighlightableLinkContextProvider } from '~/components/link/highlightable/HighlightableLinkContext'
-import { DesktopProjectNavigation } from '~/components/projects/navigation/DesktopProjectNavigation'
-import { projectDetailsToNavigationSections } from '~/components/projects/navigation/types'
-import { ProjectDetails } from '~/components/projects/ProjectDetails'
-import { ProjectHeader } from '~/components/projects/ProjectHeader'
+import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
+import { DesktopProjectLinks } from '~/components/projects/links/DesktopProjectLinks'
+import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLinks'
 import { ProjectInteropMetrics } from '~/components/projects/ProjectInteropMetrics'
-import { StickyMobileSectionNavigation } from '~/components/section-navigation/StickyMobileSectionNavigation'
-import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
-import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { ChainProjectPageEntry } from '~/server/features/chains/getChainProjectEntry'
-import type { ProjectSectionLink } from '~/server/features/projects/getProjectSectionLinks'
+import { getProjectPath } from '~/utils/project/getProjectPath'
+import {
+  ProjectPage,
+  type ProjectPageCommonProps,
+} from '../project/ProjectPage'
 
-interface Props extends AppLayoutProps {
+interface Props extends ProjectPageCommonProps {
   entry: ChainProjectPageEntry
-  sectionLinks: ProjectSectionLink[]
-  queryState: DehydratedState
 }
 
-export function ChainProjectPage({
-  entry,
-  sectionLinks,
-  queryState,
-  ...props
-}: Props) {
-  const navigationSections = projectDetailsToNavigationSections(entry.sections)
-
+export function ChainProjectPage({ entry, ...props }: Props) {
   return (
-    <AppLayout {...props}>
-      <HydrationBoundary state={queryState}>
-        <SideNavLayout childrenWrapperClassName="md:pt-0">
-          <div
-            className="smooth-scroll group/section-wrapper relative z-0 max-md:bg-surface-primary"
-            data-project-page
-          >
-            <StickyMobileSectionNavigation
-              sections={navigationSections}
-              project={{ name: entry.name, icon: entry.icon }}
-            />
-            <div className="relative z-0 max-md:bg-surface-primary">
-              <div className="grid-cols-[minmax(0,_1fr)_180px] gap-x-6 lg:grid">
-                <div className="pt-6 max-md:px-4 lg:pt-4">
-                  <ProjectHeader
-                    project={entry}
-                    section="interop"
-                    sectionLinks={sectionLinks}
+    <ProjectPage
+      {...props}
+      project={{ ...entry, isUnderReview: false }}
+      header={{ secondLine: 'Network' }}
+      intro={
+        <div className="mb-3 max-md:hidden">
+          <DesktopProjectLinks projectLinks={[]} />
+        </div>
+      }
+      summary={
+        <section
+          id="summary"
+          data-role="nav-section"
+          className="w-full scroll-mt-[100vh] border-divider bg-surface-primary px-4 max-md:border-b md:rounded-xl md:px-6 md:py-5"
+        >
+          <ProjectInteropMetrics interop={entry.interop} />
+          {entry.canonicalBridge && (
+            <>
+              <HorizontalSeparator className="my-4" />
+              <div className="flex max-md:items-center max-md:justify-between md:flex-col md:gap-1.5">
+                <span className="text-label-value-13 text-primary leading-4">
+                  Canonical bridge
+                </span>
+                <a
+                  href={getProjectPath(entry.canonicalBridge.slug)}
+                  className="inline-flex w-fit items-center gap-2 font-bold text-label-value-16 hover:underline"
+                >
+                  <img
+                    src={entry.canonicalBridge.icon}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="size-5 shrink-0 rounded-full"
                   />
-                </div>
-                <div className="row-start-2 w-full">
-                  <section
-                    id="summary"
-                    data-role="nav-section"
-                    className="w-full scroll-mt-[100vh] border-divider bg-surface-primary px-4 max-md:border-b max-md:pb-4 md:rounded-xl md:px-6 md:py-5"
-                  >
-                    <ProjectInteropMetrics interop={entry.interop} />
-                  </section>
-                  <HighlightableLinkContextProvider>
-                    <ProjectDetails items={entry.sections} />
-                  </HighlightableLinkContextProvider>
-                </div>
-
-                <div className="row-start-2 mt-2 hidden shrink-0 lg:block">
-                  <DesktopProjectNavigation
-                    project={{
-                      title: entry.name,
-                      slug: entry.slug,
-                      isUnderReview: false,
-                      icon: entry.icon,
-                    }}
-                    sections={navigationSections}
-                  />
-                </div>
+                  <span>{entry.canonicalBridge.name}</span>
+                </a>
               </div>
-            </div>
+            </>
+          )}
+          <HorizontalSeparator className="-mx-4 mt-4 w-[calc(100%+2rem)] md:hidden" />
+          <div className="md:hidden">
+            <MobileProjectLinks projectLinks={[]} />
           </div>
-        </SideNavLayout>
-      </HydrationBoundary>
-    </AppLayout>
+        </section>
+      }
+      sections={entry.sections}
+    />
   )
 }

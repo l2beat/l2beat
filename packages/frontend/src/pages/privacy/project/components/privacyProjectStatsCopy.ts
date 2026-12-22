@@ -2,7 +2,7 @@ import type { PrivacyRelayerStat } from '~/server/features/privacy/types'
 
 /** In a .ts file so the server-side markdown can use it without bundling React components. */
 export const PRIVACY_PROJECT_STATS_COPY = {
-  totalValueLocked: 'Value locked',
+  valueSecured: 'Value secured',
   anonymitySet: 'Anonymity set',
   assetsTracked: 'Assets tracked',
   bucketsTracked: 'Buckets tracked',

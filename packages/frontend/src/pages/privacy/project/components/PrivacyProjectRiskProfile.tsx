@@ -31,13 +31,16 @@ import { sentimentToRiskDot } from '../../sentimentToRiskDot'
 import { MOBILE_SUMMARY_ROWS } from './PrivacyProjectStats'
 
 interface Props {
-  trustedSetup: PrivacyTrustedSetupSummary
+  /** Left out when the summary shows it with the proof system. */
+  trustedSetup?: PrivacyTrustedSetupSummary
   exitWindow: PrivacyExitWindow
   adversaries: PrivacyAdversariesSummary
   /** This project's page, which the adversary rosette links into. */
   href: string
   isUnderReview: boolean
   reproducibility: PrivacySummaryValue
+  /** When the small rosette hides, see `PrivacyProjectRosette`. */
+  hideIconClassName?: string
   className?: string
 }
 
@@ -48,67 +51,120 @@ export function PrivacyProjectRiskProfile({
   href,
   isUnderReview,
   reproducibility,
+  hideIconClassName,
   className,
 }: Props) {
   return (
     <div
       className={cn(
-        'grid md:grid-cols-4 md:gap-4',
+        'grid md:gap-4',
+        trustedSetup ? 'md:grid-cols-4' : 'md:grid-cols-3',
         MOBILE_SUMMARY_ROWS,
         className,
       )}
     >
-      <ProjectSummaryStat
-        title={PRIVACY_ASSESSMENT.title}
-        tooltip={PRIVACY_ASSESSMENT.tooltip}
-        value={
-          <PrivacyProjectRosette
-            adversaries={adversaries}
-            href={href}
-            isUnderReview={isUnderReview}
-          />
-        }
+      <PrivacyAssessmentStat
+        adversaries={adversaries}
+        href={href}
+        isUnderReview={isUnderReview}
+        hideIconClassName={hideIconClassName}
       />
-      <ProjectSummaryStat
-        title="Trusted setup"
-        tooltip={PRIVACY_COLUMN_DESCRIPTIONS.trustedSetup}
-        value={
-          <RiskValue
-            value={trustedSetup}
-            risk={trustedSetup.risk}
-            dotOnly={trustedSetup.label === undefined}
-            // A project without a setup has no such section.
-            href={
-              trustedSetup.risk === 'None'
-                ? undefined
-                : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
-            }
-          />
-        }
-      />
-      <ProjectSummaryStat
-        title="Exit window"
-        tooltip={PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}
-        value={
-          <RiskValue
-            value={exitWindow}
-            risk={sentimentToRiskDot(exitWindow.sentiment)}
-            walkawayTest={exitWindow.walkawayTest}
-            href={`${href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
-          />
-        }
-      />
-      <ProjectSummaryStat
-        title="Reproducibility"
-        tooltip={PRIVACY_COLUMN_DESCRIPTIONS.reproducibility}
-        value={
-          <RiskValue
-            value={reproducibility}
-            risk={sentimentToRiskDot(reproducibility.sentiment)}
-          />
-        }
-      />
+      {trustedSetup && (
+        <PrivacyTrustedSetupStat trustedSetup={trustedSetup} href={href} />
+      )}
+      <PrivacyExitWindowStat exitWindow={exitWindow} href={href} />
+      <PrivacyReproducibilityStat reproducibility={reproducibility} />
     </div>
+  )
+}
+
+/** The privacy level, with a small rosette of the adversaries. */
+function PrivacyAssessmentStat({
+  adversaries,
+  href,
+  isUnderReview,
+  hideIconClassName,
+}: Pick<Props, 'adversaries' | 'href' | 'isUnderReview'> & {
+  hideIconClassName?: string
+}) {
+  return (
+    <ProjectSummaryStat
+      title={PRIVACY_ASSESSMENT.title}
+      tooltip={PRIVACY_ASSESSMENT.tooltip}
+      value={
+        <PrivacyProjectRosette
+          adversaries={adversaries}
+          href={href}
+          isUnderReview={isUnderReview}
+          hideIconClassName={hideIconClassName}
+        />
+      }
+    />
+  )
+}
+
+export function PrivacyTrustedSetupStat({
+  trustedSetup,
+  href,
+}: {
+  trustedSetup: PrivacyTrustedSetupSummary
+  href: string
+}) {
+  return (
+    <ProjectSummaryStat
+      title="Trusted setup"
+      tooltip={PRIVACY_COLUMN_DESCRIPTIONS.trustedSetup}
+      value={
+        <RiskValue
+          value={trustedSetup}
+          risk={trustedSetup.risk}
+          dotOnly={trustedSetup.label === undefined}
+          // A project without a setup has no such section.
+          href={
+            trustedSetup.risk === 'None'
+              ? undefined
+              : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
+          }
+        />
+      }
+    />
+  )
+}
+
+function PrivacyExitWindowStat({
+  exitWindow,
+  href,
+}: Pick<Props, 'exitWindow' | 'href'>) {
+  return (
+    <ProjectSummaryStat
+      title="Exit window"
+      tooltip={PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}
+      value={
+        <RiskValue
+          value={exitWindow}
+          risk={sentimentToRiskDot(exitWindow.sentiment)}
+          walkawayTest={exitWindow.walkawayTest}
+          href={`${href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
+        />
+      }
+    />
+  )
+}
+
+function PrivacyReproducibilityStat({
+  reproducibility,
+}: Pick<Props, 'reproducibility'>) {
+  return (
+    <ProjectSummaryStat
+      title="Reproducibility"
+      tooltip={PRIVACY_COLUMN_DESCRIPTIONS.reproducibility}
+      value={
+        <RiskValue
+          value={reproducibility}
+          risk={sentimentToRiskDot(reproducibility.sentiment)}
+        />
+      }
+    />
   )
 }
 

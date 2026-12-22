@@ -42,7 +42,7 @@ export function PrivacyAssetsBreakdownTable({
     getExpandedRowModel: getExpandedRowModel(),
     getRowCanExpand: (row) => row.original.bucketCount > 1,
     state: {
-      columnVisibility: { buckets: showBucketsColumn, valueLocked: showTvl },
+      columnVisibility: { buckets: showBucketsColumn, valueSecured: showTvl },
     },
     initialState: {
       sorting: [],

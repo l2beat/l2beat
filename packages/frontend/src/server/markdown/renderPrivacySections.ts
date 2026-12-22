@@ -314,7 +314,7 @@ function getAssetsBreakdownColumns(options: {
     depositsColumn(HEADERS.deposits30d, 'last30d'),
     depositsColumn(HEADERS.depositsTotal, 'total'),
     options.showTvl && {
-      header: HEADERS.valueLocked,
+      header: HEADERS.valueSecured,
       cell: (row) => formatValueLocked(row.metrics.totalValueUsd),
     },
   ])

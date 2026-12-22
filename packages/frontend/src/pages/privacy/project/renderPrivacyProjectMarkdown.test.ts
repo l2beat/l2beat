@@ -14,7 +14,11 @@ import type { ProjectDetailsSection } from '~/components/projects/sections/types
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import type { PrivacyAsset } from '~/server/features/privacy/types'
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
-import { renderPrivacyProjectMarkdown } from './renderPrivacyProjectMarkdown'
+import { getZkCatalogSummaryFacts } from '../../zk-catalog/v2/project/renderZkCatalogProjectMarkdown'
+import {
+  getPrivacySummaryMarkdown,
+  renderPrivacyProjectMarkdown,
+} from './renderPrivacyProjectMarkdown'
 
 // Method: render one hand-built privacy project entry (the same shape the
 // HTML page receives) and read the markdown the way an agent would: split it
@@ -26,15 +30,15 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const markdown = renderPrivacyProjectMarkdown(ENTRY)
 
     expect(markdown).toMatchRegex(
-      /^# Tornado Cash\n\nMarkdown version of https:\/\/ethbeat\.org\/privacy\/projects\/tornado-cash\n\n/,
+      /^# Tornado Cash\n\nMarkdown version of https:\/\/ethbeat\.org\/projects\/tornado-cash\n\n/,
     )
   })
 
-  it('gives value locked, deposits and relayers with their change', () => {
+  it('gives value secured, deposits and relayers with their change', () => {
     const summary = getSection(renderPrivacyProjectMarkdown(ENTRY), 'Summary')
 
     expect(summary).toInclude(
-      '- Value locked: $412.00 M (+1.50% compared to seven days ago)',
+      '- Value secured: $412.00 M (+1.50% compared to seven days ago)',
       '- Anonymity set: 652 (0.1 ETH)',
       '- Assets tracked: 1',
       '- Buckets tracked: 2',
@@ -88,7 +92,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude(
       '- Metrics: Not tracked. Data tracking is not available for this project.',
     )
-    expect(summary).not.toInclude('Value locked')
+    expect(summary).not.toInclude('Value secured')
     expect(summary).not.toInclude('Deposits')
   })
 
@@ -137,13 +141,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude('- Live asset metrics: Not tracked.')
   })
 
-  it('marks value locked as not applicable when only flows are tracked', () => {
+  it('marks value secured as not applicable when only flows are tracked', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({ ...ENTRY, hasTvl: false }),
       'Summary',
     )
 
-    expect(summary).toInclude('- Value locked: N/A', '- Deposits 30d: 540')
+    expect(summary).toInclude('- Value secured: N/A', '- Deposits 30d: 540')
   })
 
   it('leads the warnings with the under review banner', () => {
@@ -170,6 +174,51 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- Exit window: Infinite (sentiment: good). The pools are immutable. This protocol passes the walkaway test: users can still fully use it if every centralized participant disappears.',
       '- Reproducibility: Reproducible (sentiment: good). The client can be built locally.',
     )
+  })
+
+  it('adds the warnings, creator and proving stack of a protocol that is also in the ZK Catalog', () => {
+    const summary = getSection(
+      renderPrivacyProjectMarkdown(ENTRY, {
+        warnings: ['The setup had a single participant.'],
+        facts: getZkCatalogSummaryFacts({
+          creator: 'Tornado Cash DAO',
+          trustedSetupWarnings: [],
+          trustedSetupsByProofSystem: {},
+          techStack: {
+            finalWrap: [
+              {
+                id: 'snarkjs',
+                type: 'Groth16',
+                name: 'snarkjs',
+                description: 'A JavaScript implementation of Groth16.',
+              },
+            ],
+          },
+        }),
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      '**Warning:** The setup had a single participant.',
+      '- Creator: Tornado Cash DAO',
+      '- Final wrap: snarkjs (Groth16)',
+    )
+  })
+
+  it('gives the summary of a scaling project its privacy stats and rosette', () => {
+    const merged = getPrivacySummaryMarkdown(ENTRY, ENTRY.sections)
+
+    expect(merged.facts.map((fact) => fact.label)).toEqual([
+      'Tracked on',
+      'Attributes',
+      'Reference app',
+    ])
+    expect(merged.risks.map((risk) => risk.name)).toEqual([
+      'Privacy',
+      'Privacy exit window',
+      'Reproducibility',
+    ])
   })
 
   it('keeps a multi-paragraph risk explanation inside its list item', () => {
@@ -229,7 +278,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '**Warning:** The relayer list is curated.',
     )
     expect(summary.indexOf('**Warning:**')).toBeLessThan(
-      summary.indexOf('- Value locked:'),
+      summary.indexOf('- Value secured:'),
     )
   })
 
@@ -242,7 +291,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Summary',
       '## Privacy',
       '## How to stay private',
-      '## Value Locked',
+      '## Value secured',
       '## Anonymity sets',
       '## Flows',
       '## Assets Breakdown',
@@ -255,10 +304,10 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const markdown = renderPrivacyProjectMarkdown(ENTRY)
 
     expect(getSection(markdown, 'Anonymity sets')).toInclude(
-      'https://ethbeat.org/privacy/projects/tornado-cash#privacy-anonymity-set',
+      'https://ethbeat.org/projects/tornado-cash#privacy-anonymity-set',
     )
     expect(getSection(markdown, 'Flows')).toInclude(
-      'https://ethbeat.org/privacy/projects/tornado-cash#privacy-flows',
+      'https://ethbeat.org/projects/tornado-cash#privacy-flows',
     )
   })
 
@@ -332,7 +381,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         `### ${copy.removalsTitle}\n\n${copy.removalsDescription}`,
       )
       expect(section).toInclude(
-        'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
+        'https://ethbeat.org/projects/tornado-cash#privacy-approved-list',
       )
     })
   }
@@ -424,7 +473,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('resolves sources pointing into the page against the HTML page', () => {
       expect(privacy()).toInclude(
-        '**Sources**\n\n- [1 ETH pool](https://ethbeat.org/privacy/projects/tornado-cash#Pool_1_ETH)\n- [Withdrawal circuit](https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom)',
+        '**Sources**\n\n- [1 ETH pool](https://ethbeat.org/projects/tornado-cash#Pool_1_ETH)\n- [Withdrawal circuit](https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom)',
       )
     })
   })
@@ -449,7 +498,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(breakdown).toInclude(
       [
-        '| Asset | Buckets | Deposits 7d | Deposits 30d | Deposits total | Value locked |',
+        '| Asset | Buckets | Deposits 7d | Deposits 30d | Deposits total | Value secured |',
         '| --- | --- | --- | --- | --- | --- |',
         '| ETH | 2 | 120 ($300.00 K) | 540 ($1.35 M) | 98.00 K ($245.00 M) | $412.00 M |',
         '| ETH: 1 ETH bucket |  | 20 ($50.00 K) | 40 ($100.00 K) | 8.00 K ($20.00 M) | $12.00 M |',
@@ -764,7 +813,7 @@ const SECTIONS: ProjectDetailsSection[] = [
       },
     },
   },
-  chartSection('TvsValueSection', 'privacy-tvl', 'Value Locked'),
+  chartSection('TvsValueSection', 'privacy-tvl', 'Value secured'),
   chartSection(
     'PrivacyAnonymitySetSection',
     'privacy-anonymity-set',
@@ -798,7 +847,7 @@ const SECTIONS: ProjectDetailsSection[] = [
 const ENTRY: ProjectPrivacyEntry = {
   id: ProjectId('tornado-cash'),
   slug: 'tornado-cash',
-  href: '/privacy/projects/tornado-cash',
+  href: '/projects/tornado-cash',
   name: 'Tornado Cash',
   icon: '/icons/tornado-cash.png',
   description: 'Tornado Cash is a non-custodial mixer.',

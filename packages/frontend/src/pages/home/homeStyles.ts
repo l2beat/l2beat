@@ -19,7 +19,7 @@ export const HOME_TEXT = {
   /** Descriptions. */
   body: 'text-label-value-15 text-secondary text-pretty leading-5.5',
   /**
-   * What a figure or column is, e.g. "Value locked", "TVL" or a category:
+   * What a figure or column is, e.g. "Value secured", "TVS" or a category:
    * a key, so in the text's own colour (the site keeps keys out of grey).
    */
   label: 'font-normal text-label-value-13 text-primary',

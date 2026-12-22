@@ -26,7 +26,7 @@ interface HomePrivacyTopProtocol
   name: string
   href: string
   iconUrl: string
-  /** Undefined when the protocol has no value locked to track. */
+  /** Undefined when the protocol has no value secured to track. */
   tvl: number | undefined
   /** Against 7 days ago, as for the Layer 2s. */
   tvlChange: number | undefined
@@ -115,7 +115,7 @@ export async function getHomePrivacyData(
       value: deposits.length > 0 ? total : undefined,
       change,
     },
-    // The /privacy order: privacy rating first, value locked after.
+    // The /privacy order: privacy rating first, value secured after.
     topProtocols: entries.slice(0, TOP_PROTOCOLS_COUNT).map((entry) => ({
       id: entry.id,
       name: entry.name,

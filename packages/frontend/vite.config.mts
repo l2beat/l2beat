@@ -28,9 +28,9 @@ export default defineConfig(({ command }) => {
       manifest: true,
       rolldownOptions: {
         output: {
-          // A threshold of 8 kB of source cut a project page from 166 chunks
-          // to 50 and added at most 14 kB gzipped to any page measured
-          codeSplitting: { groups: [smallSharedChunks(8_000)] },
+          // At 10 kB the L2 project page loads 50 chunks. Going to 11 kB
+          // saves one request there but adds 1.4 kB gzipped to L2 activity.
+          codeSplitting: { groups: [smallSharedChunks(10_000)] },
         },
       },
     },

@@ -32,7 +32,7 @@ export function HomePrivacyCard({
     >
       <HomeKpiRow>
         <HomeKpiTile
-          label="Value locked"
+          label="Value secured"
           value={
             tvl.value !== undefined
               ? formatCurrency(tvl.value, 'usd')
@@ -41,7 +41,7 @@ export function HomePrivacyCard({
           change={tvl.change}
           chart={
             <HomeSparkline
-              label="Value locked"
+              label="Value secured"
               series={tvl.chart}
               formatValue={(value) => formatCurrency(value, 'usd')}
             />
@@ -85,7 +85,7 @@ export function HomePrivacyCard({
           },
           {
             id: 'tvl',
-            header: 'TVL',
+            header: 'TVS',
             align: 'right',
             withChange: true,
             cell: (protocol) => (
