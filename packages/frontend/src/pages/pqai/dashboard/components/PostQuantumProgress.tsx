@@ -141,7 +141,7 @@ function StatusBadge({ status }: { status: PostQuantumStatus }) {
                 ? 'gray'
                 : undefined,
         }),
-        'whitespace-nowrap uppercase',
+        'uppercase lg:whitespace-nowrap',
         status === 'vulnerable' &&
           'border border-icon-warning bg-icon-warning/20 text-warning',
       )}
